@@ -36,6 +36,10 @@ export const sources = {
   psu: ["Penn State Extension · Culture maintenance","https://extension.psu.edu/seeding-substrate-and-management-of-growing-agaricus-bisporus"],
   agarreddit: ["Reddit · Instant Pot agar preparation discussion","https://www.reddit.com/r/MushroomGrowers/comments/y6n0z6/"],
   proofficial: ["Instant Pot · Pressure specifications","https://instantpot.com/pages/frequently-asked-questions"],
+  jarSupplies: ['North Spore · Culture jar lids and filters', 'https://northspore.com/collections/jar-supplies'],
+  liquidKit: ['North Spore · Sterile 300 mL liquid culture expansion kit', 'https://northspore.com/collections/indoor-supplies-tools/products/liquid-culture-kit-syringe-multiplier?variant=40498861867110'],
+  lcReddit: ['Reddit · Liquid culture gas exchange and lid discussion', 'https://www.reddit.com/r/MushroomGrowers/comments/vnl7zq'],
+  noPourReddit: ['Reddit · No-pour agar jars technique and limitations', 'https://www.reddit.com/r/MushroomGrowers/comments/xt1i06'],
   photo: ['Bernard Spragg. NZ · Oyster mushroom photograph (CC0)', 'https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus,_(26156491568).jpg']
 };
 
