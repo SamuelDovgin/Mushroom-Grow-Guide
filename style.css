@@ -157,3 +157,28 @@ progress{accent-color:var(--green);width:100%}
 @media(max-width:940px){.lab-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){.lab-card-grid,.lab-recipe-grid{grid-template-columns:1fr}.lab-route{font-size:.78rem}}
 @media(max-width:460px){.lab-quick-grid{grid-template-columns:1fr}.lab-intro{padding:1.1rem}.lab-nav{gap:.35rem}.lab-nav a{font-size:.77rem}}
+
+.tier-route-link{margin-bottom:1rem}
+.tier-overview h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.tier-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-block:1rem}
+.tier-picks p{margin:0;padding:.85rem;background:var(--sage);border-radius:.35rem}
+.tier-picks strong{display:block;margin-bottom:.25rem;color:var(--forest)}
+.tier-overview details{margin-top:1rem}
+.tier-overview summary{cursor:pointer;color:var(--forest);font-weight:700}
+.tier-filters{margin-block:1.4rem .75rem}
+.tier-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.tier-controls nav{gap:.45rem}
+.tier-controls + .panel{margin-top:1rem}
+.tier-section{scroll-margin-top:1rem}
+.tier-section h2{display:flex;align-items:center;gap:.65rem;margin-bottom:.4rem}
+.tier-letter{display:grid;place-items:center;flex:0 0 2.5rem;height:2.5rem;border-radius:.4rem;background:var(--sage);color:var(--forest);font:750 1.2rem system-ui,sans-serif}
+.tier-letter[data-tier="S"],.tier-letter[data-tier="A"]{background:var(--forest);color:var(--white)}
+.tier-letter[data-tier="D"],.tier-letter[data-tier="E"],.tier-letter[data-tier="F"]{background:#efe2d3;color:#62432c}
+.tier-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.65rem;margin-top:.8rem}
+.tier-profile summary{overflow-wrap:anywhere}
+.tier-profile summary p{margin-top:.25rem;font-weight:450}
+.tier-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0 0 .8rem}
+.tier-facts dt{color:var(--forest);font-weight:700}
+.tier-profile .card-body .help{margin-bottom:0}
+@media(max-width:700px){.tier-picks,.tier-profiles{grid-template-columns:1fr}}
+@media(max-width:420px){.tier-facts{grid-template-columns:1fr}}

@@ -2,6 +2,7 @@ import { modules, sources, species, suppliers, labTopics } from './content.js';
 import { initialState, saveState, localDate, renderGrows, renderCalendar, submitJournal } from './journal.js';
 import { calculators, cooking, finder, link, refreshTool } from './tools.js';
 import { labPage } from './lab.js';
+import { filterMushroomTiers, mushroomTierPage } from './mushroom-tiers.js';
 
 const state = initialState();
 const home = document.querySelector('#home');
@@ -12,6 +13,7 @@ const readCount = () => cardIds.filter(id => state.read[id]).length;
 document.querySelector('.section-head a[href="#learn"]').textContent = `Browse all ${totalCards} cards`;
 const paths = [
   ['start', 'Start growing', 'Compare beginner kits and set up your first block.', '✿'],
+  ['mushroom-tiers', 'Mushroom tier list', 'Compare varieties by ease, harvest reliability, flavor, and what growers recommend.', '≋'],
   ['fundamentals', 'Understand mushrooms', 'Learn the life cycle and the terms growers use.', '◌'],
   ['environment', 'Set up your growing space', 'Get temperature, humidity, and airflow working together.', '◒'],
   ['recipes', 'Make your own grow bags', 'Try a bucket or scale a substrate recipe.', '▥'],
@@ -29,6 +31,7 @@ const routeData = {
   environment: ['Set up your growing space', 'Know what to do when your kit arrives and what to watch for each day.'],
   harvest: ['Harvest and yield', 'Know when to pick, how to try a second flush, and how to measure your harvest.'],
   species: ['Species guide', 'Compare common culinary mushrooms before choosing a kit or an outdoor project.'],
+  'mushroom-tiers': ['Mushroom tier list', 'Compare S–F rankings for home growing. Open any mushroom to see how it grows, what it tastes like, and what you can expect from a harvest.'],
   suppliers: ['Compare starter kits', 'Prices in USD are snapshots from vendor listings checked November 30, 2026. Check the listing for current stock and shipping at checkout.'],
   recipes: ['Cultivation recipes', 'Start with a published protocol for the species, spawn, and substrate you plan to use.'],
   lab: ['Cultivation Lab', 'Buy a gourmet culture once. Preserve it, prepare fresh media, and grow successive batches with a small home lab.'],
@@ -66,7 +69,7 @@ function shopping() {
   return `<div class="two">
     <section class="panel"><h2>First-grow checklist</h2><div class="stack">${items.map((item, index) =>
       `<label class="inline"><input type="checkbox" data-shop="${index}" ${state.shopping[index] ? 'checked' : ''}> ${item}</label>`).join('')}</div></section>
-    <section class="panel"><h2>From delivery to harvest</h2><p><strong>Day 1</strong> Read the directions and activate the kit.</p><p><strong>Each day</strong> Check the fruiting opening, mist as directed, and look for pins.</p><p><strong>About weeks 1–3</strong> Check caps daily and harvest when mature.</p><p class="chips">${routeLink('suppliers')}${routeLink('environment')}${routeLink('harvest')}</p></section></div>`;
+    <section class="panel"><h2>From delivery to harvest</h2><p><strong>Day 1</strong> Read the directions and activate the kit.</p><p><strong>Each day</strong> Check the fruiting opening, mist as directed, and look for pins.</p><p><strong>About weeks 1–3</strong> Check caps daily and harvest when mature.</p><p class="chips">${routeLink('suppliers')}${routeLink('environment')}${routeLink('harvest')}${routeLink('mushroom-tiers')}</p></section></div>`;
 }
 
 function renderContent(route) {
@@ -77,9 +80,10 @@ function renderContent(route) {
         <progress id="read-progress" aria-label="Learning progress" value="${readCount()}" max="${totalCards}"></progress>
         <div class="chips">${modules.map(([id, title]) => `<a class="chip" href="#learn/${id}">${title}</a>`).join('')}</div></div>` + cards(route);
     case 'species':
-      return '<div class="grid">' + species.map(([title, scientific, description]) =>
+      return `<p class="tier-route-link"><a class="button" href="#mushroom-tiers">Compare the mushroom tiers</a></p>` + '<div class="grid">' + species.map(([title, scientific, description]) =>
         `<article class="panel"><h2>${title}</h2><p><i>${scientific}</i></p><p>${description}</p></article>`).join('') + '</div>' +
         section('Species references', '<p>' + link('utah') + ' · ' + link('cornell') + '</p>');
+    case 'mushroom-tiers': return mushroomTierPage();
     case 'suppliers':
       return '<div class="grid">' + suppliers.map(([key, role, price, description]) =>
         `<article class="panel"><p class="eyebrow">${role}</p><h2>${sources[key][0].split(' · ')[0]}</h2><p class="price">${price}</p><p>${description}</p><p>${link(key)}</p></article>`).join('') + '</div>';
@@ -128,7 +132,8 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
     record?.querySelector('summary')?.focus();
   }
   if (navigate) {
-    const target = anchor && document.getElementById((route === 'learn' ? 'module-' : route === 'lab' ? 'lab-' : 'batch-') + anchor);
+    const anchorPrefix = { learn: 'module-', lab: 'lab-', 'mushroom-tiers': 'mushroom-tiers/' }[route] ?? 'batch-';
+    const target = anchor && document.getElementById(anchorPrefix + anchor);
     if (target) target.scrollIntoView();
     else {
       (isHome ? home.querySelector('h1') : view.querySelector('h1'))?.focus({ preventScroll: true });
@@ -144,6 +149,7 @@ function persist() {
 
 view.addEventListener('input', event => {
   if (event.target.form?.dataset.tool) refreshTool(event.target.form);
+  if (event.target.form?.hasAttribute('data-tier-filters')) filterMushroomTiers(event.target.form);
 });
 
 view.addEventListener('change', event => {
@@ -199,7 +205,20 @@ view.addEventListener('click', event => {
   }
 });
 
-window.addEventListener('hashchange', () => {
-  if (location.hash !== '#main') render({ navigate: true });
+window.addEventListener('hashchange', event => {
+  if (location.hash === '#main') return;
+  const [route, anchor] = getRoute();
+  if (route === 'mushroom-tiers' && new URL(event.oldURL).hash.split('/')[0] === '#mushroom-tiers') {
+    const target = document.getElementById('mushroom-tiers/' + anchor);
+    if (target && !target.hidden) {
+      target.querySelector('h2').focus({ preventScroll: true });
+      target.scrollIntoView();
+    } else {
+      view.querySelector('h1').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
+  render({ navigate: true });
 });
 render({ navigate: Boolean(location.hash) });
