@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn to grow edible mushrooms at home, compare your first kits, and track every harvest.">
+  <meta name="theme-color" content="#17382c">
+  <title>The Mushroom Lab | Home cultivation field guide</title>
+  <link rel="icon" href="./assets/cap.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><div class="shell header-inner">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>The Mushroom Lab</a>
+    <nav aria-label="Main navigation"><a href="#start">Start here</a><a href="#learn">Learn</a><a href="#recipes">Recipes</a><a href="#calculators">Tools</a><a class="journal-link" href="#grows">My grows</a></nav>
+  </div></header>
+  <main id="main">
+    <div id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE HOME CULTIVATION FIELD GUIDE</p>
+          <h1>Grow your own<br>gourmet <em>mushrooms.</em></h1>
+          <p class="lede">From your first countertop kit to a steady harvest. Learn what to buy, how to grow it, and what to change next time.</p>
+          <div class="actions"><a class="button light" href="#start">Start your first grow</a><a class="button ghost" href="#finder">Find your growing method</a></div>
+        </div>
+        <figure class="hero-photo"><img src="./assets/oyster.jpg" alt="Overlapping fan-shaped oyster mushroom caps"><figcaption><i>Pleurotus ostreatus</i> <span>·</span> Oyster mushroom</figcaption></figure>
+      </section>
+      <div class="shell home-body">
+        <dl class="stats">
+          <div><dt>Starting budget</dt><dd>$20–50</dd></div>
+          <div><dt>Typical first kit harvest</dt><dd>1–3 weeks</dd></div>
+          <div><dt>Daily kit care</dt><dd>A few minutes</dd></div>
+        </dl>
+        <section aria-labelledby="paths-title">
+          <div class="section-head"><div><p class="eyebrow">LEARNING PATHS</p><h2 id="paths-title">What do you want to learn?</h2></div><a class="text-link" href="#learn">Browse all 40 cards</a></div>
+          <div id="paths" class="path-grid"></div>
+        </section>
+        <div class="home-journal"><div><h2>Make every harvest count.</h2><p>Log flushes, check today’s tasks, and see how much each grow costs.</p></div><a class="button" href="#grows">Open my grows</a></div>
+      </div>
+    </div>
+    <div class="shell inner" id="view" hidden></div>
+    <noscript><p class="shell">Enable JavaScript to use the guide and growing tools. For a first grow, see <a href="https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/">UF/IFAS Growing Mushrooms at Home</a>.</p></noscript>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>The Mushroom Lab</a><nav aria-label="More sections"><a href="#species">Species</a><a href="#suppliers">Suppliers</a><a href="#equipment">Equipment</a><a href="#troubleshoot">Troubleshooting</a><a href="#cooking">Cooking</a><a href="#calendar">Calendar</a><a href="#resources">Sources</a></nav></div></footer>
+</body>
+</html>
