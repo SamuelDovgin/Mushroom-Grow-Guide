@@ -49,8 +49,9 @@ const stageTasks = {
 export const yieldOf = grow => grow.harvests.reduce((total, flush) => total + flush.weight, 0);
 
 function estimate(grow) {
+  if (grow.stage === 'Finished') return null;
   if (grow.expected) return [grow.expected, grow.expected];
-  if (grow.stage === 'Finished' || grow.method !== methods[0] || grow.harvests.length || grow.stage === 'Resting') return null;
+  if (grow.method !== methods[0] || grow.harvests.length || grow.stage === 'Resting') return null;
   return [shiftDate(grow.started, 7), shiftDate(grow.started, 21)];
 }
 

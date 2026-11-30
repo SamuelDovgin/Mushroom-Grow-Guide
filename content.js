@@ -1,6 +1,6 @@
 export const sources = {
   florida: ['UF/IFAS · Growing mushrooms at home', 'https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/'],
-  straw: ['UF/IFAS · DIY oyster mushroom guide', 'https://ask.ifas.ufl.edu/publication/SS662'],
+  straw: ['UF/IFAS · DIY oyster mushroom guide (PDF)', 'https://ask.ifas.ufl.edu/publication/SS662/pdf'],
   cornell: ['Cornell Small Farms · Mycology 101', 'https://smallfarms.cornell.edu/resources/mycology-101/'],
   substrate: ['Cornell Small Farms · DIY mushroom substrates', 'https://smallfarms.cornell.edu/2025/04/the-science-of-diy-mushroom-substrates/'],
   bucket: ['UW–Madison Extension · Growing mushrooms in buckets', 'https://forestry.extension.wisc.edu/learn/grow-and-gather/mushrooms-in-buckets/'],
