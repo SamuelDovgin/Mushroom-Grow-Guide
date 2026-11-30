@@ -3,8 +3,10 @@ import { initialState, saveState, localDate, renderGrows, renderCalendar, submit
 import { calculators, cooking, finder, link, refreshTool } from './tools.js';
 import { labPage } from './lab.js';
 import { filterMushroomTiers, mushroomTierPage } from './mushroom-tiers.js';
+import { purchasePage, refreshPurchasePage, updatePurchaseQuantity } from './purchase.js';
 
 const state = initialState();
+state.purchaseQuantities ??= {};
 const home = document.querySelector('#home');
 const view = document.querySelector('#view');
 const cardIds = modules.flatMap(([id,,cards]) => cards.map((_,i) => id + '-' + (i+1)));
@@ -13,6 +15,7 @@ const readCount = () => cardIds.filter(id => state.read[id]).length;
 document.querySelector('.section-head a[href="#learn"]').textContent = `Browse all ${totalCards} cards`;
 const paths = [
   ['start', 'Start growing', 'Compare beginner kits and set up your first block.', '✿'],
+  ['purchase', 'Shop cultivation supplies', 'Compare product prices and build a shopping list for your setup.', '▤'],
   ['mushroom-tiers', 'Mushroom tier list', 'Compare varieties by ease, harvest reliability, flavor, and what growers recommend.', '≋'],
   ['fundamentals', 'Understand mushrooms', 'Learn the life cycle and the terms growers use.', '◌'],
   ['environment', 'Set up your growing space', 'Get temperature, humidity, and airflow working together.', '◒'],
@@ -33,6 +36,7 @@ const routeData = {
   species: ['Species guide', 'Compare common culinary mushrooms before choosing a kit or an outdoor project.'],
   'mushroom-tiers': ['Mushroom tier list', 'Compare S–F rankings for home growing. Open any mushroom to see how it grows, what it tastes like, and what you can expect from a harvest.'],
   suppliers: ['Compare starter kits', 'Prices in USD are snapshots from vendor listings checked November 30, 2026. Check the listing for current stock and shipping at checkout.'],
+  purchase: ['Cultivation shopping list', 'Compare kits, cultures, media, substrate, equipment, and harvest supplies. Add what you need to estimate your cost.'],
   recipes: ['Cultivation recipes', 'Start with a published protocol for the species, spawn, and substrate you plan to use.'],
   lab: ['Cultivation Lab', 'Buy a gourmet culture once. Preserve it, prepare fresh media, and grow successive batches with a small home lab.'],
   troubleshoot: ['Troubleshooting', 'Check symptoms against your kit instructions and change one condition at a time.'],
@@ -69,7 +73,7 @@ function shopping() {
   return `<div class="two">
     <section class="panel"><h2>First-grow checklist</h2><div class="stack">${items.map((item, index) =>
       `<label class="inline"><input type="checkbox" data-shop="${index}" ${state.shopping[index] ? 'checked' : ''}> ${item}</label>`).join('')}</div></section>
-    <section class="panel"><h2>From delivery to harvest</h2><p><strong>Day 1</strong> Read the directions and activate the kit.</p><p><strong>Each day</strong> Check the fruiting opening, mist as directed, and look for pins.</p><p><strong>About weeks 1–3</strong> Check caps daily and harvest when mature.</p><p class="chips">${routeLink('suppliers')}${routeLink('environment')}${routeLink('harvest')}${routeLink('mushroom-tiers')}</p></section></div>`;
+    <section class="panel"><h2>From delivery to harvest</h2><p><strong>Day 1</strong> Read the directions and activate the kit.</p><p><strong>Each day</strong> Check the fruiting opening, mist as directed, and look for pins.</p><p><strong>About weeks 1–3</strong> Check caps daily and harvest when mature.</p><p class="chips">${routeLink('suppliers')}${routeLink('purchase')}${routeLink('environment')}${routeLink('harvest')}${routeLink('mushroom-tiers')}</p></section></div>`;
 }
 
 function renderContent(route) {
@@ -84,8 +88,9 @@ function renderContent(route) {
         `<article class="panel"><h2>${title}</h2><p><i>${scientific}</i></p><p>${description}</p></article>`).join('') + '</div>' +
         section('Species references', '<p>' + link('utah') + ' · ' + link('cornell') + '</p>');
     case 'mushroom-tiers': return mushroomTierPage();
+    case 'purchase': return purchasePage(state.purchaseQuantities);
     case 'suppliers':
-      return '<div class="grid">' + suppliers.map(([key, role, price, description]) =>
+      return '<p class="purchase-entry">' + routeLink('purchase') + '</p><div class="grid">' + suppliers.map(([key, role, price, description]) =>
         `<article class="panel"><p class="eyebrow">${role}</p><h2>${sources[key][0].split(' · ')[0]}</h2><p class="price">${price}</p><p>${description}</p><p>${link(key)}</p></article>`).join('') + '</div>';
     case 'grows': return renderGrows(state) + cards(route);
     case 'calendar': return renderCalendar(state);
@@ -94,7 +99,8 @@ function renderContent(route) {
     case 'finder': return finder();
     case 'resources':
       return '<ul class="stack panel">' + Object.keys(sources).map(key => '<li>' + link(key) + '</li>').join('') + '</ul>';
-    case 'lab': return labPage(link, routeLink);
+    case 'lab': return '<p class="purchase-entry">' + routeLink('purchase') + '</p>' + labPage(link, routeLink);
+    case 'equipment': return '<p class="purchase-entry">' + routeLink('purchase') + '</p>' + cards(route);
     case 'recipes':
       return `<div class="grid">
         <article class="panel"><h2>Hardwood-chip oyster bucket</h2><p>Start with a bucket, hardwood chips, and purchased spawn. Allow several weeks for colonization and fruiting.</p><p>${link('bucket')}</p></article>
@@ -124,6 +130,7 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
       (route === 'grows' ? '<p class="status" role="status"></p>' : '') + renderContent(route);
     if (message) view.querySelector('.status').textContent = message;
     view.querySelectorAll('[data-tool]').forEach(refreshTool);
+    if (route === 'purchase') refreshPurchasePage(view, state.purchaseQuantities);
   }
   document.title = isHome ? 'The Mushroom Lab | Home cultivation field guide' : routeData[route][0] + ' | The Mushroom Lab';
   if (batchId) {
@@ -150,10 +157,19 @@ function persist() {
 view.addEventListener('input', event => {
   if (event.target.form?.dataset.tool) refreshTool(event.target.form);
   if (event.target.form?.hasAttribute('data-tier-filters')) filterMushroomTiers(event.target.form);
+  if (event.target.form?.hasAttribute('data-purchase-filters') || event.target.hasAttribute('data-purchase-only')) {
+    refreshPurchasePage(view, state.purchaseQuantities);
+  }
 });
 
 view.addEventListener('change', event => {
   const { dataset, checked } = event.target;
+  if (dataset.purchaseSelect || dataset.purchaseQuantity) {
+    updatePurchaseQuantity(event.target, state.purchaseQuantities);
+    refreshPurchasePage(view, state.purchaseQuantities, { filter: Boolean(dataset.purchaseSelect) });
+    const notice = persist();
+    if (notice) view.querySelector('[data-purchase-total]').textContent += notice;
+  }
   if (dataset.read) {
     state.read[dataset.read] = checked;
     const progress = document.querySelector('#read-progress');

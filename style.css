@@ -182,3 +182,32 @@ progress{accent-color:var(--green);width:100%}
 .tier-profile .card-body .help{margin-bottom:0}
 @media(max-width:700px){.tier-picks,.tier-profiles{grid-template-columns:1fr}}
 @media(max-width:420px){.tier-facts{grid-template-columns:1fr}}
+
+.purchase-entry{margin-bottom:1rem}
+.purchase-guide h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+.purchase-method-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-block:1rem}
+.purchase-method-notes p{margin:0;padding:.8rem;background:var(--sage);border-radius:.35rem}
+.purchase-method-notes strong{display:block;margin-bottom:.2rem;color:var(--forest)}
+.purchase-filters{margin-block:1.3rem .85rem}
+.purchase-filters .fields{grid-template-columns:1.25fr 1fr 1fr}
+.purchase-list-bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;background:var(--forest);color:var(--white);padding:.6rem .85rem;border-radius:.35rem}
+.purchase-total{font-weight:750}
+.purchase-list-bar input{accent-color:var(--gold)}
+.purchase-count{margin-block:.55rem}
+.purchase-stage{margin-top:1.55rem}
+.purchase-stage>h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+.purchase-grid{gap:.7rem}
+.purchase-item{display:flex;flex-direction:column;gap:.55rem;padding:.9rem}
+.purchase-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:.55rem}
+.purchase-item-head h3{line-height:1.15;overflow-wrap:anywhere}
+.purchase-price{flex-shrink:0;max-width:44%;text-align:right}
+.purchase-price strong{display:block;color:var(--forest);font-size:1.15rem;white-space:nowrap}
+.purchase-price span,.purchase-links,.purchase-actions{font-size:.83rem}
+.purchase-item p{margin:0}
+.purchase-item .purchase-note{flex:1}
+.purchase-actions{display:flex;justify-content:space-between;align-items:center;min-height:2.2rem;gap:.3rem .6rem;padding-top:.4rem;border-top:1px solid var(--line)}
+.purchase-actions .inline,.purchase-quantity{font-weight:650}
+.purchase-quantity{display:flex;align-items:center;gap:.3rem}
+.purchase-quantity input{width:3.6rem;padding:.2rem .35rem}
+@media(max-width:800px){.purchase-filters .fields,.purchase-method-notes{grid-template-columns:1fr 1fr}.purchase-filters label:first-child{grid-column:1/-1}}
+@media(max-width:520px){.purchase-filters .fields,.purchase-method-notes{grid-template-columns:1fr}}
