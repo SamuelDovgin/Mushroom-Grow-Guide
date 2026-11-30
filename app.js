@@ -6,11 +6,12 @@ const state = initialState();
 const home = document.querySelector('#home');
 const view = document.querySelector('#view');
 const totalCards = modules.reduce((sum, [, , cards]) => sum + cards.length, 0);
+document.querySelector('.section-head a[href="#learn"]').textContent = `Browse all ${totalCards} cards`;
 const paths = [
   ['start', 'Start growing', 'Compare beginner kits and set up your first block.', '✿'],
   ['fundamentals', 'Understand mushrooms', 'Learn the life cycle and the terms growers use.', '◌'],
   ['environment', 'Set up your growing space', 'Get temperature, humidity, and airflow working together.', '◒'],
-  ['recipes', 'Make your own grow bags', 'Try a bucket or scale a substrate recipe.', '▥'],
+  ['recipes', 'Make your own grow bags', 'Try a bucket, Instant Pot methods, or scale a substrate recipe.', '▥'],
   ['troubleshoot', 'Troubleshoot a grow', 'Diagnose stalled fruiting and check for contamination.', '⌕'],
   ['equipment', 'Build a growing system', 'Choose equipment and stagger batches for repeat harvests.', '▤']
 ];
@@ -19,7 +20,7 @@ document.querySelector('#paths').innerHTML = paths.map(([route, title, descripti
 
 const routeData = {
   start: ['Start here', 'Buy one fully colonized kit, set it up, and learn from your first harvest.'],
-  learn: ['The learning guide', 'Explore 40 questions from buying a kit through planning repeat harvests.'],
+  learn: ['The learning guide', `Explore ${totalCards} questions from buying a kit through planning repeat harvests.`],
   fundamentals: ['Understand mushrooms', 'The life cycle, the growing material, and the terms you’ll see in every guide.'],
   environment: ['Set up your growing space', 'Know what to do when your kit arrives and what to watch for each day.'],
   harvest: ['Harvest and yield', 'Know when to pick, how to try a second flush, and how to measure your harvest.'],
