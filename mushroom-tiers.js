@@ -61,7 +61,7 @@ const mushrooms = {
       'A good next step if texture matters. The scaly caps also make it one of the more visually distinctive blocks.', ['ncat', 'tierSheets', 'tierSurvey']],
     ['Pioppino / black poplar', 'Cyclocybe aegerita · also Agrocybe aegerita', 'Indoor', 'Standard · Hardwood block or prepared kit',
       'Earthy and nutty with firm stems. Especially good in pasta and risotto.', 'Moderate. Established indoor crop, with yield depending on the block and fruiting conditions.',
-      'A strong cooking pick after an oyster kit, particularly if you can manage humidity while clusters form.', ['ncat', 'tierSheets', 'tierSurvey']],
+      'A strong cooking pick once your oyster buckets run steadily, particularly if you can manage humidity while clusters form.', ['ncat', 'tierSheets', 'tierSurvey']],
     ['Almond agaricus', 'Agaricus subrufescens · often sold as A. blazei', 'Outdoor', 'Established · Warm compost bed',
       'Distinct almond aroma with a mild, savory base.', 'Seasonal and variable. Can be productive in suitable warm beds with adequate moisture.',
       'An interesting second outdoor project with a different flavor and substrate from wine cap. Choose it for a warm season.', ['tierAlmond', 'tierOutdoor']],

@@ -233,10 +233,10 @@ export const suppliers = [
 ];
 
 export const species = [
-  ['Grey or pearl oyster', 'Pleurotus ostreatus', 'A good first kit. Check the exact strain’s fruiting range.'],
-  ['Blue oyster', 'Pleurotus ostreatus', 'A common countertop option. Look for a kit rated for your room temperature.'],
-  ['Pink oyster', 'Pleurotus djamor', 'A warm-room option. Check the product’s temperature range before ordering.'],
-  ['Lion’s mane', 'Hericium erinaceus', 'Try after an oyster kit. Look for clusters with developing teeth.'],
+  ['Grey or pearl oyster', 'Pleurotus ostreatus', 'Grows like blue oyster in the drilled bucket. Check the exact strain’s fruiting range.'],
+  ['Blue oyster', 'Pleurotus ostreatus', 'The plan’s strain: banks in the fridge and fruits from the bucket’s holes in a cool room.'],
+  ['Pink oyster', 'Pleurotus djamor', 'A warm-room option, but its cultures can’t be kept in the fridge vault.'],
+  ['Lion’s mane', 'Hericium erinaceus', 'Needs sterilized, supplemented blocks rather than the bucket. Look for clusters with developing teeth.'],
   ['Shiitake', 'Lentinula edodes', 'Available in indoor kits and as a longer outdoor hardwood-log project.'],
   ['Wine cap', 'Stropharia rugosoannulata', 'An outdoor wood-chip bed project with seasonal fruiting.']
 ];
