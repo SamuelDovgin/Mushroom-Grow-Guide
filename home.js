@@ -1,20 +1,44 @@
-// The home page: where you are on the route, what is next, your numbers, and the way in.
-import { R } from './route.js';
+// The home page: topic cards to learn from and explore in any order, plus where you are on the
+// route and what your records say.
+import { R, fixStages } from './route.js';
 import { stages, currentStage, harvestTotals } from './calc.js';
-import { localDate, displayDate, grams } from './journal.js';
+import { displayDate, grams } from './journal.js';
 import { homeTasks, taskText } from './today.js';
 import { backupNotice } from './records.js';
 import { nextBankCheck } from './bank-log.js';
 import { orderTotal, money } from './cart.js';
 import { link } from './tools.js';
+import { icons } from './plan-art.js';
+import { modules } from './content.js';
+import { cardIds } from './pages.js';
 
 const stageNext = {
-  order: ['Place the first order', '#plan/order', `One order covers the bench, the vault and the first bucket: ${money(orderTotal(['now']).cents)} before shipping. Then enter the day the syringe arrives and the run sheet dates everything.`],
-  bench: ['Set up the bench', '#plan/bench', 'Build the still-air box, run the Instant Pot once, and let the controls sit before syringe day.'],
-  bank: ['Bank the strain', '#plan/bank', 'Clean the culture up on a fresh plate, then cut the vault in one sitting while the culture is young.'],
-  grain: ['Grow the first grain bag', '#plan/grain', `Keep the grain bag at ${R.grain.colonizeF} °F until it is fully white, then pack the bucket.`],
-  bucket: ['Fruit, pick and keep it rolling', '#plan/harvest', 'Mist under the bag, pick as the caps flatten, and start the next grain bag from Jar B.']
+  order: ['Place the first order', '#plan/order'],
+  bench: ['Set up the bench', '#plan/bench'],
+  bank: ['Bank the strain', '#plan/bank'],
+  grain: ['Grow the first grain bag', '#plan/grain'],
+  bucket: ['Fruit, pick and keep it rolling', '#plan/harvest']
 };
+
+// [icon, title, what it is, main link, [label, href] links]
+const topics = () => [
+  ['mushrooms', 'Learn the basics', `${cardIds.length} short cards, from how mushrooms grow to why cultures wear out. Open any card, mark it read, come back later.`, ['#learn', 'All learning cards'],
+    modules.map(([id, title]) => [title, `#learn/${id}`])],
+  ['syringe', 'The plan', 'Your route from one syringe to rolling buckets, as cards you can open in any order.', ['#plan', 'Open the plan'],
+    [['Eight rules before you start', '#plan/rules'], ['The first order', '#plan/order'], ['Syringe day', '#plan/syringe'], ['Fill the vault', '#plan/bank'], ['Fruit and pick', '#plan/harvest']]],
+  ['box', 'Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth and water vials, each explained.', ['#starter-lab', 'Bench and methods'],
+    [['Build a still-air box', '#starter-lab/box'], ['The Instant Pot cycle', '#starter-lab/pot'], ['Jar lids', '#starter-lab/lids'], ['Make agar plates', '#starter-lab/agar'], ['Where agar is needed', '#starter-lab/agar-plan']]],
+  ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
+    [['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
+  ['bucket', 'Grow and harvest', 'Why a drilled bucket, how to pack and fruit it, and what to do with the mushrooms.', ['#grow-methods', 'Why this route'],
+    [['Every method compared', '#grow-methods/compare'], ['Pack the bucket', '#plan/bucket'], ['After the harvest', '#after-harvest'], ['Size a bucket', '#calculators/bucket']]],
+  ['plate', 'Fix a problem', 'What you see, the likely cause, what to do, and whether to keep it or throw it out.', ['#fix', 'Fix a problem'],
+    fixStages.map(([id, title]) => [title, `#fix/${id}`])],
+  ['jar', 'Your records', 'Dated tasks, every batch traced to its culture, the bank log, trials and a backup file.', ['#records', 'Records'],
+    [['Today’s tasks', '#today'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Save a backup file', '#records/backup']]],
+  ['grain', 'Species and more', '41 mushrooms compared, a second culture for summer, kits, and every source behind the guide.', ['#mushroom-tiers', 'Choose a species'],
+    [['A second culture', '#mushroom-tiers/summer'], ['Ready-to-fruit kits', '#kits'], ['Bench cards to print', '#cards'], ['Sources and evidence', '#resources'], ['Decision log', '#decision-log']]]
+];
 
 function numbers(state) {
   const buckets = state.grows.filter(grow => grow.method === 'Oyster bucket');
@@ -35,54 +59,59 @@ function numbers(state) {
   ];
 }
 
+function topicCard([icon, title, text, [href, label], links]) {
+  return `<article class="topic-card">
+    <div class="topic-head">${icons[icon]}<h3><a href="${href}">${title}</a></h3></div>
+    <p>${text}</p>
+    <ul class="topic-links">${links.map(([name, to]) => `<li><a href="${to}">${name}</a></li>`).join('')}</ul>
+    <a class="topic-more" href="${href}">${label}</a>
+  </article>`;
+}
+
 export function homePage(state) {
   const stage = currentStage(state.plan);
   const index = stages.findIndex(([id]) => id === stage);
-  const [nextTitle, nextHref, nextText] = stageNext[stage];
+  const [nextTitle, nextHref] = stageNext[stage];
   const tasks = homeTasks(state);
   const backup = backupNotice(state);
-  const first = state.plan.arrival ? null : 'order';
+  const read = cardIds.filter(id => state.read[id]).length;
   return `<section class="home-now" aria-labelledby="now-title">
     <div class="shell home-now-inner">
       <div class="home-now-copy">
-        <p class="eyebrow">${R.strain.name.toUpperCase()} · ONE CULTURE, KEPT FOR YEARS</p>
-        <h1 id="now-title" tabindex="-1">Next: ${nextTitle.toLowerCase()}</h1>
-        <ol class="route-strip" aria-label="Where you are on the route">${stages.map(([id, label], i) => `<li class="${i < index ? 'is-done' : i === index ? 'is-now' : ''}"${i === index ? ' aria-current="step"' : ''}><span>${i + 1}</span>${label}</li>`).join('')}</ol>
-        <p class="lede">${nextText}</p>
+        <p class="eyebrow">THE MUSHROOM LAB · ${R.strain.name.toUpperCase()}</p>
+        <h1 id="now-title" tabindex="-1">Grow oysters from one culture, for years.</h1>
+        <p class="lede">Short cards to learn from, a plan to follow when you’re ready, and records that keep your culture going. Start anywhere.</p>
+        <div class="actions"><a class="button light" href="#learn">Browse the learning cards</a><a class="button ghost" href="#plan">Open the plan</a></div>
         <dl class="home-facts"><div><dt>First order</dt><dd>${money(orderTotal(['now']).cents)}</dd></div><div><dt>First harvest</dt><dd>About ${R.timing.harvestFromArrival} after the syringe arrives</dd></div><div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show</dd></div></dl>
-        <div class="actions"><a class="button light" href="${nextHref}">Open this step in the plan</a><a class="button ghost" href="${first ? '#today' : '#today'}">${first ? 'Start the clock' : 'Today’s tasks'}</a></div>
       </div>
       <figure class="home-photo"><img src="./assets/oyster.jpg" alt="Overlapping fan-shaped oyster mushroom caps"><figcaption><i>Pleurotus ostreatus</i> · ${link('photo')}</figcaption></figure>
     </div>
   </section>
   <div class="shell home-body">
-    <section class="home-block" aria-labelledby="week-title">
-      <div class="section-head"><div><p class="eyebrow">THIS WEEK</p><h2 id="week-title">The next three tasks</h2></div><a class="text-link" href="#today">Full run sheet</a></div>
-      ${tasks ? `<ul class="home-tasks">${tasks}</ul>` : `<p class="home-empty">Enter the day the syringe arrives on the <a href="#today">Today</a> page. Every task through the first harvest gets a date, and recording a real date moves everything after it.</p>`}
+    <section class="home-block" aria-labelledby="explore-title">
+      <div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2 id="explore-title">Pick a topic</h2></div><a class="text-link" href="#learn">${read} of ${cardIds.length} learning cards read</a></div>
+      <div class="topic-grid sg-tokens">${topics().map(topicCard).join('')}</div>
     </section>
-    <section class="home-block" aria-labelledby="numbers-title">
-      <div class="section-head"><div><p class="eyebrow">YOUR NUMBERS</p><h2 id="numbers-title">From your records</h2></div><a class="text-link" href="#records">Records</a></div>
-      <dl class="metrics home-numbers">${numbers(state).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-      ${backup ? `<p class="callout warn">${backup} <a href="#records/backup">Save a backup file</a></p>` : ''}
+    <section class="home-block home-cards" aria-label="Where you are and your numbers">
+      <article class="topic-card home-where">
+        <p class="eyebrow">WHERE YOU ARE</p>
+        <h3>Next: ${nextTitle.toLowerCase()}</h3>
+        <ol class="route-strip" aria-label="Where you are on the route">${stages.map(([id, label], i) => `<li class="${i < index ? 'is-done' : i === index ? 'is-now' : ''}"${i === index ? ' aria-current="step"' : ''}><span>${i + 1}</span>${label}</li>`).join('')}</ol>
+        ${tasks ? `<ul class="home-tasks">${tasks}</ul>` : `<p class="help">Enter the day the syringe arrives on the <a href="#today">Today</a> page and every task gets a date.</p>`}
+        <p class="home-where-links"><a href="${nextHref}">This step in the plan</a> · <a href="#today">Full run sheet</a></p>
+      </article>
+      <article class="topic-card home-numbers-card">
+        <p class="eyebrow">YOUR NUMBERS</p>
+        <h3>From your records</h3>
+        <dl class="metrics home-numbers">${numbers(state).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+        ${backup ? `<p class="callout warn">${backup} <a href="#records/backup">Save a backup file</a></p>` : ''}
+      </article>
     </section>
-    <section class="home-block" aria-labelledby="decided-title">
+    <section class="home-block home-decided" aria-labelledby="decided-title">
       <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your two decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
       <ul class="home-decisions">
         <li><strong>Strain:</strong> ${R.strain.name} (${R.strain.code}) from ${R.strain.seller}, bought once as a liquid culture syringe. <a href="#grow-methods/strain">Why</a></li>
         <li><strong>Fruiting:</strong> a drilled ${R.bucket.gallons}-gallon bucket of plain hardwood pellets under a loose clear bag. <a href="#grow-methods/fruiting">Why</a></li>
-      </ul>
-    </section>
-    <section class="home-fix" aria-labelledby="fix-title">
-      <div><h2 id="fix-title">Something looks wrong?</h2><p>Green on a plate, cloudy broth, a stalled grain bag, no pins: what you see, the likely cause and what to do.</p></div>
-      <a class="button" href="#fix">Fix a problem</a>
-    </section>
-    <section class="home-block" aria-labelledby="reference-title">
-      <div class="section-head"><div><p class="eyebrow">REFERENCE</p><h2 id="reference-title">When you want to know why</h2></div><a class="text-link" href="#reference">All reference pages</a></div>
-      <ul class="home-reference">
-        <li><a href="#grow-methods"><strong>Why this route</strong><span>Kits, bags, buckets and tubs compared with the research.</span></a></li>
-        <li><a href="#starter-lab"><strong>Bench and methods</strong><span>The box, the pot cycle, agar, broth and vials in detail.</span></a></li>
-        <li><a href="#mushroom-tiers"><strong>Choose a species</strong><span>41 mushrooms compared, and a second culture for summer.</span></a></li>
-        <li><a href="#resources"><strong>Sources and evidence</strong><span>Every source, grouped by step and kind.</span></a></li>
       </ul>
     </section>
   </div>`;

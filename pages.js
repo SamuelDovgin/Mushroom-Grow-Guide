@@ -39,11 +39,17 @@ function learnCard(state, id, [question, answer, details, refs, extra], index) {
   </details>`;
 }
 
+// Deeper pages a learner moves on to from the cards.
+const deeper = [['grow-methods', 'Why a bucket, a syringe and a bank'], ['starter-lab', 'The box, the pot, agar, broth and vials'], ['culture-bank', 'Every way to keep a strain for years'],
+  ['mushroom-tiers', '41 mushrooms and a second culture'], ['after-harvest', 'Picking, storing, drying and cooking'], ['fix', 'What went wrong and what to do']];
+
 function learnPage(state) {
   const total = cardIds.length, done = readCount(state);
   return `<div class="panel learn-progress"><p id="read-count">${done} of ${total} cards marked read</p>
       <progress id="read-progress" aria-label="Learning progress" value="${done}" max="${total}"></progress>
-      <nav class="chips" aria-label="Learning topics">${modules.map(([id, title]) => `<a class="chip" href="#learn/${id}">${title}</a>`).join('')}</nav></div>` +
+      <nav class="chips" aria-label="Learning topics">${modules.map(([id, title]) => `<a class="chip" href="#learn/${id}">${title}</a>`).join('')}</nav>
+      <p class="plan-toggle">Open any card, or <button class="small-button" type="button" data-cards="open">open all</button> <button class="small-button" type="button" data-cards="close">close all</button></p></div>` +
+    `<section class="block learn-deeper" aria-labelledby="deeper-title"><h2 id="deeper-title">Go deeper</h2><ul class="hub-grid">${deeper.map(([route, text]) => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${text}</span></a></li>`).join('')}</ul></section>` +
     modules.map(([id, title, entries]) => `<section class="block" id="module-${id}"><h2>${title}</h2><div class="lab-card-grid">${entries.map((entry, index) => learnCard(state, id, entry, index)).join('')}</div></section>`).join('');
 }
 

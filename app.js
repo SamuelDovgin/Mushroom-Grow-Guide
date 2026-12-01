@@ -101,7 +101,7 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
   currentTocLink = null;
   if (!isHome) {
     const [title, intro, , checked] = routeData[route];
-    const groupHome = { Plan: 'plan', Fix: 'fix', Records: 'records', Reference: 'reference' }[group];
+    const groupHome = { Learn: 'learn', Plan: 'plan', Fix: 'fix', Records: 'records', Reference: 'reference' }[group];
     view.innerHTML = `<header class="page-head"><p class="crumbs"><a href="#home">Home</a>${group && groupHome !== route ? `<span aria-hidden="true">/</span><a href="#${groupHome}">${group}</a>` : ''}</p><h1 tabindex="-1">${title}</h1><p class="page-intro">${intro}</p>${checked ? `<p class="checked-line">Last checked against the plan ${displayDate(checked)} · <a href="#decision-log">Decision log</a></p>` : ''}</header>` +
       '<p class="status" role="status" data-page-status></p>' + renderPage(route, state);
     if (message) view.querySelector('[data-page-status]').textContent = message;
@@ -294,6 +294,12 @@ view.addEventListener('click', event => {
   const itemsButton = event.target.closest('[data-add-items]');
   if (itemsButton) {
     addItemsFrom(itemsButton);
+    return;
+  }
+  const cardsToggle = event.target.closest('[data-cards]');
+  if (cardsToggle) {
+    const open = cardsToggle.dataset.cards === 'open';
+    view.querySelectorAll('details.plan-card, details.learn-card').forEach(card => { card.open = open; });
     return;
   }
   const action = event.target.closest('[data-plan-done], [data-plan-undo], [data-loop-done], [data-trial-start], [data-trial-finish], [data-trial-reopen], [data-trial-delete], [data-backup-save], [data-print-card]');

@@ -25,14 +25,15 @@ export const routeData = {
 
 export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] ?? route;
 
-// Home plus four destinations. Every page is in one group, so it is two taps from home.
+// Home plus five destinations. Every page is in one group, so it is two taps from home.
 export const siteMap = [
+  ['Learn', ['learn', 'grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest']],
   ['Plan', ['plan', 'cards', 'today']],
   ['Fix', ['fix']],
   ['Records', ['records', 'today', 'grows', 'bank-log', 'purchase', 'trials', 'calculators']],
-  ['Reference', ['reference', 'grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'learn', 'kits', 'resources', 'decision-log']]
+  ['Reference', ['reference', 'kits', 'resources', 'decision-log']]
 ];
-export const primaryNav = [['plan', 'Plan'], ['fix', 'Fix'], ['records', 'Records'], ['reference', 'Reference']];
+export const primaryNav = [['learn', 'Learn'], ['plan', 'Plan'], ['fix', 'Fix'], ['records', 'Records'], ['reference', 'Reference']];
 // A page listed in two menu groups belongs to this one for breadcrumbs and the header highlight.
 const homeGroup = { today: 'Records' };
 export const groupOf = route => homeGroup[route] ?? siteMap.find(([, routes]) => routes.includes(route))?.[0] ?? '';

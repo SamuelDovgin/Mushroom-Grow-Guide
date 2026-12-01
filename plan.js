@@ -211,12 +211,13 @@ function fixList(stepId) {
 
 function stepHtml(step, n, tested) {
   const ruleChips = (step.rules ?? []).map(id => `<a class="rule-chip" href="#plan/rules">${ruleById[id][1]}</a>`).join('');
-  return `<li class="sg-step plan-step" id="plan-${step.id}">
-    <div class="sg-step-side"><span class="sg-num">${n}</span>${icons[step.icon]}</div>
-    <div class="sg-step-body">
-      <p class="sg-when">${step.when}</p>
-      <h3>${step.title}</h3>
-      <p class="sg-what">${step.what}</p>
+  return `<details class="lab-card plan-card" id="plan-${step.id}">
+    <summary>
+      <span class="plan-card-top"><span class="sg-num">${n}</span><span class="plan-when">${step.when}</span>${pill(step.ev[0])}</span>
+      <span class="plan-card-title">${icons[step.icon]}<span><span class="lab-card-heading">${step.title}</span><span class="lab-answer">${step.what}</span></span></span>
+      <span class="lab-open" aria-hidden="true">Show the steps</span>
+    </summary>
+    <div class="lab-detail plan-card-body">
       <ul class="sg-todo">${step.todo().map(item => `<li>${item}</li>`).join('')}</ul>
       ${ruleChips ? `<p class="plan-rules-inline" aria-label="Rules for this step">${ruleChips}</p>` : ''}
       <dl class="plan-check"><div><dt>Done looks like</dt><dd>${step.done}</dd></div><div><dt>If not</dt><dd><a href="${step.ifNot[0]}">${step.ifNot[1]}</a></dd></div></dl>
@@ -230,7 +231,7 @@ function stepHtml(step, n, tested) {
       <p class="plan-links">${step.card ? `<a class="chip" href="#cards/${step.card}">Bench card</a>` : ''}${step.more ? `<a class="chip" href="${step.more[0]}">${step.more[1]}</a>` : ''}<a class="chip" href="#today">Run sheet</a></p>
       ${evidence(step, tested[step.id])}
     </div>
-  </li>`;
+  </details>`;
 }
 
 const parts = [
@@ -259,6 +260,7 @@ export function planPage(state = { trials: [] }) {
         <div><dt>Each later bucket</dt><dd>${money(price('sterile-grain') + price('hardwood') * R.bucket.pelletsLb / pelletBagLb)}</dd></div>
       </dl>
       <nav class="sg-jump" aria-label="Plan sections"><a href="#plan/rules">Rules</a><a href="#plan/picture">Big picture</a><a href="#plan/order">Order</a><a href="#plan/bench">Bench</a><a href="#plan/bank">Vault</a><a href="#plan/working">Working line</a><a href="#plan/grain">Grow</a><a href="#plan/year">Years</a></nav>
+      <p class="plan-toggle">Each step is a card. Open the ones you want, or <button class="small-button" type="button" data-cards="open">open all</button> <button class="small-button" type="button" data-cards="close">close all</button></p>
     </div>
   </section>
 
@@ -295,7 +297,7 @@ export function planPage(state = { trials: [] }) {
   ${parts.map(([id, title, intro, ids]) => `<section class="sg-section" id="plan-${id}">
     <h2>${title}</h2>
     <p class="sg-intro">${intro}</p>
-    <ol class="sg-steps">${ids.map(stepId => stepHtml(byId[stepId], ++n, tested)).join('')}</ol>
+    <div class="plan-card-grid">${ids.map(stepId => stepHtml(byId[stepId], ++n, tested)).join('')}</div>
   </section>`).join('')}
 
   <section class="sg-section" id="plan-records">
