@@ -4242,6 +4242,196 @@ Limits: A single case from a commercial indoor farm. It does not measure spore l
 Local preservation: URL only.
 Status/recheck: Read 2026-12-01.
 
+[S97] Effect on viability and yield on Pleurotus pulmonarius and Ganoderma lucidum after 3 years of cryopreservation without cryoprotectants — 10.1016/j.cryobiol.2025.105204
+URL: https://doi.org/10.1016/j.cryobiol.2025.105204
+Accessed: 2026-12-01
+Class: Research article
+Used in: bank
+Review: Appraised source
+Key record / finding: Pleurotus pulmonarius and Ganoderma lucidum were stored for three years at −80 °C on sorghum grain, with no cryoprotectant and no thawing bath. All cultures regrew within 24 hours, and biological efficiency matched the same strains kept by subculture on agar at 5 °C.
+Limits: Appraised from the abstract. It needs a −80 °C freezer, so it does not cover a home freezer near −18 °C, and the comparison is with agar subculture rather than sterile water vials. One oyster species; one of the few storage studies that fruited the cultures afterwards.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S98] Transcriptional analysis provides molecular insights into degeneration of the edible fungus Flammulina filiformis — 10.1093/jambio/lxaf039
+URL: https://doi.org/10.1093/jambio/lxaf039
+Accessed: 2026-12-01
+Class: Research article
+Used in: bank, genetics
+Review: Appraised source
+Key record / finding: A cultivated enoki strain and a line derived from it by repeated subculture grew alike as mycelium, but the subcultured line fruited poorly. The two differed in 632 expressed genes, concentrated in oxidoreductase and peroxisome functions, and a stress-tolerance assay flagged the degenerated line before its mycelial growth changed.
+Limits: Appraised from the abstract. Enoki (Flammulina filiformis), not oyster, and one pair of lines. It supports judging a culture by its harvest rather than its plate growth; it does not say how many home transfers it takes to lose yield.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S99] Blue-Light Exposure Enhances Productivity, Total Phenolic Content, and Sensory Attributes in Edible Mushrooms: A Multispecies Study — 10.1007/s11130-026-01555-4
+URL: https://doi.org/10.1007/s11130-026-01555-4
+Accessed: 2026-12-01
+Class: Research article
+Used in: fruiting, species
+Review: Appraised source
+Key record / finding: Five species on oak sawdust were incubated under blue light or in darkness. Blue light raised biological efficiency by a species-dependent margin, about 122% for P. ostreatus and 428% for P. djamor, and darkness gave elongated stems, pale caps and poorly formed fruit bodies, most of all in P. djamor.
+Limits: Appraised from the abstract. Blue light is compared with darkness, not with a window or ordinary room light, and the intensity and hours need the full text. It supports giving a fruiting bucket light; it does not show that an LED beats indirect daylight.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S100] Native Bacteria Associated with Mushroom Cultivation Promote Mushroom Growth Through Multiple Mechanisms — 10.3390/microorganisms14061181
+URL: https://doi.org/10.3390/microorganisms14061181
+Accessed: 2026-12-01
+Class: Research article
+Used in: substrate, contamination
+Review: Appraised source
+Key record / finding: Four bacteria isolated from commercial P. ostreatus bags, Brevibacterium epidermidis, Acinetobacter soli and two Pseudomonas species, each raised fresh yield in co-inoculated bags, and one cut full colonization from about 30 to 14 days. Their exopolysaccharides, secreted proteins and volatile compounds promoted mycelial growth.
+Limits: Appraised from the abstract. Strains isolated and applied in a laboratory and commercial-bag system; none is sold for home use, and adding bacteria to a home bucket is untested and could as easily invite spoilage.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S101] Combined Effect of Spent Mushroom Substrate and Agro-Industrial Residues on Pleurotus columbinus Production and Intra-Cellular Polysaccharide Synthesis — 10.3390/biotech14020034
+URL: https://doi.org/10.3390/biotech14020034
+Accessed: 2026-12-01
+Class: Research article
+Used in: substrate
+Review: Appraised source
+Key record / finding: P. columbinus, a blue oyster, grew on blends of spent mushroom substrate with spent coffee grounds, faba bean residue, pistachio shells or wheat straw across a wide C/N range. Spent substrate mixed with coffee grounds or straw gave the highest biological efficiency, 59.3–87.1%, with or without bran or soy flour.
+Limits: Appraised from the abstract. Laboratory-scale recipes using spent substrate from other production; how the blends were treated and contained is not in the abstract. It makes reusing a spent bucket worth a small trial, not a recipe.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S102] Bioactive metabolites in Hypsizygus marmoreus spent substrate enhanced Pleurotus ostreatus growth — 10.1016/j.biortech.2025.133648
+URL: https://doi.org/10.1016/j.biortech.2025.133648
+Accessed: 2026-12-01
+Class: Research article
+Used in: substrate
+Review: Appraised source
+Key record / finding: Adding 10–30% spent substrate from beech mushroom (Hypsizygus marmoreus) to P. ostreatus substrate brought harvest forward by 2–6 days and improved fruiting and productivity. Water-soluble and volatile compounds from the spent substrate drove the effect, and five of them, including fulvic acid, valine and isoleucine, raised productivity on their own.
+Limits: Appraised from the abstract. Spent substrate from a different species and an industrial system; a home bucket’s own spent pellets have not been tested. A proof of concept, not a dose.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S103] Pleurotus ostreatus mek1 is essential for meiosis and basidiospore production — 10.1016/j.funbio.2025.101562
+URL: https://doi.org/10.1016/j.funbio.2025.101562
+Accessed: 2026-12-01
+Class: Research article
+Used in: genetics, fruiting
+Review: Appraised source
+Key record / finding: Disrupting the meiosis gene mek1 with CRISPR/Cas9 in a dikaryotic P. ostreatus strain stopped basidiospore production, with meiosis halting at telophase I. The edited strain’s fruit bodies also lost their normal orientation and upward growth.
+Limits: Appraised from the abstract. A gene-edited laboratory strain, not a variety on sale. It matters to the spore caution only if a sporeless strain reaches home growers, and the changed fruiting habit would matter in a bucket too.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S104] On site discrimination between two closely related commercial strains of oyster mushroom using a loop-mediated isothermal amplification (LAMP) test — 10.1007/s11033-025-11156-0
+URL: https://doi.org/10.1007/s11033-025-11156-0
+Accessed: 2026-12-01
+Class: Research article
+Used in: genetics
+Review: Appraised source
+Key record / finding: Field LAMP tests identify two closely related sporeless commercial oyster strains, SPOPPO and ALLERPO, within 30 minutes. A reaction on the msh4 gene separates them from spore-producing strains, because both carry a large insertion that inactivates the gene.
+Limits: Appraised from the abstract. A strain-identity tool for two protected commercial varieties; it does not test fruiting, and neither strain appears among the guide’s home-grower sellers. It shows sporeless oyster strains are already in commercial use.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S105] A Cell Wall-Associated Extracellular Catalase, PoCAT2, Confers Thermotolerance in Pleurotus ostreatus — 10.1021/acs.jafc.6c09191
+URL: https://doi.org/10.1021/acs.jafc.6c09191
+Accessed: 2026-12-01
+Class: Research article
+Used in: genetics, fruiting
+Review: Appraised source
+Key record / finding: PoCAT2, a catalase held in the P. ostreatus cell wall, rose under heat stress and hydrogen peroxide. Strains overexpressing it scavenged more peroxide, grew better at optimal and raised temperatures, fruited sooner and yielded more.
+Limits: Appraised from the abstract. An engineered laboratory strain; it marks a target for breeding heat-tolerant oysters, not something a home grower can apply. Relevant to summer temperatures only once such a strain is sold.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S106] UV-Induced Nutritional Transformation of Mushrooms: From Molecular Shifts to Health Outcomes — 10.1016/j.foodres.2025.118235
+URL: https://doi.org/10.1016/j.foodres.2025.118235
+Accessed: 2026-12-01
+Class: Review
+Used in: food
+Review: Appraised source
+Key record / finding: A review with a weighted meta-analysis of ultraviolet treatment of harvested mushrooms. UV-B converts ergosterol to vitamin D2 with species- and shape-specific optima; moderate doses raise vitamin D2 while heavy doses plateau or degrade nutrients, and trials show UV-treated mushrooms raise blood 25(OH)D2.
+Limits: Appraised from the abstract. The modeled optimum is for sliced button mushrooms under UV-B lamps; doses for oysters, sunlight or a home lamp are not set here. It supports a modest after-harvest note, not a dose.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S107] Does Consuming Fresh Ultraviolet Light-Exposed Mushrooms Offset the Seasonal Decline in Serum Total 25OHD in Adults Classified as Overweight and Class I Obese? Results from a Randomized Controlled Trial — 10.3390/foods15091572
+URL: https://doi.org/10.3390/foods15091572
+Accessed: 2026-12-01
+Class: Randomized controlled trial
+Used in: food
+Review: Appraised source
+Key record / finding: In a six-week randomized trial over late fall and winter, 41 adults ate 84 g of UV-exposed button mushrooms twice a day, made to hold 400 IU of vitamin D2 per serving, or a breadcrumb control. Blood 25(OH)D2 rose, but total 25(OH)D fell as much as in the control group, and only 67% of the mushroom samples contained vitamin D2.
+Limits: Appraised from the abstract. Commercially UV-treated button mushrooms in adults classed as overweight, not home-treated oysters. It tempers the claim: UV mushrooms add D2 but did not prevent the winter fall in total vitamin D.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[S108] Mycoponics: Controlled Bioproduction Utilizing Biophysical, Solid-State, Liquid Nutrient Delivery — 10.1002/biot.70184
+URL: https://doi.org/10.1002/biot.70184
+Accessed: 2026-12-01
+Class: Research article
+Used in: liquid, substrate
+Review: Appraised source
+Key record / finding: Mycoponics grows mycelium on porous ceramic tubes fed with liquid nutrient medium; pores under 300 nm act as a filter that keeps microbes out. Blue oyster mushrooms formed two weeks after inoculation from liquid culture, with no grain spawn or bulk substrate, and activated carbon in the tubes cut colonization by 9 days and raised biomass 170%.
+Limits: Appraised from the abstract. A laboratory system with custom ceramics and a defined medium; yield per run and contamination over repeated runs are not in the abstract. A far-horizon method, not a home route.
+Local preservation: URL only.
+Status/recheck: Abstract read 2026-12-01 through PubMed E-utilities; full text not captured.
+
+[PMC13302646] Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods — 10.3390/jof12060432
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13302646/
+Accessed: 2026-12-01
+Class: Research article
+Used in: contamination, substrate
+Review: Appraised source
+Key record / finding: Twenty P. ostreatus strains were screened and the best, PXF9, grown on coffee parchment and Cenchrus fungigraminus grass in Papua New Guinea. Full sterilization with aseptic inoculation gave the highest biological efficiency, 83%, and the fastest colonization, 21 days; short or no sterilization with open inoculation yielded less but still returned a profit per 24 bags.
+Limits: Appraised from the abstract; the archived JATS file holds the full text. Tropical residues, a selected strain and smallholder bags, not hardwood pellets in a bucket. It shows that low-tech treatment trades yield for cost; it does not test boiling water over pellets.
+Local preservation: source_docs/PMC13302646.xml.gz | xml.gz | 34810 bytes | https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13302646 | SHA-256 0f25b1119b5b76942bfe220182d8259e1214ea519de20b5e1937b1b6e50f7f9a | 2026-12-01
+Status/recheck: Capture verified. Appraised from the abstract on 2026-12-01 in the frontier pass; the queue entry above is kept.
+
+[PMC13301140] Effects of Dynamic Light Regimes on Yield and Quality Properties of Pleurotus pulmonarius Cultivar ‘Jinxiu’ — 10.3390/jof12060426
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13301140/
+Accessed: 2026-12-01
+Class: Research article
+Used in: substrate, fruiting
+Review: Appraised source
+Key record / finding: At one commercial facility, white light for 0–12 hours followed by blue light for 6 hours or until harvest changed cap color, texture, nutrients and yield in P. pulmonarius ‘Jinxiu’. Continuous blue darkened the caps, and after a white-light start the shorter blue period gave more yield; 8 hours of white then continuous blue scored best overall and second for yield.
+Limits: Appraised from the abstract; the archived JATS file holds the full text. One cultivar at one site, as the authors stress, under industrial lighting. A home light trial can test whether light timing matters for blue oyster at all.
+Local preservation: source_docs/PMC13301140.xml.gz | xml.gz | 27978 bytes | https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13301140 | SHA-256 efe79fa65a36cad70a966d0707e6fcf01dbbd6c4c896a64d7ffd432b60e94be6 | 2026-12-01
+Status/recheck: Capture verified. Appraised from the abstract on 2026-12-01 in the frontier pass; the queue entry above is kept.
+
+[PMC13462021] Interactions of Trichoderma spp. (green mold) and cultivated mushrooms: enzymatic competition, nutritional preferences, environmental factors, and control approaches — 10.1007/s13205-026-05013-5
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13462021/
+Accessed: 2026-12-01
+Class: Review
+Used in: contamination
+Review: Appraised source
+Key record / finding: A review of Trichoderma green mold in mushroom growing. Trichoderma favors nitrogen-rich substrate with a C/N ratio of about 15–25:1, warmer conditions and cellulose, while mushrooms need a C/N of about 30–90:1 and lignin-degrading enzymes. The control measures it lists are lignin-rich substrate at a suitable C/N, temperature control, ventilation, sanitation and clean spawn.
+Limits: Appraised from the abstract. A narrative review without new trials. Its measures fit plain hardwood pellets and a 65–75 °F colonizing range but have not been tested in a home bucket.
+Local preservation: URL only.
+Status/recheck: Appraised from the abstract on 2026-12-01 in the frontier pass; the queue entry above is kept.
+
+[PMC13364761] Preventive application of Delftia acidovorans suppresses Pseudomonas tolaasii-induced brown blotch in Pleurotus ostreatus — 10.3389/fmicb.2026.1881575
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13364761/
+Accessed: 2026-12-01
+Class: Research article
+Used in: contamination
+Review: Appraised source
+Key record / finding: Delftia acidovorans strain 24b, isolated from mildly diseased oyster fruit bodies, inhibited Pseudomonas tolaasii in culture and reduced brown blotch in bag cultivation, working far better applied before infection than after. Its genome carries siderophore clusters and no known virulence genes.
+Limits: Appraised from the abstract; the archived JATS file holds the full text. A biocontrol candidate in bag trials, not a product. Brown blotch is a fruiting-stage bacterial problem that a home grower manages with airflow and drier caps.
+Local preservation: source_docs/PMC13364761.xml.gz | xml.gz | 39057 bytes | https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13364761 | SHA-256 d4ee698afacda1ae77b161e33be943982dabdb78bfb3f319a3f674216a0e3c5c | 2026-12-01
+Status/recheck: Capture verified. Appraised from the abstract on 2026-12-01 in the frontier pass; the queue entry above is kept.
+
+[FRONTIER-2026-12-01] Route-shaped frontier scan, publications from January 2025 to December 2026
+Class: search pass
+Used in: 10_frontier_and_upkeep
+Finding: Seventeen PubMed lanes shaped like the route's questions, with an OpenAlex cross-check on ten home-growing topics. Twelve new records were appraised (S97–S108) and four reading-queue records were appraised in place (PMC13302646, PMC13301140, PMC13462021, PMC13364761).
+Limits: Appraisals rest on abstracts; retrieval kept six relevance-ranked and five newest results per lane.
+Local preservation: Metadata snapshot at 10_frontier_and_upkeep/frontier_scan_2026-12-01.json; no full text captured.
+
+[TRIAGE-2026-12-01] First-pass triage of the reading queue
+Class: archive maintenance
+Used in: catalog.json triage field
+Finding: The 285 records that were title-only on 2026-12-01 were tagged Promote 11, Watch 118 and Set aside 156. Promote records were checked by hand; four of them were appraised in the frontier pass.
+Limits: By title and topic only. Set aside keeps every record in the archive; a later pass can change any tag.
+Local preservation: catalog.json and reviewed-sources.json.
+
 [LOCAL01] Microgreen Guide research_project and outline coverage audit
 Class: local reference archive
 Used in: archive structure

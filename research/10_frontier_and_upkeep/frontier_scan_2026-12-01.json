@@ -1,0 +1,1307 @@
+{
+  "scanDate": "2026-12-01",
+  "publicationFrom": "2025-01-01",
+  "publicationThrough": "2026-12-01",
+  "index": "PubMed via NCBI E-utilities (esearch, esummary, efetch)",
+  "perLane": {
+    "relevance": 6,
+    "newest": 5
+  },
+  "content": "Metadata only. Abstracts were read for appraisal and are not stored here.",
+  "lanes": {
+    "degeneration": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"edible mushroom\"[tiab] OR \"edible mushrooms\"[tiab] OR Lentinula[tiab] OR Flammulina[tiab] OR Cordyceps[tiab] OR Volvariella[tiab]) AND (degeneration[tiab] OR degenerated[tiab] OR \"successive subculture\"[tiab] OR subculturing[tiab] OR \"strain degradation\"[tiab])",
+      "totalHits2025to2026": 18,
+      "records": [
+        {
+          "pmid": "41032156",
+          "title": "Strain improvement of Cordyceps militaris for optimized bioactive metabolite biosynthesis: current progress and prospective approaches.",
+          "journal": "Antonie Van Leeuwenhoek",
+          "date": "2025 Oct 1",
+          "doi": "10.1007/s10482-025-02172-y",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39689802",
+          "title": "Glutathione peroxidase gene regulates substrate development and prevents strain aging in Volvariella volvacea.",
+          "journal": "Int J Biol Macromol",
+          "date": "2025 Feb",
+          "doi": "10.1016/j.ijbiomac.2024.138835",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40558934",
+          "title": "Histopathological Study of Host-Pathogen Interactions Between Cordyceps javanica PSUC002 and Hypothenemus hampei.",
+          "journal": "J Fungi (Basel)",
+          "date": "2025 May 30",
+          "doi": "10.3390/jof11060423",
+          "pmcid": "PMC12193750",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39904442",
+          "title": "Impact of the sterol O-acyltransferase gene (Cmare2) on morphology and stability of the mushroom Cordyceps militaris.",
+          "journal": "Int J Biol Macromol",
+          "date": "2025 Apr",
+          "doi": "10.1016/j.ijbiomac.2025.140522",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41591697",
+          "title": "Protective Effect of Cordyceps militaris Extract Against Cigarette Smoke Extract Induced Neurodegeneration in Zebrafish Model.",
+          "journal": "Neurotox Res",
+          "date": "2026 Jan 27",
+          "doi": "10.1007/s12640-026-00779-1",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39979020",
+          "title": "Transcriptional analysis provides molecular insights into degeneration of the edible fungus Flammulina filiformis.",
+          "journal": "J Appl Microbiol",
+          "date": "2025 Mar 3",
+          "doi": "10.1093/jambio/lxaf039",
+          "pmcid": null,
+          "archiveId": "S98",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "43105203",
+          "title": "Ergothioneine-Rich Hiratake Mushroom and Ergothioneine Ameliorate Motor Dysfunction Accompanied by Preservation of Neuromuscular Junction Morphology in Senescence-Accelerated Prone 1 Mice.",
+          "journal": "Food Sci Nutr",
+          "date": "2026 Dec",
+          "doi": "10.1002/fsn3.72522",
+          "pmcid": "PMC13812801",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42807675",
+          "title": "The therapeutic potential of medicinal mushrooms in ophthalmology: from ethnomycology to evidence-based applications.",
+          "journal": "Front Pharmacol",
+          "date": "2026",
+          "doi": "10.3389/fphar.2026.1887133",
+          "pmcid": "PMC13617288",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42424532",
+          "title": "Utilize Metabolomics Molecular Networking to Guide the Discovery of Chemical Entities from Cordyceps militaris Against Blue Light Hazards.",
+          "journal": "J Nat Prod",
+          "date": "2026 Aug 28",
+          "doi": "10.1021/acs.jnatprod.6c00427",
+          "pmcid": "PMC13532171",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42259978",
+          "title": "High-Throughput Sequencing-Guided Development and Validation of an RT-dPCR Assay for Sensitive Detection of Lentinula edodes Spherical Virus in Shiitake Mushrooms.",
+          "journal": "Curr Microbiol",
+          "date": "2026 Jun 9",
+          "doi": "10.1007/s00284-026-05000-2",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "41654455",
+          "title": "Episomal maintenance of introduced plasmid with or without AMA1 sequence in the basidiomycete fungus Pleurotus ostreatus.",
+          "journal": "J Biosci Bioeng",
+          "date": "2026 May",
+          "doi": "10.1016/j.jbiosc.2026.01.003",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "preservation": {
+      "pubmedTerm": "(mushroom*[tiab] OR basidiomycet*[tiab] OR Pleurotus[tiab]) AND (cryopreserv*[tiab] OR \"long-term storage\"[tiab] OR \"long-term preservation\"[tiab] OR \"culture collection\"[tiab] OR lyophiliz*[tiab] OR \"sterile water\"[tiab]) AND (mycelium[tiab] OR mycelia[tiab] OR mycelial[tiab] OR strains[tiab])",
+      "totalHits2025to2026": 5,
+      "records": [
+        {
+          "pmid": "39852453",
+          "title": "Ex Situ Conservation, DNA Barcoding and Enzymatic Potential Evaluation of Macrofungi (Basidiomycota, Ascomycota) from Vietnam.",
+          "journal": "J Fungi (Basel)",
+          "date": "2025 Jan 4",
+          "doi": "10.3390/jof11010034",
+          "pmcid": "PMC11767008",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39880070",
+          "title": "Effect on viability and yield on Pleurotus pulmonarius and Ganoderma lucidum after 3 years of cryopreservation without cryoprotectants.",
+          "journal": "Cryobiology",
+          "date": "2025 Mar",
+          "doi": "10.1016/j.cryobiol.2025.105204",
+          "pmcid": null,
+          "archiveId": "S97",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42603379",
+          "title": "Long-term cryopreservation of ectomycorrhizal basidiomycetes: A comparative evaluation of the vermiculite and modified perlite protocols.",
+          "journal": "Cryobiology",
+          "date": "2026 Sep",
+          "doi": "10.1016/j.cryobiol.2026.105691",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40284768",
+          "title": "Effects of Spent Mushroom Substrate Treated with Plant Growth-Promoting Rhizobacteria on Blueberry Growth and Soil Quality.",
+          "journal": "Microorganisms",
+          "date": "2025 Apr 17",
+          "doi": "10.3390/microorganisms13040932",
+          "pmcid": "PMC12029275",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41149917",
+          "title": "Molecular Identification, Mycelial Growth Kinetics, and Antimicrobial Potential of Newly Isolated Medicinal Mushroom Fomitopsis pinicola from Bulgaria.",
+          "journal": "J Fungi (Basel)",
+          "date": "2025 Oct 10",
+          "doi": "10.3390/jof11100727",
+          "pmcid": "PMC12565397",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        }
+      ]
+    },
+    "liquid_spawn": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (\"liquid spawn\"[tiab] OR \"liquid inoculum\"[tiab] OR \"liquid culture\"[tiab] OR \"liquid strain\"[tiab]) AND (yield[tiab] OR fruiting[tiab] OR spawn[tiab] OR colonization[tiab])",
+      "totalHits2025to2026": 3,
+      "records": [
+        {
+          "pmid": "39851749",
+          "title": "Growth Propagation of Liquid Spawn on Non-Woven Hemp Mats to Inform Digital Biofabrication of Mycelium-Based Composites.",
+          "journal": "Biomimetics (Basel)",
+          "date": "2025 Jan 8",
+          "doi": "10.3390/biomimetics10010033",
+          "pmcid": "PMC11762511",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42187791",
+          "title": "Screening and Quality Evaluation of Submerged Culture Media Formulations for Pleurotus pulmonarius.",
+          "journal": "J Fungi (Basel)",
+          "date": "2026 Apr 23",
+          "doi": "10.3390/jof12050310",
+          "pmcid": "PMC13207588",
+          "archiveId": "S08",
+          "archiveStatus": "appraised",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41645841",
+          "title": "Mycoponics: Controlled Bioproduction Utilizing Biophysical, Solid-State, Liquid Nutrient Delivery.",
+          "journal": "Biotechnol J",
+          "date": "2026 Feb",
+          "doi": "10.1002/biot.70184",
+          "pmcid": "PMC12878557",
+          "archiveId": "S108",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        }
+      ]
+    },
+    "lowtech_pasteurization": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (pasteuri*[tiab] OR lime[tiab] OR \"hot water\"[tiab] OR \"non-sterile\"[tiab] OR unsterilized[tiab] OR disinfect*[tiab] OR steriliz*[tiab]) AND substrate*[tiab] AND (yield[tiab] OR \"biological efficiency\"[tiab])",
+      "totalHits2025to2026": 3,
+      "records": [
+        {
+          "pmid": "42346562",
+          "title": "Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods.",
+          "journal": "J Fungi (Basel)",
+          "date": "2026 Jun 12",
+          "doi": "10.3390/jof12060432",
+          "pmcid": "PMC13302646",
+          "archiveId": "PMC13302646",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40136397",
+          "title": "Enzymatic Activity and Nutrient Profile Assessment of Three Pleurotus Species Under Pasteurized Cenchrus fungigraminus Cultivation.",
+          "journal": "Curr Issues Mol Biol",
+          "date": "2025 Feb 22",
+          "doi": "10.3390/cimb47030143",
+          "pmcid": "PMC11941170",
+          "archiveId": "PMC11941170",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40295411",
+          "title": "Assessment of the productive and biodegradative non-enzymatic performance of Pleurotus mushrooms grown on agricultural wastes of sugarcane bagasse and banana leaves.",
+          "journal": "World J Microbiol Biotechnol",
+          "date": "2025 Apr 29",
+          "doi": "10.1007/s11274-025-04373-z",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        }
+      ]
+    },
+    "substrate_BE": {
+      "pubmedTerm": "(\"Pleurotus ostreatus\"[tiab] OR \"Pleurotus pulmonarius\"[tiab]) AND \"biological efficiency\"[tiab]",
+      "totalHits2025to2026": 13,
+      "records": [
+        {
+          "pmid": "40100230",
+          "title": "Biological Efficiency, Nutritional Composition, and Bioactive Compound Contents of the Lung Oyster Mushroom Pleurotus pulmonarius (Agaricomycetes) Cultivated on Spent Mushroom Substrates.",
+          "journal": "Int J Med Mushrooms",
+          "date": "2025",
+          "doi": "10.1615/IntJMedMushrooms.2025058216",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40985420",
+          "title": "Enhancing the Yield of Pleurotus ostreatus Through the Addition of Nucleotides and Nucleosides.",
+          "journal": "J Fungi (Basel)",
+          "date": "2025 Jul 18",
+          "doi": "10.3390/jof11070537",
+          "pmcid": "PMC12299871",
+          "archiveId": "PMC12299871",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42513910",
+          "title": "Improving Annatto Residue Bioconversion for Pleurotus ostreatus var. Florida Cultivation via Supplementation Strategies.",
+          "journal": "Microorganisms",
+          "date": "2026 Jun 25",
+          "doi": "10.3390/microorganisms14071405",
+          "pmcid": "PMC13413766",
+          "archiveId": "PMC13413766",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42034365",
+          "title": "Feasibility of soilless substrate systems supplemented with black soldier fly frass for sustainable mushroom cultivation.",
+          "journal": "J Environ Manage",
+          "date": "2026 Apr 1",
+          "doi": "10.1016/j.jenvman.2026.129774",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40105669",
+          "title": "Enhancing Pleurotus ostreatus P. Kumm cultivation on peel of the fruit of Astrocaryum aculeatum (Jacq.) G. Mey by investigating the influence of moisture and supplementation with wheat bran.",
+          "journal": "Braz J Biol",
+          "date": "2025",
+          "doi": "10.1590/1519-6984.288450",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42346562",
+          "title": "Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods.",
+          "journal": "J Fungi (Basel)",
+          "date": "2026 Jun 12",
+          "doi": "10.3390/jof12060432",
+          "pmcid": "PMC13302646",
+          "archiveId": "PMC13302646",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42418131",
+          "title": "Solid-state fermentation of tropical agro-industrial wastes using Pleurotus ostreatus for fungal protein production.",
+          "journal": "AMB Express",
+          "date": "2026 Jul 8",
+          "doi": "10.1186/s13568-026-02091-9",
+          "pmcid": "PMC13631136",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "41897806",
+          "title": "Microbial Community Dynamics Driven by Different Nitrogen Sources During Forestry Waste Composting for Pleurotus ostreatus Cultivation.",
+          "journal": "Foods",
+          "date": "2026 Mar 20",
+          "doi": "10.3390/foods15061084",
+          "pmcid": "PMC13025609",
+          "archiveId": "PMC13025609",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "environment": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (\"carbon dioxide\"[tiab] OR CO2[tiab] OR LED[tiab] OR \"light quality\"[tiab] OR \"blue light\"[tiab] OR humidity[tiab]) AND (fruiting[tiab] OR \"fruit body\"[tiab] OR \"fruiting body\"[tiab] OR primordi*[tiab])",
+      "totalHits2025to2026": 8,
+      "records": [
+        {
+          "pmid": "40442098",
+          "title": "Identification and therapeutic efficacy of Pleurotus djamor var fuscopruinosus.",
+          "journal": "Sci Rep",
+          "date": "2025 May 29",
+          "doi": "10.1038/s41598-025-02900-4",
+          "pmcid": "PMC12122881",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41026092",
+          "title": "CRISPR/Cas9-directed disruption of wc-2 leads to the absence of fruiting body development in Pleurotus ostreatus.",
+          "journal": "FEMS Microbiol Lett",
+          "date": "2025 Jan 10",
+          "doi": "10.1093/femsle/fnaf104",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "38740653",
+          "title": "Pleurotus extract-mediated selenium and zinc nanoparticles exhibited improved yield of biofortified fruit bodies.",
+          "journal": "Int Microbiol",
+          "date": "2025 Jan",
+          "doi": "10.1007/s10123-024-00527-5",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40357047",
+          "title": "The effects of different light qualities on the growth and nutritional components of Pleurotus citrinopileatus.",
+          "journal": "Front Nutr",
+          "date": "2025",
+          "doi": "10.3389/fnut.2025.1554575",
+          "pmcid": "PMC12066424",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42346556",
+          "title": "Effects of Dynamic Light Regimes on Yield and Quality Properties of Pleurotus pulmonarius Cultivar 'Jinxiu'.",
+          "journal": "J Fungi (Basel)",
+          "date": "2026 Jun 11",
+          "doi": "10.3390/jof12060426",
+          "pmcid": "PMC13301140",
+          "archiveId": "PMC13301140",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42560541",
+          "title": "Blue-Light Exposure Enhances Productivity, Total Phenolic Content, and Sensory Attributes in Edible Mushrooms: A Multispecies Study.",
+          "journal": "Plant Foods Hum Nutr",
+          "date": "2026 Aug 6",
+          "doi": "10.1007/s11130-026-01555-4",
+          "pmcid": "PMC13447471",
+          "archiveId": "S99",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42923370",
+          "title": "Valorization of textile waste through biodegradation, fruiting body production, and mycelium composite formation by Pleurotus ostreatus.",
+          "journal": "Front Bioeng Biotechnol",
+          "date": "2026",
+          "doi": "10.3389/fbioe.2026.1907544",
+          "pmcid": "PMC13687431",
+          "archiveId": "PMC13687431",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42673619",
+          "title": "The blue light receptor gene PoWC-1 plays a role in the formation of Pleurotus ostreatus primordia.",
+          "journal": "Can J Microbiol",
+          "date": "2026 Jan 1",
+          "doi": "10.1139/cjm-2026-0052",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "green_mold": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (Trichoderma[tiab] OR \"green mold\"[tiab] OR \"green mould\"[tiab])",
+      "totalHits2025to2026": 13,
+      "records": [
+        {
+          "pmid": "42118216",
+          "title": "Utilization of lignocellulosic mushroom cultivation residues for bioethanol production via consolidated bioprocessing.",
+          "journal": "World J Microbiol Biotechnol",
+          "date": "2026 May 12",
+          "doi": "10.1007/s11274-026-05009-6",
+          "pmcid": "PMC13167818",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41965761",
+          "title": "Genome concatenation enables accurate dual RNA-seq mapping for lignocellulolytic fungi in coculture.",
+          "journal": "Sci Rep",
+          "date": "2026 Apr 11",
+          "doi": "10.1038/s41598-026-43548-y",
+          "pmcid": "PMC13230718",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42843077",
+          "title": "Exploring non-ureolytic fungal biomineralisation: Strain-dependent calcium carbonate precipitation from organic calcium sources.",
+          "journal": "Microbiol Res",
+          "date": "2027 Jan",
+          "doi": "10.1016/j.micres.2026.128748",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42591466",
+          "title": "Interactions of Trichoderma spp. (green mold) and cultivated mushrooms: enzymatic competition, nutritional preferences, environmental factors, and control approaches.",
+          "journal": "3 Biotech",
+          "date": "2026 Sep",
+          "doi": "10.1007/s13205-026-05013-5",
+          "pmcid": "PMC13462021",
+          "archiveId": "PMC13462021",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39926358",
+          "title": "Solid-state fermentation of hemp waste: enhancing the performance of Hermetia illucens larvae and altering the composition of hemp secondary metabolites.",
+          "journal": "Front Bioeng Biotechnol",
+          "date": "2025",
+          "doi": "10.3389/fbioe.2025.1449233",
+          "pmcid": "PMC11802502",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42355038",
+          "title": "Lanolin as a Natural Agent for Improving Hydrophobicity and Biological Durability of Wood.",
+          "journal": "Materials (Basel)",
+          "date": "2026 Jun 8",
+          "doi": "10.3390/ma19122456",
+          "pmcid": "PMC13301431",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42987624",
+          "title": "Biosorption of heavy metals and radionuclide surrogates by halophilic fungi under hypersaline conditions: comparative performance and physiological and molecular insights.",
+          "journal": "J Environ Manage",
+          "date": "2026 Nov 5",
+          "doi": "10.1016/j.jenvman.2026.131295",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42891046",
+          "title": "Fungal inoculation of human fecal-woodchip substrates produces species-specific effects on indicator bacteria and substrate degradation.",
+          "journal": "Sustain Microbiol",
+          "date": "2026",
+          "doi": "10.1093/sumbio/qvag043",
+          "pmcid": "PMC13672998",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42861464",
+          "title": "Dual Evidence of Trichoderma pleuroti Antagonism against Pleurotus pulmonarius: Direct Inhibition and Volatile-Mediated Bioassays with Volatilome Fingerprinting.",
+          "journal": "J Microbiol Biotechnol",
+          "date": "2026 Sep 21",
+          "doi": "10.4014/jmb.2605.05010",
+          "pmcid": "PMC13669513",
+          "archiveId": "PMC13669513",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "microbiome": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (microbiome[tiab] OR \"growth-promoting\"[tiab] OR \"bacterial community\"[tiab] OR Bacillus[tiab] OR Pseudomonas[tiab]) AND (yield[tiab] OR \"mycelial growth\"[tiab] OR fruiting[tiab]) AND (cultivation[tiab] OR substrate*[tiab])",
+      "totalHits2025to2026": 6,
+      "records": [
+        {
+          "pmid": "42052395",
+          "title": "Microbial contamination and microbiome composition of fresh edible mushrooms: a critical review.",
+          "journal": "Front Microbiol",
+          "date": "2026",
+          "doi": "10.3389/fmicb.2026.1757755",
+          "pmcid": "PMC13111447",
+          "archiveId": "PMC13111447",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42453103",
+          "title": "Preventive application of Delftia acidovorans suppresses Pseudomonas tolaasii-induced brown blotch in Pleurotus ostreatus.",
+          "journal": "Front Microbiol",
+          "date": "2026",
+          "doi": "10.3389/fmicb.2026.1881575",
+          "pmcid": "PMC13364761",
+          "archiveId": "PMC13364761",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42354806",
+          "title": "Native Bacteria Associated with Mushroom Cultivation Promote Mushroom Growth Through Multiple Mechanisms.",
+          "journal": "Microorganisms",
+          "date": "2026 May 24",
+          "doi": "10.3390/microorganisms14061181",
+          "pmcid": "PMC13304464",
+          "archiveId": "S100",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40707502",
+          "title": "Using spent mushroom substrate (SMS) as a casing boosted bacterial activity and enhanced the mineral profile of the Calocybe indica.",
+          "journal": "Sci Rep",
+          "date": "2025 Jul 24",
+          "doi": "10.1038/s41598-024-83015-0",
+          "pmcid": "PMC12290025",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39983489",
+          "title": "Inclusion of biochar in mushroom substrate influences microbial community composition of the substrate and elemental composition of the fruiting bodies.",
+          "journal": "Sci Total Environ",
+          "date": "2025 Mar 10",
+          "doi": "10.1016/j.scitotenv.2025.178914",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40488937",
+          "title": "Genome wide analysis of Priestia aryabhattai_OP, an endobacterium, modulating growth, development and biochemical compositions of sporophores in edible oyster mushroom Pleurotus ostreatus (MTCC 1802).",
+          "journal": "World J Microbiol Biotechnol",
+          "date": "2025 Jun 9",
+          "doi": "10.1007/s11274-025-04438-z",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        }
+      ]
+    },
+    "genetics_sporeless": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (sporeless[tiab] OR \"spore-less\"[tiab] OR CRISPR[tiab] OR \"genome editing\"[tiab] OR \"gene editing\"[tiab] OR \"thermotoleran*\"[tiab] OR \"heat tolerance\"[tiab])",
+      "totalHits2025to2026": 16,
+      "records": [
+        {
+          "pmid": "41627331",
+          "title": "Recent developments in CRISPR/Cas9 genome editing research for edible fungiculture.",
+          "journal": "Funct Integr Genomics",
+          "date": "2026 Feb 2",
+          "doi": "10.1007/s10142-025-01810-y",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41026092",
+          "title": "CRISPR/Cas9-directed disruption of wc-2 leads to the absence of fruiting body development in Pleurotus ostreatus.",
+          "journal": "FEMS Microbiol Lett",
+          "date": "2025 Jan 10",
+          "doi": "10.1093/femsle/fnaf104",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42141309",
+          "title": "Molecular biology of Pleurotus mushrooms: genomic resources, genetic manipulation, and regulation mechanisms.",
+          "journal": "Antonie Van Leeuwenhoek",
+          "date": "2026 May 15",
+          "doi": "10.1007/s10482-026-02342-6",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40976164",
+          "title": "Coordinated regulation of enzymes and gene expression reveals thermotolerance mechanisms in Pleurotus giganteus.",
+          "journal": "Plant Physiol Biochem",
+          "date": "2025 Dec",
+          "doi": "10.1016/j.plaphy.2025.110532",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41035886",
+          "title": "Microbiome engineering to enhance disease resistance in aquaculture: current strategies and future directions.",
+          "journal": "Front Microbiol",
+          "date": "2025",
+          "doi": "10.3389/fmicb.2025.1625265",
+          "pmcid": "PMC12479497",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42340402",
+          "title": "Glutathione peroxidase gene regulates heat stress response via trehalose synthesis in Pleurotus ostreatus.",
+          "journal": "Appl Microbiol Biotechnol",
+          "date": "2026 Jun 24",
+          "doi": "10.1007/s00253-026-13920-z",
+          "pmcid": "PMC13550306",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42914331",
+          "title": "Umami-active components in edible Fungi: Distribution, structure-function relationships, molecular mechanisms, computational insights and industrial applications.",
+          "journal": "Food Res Int",
+          "date": "2026 Dec 1",
+          "doi": "10.1016/j.foodres.2026.120600",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "43049397",
+          "title": "A Cell Wall-Associated Extracellular Catalase, PoCAT2, Confers Thermotolerance in Pleurotus ostreatus.",
+          "journal": "J Agric Food Chem",
+          "date": "2026 Nov 18",
+          "doi": "10.1021/acs.jafc.6c09191",
+          "pmcid": null,
+          "archiveId": "S105",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "43012932",
+          "title": "Systematic analysis of hydrophobin genes and heterologous characterization of a key hydrophobin Hyd15 in the culinary-medicinal mushroom Pleurotus tuber-regium.",
+          "journal": "World J Microbiol Biotechnol",
+          "date": "2026 Nov 11",
+          "doi": "10.1007/s11274-026-05384-0",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42334800",
+          "title": "Integrated transcriptomic and metabolomic analysis reveals the regulatory networks in response to heat stress in Pleurotus pulmonarius.",
+          "journal": "Int Microbiol",
+          "date": "2026 Oct",
+          "doi": "10.1007/s10123-026-00852-x",
+          "pmcid": "PMC13653963",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42349591",
+          "title": "Acetylation-modified phosphoglycerate dehydrogenase is associated with enhanced serine biosynthesis and one‑carbon metabolism, supporting heat resistance in Pleurotus ostreatus.",
+          "journal": "Int J Biol Macromol",
+          "date": "2026 Aug",
+          "doi": "10.1016/j.ijbiomac.2026.153200",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "spore_allergy": {
+      "pubmedTerm": "(\"oyster mushroom\"[tiab] OR Pleurotus[tiab] OR \"mushroom worker*\"[tiab] OR \"mushroom grower*\"[tiab]) AND (\"hypersensitivity pneumonitis\"[tiab] OR allerg*[tiab] OR \"spore exposure\"[tiab] OR \"occupational\"[tiab]) AND (spore*[tiab])",
+      "totalHits2025to2026": 0,
+      "records": []
+    },
+    "vitamin_d": {
+      "pubmedTerm": "(mushroom*[tiab]) AND \"vitamin D\"[tiab] AND (UV[tiab] OR ultraviolet[tiab] OR sunlight[tiab] OR irradiat*[tiab])",
+      "totalHits2025to2026": 15,
+      "records": [
+        {
+          "pmid": "41901328",
+          "title": "The Significance of a Mushroom Diet in the Prevention of Osteoporosis.",
+          "journal": "Pharmaceuticals (Basel)",
+          "date": "2026 Mar 15",
+          "doi": "10.3390/ph19030482",
+          "pmcid": "PMC13029610",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41371016",
+          "title": "X-ray-mediated vitamin D synthesis.",
+          "journal": "Food Chem",
+          "date": "2026 Jan 30",
+          "doi": "10.1016/j.foodchem.2025.147407",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41703798",
+          "title": "UV-Induced Nutritional Transformation of Mushrooms: From Molecular Shifts to Health Outcomes.",
+          "journal": "Food Res Int",
+          "date": "2026 Mar 31",
+          "doi": "10.1016/j.foodres.2025.118235",
+          "pmcid": null,
+          "archiveId": "S106",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40606102",
+          "title": "The mushrooms on the menu (MOM) study: vitamin D mushrooms (UV-exposed) are a feasible and acceptable way to increase vitamin D intake in a residential aged care facility.",
+          "journal": "Front Public Health",
+          "date": "2025",
+          "doi": "10.3389/fpubh.2025.1568202",
+          "pmcid": "PMC12213422",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42651759",
+          "title": "Vitamin D in Photosynthetic Organisms and Fungi: Sterol Photochemistry, UV-B Availability, and Biofortification Potential.",
+          "journal": "Curr Issues Mol Biol",
+          "date": "2026 Jul 26",
+          "doi": "10.3390/cimb48080760",
+          "pmcid": "PMC13511694",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40821504",
+          "title": "Impact of UV‑C Light Treatment on the Vitamin D Content and Quality of Bread.",
+          "journal": "ACS Omega",
+          "date": "2025 Aug 12",
+          "doi": "10.1021/acsomega.5c03225",
+          "pmcid": "PMC12355291",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42985249",
+          "title": "Advanced recovery of ergosterol- and vitamin D(2)-rich fractions from mushrooms: process intensification and scale-up challenges.",
+          "journal": "Front Nutr",
+          "date": "2026",
+          "doi": "10.3389/fnut.2026.1987834",
+          "pmcid": "PMC13732007",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42662393",
+          "title": "Mycelium as a natural food fortificant: production, micronutrient enrichment, processing, and application in functional foods.",
+          "journal": "Front Nutr",
+          "date": "2026",
+          "doi": "10.3389/fnut.2026.1890681",
+          "pmcid": "PMC13520741",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42506436",
+          "title": "Content of Vitamin D(2) in Alternative Biological and Nutritional Sources and Its Effectiveness as Compared to Vitamin D(3)-A Narrative Review.",
+          "journal": "Metabolites",
+          "date": "2026 Jul 10",
+          "doi": "10.3390/metabo16070485",
+          "pmcid": "PMC13414236",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42121515",
+          "title": "Does Consuming Fresh Ultraviolet Light-Exposed Mushrooms Offset the Seasonal Decline in Serum Total 25OHD in Adults Classified as Overweight and Class I Obese? Results from a Randomized Controlled Trial.",
+          "journal": "Foods",
+          "date": "2026 May 2",
+          "doi": "10.3390/foods15091572",
+          "pmcid": "PMC13163831",
+          "archiveId": "S107",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "automation": {
+      "pubmedTerm": "(mushroom[tiab] OR mushrooms[tiab]) AND (cultivation[tiab] OR \"growing\"[tiab] OR farm*[tiab] OR harvest*[tiab]) AND (\"Internet of Things\"[tiab] OR IoT[tiab] OR \"deep learning\"[tiab] OR \"machine learning\"[tiab] OR \"computer vision\"[tiab] OR \"low-cost sensor*\"[tiab])",
+      "totalHits2025to2026": 17,
+      "records": [
+        {
+          "pmid": "41281331",
+          "title": "Machine vision-based detection of browning maturity in shiitake cultivation sticks.",
+          "journal": "Front Plant Sci",
+          "date": "2025",
+          "doi": "10.3389/fpls.2025.1676977",
+          "pmcid": "PMC12634617",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40915676",
+          "title": "Comparative analysis of Biomod2 statistical and machine learning methods for Lactarius deliciosus distribution in Refahiye, Turkiye.",
+          "journal": "Fungal Biol",
+          "date": "2025 Oct",
+          "doi": "10.1016/j.funbio.2025.101638",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41465745",
+          "title": "Machine Learning-Based Insights into Environmental Determinants of Morchella importuna Growth in Muğla, Türkiye.",
+          "journal": "Life (Basel)",
+          "date": "2025 Nov 25",
+          "doi": "10.3390/life15121806",
+          "pmcid": "PMC12733750",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42576864",
+          "title": "Urban mushroom farming for future foods: safety considerations and nutritional benefits.",
+          "journal": "Sustain Microbiol",
+          "date": "2026",
+          "doi": "10.1093/sumbio/qvag009",
+          "pmcid": "PMC13375316",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41658548",
+          "title": "Machine vision-based detection method for key phenotypic information of shiitake mushroom stipes.",
+          "journal": "Front Plant Sci",
+          "date": "2025",
+          "doi": "10.3389/fpls.2025.1695008",
+          "pmcid": "PMC12872763",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42050801",
+          "title": "Integrated Experimental and Computational Evaluation of the Gut-Targeted Anticoccidial Potential of Agaricus bisporus Methanolic Extract.",
+          "journal": "Biomed Chromatogr",
+          "date": "2026 Jun",
+          "doi": "10.1002/bmc.70450",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42719671",
+          "title": "A real-time detection method for classification and grading of multi-variety shiitake mushrooms in natural growth environments.",
+          "journal": "Front Plant Sci",
+          "date": "2026",
+          "doi": "10.3389/fpls.2026.1919271",
+          "pmcid": "PMC13555734",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42571471",
+          "title": "An RGB-D time-series dataset of white button mushroom growth for instance segmentation.",
+          "journal": "Data Brief",
+          "date": "2026 Aug",
+          "doi": "10.1016/j.dib.2026.113085",
+          "pmcid": "PMC13452286",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42515299",
+          "title": "Design and Testing of an Integrated Robot for Harvesting, Stipe-Cutting, and Grading of Agaricus bisporus.",
+          "journal": "Sensors (Basel)",
+          "date": "2026 Jul 11",
+          "doi": "10.3390/s26144414",
+          "pmcid": "PMC13417061",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42342742",
+          "title": "Analysis of color patterns during the growth period of pleurotus citrinopileatus and optimization method for deep learning dataset.",
+          "journal": "Sci Rep",
+          "date": "2026 Jun 24",
+          "doi": "10.1038/s41598-026-56556-9",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42271130",
+          "title": "Morphologically tunable mycelium chips for physical reservoir computing.",
+          "journal": "Sci Rep",
+          "date": "2026 Jun 10",
+          "doi": "10.1038/s41598-026-55550-5",
+          "pmcid": "PMC13500807",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "spent_substrate": {
+      "pubmedTerm": "\"spent mushroom substrate\"[tiab] AND (Pleurotus[tiab] OR oyster[tiab]) AND (reuse*[tiab] OR recycl*[tiab] OR \"second cultivation\"[tiab] OR \"new substrate\"[tiab] OR supplement*[tiab])",
+      "totalHits2025to2026": 13,
+      "records": [
+        {
+          "pmid": "40339246",
+          "title": "Earthworm farming for enhanced protein upcycling from spent mushroom substrate.",
+          "journal": "J Environ Manage",
+          "date": "2025 Jun",
+          "doi": "10.1016/j.jenvman.2025.125325",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42538439",
+          "title": "Sustainable mushroom cultivation: a scoping review on circular bioeconomy practices and food system implications.",
+          "journal": "World J Microbiol Biotechnol",
+          "date": "2026 Jul 31",
+          "doi": "10.1007/s11274-026-05154-y",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41315478",
+          "title": "Agri-food wastes as substrates for oyster mushroom (Pleurotus ostreatus) cultivation and their agricultural potential.",
+          "journal": "Sci Rep",
+          "date": "2025 Nov 28",
+          "doi": "10.1038/s41598-025-26843-y",
+          "pmcid": "PMC12663327",
+          "archiveId": "PMC12663327",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42474846",
+          "title": "Nutritional supplement based on spent substrate of the edible mushroom Pleurotus ostreatus for stable sheep.",
+          "journal": "Trop Anim Health Prod",
+          "date": "2026 Jul 20",
+          "doi": "10.1007/s11250-026-05244-x",
+          "pmcid": "PMC13385182",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41074850",
+          "title": "In Vivo and In Vitro Digestibility and Fermentation Characteristics of Spent Mushroom Substrate (Pleurotus ostreatus) as a Feed Resource for Small Ruminants.",
+          "journal": "Anim Sci J",
+          "date": "2025 Jan-Dec",
+          "doi": "10.1111/asj.70112",
+          "pmcid": "PMC12514993",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40407489",
+          "title": "Combined Effect of Spent Mushroom Substrate and Agro-Industrial Residues on Pleurotus columbinus Production and Intra-Cellular Polysaccharide Synthesis.",
+          "journal": "BioTech (Basel)",
+          "date": "2025 May 2",
+          "doi": "10.3390/biotech14020034",
+          "pmcid": "PMC12101409",
+          "archiveId": "S101",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42769144",
+          "title": "Effects of spent mushroom substrate cultivation under greenhouse conditions on growth and fruiting of passion fruit.",
+          "journal": "Front Plant Sci",
+          "date": "2026",
+          "doi": "10.3389/fpls.2026.1926220",
+          "pmcid": "PMC13590335",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42947177",
+          "title": "Improving silage fermentation of distilled grain waste-based spent mushroom substrate using indigenous lactic acid bacteria: metagenomic insights.",
+          "journal": "Biotechnol Biofuels Bioprod",
+          "date": "2026 Jul 31",
+          "doi": "10.1186/s13068-026-02803-0",
+          "pmcid": "PMC13715123",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "41238132",
+          "title": "Bioactive metabolites in Hypsizygus marmoreus spent substrate enhanced Pleurotus ostreatus growth.",
+          "journal": "Bioresour Technol",
+          "date": "2026 Feb",
+          "doi": "10.1016/j.biortech.2025.133648",
+          "pmcid": null,
+          "archiveId": "S102",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "pressure_cooker": {
+      "pubmedTerm": "(\"pressure cooker*\"[tiab] OR \"Instant Pot\"[tiab] OR \"electric pressure\"[tiab] OR \"multicooker*\"[tiab]) AND (steriliz*[tiab] OR autoclave*[tiab] OR decontamin*[tiab])",
+      "totalHits2025to2026": 1,
+      "records": [
+        {
+          "pmid": "41248111",
+          "title": "Evaluation of a commercial pressure cooker for the preparation of agar media for a diagnostic microbiology laboratory.",
+          "journal": "PLoS One",
+          "date": "2025",
+          "doi": "10.1371/journal.pone.0336988",
+          "pmcid": "PMC12622842",
+          "archiveId": "S02",
+          "archiveStatus": "appraised",
+          "retrievedBy": "relevance"
+        }
+      ]
+    },
+    "container_system": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (bag[tiab] OR bags[tiab] OR container*[tiab] OR bucket*[tiab] OR bottle*[tiab] OR \"column\"[tiab]) AND yield[tiab] AND (cultivation[tiab] OR production[tiab]) AND (size[tiab] OR type[tiab] OR reusable[tiab] OR plastic[tiab] OR perforat*[tiab])",
+      "totalHits2025to2026": 3,
+      "records": [
+        {
+          "pmid": "42201502",
+          "title": "Heterologous expression and interfacial activity evaluation of Pleurotus ostreatus hydrophobin Vmh2 mutants in Tremella fuciformis.",
+          "journal": "World J Microbiol Biotechnol",
+          "date": "2026 May 27",
+          "doi": "10.1007/s11274-026-05050-5",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42354806",
+          "title": "Native Bacteria Associated with Mushroom Cultivation Promote Mushroom Growth Through Multiple Mechanisms.",
+          "journal": "Microorganisms",
+          "date": "2026 May 24",
+          "doi": "10.3390/microorganisms14061181",
+          "pmcid": "PMC13304464",
+          "archiveId": "S100",
+          "archiveStatus": "appraised in this pass",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42340402",
+          "title": "Glutathione peroxidase gene regulates heat stress response via trehalose synthesis in Pleurotus ostreatus.",
+          "journal": "Appl Microbiol Biotechnol",
+          "date": "2026 Jun 24",
+          "doi": "10.1007/s00253-026-13920-z",
+          "pmcid": "PMC13550306",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        }
+      ]
+    },
+    "postharvest": {
+      "pubmedTerm": "(\"Pleurotus ostreatus\"[tiab] OR \"oyster mushroom\"[tiab]) AND (\"shelf life\"[tiab] OR postharvest[tiab] OR \"post-harvest\"[tiab]) AND (storage[tiab] OR packaging[tiab] OR coating[tiab])",
+      "totalHits2025to2026": 9,
+      "records": [
+        {
+          "pmid": "40870745",
+          "title": "Possibilities of Using the New Lactiplantibacillus plantarum EK11 Strain as a Starter Culture for the Fermentation of the Fruiting Bodies of Edible Mushrooms.",
+          "journal": "Foods",
+          "date": "2025 Aug 15",
+          "doi": "10.3390/foods14162833",
+          "pmcid": "PMC12385202",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "41300116",
+          "title": "Design of a Blockchain-Enabled Traceability System for Pleurotus ostreatus Supply Chains.",
+          "journal": "Foods",
+          "date": "2025 Nov 19",
+          "doi": "10.3390/foods14223959",
+          "pmcid": "PMC12651582",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40394342",
+          "title": "Evaluation of abilities of Pleurotus pulmonarius crude extract as a natural food additive in roasted chilli paste.",
+          "journal": "Braz J Microbiol",
+          "date": "2025 Sep",
+          "doi": "10.1007/s42770-025-01690-1",
+          "pmcid": "PMC12350893",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "39942132",
+          "title": "Oyster Mushroom (Pleurotus ostreatus) and Okara Flour as Nutritional Enhancers in Wheat Biscuits: A Study on Storage Stability.",
+          "journal": "Foods",
+          "date": "2025 Feb 6",
+          "doi": "10.3390/foods14030539",
+          "pmcid": "PMC11817232",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "40313797",
+          "title": "Comparative Effects of Putrescine, Salicylic Acid, Citric Acid, and Methyl Jasmonate on Postharvest Quality and Storage Life of Pleurotus ostreatus.",
+          "journal": "Food Sci Nutr",
+          "date": "2025 May",
+          "doi": "10.1002/fsn3.70233",
+          "pmcid": "PMC12041666",
+          "archiveId": "PMC12041666",
+          "archiveStatus": "reading queue",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42708241",
+          "title": "Green Synthesized Selenium Nanoparticles Enhance Postharvest Nutritional Quality and Anti-Browning Capacity of Pleurotus ostreatus (Oyster Mushroom).",
+          "journal": "J Food Sci",
+          "date": "2026 Sep",
+          "doi": "10.1111/1750-3841.71361",
+          "pmcid": "PMC13551409",
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        },
+        {
+          "pmid": "42330626",
+          "title": "Aloe vera pectin composite coatings enriched with tea polyphenols: a sustainable strategy for postharvest preservation of oyster mushrooms.",
+          "journal": "Food Chem",
+          "date": "2026 Sep 15",
+          "doi": "10.1016/j.foodchem.2026.150102",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        },
+        {
+          "pmid": "42224820",
+          "title": "Functional reformulation of pork patties through the incorporation of linseed oil emulsion and ultrasound-treated mushroom by-products: Implications for nutritional quality and metabolomic profile.",
+          "journal": "Meat Sci",
+          "date": "2026 Sep",
+          "doi": "10.1016/j.meatsci.2026.110134",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "newest"
+        }
+      ]
+    },
+    "spawn_quality": {
+      "pubmedTerm": "(Pleurotus[tiab] OR \"oyster mushroom\"[tiab] OR \"oyster mushrooms\"[tiab]) AND (spawn[tiab]) AND (\"spawn rate\"[tiab] OR \"spawning rate\"[tiab] OR \"grain spawn\"[tiab] OR \"spawn age\"[tiab] OR \"spawn storage\"[tiab] OR \"inoculum\"[tiab]) AND (yield[tiab] OR \"biological efficiency\"[tiab])",
+      "totalHits2025to2026": 1,
+      "records": [
+        {
+          "pmid": "40111001",
+          "title": "Cultivation technology optimization and identification of secondary metabolites from elm oyster mushroom Hypsizygus ulmarius (Bull.) Redhead (Agaricomycetes) through GC-MS metabolomic profiling from India.",
+          "journal": "Mycologia",
+          "date": "2025 May-Jun",
+          "doi": "10.1080/00275514.2025.2452307",
+          "pmcid": null,
+          "archiveId": null,
+          "archiveStatus": "not in archive",
+          "retrievedBy": "relevance"
+        }
+      ]
+    }
+  },
+  "openAlexCrossCheck": {
+    "searchedWith": "OpenAlex works API, keyword search, type article, published from 2025-01-01, top 6 results",
+    "counts": {
+      "cold lime pasteurization": 12,
+      "sporeless": 14,
+      "wood pellets": 26,
+      "reusable container": 1,
+      "liquid vs grain spawn": 99,
+      "home cultivation": 0,
+      "spore allergy": 2,
+      "pressure cooker sterilization": 6,
+      "strain storage yield": 215,
+      "low-tech non-sterile substrate treatment": 2
+    },
+    "note": "Counts are OpenAlex keyword matches, mostly off-topic; none of the top results was a home-growing, container or pressure-cooker study."
+  }
+}

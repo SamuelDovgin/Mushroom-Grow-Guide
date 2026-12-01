@@ -14,5 +14,19 @@
   "partner_and_specialty": ["Tremella fuciformis, Cordyceps militaris, Morchella importuna, Morchella rufobrunnea", "fruiting, cultivation, domestication, nutrient bags", true],
   "tree_associated": ["Tuber melanosporum, Cantharellus cibarius, Boletus edulis, Tricholoma matsutake", "orchard, cultivation, inoculation, fruiting"],
   "selenium_oyster": ["Pleurotus ostreatus, Pleurotus djamor, Pleurotus pulmonarius, Pleurotus geesteranus, Pleurotus eryngii", "selenium, selenite, selenate", true],
-  "selenium_wood_and_compost": ["Hericium erinaceus, Hericium coralloides, Lentinula edodes, Agaricus bisporus, Grifola frondosa, Ganoderma lucidum", "selenium, selenite, selenate", true]
+  "selenium_wood_and_compost": ["Hericium erinaceus, Hericium coralloides, Lentinula edodes, Agaricus bisporus, Grifola frondosa, Ganoderma lucidum", "selenium, selenite, selenate", true],
+  "route_storage_tested_by_harvest": ["Pleurotus, oyster mushroom, basidiomycete, edible mushroom", "cryopreservation, long-term storage, sterile water, culture preservation, culture collection", true],
+  "route_degeneration": ["Pleurotus, Flammulina, Lentinula, Volvariella, Agaricus, edible mushroom", "degeneration, degenerated, subculture, successive transfer, strain aging"],
+  "route_liquid_culture_age": ["Pleurotus, oyster mushroom", "liquid spawn, liquid inoculum, liquid culture, submerged culture, inoculum age"],
+  "route_low_tech_treatment": ["Pleurotus, oyster mushroom", "pasteurization, pasteurized, non-sterile, hot water, hydrated lime, cold water, disinfection, boiling water", true],
+  "route_containers": ["Pleurotus, oyster mushroom", "bag, bucket, container, bottle, column, perforated", true],
+  "route_light_and_co2": ["Pleurotus, oyster mushroom", "light, blue light, LED, photoperiod, carbon dioxide, ventilation"],
+  "route_green_mold": ["Pleurotus, oyster mushroom, edible mushroom", "Trichoderma, green mold, green mould"],
+  "route_helpful_bacteria": ["Pleurotus, oyster mushroom", "growth-promoting bacteria, Bacillus, Pseudomonas, microbiome, bacterial community, biocontrol"],
+  "route_spent_substrate": ["Pleurotus, oyster mushroom", "spent mushroom substrate, spent substrate, recycled substrate, used substrate"],
+  "route_sporeless_heat_tolerant": ["Pleurotus, oyster mushroom", "sporeless, basidiospore, thermotolerance, heat tolerance, heat stress"],
+  "route_spore_exposure": ["oyster mushroom, Pleurotus, mushroom worker, mushroom growers", "hypersensitivity pneumonitis, allergy, spore exposure, occupational asthma"],
+  "route_uv_vitamin_d": ["mushroom, mushrooms, Pleurotus, Agaricus", "vitamin D, vitamin D2, ultraviolet, UV-B, sunlight"],
+  "route_pressure_cooker": ["pressure cooker, Instant Pot, electric pressure cooker, multicooker", "sterilization, sterilisation, biological indicator, autoclave"],
+  "route_home_growing": ["mushroom, mushrooms, Pleurotus", "home cultivation, hobby, household, small-scale, smallholder, low-cost cultivation", true]
 }

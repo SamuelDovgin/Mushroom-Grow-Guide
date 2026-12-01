@@ -1,6 +1,6 @@
 # Mushroom cultivation research archive
 
-*Compiled December 1, 2026.*
+*Compiled December 1, 2026. Extended the same day with a route-shaped frontier scan, a triage of the reading queue and a changelog of what the research changed on the site.*
 
 This archive follows the Microgreen Guide research project’s numbered topic notes, coverage audit, dated source log and hashed local files. It supports the cultivation guide with evidence on edible mushrooms, with the most detailed appraisal on the original 6-quart Instant Pot Pro, oyster agar and liquid culture, and whether strains remain productive after storage or repeated transfer.
 
@@ -17,6 +17,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 | What should I buy for home grows, and how much water should I add? | [07 · DIY substrates, species and hydration](07_diy_substrates/README.md) |
 | Which beginner method, substrate and oyster should I start with? | [08 · Beginner methods: kits, bags, buckets, tubs and beds](08_beginner_methods/README.md) |
 | How should I compare species, plan each stage, or read the selenium studies? | [09 · Beginner-to-expert species synthesis](09_species_synthesis/README.md) |
+| What is new in 2025–2026, what should I test at home, and how is the archive kept current? | [10 · Frontier scan and upkeep](10_frontier_and_upkeep/README.md) |
 
 ## What the evidence says
 
@@ -27,12 +28,14 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 
 ## Browse and maintain the archive
 
-The [source catalog](source_docs/README.md) contains **383 records**, including **98 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **395 records**, including **114 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)
 - [Source catalog data](catalog.json) and [appraised-source data](reviewed-sources.json)
 - [Card evidence data](card-evidence.json)
 - [Search and appraisal method](source_docs/search_method.md)
+- [Research changelog](CHANGELOG.md): what the research changed on the site, one line per change
+- [Frontier scan, triage and upkeep routine](10_frontier_and_upkeep/README.md)
 
-For the state of evidence on any card, start with its audit row and visit the appraised source. For a new source, keep a stable ID, study design, organism or equipment identification, endpoint, limitation and preservation status. Report changing vendor prices or instructions with a new observation date. Store and hash full text only where the available terms permit redistribution.
+For the state of evidence on any card, start with its audit row and visit the appraised source. For a new source, keep a stable ID, study design, organism or equipment identification, endpoint, limitation and preservation status. Report changing vendor prices or instructions with a new observation date. Store and hash full text only where the available terms permit redistribution. Records are never removed: a newer finding is added beside an older one, and a record judged off-route is tagged Set aside, not deleted.

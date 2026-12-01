@@ -1905,6 +1905,320 @@
     ]
   },
   {
+    "id": "S97",
+    "year": 2025,
+    "topics": [
+      "bank"
+    ],
+    "title": "Effect on viability and yield on Pleurotus pulmonarius and Ganoderma lucidum after 3 years of cryopreservation without cryoprotectants",
+    "url": "https://doi.org/10.1016/j.cryobiol.2025.105204",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Pleurotus pulmonarius and Ganoderma lucidum were stored for three years at −80 °C on sorghum grain, with no cryoprotectant and no thawing bath. All cultures regrew within 24 hours, and biological efficiency matched the same strains kept by subculture on agar at 5 °C.",
+    "limits": "Appraised from the abstract. It needs a −80 °C freezer, so it does not cover a home freezer near −18 °C, and the comparison is with agar subculture rather than sterile water vials. One oyster species; one of the few storage studies that fruited the cultures afterwards.",
+    "doi": "10.1016/j.cryobiol.2025.105204",
+    "pmid": "39880070",
+    "journal": "Cryobiology",
+    "authors": [
+      "N S Ramírez",
+      "D Lining",
+      "E Albertó",
+      "G Pose"
+    ]
+  },
+  {
+    "id": "S98",
+    "year": 2025,
+    "topics": [
+      "bank",
+      "genetics"
+    ],
+    "title": "Transcriptional analysis provides molecular insights into degeneration of the edible fungus Flammulina filiformis",
+    "url": "https://doi.org/10.1093/jambio/lxaf039",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "A cultivated enoki strain and a line derived from it by repeated subculture grew alike as mycelium, but the subcultured line fruited poorly. The two differed in 632 expressed genes, concentrated in oxidoreductase and peroxisome functions, and a stress-tolerance assay flagged the degenerated line before its mycelial growth changed.",
+    "limits": "Appraised from the abstract. Enoki (Flammulina filiformis), not oyster, and one pair of lines. It supports judging a culture by its harvest rather than its plate growth; it does not say how many home transfers it takes to lose yield.",
+    "doi": "10.1093/jambio/lxaf039",
+    "pmid": "39979020",
+    "journal": "Journal of Applied Microbiology",
+    "authors": [
+      "Caiyi Wang",
+      "Yu Sun",
+      "Xinyu Yang",
+      "Zehao Wang",
+      "Shibo Xiang",
+      "Zhuqing Huang",
+      "Yue Liang"
+    ]
+  },
+  {
+    "id": "S99",
+    "year": 2026,
+    "topics": [
+      "fruiting",
+      "species"
+    ],
+    "title": "Blue-Light Exposure Enhances Productivity, Total Phenolic Content, and Sensory Attributes in Edible Mushrooms: A Multispecies Study",
+    "url": "https://doi.org/10.1007/s11130-026-01555-4",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Five species on oak sawdust were incubated under blue light or in darkness. Blue light raised biological efficiency by a species-dependent margin, about 122% for P. ostreatus and 428% for P. djamor, and darkness gave elongated stems, pale caps and poorly formed fruit bodies, most of all in P. djamor.",
+    "limits": "Appraised from the abstract. Blue light is compared with darkness, not with a window or ordinary room light, and the intensity and hours need the full text. It supports giving a fruiting bucket light; it does not show that an LED beats indirect daylight.",
+    "doi": "10.1007/s11130-026-01555-4",
+    "pmid": "42560541",
+    "pmcid": "PMC13447471",
+    "journal": "Plant Foods for Human Nutrition",
+    "authors": [
+      "Atahualpa Guzmán-de-Casa",
+      "Eréndira Valencia-Avilés",
+      "Pedro A García-Saucedo",
+      "Erick Sierra-Campos",
+      "Teresita Del Carmen Ávila-Val",
+      "Víctor Gómez-Reyes",
+      "Víctor Olalde-Portugal"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S100",
+    "year": 2026,
+    "topics": [
+      "substrate",
+      "contamination"
+    ],
+    "title": "Native Bacteria Associated with Mushroom Cultivation Promote Mushroom Growth Through Multiple Mechanisms",
+    "url": "https://doi.org/10.3390/microorganisms14061181",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Four bacteria isolated from commercial P. ostreatus bags, Brevibacterium epidermidis, Acinetobacter soli and two Pseudomonas species, each raised fresh yield in co-inoculated bags, and one cut full colonization from about 30 to 14 days. Their exopolysaccharides, secreted proteins and volatile compounds promoted mycelial growth.",
+    "limits": "Appraised from the abstract. Strains isolated and applied in a laboratory and commercial-bag system; none is sold for home use, and adding bacteria to a home bucket is untested and could as easily invite spoilage.",
+    "doi": "10.3390/microorganisms14061181",
+    "pmid": "42354806",
+    "pmcid": "PMC13304464",
+    "journal": "Microorganisms",
+    "authors": [
+      "Ke Li",
+      "Huifang Zhao",
+      "Di Meng",
+      "Xinlei Zhang",
+      "Zemin Fang",
+      "Juanjuan Liu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S101",
+    "year": 2025,
+    "topics": [
+      "substrate"
+    ],
+    "title": "Combined Effect of Spent Mushroom Substrate and Agro-Industrial Residues on Pleurotus columbinus Production and Intra-Cellular Polysaccharide Synthesis",
+    "url": "https://doi.org/10.3390/biotech14020034",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "P. columbinus, a blue oyster, grew on blends of spent mushroom substrate with spent coffee grounds, faba bean residue, pistachio shells or wheat straw across a wide C/N range. Spent substrate mixed with coffee grounds or straw gave the highest biological efficiency, 59.3–87.1%, with or without bran or soy flour.",
+    "limits": "Appraised from the abstract. Laboratory-scale recipes using spent substrate from other production; how the blends were treated and contained is not in the abstract. It makes reusing a spent bucket worth a small trial, not a recipe.",
+    "doi": "10.3390/biotech14020034",
+    "pmid": "40407489",
+    "pmcid": "PMC12101409",
+    "journal": "BioTech",
+    "authors": [
+      "Marianna Dedousi",
+      "Chrysavgi Gardeli",
+      "Seraphim Papanikolaou",
+      "Panagiota Diamantopoulou"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S102",
+    "year": 2026,
+    "topics": [
+      "substrate"
+    ],
+    "title": "Bioactive metabolites in Hypsizygus marmoreus spent substrate enhanced Pleurotus ostreatus growth",
+    "url": "https://doi.org/10.1016/j.biortech.2025.133648",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Adding 10–30% spent substrate from beech mushroom (Hypsizygus marmoreus) to P. ostreatus substrate brought harvest forward by 2–6 days and improved fruiting and productivity. Water-soluble and volatile compounds from the spent substrate drove the effect, and five of them, including fulvic acid, valine and isoleucine, raised productivity on their own.",
+    "limits": "Appraised from the abstract. Spent substrate from a different species and an industrial system; a home bucket’s own spent pellets have not been tested. A proof of concept, not a dose.",
+    "doi": "10.1016/j.biortech.2025.133648",
+    "pmid": "41238132",
+    "journal": "Bioresource Technology",
+    "authors": [
+      "Yuan Guo",
+      "Yajie Zhang",
+      "Dianpeng Zhang",
+      "Yu Liu",
+      "Qiong Yu",
+      "Shuang Song",
+      "Caige Lu",
+      "Jianping Xu",
+      "Shouxian Wang"
+    ]
+  },
+  {
+    "id": "S103",
+    "year": 2025,
+    "topics": [
+      "genetics",
+      "fruiting"
+    ],
+    "title": "Pleurotus ostreatus mek1 is essential for meiosis and basidiospore production",
+    "url": "https://doi.org/10.1016/j.funbio.2025.101562",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Disrupting the meiosis gene mek1 with CRISPR/Cas9 in a dikaryotic P. ostreatus strain stopped basidiospore production, with meiosis halting at telophase I. The edited strain’s fruit bodies also lost their normal orientation and upward growth.",
+    "limits": "Appraised from the abstract. A gene-edited laboratory strain, not a variety on sale. It matters to the spore caution only if a sporeless strain reaches home growers, and the changed fruiting habit would matter in a bucket too.",
+    "doi": "10.1016/j.funbio.2025.101562",
+    "pmid": "40222769",
+    "journal": "Fungal Biology",
+    "authors": [
+      "Takehito Nakazawa",
+      "Takeshi Kobukata",
+      "Fuga Yamasaki",
+      "Junko Sugano",
+      "Minji Oh",
+      "Moriyuki Kawauchi",
+      "Yoichi Honda"
+    ]
+  },
+  {
+    "id": "S104",
+    "year": 2025,
+    "topics": [
+      "genetics"
+    ],
+    "title": "On site discrimination between two closely related commercial strains of oyster mushroom using a loop-mediated isothermal amplification (LAMP) test",
+    "url": "https://doi.org/10.1007/s11033-025-11156-0",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Field LAMP tests identify two closely related sporeless commercial oyster strains, SPOPPO and ALLERPO, within 30 minutes. A reaction on the msh4 gene separates them from spore-producing strains, because both carry a large insertion that inactivates the gene.",
+    "limits": "Appraised from the abstract. A strain-identity tool for two protected commercial varieties; it does not test fruiting, and neither strain appears among the guide’s home-grower sellers. It shows sporeless oyster strains are already in commercial use.",
+    "doi": "10.1007/s11033-025-11156-0",
+    "pmid": "41148377",
+    "pmcid": "PMC12568894",
+    "journal": "Molecular Biology Reports",
+    "authors": [
+      "Johan Baars",
+      "Viola Kurm",
+      "Bart Scholten",
+      "Yvonne Griekspoor",
+      "Brian Lavrijssen",
+      "Jurre A Steens",
+      "Marinus J M Smulders",
+      "Arend van Peer"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S105",
+    "year": 2026,
+    "topics": [
+      "genetics",
+      "fruiting"
+    ],
+    "title": "A Cell Wall-Associated Extracellular Catalase, PoCAT2, Confers Thermotolerance in Pleurotus ostreatus",
+    "url": "https://doi.org/10.1021/acs.jafc.6c09191",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "PoCAT2, a catalase held in the P. ostreatus cell wall, rose under heat stress and hydrogen peroxide. Strains overexpressing it scavenged more peroxide, grew better at optimal and raised temperatures, fruited sooner and yielded more.",
+    "limits": "Appraised from the abstract. An engineered laboratory strain; it marks a target for breeding heat-tolerant oysters, not something a home grower can apply. Relevant to summer temperatures only once such a strain is sold.",
+    "doi": "10.1021/acs.jafc.6c09191",
+    "pmid": "43049397",
+    "journal": "Journal of Agricultural and Food Chemistry",
+    "authors": [
+      "Chenxiao Zhou",
+      "Bingke Sun",
+      "Wenying Sun",
+      "Yanan Li",
+      "Haopeng Chai",
+      "Mehwish Buriro",
+      "Shichang Chen",
+      "Liyou Qiu",
+      "Yuqian Gao"
+    ]
+  },
+  {
+    "id": "S106",
+    "year": 2026,
+    "topics": [
+      "food"
+    ],
+    "title": "UV-Induced Nutritional Transformation of Mushrooms: From Molecular Shifts to Health Outcomes",
+    "url": "https://doi.org/10.1016/j.foodres.2025.118235",
+    "review": "Appraised source",
+    "kind": "Review",
+    "finding": "A review with a weighted meta-analysis of ultraviolet treatment of harvested mushrooms. UV-B converts ergosterol to vitamin D2 with species- and shape-specific optima; moderate doses raise vitamin D2 while heavy doses plateau or degrade nutrients, and trials show UV-treated mushrooms raise blood 25(OH)D2.",
+    "limits": "Appraised from the abstract. The modeled optimum is for sliced button mushrooms under UV-B lamps; doses for oysters, sunlight or a home lamp are not set here. It supports a modest after-harvest note, not a dose.",
+    "doi": "10.1016/j.foodres.2025.118235",
+    "pmid": "41703798",
+    "journal": "Food Research International",
+    "authors": [
+      "Augustine Edet Ben",
+      "Valerie Orsat"
+    ]
+  },
+  {
+    "id": "S107",
+    "year": 2026,
+    "topics": [
+      "food"
+    ],
+    "title": "Does Consuming Fresh Ultraviolet Light-Exposed Mushrooms Offset the Seasonal Decline in Serum Total 25OHD in Adults Classified as Overweight and Class I Obese? Results from a Randomized Controlled Trial",
+    "url": "https://doi.org/10.3390/foods15091572",
+    "review": "Appraised source",
+    "kind": "Randomized controlled trial",
+    "finding": "In a six-week randomized trial over late fall and winter, 41 adults ate 84 g of UV-exposed button mushrooms twice a day, made to hold 400 IU of vitamin D2 per serving, or a breadcrumb control. Blood 25(OH)D2 rose, but total 25(OH)D fell as much as in the control group, and only 67% of the mushroom samples contained vitamin D2.",
+    "limits": "Appraised from the abstract. Commercially UV-treated button mushrooms in adults classed as overweight, not home-treated oysters. It tempers the claim: UV mushrooms add D2 but did not prevent the winter fall in total vitamin D.",
+    "doi": "10.3390/foods15091572",
+    "pmid": "42121515",
+    "pmcid": "PMC13163831",
+    "journal": "Foods",
+    "authors": [
+      "Luz M Comboni",
+      "Emily S Glover",
+      "Skye C Napolitano",
+      "James C Fleet",
+      "Dan Foti",
+      "Matthew R Olson",
+      "Wayne W Campbell"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S108",
+    "year": 2026,
+    "topics": [
+      "liquid",
+      "substrate"
+    ],
+    "title": "Mycoponics: Controlled Bioproduction Utilizing Biophysical, Solid-State, Liquid Nutrient Delivery",
+    "url": "https://doi.org/10.1002/biot.70184",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Mycoponics grows mycelium on porous ceramic tubes fed with liquid nutrient medium; pores under 300 nm act as a filter that keeps microbes out. Blue oyster mushrooms formed two weeks after inoculation from liquid culture, with no grain spawn or bulk substrate, and activated carbon in the tubes cut colonization by 9 days and raised biomass 170%.",
+    "limits": "Appraised from the abstract. A laboratory system with custom ceramics and a defined medium; yield per run and contamination over repeated runs are not in the abstract. A far-horizon method, not a home route.",
+    "doi": "10.1002/biot.70184",
+    "pmid": "41645841",
+    "pmcid": "PMC12878557",
+    "journal": "Biotechnology Journal",
+    "authors": [
+      "D Marshall Porterfield",
+      "Simone X Moulton",
+      "Adriana K Sanchez",
+      "Anna Sorg",
+      "Tayla Koenig",
+      "M Shane Terrell",
+      "Sigrid Zahner",
+      "Alex Baena",
+      "Caitlin Proctor",
+      "Richard J Barker"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "id": "PMC10000407",
     "title": "Advances in Postharvest Storage and Preservation Strategies for Pleurotus eryngii",
     "year": 2023,
@@ -1939,6 +2253,12 @@
       "format": "xml.gz",
       "bytes": 31678,
       "sha256": "9a5fe9c0b119d2c151b1d78a9524a1d7b1b5f9d1954b1b610b5516fe7768ce58"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest storage of king oyster; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -1964,7 +2284,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Early screening of shiitake hybrids for fruiting ability; background for a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC10100773",
@@ -1999,6 +2325,12 @@
       "format": "xml.gz",
       "bytes": 11387,
       "sha256": "71adc6d230d41edac0ea7b18ebfe251c378ffdecc0e3fbb4d52a5706f5b925ba"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2028,6 +2360,12 @@
       "format": "xml.gz",
       "bytes": 25207,
       "sha256": "07535959205f6fceeb46e0b7c0845486c3792aba8cfe0bf28aaac7c6c864f2fb"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2060,6 +2398,12 @@
       "format": "xml.gz",
       "bytes": 22570,
       "sha256": "b4cf35d442e658460ab7d8024138691eb7e42e5c3f9a3fd5c53c65c800b66e20"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2082,7 +2426,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC10179115",
@@ -2117,6 +2467,12 @@
       "format": "xml.gz",
       "bytes": 27523,
       "sha256": "7656ba957a3578729283a21ede09ea5179b26c2e28ea58646cba13ec7f7fc3e9"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2148,6 +2504,12 @@
       "format": "xml.gz",
       "bytes": 29321,
       "sha256": "3c156b881acdc15e08f267ff5a4bf179c5e34b6e25f5d2f18ce95dfae5a4636f"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2178,6 +2540,12 @@
       "format": "xml.gz",
       "bytes": 25380,
       "sha256": "cb149d514c582d2e04478000aba3791f474d793afc376316b21060e7cf1569b6"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2208,6 +2576,12 @@
       "format": "xml.gz",
       "bytes": 22714,
       "sha256": "e530acc7302682ec30172c5b2fe94bdd3ae24e69b494aa2abb3b89ff5b0d4fd3"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Repeated tissue isolation caused degeneration in paddy straw mushroom; supports restarting from the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2243,6 +2617,12 @@
       "format": "xml.gz",
       "bytes": 24897,
       "sha256": "7f4e8d83b37c15bdd5de896c6b1a2b159716466843c05e7b1585415b8d8bd4ba"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2274,6 +2654,12 @@
       "format": "xml.gz",
       "bytes": 27318,
       "sha256": "7213e4b62857ada37e36e1638069b1eed6756c2c1780a0bdfe56a14b01367199"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2304,6 +2690,12 @@
       "format": "xml.gz",
       "bytes": 36032,
       "sha256": "5a884b0a33fb8d231e26bb1b8a61c3d85c024a4aac8f3cfccddd02217f17db80"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2334,6 +2726,12 @@
       "format": "xml.gz",
       "bytes": 22235,
       "sha256": "2d8d4c84288605b3fd0f22d403244f8135279f650be31a14b196b725e1fee660"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2365,6 +2763,12 @@
       "format": "xml.gz",
       "bytes": 17568,
       "sha256": "fc9c011cde7336d590699ba3952a9bfe801146e46dc55461a2ad1132ebfc53e6"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2392,6 +2796,12 @@
       "format": "xml.gz",
       "bytes": 10174,
       "sha256": "09f3d4fa1912536671910993f45e15da976d6115ea11dd59cf2fa3088bff1194"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest handling; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2427,6 +2837,12 @@
       "format": "xml.gz",
       "bytes": 28605,
       "sha256": "92bd3298a600b9714b8d4db82ec7f84b130b4ce825fd6dad6e9b4a6b49f8de64"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2463,6 +2879,12 @@
       "format": "xml.gz",
       "bytes": 16077,
       "sha256": "260b5d77162dc500c5122ed5d7bcd5d110ac5bb55ed92537cf386d3801e9c279"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2496,6 +2918,12 @@
       "format": "xml.gz",
       "bytes": 24074,
       "sha256": "4148f593cf9fa91aeeb37cec81f4d61b1b0502109ed653028eda5f9b8f006cff"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2527,6 +2955,12 @@
       "format": "xml.gz",
       "bytes": 22441,
       "sha256": "b39f12c704fcf9891b839d4ab71766dcc8f7595f255c3dcf3bd8fb9d523ce420"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest handling; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2555,6 +2989,12 @@
       "format": "xml.gz",
       "bytes": 27124,
       "sha256": "cf2b69c1af40eefbecd1a75a32b49589219f1b00b3d8f48965b304d4cab6ba41"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2585,6 +3025,12 @@
       "format": "xml.gz",
       "bytes": 25411,
       "sha256": "14ceb5fd3fc41e9cca08225b8cdfafaa4353582823aeba1cbb43d9acf64509fc"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2623,6 +3069,12 @@
       "format": "xml.gz",
       "bytes": 22138,
       "sha256": "fd06ef3f92005f391526654a0d05c08d9880ef7b46fb40211722f653d5b302ae"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2656,6 +3108,12 @@
       "format": "xml.gz",
       "bytes": 23143,
       "sha256": "e23c9ca1c58a7eda5441e0de0ca1307347c0ab3fd02ceaca5c351dccf6784a5d"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2684,6 +3142,12 @@
       "format": "xml.gz",
       "bytes": 30314,
       "sha256": "c9fc32dc829fb2277dd9f9f5d9003815daa4bced456ff5861b5726467ee75810"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: nutritional composition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2713,6 +3177,12 @@
       "format": "xml.gz",
       "bytes": 21604,
       "sha256": "6386ecef0d5f69e15db87a784420b7fc13351102b9fabb2074479a332138178e"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2742,6 +3212,12 @@
       "format": "pdf",
       "bytes": 1840530,
       "sha256": "e7889bf1b0a6867b3e809e0eda42fb5e0072567c5bd6537e9b9b254e918a8a18"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2768,7 +3244,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11009439",
@@ -2784,7 +3266,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11066026",
@@ -2816,6 +3304,12 @@
       "format": "xml.gz",
       "bytes": 21907,
       "sha256": "d0a42012b844e276896737316c3c5051c1e19f4156309f364f425a1349d3dbb8"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2848,6 +3342,12 @@
       "format": "xml.gz",
       "bytes": 24626,
       "sha256": "be1e6a273ae0d837b8adda43ac1e3796838eba0a988756338c9a4bbb15dc3ab2"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2877,6 +3377,12 @@
       "format": "xml.gz",
       "bytes": 55669,
       "sha256": "735f390abf57e8c6ead77bb469f1cb5eb9333afd4b634bd495522437d4ffbcc9"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest handling; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2910,6 +3416,12 @@
       "format": "xml.gz",
       "bytes": 18836,
       "sha256": "d5bebbe7e82ede6170e3973561d7ae46f35334ce00a64eb9676ae9b44577b058"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2939,6 +3451,12 @@
       "format": "xml.gz",
       "bytes": 25221,
       "sha256": "2e3d773bbbcacfc72f92b857528eedc500a9a73d59e67712165e5e48edf57bbb"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2966,6 +3484,12 @@
       "format": "xml.gz",
       "bytes": 22726,
       "sha256": "73090707fc67364d645455c19d5bf75b5c189c9ee75fb9e3533545d980748c34"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -2996,6 +3520,12 @@
       "format": "xml.gz",
       "bytes": 34113,
       "sha256": "2d69fb269961b6017f8f580220b8eef7a831c1dba843ba13cfbb00ce95d166fa"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3027,6 +3557,12 @@
       "format": "xml.gz",
       "bytes": 24734,
       "sha256": "b64746f721732d94567a2b4ed6129a0a0747a84783d16d4f6565755cbfb3b4ba"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Light and fruit body color in enoki; background for the light trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3054,6 +3590,12 @@
       "format": "pdf",
       "bytes": 1257146,
       "sha256": "2724b3854a67dd5fd2f909e6c78561ff3b31cb35d432b331419850218c0492bd"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3090,6 +3632,12 @@
       "format": "xml.gz",
       "bytes": 20428,
       "sha256": "5c0d3d2e66b5d95ff61d31097be666d92b87c0967c39d32b329dd479828cd380"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3123,6 +3671,12 @@
       "format": "pdf",
       "bytes": 1209057,
       "sha256": "b6ef107cdcbe76ca4296e1e330cc9d8b0840e4a8c9824ed15b1145d962b95848"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3145,7 +3699,13 @@
       "food"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11337655",
@@ -3172,7 +3732,13 @@
       "food"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC1134804",
@@ -3193,7 +3759,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11355433",
@@ -3224,6 +3796,12 @@
       "format": "xml.gz",
       "bytes": 22434,
       "sha256": "298249d2d111434a4f50faf6c4ada3f9816e966300097fbf0c910a709f522d45"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3255,6 +3833,12 @@
       "format": "pdf",
       "bytes": 1763720,
       "sha256": "cfceaa659c1cbb77ba63a6472ec7388a0c38facad8387ee1ab6cb84572a45047"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "P. ostreatus on grass substrates; background for substrate trials.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3285,6 +3869,12 @@
       "format": "xml.gz",
       "bytes": 21026,
       "sha256": "8b3800e6f81f8113a459368d0d32400e5a9723e317eba67b933296215f9ad124"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: nutritional composition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3305,7 +3895,13 @@
       "pressure"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Air displacement in steam autoclaves; background for the pot step.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11538048",
@@ -3339,6 +3935,12 @@
       "format": "xml.gz",
       "bytes": 33972,
       "sha256": "711fe506dab1d5875e52c23c3ab723d923df0f33a5ccb64ba1da3c3d191c4faf"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3369,6 +3971,12 @@
       "format": "xml.gz",
       "bytes": 31299,
       "sha256": "58675a53fd151aff0b06af4f703701b4a99634d4ac72a1484ed18bd4b4ee9b8f"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3403,6 +4011,12 @@
       "format": "pdf",
       "bytes": 988979,
       "sha256": "2a789dfaa461fda97d772ac068433c3a2fb6bc7cb105f010239ecfe46792e0ce"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3437,6 +4051,12 @@
       "format": "xml.gz",
       "bytes": 24500,
       "sha256": "1e0cd14ce1d19333e678313b2d050f4aecf7c6857713ad664a7eee60f3d669da"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Beeswax waste raised oyster yield; a supplement, not a home step.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3466,6 +4086,12 @@
       "format": "xml.gz",
       "bytes": 46884,
       "sha256": "ce08b2913c5b63cb0d068332c734b57c5a094d11781c6291ce1f11050e7013e0"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3492,7 +4118,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11749003",
@@ -3514,7 +4146,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Blue light and shiitake fruiting on sawdust; background for the light trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11749117",
@@ -3534,7 +4172,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11766388",
@@ -3563,6 +4207,12 @@
       "format": "xml.gz",
       "bytes": 20394,
       "sha256": "89153ab6cc72f17de49b1077555612a0b4129892354c8f4a95c4c7eb9d38c830"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Subculture degeneration in paddy straw mushroom; background for the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3584,7 +4234,13 @@
       "pressure"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Autoclave cycle variables in practice; background for the pot step.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11841171",
@@ -3604,7 +4260,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11856532",
@@ -3641,6 +4303,12 @@
       "format": "xml.gz",
       "bytes": 25513,
       "sha256": "1d24c056d9d0fec83bfd7521ebcbb3ae97cc435770ef45b9992a6126da97c6a1"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3675,6 +4343,12 @@
       "format": "xml.gz",
       "bytes": 29122,
       "sha256": "b4ae309fa481e7be386509edb41406300efead071d1bc6df86f2f93d3d2b8743"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3699,7 +4373,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11912283",
@@ -3718,7 +4398,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC11941170",
@@ -3753,6 +4439,12 @@
       "format": "pdf",
       "bytes": 1120374,
       "sha256": "4790605dacdd6009252499b16b9f8d4cce5c19ef3ea790fde142af6abb7a65f6"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Three Pleurotus species on pasteurized grass; background for low-tech treatment trials.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3784,6 +4476,12 @@
       "format": "xml.gz",
       "bytes": 22270,
       "sha256": "ac2b3430f39d8df95727eba876e5ae834e88f0d681ffc153f3c83a3909ef48a6"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3816,6 +4514,12 @@
       "format": "xml.gz",
       "bytes": 26335,
       "sha256": "a3a511955a25ecee2f451f6aa4aba9f5c7f131e3156617fa6ec03e03cd0b8b8e"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: crop rotation after mushroom farming.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3843,6 +4547,12 @@
       "format": "xml.gz",
       "bytes": 44913,
       "sha256": "de36dc61182d032638d1e631a680d8d890b584ab1dc6a9f44bea5f97dabe3a3c"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest handling; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3910,6 +4620,12 @@
       "format": "xml.gz",
       "bytes": 28848,
       "sha256": "09e61fbbf62dbb0223fb69dca3f8aee622b7a25f1adcf52df2012087f0b72b54"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3939,6 +4655,12 @@
       "format": "xml.gz",
       "bytes": 28838,
       "sha256": "1ebba0129bb582015c2892e9376d639a3311726b4dc3d8f9fd4d49e8fa3383a8"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -3971,6 +4693,12 @@
       "format": "xml.gz",
       "bytes": 36051,
       "sha256": "040167cbd7dc65a6f03a77d478139fbeffce61ccba814901c8eba8e5fe0692e1"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4003,6 +4731,12 @@
       "format": "xml.gz",
       "bytes": 26353,
       "sha256": "85953449adc26972ec9fc8a85f150a1b5facdebab4aed07f78043d0e9ecd21a3"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: morel distribution modeling.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4034,6 +4768,12 @@
       "format": "xml.gz",
       "bytes": 24916,
       "sha256": "1e24a09801b90a7f9e793021c70a9f6fd518310a7f2f22c21134677efc5af921"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Nucleotide additions raised P. ostreatus yield; a supplement, not a home step.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4092,7 +4832,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Spent-substrate biochar in oyster production; background for the spent-bucket trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC12387193",
@@ -4123,6 +4869,12 @@
       "format": "xml.gz",
       "bytes": 37577,
       "sha256": "91b6c569a3aec7063cc6e0376d54bd7e92ea4fcd3c354401219f184e04512023"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4146,7 +4898,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC12470810",
@@ -4209,6 +4967,12 @@
       "format": "pdf",
       "bytes": 1831638,
       "sha256": "eb65a7870a427b986f7a15f97b1712bd9f4c474d062575a0247ced70e7d0ce3c"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4241,6 +5005,12 @@
       "format": "xml.gz",
       "bytes": 37118,
       "sha256": "966fbbc6b160afee9cc6a3721f27bd5dc8649b90368d9bfd8268a2593dc622cb"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4272,6 +5042,12 @@
       "format": "xml.gz",
       "bytes": 29247,
       "sha256": "a3bd72f652beedb5975a04c418c37d26f2af0aa453aafb61f42a23ebd03fea82"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4300,6 +5076,12 @@
       "format": "xml.gz",
       "bytes": 35011,
       "sha256": "2fc2ff8fddc650c3216d29cfd1fe84106511d5e1356bce19ae2e48ce8400fe72"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster yield on agri-food wastes; background for substrate trials.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4323,7 +5105,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC12712628",
@@ -4352,6 +5140,12 @@
       "format": "xml.gz",
       "bytes": 20710,
       "sha256": "468910dda7488b95d04947cd0a613eaf14e67c9c02d7a3ce6432a2a7e3ded0f4"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4385,6 +5179,12 @@
       "format": "pdf",
       "bytes": 1507610,
       "sha256": "49392cb2d38ccfda6d5eb1adb546cefc5846280f655391be363ec4e346102943"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4416,6 +5216,12 @@
       "format": "xml.gz",
       "bytes": 26923,
       "sha256": "ab470039cd3a8bcb87c35852c561dd1feae3a856097f374c240c18f474d52d35"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4445,6 +5251,12 @@
       "format": "xml.gz",
       "bytes": 26753,
       "sha256": "f51a63151608ca35ced4a9482045ff8398cc575f5335a5939b3f35d7a6841da7"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4478,6 +5290,12 @@
       "format": "xml.gz",
       "bytes": 23697,
       "sha256": "d3fbf1e856c3c9f6d12ef1ae6b88972ec9cb5ba2dbe7da093b3221cdacc025c4"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Light quality and photoperiod in fruiting; background for the light trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4509,6 +5327,12 @@
       "format": "xml.gz",
       "bytes": 22821,
       "sha256": "045e95bb9069bd294e422c481f6dff38bfc74d8b8f49799018d0114b48c1184a"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4538,6 +5362,12 @@
       "format": "xml.gz",
       "bytes": 37549,
       "sha256": "eb959f4a6d0896257d796de624a938eaf9fca6131617f28c9803f62915e4848f"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4567,6 +5397,12 @@
       "format": "xml.gz",
       "bytes": 22520,
       "sha256": "a465b9cb1523e84503fa8cea8375c1062a98e6cdcb97ebe62f7a2efa4a6d8f04"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4597,6 +5433,12 @@
       "format": "xml.gz",
       "bytes": 30035,
       "sha256": "72470edbbf7280f30833adfaee67ea7df1595b8ec13ba1a559e09e750fc563a5"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4631,6 +5473,12 @@
       "format": "xml.gz",
       "bytes": 37096,
       "sha256": "85c5df4bf1e250ba9ce8b1b84c3ca239802896a1132aa723d610a1c2ac9aa117"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4661,6 +5509,12 @@
       "format": "xml.gz",
       "bytes": 58438,
       "sha256": "12bcf36de4985d2cdf402e9fb42ea61d79812997845d886d43444423d48acedf"
+    },
+    "triage": {
+      "tag": "Promote",
+      "note": "A 2026 review of microbial contamination of fresh edible mushrooms: could change how the harvest is handled and stored.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4693,6 +5547,12 @@
       "format": "xml.gz",
       "bytes": 25853,
       "sha256": "641a61218df78cf8115f443039d7f774553fd9d72f51155dd59eef899eaf1ab5"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4720,6 +5580,12 @@
       "format": "xml.gz",
       "bytes": 56648,
       "sha256": "8f86e3ba97175fdae120e960d8202a436dd00052491e5283daa64e0f26dca798"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4749,6 +5615,12 @@
       "format": "xml.gz",
       "bytes": 28407,
       "sha256": "081d409328ca20fcc7ab9d8d87e8daa41ff71f9d09ad312492f33cd4b1bc237c"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Detecting P. ostreatus harvest maturity; background for when to pick.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4780,6 +5652,12 @@
       "format": "xml.gz",
       "bytes": 32212,
       "sha256": "fe36aeb9b6ea83e479c14d30ec83c33cb7a90e2ed2dd9eed2df0631c43883223"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4800,16 +5678,25 @@
     "kind": "Research article",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301140/",
     "topics": [
-      "substrate"
+      "substrate",
+      "fruiting"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC13301140.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13301140",
       "format": "xml.gz",
       "bytes": 27978,
       "sha256": "efe79fa65a36cad70a966d0707e6fcf01dbbd6c4c896a64d7ffd432b60e94be6"
+    },
+    "finding": "At one commercial facility, white light for 0–12 hours followed by blue light for 6 hours or until harvest changed cap color, texture, nutrients and yield in P. pulmonarius ‘Jinxiu’. Continuous blue darkened the caps, and after a white-light start the shorter blue period gave more yield; 8 hours of white then continuous blue scored best overall and second for yield.",
+    "limits": "Appraised from the abstract; the archived JATS file holds the full text. One cultivar at one site, as the authors stress, under industrial lighting. A home light trial can test whether light timing matters for blue oyster at all.",
+    "triage": {
+      "tag": "Promote",
+      "note": "Appraised 2026-12-01 in the frontier pass; see 10_frontier_and_upkeep.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4832,16 +5719,25 @@
     "kind": "Research article",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13302646/",
     "topics": [
-      "contamination"
+      "contamination",
+      "substrate"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC13302646.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13302646",
       "format": "xml.gz",
       "bytes": 34810,
       "sha256": "0f25b1119b5b76942bfe220182d8259e1214ea519de20b5e1937b1b6e50f7f9a"
+    },
+    "finding": "Twenty P. ostreatus strains were screened and the best, PXF9, grown on coffee parchment and Cenchrus fungigraminus grass in Papua New Guinea. Full sterilization with aseptic inoculation gave the highest biological efficiency, 83%, and the fastest colonization, 21 days; short or no sterilization with open inoculation yielded less but still returned a profit per 24 bags.",
+    "limits": "Appraised from the abstract; the archived JATS file holds the full text. Tropical residues, a selected strain and smallholder bags, not hardwood pellets in a bucket. It shows that low-tech treatment trades yield for cost; it does not test boiling water over pellets.",
+    "triage": {
+      "tag": "Promote",
+      "note": "Appraised 2026-12-01 in the frontier pass; see 10_frontier_and_upkeep.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4878,6 +5774,12 @@
       "format": "xml.gz",
       "bytes": 26138,
       "sha256": "d7637df8eafca150a45502db59d98027315afed1b8f922bcc33cf16fba806b39"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4904,7 +5806,13 @@
       "bank"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Degeneration candidates in button mushroom; background for the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC13360935",
@@ -4937,6 +5845,12 @@
       "format": "xml.gz",
       "bytes": 32716,
       "sha256": "b2bddfc1f768a7ae17a47a19314255930157b0b65e59f12be9d9e63c483f7232"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4962,13 +5876,21 @@
       "contamination"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC13364761.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13364761",
       "format": "xml.gz",
       "bytes": 39057,
       "sha256": "d4ee698afacda1ae77b161e33be943982dabdb78bfb3f319a3f674216a0e3c5c"
+    },
+    "finding": "Delftia acidovorans strain 24b, isolated from mildly diseased oyster fruit bodies, inhibited Pseudomonas tolaasii in culture and reduced brown blotch in bag cultivation, working far better applied before infection than after. Its genome carries siderophore clusters and no known virulence genes.",
+    "limits": "Appraised from the abstract; the archived JATS file holds the full text. A biocontrol candidate in bag trials, not a product. Brown blotch is a fruiting-stage bacterial problem that a home grower manages with airflow and drier caps.",
+    "triage": {
+      "tag": "Promote",
+      "note": "Appraised 2026-12-01 in the frontier pass; see 10_frontier_and_upkeep.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -4995,7 +5917,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of spent substrate.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC13412684",
@@ -5026,6 +5954,12 @@
       "format": "xml.gz",
       "bytes": 20948,
       "sha256": "2bf58bc59e8036e385bc257df93da4f155ab5be9410d8e64b3578aa735c349ff"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5058,6 +5992,12 @@
       "format": "xml.gz",
       "bytes": 24084,
       "sha256": "7e4f5764ee8dcc8ba2dd60b13dfb0c847582b8d7a216a39b84e85faca94eca57"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5090,6 +6030,12 @@
       "format": "xml.gz",
       "bytes": 24529,
       "sha256": "7e00351f949123756b725475a83988ff69bd7b348b2e51e51babe43db90a8144"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5113,7 +6059,15 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Appraised source",
+    "finding": "A review of Trichoderma green mold in mushroom growing. Trichoderma favors nitrogen-rich substrate with a C/N ratio of about 15–25:1, warmer conditions and cellulose, while mushrooms need a C/N of about 30–90:1 and lignin-degrading enzymes. The control measures it lists are lignin-rich substrate at a suitable C/N, temperature control, ventilation, sanitation and clean spawn.",
+    "limits": "Appraised from the abstract. A narrative review without new trials. Its measures fit plain hardwood pellets and a 65–75 °F colonizing range but have not been tested in a home bucket.",
+    "triage": {
+      "tag": "Promote",
+      "note": "Appraised 2026-12-01 in the frontier pass; see 10_frontier_and_upkeep.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC13472422",
@@ -5142,6 +6096,12 @@
       "format": "xml.gz",
       "bytes": 60821,
       "sha256": "3faa153920717a5da9d4949c79385e9fd329160adce7a2b5a1b8ad51048ff893"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5164,7 +6124,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC13511797",
@@ -5194,6 +6160,12 @@
       "format": "xml.gz",
       "bytes": 24846,
       "sha256": "b279c37f15239d7f145acf6767b36882f99a20eb19e67f203bfdb85719df750e"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5225,6 +6197,12 @@
       "format": "xml.gz",
       "bytes": 33261,
       "sha256": "eb94a734276ba5234cfa53557b0292dbd549659590616bb9e839ee29aaf86d0a"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5253,6 +6231,12 @@
       "format": "xml.gz",
       "bytes": 32086,
       "sha256": "f4b711cfdc0b5b95944924348fcbb2e9aa6907de00bb243439cccf5a84e928d5"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: mycelium grown as food rather than fruiting.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5284,6 +6268,12 @@
       "format": "xml.gz",
       "bytes": 30360,
       "sha256": "77f6664a2cbf490f8988dfbdf9c182fb142f4ba7864dd747e40c60da3d6c6453"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5316,6 +6306,12 @@
       "format": "xml.gz",
       "bytes": 24846,
       "sha256": "b1034b4c3c05e9a92de32340a8bbebf03a6fa9d157e94152ceaadce1e2353f5c"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Seven RNA viruses in one P. ostreatus strain; background for unexplained yield loss.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5345,6 +6341,12 @@
       "format": "xml.gz",
       "bytes": 25149,
       "sha256": "650ce2f42648a2109a68eafabce7fa383af6ce7dfb167aff3284e34401580827"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5376,6 +6378,12 @@
       "format": "xml.gz",
       "bytes": 26231,
       "sha256": "f5ff675956362084f3bd2715b6151f87dd380731a96c367d05b6075297017978"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5404,6 +6412,12 @@
       "format": "xml.gz",
       "bytes": 25129,
       "sha256": "700a873c77543209268b75d0fc8da1517c360468df646de32b12a3ad1105c9e8"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5435,7 +6449,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC13687431",
@@ -5464,6 +6484,12 @@
       "format": "xml.gz",
       "bytes": 32608,
       "sha256": "f969569bb2064a4e490d2b2d56787bacff2248cda07ae43828cb156194fb8e10"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5497,6 +6523,12 @@
       "format": "xml.gz",
       "bytes": 44314,
       "sha256": "76dd9fd29234bf934942ee979320ac62fa1a97ac13a38dcd2ee5901bd9760cc0"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing conditions for wood ear; background for a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5519,7 +6551,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC13806296",
@@ -5550,6 +6588,12 @@
       "format": "xml.gz",
       "bytes": 40782,
       "sha256": "a32fb38aea7584cbb64b62ee3777ccd8f3ae938274743aa15e51d93c0461c074"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5583,6 +6627,12 @@
       "format": "xml.gz",
       "bytes": 34502,
       "sha256": "6e51b8807ab8df9bfd4e2289338ea01545f617f1555e1fe91054bbf390d4bf6a"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "A second crop grown on spent oyster substrate; background for the spent-bucket trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5602,7 +6652,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC204285",
@@ -5620,7 +6676,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Fruiting at high temperature in enoki; background for summer strains.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC2168202",
@@ -5647,7 +6709,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC251689",
@@ -5666,7 +6734,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC251690",
@@ -5685,7 +6759,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC2820988",
@@ -5715,6 +6795,12 @@
       "format": "xml.gz",
       "bytes": 12625,
       "sha256": "0a97efe86b94287bc6add031edf0d352a90916f6203a426a111dc2965303e920"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5734,7 +6820,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3209878",
@@ -5784,7 +6876,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3385085",
@@ -5811,7 +6909,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3388712",
@@ -5829,7 +6933,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3426667",
@@ -5858,6 +6968,12 @@
       "format": "xml.gz",
       "bytes": 18191,
       "sha256": "19ef74799237013b3a03fe6d00af989c69ccaf23f5fd95037b363f3826fa7b57"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5886,6 +7002,12 @@
       "format": "xml.gz",
       "bytes": 11895,
       "sha256": "74e175060adfc3d15d092fae71443db72c77eb55bc4a2d25a392c7902d603c01"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5908,7 +7030,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3683140",
@@ -5937,6 +7065,12 @@
       "format": "xml.gz",
       "bytes": 14607,
       "sha256": "4e5d51a48de0354c7f25a8959bbeac120cb359db603bfe510cdf96b72904e7c1"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -5960,7 +7094,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3730901",
@@ -5982,7 +7122,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3741522",
@@ -6009,7 +7155,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3741561",
@@ -6032,7 +7184,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3741564",
@@ -6054,7 +7212,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3741600",
@@ -6073,7 +7237,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC374823",
@@ -6091,7 +7261,13 @@
       "pressure"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: a 1924 medium-preparation method.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3749385",
@@ -6114,7 +7290,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3749448",
@@ -6138,7 +7320,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: wild mycorrhizal ecology.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3755186",
@@ -6160,7 +7348,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Promote",
+      "note": "P. ostreatus fruited in bottles on recycled substrate: direct input for the spent-bucket reuse trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3755207",
@@ -6181,7 +7375,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3763178",
@@ -6203,7 +7403,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3768897",
@@ -6221,7 +7427,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3769556",
@@ -6241,7 +7453,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Trichoderma species behind green mold in oyster farms; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3769561",
@@ -6265,7 +7483,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3769576",
@@ -6291,7 +7515,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3774852",
@@ -6312,7 +7542,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3774854",
@@ -6337,7 +7573,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Abnormal oyster fruit bodies under artificial conditions; background for the fruiting rows on Fix.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3774883",
@@ -6360,7 +7602,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC3905124",
@@ -6381,7 +7629,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4004946",
@@ -6401,7 +7655,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4004947",
@@ -6423,7 +7683,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4077555",
@@ -6452,6 +7718,12 @@
       "format": "pdf",
       "bytes": 1803304,
       "sha256": "73b67440e3a76eeee06cd5792d27a0e17eda4e05941508032bd0a9a4e86435b2"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6487,6 +7759,12 @@
       "format": "pdf",
       "bytes": 810305,
       "sha256": "91ec8d3c875911ed6ab7d88844765d95acf08890c2b4c1bbda744d1f0a92b9d7"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6514,7 +7792,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4206800",
@@ -6535,7 +7819,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4250492",
@@ -6555,7 +7845,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4281436",
@@ -6582,6 +7878,12 @@
       "format": "xml.gz",
       "bytes": 18170,
       "sha256": "afcd4cc8f3fa9ed6d12dd3a3c6d19e4238de67bc4f744944aa8b988bd04529fd"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6602,7 +7904,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Promote",
+      "note": "Treatments to control Trichoderma during spawning of wood-loving mushrooms: could change the packing step or the green-mold row on the Fix page, if any treatment is home-safe.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4383556",
@@ -6634,6 +7942,12 @@
       "format": "xml.gz",
       "bytes": 27197,
       "sha256": "ba37cfa4e53454fc87a35b415874d05c3a144a18dbd0c7967b191ee2bc78636d"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6657,7 +7971,13 @@
       "food"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4397376",
@@ -6677,7 +7997,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4397378",
@@ -6697,7 +8023,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC4434417",
@@ -6726,6 +8058,12 @@
       "format": "pdf",
       "bytes": 985864,
       "sha256": "1f9c6b4d514276032e3365c5afc15f9c495823d767b54c817a9d9f4051c0e737"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6746,7 +8084,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC5050175",
@@ -6774,6 +8118,12 @@
       "format": "xml.gz",
       "bytes": 15415,
       "sha256": "4d4fc8b41338e7d0ff973592ea933062452938ca6495bc9e9e071bc9b1b1df66"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6806,6 +8156,12 @@
       "format": "pdf",
       "bytes": 1616881,
       "sha256": "fde7764f0a7be807716a6a4c1d2b75fd8ac27ab6551c38a1246fd8eef68b5fcb"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6836,6 +8192,12 @@
       "format": "xml.gz",
       "bytes": 17661,
       "sha256": "9fcf54df8b22fe627de8ece360b603864de073c47e3efa9ed4d29fba52acb595"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6856,7 +8218,13 @@
       "pressure"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Promote",
+      "note": "Classic study of trapped air lowering steam sterilization: could settle whether a pre-seal steam purge matters in the Instant Pot Pro.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC5595706",
@@ -6886,6 +8254,12 @@
       "format": "xml.gz",
       "bytes": 17702,
       "sha256": "4afebd4341df7d81d452cea2e75be8930782483feafd822e2110cb9f3a177725"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6912,6 +8286,12 @@
       "format": "xml.gz",
       "bytes": 19496,
       "sha256": "dc823b70fa36ac6ab4cabcc0a2bbb5828d383e999994d09ffb64ec4491761f41"
+    },
+    "triage": {
+      "tag": "Promote",
+      "note": "P. ostreatus quality after different drying methods and pretreatments: could set the drying advice on After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -6940,6 +8320,12 @@
       "format": "pdf",
       "bytes": 1408486,
       "sha256": "35c85d3ae2c59ccc9b192686e38bc37f61ce0604ab12a51403f4fac2ea032e36"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7002,6 +8388,12 @@
       "format": "xml.gz",
       "bytes": 30115,
       "sha256": "d5d466066a0ebf9e86783405a8d4034c8bc47e4650083ddebd3dc73ae1136563"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7030,6 +8422,12 @@
       "format": "xml.gz",
       "bytes": 24145,
       "sha256": "e4559feadd4397912d2346c22de9c9133b55b720ce06d129b22df324d7421723"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: wild mycorrhizal ecology.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7058,6 +8456,12 @@
       "format": "xml.gz",
       "bytes": 16516,
       "sha256": "245983a6ac193e30b0be2294ef8d98263afae4c92d2774674bcac8e41ac2a0bb"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7080,7 +8484,13 @@
       "bank"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Long-term cryopreservation of basidiomycetes; background for the culture bank methods.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC5913831",
@@ -7105,7 +8515,13 @@
       "bank"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Grain cryopreservation at −75 °C and −20 °C (Agaricus subrufescens); background for the home-freezer method card.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6023295",
@@ -7133,6 +8549,12 @@
       "format": "pdf",
       "bytes": 914341,
       "sha256": "d09c00657bfe27540f276966e792d55cdcf730bbea4238a85d0576708c6bfeb4"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7157,7 +8579,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest handling; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6037074",
@@ -7178,7 +8606,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "P. ostreatus yield on supplemented corncobs; background for substrate trials.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6037080",
@@ -7205,7 +8639,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6049180",
@@ -7229,7 +8669,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6059060",
@@ -7262,6 +8708,12 @@
       "format": "xml.gz",
       "bytes": 47335,
       "sha256": "ea3544eba5b88da8aee0dcd0e9dfabaf57fa6759bb3b3667a6537aba492db975"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7284,7 +8736,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6259746",
@@ -7311,6 +8769,12 @@
       "format": "pdf",
       "bytes": 448746,
       "sha256": "10f17938419595b91eadd5355b355d0747c3dbce647b602a570e00e7b099e6bb"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7341,6 +8805,12 @@
       "format": "xml.gz",
       "bytes": 16608,
       "sha256": "f3d631aee1986217a019f9f5247d1436880f2e78b294dcfa8425d582c620515b"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7370,6 +8840,12 @@
       "format": "xml.gz",
       "bytes": 18936,
       "sha256": "195fa3c9b58fef2d56399441a589a43385fe98d8bc86522633bcc0740c21c3c2"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7391,7 +8867,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6328809",
@@ -7412,7 +8894,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster on straw treated with alkaline water; background for low-tech treatment trials.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6333644",
@@ -7441,6 +8929,12 @@
       "format": "xml.gz",
       "bytes": 22335,
       "sha256": "96f399552197d48df0717cc6819c57aeb478d3949696412fb9e768453ee367da"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "A marker of spawn maturity in another oyster species; background for judging when grain is ready.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7474,6 +8968,12 @@
       "format": "xml.gz",
       "bytes": 16042,
       "sha256": "bec670fe37fed547d2c36d0bf78fad171c70a19a72a81af4c050ef8cc0300c55"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest treatment of paddy straw mushroom; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7502,6 +9002,12 @@
       "format": "pdf",
       "bytes": 505900,
       "sha256": "5fe79fdd223d90d12d1d967239a779ae2163e6ac079ccb39412825fa8b5062e3"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7535,6 +9041,12 @@
       "format": "xml.gz",
       "bytes": 36313,
       "sha256": "acda77b19047644d0a6a101d90305057f73d4e73a3ab0eb2a4b3b69a44ef8020"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7567,6 +9079,12 @@
       "format": "xml.gz",
       "bytes": 24072,
       "sha256": "1a711d2efdc19c9a31fc260f813d44cb615d4d548735c0c0cbe25cb95761b991"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7587,7 +9105,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6680548",
@@ -7617,6 +9141,12 @@
       "format": "xml.gz",
       "bytes": 20909,
       "sha256": "5289be56d25863bdcdd27e9a56728ba6cd71f3d83ba7ad018d0dfb3968fb46e7"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7640,7 +9170,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Review of oyster strain breeding; background for choosing a strain.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6733957",
@@ -7671,6 +9207,12 @@
       "format": "xml.gz",
       "bytes": 21696,
       "sha256": "e2e299bc83626525123150fee6cb79b25b6eb4555cae5dd68ad065a5d45492bf"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Subculture degeneration in paddy straw mushroom; background for the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7704,6 +9246,12 @@
       "format": "pdf",
       "bytes": 985418,
       "sha256": "a0baf2ec11b5fb251aeb3cacd95a62e2d93ce503c38dd7080227f2cd58a6960f"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7730,6 +9278,12 @@
       "format": "xml.gz",
       "bytes": 14203,
       "sha256": "3f977f5ad508c06b26e5b28761f95a6b9425db574acce2fbb541a46cf288e343"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "A low-cost agar for Pleurotus tissue culture; background for the bench page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7752,7 +9306,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC6917577",
@@ -7782,6 +9342,12 @@
       "format": "xml.gz",
       "bytes": 30468,
       "sha256": "fbb9c9d9b85613c8d147d49851a5d8047f0601858840d5598a1dd8c436fd34d1"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7816,6 +9382,12 @@
       "format": "xml.gz",
       "bytes": 32535,
       "sha256": "df74f64154e0f8b8403b1ad497d52c51110399244e7f47321ddaca94ab27f444"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Brown blotch resistance across Pleurotus strains; background for choosing a strain and for Fix.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7844,6 +9416,12 @@
       "format": "pdf",
       "bytes": 1273273,
       "sha256": "56a99defb08889af675787f1913d2c4abbd3b182e4d762d049a02e11e409d97c"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7874,6 +9452,12 @@
       "format": "xml.gz",
       "bytes": 14848,
       "sha256": "8a5684bf98d722ddcaeb332da0e8bf2426797d402a6af3c5a2d3de3fd5009af6"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Blue and red light responses in oyster; background for the light trial.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7903,6 +9487,12 @@
       "format": "xml.gz",
       "bytes": 20054,
       "sha256": "e7229a16c969184583b5465ca32fd25c8ab12fe56ec73a2adc48088b17fe7e88"
+    },
+    "triage": {
+      "tag": "Promote",
+      "note": "A mycovirus lowered fruiting yield in P. ostreatus: a falling yield that a fresh vault restart cannot cure, since a virus travels with the strain. Candidate row for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7934,6 +9524,12 @@
       "format": "xml.gz",
       "bytes": 28664,
       "sha256": "e013261b6a16802c445a74c0b2935a1ca6235d0a7220d0c0fcf41482c0fdcd00"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Selenium and zinc biofortification of king oyster; background for the selenium note in 09_species_synthesis.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7966,6 +9562,12 @@
       "format": "xml.gz",
       "bytes": 16176,
       "sha256": "adfc2a94c5c5829e0a1b187c0c8d9b80c0494a43b121a3b5ac102b437027cb4b"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -7995,6 +9597,12 @@
       "format": "xml.gz",
       "bytes": 29846,
       "sha256": "eb1d4d032735042c7085e09af787168a6c685bfbb28a944372ac402911e43293"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8025,6 +9633,12 @@
       "format": "xml.gz",
       "bytes": 24911,
       "sha256": "19d60f941b7e469e571d477c389a1300070526184dccb5b76fb5f81c68f8a010"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8054,6 +9668,12 @@
       "format": "xml.gz",
       "bytes": 24574,
       "sha256": "5213e3408f4492652359461aec0b711eb5409df725d5585164996d2070164b64"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8076,7 +9696,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Markers for green-mold Trichoderma; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC7477055",
@@ -8103,6 +9729,12 @@
       "format": "xml.gz",
       "bytes": 17238,
       "sha256": "f536949e32605a9f7bee9090210961d1a145806609de8ef1cbb99145ef518fa8"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8134,6 +9766,12 @@
       "format": "xml.gz",
       "bytes": 37484,
       "sha256": "30a4f3fe19da22e50b0f056e61db458045c1f291c41fecc52bfc6be1c24a9f28"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8164,6 +9802,12 @@
       "format": "xml.gz",
       "bytes": 19917,
       "sha256": "dd0a51e4799f6dc0d33413930cc63fa797b77e934f7e867c2e7c3f9e6d20f57c"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8194,6 +9838,12 @@
       "format": "pdf",
       "bytes": 897883,
       "sha256": "7c65112451b58db2d7bac4b918a7184e2f076da85bdacffe90bb1891d0af1063"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8224,6 +9874,12 @@
       "format": "xml.gz",
       "bytes": 20793,
       "sha256": "4d51fa14c7fd74e90a9e737ca25a13ad8a3cc297bc0084ae1b00fa58a136781a"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Strain, wood and cold treatment on reishi yield; background for a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8247,7 +9903,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC7828345",
@@ -8276,6 +9938,12 @@
       "format": "xml.gz",
       "bytes": 24690,
       "sha256": "acb2eff620811ed9c630e5d99b4fd8dd1925048b60fcd285c60a790095882421"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: autoclave sensor engineering.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8300,7 +9968,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC7979848",
@@ -8320,7 +9994,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC8022975",
@@ -8349,6 +10029,12 @@
       "format": "pdf",
       "bytes": 666569,
       "sha256": "019bdc6a734a0fa24e93c063c4b5a14bb1f3102a9d4fb8f3d0219524f2029c64"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8378,6 +10064,12 @@
       "format": "xml.gz",
       "bytes": 20744,
       "sha256": "081bdafe783096015d59828664a224bfadf32c570f7e8033bdff8d4a7954b0dc"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8407,6 +10099,12 @@
       "format": "xml.gz",
       "bytes": 46440,
       "sha256": "47d2c5487f377a8732daf8eecadecf828a4a16c3369c6da6438ff117c653dfda"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8432,6 +10130,12 @@
       "format": "xml.gz",
       "bytes": 26603,
       "sha256": "846bd1dfb083d81c679d87976d371cb58bf15cc0848bd1dcaeb9fc432b89a716"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8454,7 +10158,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC8159124",
@@ -8480,6 +10190,12 @@
       "format": "xml.gz",
       "bytes": 26279,
       "sha256": "50679b191833ebc8b0335f08cd5e707247a17f00394281c2b196ab553cac0d61"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8512,6 +10228,12 @@
       "format": "pdf",
       "bytes": 1836357,
       "sha256": "b260334a93ba6cdad368e7850f5392ec1cd4470a8febe8bd0d7689f1c6cd6f1e"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8542,6 +10264,12 @@
       "format": "xml.gz",
       "bytes": 16454,
       "sha256": "0bea96f6f8dd5d13ad53d4a32518e0127dea84646f23331e833db82c0777f3b0"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8561,7 +10289,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC8397075",
@@ -8591,6 +10325,12 @@
       "format": "xml.gz",
       "bytes": 26478,
       "sha256": "7fd7a410738d4a3077078312e216efa855bc52acb9938be4de294fcbbe184ded"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: wild mycorrhizal ecology.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8622,6 +10362,12 @@
       "format": "xml.gz",
       "bytes": 25927,
       "sha256": "8d4df61c6f75b0204a6b6ab91746bd4777594f2694705bf78b9f66f712ad341e"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8650,6 +10396,12 @@
       "format": "xml.gz",
       "bytes": 17220,
       "sha256": "2898b7fc3d2a5fd1446e707bae39859212f14b05ef232d7060e736876d607354"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8680,6 +10432,12 @@
       "format": "xml.gz",
       "bytes": 20362,
       "sha256": "b29c5c1a523978905344e9e2a66f1513422e0e1a131b14ed2781dd76dfb5dd3f"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8709,6 +10467,12 @@
       "format": "xml.gz",
       "bytes": 21842,
       "sha256": "4e11b690338786dada3540e554319d192c39366449b874960c49f24fdd647d37"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8742,6 +10506,12 @@
       "format": "xml.gz",
       "bytes": 23912,
       "sha256": "3a0ce77d05bef1c54762a8a742a044faf9dbd4a1c4b5d9caab43f801e1f288e1"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8775,6 +10545,12 @@
       "format": "xml.gz",
       "bytes": 31862,
       "sha256": "c3acd26d9bdc0cdfbb4ce157b7762d984c2a3f9763b52b1aab8372f343bf46ed"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8798,7 +10574,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC8760411",
@@ -8819,7 +10601,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC8783721",
@@ -8848,6 +10636,12 @@
       "format": "pdf",
       "bytes": 1605867,
       "sha256": "f4c0253139b43c303e63f90ff192ed44160d696d1b0cbc2c5f97faa6e48c8817"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8879,6 +10673,12 @@
       "format": "xml.gz",
       "bytes": 23958,
       "sha256": "0e4197e1336b8c8d5ced51fb0eea7ce90ba6e27c5429167bd50e6ee5a094d228"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8907,6 +10707,12 @@
       "format": "xml.gz",
       "bytes": 19871,
       "sha256": "21a24a915ac39c56c2c1a03382a5484b3e81ecdd86e38b80cd873806e1d115de"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8937,6 +10743,12 @@
       "format": "xml.gz",
       "bytes": 21646,
       "sha256": "afcb91350a49ebe86eaedc65a4992684a4fcc6dd3c87de80b23eea7472673649"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "An oyster virus and fruiting yield; background for unexplained yield loss.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -8972,6 +10784,12 @@
       "format": "xml.gz",
       "bytes": 16643,
       "sha256": "6c4605d6f08540c7bd2bcdd6bb8cc18b5bf9b54e01a87f0b4c827f6af8b9aea1"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9004,6 +10822,12 @@
       "format": "xml.gz",
       "bytes": 17168,
       "sha256": "1ad779421b01c1e8a2e8af731f468777fa20467cfa746ed3e0001c919f674596"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9029,6 +10853,12 @@
       "format": "xml.gz",
       "bytes": 19431,
       "sha256": "9a9bfb9d25b08fdc52be34052d02e7d132adf8888d5c6124f409d27cac428813"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Several oyster species on coffee waste with biological efficiency; background for substrate trials.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9050,7 +10880,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9136210",
@@ -9072,7 +10908,13 @@
       "food"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Postharvest handling; background for After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9147170",
@@ -9101,6 +10943,12 @@
       "format": "xml.gz",
       "bytes": 32734,
       "sha256": "6cd53475abf18ef9d66cb8b2cebbc69e8bdc5b329bf40961d6d2703193102241"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9124,7 +10972,13 @@
       "liquid"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC91631",
@@ -9144,7 +10998,13 @@
       "substrate"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: other uses of mushrooms or substrate, or enzyme biochemistry.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9222559",
@@ -9176,6 +11036,12 @@
       "format": "xml.gz",
       "bytes": 25288,
       "sha256": "e6c7989aef083fe0a257411d70e0dac640f59661e398e445c24b6fcf1b2d5d38"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9205,6 +11071,12 @@
       "format": "xml.gz",
       "bytes": 20870,
       "sha256": "6db5ffaedbc5f662cee1e80a09ef7a0a225407629c26e6253f3a4f05e3767de9"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9235,6 +11107,12 @@
       "format": "xml.gz",
       "bytes": 23505,
       "sha256": "ff4b72607e18ebdd110c542ae101381f76c78333d6d7331af94bc43c1f042c3e"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9256,7 +11134,13 @@
       "species"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC92388",
@@ -9277,7 +11161,13 @@
       "contamination"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9244624",
@@ -9309,6 +11199,12 @@
       "format": "xml.gz",
       "bytes": 23247,
       "sha256": "44b7b942e2c2eb026cbef542fac8739cf512f0a4062dbfee199922bf5120f7c7"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9331,7 +11227,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9247108",
@@ -9360,6 +11262,12 @@
       "format": "xml.gz",
       "bytes": 20899,
       "sha256": "f832e5506ac4651693484a2fdd4fbc98543a949647e4a476a1e9bea870156108"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9386,6 +11294,12 @@
       "format": "pdf",
       "bytes": 356828,
       "sha256": "4d92520851f0ea3f82250cba0b95fb37460b3df101e572f92679e120c092c0b8"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9410,7 +11324,13 @@
       "genetics"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9315786",
@@ -9442,6 +11362,12 @@
       "format": "xml.gz",
       "bytes": 25518,
       "sha256": "b31b22c29d42e255e0dd73aaeae2f619d641c2e1e12243ad86b17139f634f93f"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Low-temperature fruiting in beech mushroom; background for a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9473,6 +11399,12 @@
       "format": "xml.gz",
       "bytes": 15122,
       "sha256": "84a2ae06e6ac3b29eba4421654b356fe4586e2dc4e3c0bb8900775499e61da34"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9504,6 +11436,12 @@
       "format": "xml.gz",
       "bytes": 41611,
       "sha256": "065dbd6dbc3df257fecc14a2fa45297ac193889b8672ab7240892d957b6c091e"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Trichoderma species behind green mold on mushrooms; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9532,6 +11470,12 @@
       "format": "xml.gz",
       "bytes": 27437,
       "sha256": "e387f8c0af947d30487d1af1390ff30c96c135a0bc750ad66b14712a37aa15c9"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Oyster substrate, yield or fruiting study; relevant to trials, not yet actionable.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9562,6 +11506,12 @@
       "format": "xml.gz",
       "bytes": 21148,
       "sha256": "4dbb12f999beec8d48a7d5055f53d9ae08c21f1dcf2083af2b1636f2eea03194"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: molecular biology or genetics without a growing step to change.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9596,6 +11546,12 @@
       "format": "xml.gz",
       "bytes": 27024,
       "sha256": "fdc815d5770e413b0f7290879e1b647cc34c6189c3a34f4958e49f930e3ef346"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9625,6 +11581,12 @@
       "format": "xml.gz",
       "bytes": 20992,
       "sha256": "89c25a8a4b1c32b381b50f13e3fb90e5c64865170ef01e145fcc96add5ff6faa"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9654,6 +11616,12 @@
       "format": "xml.gz",
       "bytes": 21905,
       "sha256": "ca03f3ed6ee973429b5dbcd4b28d81486d1f8b5aa6c8b610557de220c6f1c8f9"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: diseases of morel field farms.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9687,6 +11655,12 @@
       "format": "xml.gz",
       "bytes": 7160,
       "sha256": "5e9f8c162d9d7bfbfbfeb2a880e9137ddb565c77d995a64dbd51802e08d3c781"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: a Trichoderma mitochondrial genome.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9718,6 +11692,12 @@
       "format": "xml.gz",
       "bytes": 18604,
       "sha256": "ca6688067f7c5f9fb9af31364d3985e244c6d3e7cfbce74474fa993e3bf33d8b"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Lime rate, primordia and yield in two oyster genotypes; background if lime is ever trialled.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9747,6 +11727,12 @@
       "format": "xml.gz",
       "bytes": 23656,
       "sha256": "2ebb3f626483f2ef7cd88d4d64598baf7f621008ed03e557b54ed043e3c6aa72"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9768,7 +11754,13 @@
       "fruiting"
     ],
     "license": null,
-    "review": "Indexed by title and publication metadata"
+    "review": "Indexed by title and publication metadata",
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: nutritional composition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    }
   },
   {
     "id": "PMC9778142",
@@ -9801,6 +11793,12 @@
       "format": "xml.gz",
       "bytes": 26074,
       "sha256": "46b924a3e7e97b1c23de5e7cf303d6be124612af1480bb2743fd4eb121393917"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: food products, feed or nutrition rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9828,6 +11826,12 @@
       "format": "xml.gz",
       "bytes": 16909,
       "sha256": "ed802a9b3f87e36f49cb53990636c55cca961555993b3f43966c7ed38a297551"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9858,6 +11862,12 @@
       "format": "xml.gz",
       "bytes": 29947,
       "sha256": "103b668a654ff26123d111f234e6e631b21129a7455258a3a0f5292def931f72"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: compounds, extracts or bioactivity rather than growing.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9888,6 +11898,12 @@
       "format": "xml.gz",
       "bytes": 25312,
       "sha256": "62cbb3f53be1a340249ab408db8382eed928d399bbeb0a6b22da010ade334a00"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9915,6 +11931,12 @@
       "format": "xml.gz",
       "bytes": 33007,
       "sha256": "07467ab62773c8e5c886b533d16d284e5940d4c81d8d2a6779400c00242b7aa5"
+    },
+    "triage": {
+      "tag": "Promote",
+      "note": "P. ostreatus shelf life by packaging and storage temperature, with microbial counts: could set the fridge storage advice on After the harvest.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9943,6 +11965,12 @@
       "format": "xml.gz",
       "bytes": 30674,
       "sha256": "ad7cd9c17d91b43407b9906caa2fd24cf894ffae37b65d9b733100f44dd083c5"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Growing another species; background for choosing a second culture.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   },
   {
@@ -9974,6 +12002,12 @@
       "format": "xml.gz",
       "bytes": 43948,
       "sha256": "f1480d851d28986ad7bc3c75914b03fcf144e37d9ea4d2b5d8b2ed5d4ec3b7cb"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Contamination organisms, diseases or their control; background for the Fix page.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
     }
   }
 ]
