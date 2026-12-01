@@ -1,0 +1,484 @@
+[
+  {
+    "id": "S01",
+    "year": 2018,
+    "topics": [
+      "pressure"
+    ],
+    "title": "Assessment and verification of commercially available pressure cookers for laboratory sterilization",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208769",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Four electric cookers were compared. The Instant Pot IP-DUO80 was the only tested cooker that consistently inactivated the resistant steam indicator at the reported 150-minute benchmark. At 120 minutes half the ampoules were inactivated.",
+    "limits": "The indicator was in a water challenge setup. This is neither a Pro 6 qt result nor a heat-penetration test of a grain jar or dense bag.",
+    "doi": "10.1371/journal.pone.0208769",
+    "pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0208769&type=printable",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S02",
+    "year": 2025,
+    "topics": [
+      "pressure",
+      "agar"
+    ],
+    "title": "Evaluation of a commercial pressure cooker for the preparation of agar media for a diagnostic microbiology laboratory",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0336988",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Ultra 60 bench study: the steam indicator was inactivated on 2 of 2 attempts at 150 minutes. Three diagnostic agars at 120 mL per flask were compared with autoclaved media. Selected colony traits and susceptibility test results were similar.",
+    "limits": "Equipment and media were specific. This did not test mushroom malt-yeast agar, no-pour Mason jars, broth jars, grain or supplemented substrates.",
+    "doi": "10.1371/journal.pone.0336988",
+    "pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0336988&type=printable",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "S03",
+    "year": 2023,
+    "topics": [
+      "pressure"
+    ],
+    "title": "CDC Steam Sterilization",
+    "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html",
+    "review": "Appraised source",
+    "kind": "Agency guidance",
+    "finding": "Healthcare guidance describes steam, pressure, temperature, time, air removal and mechanical, chemical and biological monitoring.",
+    "limits": "Healthcare guidance explains the principles. Its device-specific examples do not certify household gear or cultivation loads.",
+    "public_pdf": "https://www.cdc.gov/infection-control/media/pdfs/guideline-disinfection-h.pdf",
+    "license": "https://www.cdc.gov/other/agencymaterials.html"
+  },
+  {
+    "id": "S04",
+    "year": null,
+    "topics": [
+      "pressure"
+    ],
+    "title": "Instant Pot operating-pressure FAQ and model manual directory",
+    "url": "https://instantpot.com/pages/frequently-asked-questions",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Instant Pot lists 10.2–11.6 psi on High for the Pro. The model manual is the basis for capacity, liquid and operating limits.",
+    "limits": "Manufacturer cooking specifications do not demonstrate sterilization or accessory approval."
+  },
+  {
+    "id": "S05",
+    "year": 2015,
+    "topics": [
+      "agar"
+    ],
+    "title": "The Effects of Temperature and Nutritional Conditions on Mycelium Growth of Two Oyster Mushrooms",
+    "url": "https://www.tandfonline.com/doi/full/10.5941/MYCO.2015.43.1.14",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "PDA and yam dextrose agar favored radial growth for the tested P. ostreatus. Four media including malt extract agar performed similarly for the tested P. cystidiosus.",
+    "limits": "The endpoint was vegetative growth of selected isolates. It does not rank home malt-yeast formulas for yield or purity.",
+    "doi": "10.5941/MYCO.2015.43.1.14"
+  },
+  {
+    "id": "S06",
+    "year": 2024,
+    "topics": [
+      "liquid",
+      "genetics"
+    ],
+    "title": "Strain-specific features of Pleurotus ostreatus growth in vitro and some of its biological activities",
+    "url": "https://link.springer.com/article/10.1186/s12896-024-00834-9",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "The edible oyster strains tested differed in radial growth and dry biomass. Nine natural liquid media produced different growth outcomes.",
+    "limits": "Media were not the guide’s exact 2% malt plus yeast and 3% malt preparations. Biomass and fruiting are distinct outcomes.",
+    "doi": "10.1186/s12896-024-00834-9"
+  },
+  {
+    "id": "S07",
+    "year": 2019,
+    "topics": [
+      "liquid",
+      "substrate"
+    ],
+    "title": "Development of a Novel Spawn (Block Spawn) of an Edible Mushroom, Pleurotus ostreatus, in Liquid Culture and its Cultivation Evaluation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6450586/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "The authors grew solid carrier blocks in liquid culture and assessed colonization and fruiting against conventional sawdust spawn.",
+    "limits": "This was a particular carrier and cultivation system. It does not establish that a small syringe-to-grain workflow outperforms agar.",
+    "doi": "10.1080/12298093.2018.1552648",
+    "pmcid": "PMC6450586"
+  },
+  {
+    "id": "S08",
+    "year": 2026,
+    "topics": [
+      "liquid",
+      "fruiting"
+    ],
+    "title": "Screening and Quality Evaluation of Submerged Culture Media Formulations for Pleurotus pulmonarius",
+    "url": "https://www.mdpi.com/2309-608X/12/5/310",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "The research compared ten liquid-spawn formulations and assessed vigor and downstream fruiting. Inoculum age affected yield, quality and morphology in the tested system.",
+    "limits": "A commercial submerged process for phoenix oyster cannot validate kitchen-scale blue-oyster broth or its shelf life.",
+    "doi": "10.3390/jof12050310"
+  },
+  {
+    "id": "S09",
+    "year": 2020,
+    "topics": [
+      "bank",
+      "genetics"
+    ],
+    "title": "Label-Free Proteomics Reveals the Molecular Mechanism of Subculture Induced Strain Degeneration and Discovery of Indicative Index for Degeneration in Pleurotus ostreatus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660624/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Successive transfers at passages 1, 5, 10 and 15 were sampled. DNA damage accumulated and the authors included fruiting yield as a performance endpoint.",
+    "limits": "There is no universal passage ceiling or head-to-head ranking of home-market cultivars here.",
+    "doi": "10.3390/molecules25214920",
+    "pmcid": "PMC7660624"
+  },
+  {
+    "id": "S10",
+    "year": 2021,
+    "topics": [
+      "bank",
+      "genetics"
+    ],
+    "title": "Strain Degeneration in Pleurotus ostreatus: A Genotype Dependent Oxidative Stress Process Which Triggers Oxidative Stress, Cellular Detoxifying and Cell Wall Reshaping Genes",
+    "url": "https://www.mdpi.com/2309-608X/7/10/862",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Fast- and slow-growing monokaryotic siblings of DkN001 differed in oxidative-stress responses and growth phenotypes.",
+    "limits": "Mechanistic evidence in related monokaryons does not rank commercial dikaryons or predict blue, pearl or PoHu longevity.",
+    "doi": "10.3390/jof7100862"
+  },
+  {
+    "id": "S11",
+    "year": 2025,
+    "topics": [
+      "genetics",
+      "bank"
+    ],
+    "title": "Asymmetric mitonuclear interactions trigger transgressive inheritance and mitochondria-dependent heterosis in hybrids of the model system Pleurotus ostreatus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595512/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Laboratory crosses and contrasts among genotypes investigated how nuclear and mitochondrial backgrounds contribute to growth and degeneration-associated variation.",
+    "limits": "The model strains are not a longitudinal trial of retail cultivars.",
+    "doi": "10.3897/imafungus.16.165520",
+    "pmcid": "PMC12595512"
+  },
+  {
+    "id": "S12",
+    "year": 2008,
+    "topics": [
+      "bank"
+    ],
+    "title": "Revival of saprotrophic and mycorrhizal basidiomycete cultures after 20 years in cold storage in sterile water",
+    "url": "https://digitalcommons.mtu.edu/michigantech-p/12383/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "57 of 69 evaluated isolates grew vigorously after 20 years, including 30 of 34 saprotrophic isolates and 27 of 35 mycorrhizal isolates.",
+    "limits": "This assesses regrowth under a collection protocol. It does not give home shelf-life, room-temperature storage, or unchanged fruiting guarantees."
+  },
+  {
+    "id": "S13",
+    "year": 2012,
+    "topics": [
+      "bank"
+    ],
+    "title": "Cryopreservation at −20 and −70 °C of Pleurotus ostreatus on Grains",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3460119/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Regrowth was checked after one and three years. Temperature, grain carrier and cryoprotectant changed recovery, particularly at −20 °C.",
+    "limits": "Controlled storage results are not a general endorsement of a cycling household freezer or of unchanged crop performance.",
+    "doi": "10.1007/s12088-012-0289-4",
+    "pmcid": "PMC3460119"
+  },
+  {
+    "id": "S14",
+    "year": 2016,
+    "topics": [
+      "bank"
+    ],
+    "title": "Long term storage of Pleurotus ostreatus and Trametes versicolor isolates using different cryopreservation techniques and its impact on laccase activity",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26615755/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Florida f6 and 45 spore-derived isolates were included in 12-year preservation work using perlite or straw-based cryopreservation.",
+    "limits": "Recovery and enzyme activity do not demonstrate unchanged yield after serial propagation or home freezing."
+  },
+  {
+    "id": "S15",
+    "year": 2024,
+    "topics": [
+      "substrate",
+      "contamination",
+      "economics"
+    ],
+    "title": "Evaluation of different pasteurization and sterilization methods for oyster mushroom substrates",
+    "url": "https://research.wur.nl/en/publications/evaluation-of-different-pasteurization-and-sterilization-methods-/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Compared oyster production on straw-based material under hot air, hot water, lime and autoclave treatments with yield and resource-use endpoints.",
+    "limits": "The substrate and scale matter. This study does not validate equal-parts hardwood and soy hulls or an Instant Pot cycle.",
+    "doi": "10.55251/jmbfs.10428"
+  },
+  {
+    "id": "S16",
+    "year": null,
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "title": "UF/IFAS Cultivation of Oyster Mushrooms on Straw",
+    "url": "https://ask.ifas.ufl.edu/publication/SS662",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Extension cultivation protocol documents hot-water straw pasteurization and subsequent growth and harvesting.",
+    "limits": "It supports a specified straw workflow. It cannot replace a treatment validation for grain or supplemented bags."
+  },
+  {
+    "id": "S17",
+    "year": 2024,
+    "topics": [
+      "substrate"
+    ],
+    "title": "Cultivation potential of oyster mushroom (Pleurotus ostreatus) using agricultural wastes as substrates",
+    "url": "https://www.journal.iahs.org.in/index.php/ijh/article/view/2514",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "A five-feedstock bag comparison included coir pith. Sawdust and sugarcane trash produced the highest yields among the tested treatments.",
+    "limits": "Coir pith alone does not predict the performance of the guide’s 25% coir and hardwood blend.",
+    "doi": "10.58993/ijh/2024.81.2.12"
+  },
+  {
+    "id": "S18",
+    "year": 2003,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Characterization of Fruitbody Morphology on Various Environmental Conditions in Pleurotus ostreatus",
+    "url": "https://www.tandfonline.com/doi/abs/10.4489/MYCO.2003.31.3.145",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Controlled fruiting work linked CO₂ and other environmental variables with cap and stipe morphology.",
+    "limits": "The response supports airflow as a diagnostic lead. Shape alone cannot isolate the cause or set one home CO₂ target.",
+    "doi": "10.4489/MYCO.2003.31.3.145"
+  },
+  {
+    "id": "S19",
+    "year": 2021,
+    "topics": [
+      "food",
+      "contamination"
+    ],
+    "title": "Microbiological Safety and Sensory Quality of Cultivated Mushrooms (Pleurotus eryngii, Pleurotus ostreatus and Lentinula edodes) at Retail Level and Post-Retail Storage",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8070540/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "The retail study tested oyster, king oyster and shiitake from multiple producers and monitored microbial and sensory changes during storage at 4 °C.",
+    "limits": "A retail cohort does not establish a precise life for every home batch or compare every type of breathable packaging.",
+    "pmcid": "PMC8070540",
+    "doi": "10.3390/foods10040816"
+  },
+  {
+    "id": "S20",
+    "year": 2025,
+    "topics": [
+      "species",
+      "genetics"
+    ],
+    "title": "Invasive golden oyster mushroom research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40675152/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Veerabahu and colleagues compared wood-decay fungal communities associated with invasive golden oyster and documented changes in native fungal communities.",
+    "limits": "Evidence of ecological impact supports caution about spread. It does not measure the success of indoor kits or establish local regulation.",
+    "pmid": "40675152"
+  },
+  {
+    "id": "S21",
+    "year": null,
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "title": "University of Wisconsin Extension Growing Mushrooms in Buckets",
+    "url": "https://forestry.extension.wisc.edu/learn/grow-and-gather/mushrooms-in-buckets/",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Documents a practical bucket workflow using hardwood chips and edible oyster spawn.",
+    "limits": "This is extension guidance. No general head-to-head superiority over straw bags or kits is established."
+  },
+  {
+    "id": "S22",
+    "year": 2025,
+    "topics": [
+      "substrate",
+      "economics"
+    ],
+    "title": "Cornell Small Farms The Science of DIY Mushroom Substrates",
+    "url": "https://smallfarms.cornell.edu/2025/04/the-science-of-diy-mushroom-substrates/",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Research-informed extension context for selecting substrate, supplementation and treatment.",
+    "limits": "The card's recipes and seller prices require their own validation and accounting."
+  },
+  {
+    "id": "S23",
+    "year": null,
+    "topics": [
+      "substrate",
+      "fruiting",
+      "liquid"
+    ],
+    "title": "Cornell Small Farms Seven Stages of Cultivation",
+    "url": "https://smallfarms.cornell.edu/resources/methods-of-commercial-mushroom-cultivation-in-the-northeastern-united-states/2-seven-stages-of-cultivation/",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Extension reference for documenting transitions from inoculum to spawn run, fruiting and harvest.",
+    "limits": "Stage definitions are useful across builds. Timings and yields vary with strain and production process."
+  },
+  {
+    "id": "S24",
+    "year": null,
+    "topics": [
+      "agar",
+      "liquid",
+      "bank"
+    ],
+    "title": "North Spore Lab Skills: Plates, Slants and Liquid Culture",
+    "url": "https://northspore.com/blogs/the-black-trumpet/lab-skills-plates-slants-liquid-culture",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Vendor procedures attribute the guide's malt and yeast formulas and describe how plates, slants and broth are used.",
+    "limits": "Supplier procedure is a practical reference. Comparative media performance and shelf life need controlled studies."
+  },
+  {
+    "id": "S25",
+    "year": 2021,
+    "topics": [
+      "genetics"
+    ],
+    "title": "DNA Barcoding Mushroom Spawn Using EF-1α Barcodes: A Case Study in Oyster Mushrooms (Pleurotus)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8176306/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "The study compared identity markers on oyster mushroom spawn and examined species assignment.",
+    "limits": "A species barcode cannot establish commercial genotype identity, purity, fruiting yield or stability over passages.",
+    "doi": "10.3389/fmicb.2021.624347"
+  },
+  {
+    "id": "S26",
+    "year": null,
+    "topics": [
+      "species",
+      "substrate"
+    ],
+    "title": "Cornell Small Farms Outdoor Production",
+    "url": "https://smallfarms.cornell.edu/resources/outdoor-production/",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Documents outdoor cultivation systems and species-specific approaches, including wood-based substrates and logs.",
+    "limits": "Extension methods establish practical examples. They do not validate the guide’s complete S–F rankings or flavor judgments."
+  },
+  {
+    "id": "S27",
+    "year": 2022,
+    "topics": [
+      "species"
+    ],
+    "title": "Cultivation of elm oyster on different substrates",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36374985/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Substrate comparison for the edible elm oyster provides a route to species-specific growth evidence.",
+    "limits": "Elm oyster is Hypsizygus, so direct transfer of Pleurotus yield data is weak."
+  },
+  {
+    "id": "S28",
+    "year": 2019,
+    "topics": [
+      "species"
+    ],
+    "title": "Indoor cultivation of Morchella rufobrunnea",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31603508/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Indoor fruiting research provides evidence that the species can fruit under controlled conditions.",
+    "limits": "A controlled system is not evidence of dependable home yields."
+  },
+  {
+    "id": "S29",
+    "year": 2004,
+    "topics": [
+      "bank"
+    ],
+    "title": "Preservation and Distribution of Fungal Cultures",
+    "url": "https://www.fpl.fs.usda.gov/documnts/pdf2004/fpl_2004_nakasone001.pdf",
+    "review": "Appraised source",
+    "kind": "Agency guidance",
+    "finding": "US Forest Service culture-collection chapter covers water, refrigerated storage and cryogenic methods and why their success differs by taxon.",
+    "limits": "Cross-taxon guidance cannot establish spacing of home vitality checks or fruiting retention for blue oyster.",
+    "public_pdf": "https://www.fpl.fs.usda.gov/documnts/pdf2004/fpl_2004_nakasone001.pdf",
+    "license": "https://www.fs.usda.gov/about-agency/policies-and-links"
+  },
+  {
+    "id": "S30",
+    "year": null,
+    "topics": [
+      "liquid",
+      "bank"
+    ],
+    "title": "North Spore culture product storage",
+    "url": "https://north-spore.reamaze.com/kb/general-mushroom-info/product-storage",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Supplier storage guidance groups products by culture format and temperature tolerance.",
+    "limits": "Advice applies to the supplier’s products. It does not establish a four-month or two-month biological limit for every home broth."
+  },
+  {
+    "id": "S31",
+    "title": "Revival of saprotrophic and mycorrhizal basidiomycete cultures after 30 years in cold storage in sterile water",
+    "year": 2016,
+    "topics": [
+      "bank"
+    ],
+    "url": "https://digitalcommons.mtu.edu/michigantech-p/468/",
+    "kind": "Research article",
+    "review": "Appraised source",
+    "finding": "A long-term collection followed 54 isolates at 5 °C. Three of three Pleurotus isolates included in the 30-year evaluation survived.",
+    "limits": "The Pleurotus denominator was three. This tested survival in refrigerated sterile water, without continuous passaging or a fruiting-yield comparison."
+  },
+  {
+    "id": "S32",
+    "title": "Ecology and Management of Commercially Harvested Chanterelle Mushrooms",
+    "year": 2003,
+    "topics": [
+      "species"
+    ],
+    "url": "https://research.fs.usda.gov/treesearch/5298",
+    "kind": "Agency technical report",
+    "review": "Appraised source",
+    "finding": "The report documents host associations and earlier controlled greenhouse fruiting of chanterelles with inoculated seedlings.",
+    "limits": "Experimental tree-dependent fruiting does not establish a dependable home block or orchard crop.",
+    "public_pdf": "https://research.fs.usda.gov/download/treesearch/5298.pdf",
+    "license": "https://www.fs.usda.gov/about-agency/policies-and-links"
+  },
+  {
+    "id": "S33",
+    "title": "Effect of Preservation Periods and Subcultures on Fruiting Body Formation of Cordyceps militaris In Vitro",
+    "year": 2011,
+    "topics": [
+      "bank",
+      "species"
+    ],
+    "url": "https://doi.org/10.4489/MYCO.2011.39.4.308",
+    "doi": "10.4489/MYCO.2011.39.4.308",
+    "kind": "Research article",
+    "review": "Appraised source",
+    "finding": "Compared preservation durations and repeated subculture using fruiting body formation as an endpoint in cultivated Cordyceps.",
+    "limits": "Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit."
+  }
+]

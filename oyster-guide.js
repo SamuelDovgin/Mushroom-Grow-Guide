@@ -1,20 +1,13 @@
 import { link, spawnCalculator, substrateCalculator } from './tools.js';
+import { table, toc, docLayout } from './ui.js';
 
 const sections = [
-  ['cycle', 'From culture to harvest'], ['spawn', 'Expand grain spawn'], ['storage', 'Keep a culture library'],
+  ['cycle', 'From culture to harvest'], ['spawn', 'Expand grain spawn'], ['storage', 'Keep the strain'],
   ['varieties', 'Choose an oyster'], ['substrates', 'Compare substrates'], ['recipes', 'Scale a substrate recipe'],
   ['setup', 'Equipment and Instant Pot'], ['trial', 'Plan the first harvest']
 ];
 
 const refs = (...keys) => `<p class="help">${keys.map(link).join(' · ')}</p>`;
-
-function table(caption, columns, rows, wide = false) {
-  return `<div class="oyster-table-wrap" ${wide ? `tabindex="0" role="region" aria-label="${caption}"` : ''}>
-    <table class="oyster-table ${wide ? 'oyster-table-wide' : ''}"><caption>${caption}</caption>
-      <thead><tr>${columns.map(column => `<th scope="col">${column}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div>`;
-}
 
 const oysterVarieties = [
   ['Blue', 'Very easy', '55–70°F', 'Mild and savory, with tender caps. A vigorous first strain for a cool room.'],
@@ -34,13 +27,13 @@ const substrateMatches = [
 ];
 
 export function oysterGuide() {
-  return `<div class="lab-intro">
+  return `<section class="panel guide-intro">
     <h2>Start with blue oyster and hardwood pellets</h2>
     <p>One syringe of an identified culinary strain can supply many grows. Start with two liquid culture jars for routine production, or save two early agar slants for longer-term preservation.</p>
     <p>Use untreated hardwood pellets for the first block and save your fresh microgreen coir for a comparison. Your 6-quart Instant Pot Pro can be useful for small media trials. Purchased sterile grain and culture media simplify the first grow.</p>
-    <p class="lab-note"><a href="#lab/current-setup">My current setup</a> · <a href="#lab/target-setup">My target grow setup</a></p>
-    <nav class="lab-nav" aria-label="Blue oyster guide topics">${sections.map(([id, label]) => `<a href="#oyster-guide/${id}">${label}</a>`).join('')}</nav>
-  </div>
+    <p class="chips"><a class="chip" href="#setup/current">My current setup</a><a class="chip" href="#setup/target">My target grow setup</a><a class="chip" href="#culture-bank">Culture bank</a></p>
+  </section>
+  ${docLayout(toc('oyster-guide', 'Blue oyster guide topics', sections), `
 
   <section class="panel oyster-section" id="oyster-cycle">
     <h2>From culture to harvest</h2>
@@ -68,9 +61,9 @@ export function oysterGuide() {
   </section>
 
   <section class="panel oyster-section" id="oyster-storage">
-    <h2>Keep a culture library</h2>
-    <p>For regular grows, you can maintain the strain in two liquid culture jars and check the working jar on a small batch of grain before scaling up. <a href="#lab/liquid-only">Read the two-jar liquid culture method</a>.</p>
-    <p>Keep two separately labeled agar slants as your master and backup. Make a working plate from the master, then use the plate directly on sterile grain or start a working liquid culture jar for syringe inoculation. Use colonized grain for production and record strain, supplier, date and passage on each container.</p>
+    <h2>Keep the strain for years</h2>
+    <p>For regular grows, you can run the strain in two liquid culture jars and check the working jar on a small batch of grain before scaling up. <a href="#lab/liquid-only">Read the two-jar liquid culture method</a>.</p>
+    <p>For the long term, bank the syringe early: one clean agar plate cut into sterile water vials and a couple of slants. Revive one vial whenever you need a fresh master jar or working plate, and keep the rest sealed. Record strain, supplier, date and generation on every container. <a href="#culture-bank">Plan your culture bank</a></p>
     ${table('Approximate storage planning', ['Format', 'Check or use within'], [
       ['Colonized grain', '1–3 months refrigerated for cold-tolerant strains'],
       ['Liquid culture', '1–3 months is a planning window. Follow the product’s storage directions.'],
@@ -79,7 +72,7 @@ export function oysterGuide() {
       ['Professional cryopreservation', 'Potentially many years with a suitable protocol']
     ])}
     <p>Storage life varies with strain, medium and temperature. Pink oyster is cold-sensitive. Check its supplier’s instructions before storing it. Verify that a fresh culture grows before retiring the older master.</p>
-    <p><a href="#lab/library">Read the Cultivation Lab’s agar storage method</a></p>
+    <p><a href="#culture-bank/methods">Compare every storage method</a></p>
     ${refs('labskills', 'oysterStorage', 'psu')}
   </section>
 
@@ -160,5 +153,5 @@ export function oysterGuide() {
     <p>Once you have a viable master, replenish working culture as needed and stagger grain jars and small fruiting bags for repeat harvests. Hardwood and soy hull pellets cover this setup without requiring straw.</p>
     <p class="chips"><a class="chip" href="#grows">Record a batch</a><a class="chip" href="#calculators">Calculate harvest economics and biological efficiency</a></p>
     ${refs('mother', 'stages', 'substrate', 'utah')}
-  </section>`;
+  </section>`)}`;
 }
