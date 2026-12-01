@@ -86,6 +86,8 @@ export const purchaseCatalog = [
       'For media when specified or for a humidifier that calls for low-mineral water. Electrodes need their specified storage solution.'],
     ['slants', 'Pre-poured PDA agar slants', '5 tubes', 1499, 'North Spore', north('pre-poured-agar-slants-for-culture-storage-5-pack'), 'culture',
       'For storing backup cultures. Label with species, strain, and date.'],
+    ['cryovials', '2 mL screw-cap cryovials', '100 vials, polypropylene', 3000, 'Boekel Scientific', 'https://www.boekelsci.com/2-0-ml-external-thread-cryovials-120043.html', 'culture',
+      'External-thread vials with a silicone seal for sterile water storage. The listing gives no autoclave rating, so run one test vial through a pressure cycle first. Price checked December 1, 2026.', '2 mL external thread cryovials autoclavable'],
     ['broth-kit', 'Sterile liquid culture broth kit', '1 kit', 2999, 'North Spore', north('liquid-culture-kit-syringe-multiplier'), 'culture',
       'Prepared broth and accessories for expanding a known gourmet culture. Check the included accessories before adding separate syringes.'],
     ['mason-jars', 'Wide-mouth quart Mason jars', '12 × 32 oz', 1473, 'Walmart', walmart('14288512158'), 'culture block',

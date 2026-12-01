@@ -25,7 +25,7 @@ export function labPage(link, routeLink) {
       <li><a href="#lab/masters"><strong>Fruiting block</strong><span>Hardwood or Master’s Mix</span></a></li>
     </ol>
     <p class="lab-note"><strong>Choose your production method.</strong> Use <a href="#lab/liquid-only">two liquid culture jars</a> for syringe-to-grain grows, or use <a href="#lab/agar">working agar</a> to inoculate sterile grain directly. Either way, keep the long-term copies in the <a href="#culture-bank">culture bank</a>.</p>
-    <p class="chips">${routeLink('setup')}${routeLink('oyster-guide')}${routeLink('purchase')}</p>
+    <p class="chips">${routeLink('starter-lab')}${routeLink('setup')}${routeLink('oyster-guide')}${routeLink('purchase')}</p>
   </section>
   ${docLayout(toc('lab', 'Cultivation Lab sections', sections), `
   <section class="lab-section">
@@ -141,7 +141,7 @@ export function labPage(link, routeLink) {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('lab-shopping','10 / CHECKLIST','What to buy and what to skip','Build a few inexpensive, repeatable jars before investing in more advanced lab equipment.')}
+    ${sectionHeading('lab-shopping','10 / CHECKLIST','What to buy and what to skip','Build a few inexpensive, repeatable jars before investing in more advanced lab equipment. For a priced, item-by-item list, see the <a href="#starter-lab/buy">beginner lab setup</a>.')}
     <div class="lab-recipe-grid">
       <article class="lab-recipe-overview"><h3>Buy first</h3><ul>
         <li>Identified culinary oyster liquid culture syringe</li><li>For the agar path: commercially sterile plates and two slants, a still-air box, sterile transfer tools and sealing film</li><li>For the liquid culture path: two 16 oz wide-mouth Mason jars, <strong>filtered injection-port lids</strong>, sterile needles and sterile broth or light malt extract for the example recipe</li><li>For the culture bank: 10–20 small screw-cap vials or tubes, distilled water and a fine-tip permanent marker</li><li>Labels and one or two purchased sterile grain bags or jars</li></ul></article>

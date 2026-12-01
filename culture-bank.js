@@ -304,7 +304,8 @@ export function cultureBankPage(state) {
     <h2>One purchase, many years of grows</h2>
     <p>A culture bank is the same idea labs use to keep a production strain stable: make a batch of identical, sealed <strong>master</strong> copies right after you get the culture, then start every <strong>working</strong> culture from one of those copies instead of from the last working culture. Your grain and blocks always sit a few transfers from the original, however many years you keep going.</p>
     <p>For oyster, lion’s mane and shiitake, the backbone is <strong>sterile water vials</strong>: cheap and low-effort, and in a long-term study most forest mushroom cultures stored this way revived after 20 years. Fridge slants give quick access, and frozen vials are an optional extra.</p>
-    <p class="chips"><a class="chip" href="#culture-bank/build">Build the bank</a><a class="chip" href="#culture-bank/revive">Turn a vial into liquid culture</a><a class="chip" href="#culture-bank/planner">Bank planner</a><a class="chip" href="#culture-bank/tracker">My culture bank</a></p>
+    <p class="lab-note"><strong>New to agar work?</strong> Start with the <a href="#starter-lab">beginner lab setup</a>: what to buy, a DIY still-air box, Instant Pot times, agar plates and the right vials.</p>
+    <p class="chips"><a class="chip" href="#starter-lab/buy">What to buy</a><a class="chip" href="#culture-bank/build">Build the bank</a><a class="chip" href="#culture-bank/revive">Turn a vial into liquid culture</a><a class="chip" href="#culture-bank/planner">Bank planner</a><a class="chip" href="#culture-bank/tracker">My culture bank</a></p>
   </section>
   ${docLayout(toc('culture-bank', 'Culture bank sections', sections), `
   <section class="lab-section">

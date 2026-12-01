@@ -274,7 +274,10 @@
     "sources": [
       "S16",
       "S17",
-      "S21"
+      "S21",
+      "S39",
+      "S42",
+      "S45"
     ],
     "status": "Supported",
     "note": "Direct oyster studies and extension protocols support substrate specificity and straw/hardwood examples. Require species, substrate and treatment to match.",
@@ -756,7 +759,9 @@
     ],
     "sources": [
       "S16",
-      "S21"
+      "S21",
+      "S40",
+      "S60"
     ],
     "status": "Guidance",
     "note": "Published bucket and straw protocols are feasible paths. A novice trial would compare first harvest, failures, time and material cost.",
@@ -782,7 +787,8 @@
       "substrate"
     ],
     "sources": [
-      "S21"
+      "S21",
+      "S40"
     ],
     "status": "Guidance",
     "note": "The extension bucket method is directly relevant. Test changes to chip species, hole layout or spawn rates in matched buckets.",
@@ -805,7 +811,9 @@
     ],
     "sources": [
       "S15",
-      "S22"
+      "S22",
+      "S39",
+      "S54"
     ],
     "status": "Product record",
     "note": "Use PoHu kit directions for the named method. The price-per-block arithmetic depends on current pack contents and ignores shipping and losses.",
@@ -834,7 +842,8 @@
     "sources": [
       "S03",
       "S15",
-      "S22"
+      "S22",
+      "S56"
     ],
     "status": "Partly supported",
     "note": "Equal dry weights describe a recipe. A replicated supplementation trial can assess yield, while a separate cold-spot challenge would assess treatment.",
@@ -858,7 +867,9 @@
     "sources": [
       "S16",
       "S21",
-      "S22"
+      "S22",
+      "S53",
+      "S60"
     ],
     "status": "Guidance",
     "note": "Extension protocols supply defined substrates and stages. Record identification, treatment, temperature, endpoints and deviations in any comparison.",
@@ -1795,7 +1806,10 @@
       "S16",
       "S17",
       "S21",
-      "S22"
+      "S22",
+      "S39",
+      "S45",
+      "S53"
     ],
     "status": "Scope and limits",
     "note": "A coir-pith result cannot validate a 25% blend. Compare the precise recipe, moisture, supplementation and batch treatment.",
@@ -1815,7 +1829,11 @@
       "S03",
       "S15",
       "S17",
-      "S22"
+      "S22",
+      "S38",
+      "S39",
+      "S45",
+      "S56"
     ],
     "status": "Scope and limits",
     "note": "Water and spawn weights follow arithmetic. A replicated recipe comparison needs equal initial dry mass, moisture and spawn rate, and must report treatment differences.",
@@ -3319,7 +3337,8 @@
     "sources": [
       "S06",
       "S18",
-      "S25"
+      "S25",
+      "S40"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Pleurotus ostreatus on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3354,7 +3373,9 @@
     "sources": [
       "S06",
       "S18",
-      "S25"
+      "S25",
+      "S39",
+      "S40"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Pleurotus ostreatus on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3389,7 +3410,9 @@
     "sources": [
       "S06",
       "S18",
-      "S25"
+      "S25",
+      "S40",
+      "S44"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Pleurotus pulmonarius on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3423,7 +3446,9 @@
     ],
     "sources": [
       "S09",
-      "S25"
+      "S25",
+      "S40",
+      "S54"
     ],
     "status": "Editorial ranking",
     "note": "Vendor instructions provide a named kit baseline. A matched passage series would be needed for claims about performance over generations.",
@@ -3454,7 +3479,10 @@
     "sources": [
       "S06",
       "S18",
-      "S25"
+      "S25",
+      "S40",
+      "S44",
+      "S45"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Pleurotus djamor on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3481,7 +3509,10 @@
       "species"
     ],
     "sources": [
-      "S23"
+      "S23",
+      "S39",
+      "S46",
+      "S47"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Hericium erinaceus on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3512,7 +3543,10 @@
       "species"
     ],
     "sources": [
-      "S26"
+      "S26",
+      "S42",
+      "S52",
+      "PMC12470810"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Lentinula edodes on the stated indoor · outdoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3543,7 +3577,9 @@
       "species"
     ],
     "sources": [
-      "S26"
+      "S26",
+      "S51",
+      "S58"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Stropharia rugosoannulata on the stated outdoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3578,7 +3614,9 @@
     "sources": [
       "S06",
       "S18",
-      "S25"
+      "S25",
+      "S48",
+      "S49"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Pleurotus eryngii on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3662,7 +3700,8 @@
       "species"
     ],
     "sources": [
-      "S23"
+      "S23",
+      "PMC12111476"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Pholiota adiposa on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",
@@ -3693,7 +3732,8 @@
       "species"
     ],
     "sources": [
-      "S23"
+      "S23",
+      "S50"
     ],
     "status": "Editorial ranking",
     "note": "Look for a yield and failure-rate trial using Cyclocybe aegerita on the stated indoor setup, with consistent substrate and harvest window. A taste panel and a home success-rate comparison are separate evidence for the editorial tier.",

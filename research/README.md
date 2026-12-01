@@ -14,6 +14,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 | How do straw, hardwood, coir and supplemented blocks compare? | [04 · Substrates, production and fruiting](04_substrates_and_fruiting/README.md) |
 | What supports the species rankings, harvest advice and cost claims? | [05 · Species choice, handling and cost](05_species_postharvest_and_cost/README.md) |
 | What paper or other evidence would support each card? | [06 · Guide card coverage audit](06_coverage_audit/README.md) |
+| What should I buy for home grows, and how much water should I add? | [07 · DIY substrates, species and hydration](07_diy_substrates/README.md) |
 
 ## What the evidence says
 
@@ -23,7 +24,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 
 ## Browse and maintain the archive
 
-The [source catalog](source_docs/README.md) contains **327 records**, including **37 appraised sources**. There are **207 local full-text captures**, consisting of **30 PDFs** and **177 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **351 records**, including **64 appraised sources**. There are **215 local full-text captures**, consisting of **38 PDFs** and **177 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)

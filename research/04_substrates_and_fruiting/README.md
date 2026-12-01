@@ -1,5 +1,7 @@
 # Substrates, production and fruiting
 
+See the [DIY substrate guide](../07_diy_substrates/README.md) for what to buy by species, named-strain comparisons, and water-weight calculations.
+
 ## Match the source to the material
 
 - **Plain straw:** UF/IFAS documents a hot-water treatment and crop workflow. Grimm and colleagues compared straw-based material prepared with hot air, hot water, lime and steam sterilization, including yield, water and energy. That provides useful matched evidence for oyster straw specifically. [S15](https://research.wur.nl/en/publications/evaluation-of-different-pasteurization-and-sterilization-methods-/) · [S16](https://ask.ifas.ufl.edu/publication/SS662)

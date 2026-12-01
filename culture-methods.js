@@ -159,7 +159,7 @@ export const methods = [
 
 export const buildSteps = () => `<ol class="steps">
   <li><span class="when">Day 0</span><h3>Start production and the bank from the same syringe</h3>
-    <p>In a still-air box, put a drop or two from the purchased syringe (P0) on each of two or three agar plates and inject your first Jar A. Production starts now; the bank comes from the plates. Keep the syringe in the fridge until the bank passes its first check.</p></li>
+    <p>Have sterile plates, slants and water vials ready first (see the <a href="#starter-lab">beginner lab setup</a>). In a still-air box, put a drop or two from the purchased syringe (P0) on each of two or three agar plates and inject your first Jar A. Production starts now; the bank comes from the plates. Keep the syringe in the fridge until the bank passes its first check.</p></li>
   <li><span class="when">First 1–2 weeks</span><h3>Pick the cleanest edge</h3>
     <p>Choose the plate with even, typical growth and no other colonies (P1). Cut a small wedge from its advancing edge onto one or two fresh plates (P2). This clean-up transfer is the copy you bank.</p></li>
   <li><span class="when">When P2 is two-thirds grown</span><h3>Cut the whole bank in one session</h3>

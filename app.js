@@ -7,6 +7,7 @@ import { oysterGuide } from './oyster-guide.js';
 import { filterMushroomTiers, mushroomTierPage } from './mushroom-tiers.js';
 import { purchasePage, refreshPurchasePage, updatePurchaseQuantity } from './purchase.js';
 import { cultureBankPage, bankTracker, refreshBankPlan, submitBank, bankAction, initLifeChart } from './culture-bank.js';
+import { starterLabPage, addStarterKit } from './starter-lab.js';
 
 const state = initialState();
 state.purchaseQuantities ??= {};
@@ -30,6 +31,7 @@ const routeData = {
   purchase: ['Cultivation shopping list', 'Compare kits, cultures, media, substrate, equipment, and harvest supplies. Add what you need to estimate your cost.', 'Shopping list'],
   recipes: ['Cultivation recipes', 'Start with a published protocol for the species, spawn, and substrate you plan to use.', 'Recipes'],
   lab: ['Cultivation Lab', 'Jars and lids, agar, liquid culture, grain spawn and the limits of an Instant Pot — the equipment side of making your own spawn.'],
+  'starter-lab': ['Beginner lab setup', 'What to buy, how to build a still-air box, how long to run the Instant Pot, and how to make agar and water vials. No flow hood needed.'],
   'culture-bank': ['Culture bank', 'Buy a strain once. Store it several ways, draw a fresh working culture from the bank whenever you need one, and keep every grow a few transfers from the original.'],
   setup: ['My setup', 'Your current two-jar blue oyster plan and the target routine you are building toward.'],
   'oyster-guide': ['Grow blue oysters from one syringe', 'Save a master culture, expand grain spawn, and compare hardwood, coir and soy hull blocks.', 'Blue oyster guide'],
@@ -46,7 +48,7 @@ const navLabel = route => routeData[route][2] ?? routeData[route][0];
 
 const siteMap = [
   ['Get started', ['start', 'finder', 'mushroom-tiers', 'species', 'suppliers', 'purchase']],
-  ['Make your own', ['culture-bank', 'lab', 'oyster-guide', 'recipes', 'equipment', 'setup']],
+  ['Make your own', ['starter-lab', 'culture-bank', 'lab', 'oyster-guide', 'recipes', 'equipment', 'setup']],
   ['Learn', ['learn', 'fundamentals', 'environment', 'harvest', 'troubleshoot', 'cooking']],
   ['Track and plan', ['grows', 'calendar', 'calculators', 'resources']]
 ];
@@ -65,10 +67,10 @@ const journeys = [
     ['purchase', 'Shopping list', 'Price out kits, cultures and supplies.']
   ]],
   ['Making your own', 'Keep a culture, make spawn and fill your own blocks.', [
+    ['starter-lab', 'Beginner lab setup', 'What to buy, a still-air box, agar and Instant Pot times.'],
     ['culture-bank', 'Culture bank', 'Store one strain for years and draw working cultures from it.'],
     ['lab', 'Cultivation Lab', 'Jars, agar, liquid culture and Instant Pot limits.'],
-    ['oyster-guide', 'Blue oyster guide', 'From one syringe to three test blocks.'],
-    ['setup', 'My setup', 'Your current plan and target routine.']
+    ['oyster-guide', 'Blue oyster guide', 'From one syringe to three test blocks.']
   ]],
   ['Growing now', 'Track batches, fix problems and plan the next round.', [
     ['grows', 'My grows', 'Log batches, flushes and costs.'],
@@ -135,6 +137,7 @@ function renderContent(route) {
       return '<ul class="source-list panel">' + Object.keys(sources).map(key => '<li>' + link(key) + '</li>').join('') + '</ul>';
     case 'lab': return labPage(link, routeLink);
     case 'culture-bank': return cultureBankPage(state);
+    case 'starter-lab': return starterLabPage();
     case 'setup': return setupPage(link);
     case 'oyster-guide': return oysterGuide();
     case 'equipment': return '<p class="page-actions">' + routeLink('purchase') + '</p>' + cards(route);
@@ -149,9 +152,9 @@ function renderContent(route) {
 
 // Old links that moved when the personal plan got its own page.
 const legacyHashes = { 'lab/target-setup': 'setup/target', 'lab/current-setup': 'setup/current' };
-const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/', 'culture-bank': 'bank-', setup: 'setup-' };
+const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/', 'culture-bank': 'bank-', setup: 'setup-', 'starter-lab': 'starter-' };
 // Pages where an in-page link should scroll instead of re-rendering.
-const documentRoutes = new Set(['learn', 'lab', 'oyster-guide', 'mushroom-tiers', 'culture-bank', 'setup']);
+const documentRoutes = new Set(['learn', 'lab', 'oyster-guide', 'mushroom-tiers', 'culture-bank', 'setup', 'starter-lab']);
 
 function getRoute() {
   let hash = location.hash.slice(1);
@@ -330,6 +333,14 @@ view.addEventListener('submit', event => {
 });
 
 view.addEventListener('click', event => {
+  if (event.target.closest('[data-add-kit]')) {
+    const added = addStarterKit(state.purchaseQuantities);
+    const notice = persist();
+    view.querySelector('[data-kit-status]').innerHTML = (added
+      ? `Added ${added} ${added === 1 ? 'item' : 'items'} to your shopping list. `
+      : 'Everything was already on your shopping list. ') + '<a href="#purchase">Open the shopping list</a>' + notice;
+    return;
+  }
   const bankButton = event.target.closest('[data-bank-action]');
   if (bankButton) {
     const result = bankAction(bankButton, state, window.confirm.bind(window));

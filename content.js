@@ -104,6 +104,13 @@ export const sources = {
   castellaniGuide: ['Mycology Simplified · Castellani water method vs agar slants', 'https://mycologysimplified.com/blogs/teks-and-directions/long-term-mycelium-storage-castellani-water-method-vs-agar-slants'],
   filterPaper: ['MethodsX · Mushroom mycelium on filter paper in sterile water (García-García et al. 2014)', 'https://doi.org/10.1016/j.mex.2014.04.002'],
   bacteriostatic: ['DailyMed · Bacteriostatic Water for Injection label (benzyl alcohol preservative)', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87d6e9dc-fe3b-4593-ac9a-d7493d1959c7'],
+  cdcAlcohol: ['CDC · Chemical disinfectants: alcohol', 'https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html'],
+  cdcSteam: ['CDC · Steam sterilization', 'https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html'],
+  sabBuild: ['Fungi Academy · How to build a still-air box', 'https://fungiacademy.com/the-complete-still-air-box-guide/'],
+  sabUse: ['North Spore · How to use a still-air box', 'https://northspore.com/blogs/the-black-trumpet/how-to-use-a-nocbox-still-air-box'],
+  sharps: ['FDA · Getting rid of used needles and other sharps', 'https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps'],
+  cryovialBoekel: ['Boekel Scientific · 2.0 mL external-thread cryovials', 'https://www.boekelsci.com/2-0-ml-external-thread-cryovials-120043.html'],
+  cryovialNest: ['NEST Scientific · Sterile, autoclavable 2.0 mL cryovials', 'https://www.nestscientificusa.com/2-0-ml-cryogenic-vial-self-standing-external-thread-sterile-50-pk-500-cs.html'],
   photo: ['Bernard Spragg. NZ · Oyster mushroom photograph (CC0)', 'https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus,_(26156491568).jpg']
 };
 

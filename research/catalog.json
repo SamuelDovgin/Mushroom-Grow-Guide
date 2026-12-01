@@ -774,6 +774,497 @@
     "journal": "Mushroom Research"
   },
   {
+    "id": "S38",
+    "year": 2023,
+    "kind": "Research article",
+    "topics": [
+      "substrate"
+    ],
+    "title": "Effect of different water contents in the substrate on cultivation of Pleurotus ostreatus Jacq. P. Kumm",
+    "url": "https://doi.org/10.2478/fhort-2023-0002",
+    "review": "Appraised source",
+    "finding": "Wiesnerová and colleagues tested strain 5081 on wheat-straw pellets at 60%, 65%, 70%, and 75% initial substrate water. The 60% treatment had the slowest colonization and lowest mean biological efficiency. The authors reported about 50% and 51% BE at 65% and 70%, with no significant BE difference among the four treatments.",
+    "limits": "Wheat-straw pellets, one strain and three yield replicates per treatment. This does not establish a precise optimum or a moisture target for hardwood or soy hull blocks.",
+    "doi": "10.2478/fhort-2023-0002",
+    "authors": [
+      "Lucie Wiesnerová et al."
+    ],
+    "journal": "Folia Horticulturae",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "local": {
+      "path": "source_docs/S38.pdf",
+      "url": "https://sciendo.com/pdf/10.2478/fhort-2023-0002",
+      "format": "pdf",
+      "bytes": 601305,
+      "sha256": "1b892ec55b8ee4b1e6b65f3fcfd66ff3f7d566e1eac81e553ff4166ed426749c"
+    }
+  },
+  {
+    "id": "S39",
+    "year": 2026,
+    "kind": "Funded on-farm trial",
+    "topics": [
+      "substrate",
+      "species",
+      "economics"
+    ],
+    "title": "Western SARE FW23-422 final report on chipped hemp stalks and oak sawdust pellets",
+    "url": "https://projects.sare.org/project-reports/fw23-422/",
+    "review": "Appraised source",
+    "finding": "In Oregon, first-flush blue oyster means for unsupplemented hemp and oak were 520.2 and 358.0 g per bag (20 each). With 10% bran the means were 499.6 g on hemp and 349.7 g on oak (19 fruiting bags and one nonfruiting bag excluded). Lion’s mane means were 315.2 g on hemp and 271.0 g on oak (32 each).",
+    "limits": "One farm and first flush only. Oak was a feasible baseline. The narrative says bran improved oak yield, but the table shows a lower sample mean for bran. No inference of general benefit or penalty is warranted, and the study used whole chipped hemp stalks.",
+    "reportIdentifier": "FW23-422",
+    "authors": [
+      "Mountain Forage and Western SARE"
+    ]
+  },
+  {
+    "id": "S40",
+    "year": 2024,
+    "kind": "Funded on-farm trial",
+    "topics": [
+      "substrate",
+      "genetics",
+      "fruiting"
+    ],
+    "title": "Cultivating mushrooms and producing soil amendments using underutilized waste materials to increase profitability in an agroforestry system",
+    "url": "https://projects.sare.org/project-reports/fnc22-1358/",
+    "review": "Appraised source",
+    "finding": "In Sheldon, Illinois, Zumwalt Acres grew six commercially named oyster lines on straw in repurposed 5- and 6-gallon buckets. PoHu, Grey Dove, Italian and Summer White fruited across the observed basement range of approximately 50–75°F. Pink and golden were used in warmer months above 65°F.",
+    "limits": "This is seasonal observation with evolving procedures and limited replication. It does not rank strains under matched conditions or define their independent temperature optima. Golden oyster ecology is covered by S20.",
+    "reportIdentifier": "FNC22-1358",
+    "authors": [
+      "Zumwalt Acres"
+    ],
+    "journal": "North Central SARE"
+  },
+  {
+    "id": "S41",
+    "year": 2026,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "title": "Optimizing Pleurotus ostreatus cultivation: the role of light wavelengths and substrate composition on yield and nutritional value",
+    "url": "https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2025.1720226/full",
+    "review": "Appraised source",
+    "finding": "The Penn State Mushroom Research Center experiment compared supplemented wheat straw with a cottonseed-hull and wheat-straw blend under five light treatments. White, blue, and red-blue light produced higher yields than red or dark in this setup.",
+    "limits": "Measured controlled fruiting with selected commercial-style mixes. Neither treatment is a plain pellet bucket, and cottonseed hulls are distinct from soybean hulls.",
+    "doi": "10.3389/fhort.2025.1720226",
+    "authors": [
+      "M. De Bonis, J. A. Pecchia and C. Nicoletto"
+    ],
+    "journal": "Frontiers in Horticulture",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S41.pdf",
+      "url": "https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2025.1720226/pdf",
+      "format": "pdf",
+      "bytes": 6111846,
+      "sha256": "46b0b54c5a6cf1669a832b87536dbdf14b315dc6b31243a8b49448027682cfae"
+    }
+  },
+  {
+    "id": "S42",
+    "year": 2024,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Mixing oak and eucalyptus sawdusts improves shiitake (Lentinula edodes) yield and nutritional value",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0309787",
+    "review": "Appraised source",
+    "finding": "For shiitake strain 3782, dry proportions of 40% oak, 40% eucalyptus and 20% wheat bran yielded 741 g/bag over two harvests. The 80% oak/20% bran control yielded 597 g/bag. The paper reports 74.1% and 59.7% BE.",
+    "limits": "Use the within-trial fresh mass contrast. Table 3’s percentages imply a 1 kg denominator, while the methods describe 1 kg bags after wetting and define BE on dry substrate. The absolute reported BE is therefore hard to reconcile as written. The result does not transfer to intact logs or all pellet brands.",
+    "doi": "10.1371/journal.pone.0309787",
+    "authors": [
+      "Zeina El Sebaaly et al."
+    ],
+    "journal": "PLOS ONE",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S42.pdf",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0309787&type=printable",
+      "format": "pdf",
+      "bytes": 757426,
+      "sha256": "26af8013056d6c5ce7eaf3fdb3d0d65e46e98a538dde82cbab12c2df7c518b56"
+    }
+  },
+  {
+    "id": "S43",
+    "year": 2025,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Utilizing Agrobyproducts: Potential Alternative Substrates for Cultivation of Lentinula edodes",
+    "url": "https://www.mdpi.com/2311-5637/11/5/245",
+    "review": "Appraised source",
+    "finding": "Twelve sawdust formulas tested with strain 0912 at 55–60% moisture. Black locust sawdust with wheat bran and minerals reached 97.26% reported BE, while another wood supported the fastest colonization.",
+    "limits": "Commercial-size batches, specific wood preparation and one strain. The winning mix is not a recommendation to switch from documented local logs or source unknown black locust pellets.",
+    "doi": "10.3390/fermentation11050245",
+    "journal": "Fermentation",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S43.pdf",
+      "url": "https://mdpi-res.com/d_attachment/fermentation/fermentation-11-00245/article_deploy/fermentation-11-00245.pdf",
+      "format": "pdf",
+      "bytes": 4933663,
+      "sha256": "164b5f2039ed0899d8c9c52e65b1e015cdba1f3da948bb1e1b2b2907f0bf5324"
+    }
+  },
+  {
+    "id": "S44",
+    "year": 2026,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Agronomic Performance and Nutritional Quality of Two Alternative Oyster Mushroom Species (Pleurotus djamor and Pleurotus pulmonarius) for Diversification of Mushroom Production in Ghana",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1155/ioa/4246988",
+    "review": "Appraised source",
+    "finding": "On one amended hardwood-sawdust recipe the authors reported 70.0% BE for pink oyster and 67.2% for phoenix oyster, five bags per species and three flushes, without a significant yield difference.",
+    "limits": "It establishes that both tested cultures fruited on that recipe. It does not compare plain pellets and straw or establish how either commercial line would behave in Illinois.",
+    "doi": "10.1155/ioa/4246988",
+    "authors": [
+      "M. Wiafe-Kwagyan et al."
+    ],
+    "journal": "International Journal of Agronomy"
+  },
+  {
+    "id": "S45",
+    "year": 2026,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Mycelial growth and basidiocarp production of edible mushrooms on coconut waste-based substrates",
+    "url": "https://www.asianjournalofmycology.org/pdf/AJOM_9_1_7.pdf",
+    "review": "Appraised source",
+    "finding": "Aguilar and colleagues compared rice straw and coir dust blends with a straw/sawdust reference. Pink oyster and the reported P. florida performed best at 70–100% rice straw among the coir treatments. C. cylindracea did not form primordia in the 60–100% coir treatments.",
+    "limits": "Published February 2026 according to the article header, despite a 2025 year in its own citation line. These are rice-straw mixes, not the guide’s hardwood/coir blend or an endorsement of old microgreen media.",
+    "doi": "10.5943/ajom/9/1/7",
+    "authors": [
+      "J. Aguilar, M. Abon, S. Kalaw, R. M. Dulay and R. Reyes"
+    ],
+    "journal": "Asian Journal of Mycology"
+  },
+  {
+    "id": "S46",
+    "year": 2024,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Optimization of substrate formulation for Hericium erinaceus by replacing wood by straw and their effect on enzyme activities",
+    "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1436385/full",
+    "review": "Appraised source",
+    "finding": "Lu and colleagues used named strain 20190111, screened agricultural straw alternatives against a supplemented wood-chip control and validated an optimized mixture through fruiting.",
+    "limits": "Selected strain, multiple supplements and managed production. A plain bucket of straw or plain local pellets is a different system.",
+    "doi": "10.3389/fpls.2024.1436385",
+    "authors": [
+      "Zhu Lu et al."
+    ],
+    "journal": "Frontiers in Plant Science",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S46.pdf",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1436385/pdf",
+      "format": "pdf",
+      "bytes": 2107350,
+      "sha256": "750d40e7e92c15ffe72e389355f94c1fcc0ff8b424ffdde507ce99f3292360d7"
+    }
+  },
+  {
+    "id": "S47",
+    "year": 2025,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "The Agronomic Traits Differences in Hericium erinaceus Cultivated with Different Straw Formulations by Replacing Wood with Straw",
+    "url": "https://www.mdpi.com/2311-7524/11/10/1220",
+    "review": "Appraised source",
+    "finding": "Jilin researchers screened seven straw types and tested selected wood substitutions for crop traits including yield and quality.",
+    "limits": "Author and institutional overlap with S46 matters. The formulations are supplementation experiments under controlled conditions, not independent evidence ranking home brands.",
+    "doi": "10.3390/horticulturae11101220",
+    "authors": [
+      "Zhu Lu et al."
+    ],
+    "journal": "Horticulturae",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S47.pdf",
+      "url": "https://mdpi-res.com/d_attachment/horticulturae/horticulturae-11-01220/article_deploy/horticulturae-11-01220.pdf",
+      "format": "pdf",
+      "bytes": 5526495,
+      "sha256": "9e15a3e4a249a4ae5470717ec1b02bca886b08c9cc4efd3166a771d3e6508718"
+    }
+  },
+  {
+    "id": "S48",
+    "year": 2025,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Deciphering the yield limitation mechanisms in Pleurotus eryngii cultivation: A comparative study on red vs white corncob substrates",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0023643825010631",
+    "review": "Appraised source",
+    "finding": "Measured yield, BE, lignocellulosic enzyme activity and substrate degradation for two corncob feedstocks in king oyster.",
+    "limits": "Red and white corncob are feedstocks within this experiment, not a generic bag of pet bedding or a substitute for species-matched substrate instructions.",
+    "doi": "10.1016/j.lwt.2025.118379",
+    "journal": "LWT"
+  },
+  {
+    "id": "S49",
+    "year": 2024,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "An optimized substrate combination for cultivating exotic King oyster mushroom, Pleurotus eryngii",
+    "url": "https://pmhe.in/index.php/pmhe/article/view/520",
+    "review": "Appraised source",
+    "finding": "A blend of sawdust, corn cob powder, wheat bran and rice bran gave 146.08 g per kg wet substrate at the reported 5% spawn dose. A higher spawn dose raised the best reported yield within that formula.",
+    "limits": "The reported yield uses wet substrate as the denominator. This highly supplemented system does not establish a plain-straw bucket method.",
+    "journal": "Pest Management in Horticultural Ecosystems"
+  },
+  {
+    "id": "S50",
+    "year": 2025,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Cultivating the black poplar mushroom (Cyclocybe aegerita) on a sawdust basal substrate supplemented with rice husk",
+    "url": "https://doi.org/10.52714/dthu.14.8.2025.1550",
+    "review": "Appraised source",
+    "finding": "Compared 100% sawdust with 10%, 20% and 30% rice-husk substitutions in a sequenced pioppino isolate. The winning recipe was 70% sawdust and 30% rice husks, with 34.96% BE.",
+    "limits": "Rice hull is a different ingredient from rice bran and soybean hull. One tested isolate and small setup. Publication carries a noncommercial license, so the publisher copy remains linked.",
+    "doi": "10.52714/dthu.14.8.2025.1550",
+    "authors": [
+      "Le Vinh Khang et al."
+    ],
+    "journal": "Dong Thap University Journal of Science"
+  },
+  {
+    "id": "S51",
+    "year": 2025,
+    "kind": "University thesis",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Use of crop residues as substrates for the cultivation of king stropharia (Stropharia rugosoannulata) mushrooms",
+    "url": "https://unbc.arcabc.ca/_flysystem/repo-bin/2025-07/FREEL%20Keaton_MSc_2025_A1b.pdf",
+    "review": "Appraised source",
+    "finding": "UNBC thesis compared alder chips, barley straw and hemp straw in outdoor frames with uninoculated controls. Hemp trended toward faster and higher fruiting, and the author reported spawn contamination affecting the results.",
+    "limits": "Field data are useful for wine cap, but contamination and a single season and site limit a claim of substrate superiority.",
+    "authors": [
+      "Keaton Freel"
+    ],
+    "journal": "University of Northern British Columbia"
+  },
+  {
+    "id": "S52",
+    "year": 2024,
+    "kind": "Extension guidance",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Your Guide to Growing Shiitake Mushrooms at Home",
+    "url": "https://extension.illinois.edu/blogs/flowers-fruits-and-frass/2024-05-17-your-guide-growing-shiitake-mushrooms-home",
+    "review": "Appraised source",
+    "finding": "Illinois Extension identifies sugar maple as a locally practical log wood and explains sourcing and inoculation for home growers.",
+    "limits": "Recommendations cover intact logs and Illinois availability. The guide does not rank commercial pellet bags.",
+    "authors": [
+      "University of Illinois Extension"
+    ]
+  },
+  {
+    "id": "S53",
+    "year": 2026,
+    "kind": "Technical guidance",
+    "topics": [
+      "substrate",
+      "species",
+      "economics"
+    ],
+    "title": "Mushroom Cultivation",
+    "url": "https://www.ncat.org/wp-content/uploads/2026/05/mushroom-cultivation.pdf",
+    "review": "Appraised source",
+    "finding": "NCAT/ATTRA details untreated hardwood and labeled 100% hardwood pellets without additives, straw, and species-specific cultivation formats.",
+    "limits": "Practical material sourcing and small-grow guidance. No retail-brand trial or untreated pellet sterility claim.",
+    "authors": [
+      "Gabriella Soto-V"
+    ],
+    "journal": "NCAT/ATTRA"
+  },
+  {
+    "id": "S54",
+    "year": null,
+    "kind": "Vendor protocol",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "PoHu Oyster Hardwood Pellet Block Kit",
+    "url": "https://fieldforest.net/pohu-oyster-hardwood-pellet-block-kit/",
+    "review": "Appraised source",
+    "finding": "The vendor lists identified PoHu grain spawn, hardwood pellets, cottonseed hull pellets, soy hull pellets, filter-patch bags and directions.",
+    "limits": "A matched product workflow with proprietary proportions. Its supplied directions apply to the bundled inputs and do not validate home substitutions.",
+    "authors": [
+      "Field & Forest Products"
+    ]
+  },
+  {
+    "id": "S55",
+    "year": null,
+    "kind": "Vendor specification",
+    "topics": [
+      "substrate"
+    ],
+    "title": "Bulk Hardwood Pellets for Mushroom Cultivation",
+    "url": "https://northspore.com/products/100-hardwood-sawdust-pellets",
+    "review": "Appraised source",
+    "finding": "The supplier identifies kiln-dried oak and other hardwoods in its dry pellet blend.",
+    "limits": "A concrete source option for a known hardwood blend. Marketing descriptions do not supply a measured yield comparison or a pure oak specification.",
+    "authors": [
+      "North Spore"
+    ]
+  },
+  {
+    "id": "S56",
+    "year": null,
+    "kind": "Vendor specification",
+    "topics": [
+      "substrate"
+    ],
+    "title": "Mastr Mix Sterile Soyhull and Hardwood Bulk Substrate",
+    "url": "https://northspore.com/collections/masters-mix/products/mastr-mix-sterile-mushroom-bulk-substrate?variant=41485990428774",
+    "review": "Appraised source",
+    "finding": "The vendor sells hydrated prepared hardwood sawdust, soy hulls and other amendments as a sterile substrate.",
+    "limits": "Commercially prepared comparison arm. The formulation is proprietary and therefore not equivalent to an identified 50:50 dry-weight recipe.",
+    "authors": [
+      "North Spore"
+    ]
+  },
+  {
+    "id": "S57",
+    "year": 2017,
+    "kind": "Funded on-farm trial",
+    "topics": [
+      "substrate",
+      "genetics",
+      "contamination"
+    ],
+    "title": "Alternative growing practices for oyster mushroom cultivation in the Northeast",
+    "url": "https://projects.sare.org/project-reports/fne15-825/",
+    "review": "Appraised source",
+    "finding": "The SARE final report compared four straw treatments and reported that each produced crops. The report lists 41% mean biological efficiency for lime and 29% for heat, a gap of 12 percentage points. Cold fermentation and ash averaged 18% and 20%.",
+    "limits": "An older seasonal farm study. Chemistry, spawn, labor and environment matter, with some strain and temperature observations. It does not supply a universal cold treatment for supplemented blocks.",
+    "authors": [
+      "Willie Crosby"
+    ],
+    "journal": "Northeast SARE"
+  },
+  {
+    "id": "S58",
+    "year": 2026,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Orchard Cultivation of Stropharia rugosoannulata Enhances Mushroom Quality, Vegetable Yield, and Soil Fertility",
+    "url": "https://www.mdpi.com/2311-7524/12/11/1313",
+    "review": "Appraised source",
+    "finding": "Compares wine cap production in orchard versus greenhouse contexts and reports crop quality and soil or vegetable outcomes.",
+    "limits": "An outdoor cropping-system comparison. It does not rank a bag of pellets versus hardwood chips for a backyard bed.",
+    "doi": "10.3390/horticulturae12111313",
+    "journal": "Horticulturae",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S58.pdf",
+      "url": "https://mdpi-res.com/d_attachment/horticulturae/horticulturae-12-01313/article_deploy/horticulturae-12-01313.pdf",
+      "format": "pdf",
+      "bytes": 2939204,
+      "sha256": "fb914510f47c608624a4ad83ba5fa7c55cb21e77fe47ca5b649287b2aadae46d"
+    }
+  },
+  {
+    "id": "S59",
+    "year": null,
+    "kind": "Manufacturer specification",
+    "topics": [
+      "substrate"
+    ],
+    "title": "Lumber Jack 100% Oak BBQ Grilling Pellets",
+    "url": "https://bbqlumberjack.com/products/100-oak",
+    "review": "Appraised source",
+    "finding": "The manufacturer labels this specific SKU as 100% oak made from whole wood. This gives a retail single-wood input for a controlled DIY test.",
+    "limits": "Grilling-label evidence describes composition. There is no mushroom yield comparison of this SKU in the cited research. Availability and ingredient statements can change.",
+    "authors": [
+      "Lumber Jack BBQ"
+    ]
+  },
+  {
+    "id": "S60",
+    "year": null,
+    "kind": "Extension guidance",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Four Methods of Commercial Cultivation",
+    "url": "https://smallfarms.cornell.edu/resources/methods-of-commercial-mushroom-cultivation-in-the-northeastern-united-states/4-four-methods-of-commercial-cultivation/",
+    "review": "Appraised source",
+    "finding": "Cornell documents oyster straw, indoor sawdust blocks and outdoor log systems and gives separate instructions for hot-water, fermentation, and alkaline straw routes.",
+    "limits": "Small-farm protocols transfer best when the substrate, equipment and scale match. They do not establish universal time, moisture or yield across materials.",
+    "authors": [
+      "Cornell Small Farms Program"
+    ]
+  },
+  {
+    "id": "S61",
+    "year": 2025,
+    "kind": "Research article",
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "Enhancing yield and quality: research and practice of agro-forest waste for Lentinus edodes (shiitake mushroom) cultivation",
+    "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1538039/full",
+    "review": "Appraised source",
+    "finding": "Alternative shrub and pruning materials substituted into an oak-sawdust system reduced yield by about 19–54% versus the oak control in the tested formulas. Some alternatives improved timing or composition traits.",
+    "limits": "This is a useful counterexample to assuming all hardwood or woody residues are equivalent. It provides no retail pellet rank or log recommendation.",
+    "doi": "10.3389/fnut.2025.1538039",
+    "authors": [
+      "H. Xu et al."
+    ],
+    "journal": "Frontiers in Nutrition",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S61.pdf",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1538039/pdf",
+      "format": "pdf",
+      "bytes": 1401240,
+      "sha256": "bc2c636d25b637cf159df9351adde02c4808e760f3ac48257b3aef910e15c10d"
+    }
+  },
+  {
     "id": "PMC10000407",
     "title": "Advances in Postharvest Storage and Preservation Strategies for Pleurotus eryngii",
     "year": 2023,
@@ -2734,17 +3225,20 @@
     "kind": "Research article",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12111476/",
     "topics": [
-      "species"
+      "species",
+      "substrate"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC12111476.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12111476",
       "format": "xml.gz",
       "bytes": 26889,
       "sha256": "45d92b2201012d97462cadffe83b48076d82e38821721f205693e6d8de8949ba"
-    }
+    },
+    "finding": "The P. adiposa OQ517087 isolate fruited in a managed system on mixtures including sawdust and corn straw. In a separate 50%, 65%, 80% water comparison, the authors favored 65% for growth, though at day 20 the reported 80% mean was slightly higher and considerably more variable.",
+    "limits": "The moisture result belongs to chestnut on a fortified blend and specific strain, not plain pellets or a universal home target."
   },
   {
     "id": "PMC12113283",
@@ -2922,17 +3416,20 @@
     "kind": "Research article",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12348041/",
     "topics": [
-      "species"
+      "species",
+      "substrate"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC12348041.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12348041",
       "format": "xml.gz",
       "bytes": 36551,
       "sha256": "c4b5fbec632db8aa0e150c1a4e67483f35fa7317bea613f4ef11fe798b562933"
-    }
+    },
+    "finding": "Jagiellonian University researchers produced lion’s mane on hemp straw and beech sawdust with bran and assessed composition across substrates and extractions.",
+    "limits": "Biochemical composition and successful fruiting give corroboration, while yield and contamination under home conditions remain separate outcomes."
   },
   {
     "id": "PMC12373932",
@@ -3031,17 +3528,21 @@
     "kind": "Research article",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12470810/",
     "topics": [
-      "species"
+      "species",
+      "substrate",
+      "genetics"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC12470810.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12470810",
       "format": "xml.gz",
       "bytes": 25714,
       "sha256": "13fe2502cf5e30153f5979456d22c7673dd9e0c42d50e265ca773878a7fe5866"
-    }
+    },
+    "finding": "Four named shiitake strains were compared with peach wood substitutions. Yield and arsenic accumulation varied by strain and treatment.",
+    "limits": "Measured strain by wood interaction makes unknown orchard waste a poor universal recommendation. Wood source and tested strain are part of the result."
   },
   {
     "id": "PMC12524856",
