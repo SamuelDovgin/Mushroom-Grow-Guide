@@ -94,10 +94,14 @@ function kitGroups(keep) {
     .map(([group, items]) => `<section class="kit-group"><h4>${group}</h4><ul class="kit-list">${items.map(kitRow).join('')}</ul></section>`).join('') + '</div>';
 }
 
+// The bench's "Buy" total, shared with the one-syringe walkthrough.
+export function starterKitTotal() {
+  const items = kitItems.filter(([id, , , , tier]) => buyTiers.includes(tier) && catalog.has(id));
+  return { cents: items.reduce((sum, [id, , , quantity]) => sum + catalog.get(id)[3] * quantity, 0), count: items.length };
+}
+
 function kitCard() {
-  const cents = kitItems.filter(([id, , , , tier]) => buyTiers.includes(tier) && catalog.has(id))
-    .reduce((sum, [id, , , quantity]) => sum + catalog.get(id)[3] * quantity, 0);
-  const count = kitItems.filter(([id, , , , tier]) => buyTiers.includes(tier) && catalog.has(id)).length;
+  const { cents, count } = starterKitTotal();
   return `<section class="panel kit" aria-labelledby="kit-title">
     <div class="kit-head">
       <div><h3 id="kit-title">Everything to buy for a beginner bench</h3>

@@ -84,8 +84,11 @@ const speciesRows = [
 
 const growKit = [['harbor-lc', 1], ['sterile-grain', 1], ['hardwood', 1], ['bucket', 2], ['bucket-lid', 1], ['clear-bag', 1], ['mister', 1], ['hygrometer', 1]];
 
+// The first-grow kit as [catalog item, quantity] rows, shared with the one-syringe walkthrough.
+export const growKitRows = () => growKit.map(([id, qty]) => [catalog.get(id), qty]).filter(([item]) => item);
+
 function kitList() {
-  const rows = growKit.map(([id, qty]) => [catalog.get(id), qty]).filter(([item]) => item);
+  const rows = growKitRows();
   const total = rows.reduce((sum, [item, qty]) => sum + item[3] * qty, 0);
   return `<div class="grow-kit">
     <ul>${rows.map(([item, qty]) => `<li><span>${item[1]}${qty > 1 ? ` × ${qty}` : ''} <small>${item[2]}</small></span><b>${usd(item[3] * qty / 100)}</b></li>`).join('')}</ul>

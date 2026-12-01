@@ -7264,5 +7264,255 @@
       }
     ],
     "terms": []
+  },
+  {
+    "id": "syringe-1",
+    "group": "One syringe, step by step",
+    "route": "syringe",
+    "title": "From one syringe to years of harvests",
+    "topics": [
+      "bank",
+      "liquid",
+      "agar",
+      "substrate",
+      "fruiting"
+    ],
+    "sources": [
+      "S12",
+      "S31",
+      "S09",
+      "S21",
+      "S90"
+    ],
+    "status": "Scope and limits",
+    "note": "A picture-first summary of three loops: a water-vial vault made once, a working line of slants and two broth jars refreshed every few months, and a new bucket every 3–4 weeks. Cold sterile-water storage is supported (S12, S31), and repeated passage lowered yield in a tested oyster line (S09), which is the case for keeping a vault. The 5–8 weeks to first mushrooms and opening the vault about once a year are planning estimates. Each step restates a culture bank, beginner lab setup or grow-methods entry, so those limits carry over. Following one strain from vault to fruiting over several years would test the whole loop.",
+    "guideSources": [
+      {
+        "title": "North Spore · ‘Harbor Blue’ blue oyster liquid culture syringe (NSPO1)",
+        "url": "https://northspore.com/products/blue-oyster-liquid-culture-syringe"
+      },
+      {
+        "title": "Canadian Journal of Microbiology · Basidiomycetes revived after 20 years in cold sterile water (Richter 2008)",
+        "url": "https://doi.org/10.1139/w08-049"
+      },
+      {
+        "title": "Canadian Journal of Microbiology · Basidiomycetes revived after 30 years in cold sterile water (Richter, Dixon & Smith 2016)",
+        "url": "https://doi.org/10.1139/cjm-2016-0272"
+      },
+      {
+        "title": "North Spore · Grain, slant and liquid culture storage",
+        "url": "https://north-spore.reamaze.com/kb/general-mushroom-info/product-storage"
+      },
+      {
+        "title": "Journal of Fungi · Strain degeneration in Pleurotus ostreatus (Pérez et al. 2021)",
+        "url": "https://doi.org/10.3390/jof7100862"
+      },
+      {
+        "title": "PLOS ONE (2018) · Electric pressure cooker sterilization study",
+        "url": "https://doi.org/10.1371/journal.pone.0208769"
+      },
+      {
+        "title": "PLOS ONE (2025) · Instant Pot agar media study",
+        "url": "https://doi.org/10.1371/journal.pone.0336988"
+      },
+      {
+        "title": "CDC · Chemical disinfectants: alcohol",
+        "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html"
+      },
+      {
+        "title": "PLOS ONE · Heat-stressed oyster mycelium is easier for green mold to infect (2017)",
+        "url": "https://doi.org/10.1371/journal.pone.0187055"
+      },
+      {
+        "title": "UW–Madison Extension · Growing mushrooms in buckets",
+        "url": "https://forestry.extension.wisc.edu/learn/grow-and-gather/mushrooms-in-buckets/"
+      },
+      {
+        "title": "Journal of the Science of Food and Agriculture · Perforated buckets vs plastic bags for oysters (Panjikkaran & Mathew 2013)",
+        "url": "https://doi.org/10.1002/jsfa.5827"
+      },
+      {
+        "title": "UF/IFAS · Oyster straw water-bath protocol",
+        "url": "https://ask.ifas.ufl.edu/publication/SS662"
+      },
+      {
+        "title": "Cornell Small Farms · DIY mushroom substrates, with a lime-straw and soy hull trial",
+        "url": "https://smallfarms.cornell.edu/2025/04/the-science-of-diy-mushroom-substrates/"
+      },
+      {
+        "title": "SARE · Lime, heat, wood ash and fermentation for oyster straw (2017)",
+        "url": "https://projects.sare.org/project-reports/fne15-825/"
+      },
+      {
+        "title": "Revista Iberoamericana de Micología · Hot-water soaking of straw lowers oyster yield (Mejía & Albertó 2013)",
+        "url": "https://doi.org/10.1016/j.riam.2012.11.004"
+      },
+      {
+        "title": "Field & Forest · Blue oyster grain spawn and fruiting range",
+        "url": "https://fieldforest.net/blue-oyster-pleurotus-ostreatus-grain-spawn-4-lb-unit/"
+      },
+      {
+        "title": "International Journal of Occupational Medicine and Environmental Health · Anaphylaxis after inhaling oyster mushroom spores (2021)",
+        "url": "https://doi.org/10.13075/ijomeh.1896.01610"
+      },
+      {
+        "title": "FDA · Getting rid of used needles and other sharps",
+        "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "syringe-2",
+    "group": "One syringe, step by step",
+    "route": "syringe/terms",
+    "title": "What each thing is",
+    "topics": [
+      "bank",
+      "agar",
+      "liquid",
+      "substrate"
+    ],
+    "sources": [
+      "S12",
+      "S31",
+      "S24",
+      "S30",
+      "S16",
+      "S21"
+    ],
+    "status": "Guidance",
+    "note": "Plain-language definitions. Two carry numbers: water vials keeping for years rests on 5 °C collection storage (S12, S31), and slants lasting about 6–12 months follows vendor storage windows (S24, S30), not a trial. Sterilizing versus pasteurizing follows the extension straw and bucket methods (S16, S21).",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "syringe-3",
+    "group": "One syringe, step by step",
+    "route": "syringe/bank",
+    "title": "Build the vault",
+    "topics": [
+      "bank",
+      "agar",
+      "pressure",
+      "contamination"
+    ],
+    "sources": [
+      "S12",
+      "S31",
+      "S72",
+      "S01",
+      "S02",
+      "S04",
+      "S24",
+      "S84"
+    ],
+    "status": "Partly supported",
+    "note": "Cold sterile-water storage is the supported core: 57 of 69 isolates regrew vigorously after 20 years (S12) and three of three Pleurotus isolates survived 30 years at 5 °C (S31), stored as agar plugs in sterile distilled water as in the USDA protocol (S72). The 150-minute High cycle inactivated spore indicators in two other Instant Pot models (S01, S02) but is untested in the Pro, and 500 mL of water is above the Pro’s 375 mL cooking minimum (S04). The still-air box, syringe plating, vial count, labels and the three-week test wake-up are guidance from the culture bank and lab setup entries (S24, S84). Same-strain regrowth and fruiting before and after storage would test the vault at home scale.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "syringe-4",
+    "group": "One syringe, step by step",
+    "route": "syringe/working",
+    "title": "Keep a working line going",
+    "topics": [
+      "bank",
+      "liquid",
+      "genetics",
+      "contamination"
+    ],
+    "sources": [
+      "S09",
+      "S10",
+      "S24",
+      "S30"
+    ],
+    "status": "Partly supported",
+    "note": "Repeated passage lowered yield across flushes in a tested oyster line (S09), and strain degeneration is documented in Pleurotus (S10), which supports restarting from stored copies instead of copying copies. The jar intervals follow vendor storage windows (S24, S30), and the warning that broth can hide bacteria is practical guidance without a cited study. No study tests a two-jar line, a yearly vault check or re-banking every 2–3 years; same-strain yield across several restarts would.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "syringe-5",
+    "group": "One syringe, step by step",
+    "route": "syringe/grow",
+    "title": "Grow mushrooms",
+    "topics": [
+      "substrate",
+      "fruiting",
+      "contamination"
+    ],
+    "sources": [
+      "S21",
+      "S90",
+      "PMC5658199",
+      "S68",
+      "S65",
+      "S66",
+      "S39",
+      "S95"
+    ],
+    "status": "Partly supported",
+    "note": "The bucket follows UW–Madison Extension’s method (S21) with pellets in place of chips, including the holes, the loose bag, pins in about two weeks and about four weeks of picking. Perforated buckets matched bags for yield with less contamination in one trial, taking about nine days longer (S90). Heat stress made oyster mycelium easier for green mold to infect (PMC5658199), high CO₂ deforms oysters (S68), and the humidity and light cues follow the review’s ranges (S65). The whole 3 lb grain bag is about 12% of the wet substrate weight, above the 3.75–5% that gave the best yield in one supplemented trial with another species (S66). The boiling-water pellet step, the 10 lb fill and the four-week stagger are untested; plain oak pellets fruited blue oyster in a farm trial (S39), and Field & Forest’s boiling-water recipe adds supplements (S95). Logged pellet weights and grams per flush over several buckets would test the plan.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "syringe-6",
+    "group": "One syringe, step by step",
+    "route": "syringe/grow",
+    "title": "Four ways to pasteurize the mushrooms’ food",
+    "topics": [
+      "substrate",
+      "contamination"
+    ],
+    "sources": [
+      "S16",
+      "S67",
+      "S22",
+      "S57",
+      "S21",
+      "S95"
+    ],
+    "status": "Partly supported",
+    "note": "Each row rests on its own source; none compares all four under one protocol. Hot-water straw follows UF/IFAS (S16), and immersion cut yield by at least 20% against other treatments in one trial (S67). Lime follows Cornell (S22) and gave the highest biological efficiency of four straw treatments in a SARE farm trial (S57). The chip soak is UW–Madison’s (S21). The pellet method, the guide’s pick, has no controlled study; Field & Forest’s boiling-water block recipe is the closest documented relative (S95). A same-strain trial of boiling-water pellets against hot-water and lime straw would settle the choice.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "syringe-7",
+    "group": "One syringe, step by step",
+    "route": "syringe/safety",
+    "title": "Four safety notes",
+    "topics": [
+      "fruiting",
+      "pressure",
+      "contamination"
+    ],
+    "sources": [
+      "S96",
+      "S84",
+      "S85"
+    ],
+    "status": "Guidance",
+    "note": "Spore allergy rests on one case report from a commercial indoor farm (S96), so keeping the bag on and the bucket out of bedrooms is a precaution, not a measured home risk. Alcohol flammability (S84) and sharps disposal (S85) follow CDC and FDA guidance. The pressure-release and lime notes are general handling practice. Spore counts near an indoor fruiting bucket would size the risk.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "syringe-8",
+    "group": "One syringe, step by step",
+    "route": "syringe/cost",
+    "title": "What it costs",
+    "topics": [
+      "economics"
+    ],
+    "sources": [],
+    "status": "Product record",
+    "note": "Totals come from the guide’s shopping list, checked November 30 and December 1, 2026: $168.55 for the 14-item lab bench and $107.37 for the first grow kit, before shipping and tax. The later per-bucket cost, a grain bag plus about $2 of pellets, is an estimate. Recheck prices at checkout.",
+    "guideSources": [],
+    "terms": []
   }
 ]

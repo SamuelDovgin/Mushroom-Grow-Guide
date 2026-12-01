@@ -92,7 +92,7 @@ export function homeDecisions() {
         <p class="status" data-items-status role="status"></p>
       </article>
     </div>
-    <p class="decisions-foot">The full route: syringe → culture bank → grain bag → pellet bucket, about five to eight weeks to the first harvest, then about four weeks of picking. <a href="#grow-methods/fruiting">Compare fruiting setups</a> · <a href="#mushroom-tiers">How each species fruits</a> · <a href="#process">Full process map</a></p>`;
+    <p class="decisions-foot">The full route: syringe → culture bank → grain bag → pellet bucket, about five to eight weeks to the first harvest, then about four weeks of picking. <a href="#syringe">The whole plan in pictures</a> · <a href="#grow-methods/fruiting">Compare fruiting setups</a> · <a href="#process">Full process map</a></p>`;
 }
 
 export function strainSection(number) {
