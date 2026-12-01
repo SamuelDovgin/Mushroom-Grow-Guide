@@ -10,6 +10,7 @@ import { cultureBankPage, bankTracker, refreshBankPlan, submitBank, bankAction, 
 import { starterLabPage, addStarterKit } from './starter-lab.js';
 import { growMethodsPage, addItems } from './grow-methods.js';
 import { processPage } from './process-map.js';
+import { homeDecisions } from './decisions.js';
 
 const state = initialState();
 state.purchaseQuantities ??= {};
@@ -23,7 +24,7 @@ const readCount = () => cardIds.filter(id => state.read[id]).length;
 // [page title, intro, short label for menus]
 const routeData = {
   start: ['Start here', 'Buy one fully colonized kit, set it up, and learn from your first harvest.', 'Start your first grow'],
-  'grow-methods': ['Beginner grow methods', 'Kits, pellet bags, straw buckets, sterile bags, one-box tubs and outdoor beds compared with the research, plus one recommendation for growing from your syringe.', 'Compare grow methods'],
+  'grow-methods': ['Beginner grow methods', 'Kits, pellet buckets, straw, sterile bags, one-box tubs and outdoor beds compared with the research, plus one recommendation for growing from your syringe.', 'Compare grow methods'],
   learn: ['The learning guide', `Explore ${totalCards} questions from buying a kit through planning repeat harvests.`, 'All learning cards'],
   fundamentals: ['Understand mushrooms', 'The life cycle, the growing material, and the terms you’ll see in every guide.', 'How mushrooms grow'],
   environment: ['Set up your growing space', 'Know what to do when your kit arrives and what to watch for each day.', 'Fruiting your first bag'],
@@ -83,6 +84,7 @@ const journeys = [
     ['calculators', 'Calculators', 'Scale substrate and estimate spawn.']
   ]]
 ];
+document.querySelector('#decisions').innerHTML = homeDecisions();
 document.querySelector('#paths').innerHTML = journeys.map(([title, description, links]) =>
   `<section class="journey"><h3>${title}</h3><p>${description}</p><ul>${links.map(([route, label, note]) =>
     `<li><a href="#${route}"><strong>${label}</strong><span>${note}</span></a></li>`).join('')}</ul></section>`).join('');
@@ -338,14 +340,23 @@ view.addEventListener('submit', event => {
   }
 });
 
+// "Add to my shopping list" buttons, on guide pages and the home page.
+function addItemsFrom(itemsButton) {
+  const added = addItems(itemsButton.dataset.addItems, state.purchaseQuantities);
+  const notice = persist();
+  itemsButton.closest('.grow-kit, .decision-card, section').querySelector('[data-items-status]').innerHTML = (added
+    ? `Added ${added} ${added === 1 ? 'item' : 'items'} to your shopping list. `
+    : 'Already on your shopping list. ') + '<a href="#purchase">Open the shopping list</a>' + notice;
+}
+home.addEventListener('click', event => {
+  const itemsButton = event.target.closest('[data-add-items]');
+  if (itemsButton) addItemsFrom(itemsButton);
+});
+
 view.addEventListener('click', event => {
   const itemsButton = event.target.closest('[data-add-items]');
   if (itemsButton) {
-    const added = addItems(itemsButton.dataset.addItems, state.purchaseQuantities);
-    const notice = persist();
-    itemsButton.closest('.grow-kit, section').querySelector('[data-items-status]').innerHTML = (added
-      ? `Added ${added} ${added === 1 ? 'item' : 'items'} to your shopping list. `
-      : 'Everything was already on your shopping list. ') + '<a href="#purchase">Open the shopping list</a>' + notice;
+    addItemsFrom(itemsButton);
     return;
   }
   if (event.target.closest('[data-add-kit]')) {

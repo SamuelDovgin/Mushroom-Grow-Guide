@@ -13,7 +13,7 @@ const labels = {
 // [title, what you do, link, link text, label, evidence, limits, source keys]
 const phases = [
   ['bench', '01 / SET UP THE BENCH', 'Buy, build and sterilize once', 'About a week from an empty table to clean plates, broth and vials.', [
-    ['Buy the supplies', 'Order the beginner bench and the first grow supplies from one priced list.', 'starter-lab/buy', 'What to buy', 'product',
+    ['Buy the supplies', 'Order the beginner bench, the ‘Harbor Blue’ syringe and the first grow supplies from one priced list.', 'starter-lab/buy', 'What to buy', 'product',
       'Prices come from the shopping list, checked November 30 and December 1, 2026.',
       'Prices and stock change; check them again at checkout.', []],
     ['Build and clean the still-air box', 'Melt two arm holes in a clear tote, then clean it with a mild cleanser and 70% isopropyl alcohol.', 'starter-lab/box', 'Still-air box · 8 steps', 'guidance',
@@ -33,7 +33,7 @@ const phases = [
       'The low-cost vials list no autoclave rating, so run one test vial first.', ['burdsall', 'kishWater']]
   ]],
   ['bank', '02 / KEEP THE STRAIN', 'Turn one syringe into a bank', 'Copy the culture while it is young, store it several ways and draw fresh cultures from the copies.', [
-    ['Start from the syringe', 'Put a drop on two or three bought agar plates and inject the first Jar A.', 'culture-bank/build', 'Culture bank · step 1', 'guidance',
+    ['Start from the syringe', 'Put a drop of the Harbor Blue syringe on two or three bought agar plates and inject the first Jar A.', 'culture-bank/build', 'Culture bank · step 1', 'guidance',
       'Plating a culture before copying it is standard practice in North Spore’s lab guide. A plate shows contamination that broth hides.',
       'Your first homemade plates are untested, so use bought ones for the syringe.', ['labskills']],
     ['Clean up and bank the strain', 'Move the cleanest edge to a fresh plate, then cut it into water vials and slants in one session.', 'culture-bank/build', 'Culture bank · steps 2–5', 'supported',
@@ -47,12 +47,12 @@ const phases = [
     ['Colonize grain spawn', 'Inject 3–5 mL into a bought sterile grain bag and keep it at 65–75 °F until fully white.', 'grow-methods/plan', 'Grow plan · steps 1–2', 'guidance',
       'Bought sterile grain avoids sterilizing dense grain in the Pro. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.',
       'Colonization time varies with strain and temperature.', ['greenMoldHeat']],
-    ['Make and spawn the block', 'Hydrate plain hardwood pellets with boiling water, cool overnight, mix in 10% grain spawn and seal.', 'grow-methods/plan', 'Grow plan · steps 3–5', 'partly',
-      'Plain oak pellets fruited blue oyster in a 20-bag farm trial, and higher spawn rates shortened colonization in trials.',
-      'The boiling-water step itself hasn’t been tested in a controlled study.', ['pelletTrial', 'spawnRate']],
-    ['Fruit and harvest', 'Cut slits, set the bag in a ventilated tote, mist and fan twice a day, and pick as the caps flatten.', 'grow-methods/plan', 'Grow plan · steps 6–7', 'partly',
-      'Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented, and high CO₂ deforms caps.',
-      'No trial has tested this pellet-bag-in-a-tote route as a whole; your harvest log is the test.', ['pleurotusFactors', 'co2Shape']],
+    ['Pack the bucket', 'Hydrate plain hardwood pellets with boiling water, cool them overnight, and layer them with grain spawn into a drilled 5-gallon bucket.', 'grow-methods/plan', 'Grow plan · steps 3–5', 'partly',
+      'Plain oak pellets fruited blue oyster in a 20-bag farm trial, and perforated buckets matched plastic bags for yield in another.',
+      'The boiling-water step and pellets in a bucket haven’t been tested in a controlled study.', ['pelletTrial', 'bucketBags', 'bucket']],
+    ['Fruit and harvest', 'Keep a loose clear bag over the bucket, mist under it twice a day once pins show, and pick as the caps flatten, for about four weeks.', 'grow-methods/fruiting', 'Fruiting setup · 5 steps', 'partly',
+      'Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented. Buckets matched bags for yield with less contamination, and UW–Madison Extension picks from one fill for about four weeks.',
+      'No trial has tested this pellet-bucket route as a whole; your harvest log is the test.', ['pleurotusFactors', 'co2Shape', 'bucketBags', 'bucket']],
     ['Record and repeat', 'Log batches and harvests, track bank vials and follow the yearly schedule.', 'culture-bank/schedule', 'Bank schedule', 'practical',
       'Planning tools built from the steps above.',
       'Your own records show how these timings work in your room.', []]

@@ -3327,6 +3327,58 @@
     "terms": []
   },
   {
+    "id": "mushroom-tiers-fruiting",
+    "group": "Species profiles",
+    "route": "mushroom-tiers/fruiting",
+    "title": "How the beginner species fruit",
+    "topics": [
+      "fruiting",
+      "species"
+    ],
+    "sources": [
+      "S21",
+      "S30",
+      "S94"
+    ],
+    "status": "Guidance",
+    "note": "Fruiting ranges and how to open each block come from Field & Forest’s ready-to-fruit instructions and strain listings (S94); fridge storage follows North Spore’s guidance (S30). These are supplier settings, not trials.",
+    "guideSources": [
+      {
+        "title": "Field & Forest · Fruiting lion’s mane blocks",
+        "url": "https://fieldforest.net/how-to-grow-lion-s-mane-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting king oyster blocks",
+        "url": "https://fieldforest.net/how-to-grow-king-oyster-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting Black Pearl oyster blocks",
+        "url": "https://fieldforest.net/how-to-grow-black-pearl-oysters-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting chestnut blocks",
+        "url": "https://fieldforest.net/how-to-grow-chestnut-mushrooms-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting pioppino blocks",
+        "url": "https://fieldforest.net/how-to-grow-pioppini-mushrooms-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting shiitake blocks",
+        "url": "https://fieldforest.net/how-to-grow-shiitake-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Blue oyster grain spawn",
+        "url": "https://fieldforest.net/blue-oyster-pleurotus-ostreatus-grain-spawn-4-lb-unit/"
+      },
+      {
+        "title": "Field & Forest · PoHu oyster grain spawn",
+        "url": "https://fieldforest.net/pohu-oyster-pleurotus-ostreatus-grain-spawn-4-lb-unit/"
+      }
+    ],
+    "terms": []
+  },
+  {
     "id": "tier-S-1",
     "group": "Species profiles",
     "route": "mushroom-tiers/S",
@@ -6700,6 +6752,7 @@
       "S01",
       "S02",
       "S12",
+      "S21",
       "S24",
       "S31",
       "S39",
@@ -6709,10 +6762,13 @@
       "S72",
       "S84",
       "S87",
+      "S89",
+      "S90",
+      "S91",
       "PMC5658199"
     ],
     "status": "Scope and limits",
-    "note": "Thirteen stages from purchase to harvest, each linked to its steps. Stage labels summarize the linked cards: water-vial banking is Supported; the Instant Pot cycle, broth, revival, block and fruiting stages are Partly supported; the still-air box, agar, vials, syringe plating and grain spawn rest on guidance. The largest untested pieces are the Pro itself, the boiling-water pellet step, plug-to-broth revival and the pellet-bag route as a whole.",
+    "note": "Thirteen stages from purchase to harvest, each linked to its steps. Stage labels summarize the linked cards: water-vial banking is Supported; the Instant Pot cycle, broth, revival, bucket and fruiting stages are Partly supported; the still-air box, agar, vials, syringe plating and grain spawn rest on guidance. The largest untested pieces are the Pro itself, the boiling-water pellet step, plug-to-broth revival and the pellet-bucket route as a whole.",
     "guideSources": [],
     "terms": []
   },
@@ -6720,20 +6776,23 @@
     "id": "grow-methods-1",
     "group": "Beginner grow methods",
     "route": "grow-methods",
-    "title": "Blue oyster on plain hardwood pellets, in a bag, fruited inside a ventilated tote",
+    "title": "‘Harbor Blue’ blue oyster on plain hardwood pellets, in a 5-gallon bucket with holes",
     "topics": [
       "species",
       "substrate",
       "fruiting"
     ],
     "sources": [
-      "S65",
+      "S21",
       "S39",
+      "S65",
       "S67",
-      "S68"
+      "S68",
+      "S89",
+      "S90"
     ],
     "status": "Practical choice",
-    "note": "Each element has direct or indirect support; the package is untested. A matched trial of pellet bags, straw bags and tubs by first-time growers would test it.",
+    "note": "Each element has direct or indirect support; the package is untested. The strain choice rests on seller listings; the bucket follows UW–Madison Extension’s method (S21), and buckets matched plastic bags for yield in one trial (S90). A matched trial of pellet buckets, bags and tubs by first-time growers would test it.",
     "guideSources": [],
     "terms": []
   },
@@ -6748,12 +6807,13 @@
       "economics"
     ],
     "sources": [
-      "S21",
       "S16",
-      "S57",
+      "S21",
       "S22",
+      "S39",
       "S56",
-      "S39"
+      "S57",
+      "S90"
     ],
     "status": "Open question",
     "note": "No study compares kits, buckets, bags and tubs for novice success. Rows summarize method documents and separate trials.",
@@ -6813,16 +6873,17 @@
       "substrate"
     ],
     "sources": [
+      "S17",
+      "S22",
       "S39",
+      "S45",
       "S57",
       "S67",
-      "S22",
-      "S45",
       "S69",
-      "S17"
+      "S95"
     ],
     "status": "Partly supported",
-    "note": "Each row rests on a separate trial; none compares all substrates under one protocol. The boiling-water pellet step and the 50:50 Master’s Mix are untested.",
+    "note": "Each row rests on a separate trial; none compares all substrates under one protocol. The boiling-water pellet step and the 50:50 Master’s Mix are untested. Field & Forest’s own boiling-water recipe adds cottonseed and soy hull pellets (S95), so the guide treats supplements as a second block rather than ruling them out.",
     "guideSources": [],
     "terms": []
   },
@@ -6858,14 +6919,20 @@
       "contamination"
     ],
     "sources": [
+      "S21",
+      "S22",
+      "S39",
       "S65",
       "S66",
-      "PMC5658199",
-      "S22",
-      "S39"
+      "S89",
+      "S90",
+      "S93",
+      "S94",
+      "S96",
+      "PMC5658199"
     ],
     "status": "Guidance",
-    "note": "Steps follow cited ranges for spawn rate, humidity and incubation temperature. Timing is an estimate to record and revise.",
+    "note": "Steps follow the extension bucket method (S21) with pellets in place of chips, cited ranges for spawn rate, humidity and incubation temperature, and a spore caution (S96). The pellet fill weight per bucket is an estimate to record on the first round.",
     "guideSources": [],
     "terms": []
   },
@@ -6881,11 +6948,135 @@
     "sources": [
       "S65",
       "S67",
-      "S68"
+      "S68",
+      "S89",
+      "S90",
+      "S91",
+      "S92"
     ],
     "status": "Scope and limits",
     "note": "Separates tested findings from gaps. The gaps are candidate studies in the beginner methods note.",
     "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-9",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/fruiting",
+    "title": "Box, bag, bucket or hanging? A bucket with holes",
+    "topics": [
+      "fruiting"
+    ],
+    "sources": [
+      "S21",
+      "S68",
+      "S89",
+      "S90",
+      "S91",
+      "S93",
+      "S94",
+      "S96"
+    ],
+    "status": "Partly supported",
+    "note": "Perforated buckets matched plastic bags for yield with less contamination (S90), and the extension method picks from one fill for about four weeks (S21). Bag position (S89) and floor-versus-hanging placement (S91) apply to the bag alternative, high CO₂ deforms oysters (S68), and oyster spores are a documented allergen (S96). No study compares home fruiting setups or pellets in a bucket.",
+    "guideSources": [
+      {
+        "title": "Field & Forest · Fruiting lion’s mane blocks",
+        "url": "https://fieldforest.net/how-to-grow-lion-s-mane-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting king oyster blocks",
+        "url": "https://fieldforest.net/how-to-grow-king-oyster-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting Black Pearl oyster blocks",
+        "url": "https://fieldforest.net/how-to-grow-black-pearl-oysters-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting chestnut blocks",
+        "url": "https://fieldforest.net/how-to-grow-chestnut-mushrooms-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting pioppino blocks",
+        "url": "https://fieldforest.net/how-to-grow-pioppini-mushrooms-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Fruiting shiitake blocks",
+        "url": "https://fieldforest.net/how-to-grow-shiitake-from-ready-to-fruit-blocks/"
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-10",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/strain",
+    "title": "Your parent culture: which strain, from whom",
+    "topics": [
+      "genetics",
+      "species"
+    ],
+    "sources": [
+      "S70",
+      "S92",
+      "S30"
+    ],
+    "status": "Editorial ranking",
+    "note": "The pick rests on seller listings checked December 1, 2026: North Spore’s NSPO1 ‘Harbor Blue’ syringe ($22) and plate ($74.99), Midwest Grow Kits’ unnamed isolate ($12.50 syringe, $20 plate), and Field & Forest grain spawn ($25) listing 55–65 °F for Blue Oyster and 55–85 °F for PoHu. Strain variation is large (S70), and strains differ in their best pre-fruiting temperature (S92). No trial compares these retail strains; a side-by-side at 55–75 °F would.",
+    "guideSources": [
+      {
+        "title": "North Spore · ‘Harbor Blue’ blue oyster liquid culture syringe (NSPO1)",
+        "url": "https://northspore.com/products/blue-oyster-liquid-culture-syringe"
+      },
+      {
+        "title": "North Spore · Blue oyster plate cultures by strain",
+        "url": "https://northspore.com/products/blue-oyster-pleurotus-cultures"
+      },
+      {
+        "title": "Midwest Grow Kits · Myco Labs blue oyster liquid culture",
+        "url": "https://www.midwestgrowkits.com/products/blue-oyster-liquid-culture-syringe-10cc"
+      },
+      {
+        "title": "Midwest Grow Kits · Myco Labs blue oyster agar plate",
+        "url": "https://www.midwestgrowkits.com/products/blue-oyster-colonized-agar-plate"
+      },
+      {
+        "title": "Field & Forest · Blue oyster grain spawn",
+        "url": "https://fieldforest.net/blue-oyster-pleurotus-ostreatus-grain-spawn-4-lb-unit/"
+      },
+      {
+        "title": "Field & Forest · PoHu oyster grain spawn",
+        "url": "https://fieldforest.net/pohu-oyster-pleurotus-ostreatus-grain-spawn-4-lb-unit/"
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "home-1",
+    "group": "Beginner grow methods",
+    "route": "home",
+    "title": "What to grow, and how to fruit it (home page)",
+    "topics": [
+      "genetics",
+      "fruiting"
+    ],
+    "sources": [
+      "S21",
+      "S68",
+      "S70",
+      "S89",
+      "S90",
+      "S91",
+      "S92"
+    ],
+    "status": "Editorial ranking",
+    "note": "A home-page summary of the strain pick and the bucket. The evidence and its limits are in the grow-methods strain and fruiting entries.",
+    "guideSources": [
+      {
+        "title": "North Spore · ‘Harbor Blue’ blue oyster liquid culture syringe (NSPO1)",
+        "url": "https://northspore.com/products/blue-oyster-liquid-culture-syringe"
+      }
+    ],
     "terms": []
   },
   {

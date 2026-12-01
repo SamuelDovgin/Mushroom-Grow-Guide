@@ -13,12 +13,12 @@ const tiers = [
 // Each entry: name, scientific name, setup, cultivation status, flavor, productivity, reason, references.
 const mushrooms = {
   S: [
+    ['Blue oyster', 'Pleurotus ostreatus · blue cultivars', 'Indoor', 'Easy · Kit, pellet bucket or bag, often cool-preferring',
+      'Savory and meaty with a firmer bite. The blue color is strongest on young caps.', 'High under suitable temperatures and airflow. Stuffy conditions can leave long stems and small caps.',
+      'The guide’s pick for a room that runs 55–75 °F, grown in a pellet bucket: a strong first choice for cooler indoor spaces, and its culture banks in the fridge. A ready-to-fruit kit is the simplest entry point; ‘Harbor Blue’ is the strain to buy as a culture.', ['north', 'tierOysters', 'ncat']],
     ['Grey / pearl oyster', 'Pleurotus ostreatus · includes Grey Dove', 'Indoor', 'Easy · Ready-to-fruit block or DIY bucket',
       'Mild, savory, and tender. Browns well in a skillet.', 'High relative to most simple home setups. Fast clusters, with later flushes generally smaller.',
-      'Best all-around first grow. Easy to source and forgiving on several substrates when the strain matches your room.', ['tierBasics', 'tierOysters', 'bucket']],
-    ['Blue oyster', 'Pleurotus ostreatus · blue cultivars', 'Indoor', 'Easy · Kit or DIY bucket, often cool-preferring',
-      'Savory and meaty with a firmer bite. The blue color is strongest on young caps.', 'High under suitable temperatures and airflow. Stuffy conditions can leave long stems and small caps.',
-      'A strong first choice for cooler indoor spaces. A ready-to-fruit kit is the simplest entry point.', ['north', 'tierOysters', 'ncat']],
+      'An excellent all-around first grow, handled the same way as blue. Easy to source and forgiving on several substrates when the strain matches your room.', ['tierBasics', 'tierOysters', 'bucket']],
     ['Phoenix / Italian oyster', 'Pleurotus pulmonarius', 'Indoor', 'Easy · Kit or DIY bucket, often warmer-fruiting',
       'Mild and light, with delicate caps that crisp at the edges.', 'High under suitable conditions. Vigorous strains can crop well on straw.',
       'A good alternative to blue oyster when the growing room is warmer. Check the temperature range for the strain on sale.', ['tierOysters', 'field', 'strawhtml']]
@@ -151,6 +151,79 @@ const mushrooms = {
   ]
 };
 
+// How each mushroom fruits and what it takes from a purchased culture, keyed by profile name:
+// [how to fruit it, starting from a culture (optional), extra source keys].
+const fruiting = {
+  'Blue oyster': ['From the sides. Pack spawned pellets into a 5-gallon bucket drilled with ¼-inch holes, keep a loose clear bag over it and mist under the bag twice a day; the mushrooms grow out of the holes. A bag with 1-inch X’s cut around it works too. Field & Forest lists its Blue Oyster at 55–65 °F; North Spore’s ‘Harbor Blue’ fruits best cool and still performs in warmer months.',
+    'The easiest route from a syringe: inject a sterile grain bag, then layer it with plain hardwood pellets hydrated with boiling water. Nothing needs pressure-sterilizing, and the culture banks in the fridge.', ['harborBlue', 'ffBlueGrain', 'bucket', 'ffOysterBlocks']],
+  'Grey / pearl oyster': ['The same as blue: holes in a bucket or X’s in a bag, humid air and plenty of fresh air. Field & Forest lists Grey Dove at 55–68 °F, and PoHu, the most productive oyster it has tested, at 55–85 °F.',
+    'The same pellet route as blue oyster. Banks in the fridge.', ['ffGreyDove', 'ffPohuGrain', 'ffOysterBlocks']],
+  'Phoenix / Italian oyster': ['From the sides like other oysters: holes in a bucket or X’s in a bag. Field & Forest fruits its Italian oyster blocks at 55–70 °F and lists 50–70 °F for the strain; research puts the species’ best fruiting at 20–25 °C. Check the range of the strain you buy.',
+    'The same pellet route as blue oyster. Banks in the fridge.', ['ffItalian', 'ffOysterBlocks', 'pleurotusFactors']],
+  'PoHu oyster': ['From holes in a bucket or X’s in a bag, in a humid spot. Field & Forest lists 55–85 °F and calls it the most productive oyster it has tested. Pick clusters early and gently, because the caps are fragile.',
+    'Sold as grain spawn rather than a syringe: spawn a pellet bucket straight from the bag, and plate two or three kernels to bank it. Banks in the fridge.', ['ffPohuGrain']],
+  'Pink oyster': ['From holes in a bucket or X’s in a bag, in warmth: Field & Forest fruits its blocks at 68–85 °F. Cook the harvest the day you pick it.',
+    'The same pellet route, but never refrigerate the culture: bank it at room temperature.', ['ffOysterBlocks', 'oysterStorage']],
+  'Lion’s mane': ['From the sides, with the same X pattern as oysters and the block standing upside down; spines hang from each cut. Field & Forest fruits it at 55–65 °F and 70–80% humidity. It dries out easily.',
+    'Field & Forest recommends sterilized sawdust or pellets and gives a 20% spawn rate for substrate that isn’t sterilized. On oak pellets with nothing added, it averaged about 271 g per bag in an Oregon farm trial’s first flush. Banks in the fridge.', ['ffLionBlocks', 'ffLionGrain', 'pelletTrial']],
+  'Shiitake': ['Out of the bag: chill the mature block for 24 hours, take it out of the bag and fruit it at 60–68 °F and 80–90% humidity. Hardwood logs outdoors are the slower, multi-season route.',
+    'Needs sterilized, supplemented sawdust and a long incubation: Field & Forest’s LE3790 block strain does best at 16 weeks. Buy a ready-to-fruit block, or use logs.', ['ffShiitakeBlocks', 'ffShiitakeGrain']],
+  'Wine cap / king stropharia': ['Outdoors in a wood-chip bed; the weather sets the timing.', 'Start the bed with sawdust spawn rather than a syringe.', []],
+  'King oyster / king trumpet': ['From the top. Keep the bag closed until pins are ½–1 inch tall, then cut the top off, leaving 6 inches of sides. It only pins below 62 °F, wants 65% humidity or less and 10 or more hours of light, and usually fruits once.',
+    'Needs sterilized, supplemented sawdust: buy sterile bags or use a 15 psi canner. Field & Forest calls it more difficult than other oysters.', ['ffKingBlocks', 'ffKingGrain']],
+  'Elm oyster': ['Bag cultivation is documented, and substrate choice changed the harvest in trials. Follow the strain seller’s fruiting directions.',
+    'Use the substrate the seller specifies, and check its storage advice before banking it.', []],
+  'Black pearl king oyster': ['From the top: cut the bag off above the filter patch, leaving a 6-inch collar. It needs 50–62 °F and 85–95% humidity, so it suits a cool season.',
+    'Prefers sterilized, supplemented sawdust: buy sterile bags or use a canner.', ['ffPearlBlocks']],
+  'Chestnut mushroom': ['One large diagonal slash across the front of the block, at 55–65 °F and 70–85% humidity. Pins can take 12–28 days.',
+    'Needs a sterilized substrate mix. Its mycelium is fine and wispy rather than thick and white.', ['ffChestnutBlocks']],
+  'Pioppino / black poplar': ['From the top, inside the closed bag: keep it sealed until pins are 2 inches tall, then cut the top of the bag off. Field & Forest fruits it at 60–72 °F and 60% humidity or more. It is one of the species a one-box tub suits.',
+    'Needs supplemented hardwood: buy sterile bags or use a canner.', ['ffPioppinoBlocks', 'ffPioppinoGrain']],
+  'Almond agaricus': ['Outdoors in a warm compost bed during the warm season.', 'Its cultures can’t be refrigerated, so bank it at room temperature.', ['oysterStorage']],
+  'Bear’s head tooth / comb tooth': ['Grown like lion’s mane, on hardwood blocks or logs. Follow the supplier’s fruiting directions.', 'A sterile supplemented block, or logs.', []],
+  'Coral tooth': ['Grown like lion’s mane. Look for a supplier with specific fruiting directions.', 'A sterile supplemented block, or logs.', []],
+  'Nameko': ['On hardwood blocks or logs with a matched strain and method, not an oyster setup.', 'Follow the strain supplier’s protocol.', []],
+  'Button / cremini / portobello': ['On prepared compost under a casing layer.', 'Buy a prepared kit; it isn’t a syringe-and-pellets crop.', []],
+  'Brown and white beech / buna-shimeji': ['In controlled blocks or bottles, over a long cycle.', 'Buy a ready-to-fruit block.', []],
+  'Enoki': ['Cool, controlled bottle or block fruiting. The long, pale supermarket form takes tight environmental control.', 'A specialist project.', []],
+  'Wood ear': ['On a wood-based substrate in humid conditions.', 'Buy an identified culinary strain.', []],
+  'Maitake / hen of the woods': ['Field & Forest incubates its block strain for 6–8 weeks and fruits it below 68 °F, with precise environmental control.', 'A sterilized block; a project for after oysters.', ['ffMaitakeGrain']],
+  'Milky mushroom': ['On straw under a casing layer, in sustained warmth.', 'A warm-climate crop.', []],
+  'Paddy straw mushroom': ['In warm straw beds, harvested at the egg stage.', 'A hot-climate crop.', []],
+  'Turkey tail': ['On outdoor logs.', 'Plug spawn into logs.', []],
+  'Reishi / lingzhi': ['Warm and humid: Field & Forest lists its red reishi block strain at 65–80 °F or more.', 'Sterilized hardwood blocks, or logs.', ['ffReishiGrain']],
+  'Wood blewit': ['In an experimental compost or leaf-litter bed outdoors.'],
+  'Shaggy mane': ['In a compost bed. Harvest quickly, before the caps deteriorate.'],
+  'Chicken of the woods': ['On strain-specific artificial substrates or wood. Fruiting at home is inconsistent.'],
+  'Scarlet caterpillar fungus / cultivated cordyceps': ['In controlled solid-substrate containers.'],
+  'Bailinggu / white king oyster': ['After a long maturation, under controlled fruiting conditions.'],
+  'Giant mushroom': ['In warm compost cultivation.'],
+  'Black morels': ['In outdoor field beds. Harvests vary widely between sites and seasons.'],
+  'Blushing morel': ['In indoor research systems so far.'],
+  'Cauliflower mushroom': ['In strain-specific controlled cultivation on a matched substrate.'],
+  'Snow fungus / silver ear': ['Only alongside a compatible partner fungus.'],
+  'Périgord black truffle': ['From inoculated host trees in a suitable orchard.'],
+  'Golden / yellow oyster': ['It fruits as easily as other oysters, which is the problem: it is invasive in North America. Don’t grow it.'],
+  'Chanterelles': ['Not at home: it needs living tree roots.'],
+  'Porcini / king boletes': ['Not at home: it needs living tree roots.'],
+  'Matsutake': ['Not at home: it needs living tree roots.']
+};
+
+// [mushroom, tier, fruits from, how to open it, fruiting range, route from a syringe, fridge bank]
+const glance = [
+  ['Blue oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–65 °F', 'Pellets and boiling water', 'Yes'],
+  ['Grey / pearl oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–68 °F (Grey Dove)', 'Pellets and boiling water', 'Yes'],
+  ['Phoenix / Italian oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '50–70 °F', 'Pellets and boiling water', 'Yes'],
+  ['PoHu oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–85 °F', 'Grain spawn into pellets', 'Yes'],
+  ['Pink oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '68–85 °F', 'Pellets and boiling water', 'No: room temperature'],
+  ['Lion’s mane', 'A', 'Sides', 'X’s, block upside down', '55–65 °F', 'Sterile bag, or pellets at 20% spawn', 'Yes'],
+  ['Shiitake', 'A', 'Whole block', 'Chill 24 hours, remove the bag', '60–68 °F', 'Sterile bag, then months', 'Yes'],
+  ['King oyster / king trumpet', 'B', 'Top', 'Cut the top off once pins form', '50–62 °F', 'Sterile bag', 'Yes'],
+  ['Black pearl king oyster', 'B', 'Top', 'Leave a 6-inch collar', '50–62 °F', 'Sterile bag', 'Yes'],
+  ['Chestnut mushroom', 'B', 'Front', 'One diagonal slash', '55–65 °F', 'Sterile bag', 'Yes'],
+  ['Pioppino / black poplar', 'B', 'Top', 'Closed until 2-inch pins', '60–72 °F', 'Sterile bag', 'Yes']
+];
+
 const total = Object.values(mushrooms).flat().length;
 const searchText = text => text.toLowerCase().replace(/[’']/g, '');
 
@@ -159,16 +232,27 @@ export function mushroomTierPage() {
     <section class="panel tier-overview">
       <h2>What should I grow first?</h2>
       <div class="tier-picks">
-        <p><strong>Best first indoor grow</strong> Grey or pearl oyster. Choose blue for a cooler room or Phoenix for a warmer one.</p>
+        <p><strong>Best first indoor grow</strong> Blue oyster, strain ‘Harbor Blue’, on plain hardwood pellets in a 5-gallon bucket with holes. Grey or pearl oyster handles the same way, and PoHu covers a warm summer room. <a href="#grow-methods/strain">Where to buy it</a></p>
         <p><strong>Best first outdoor grow</strong> Wine cap in a wood-chip bed. Choose shiitake for a longer-term log project.</p>
         <p><strong>Best next kit for flavor or texture</strong> Try lion’s mane for a seafood-like bite, shiitake for umami, or king oyster for firm stems.</p>
       </div>
       <p>Cornell recommends oysters, shiitake, and wine caps as accessible starting points. Shiitake led its specialty grower survey, with oysters and lion’s mane also popular. ${link('tierBasics')} · ${link('tierSurvey')}</p>
       <details>
         <summary>How the tiers were chosen</summary>
-        <p>These S–F tiers are editorial judgments for a typical home grower. Likelihood of fruiting and beginner friendliness carry the most weight, followed by usable harvest, flavor, and novelty. Ease assumes the setup listed. Commercially standard crops may still be hard at home, and climate or an ecological constraint can move a variety down the list.</p>
+        <p>These S–F tiers are editorial judgments for a typical home grower. Likelihood of fruiting and beginner friendliness carry the most weight, followed by usable harvest, flavor, and novelty. Each profile also says how the mushroom fruits and what it takes to start it from a purchased culture with this guide’s beginner setup: an Instant Pot, a still-air box and no pressure canner. Ease assumes the setup listed. Commercially standard crops may still be hard at home, and climate or an ecological constraint can move a variety down the list.</p>
         <p>Productivity descriptions are qualitative. Strain, substrate, equipment, and harvest timing vary too much for a single comparable yield number across kits, beds, logs, and orchards. Flavor notes describe typical impressions. The guide covers culinary varieties and named strains, with a few specialty and wild market mushrooms for comparison.</p>
       </details>
+    </section>
+    <section class="panel tier-glance" id="mushroom-tiers/fruiting">
+      <h2>How the beginner species fruit</h2>
+      <p class="muted">Indoor species you could start from a purchased culture, with where each one fruits from and how to open the block. Side-fruiting species suit a bucket with holes or a bag with cuts; top-fruiting ones are the few a one-box tub suits.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="How the beginner species fruit">
+        <table class="oyster-table oyster-table-wide"><caption>Fruiting at a glance</caption>
+          <thead><tr><th scope="col">Mushroom</th><th scope="col">Tier</th><th scope="col">Fruits from</th><th scope="col">Open the block</th><th scope="col">Fruiting range</th><th scope="col">From a syringe</th><th scope="col">Banks in the fridge</th></tr></thead>
+          <tbody>${glance.map(([name, tier, where, open, range, route, fridge], index) => `<tr${index === 0 ? ' class="is-pick"' : ''}><th scope="row">${name}</th><td><span class="tier-letter tier-letter-sm" data-tier="${tier}">${tier}</span></td><td>${where}</td><td>${open}</td><td>${range}</td><td>${route}</td><td>${fridge}</td></tr>`).join('')}</tbody>
+        </table></div>
+      <p class="help">Ranges are the sellers’ own block and strain settings, mostly Field & Forest’s. “Sterile bag” means a bought sterile supplemented bag or a 15 psi canner. North Spore’s storage guidance rules out refrigerating pink oyster and almond agaricus cultures. <a href="#grow-methods/fruiting">Compare fruiting setups</a></p>
+      <p class="help">Sources · ${['ffOysterBlocks', 'ffLionBlocks', 'ffShiitakeBlocks', 'ffKingBlocks', 'ffPearlBlocks', 'ffChestnutBlocks', 'ffPioppinoBlocks', 'ffBlueGrain', 'ffGreyDove', 'ffItalian', 'ffPohuGrain', 'oysterStorage'].map(link).join(' · ')}</p>
     </section>
     <form class="tier-filters" data-tier-filters role="search" aria-label="Filter mushroom profiles">
       <div class="fields">
@@ -195,8 +279,10 @@ export function mushroomTierPage() {
                   <div><dt>Flavor and texture</dt><dd>${flavor}</dd></div>
                   <div><dt>Productivity</dt><dd>${productivity}</dd></div>
                   <div><dt>Why tier ${tier}?</dt><dd>${reason}</dd></div>
+                  ${fruiting[name] ? `<div class="tier-fruit"><dt>How to fruit it</dt><dd>${fruiting[name][0]}</dd></div>` : ''}
+                  ${fruiting[name]?.[1] ? `<div class="tier-fruit"><dt>Starting from a culture</dt><dd>${fruiting[name][1]}</dd></div>` : ''}
                 </dl>
-                <p class="help">Sources · ${references.map(link).join(' · ')}</p>
+                <p class="help">Sources · ${[...new Set([...references, ...(fruiting[name]?.[2] ?? [])])].map(link).join(' · ')}</p>
               </div>
             </details>
           `).join('')}

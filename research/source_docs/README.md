@@ -1,6 +1,6 @@
 # Source catalog
 
-**375 records · 38 PDFs · 178 compressed full-text articles · 159 URL-only records.**
+**383 records · 38 PDFs · 178 compressed full-text articles · 167 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -235,9 +235,9 @@ Evidence of ecological impact supports caution about spread. It does not measure
 
 Undated · Extension guidance · Extension guidance
 
-Documents a practical bucket workflow using hardwood chips and edible oyster spawn.
+A 5-gallon food-grade bucket method for oysters. Drill ¼-inch holes about 3 inches apart and about 3 inches from the top and bottom (30–40 holes) plus about ten ⅛-inch drainage holes. Soak 5–6 lb of hardwood chips (aspen works best) for 12–24 hours in hot tap water plus 2 gallons of boiling water, drain, and layer them tightly with 1 lb of grain spawn to the top. Colonize at about 65–75 °F out of sunlight under a loosely draped clear plastic bag with slits, and look for pins after about 14 days. Once pins form, mist the outside of the bucket under the bag at least twice a day and keep harvesting for about 4 weeks, then compost the contents and reuse the bucket. Page last updated March 2026.
 
-This is extension guidance. No general head-to-head superiority over straw bags or kits is established.
+Extension guidance with no yield figures and no comparison against bags or kits. It uses chips, so the guide’s pellet quantities for a bucket are an adaptation.
 
 [Original source](https://forestry.extension.wisc.edu/learn/grow-and-gather/mushrooms-in-buckets/)
 
@@ -911,6 +911,94 @@ NCHFP does not support USDA canning processes in electric multi-cookers. Reasons
 Food-canning guidance. It explains why an electric cooker’s pressure reading cannot stand in for a validated temperature, but it tests no mushroom media.
 
 [Original source](https://nchfp.uga.edu/newsflash/canning-in-electric-multi-cookers)
+
+<a id="s89"></a>
+### S89 · Effect of perforation size and substrate bag fruiting position on the morphology of fruiting bodies and clusters in Pleurotus ostreatus (Jacq.) P. Kumm
+
+Iryna Bandura, Omoanghe S. Isikhuemhen, Alina Kulik, Marina Serdiuk, Olena Sucharenko, Valentina Jukova, Viktoriia Koliadenko. 2021 · 10.7324/JABB.2021.9305 · Research article
+
+Bags with 50, 100 or 150 mm openings were fruited horizontal, vertical or slanted on shelves at 16 ± 1 °C, 87 ± 3% relative humidity and about 230 lux. Horizontal bags gave about 10% lower total yield and biological efficiency than the other positions. Cluster size rose linearly with opening size; 50 mm openings on vertical or slanted bags gave clusters 186–196 mm wide and 92.4 ± 6.5% biological efficiency.
+
+One commercial-style fruiting room in Ukraine, with the cluster target set by local packaging. It does not test home containers, misting schedules or a tote. Licensed CC BY-NC-SA, so the archive links to it.
+
+[Original source](https://doi.org/10.7324/JABB.2021.9305)
+
+<a id="s90"></a>
+### S90 · An environmentally friendly and cost effective technique for the commercial cultivation of oyster mushroom [Pleurotus florida (Mont.) Singer]
+
+Seeja Thomachan Panjikkaran, Deepu Mathew. 2013 · 10.1002/jsfa.5827 · Research article
+
+Pooled institute and farmer trials compared reusable plastic buckets with 1.5 × 1.0 cm perforations through the side walls against polyethylene bags under standard protocols. Biological efficiency was 435.69 ± 56.75 g in 47.07 ± 5.22 days in buckets and 459.11 ± 53.52 g in 38.05 ± 4.54 days in bags, with no significant yield difference. Contamination was significantly lower in buckets: 9.28 ± 2.12% against 12.60 ± 3.73%.
+
+P. florida on the institute’s standard substrate in Kerala, India. The abstract reports biological efficiency in grams; container size, fill and room conditions are in the full text.
+
+[Original source](https://doi.org/10.1002/jsfa.5827)
+
+<a id="s91"></a>
+### S91 · Comparison of sterilization methods and bags placement positions on biological and nutritional performance of oyster mushroom
+
+Farhatullah Khan, Gohar Ayub, Mohammad Ilyas. 2016 · 10.12692/ijb/9.1.404-414 · Research article
+
+In a three-replicate completely randomized design at NIFA Peshawar in spring 2014, heat sterilization outperformed chemical treatment, and bags placed on the ground outperformed hanging and shelf placement: earliest spawn run (46 days), pinning (48 days) and fruiting (53.5 days), the largest mushrooms (23 cm) and the highest yield (1.9 kg).
+
+One season and site with three replicates. The abstract gives no strain or bag size and does not explain the placement effect, such as temperature or humidity near the floor. Licensed CC BY-NC, so the archive links to it.
+
+[Original source](https://doi.org/10.12692/ijb/9.1.404-414)
+
+<a id="s92"></a>
+### S92 · The effect of pre-fruiting temperatures on the yield of Pleurotus strains
+
+A. Somosné Nagy, A. Kovács. 2007 · 10.31421/IJHS/13/4/773 · Research article
+
+Blocks of three Pleurotus strains (P70, HK35 and 357) were incubated 17 days at 25 or 28 °C, held 7 days at 13, 16, 19, 22 or 25 °C, then harvested at 16 °C. The strains differed by a few degrees in their optimal pre-fruiting temperature, a difference the authors put at up to 10–15% of yield.
+
+Three commercial strains in Hungary. It supports matching the strain to the room but gives no ranges for retail blue oyster strains. Licensed CC BY 4.0; not yet captured locally.
+
+[Original source](https://doi.org/10.31421/IJHS/13/4/773)
+
+<a id="s93"></a>
+### S93 · FreshCap: How to build a shotgun fruiting chamber (SGFC)
+
+2017 · Manufacturer or vendor guidance
+
+Describes a clear tote of about 70 quarts with ¼-inch holes on a 2-inch grid on all six sides and a few inches of wet coarse perlite. Advises fanning at least twice a day, misting the walls and perlite rather than the block because water on mycelium or mushrooms can cause bacterial blotch, 75–90% relative humidity, and indirect light or 12 hours of artificial light.
+
+Practical vendor guidance without measured humidity, CO₂ or yield.
+
+[Original source](https://freshcap.com/blogs/growing/how-to-build-a-sgfc)
+
+<a id="s94"></a>
+### S94 · Field & Forest Products: How to grow oysters from ready-to-fruit blocks
+
+Manufacturer or vendor guidance
+
+Fruits Grey Dove and Italian oyster blocks at 55–70 °F and pink oyster at 68–85 °F, above 90% humidity with 10–12 hours of light and regular fresh air. Each block gets 1-inch X cuts on its four sides and two on the bottom and stands upside down on the folded bag; fruiting starts 6–21 days after setup. The supplier’s companion sheets give species-specific openings: lion’s mane uses the same cuts at 55–65 °F; king oyster, Black Pearl and pioppino fruit from the top; shiitake fruits out of the bag after at least 24 hours of chilling.
+
+Settings for the supplier’s own supplemented ready-to-fruit blocks in a controlled grow room, not trials.
+
+[Original source](https://fieldforest.net/how-to-grow-oysters-from-ready-to-fruit-blocks/)
+
+<a id="s95"></a>
+### S95 · Field & Forest Products: How to make oyster mushroom grow blocks
+
+Manufacturer or vendor guidance
+
+A low-tech block without sterilization. Per block: 2½ cups hardwood fuel pellets, 1½ cups cottonseed hull pellets and 1 cup soy hull pellets in a filter-patch bag, hydrated with 5½ cups of boiling water and spawned with 1½ cups of oyster grain spawn. Lists fruiting at 55–70 °F and 70–85% humidity, 7–14 days after setup.
+
+A supplier kit recipe with no published contamination or yield data. It adds supplements; in S39, 10% bran did not raise first-flush yield on plain oak pellets.
+
+[Original source](https://fieldforest.net/how-to-make-oyster-mushroom-grow-blocks/)
+
+<a id="s96"></a>
+### S96 · A case of anaphylactic reaction following oyster mushroom (Pleurotus ostreatus) inhalation
+
+Olga Branicka, Lesia Rozłucka, Radosław Gawlik. 2021 · 10.13075/ijomeh.1896.01610 · Case report
+
+A non-atopic 32-year-old who opened an indoor oyster farm became short of breath during the first harvest and later had anaphylaxis with urticaria while packing mushrooms, with a positive prick-to-prick test to oyster mushroom and raised total IgE. The authors diagnose occupational anaphylaxis and work-related asthma and note that indoor cultivators’ constant exposure to P. ostreatus spores raises the risk of respiratory allergy.
+
+A single case from a commercial indoor farm. It does not measure spore loads or estimate the risk from one bucket at home; it supports keeping spore exposure down, not a numerical threshold.
+
+[Original source](https://doi.org/10.13075/ijomeh.1896.01610)
 
 <a id="pmc12111476"></a>
 ### PMC12111476 · The Domestication and Cultivation of Pholiota adiposa and Its High-Temperature Adaptability: Enhancing the Utilization of Agricultural Residues and Grain Nutrition in Northeast China

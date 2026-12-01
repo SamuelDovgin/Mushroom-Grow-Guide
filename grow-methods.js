@@ -1,14 +1,15 @@
 import { usd } from './journal.js';
 import { purchaseCatalog } from './purchase-catalog.js';
 import { sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
+import { strainSection, fruitingSection } from './decisions.js';
 
 // Beginner growing methods compared, with a single recommendation for a grower starting
 // from one liquid culture syringe and an Instant Pot Pro.
 
 const sections = [
-  ['answer', 'The short answer'], ['compare', 'Methods compared'], ['one-box', 'Your one-box idea'],
+  ['answer', 'The short answer'], ['compare', 'Methods compared'], ['fruiting', 'Fruiting setup'], ['one-box', 'Your one-box idea'],
   ['species', 'Which mushroom fits'], ['substrate', 'Pellets, straw, soy or coir'], ['variety', 'Pick one variety'],
-  ['plan', 'Your first grow'], ['evidence', 'What research shows']
+  ['strain', 'Where to buy the culture'], ['plan', 'Your first grow'], ['evidence', 'What research shows']
 ];
 
 const catalog = new Map(purchaseCatalog.flatMap(([, items]) => items).map(item => [item[0], item]));
@@ -31,12 +32,12 @@ const methods = [
     sources: ['premadest', 'masters', 'ipmanual']
   },
   {
-    id: 'pellets', name: 'Hardwood pellet bag', verdict: 'My pick for you: cheap, tidy and repeatable',
-    syringe: 'Yes, via a grain bag', prep: '15 minutes plus overnight cooling', sterile: 'No, boiling water heat-treats it', care: 'Mist and fan 2× a day', harvest: 'About 4–7 weeks', mold: 'Low to moderate', cost: 'About $1 a block plus spawn',
-    what: 'Pour boiling water over plain hardwood fuel pellets in a filter-patch bag, let it cool, mix in grain spawn and seal.',
-    pros: ['Cheapest and cleanest: one 40 lb bag makes dozens of blocks', 'Easy to weigh and repeat exactly', 'Nothing drains away, so the wood keeps its sugars and minerals', 'Oak pellets alone fruited blue oyster in a farm trial'],
-    cons: ['The boiling-water step itself hasn’t been tested in a controlled study', 'Adding soy hulls or bran without sterilizing invites mold', 'Lower yield ceiling than supplemented blocks'],
-    sources: ['pelletTrial', 'pellet', 'hotWaterStraw']
+    id: 'pellets', name: 'Hardwood pellet bucket', verdict: 'My pick for you: cheap, reusable and repeatable',
+    syringe: 'Yes, via a grain bag', prep: 'Drill once, then 15 minutes plus overnight cooling', sterile: 'No, boiling water heat-treats it', care: 'Mist under a loose bag 2× a day', harvest: 'About 5–8 weeks, then about 4 weeks of picking', mold: 'Low to moderate', cost: 'A $6 bucket once, then about $2 of pellets a fill plus spawn',
+    what: 'Pour boiling water over plain hardwood fuel pellets, let them cool, layer them with grain spawn in a food-grade bucket drilled with holes, and let the mushrooms fruit out of the holes.',
+    pros: ['Cheapest per round: the bucket is reused and nothing is thrown away', 'Matched plastic bags for yield in a trial, with less contamination', 'Several flushes from one fill over about four weeks', 'Oak pellets alone fruited blue oyster in a farm trial'],
+    cons: ['About 9 days slower to crop than bags in that trial', 'One big batch: a full bucket takes a whole 3 lb grain bag', 'The boiling-water step and pellets in a bucket haven’t been tested in a controlled study', 'Lower yield ceiling than supplemented blocks'],
+    sources: ['bucket', 'bucketBags', 'pelletTrial', 'hotWaterStraw']
   },
   {
     id: 'straw', name: 'Straw bag or bucket', verdict: 'Best documented for oysters, but messier',
@@ -73,7 +74,7 @@ const speciesRows = [
   ['Grey or pearl oyster', 'P. ostreatus', { kit: 'best', sterile: 'best', pellets: 'best', straw: 'best', tub: 'works', outdoor: 'works' }, 'Same species as blue; very similar handling.'],
   ['Phoenix or Italian oyster', 'P. pulmonarius', { kit: 'best', sterile: 'best', pellets: 'works', straw: 'best', tub: 'works', outdoor: 'works' }, 'Sold for warmer rooms; studies put its best fruiting at 20–25 °C.'],
   ['Pink oyster', 'P. djamor', { kit: 'best', sterile: 'works', pellets: 'works', straw: 'best', tub: 'works', outdoor: 'skip' }, 'Needs warmth (24–30 °C fruiting). Short shelf life; never refrigerate the culture.'],
-  ['Lion’s mane', 'Hericium erinaceus', { kit: 'best', sterile: 'best', pellets: 'works', straw: 'skip', tub: 'skip', outdoor: 'works' }, 'A supplemented hardwood block is the standard; dries out easily.'],
+  ['Lion’s mane', 'Hericium erinaceus', { kit: 'best', sterile: 'best', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'works' }, 'A supplemented hardwood block is the standard; dries out easily.'],
   ['King oyster', 'P. eryngii', { kit: 'best', sterile: 'best', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'skip' }, 'Needs supplemented sawdust and cooler, controlled fruiting.'],
   ['Pioppino', 'Cyclocybe aegerita', { kit: 'best', sterile: 'best', pellets: 'skip', straw: 'skip', tub: 'best', outdoor: 'skip' }, 'Needs supplemented hardwood. Fruits from the top, so a tub suits it; the dub-tub video grows it this way.'],
   ['Shiitake', 'Lentinula edodes', { kit: 'best', sterile: 'works', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'best' }, 'Long maturation indoors; logs outdoors are the classic route.'],
@@ -81,13 +82,13 @@ const speciesRows = [
   ['Golden oyster', 'P. citrinopileatus', { kit: 'skip', sterile: 'skip', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'skip' }, 'Don’t grow it: invasive and harming native fungi in North America.']
 ];
 
-const growKit = [['blue-lc', 1], ['sterile-grain', 1], ['hardwood', 1], ['filter-bags', 1], ['clear-tote', 1], ['mister', 1], ['hygrometer', 1]];
+const growKit = [['harbor-lc', 1], ['sterile-grain', 1], ['hardwood', 1], ['bucket', 2], ['bucket-lid', 1], ['clear-bag', 1], ['mister', 1], ['hygrometer', 1]];
 
 function kitList() {
   const rows = growKit.map(([id, qty]) => [catalog.get(id), qty]).filter(([item]) => item);
   const total = rows.reduce((sum, [item, qty]) => sum + item[3] * qty, 0);
   return `<div class="grow-kit">
-    <ul>${rows.map(([item]) => `<li><span>${item[1]} <small>${item[2]}</small></span><b>${usd(item[3] / 100)}</b></li>`).join('')}</ul>
+    <ul>${rows.map(([item, qty]) => `<li><span>${item[1]}${qty > 1 ? ` × ${qty}` : ''} <small>${item[2]}</small></span><b>${usd(item[3] * qty / 100)}</b></li>`).join('')}</ul>
     <p class="grow-kit-total"><span>Total before shipping and tax</span><strong>${usd(total / 100)}</strong></p>
     <div class="form-actions"><button class="button" type="button" data-add-items="${growKit.map(([id, qty]) => id + ':' + qty).join(',')}">Add these to my shopping list</button><a class="button secondary" href="#purchase">Open the shopping list</a></div>
     <p class="status" data-items-status role="status"></p>
@@ -129,16 +130,16 @@ function speciesTable() {
 export function growMethodsPage() {
   return `<section class="panel decision">
     <p class="eyebrow">MY RECOMMENDATION FOR YOU</p>
-    <h2>Blue oyster on plain hardwood pellets, in a bag, fruited inside a ventilated tote</h2>
+    <h2>‘Harbor Blue’ blue oyster on plain hardwood pellets, in a 5-gallon bucket with holes</h2>
     <dl class="decision-grid">
-      <div><dt>Variety</dt><dd>Blue oyster (<i>Pleurotus ostreatus</i>), a named strain from your liquid culture syringe</dd></div>
+      <div><dt>Strain</dt><dd>‘Harbor Blue’ blue oyster (<i>Pleurotus ostreatus</i>, NSPO1), from North Spore’s $22 liquid culture syringe</dd></div>
       <div><dt>Spawn</dt><dd>Inject the syringe into a pre-sterilized grain bag with an injection port</dd></div>
       <div><dt>Substrate</dt><dd>100% hardwood fuel pellets hydrated with boiling water, with nothing added</dd></div>
-      <div><dt>Container</dt><dd>A filter-patch grow bag, about 1.25 kg per block</dd></div>
-      <div><dt>Fruiting</dt><dd>Slits in the bag, sitting inside a clear tote with air holes: your one-box idea, adapted for oysters</dd></div>
-      <div><dt>Daily care</dt><dd>Mist the tote walls and fan it twice a day, in indirect light</dd></div>
+      <div><dt>Container</dt><dd>A food-grade 5-gallon bucket drilled with ¼-inch holes, reused every round</dd></div>
+      <div><dt>Fruiting</dt><dd>The mushrooms grow out of the holes, with a loose clear bag over the bucket to hold humidity</dd></div>
+      <div><dt>Daily care</dt><dd>Mist under the bag twice a day once pins show, in indirect light</dd></div>
     </dl>
-    <p class="chips"><a class="chip" href="#grow-methods/plan">Step-by-step plan</a><a class="chip" href="#grow-methods/compare">Compare all methods</a><a class="chip" href="#grow-methods/substrate">Why pellets</a></p>
+    <p class="chips"><a class="chip" href="#grow-methods/plan">Step-by-step plan</a><a class="chip" href="#grow-methods/strain">Where to buy the culture</a><a class="chip" href="#grow-methods/fruiting">Fruiting setups compared</a><a class="chip" href="#grow-methods/substrate">Why pellets</a></p>
   </section>
   ${docLayout(toc('grow-methods', 'Beginner grow method sections', sections), `
   <section class="lab-section">
@@ -147,9 +148,10 @@ export function growMethodsPage() {
       <li><h3>Blue oyster suits a home in winter</h3><p>It’s a strain of <i>P. ostreatus</i>, which fruits best at 20–25 °C (68–77 °F) in the research summarized by a 2019 review, and harvests across a much wider range, down to cool room temperatures. Oysters are also among the fastest, most forgiving gourmet mushrooms.</p></li>
       <li><h3>Plain pellets need only a kettle</h3><p>No straw to chop or drain, no sterilizing and nothing poured away. When straw was soaked in hot water and drained, oyster yield fell by at least 20% in one study, which the authors traced to sugars and minerals leaving with the water. Pellets soak up all the water you measure in.</p></li>
       <li><h3>Plain wood is enough for oysters</h3><p>Oak pellets with nothing added fruited blue oyster at about 358 g per bag in the first flush of an Oregon farm trial, and adding 10% bran didn’t raise that. Unsupplemented wood also gives molds less to eat when it isn’t sterilized.</p></li>
-      <li><h3>A bag in a tote fixes the one-box problem</h3><p>Oysters fruit from the sides and need lots of fresh air; high CO₂ makes them grow deformed. Slits in a bag give them sides to fruit from, and the tote around it holds the 85–95% humidity they need while its holes let CO₂ out.</p></li>
+      <li><h3>A bucket with holes is your one-box idea, done the oyster way</h3><p>Everything goes in one container, but the mushrooms fruit out of small side holes instead of off an open top. That suits oysters: in a closed tub, CO₂ builds up and they grow deformed. In a 2013 trial, buckets matched plastic bags for yield with less contamination, and UW–Madison Extension picks from one fill for about four weeks.</p></li>
+      <li><h3>Harbor Blue is a named strain that fits your room</h3><p>North Spore sells it by code (NSPO1) as both a syringe and a plate, says it fruits best cool and still performs in warmer months, and it banks in the fridge. Strains differ widely in yield, so a named one with a stated range cuts the gamble.</p></li>
     </ol>
-    ${sourcesLine('pleurotusFactors', 'hotWaterStraw', 'pelletTrial', 'co2Shape')}
+    ${sourcesLine('pleurotusFactors', 'hotWaterStraw', 'pelletTrial', 'co2Shape', 'bucketBags', 'bucket', 'harborBlue', 'strainYield1997')}
   </section>
 
   <section class="lab-section">
@@ -158,8 +160,10 @@ export function growMethodsPage() {
     <div class="method-grid">${methods.map(methodCard).join('')}</div>
   </section>
 
+  ${fruitingSection('03')}
+
   <section class="lab-section">
-    ${sectionHeading('grow-one-box', '03 / YOUR IDEA', 'The one-box tub, examined', 'Spawn and substrate in the bottom of a box, a spray and an airing once a day. Here is where it shines and where it struggles.')}
+    ${sectionHeading('grow-one-box', '04 / YOUR IDEA', 'The one-box tub, examined', 'Spawn and substrate in the bottom of a box, a spray and an airing once a day. Here is where it shines and where it struggles.')}
     <div class="compare-pair">
       <div class="good"><h3>What works</h3><p>A tub holds humidity on its own, so a once-a-day check really can be enough for species that fruit from a flat surface, like pioppino and wine cap. It is tidy, stackable and easy to keep clean.</p></div>
       <div><h3>What fights you with oysters</h3><p>Oysters breathe out a lot of CO₂ and want to fruit from the sides. In a closed tub, CO₂ builds up between airings; at 1% or more, oysters grew into cauliflower-like clumps without proper caps. Coir and vermiculite mixes, the usual tub fill, are a weak food for oysters.</p></div>
@@ -171,19 +175,19 @@ export function growMethodsPage() {
       <li><h3>Air it more than once a day</h3><p>Fan twice a day at least. Long stems and small caps mean the box needs more air.</p></li>
       <li><h3>Let in some light</h3><p>Oysters need light to form caps. In complete darkness they grow coral-like stems with no caps. Indirect room light is enough.</p></li>
     </ol>
-    <div class="callout"><p><strong>Want everything in one container?</strong> The oyster version of your idea is a bucket with holes: spawn and substrate go inside, and mushrooms fruit out of the holes. UW–Madison Extension documents it with hardwood chips.</p></div>
+    <div class="callout"><p><strong>That’s the pick.</strong> The oyster version of your idea is the bucket with holes: spawn and substrate go inside, and the mushrooms fruit out of the holes. See the <a href="#grow-methods/fruiting">fruiting setup</a> and the <a href="#grow-methods/plan">bucket steps</a>.</p></div>
     ${sourcesLine('co2Shape', 'co2Morphology', 'pleurotusFactors', 'coirBlend', 'bucket', 'repeatGrowVideo')}
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('grow-species', '04 / SPECIES', 'Which mushroom fits each method', 'Every beginner-friendly species, rated for each method. “Skip” means the method doesn’t suit the species, not that the species is hard.')}
+    ${sectionHeading('grow-species', '05 / SPECIES', 'Which mushroom fits each method', 'Every beginner-friendly species, rated for each method. “Skip” means the method doesn’t suit the species, not that the species is hard.')}
     ${speciesTable()}
     <p class="help">Fruiting temperatures come from the review’s table of Pleurotus ranges. Retail strains vary, so check the range your seller lists.</p>
     ${sourcesLine('pleurotusFactors', 'tierOysters', 'basementStrains', 'tierGold', 'pioppinoBlock', 'tierOutdoor')}
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('grow-substrate', '05 / WHAT TO FEED IT', 'Pellets, straw, soy hulls or coir?', 'What each substrate needs, what the studies found, and my verdict for a first grow.')}
+    ${sectionHeading('grow-substrate', '06 / WHAT TO FEED IT', 'Pellets, straw, soy hulls or coir?', 'What each substrate needs, what the studies found, and my verdict for a first grow.')}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Substrates compared">
       <table class="oyster-table oyster-table-wide stack-table"><caption>Substrates for a first oyster grow</caption>
         <thead><tr><th scope="col">Substrate</th><th scope="col">Prep</th><th scope="col">Evidence</th><th scope="col">Verdict</th></tr></thead>
@@ -191,6 +195,7 @@ export function growMethodsPage() {
           <tr><th scope="row">Plain hardwood pellets</th><td data-label="Prep">Boiling water, cool, mix. Nothing drained.</td><td data-label="Evidence">Oak pellets fruited blue oyster at about 358 g per bag (first flush) on an Oregon farm; 10% bran didn’t raise it.</td><td data-label="Verdict"><span class="fit fit-best">Start here</span></td></tr>
           <tr><th scope="row">Straw</th><td data-label="Prep">Hot-water soak or overnight lime soak, then drain.</td><td data-label="Evidence">Lime-treated straw averaged 41% biological efficiency against 29% for heat on a farm. A hot-water soak cut yield by at least 20% in a lab study.</td><td data-label="Verdict"><span class="fit fit-ok">Best documented; messier</span></td></tr>
           <tr><th scope="row">Straw plus 5% soy hulls</th><td data-label="Prep">Lime-treated straw with half a pound of dry soy hulls per 10 lb of damp straw.</td><td data-label="Evidence">Cornell’s bags with soy hulls produced about twice the yield and fruited 4–10 days sooner, across blue and golden oyster strains.</td><td data-label="Verdict"><span class="fit fit-ok">Best upgrade later</span></td></tr>
+          <tr><th scope="row">Field & Forest’s supplemented pellet mix</th><td data-label="Prep">Per block: 2½ cups fuel pellets, 1½ cups cottonseed hull pellets and 1 cup soy hull pellets, 5½ cups of boiling water, then 1½ cups of grain spawn. Not sterilized.</td><td data-label="Evidence">The seller’s own low-tech kit recipe. No published trial; supplements raise yield in studies and also feed molds.</td><td data-label="Verdict"><span class="fit fit-ok">Your second block</span></td></tr>
           <tr><th scope="row">Hardwood plus soy hulls (Master’s Mix)</th><td data-label="Prep">Must be sterilized: a 15 psi canner, or buy it sterile.</td><td data-label="Evidence">A standard commercial recipe, but no published trial of the 50:50 mix. Supplements raise yield in studies and also feed molds.</td><td data-label="Verdict"><span class="fit fit-ok">Buy sterile, or wait for a canner</span></td></tr>
           <tr><th scope="row">Coir plus grain, nothing else</th><td data-label="Prep">Hydrate the coir, mix in grain.</td><td data-label="Evidence">Oysters did worse as coir dominated rice-straw blends, and one species formed no mushrooms at 60–100% coir. A study that did fruit grey oyster on coir added 10% wheat bran and 2% gypsum.</td><td data-label="Verdict"><span class="fit fit-skip">Skip as the main food</span></td></tr>
           <tr><th scope="row">Coir as 25% of hardwood</th><td data-label="Prep">Mix into pellets before adding water.</td><td data-label="Evidence">Untested. In a five-substrate trial, sawdust was among the top yielders and coir pith was not.</td><td data-label="Verdict"><span class="fit fit-ok">A later side-by-side test</span></td></tr>
@@ -198,13 +203,13 @@ export function growMethodsPage() {
       </table></div>
     <div class="lab-card-grid">
       <div class="callout"><p><strong>About the microgreen coir.</strong> Use only fresh, unused coir with no fertilizer, and treat it as an experiment beside a plain-pellet bag. The research gives no reason to make it the main food.</p></div>
-      <div class="callout"><p><strong>About soy hulls.</strong> They work best where they’re protected from molds: sterilized bags, or lime-treated straw as in Cornell’s trial. Don’t add them to boiling-water pellets.</p></div>
+      <div class="callout"><p><strong>About soy hulls.</strong> They raise the yield ceiling and also feed molds, so they are safest in sterilized bags or lime-treated straw, as in Cornell’s trial. Field & Forest’s own boiling-water oyster recipe does add cottonseed and soy hull pellets, so try it as a second block beside a plain one once your plain blocks come out clean.</p></div>
     </div>
-    ${sourcesLine('pelletTrial', 'limeStraw', 'hotWaterStraw', 'substrate', 'coirBlend', 'coirSupplemented', 'coirStudy', 'premadest')}
+    ${sourcesLine('pelletTrial', 'ffOysterDiy', 'limeStraw', 'hotWaterStraw', 'substrate', 'coirBlend', 'coirSupplemented', 'coirStudy', 'premadest')}
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('grow-variety', '06 / ONE VARIETY', 'Pick blue oyster', 'Here is how the beginner oysters compare, and why blue wins for your room and setup.')}
+    ${sectionHeading('grow-variety', '07 / ONE VARIETY', 'Pick blue oyster', 'Here is how the beginner oysters compare, and why blue wins for your room and setup. The next section picks the strain and the seller.')}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Oyster varieties compared">
       <table class="oyster-table oyster-table-wide"><caption>Oyster varieties at a glance</caption>
         <thead><tr><th scope="col">Oyster</th><th scope="col">Best fruiting (research)</th><th scope="col">Pick it if</th></tr></thead>
@@ -216,29 +221,32 @@ export function growMethodsPage() {
           <tr><th scope="row">Golden (<i>P. citrinopileatus</i>)</th><td>21–29 °C</td><td>Never: it is invasive in North America</td></tr>
         </tbody>
       </table></div>
-    <p><strong>Buy a named strain from a seller who lists its fruiting range.</strong> Strains differ widely: across 19 oyster strains grown on the same straw, biological efficiency ranged from about 17% to 76%, and in two studies the fastest-growing strains weren’t the most productive. The blue oyster syringe in the shopping list is the one this guide assumes.</p>
+    <p><strong>Buy a named strain from a seller who lists its fruiting range.</strong> Strains differ widely: across 19 oyster strains grown on the same straw, biological efficiency ranged from about 17% to 76%, and in two studies the fastest-growing strains weren’t the most productive. ‘Harbor Blue’, below, is the strain this guide assumes.</p>
     ${sourcesLine('pleurotusFactors', 'strainYield1997', 'strainYield2011', 'basementStrains', 'tierGold')}
   </section>
 
+  ${strainSection('08')}
+
   <section class="lab-section">
-    ${sectionHeading('grow-plan', '07 / STEP BY STEP', 'Your first grow from one syringe', 'About four to seven weeks from injecting the syringe to the first harvest.')}
+    ${sectionHeading('grow-plan', '09 / STEP BY STEP', 'Your first grow from one syringe', 'About five to eight weeks from injecting the syringe to the first harvest, then about four weeks of picking from the same bucket.')}
     <ol class="steps">
-      <li><span class="when">Day 0</span><h3>Inject the grain bag</h3><p>Wipe the bag’s port with 70% alcohol and inject 3–5 mL of the syringe. Keep the rest in the fridge for agar and your <a href="#culture-bank">culture bank</a>.</p></li>
+      <li><span class="when">Day 0</span><h3>Inject the grain bag</h3><p>Wipe the bag’s port with 70% alcohol and inject 3–5 mL of the Harbor Blue syringe. Keep the rest in the fridge for agar and your <a href="#culture-bank">culture bank</a>.</p></li>
       <li><span class="when">Days 3–21</span><h3>Let the grain colonize</h3><p>Keep it at 65–75 °F and out of heat: green mold infects heat-stressed oyster mycelium more easily. When about a third of the grain is white, massage the bag to spread it. Use it once it is fully white.</p></li>
-      <li><span class="when">The evening before</span><h3>Hydrate the pellets</h3><p>For each block, stand a filter-patch bag in a bowl or bucket, add 500 g of plain hardwood pellets and pour in 750 g (about 3 cups) of boiling water. Fold the top over and leave it to cool overnight. The pellets break down into moist sawdust.</p></li>
-      <li><span class="when">Next day</span><h3>Spawn the block</h3><p>Working in your still-air box or a clean, still room, break up the grain and mix 125 g into each bag (10% of the hydrated weight). Higher spawn rates shorten colonization and leave competitors less time; trials found yields rising up to 5–10%. Press out the air and fold or seal the bag above the filter patch.</p></li>
-      <li><span class="when">About 2–3 weeks</span><h3>Colonize the block</h3><p>Same 65–75 °F, out of direct light. It’s ready when it is solid white. Cornell’s straw bags took about two weeks.</p></li>
-      <li><span class="when">Fruiting</span><h3>Cut slits and move it into the tote</h3><p>Cut two or three slits or an X. Set the bag in your holed tote, mist the tote walls and fan it twice a day, and aim for 85–95% humidity in indirect light. If no pins appear after a week, try a cooler spot for a day or two; a temperature drop helps many oysters start fruiting.</p></li>
-      <li><span class="when">About a week later</span><h3>Harvest and log it</h3><p>Pick the whole cluster as cap edges start to flatten. Weigh it in <a href="#grows">My grows</a>, rest the block, then mist again for a second flush.</p></li>
+      <li><span class="when">Once</span><h3>Drill the bucket</h3><p>¼-inch holes about 3 inches apart all around the side, starting about 3 inches from the top and bottom, for 30–40 holes, plus about ten ⅛-inch drainage holes in the bottom. Wash the bucket and lid with soap and water. Keep the second bucket whole for soaking pellets.</p></li>
+      <li><span class="when">The evening before</span><h3>Hydrate the pellets</h3><p>In the undrilled bucket, pour about 15 lb (1¾ gallons) of boiling water over about 10 lb of plain hardwood pellets, the same 2-to-3 mix of pellets to water as a bag block. Cover it and leave it overnight; the pellets break down into moist sawdust. That should roughly fill the drilled bucket. On your first round, write down what it actually took.</p></li>
+      <li><span class="when">Next day</span><h3>Pack the bucket</h3><p>With washed hands in a clean, still room, layer two double handfuls of the cooled sawdust, then a scatter of grain, pressing each layer down, until the bucket is full. Use the whole 3 lb grain bag, about 12% of the hydrated weight: more spawn leaves molds less time, and Field & Forest suggests up to 20% for substrate that hasn’t been sterilized. Finish with a thin plain layer on top so it fruits from the holes rather than under the lid, then snap the lid on.</p></li>
+      <li><span class="when">About 2–3 weeks</span><h3>Colonize under a loose bag</h3><p>Stand it on a tray at 65–75 °F, out of direct sun, and drape a large clear bag loosely over it with a few slits. Leave it alone. After about two weeks, look for pins in the holes.</p></li>
+      <li><span class="when">Fruiting</span><h3>Mist under the bag</h3><p>Once pins show, lift the bag and mist the outside of the bucket at least twice a day, then drape it back, in indirect light. Aim for 85–95% humidity. Long stems and small caps mean it needs more air, so open the bag more; crispy, cracked edges mean it needs more moisture. If no pins appear after a week, try a cooler spot for a day or two.</p></li>
+      <li><span class="when">About 4 weeks</span><h3>Harvest, log, repeat</h3><p>Cut each cluster off at the bucket wall as the cap edges start to flatten, and weigh it in <a href="#grows">My grows</a>. Keep misting for the next flushes. When it stops producing, compost the contents, wash the bucket and start the next round.</p></li>
     </ol>
     <h3 class="steps-title">Shopping list for this plan</h3>
     ${kitList()}
-    <p class="help">One 3 lb grain bag spawns several blocks at 125 g each, and one 40 lb bag of pellets makes dozens. Choose untreated 100% hardwood pellets with no additives. Use a separate tote for fruiting, not your still-air box: a fruiting chamber fills with spores. <a href="#oyster-guide/recipes">Scale the block with the substrate calculator</a></p>
-    ${sourcesLine('greenMoldHeat', 'spawnRate', 'pleurotusFactors', 'substrate', 'pelletTrial')}
+    <p class="help">One 3 lb grain bag spawns one full bucket, and a 40 lb bag of pellets fills about four. Choose untreated 100% hardwood pellets with no additives. You’ll also need a drill with ¼- and ⅛-inch bits. Want small test blocks instead? The bag-in-tote setup in the <a href="#grow-methods/fruiting">fruiting section</a> uses the same pellet mix at 500 g per bag. <a href="#oyster-guide/recipes">Scale a recipe with the substrate calculator</a></p>
+    ${sourcesLine('bucket', 'bucketBags', 'greenMoldHeat', 'spawnRate', 'ffBlueGrain', 'pleurotusFactors', 'pelletTrial', 'sporeAllergy')}
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('grow-evidence', '08 / EVIDENCE', 'What the research shows, and what it doesn’t', 'Where the advice above is tested, and where it rests on extension guidance or grower practice.')}
+    ${sectionHeading('grow-evidence', '10 / EVIDENCE', 'What the research shows, and what it doesn’t', 'Where the advice above is tested, and where it rests on extension guidance or grower practice.')}
     <div class="lab-card-grid">
       <div class="lab-recipe-overview"><p class="lab-eyebrow">TESTED</p><h3>Backed by studies or measured trials</h3><ul>
         <li>Oyster fruiting temperatures, 85–97% fruiting humidity and the need for light</li>
@@ -247,14 +255,21 @@ export function growMethodsPage() {
         <li>Hot-water soaking of straw costing yield; lime outperforming heat on one farm</li>
         <li>Soy hulls doubling yield on lime-treated straw (Cornell farm trial)</li>
         <li>Coir-heavy blends underperforming; large differences between strains</li>
-        <li>Heat stress helping green mold infect oyster mycelium</li></ul></article>
+        <li>Heat stress helping green mold infect oyster mycelium</li>
+        <li>Upright or angled bags out-yielding bags lying flat by about 10%</li>
+        <li>Perforated buckets matching plastic bags for yield</li>
+        <li>Bags on the floor out-yielding hanging bags in one trial</li>
+        <li>Oyster strains differing by a few degrees in their best pre-fruiting temperature</li></ul></div>
       <div class="lab-recipe-overview"><p class="lab-eyebrow">NOT YET TESTED</p><h3>Gaps in the research</h3><ul>
         <li>No study compares kits, buckets, bags and tubs for beginners</li>
         <li>The boiling-water pellet method hasn’t been tested in a controlled study</li>
         <li>No published trial of the 50:50 Master’s Mix recipe</li>
         <li>No trial of tub fruiting for oysters</li>
         <li>Almost no cultivation research specific to blue oyster strains</li>
-        <li>Coir as 25% of a hardwood block is untested</li></ul></article>
+        <li>Coir as 25% of a hardwood block is untested</li>
+        <li>No study compares buckets, totes and tents for home growers, or tests pellets in a bucket</li>
+        <li>How many pellets fill a bucket is an estimate to check on your first fill</li>
+        <li>Seller fruiting ranges and yields, including Harbor Blue’s, are the sellers’ own figures</li></ul></div>
     </div>
     <p class="help">The full appraisals, with each study’s limits, are in the research archive’s beginner-methods note (research/08_beginner_methods).</p>
   </section>`)}`;

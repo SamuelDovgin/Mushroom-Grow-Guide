@@ -569,6 +569,37 @@ tr.is-pick>th,tr.is-pick>td{background:#eef4e6}
 .grow-kit-total strong{font:500 1.6rem var(--serif);color:var(--forest)}
 .grow-kit .status{margin:0}
 
+/* Home: the two big decisions ------------------------------------------------ */
+.decisions{margin:2.6rem 0 2.4rem}
+.decision-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
+.decision-card{display:flex;flex-direction:column;gap:.85rem;padding:clamp(1.15rem,2.6vw,1.6rem);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--forest);border-radius:var(--radius)}
+.decision-card .eyebrow{margin:0}
+.decision-card h3{font:500 clamp(1.55rem,2.6vw,2rem)/1.12 var(--serif);color:var(--forest)}
+.decision-lede{font-size:1.02rem;color:var(--ink)}
+.decision-why{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.93rem;color:var(--muted)}
+.decision-why strong{color:var(--ink)}
+.option-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.option-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.15rem .8rem;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+.option-list li.is-pick{background:#eef4e6;box-shadow:inset 3px 0 0 var(--forest)}
+.option-list li>a{font-weight:650;color:var(--ink);text-decoration:none}
+.option-list li>a:hover{color:var(--green);text-decoration:underline}
+.option-list li>b{color:var(--forest);white-space:nowrap}
+.option-list li>span:last-child{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
+.decision-card .form-actions{margin-top:auto;padding-top:.2rem}
+.decision-card .status{margin:0;min-height:0;font-size:.9rem}
+.decisions-foot{margin-top:1rem;font-size:.93rem;color:var(--muted)}
+.pick-callout{background:#eef4e6;border-left-color:var(--forest)}
+.strain-table th[scope=row] small,.setup-table th[scope=row] small{display:block;margin-top:.15rem;font-size:.78rem;font-weight:400;color:var(--muted)}
+.setup-table{min-width:52rem}
+.setup-table td,.setup-table th{font-size:.86rem}
+.setup-table th[scope=row]{min-width:9.5rem}
+.setup-table .fit,.strain-table .fit{white-space:normal}
+.setup-table td:last-child,.strain-table td:last-child{min-width:7.5rem}
+.tier-glance{margin-top:1.2rem}
+.tier-glance h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.tier-letter.tier-letter-sm{display:inline-grid;width:1.7rem;height:1.7rem;font-size:.85rem}
+.tier-facts .tier-fruit{grid-column:1/-1;padding-top:.6rem;border-top:1px solid var(--line)}
+
 /* 11. Responsive ---------------------------------------------------------- */
 @media (min-width:1100px){
   :root{--sticky-offset:calc(var(--header-h) + 20px)}
@@ -593,6 +624,7 @@ tr.is-pick>th,tr.is-pick>td{background:#eef4e6}
   .feature-band{grid-template-columns:1fr}
 }
 @media (max-width:850px){
+  .decision-cards{grid-template-columns:minmax(0,1fr)}
   .grid,.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .site-menu-inner,.footer-map{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-copy{padding-right:var(--gutter)}

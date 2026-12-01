@@ -27,7 +27,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 
 ## Browse and maintain the archive
 
-The [source catalog](source_docs/README.md) contains **375 records**, including **90 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **383 records**, including **98 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)
