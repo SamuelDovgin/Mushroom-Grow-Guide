@@ -10,15 +10,15 @@ export function setupPage(link) {
 
   <section class="panel oyster-section" aria-labelledby="setup-current">
     <h2 id="setup-current">My current setup</h2>
-    <p>With your microbiology experience, 6-quart Instant Pot Pro and coir from microgreens, start with one blue oyster syringe and a small hardwood block. Use two liquid culture jars for repeat grows and bank the strain while the syringe is fresh.</p>
+    <p>With your microbiology experience, 6-quart Instant Pot Pro and coir from microgreens, start with the ‘Harbor Blue’ syringe and one pellet bucket. Use two liquid culture jars for repeat grows and bank the strain while the syringe is fresh.</p>
     <ol class="oyster-steps">
       <li><strong>Keep one master and one working jar.</strong> Start with sterile broth in two wide-mouth Mason jars with filtered injection-port lids. Replenish the working jar from the master and use the working jar for grain.</li>
       <li><strong>Bank the strain early.</strong> Put a drop of the syringe on sterile agar, move the cleanest edge to a fresh plate, then cut it into sterile water vials and two slants. Later master jars start from a revived vial. <a href="#culture-bank/build">Build the culture bank</a></li>
-      <li><strong>Run a small grain test first.</strong> Use purchased sterile grain and wait for the test jar to colonize before inoculating the rest.</li>
-      <li><strong>Fruit plain hardwood first.</strong> Use untreated hardwood pellets as your baseline. Once that works, try the 75% hardwood / 25% fresh coir blend and weigh both harvests.</li>
+      <li><strong>Spawn grain, testing new cultures first.</strong> Inject the syringe into a 3 lb sterile grain bag for the first bucket. For each new working jar after that, colonize one small test jar of purchased sterile grain before inoculating a full bag.</li>
+      <li><strong>Fruit a plain pellet bucket first.</strong> Pack about 10 lb of untreated hardwood pellets, hydrated with boiling water, and the whole grain bag into the drilled bucket, then fruit it under a loose clear bag. Once that works, test the 75% hardwood / 25% fresh coir blend in small side-by-side bags and weigh both harvests. <a href="#grow-methods/plan">Bucket steps</a></li>
     </ol>
     <p>Use the Pro for small media trials within its documented limits. Agar also helps if you need to investigate recurring contamination.</p>
-    <p class="chips"><a class="chip" href="#grow-methods">Beginner grow methods</a><a class="chip" href="#lab/liquid-only">Two-jar liquid culture method</a><a class="chip" href="#culture-bank">Culture bank</a><a class="chip" href="#oyster-guide/recipes">Scale a hardwood block</a><a class="chip" href="#purchase">Cultivation shopping list</a></p>
+    <p class="chips"><a class="chip" href="#grow-methods">Beginner grow methods</a><a class="chip" href="#lab/liquid-only">Two-jar liquid culture method</a><a class="chip" href="#culture-bank">Culture bank</a><a class="chip" href="#grow-methods/plan">Bucket steps</a><a class="chip" href="#oyster-guide/recipes">Scale a recipe</a><a class="chip" href="#purchase">Cultivation shopping list</a></p>
   </section>
 
   <section class="oyster-section" aria-labelledby="setup-instant-pot">

@@ -1894,10 +1894,13 @@
     "sources": [
       "S07",
       "S18",
-      "S23"
+      "S21",
+      "S23",
+      "S39",
+      "S90"
     ],
     "status": "Scope and limits",
-    "note": "Personal equipment and space come from the setup itself. Repeat the baseline before drawing general conclusions.",
+    "note": "Personal equipment and space come from the setup itself. The bucket follows UW–Madison Extension’s method (S21) with pellets in place of chips (S39), and buckets matched bags for yield in one trial (S90). Repeat the baseline before drawing general conclusions.",
     "guideSources": [],
     "terms": []
   },
@@ -1949,10 +1952,12 @@
       "S07",
       "S09",
       "S12",
-      "S17"
+      "S17",
+      "S21",
+      "S90"
     ],
     "status": "Scope and limits",
-    "note": "Track loss, passage, crop yield and turnaround across several cycles before scaling.",
+    "note": "Track loss, passage, crop yield and turnaround across several bucket cycles before scaling. The four-week picking window comes from the extension method (S21); the three-to-four-week start interval is a planning estimate to check against your own records.",
     "guideSources": [],
     "terms": []
   },
@@ -1967,10 +1972,12 @@
     ],
     "sources": [
       "S18",
-      "S23"
+      "S21",
+      "S23",
+      "S96"
     ],
     "status": "Scope and limits",
-    "note": "Compare side-fruiting and top-fruiting geometry within a species with measured humidity and air exchange. A Pioppino demonstration is not a blue oyster comparison.",
+    "note": "Compare side-fruiting and top-fruiting geometry within a species with measured humidity and air exchange. The bucket placement follows the extension method (S21), and the spore caution rests on an occupational case report (S96). A Pioppino demonstration is not a test of blue oyster in a tub.",
     "guideSources": [],
     "terms": []
   },
