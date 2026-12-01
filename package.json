@@ -1,0 +1,10 @@
+{
+  "name": "mushroom-lab",
+  "private": true,
+  "type": "module",
+  "description": "The Mushroom Lab: a static home-cultivation guide. No build step; these scripts only check it.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

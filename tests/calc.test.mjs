@@ -1,0 +1,143 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  addDays, addMonths, daysBetween, planDates, loopDates, runSheet, nextTasks, currentStage,
+  bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, passageSeries, bankStatus,
+  substrateMix, spawnExpansion, scaleRecipe
+} from '../calc.js';
+import { R, schedule, loops } from '../route.js';
+
+test('date helpers', () => {
+  assert.equal(addDays('2026-12-30', 3), '2027-01-02');
+  assert.equal(daysBetween('2026-12-01', '2027-01-01'), 31);
+  assert.equal(addMonths('2027-01-31', 1), '2027-02-28');
+  assert.equal(addMonths('2026-12-20', 36), '2029-12-20');
+});
+
+test('run sheet dates follow route.js offsets from the arrival date', () => {
+  const dates = planDates({ arrival: '2026-12-03' });
+  assert.equal(dates.arrive.date, '2026-12-03');
+  assert.equal(dates.pot.date, '2026-12-04');
+  assert.equal(dates.syringe.date, addDays('2026-12-04', R.pot.controlDays));
+  assert.equal(dates.cleanup.date, addDays(dates.syringe.date, 7));
+  assert.equal(dates.bank.date, addDays(dates.cleanup.date, 8));
+  assert.equal(dates.pack1.date, addDays(dates.syringe.date, 21));
+  assert.ok(Object.values(dates).every(day => !day.done));
+});
+
+test('recording a real date moves only the tasks that depend on it', () => {
+  const before = planDates({ arrival: '2026-12-03' });
+  const after = planDates({ arrival: '2026-12-03', done: { syringe: '2026-12-10' } });
+  assert.equal(after.syringe.date, '2026-12-10');
+  assert.ok(after.syringe.done);
+  assert.equal(after.cleanup.date, '2026-12-17');
+  assert.equal(after.pack1.date, '2026-12-31');
+  assert.equal(after.pick1.date, addDays('2026-12-31', 19));
+  assert.equal(after.pot.date, before.pot.date, 'earlier tasks stay put');
+});
+
+test('every schedule task follows a task listed before it', () => {
+  const seen = new Set();
+  for (const task of schedule) {
+    if (task.after) assert.ok(seen.has(task.after), `${task.id} follows ${task.after}`);
+    seen.add(task.id);
+  }
+  for (const loop of loops) assert.ok(seen.has(loop.from), `loop ${loop.id} starts from ${loop.from}`);
+});
+
+test('repeating loops count from the last time they were done', () => {
+  const plan = { arrival: '2026-12-03', loops: {} };
+  const first = loopDates(plan);
+  assert.equal(first.grain.next, addDays(planDates(plan).grain2.date, 28));
+  plan.loops.grain = ['2027-02-01'];
+  assert.equal(loopDates(plan).grain.next, '2027-03-01');
+  assert.equal(loopDates(plan, '2027-01-10').backup.next, '2027-02-09');
+});
+
+test('run sheet status against today', () => {
+  const plan = { arrival: '2026-12-03', done: { arrive: '2026-12-03', box: '2026-12-03' } };
+  const rows = runSheet(plan, '2026-12-07');
+  const status = id => rows.find(row => row.id === id && row.kind === 'task').status;
+  assert.equal(status('box'), 'done');
+  assert.equal(status('pot'), 'late');
+  assert.equal(status('syringe'), 'today');
+  assert.equal(status('cleanup'), 'soon');
+  assert.equal(status('pack2'), 'later');
+  assert.equal(nextTasks(plan, '2026-12-07', 3)[0].id, 'pot');
+  assert.deepEqual(runSheet({}, '2026-12-07'), []);
+});
+
+test('where you are on the route', () => {
+  assert.equal(currentStage({}), 'order');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: {} }), 'bench');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { syringe: 'x' } }), 'bank');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { syringe: 'x', bank: 'x' } }), 'grain');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { syringe: 'x', bank: 'x', pack1: 'x' } }), 'bucket');
+});
+
+test('bucket calculator uses the plan defaults', () => {
+  const mix = bucketMix();
+  assert.equal(mix.waterLb, R.bucket.waterLb);
+  assert.equal(mix.hydratedLb, R.bucket.pelletsLb + R.bucket.waterLb);
+  assert.equal(mix.totalLb, mix.hydratedLb + R.grain.bagLb);
+  assert.equal(Math.round(mix.spawnPercent), R.bucket.spawnPercent);
+  assert.equal(Math.round(mix.moisturePercent), 60);
+  assert.equal(bucketMix(8, 1.5, 3).waterLb, 12);
+});
+
+test('stagger planner spaces buckets and Jar B refreshes', () => {
+  const plan = staggerPlan('2027-01-05', 4, 3);
+  assert.equal(plan.rows.length, 3);
+  assert.equal(plan.rows[1].inject, '2027-02-02');
+  assert.equal(plan.rows[0].pack, '2027-01-26');
+  assert.equal(plan.rows[0].pins, addDays('2027-01-26', R.bucket.pinsWeeks * 7));
+  assert.equal(plan.jarB[0], '2027-01-05');
+  assert.equal(plan.jarB[1], '2027-02-16');
+});
+
+test('harvest economics', () => {
+  assert.equal(biologicalEfficiency(1000, 4536).toFixed(1), '22.0');
+  assert.equal(biologicalEfficiency(100, 0), null);
+  assert.equal(costPerPound(25, 453.59237), 25);
+  assert.equal(costPerPound(25, 0), null);
+  const grows = [
+    { id: 'a', name: 'Bucket 1', started: '2027-01-01', passage: 1, dry: 4536, cost: 25, harvests: [{ weight: 600 }, { weight: 400 }] },
+    { id: 'b', name: 'Bucket 2', started: '2027-02-01', passage: 3, dry: null, cost: null, harvests: [{ weight: 500 }] },
+    { id: 'c', name: 'Bucket 3', started: '2027-03-01', passage: 3, dry: 4536, cost: 25, harvests: [] }
+  ];
+  const totals = harvestTotals(grows);
+  assert.equal(totals.grams, 1500);
+  assert.equal(totals.costed, 1);
+  assert.equal(totals.perPound.toFixed(2), costPerPound(25, 1000).toFixed(2));
+  const series = passageSeries(grows);
+  assert.equal(series.length, 2);
+  assert.equal(Math.round(series[0].perKg), 220);
+  assert.equal(series[1].perKg, null);
+});
+
+test('bank reminders: checks, re-banks and empties', () => {
+  const entry = { banked: '2026-12-20', lastCheck: '', left: 17 };
+  assert.deepEqual(bankStatus(entry, 12, 36, '2027-06-01').slice(0, 2), ['', 'On track']);
+  assert.equal(bankStatus(entry, 12, 36, '2026-12-01')[2], '2027-12-20');
+  assert.equal(bankStatus(entry, 12, 36, '2027-12-21')[1], 'Viability check due');
+  assert.equal(bankStatus({ ...entry, lastCheck: '2027-12-21' }, 12, 36, '2028-01-05')[1], 'On track');
+  assert.equal(bankStatus(entry, 12, 36, '2029-11-01')[1], 'Re-bank soon');
+  assert.equal(bankStatus(entry, 12, 36, '2030-01-01')[1], 'Re-bank overdue');
+  assert.equal(bankStatus({ ...entry, left: 0 }, 12, 36, '2027-01-01')[1], 'Empty — re-bank');
+});
+
+test('reference calculators: blends, grain expansion and recipe scaling', () => {
+  const dry = substrateMix({ weight: 500, basis: 'dry', moisturePercent: 60, hardwoodFraction: 0.75, spawnPercent: 10 });
+  assert.equal(Math.round(dry.hydrated), 1250);
+  assert.equal(Math.round(dry.water), 750);
+  assert.equal(Math.round(dry.hardwood), 375);
+  assert.equal(Math.round(dry.other), 125);
+  assert.equal(Math.round(dry.spawn), 125);
+  const wet = substrateMix({ weight: 2268, basis: 'hydrated', moisturePercent: 60 });
+  assert.equal(Math.round(wet.dry), 907);
+  assert.equal(wet.other, 0);
+  assert.deepEqual(spawnExpansion(5, 3).jars, [1, 5, 25, 125]);
+  assert.equal(spawnExpansion(5, 3).setAside, null);
+  assert.deepEqual(spawnExpansion(5, 3, true), { jars: [1, 5, 5, 5], setAside: 12 });
+  assert.deepEqual(scaleRecipe([['Oil', 12], ['Butter', 14]], 500), [['Oil', 24], ['Butter', 28]]);
+});

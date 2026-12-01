@@ -1,0 +1,114 @@
+// One command for the site's integrity: `npm run check` (or `node scripts/check.mjs`).
+// Fails on a dead internal link, an unused or missing source, a route number typed outside
+// route.js, a price older than 90 days, a page that fails to render, or a module nothing imports.
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { webcrypto } from 'node:crypto';
+
+globalThis.crypto ??= webcrypto;
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+process.chdir(root);
+
+const { sources } = await import('../content.js');
+const { missingSources } = await import('../ui.js');
+const { routeData, siteMap, primaryNav, legacy, anchorPrefix, parseHash } = await import('../site.js');
+const { guarded } = await import('../route.js');
+const { priceDates, PRICE_MAX_DAYS } = await import('../purchase-catalog.js');
+const { withDefaults, localDate } = await import('../journal.js');
+const { applyPlanAction } = await import('../today.js');
+const { listedStage } = await import('../sources-page.js');
+
+const problems = [];
+const fail = (area, message) => problems.push(`${area}: ${message}`);
+
+// A state that exercises every page: a running clock, a bank, buckets with harvests and a trial.
+const state = withDefaults();
+applyPlanAction(state, { arrival: '2026-11-01' });
+applyPlanAction(state, { date: ['syringe', '2026-11-05'] });
+state.bank.push({ id: 'bank1', log: [], lastCheck: '', strain: 'Harbor Blue', code: 'BO1', type: 'water', count: 20, left: 17, generation: 2, banked: '2026-11-20', location: '', notes: '' });
+state.grows.push(
+  { id: 'g1', name: 'Bucket 1', species: 'Harbor Blue', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-11-05', packed: '2026-11-26', pins: '2026-11-28', expected: '', culture: 'BO1 · P0 · syringe', passage: 1, loss: '', cost: 25, dry: 4536, notes: '', vendor: '', harvests: [{ id: 'h1', date: '2026-11-30', weight: 450 }] },
+  { id: 'g2', name: 'Bucket 2', species: 'Harbor Blue', method: 'Oyster bucket', stage: 'Lost', started: '2026-11-20', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: 'Green mold', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
+state.trials.push({ id: 't1', template: 'baseline', started: '2026-11-26', a: 'g1', b: '', result: '', finished: '2026-12-01' });
+
+// Count which sources each page reads.
+let tracking = true;
+const cited = new Set();
+for (const key of Object.keys(sources)) {
+  const value = sources[key];
+  Object.defineProperty(sources, key, { get() { if (tracking) cited.add(key); return value; }, enumerable: true, configurable: true });
+}
+
+const { renderPage } = await import('../pages.js');
+const { homePage } = await import('../home.js');
+
+const html = {};
+for (const route of Object.keys(routeData)) {
+  tracking = route !== 'resources';
+  try { html[route] = renderPage(route, state); } catch (error) { fail('render', `#${route} threw ${error.message}`); html[route] = ''; }
+}
+tracking = true;
+try { html.home = homePage(state); } catch (error) { fail('render', `home threw ${error.message}`); html.home = ''; }
+
+// Rendered text and ids.
+for (const [route, page] of Object.entries(html)) {
+  for (const bad of ['undefined', 'NaN', '[object Object]', 'Invalid Date']) if (page.includes(bad)) fail('text', `#${route} shows “${bad}”`);
+  const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (dupes.length) fail('ids', `#${route} repeats id ${[...new Set(dupes)].join(', ')}`);
+}
+
+// Internal links: every page, the menus, the header and the redirects.
+const idsOf = route => new Set([...(html[route] ?? '').matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
+const idCache = {};
+function checkHash(hash, from) {
+  if (!hash || hash === 'main' || hash === 'home') return;
+  const [route, anchor] = parseHash(hash);
+  if (route === 'home') return fail('links', `${from} links to #${hash}, which is no page`);
+  if (!anchor) return;
+  idCache[route] ??= idsOf(route);
+  if (!idCache[route].has((anchorPrefix[route] ?? '') + anchor)) fail('links', `${from} links to #${hash}; #${route} has no id “${(anchorPrefix[route] ?? '') + anchor}”`);
+}
+for (const [route, page] of Object.entries(html)) {
+  for (const [, hash] of page.matchAll(/href="#([^"]*)"/g)) checkHash(hash, `#${route}`);
+}
+const indexHtml = readFileSync('index.html', 'utf8');
+for (const [, hash] of indexHtml.matchAll(/href="#([^"]*)"/g)) checkHash(hash, 'index.html');
+for (const [, routes] of siteMap) for (const route of routes) if (!routeData[route]) fail('links', `menu lists #${route}, which is no page`);
+for (const [route] of primaryNav) if (!routeData[route]) fail('links', `header links to #${route}, which is no page`);
+for (const [from, to] of Object.entries(legacy)) checkHash(to, `redirect from #${from}`);
+
+// Sources: every key cited on a page or deliberately listed in the Sources index; none missing.
+for (const key of missingSources) fail('sources', `“${key}” is cited but not defined`);
+for (const key of Object.keys(sources)) if (!cited.has(key) && !listedStage(key)) fail('sources', `“${key}” is cited nowhere and not listed in the Sources index`);
+
+// Route numbers typed outside route.js.
+const files = readdirSync('.').filter(file => file.endsWith('.js') && file !== 'route.js');
+for (const file of files) {
+  const text = readFileSync(file, 'utf8');
+  for (const phrase of guarded) if (text.includes(phrase)) fail('route values', `${file} types “${phrase}”; print it from route.js`);
+}
+
+// Prices.
+const stale = priceDates(localDate()).stale;
+if (stale.length) fail('prices', `${stale.length} prices are older than ${PRICE_MAX_DAYS} days: ${stale.join(', ')}`);
+
+// Modules the site never loads.
+const reached = new Set();
+(function walk(file) {
+  if (reached.has(file)) return;
+  reached.add(file);
+  for (const [, next] of readFileSync(file, 'utf8').matchAll(/from '\.\/([\w-]+\.js)'/g)) walk(next);
+})('app.js');
+for (const file of files.concat('route.js')) if (!reached.has(file)) fail('modules', `${file} is not imported by app.js or anything it loads`);
+
+const pages = Object.keys(html).length;
+const links = Object.values(html).reduce((sum, page) => sum + [...page.matchAll(/href="#/g)].length, 0);
+console.log(`Checked ${pages} pages, ${links} internal links, ${Object.keys(sources).length} sources (${cited.size} cited on pages), ${guarded.length} guarded phrases in ${files.length} files, and every price date.`);
+if (problems.length) {
+  console.log(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}:`);
+  for (const problem of problems) console.log('  ✗ ' + problem);
+  process.exit(1);
+}
+console.log('✓ No problems found.');

@@ -1,0 +1,34 @@
+# The Mushroom Lab
+
+A static guide to one plan: buy a ‘Harbor Blue’ blue oyster culture once, bank it in a fridge vault, and grow rolling buckets from it for years. No build step; open `index.html` through any static server.
+
+```sh
+python3 -m http.server 8417   # then open http://localhost:8417
+npm run check                 # links, sources, route values, price dates, unused modules
+npm test                      # calculators, run-sheet dates, bank reminders, backups
+```
+
+## Changing a number
+
+Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstOrder`, `agarUse`). Pages print from it, and `npm run check` fails if a guarded phrase is typed anywhere else.
+
+1. Add a row to `decisions` in `route.js` saying what changed and why. It shows on the Decision log page.
+2. Change the value in `R`.
+3. Add a line to `research/CHANGELOG.md` if research drove the change.
+4. Run `npm run check` and `npm test`.
+
+## Where things live
+
+| Area | Files |
+| --- | --- |
+| Routes, menus, redirects for old links | `site.js` |
+| Page bodies (DOM-free, rendered in Node by the check) | `pages.js` and one module per page |
+| The plan and its illustrations | `plan.js`, `plan-art.js` |
+| Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
+| Pure calculations | `calc.js` (covered by `tests/`) |
+| Fix page and bench cards | `fix.js`, `session-cards.js` |
+| Prices and the first order | `purchase-catalog.js` (each price carries its checked date), `cart.js` |
+| Sources | `content.js` (`baseSources`), `sources-extra.js`, `sources-fix.js`; index in `sources-page.js` |
+| Research archive | `research/` — additive only; see `research/README.md` and `research/10_frontier_and_upkeep/README.md` |
+
+Records (journal, bank log, run sheet, trials) are saved in the browser. The Records page saves and restores a backup file.
