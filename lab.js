@@ -23,6 +23,7 @@ export function labPage(link, routeLink) {
       <span>Purchased culture</span><span>→</span><span>Agar master + backup</span><span>→</span><span>Working agar</span><span>→</span><span>Grain spawn</span><span>→</span><span>Fruiting bag</span>
     </div>
     <p class="lab-note"><strong>Shortcut:</strong> Skip liquid culture at first. A clean working agar wedge can inoculate a sterile grain jar directly.</p>
+    <div class="actions">${routeLink('oyster-guide')}</div>
     <nav class="lab-nav" aria-label="Cultivation Lab topics">
       <a href="#lab/start">Start here</a><a href="#lab/jars">Jar lids</a><a href="#lab/library">Save the culture</a><a href="#lab/agar">Agar in the Pro</a><a href="#lab/liquid">Liquid culture</a><a href="#lab/pressure">Pressure limits</a><a href="#lab/masters">Grow bags</a><a href="#lab/shopping">Checklist</a>
     </nav>

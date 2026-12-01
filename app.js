@@ -2,6 +2,7 @@ import { modules, sources, species, suppliers, labTopics } from './content.js';
 import { initialState, saveState, localDate, renderGrows, renderCalendar, submitJournal } from './journal.js';
 import { calculators, cooking, finder, link, refreshTool } from './tools.js';
 import { labPage } from './lab.js';
+import { oysterGuide } from './oyster-guide.js';
 import { filterMushroomTiers, mushroomTierPage } from './mushroom-tiers.js';
 import { purchasePage, refreshPurchasePage, updatePurchaseQuantity } from './purchase.js';
 
@@ -21,6 +22,7 @@ const paths = [
   ['environment', 'Set up your growing space', 'Get temperature, humidity, and airflow working together.', '◒'],
   ['recipes', 'Make your own grow bags', 'Try a bucket or scale a substrate recipe.', '▥'],
   ['lab', 'Cultivation Lab', 'Keep a culture library, make agar and use your Instant Pot.', '◉'],
+  ['oyster-guide', 'Grow blue oysters from one syringe', 'Keep a backup culture and compare three small fruiting blocks.', '◌'],
   ['troubleshoot', 'Troubleshoot a grow', 'Diagnose stalled fruiting and check for contamination.', '⌕'],
   ['equipment', 'Build a growing system', 'Choose equipment and stagger batches for repeat harvests.', '▤']
 ];
@@ -39,11 +41,12 @@ const routeData = {
   purchase: ['Cultivation shopping list', 'Compare kits, cultures, media, substrate, equipment, and harvest supplies. Add what you need to estimate your cost.'],
   recipes: ['Cultivation recipes', 'Start with a published protocol for the species, spawn, and substrate you plan to use.'],
   lab: ['Cultivation Lab', 'Buy a gourmet culture once. Preserve it, prepare fresh media, and grow successive batches with a small home lab.'],
+  'oyster-guide': ['Grow blue oysters from one syringe', 'Save a master culture, expand grain spawn, and compare hardwood, coir and soy hull blocks.'],
   troubleshoot: ['Troubleshooting', 'Check symptoms against your kit instructions and change one condition at a time.'],
   equipment: ['Equipment and planning', 'Start with what you have and add equipment as your grows get more consistent.'],
   grows: ['My grows', 'Keep track of active batches, harvest weights, and growing costs.'],
   calendar: ['Care calendar', 'Today’s tasks and harvest windows for your active batches.'],
-  calculators: ['Growing calculators', 'Estimate cost per pound, biological efficiency, and substrate ingredients.'],
+  calculators: ['Growing calculators', 'Scale substrate recipes, estimate grain spawn expansion, and compare harvest cost and biological efficiency.'],
   cooking: ['Cook your harvest', 'Enter your fresh mushroom weight to scale a simple skillet recipe.'],
   resources: ['Sources and reading', 'University extension guides, supplier directions, and community experiences.'],
   finder: ['Find your growing method', 'Choose your priorities, budget, and growing temperature.']
@@ -100,12 +103,13 @@ function renderContent(route) {
     case 'resources':
       return '<ul class="stack panel">' + Object.keys(sources).map(key => '<li>' + link(key) + '</li>').join('') + '</ul>';
     case 'lab': return '<p class="purchase-entry">' + routeLink('purchase') + '</p>' + labPage(link, routeLink);
+    case 'oyster-guide': return oysterGuide();
     case 'equipment': return '<p class="purchase-entry">' + routeLink('purchase') + '</p>' + cards(route);
     case 'recipes':
       return `<div class="grid">
         <article class="panel"><h2>Hardwood-chip oyster bucket</h2><p>Start with a bucket, hardwood chips, and purchased spawn. Allow several weeks for colonization and fruiting.</p><p>${link('bucket')}</p></article>
         <article class="panel"><h2>Straw oyster bags</h2><p>Follow the extension protocol for preparing straw and using purchased spawn. Allow several weeks from setup.</p><p>${link('straw')}</p></article>
-        <article class="panel"><h2>Low-tech pellet blocks</h2><p>Follow the kit’s supplied instructions for eight PoHu oyster blocks. Check colonization before fruiting.</p><p>${link('pellet')}</p></article></div>` + '<div class="panel block"><h2>Ready to make cultures and substrate?</h2><p>Visit the dedicated Cultivation Lab for agar, Instant Pot media, Master’s Mix and grain spawn.</p>' + routeLink('lab') + '</div>' + cards(route);
+        <article class="panel"><h2>Low-tech pellet blocks</h2><p>Follow the kit’s supplied instructions for eight PoHu oyster blocks. Check colonization before fruiting.</p><p>${link('pellet')}</p></article></div>` + '<div class="panel block"><h2>Ready to make cultures and substrate?</h2><p>Scale three blue oyster block recipes or visit the Cultivation Lab for agar, Instant Pot media and grain spawn.</p><p class="chips"><a class="chip" href="#oyster-guide/recipes">Blue oyster block recipes</a>' + routeLink('lab') + '</p></div>' + cards(route);
     default: return cards(route);
   }
 }
@@ -139,7 +143,7 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
     record?.querySelector('summary')?.focus();
   }
   if (navigate) {
-    const anchorPrefix = { learn: 'module-', lab: 'lab-', 'mushroom-tiers': 'mushroom-tiers/' }[route] ?? 'batch-';
+    const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/' }[route] ?? 'batch-';
     const target = anchor && document.getElementById(anchorPrefix + anchor);
     if (target) target.scrollIntoView();
     else {
@@ -224,10 +228,14 @@ view.addEventListener('click', event => {
 window.addEventListener('hashchange', event => {
   if (location.hash === '#main') return;
   const [route, anchor] = getRoute();
-  if (route === 'mushroom-tiers' && new URL(event.oldURL).hash.split('/')[0] === '#mushroom-tiers') {
-    const target = document.getElementById('mushroom-tiers/' + anchor);
+  const previousRoute = new URL(event.oldURL).hash.slice(1).split('/')[0];
+  if ((route === 'mushroom-tiers' || route === 'oyster-guide') && route === previousRoute) {
+    const prefix = route === 'oyster-guide' ? 'oyster-' : 'mushroom-tiers/';
+    const target = document.getElementById(prefix + anchor);
     if (target && !target.hidden) {
-      target.querySelector('h2').focus({ preventScroll: true });
+      const heading = target.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
       target.scrollIntoView();
     } else {
       view.querySelector('h1').focus({ preventScroll: true });

@@ -112,6 +112,7 @@ progress{accent-color:var(--green);width:100%}
 .lab-route span:nth-child(odd){padding:.5rem .68rem;border:1px solid #749180;border-radius:.45rem}
 .lab-route span:nth-child(even){color:var(--gold)}
 .lab-intro .lab-note{background:#294b3b;border-left:3px solid var(--gold);border-radius:.2rem;padding:.8rem 1rem}
+.lab-intro .actions .chip{color:var(--forest);background:var(--gold)}
 .lab-nav{border-top:1px solid #456657;margin-top:1.5rem;padding-top:1rem;display:flex;gap:.55rem;flex-wrap:wrap}
 .lab-nav a{background:#315743;border:1px solid #799987;border-radius:10rem;padding:.35rem .66rem;color:#fffdf7;text-decoration:none;font-size:.82rem;font-weight:600}
 .lab-nav a:hover{background:#54745f;color:white}
@@ -157,6 +158,25 @@ progress{accent-color:var(--green);width:100%}
 @media(max-width:940px){.lab-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){.lab-card-grid,.lab-recipe-grid{grid-template-columns:1fr}.lab-route{font-size:.78rem}}
 @media(max-width:460px){.lab-quick-grid{grid-template-columns:1fr}.lab-intro{padding:1.1rem}.lab-nav{gap:.35rem}.lab-nav a{font-size:.77rem}}
+
+.oyster-section{margin:1.5rem 0;scroll-margin-top:1rem}
+.oyster-section>.lab-snapshot:last-child{margin-bottom:0}
+.oyster-section h2{font-size:clamp(1.65rem,3.2vw,2.5rem)}
+.oyster-section p{max-width:88ch}
+.oyster-steps{padding-left:1.35rem;margin:.75rem 0}
+.oyster-steps li+li{margin-top:.35rem}
+.oyster-table-wrap{max-width:100%;overflow-x:auto;margin:1rem 0}
+.oyster-table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.4}
+.oyster-table-wide{min-width:37rem}
+.oyster-table caption{text-align:left;font-weight:700;color:var(--forest);padding-bottom:.45rem}
+.oyster-table th,.oyster-table td{padding:.55rem .65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.oyster-table thead{background:var(--sage)}
+.oyster-followup{margin-top:1rem}
+.grow-calculator .fields{margin-top:1rem}
+.grow-calculator .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem .85rem;margin:0}
+.grow-calculator .result>strong+.metrics{margin-top:.6rem}
+.grow-calculator .result p{margin-top:.65rem}
+@media(max-width:520px){.grow-calculator .fields{grid-template-columns:1fr}}
 
 .tier-route-link{margin-bottom:1rem}
 .tier-overview h2{font-size:clamp(1.7rem,3vw,2.4rem)}
