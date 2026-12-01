@@ -112,6 +112,7 @@ progress{accent-color:var(--green);width:100%}
 .lab-route span:nth-child(odd){padding:.5rem .68rem;border:1px solid #749180;border-radius:.45rem}
 .lab-route span:nth-child(even){color:var(--gold)}
 .lab-intro .lab-note{background:#294b3b;border-left:3px solid var(--gold);border-radius:.2rem;padding:.8rem 1rem}
+.lab-intro .lab-note a{color:var(--gold)}
 .lab-intro .actions .chip{color:var(--forest);background:var(--gold)}
 .lab-nav{border-top:1px solid #456657;margin-top:1.5rem;padding-top:1rem;display:flex;gap:.55rem;flex-wrap:wrap}
 .lab-nav a{background:#315743;border:1px solid #799987;border-radius:10rem;padding:.35rem .66rem;color:#fffdf7;text-decoration:none;font-size:.82rem;font-weight:600}

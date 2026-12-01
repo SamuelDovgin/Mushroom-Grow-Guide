@@ -36,8 +36,9 @@ const substrateMatches = [
 export function oysterGuide() {
   return `<div class="lab-intro">
     <h2>Start with blue oyster and hardwood pellets</h2>
-    <p>One syringe of an identified culinary strain can supply many grows. Save two early agar slants and renew them as needed. With viable backups and clean working copies, you may be able to keep the culture going for years.</p>
-    <p>Use untreated hardwood pellets for the first block and save your fresh microgreen coir for a comparison. Your 6-quart Instant Pot Pro can be useful for small media trials. Start with purchased sterile grain and agar while you establish the strain.</p>
+    <p>One syringe of an identified culinary strain can supply many grows. Start with two liquid culture jars for routine production, or save two early agar slants for longer-term preservation.</p>
+    <p>Use untreated hardwood pellets for the first block and save your fresh microgreen coir for a comparison. Your 6-quart Instant Pot Pro can be useful for small media trials. Purchased sterile grain and culture media simplify the first grow.</p>
+    <p class="lab-note"><a href="#lab/current-setup">See the plan for your current setup</a></p>
     <nav class="lab-nav" aria-label="Blue oyster guide topics">${sections.map(([id, label]) => `<a href="#oyster-guide/${id}">${label}</a>`).join('')}</nav>
   </div>
 
@@ -68,6 +69,7 @@ export function oysterGuide() {
 
   <section class="panel oyster-section" id="oyster-storage">
     <h2>Keep a culture library</h2>
+    <p>For regular grows, you can maintain the strain in two liquid culture jars and check the working jar on a small batch of grain before scaling up. <a href="#lab/liquid-only">Read the two-jar liquid culture method</a>.</p>
     <p>Keep two separately labeled agar slants as your master and backup. Make a working plate from the master, then use the plate directly on sterile grain or start a working liquid culture jar for syringe inoculation. Use colonized grain for production and record strain, supplier, date and passage on each container.</p>
     ${table('Approximate storage planning', ['Format', 'Check or use within'], [
       ['Colonized grain', '1–3 months refrigerated for cold-tolerant strains'],
@@ -152,7 +154,7 @@ export function oysterGuide() {
       ['Purchased liquid culture', '4–6 weeks'], ['Stored master agar', '5–8 weeks']
     ])}
     <p>The syringe estimate assumes you start grain directly and establish a backup in parallel. Allow more time if you wait for the agar check first. Colonization and fruiting vary with the strain and growing conditions.</p>
-    <p>Start with one blue oyster syringe, two agar backups and three small blocks. Use plain hardwood as the baseline, the coir blend to test what you already have, and Master’s Mix to test supplementation. Keep the strain, dry weight, target moisture, spawn rate and fruiting conditions consistent. Use the proper treatment for each blend and record it alongside the results.</p>
+    <p>Start with one blue oyster syringe, a backup culture and three small blocks. Use plain hardwood as the baseline, the coir blend to test what you already have, and Master’s Mix to test supplementation. Keep the strain, dry weight, target moisture, spawn rate and fruiting conditions consistent. Use the proper treatment for each blend and record it alongside the results.</p>
     <p>Track colonization time, contamination, first and second flush weights, texture and flavor. One block per recipe gives you a pilot observation. Repeat the comparison before drawing conclusions about yield.</p>
     <p><strong>Biological efficiency (%)</strong> = total fresh harvest weight ÷ initial dry substrate weight × 100. A 450 g fresh harvest from 500 g dry substrate is 90% biological efficiency. Use the same number of flushes when comparing blocks.</p>
     <p>Once you have a viable master, replenish working culture as needed and stagger grain jars and small fruiting bags for repeat harvests. Hardwood and soy hull pellets cover this setup without requiring straw.</p>
