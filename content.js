@@ -21,6 +21,8 @@ export const sources = {
   ipagar: ["PLOS ONE (2025) · Instant Pot agar media study","https://doi.org/10.1371/journal.pone.0336988"],
   masters: ["FreshCap · Substrates and Master’s Mix","https://freshcap.com/blogs/growing/understanding-mushroom-substrates"],
   stages: ["Cornell Small Farms · Seven stages of cultivation","https://smallfarms.cornell.edu/resources/methods-of-commercial-mushroom-cultivation-in-the-northeastern-united-states/2-seven-stages-of-cultivation/"],
+  repeatGrowVideo: ['Spore n’ Sprout · The Secret to Growing an Endless Mushroom Supply', 'https://www.youtube.com/watch?v=BQWfjpgemzk'],
+  pioppinoBlock: ['Field & Forest · Fruiting Pioppini blocks', 'https://fieldforest.net/how-to-grow-pioppini-mushrooms-from-ready-to-fruit-blocks/'],
   labskills: ["North Spore · Plates, slants and liquid culture","https://northspore.com/blogs/the-black-trumpet/lab-skills-plates-slants-liquid-culture"],
   spawnmaster: ["North Spore · Spawn and master cultures","https://northspore.com/pages/spawn-faq"],
   soyhulls: ["North Spore · Soy hull pellets","https://northspore.com/products/soy-hull-pellets-for-substrate-production"],

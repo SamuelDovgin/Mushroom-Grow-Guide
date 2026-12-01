@@ -1,4 +1,5 @@
 import { labTopics } from './content.js';
+import { targetGrowSetup } from './target-grow.js';
 
 // Beginner-first page: short summaries are always visible; the method and science
 // appear only after a visitor opens a card.
@@ -25,9 +26,12 @@ export function labPage(link, routeLink) {
     <p class="lab-note"><strong>Choose your starting method.</strong> Use <a href="#lab/liquid-only">two liquid culture jars</a> for syringe-to-grain grows, or use <a href="#lab/library">working agar</a> to inoculate sterile grain directly.</p>
     <div class="actions">${routeLink('oyster-guide')}</div>
     <nav class="lab-nav" aria-label="Cultivation Lab topics">
+      <a href="#lab/target-setup">My target grow setup</a>
       <a href="#lab/current-setup">My current setup</a><a href="#lab/start">Start here</a><a href="#lab/liquid-only">Liquid culture only</a><a href="#lab/jars">Jar lids</a><a href="#lab/library">Save the culture on agar</a><a href="#lab/agar">Agar in the Pro</a><a href="#lab/liquid">Liquid culture from agar</a><a href="#lab/pressure">Pressure limits</a><a href="#lab/masters">Grow bags</a><a href="#lab/shopping">Checklist</a>
     </nav>
   </div>
+
+  ${targetGrowSetup(link)}
 
   <section class="panel oyster-section" aria-labelledby="lab-current-setup">
     <h2 id="lab-current-setup">My current setup</h2>

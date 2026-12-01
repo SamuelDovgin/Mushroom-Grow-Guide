@@ -38,7 +38,7 @@ export function oysterGuide() {
     <h2>Start with blue oyster and hardwood pellets</h2>
     <p>One syringe of an identified culinary strain can supply many grows. Start with two liquid culture jars for routine production, or save two early agar slants for longer-term preservation.</p>
     <p>Use untreated hardwood pellets for the first block and save your fresh microgreen coir for a comparison. Your 6-quart Instant Pot Pro can be useful for small media trials. Purchased sterile grain and culture media simplify the first grow.</p>
-    <p class="lab-note"><a href="#lab/current-setup">See the plan for your current setup</a></p>
+    <p class="lab-note"><a href="#lab/current-setup">My current setup</a> · <a href="#lab/target-setup">My target grow setup</a></p>
     <nav class="lab-nav" aria-label="Blue oyster guide topics">${sections.map(([id, label]) => `<a href="#oyster-guide/${id}">${label}</a>`).join('')}</nav>
   </div>
 
