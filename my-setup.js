@@ -18,7 +18,7 @@ export function setupPage(link) {
       <li><strong>Fruit plain hardwood first.</strong> Use untreated hardwood pellets as your baseline. Once that works, try the 75% hardwood / 25% fresh coir blend and weigh both harvests.</li>
     </ol>
     <p>Use the Pro for small media trials within its documented limits. Agar also helps if you need to investigate recurring contamination.</p>
-    <p class="chips"><a class="chip" href="#lab/liquid-only">Two-jar liquid culture method</a><a class="chip" href="#culture-bank">Culture bank</a><a class="chip" href="#oyster-guide/recipes">Scale a hardwood block</a><a class="chip" href="#purchase">Cultivation shopping list</a></p>
+    <p class="chips"><a class="chip" href="#grow-methods">Beginner grow methods</a><a class="chip" href="#lab/liquid-only">Two-jar liquid culture method</a><a class="chip" href="#culture-bank">Culture bank</a><a class="chip" href="#oyster-guide/recipes">Scale a hardwood block</a><a class="chip" href="#purchase">Cultivation shopping list</a></p>
   </section>
 
   <section class="oyster-section" aria-labelledby="setup-instant-pot">

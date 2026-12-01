@@ -15,16 +15,18 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 | What supports the species rankings, harvest advice and cost claims? | [05 · Species choice, handling and cost](05_species_postharvest_and_cost/README.md) |
 | What paper or other evidence would support each card? | [06 · Guide card coverage audit](06_coverage_audit/README.md) |
 | What should I buy for home grows, and how much water should I add? | [07 · DIY substrates, species and hydration](07_diy_substrates/README.md) |
+| Which beginner method, substrate and oyster should I start with? | [08 · Beginner methods: kits, bags, buckets, tubs and beds](08_beginner_methods/README.md) |
 
 ## What the evidence says
 
 - Tested Instant Pot models inactivated biological indicators under specific conditions. The original 6-quart Pro and the guide’s exact mushroom agar, broth, grain and dense block loads remain unvalidated in the reviewed studies. [S01 and S02](01_steam_and_instant_pot/README.md#the-two-direct-studies)
 - Agar performance and liquid biomass depend on species, strain and medium. The guide’s exact malt-based recipes are working formulations. A useful direct comparison follows the same strain through agar, broth, grain and harvest. [Media evidence](02_agar_and_liquid_culture/README.md)
 - Repeated passage can degrade oyster culture performance. Long storage with later recovery is documented for some isolates. Commercial strain names do not come with a comparative, many-passage fruiting record in the sources reviewed here. [Culture evidence](03_culture_preservation_and_strains/README.md)
+- No study compares kits, bags, buckets and tubs for beginners. Separate evidence covers oyster temperature ranges, humidity, light and CO₂, spawn rate, straw treatment losses, soy hulls on lime-treated straw and weak coir-dominant blends. [Beginner methods](08_beginner_methods/README.md)
 
 ## Browse and maintain the archive
 
-The [source catalog](source_docs/README.md) contains **351 records**, including **64 appraised sources**. There are **215 local full-text captures**, consisting of **38 PDFs** and **177 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **373 records**, including **88 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)

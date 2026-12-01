@@ -11,3 +11,7 @@ For each preserved source, the [catalog](../catalog.json) records the publisher 
 ## DIY substrate follow-up
 
 The December 2026 follow-up prioritized recent fruiting and yield comparisons, direct moisture studies, identifiable strains, and materials available to home growers. It includes land-grant extension, grower trials with USDA SARE support, and direct publisher records. Product listings establish ingredient identity or intended use. The Oregon report’s first-flush table and the Illinois observations were retained with repeatability and treatment limits. See the [DIY synthesis](../07_diy_substrates/README.md) for the comparisons and the evidence boundaries.
+
+## Beginner methods follow-up
+
+The December 1, 2026 beginner-methods pass searched PubMed through NCBI E-utilities and Crossref, because the Europe PMC API returned errors that day. Queries targeted Pleurotus spawn rate, carbon dioxide and fruiting morphology, straw heat treatment, coir substrates, soybean hull supplementation, green mold with heat, and strain variation in yield. Two extension and farm reports already in the catalog (S22 and S57) were reread for their numbers. The pass also appraised research and agency sources the guide already cited for the culture bank and beginner lab pages. Records appraised from abstracts say so in their limits. See the [beginner methods note](../08_beginner_methods/README.md).

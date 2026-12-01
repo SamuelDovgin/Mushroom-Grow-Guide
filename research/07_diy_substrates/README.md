@@ -27,4 +27,5 @@
 
 - [Hydration by weight and method selection](01_hydration_and_protocols.md)
 - [What the recent trials actually found](02_trial_results.md)
+- [Beginner methods compared, with one recommendation](../08_beginner_methods/README.md)
 - [Full source catalog and local papers](../source_docs/README.md#s38)

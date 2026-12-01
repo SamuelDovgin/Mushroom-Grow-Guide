@@ -8,6 +8,7 @@ import { filterMushroomTiers, mushroomTierPage } from './mushroom-tiers.js';
 import { purchasePage, refreshPurchasePage, updatePurchaseQuantity } from './purchase.js';
 import { cultureBankPage, bankTracker, refreshBankPlan, submitBank, bankAction, initLifeChart } from './culture-bank.js';
 import { starterLabPage, addStarterKit } from './starter-lab.js';
+import { growMethodsPage, addItems } from './grow-methods.js';
 
 const state = initialState();
 state.purchaseQuantities ??= {};
@@ -21,6 +22,7 @@ const readCount = () => cardIds.filter(id => state.read[id]).length;
 // [page title, intro, short label for menus]
 const routeData = {
   start: ['Start here', 'Buy one fully colonized kit, set it up, and learn from your first harvest.', 'Start your first grow'],
+  'grow-methods': ['Beginner grow methods', 'Kits, pellet bags, straw buckets, sterile bags, one-box tubs and outdoor beds compared with the research, plus one recommendation for growing from your syringe.', 'Compare grow methods'],
   learn: ['The learning guide', `Explore ${totalCards} questions from buying a kit through planning repeat harvests.`, 'All learning cards'],
   fundamentals: ['Understand mushrooms', 'The life cycle, the growing material, and the terms you’ll see in every guide.', 'How mushrooms grow'],
   environment: ['Set up your growing space', 'Know what to do when your kit arrives and what to watch for each day.', 'Fruiting your first bag'],
@@ -47,7 +49,7 @@ const routeData = {
 const navLabel = route => routeData[route][2] ?? routeData[route][0];
 
 const siteMap = [
-  ['Get started', ['start', 'finder', 'mushroom-tiers', 'species', 'suppliers', 'purchase']],
+  ['Get started', ['start', 'grow-methods', 'finder', 'mushroom-tiers', 'species', 'suppliers', 'purchase']],
   ['Make your own', ['starter-lab', 'culture-bank', 'lab', 'oyster-guide', 'recipes', 'equipment', 'setup']],
   ['Learn', ['learn', 'fundamentals', 'environment', 'harvest', 'troubleshoot', 'cooking']],
   ['Track and plan', ['grows', 'calendar', 'calculators', 'resources']]
@@ -62,7 +64,7 @@ document.querySelector('.footer-map').innerHTML = siteMap.map(([group, routes]) 
 const journeys = [
   ['Just starting', 'Buy a kit, learn the basics and get a first harvest.', [
     ['start', 'Start your first grow', 'Pick a ready-to-fruit kit and set it up.'],
-    ['finder', 'Find your growing method', 'Match a method to your budget and room.'],
+    ['grow-methods', 'Compare grow methods', 'Kits, bags, buckets and tubs, with one pick for you.'],
     ['mushroom-tiers', 'Mushroom tier list', 'Compare varieties by ease, harvest and flavor.'],
     ['purchase', 'Shopping list', 'Price out kits, cultures and supplies.']
   ]],
@@ -109,7 +111,7 @@ function shopping() {
   return `<div class="two">
     <section class="panel"><h2>First-grow checklist</h2><div class="stack">${items.map((item, index) =>
       `<label class="inline"><input type="checkbox" data-shop="${index}" ${state.shopping[index] ? 'checked' : ''}> ${item}</label>`).join('')}</div></section>
-    <section class="panel"><h2>From delivery to harvest</h2><p><strong>Day 1</strong> Read the directions and activate the kit.</p><p><strong>Each day</strong> Check the fruiting opening, mist as directed, and look for pins.</p><p><strong>About weeks 1–3</strong> Check caps daily and harvest when mature.</p><p class="chips">${routeLink('suppliers')}${routeLink('purchase')}${routeLink('environment')}${routeLink('harvest')}${routeLink('mushroom-tiers')}</p></section></div>`;
+    <section class="panel"><h2>From delivery to harvest</h2><p><strong>Day 1</strong> Read the directions and activate the kit.</p><p><strong>Each day</strong> Check the fruiting opening, mist as directed, and look for pins.</p><p><strong>About weeks 1–3</strong> Check caps daily and harvest when mature.</p><p class="chips">${routeLink('grow-methods')}${routeLink('suppliers')}${routeLink('purchase')}${routeLink('environment')}${routeLink('harvest')}${routeLink('mushroom-tiers')}</p></section></div>`;
 }
 
 function renderContent(route) {
@@ -138,6 +140,7 @@ function renderContent(route) {
     case 'lab': return labPage(link, routeLink);
     case 'culture-bank': return cultureBankPage(state);
     case 'starter-lab': return starterLabPage();
+    case 'grow-methods': return growMethodsPage();
     case 'setup': return setupPage(link);
     case 'oyster-guide': return oysterGuide();
     case 'equipment': return '<p class="page-actions">' + routeLink('purchase') + '</p>' + cards(route);
@@ -145,16 +148,16 @@ function renderContent(route) {
       return `<div class="grid">
         <article class="panel"><h2>Hardwood-chip oyster bucket</h2><p>Start with a bucket, hardwood chips, and purchased spawn. Allow several weeks for colonization and fruiting.</p><p>${link('bucket')}</p></article>
         <article class="panel"><h2>Straw oyster bags</h2><p>Follow the extension protocol for preparing straw and using purchased spawn. Allow several weeks from setup.</p><p>${link('straw')}</p></article>
-        <article class="panel"><h2>Low-tech pellet blocks</h2><p>Follow the kit’s supplied instructions for eight PoHu oyster blocks. Check colonization before fruiting.</p><p>${link('pellet')}</p></article></div>` + '<div class="panel block"><h2>Ready to make cultures and substrate?</h2><p>Scale three blue oyster block recipes, keep a strain in a culture bank, or visit the Cultivation Lab for agar, Instant Pot media and grain spawn.</p><p class="chips"><a class="chip" href="#oyster-guide/recipes">Blue oyster block recipes</a>' + routeLink('culture-bank') + routeLink('lab') + '</p></div>' + cards(route);
+        <article class="panel"><h2>Low-tech pellet blocks</h2><p>Follow the kit’s supplied instructions for eight PoHu oyster blocks. Check colonization before fruiting.</p><p>${link('pellet')}</p></article></div>` + '<div class="panel block"><h2>Ready to make cultures and substrate?</h2><p>Scale three blue oyster block recipes, keep a strain in a culture bank, or visit the Cultivation Lab for agar, Instant Pot media and grain spawn.</p><p class="chips"><a class="chip" href="#grow-methods">Compare grow methods</a><a class="chip" href="#oyster-guide/recipes">Blue oyster block recipes</a>' + routeLink('culture-bank') + routeLink('lab') + '</p></div>' + cards(route);
     default: return cards(route);
   }
 }
 
 // Old links that moved when the personal plan got its own page.
 const legacyHashes = { 'lab/target-setup': 'setup/target', 'lab/current-setup': 'setup/current' };
-const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/', 'culture-bank': 'bank-', setup: 'setup-', 'starter-lab': 'starter-' };
+const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/', 'culture-bank': 'bank-', setup: 'setup-', 'starter-lab': 'starter-', 'grow-methods': 'grow-' };
 // Pages where an in-page link should scroll instead of re-rendering.
-const documentRoutes = new Set(['learn', 'lab', 'oyster-guide', 'mushroom-tiers', 'culture-bank', 'setup', 'starter-lab']);
+const documentRoutes = new Set(['learn', 'lab', 'oyster-guide', 'mushroom-tiers', 'culture-bank', 'setup', 'starter-lab', 'grow-methods']);
 
 function getRoute() {
   let hash = location.hash.slice(1);
@@ -333,6 +336,15 @@ view.addEventListener('submit', event => {
 });
 
 view.addEventListener('click', event => {
+  const itemsButton = event.target.closest('[data-add-items]');
+  if (itemsButton) {
+    const added = addItems(itemsButton.dataset.addItems, state.purchaseQuantities);
+    const notice = persist();
+    itemsButton.closest('.grow-kit, section').querySelector('[data-items-status]').innerHTML = (added
+      ? `Added ${added} ${added === 1 ? 'item' : 'items'} to your shopping list. `
+      : 'Everything was already on your shopping list. ') + '<a href="#purchase">Open the shopping list</a>' + notice;
+    return;
+  }
   if (event.target.closest('[data-add-kit]')) {
     const added = addStarterKit(state.purchaseQuantities);
     const notice = persist();

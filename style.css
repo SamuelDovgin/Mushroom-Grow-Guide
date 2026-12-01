@@ -509,6 +509,45 @@ progress{accent-color:var(--green);width:100%}
 .box-key strong{color:var(--forest)}
 .steps-title{margin:1.5rem 0 .2rem;font-size:1.12rem;color:var(--forest)}
 
+/* 10c. Beginner grow methods --------------------------------------------- */
+.decision{margin-bottom:1.6rem;background:var(--forest);border-color:var(--forest);color:#e3ebde}
+.decision .eyebrow{color:var(--gold)}
+.panel.decision>h2{max-width:32ch;font-size:clamp(1.5rem,2.6vw,2.2rem);color:#fffdf7}
+.panel.decision p{color:#dfe8da}
+.decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1.1rem 0 0}
+.decision-grid div{padding:.75rem .9rem;border:1px solid #3f6150;border-radius:var(--radius-sm);background:#1f4535}
+.decision-grid dt{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.decision-grid dd{margin-top:.25rem;font-size:.93rem;color:#f1f5ec}
+.decision .chip{background:var(--gold);border-color:var(--gold)}
+.method-table th,.method-table td{min-width:8.25rem}
+.method-table thead th a{color:var(--forest)}
+.method-table .is-pick{background:#eef4e6}
+.method-table thead th.is-pick{background:var(--forest)}
+.method-table thead th.is-pick a{color:#fff}
+.method-table th[scope=row],.fit-table th[scope=row]{position:sticky;left:0;z-index:1;background:var(--surface);min-width:8.5rem}
+.verdict-row td{font-size:.86rem}
+.verdict-row td strong{color:var(--forest)}
+.fit{display:inline-flex;align-items:center;padding:.1rem .55rem;border-radius:999px;font-size:.74rem;font-weight:750;white-space:nowrap}
+.fit-best{background:var(--forest);color:#fff}
+.fit-ok{background:var(--sage);color:var(--green);box-shadow:inset 0 0 0 1px #b9cbb0}
+.fit-skip{background:#f3efe8;color:#6f604f}
+.fit-table th[scope=row] small{display:block;margin-top:.1rem;font-size:.78rem;font-weight:400;color:var(--muted)}
+.fit-table td{text-align:center}
+.fit-table td:last-child{min-width:15rem;text-align:left}
+tr.is-pick>th,tr.is-pick>td{background:#eef4e6}
+.proscons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.proscons h3{margin:0!important}
+.proscons ul{margin:.4rem 0 0}
+.grow-kit{padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.grow-kit ul{list-style:none;margin:0;padding:0}
+.grow-kit li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--line)}
+.grow-kit li span{display:grid;font-weight:650;color:var(--ink)}
+.grow-kit li small{font-weight:400;font-size:.8rem;color:var(--muted)}
+.grow-kit li b{white-space:nowrap;color:var(--forest)}
+.grow-kit-total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:.8rem 0 .2rem;font-weight:700}
+.grow-kit-total strong{font:500 1.6rem var(--serif);color:var(--forest)}
+.grow-kit .status{margin:0}
+
 /* 11. Responsive ---------------------------------------------------------- */
 @media (min-width:1100px){
   :root{--sticky-offset:calc(var(--header-h) + 20px)}
@@ -544,6 +583,8 @@ progress{accent-color:var(--green);width:100%}
 @media (max-width:760px){
   .lab-card-grid,.lab-recipe-grid,.compare-pair,.rule-321,.box-figure,.kit-groups{grid-template-columns:1fr}
   .kit-group:nth-child(odd){border-right:0}
+  .decision-grid{grid-template-columns:1fr 1fr}
+  .proscons{grid-template-columns:1fr}
   .tier-picks,.tier-profiles{grid-template-columns:1fr}
   .life-row,.life-axis{grid-template-columns:minmax(0,1fr)}
   .life-row>span{font-size:.82rem;padding-top:.35rem}
@@ -580,6 +621,7 @@ progress{accent-color:var(--green);width:100%}
   .stack-table td::before{content:attr(data-label);font-size:.78rem;font-weight:700;color:var(--muted)}
   .stack-table td[colspan]{display:block}
   .stack-table td[colspan]::before{content:none}
+  .stack-table td>.fit,.stack-table td>span{justify-self:start}
 }
 @media (max-width:420px){
   .header .brand-the{display:none}
@@ -589,6 +631,7 @@ progress{accent-color:var(--green);width:100%}
   .chain,.lab-quick-grid,.site-menu-inner,.footer-map{grid-template-columns:1fr}
   .tier-facts{grid-template-columns:1fr}
   .kit-item{grid-template-columns:1fr}
+  .decision-grid{grid-template-columns:1fr}
   .kit-meta{grid-auto-flow:column;justify-content:start;justify-items:start;align-items:center;gap:.6rem;text-align:left}
   .kit-total{justify-items:start;text-align:left;width:100%}
   .fields,.metrics{grid-template-columns:1fr}

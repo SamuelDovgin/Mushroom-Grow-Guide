@@ -6680,5 +6680,329 @@
     "note": "The route depends on user inputs. Compare suggested methods using real cost, labor, available space and success.",
     "guideSources": [],
     "terms": []
+  },
+  {
+    "id": "grow-methods-1",
+    "group": "Beginner grow methods",
+    "route": "grow-methods",
+    "title": "Blue oyster on plain hardwood pellets, in a bag, fruited inside a ventilated tote",
+    "topics": [
+      "species",
+      "substrate",
+      "fruiting"
+    ],
+    "sources": [
+      "S65",
+      "S39",
+      "S67",
+      "S68"
+    ],
+    "status": "Practical choice",
+    "note": "Each element has direct or indirect support; the package is untested. A matched trial of pellet bags, straw bags and tubs by first-time growers would test it.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-2",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/compare",
+    "title": "Every beginner method compared",
+    "topics": [
+      "substrate",
+      "fruiting",
+      "economics"
+    ],
+    "sources": [
+      "S21",
+      "S16",
+      "S57",
+      "S22",
+      "S56",
+      "S39"
+    ],
+    "status": "Open question",
+    "note": "No study compares kits, buckets, bags and tubs for novice success. Rows summarize method documents and separate trials.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-3",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/one-box",
+    "title": "The one-box tub, examined",
+    "topics": [
+      "fruiting"
+    ],
+    "sources": [
+      "S68",
+      "S18",
+      "S65",
+      "S45"
+    ],
+    "status": "Partly supported",
+    "note": "CO₂, light and humidity effects on oysters are documented. Tub fruiting of oysters has not been trialed; pioppino in a tub appears only in a creator video.",
+    "guideSources": [
+      {
+        "title": "Spore n’ Sprout · The Secret to Growing an Endless Mushroom Supply",
+        "url": "https://www.youtube.com/watch?v=BQWfjpgemzk"
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-4",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/species",
+    "title": "Which mushroom fits each method",
+    "topics": [
+      "species"
+    ],
+    "sources": [
+      "S65",
+      "S40",
+      "S20",
+      "S26",
+      "S39"
+    ],
+    "status": "Editorial ranking",
+    "note": "Ratings combine species biology and method documents. Temperature notes use the review’s compiled ranges.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-5",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/substrate",
+    "title": "Pellets, straw, soy hulls or coir?",
+    "topics": [
+      "substrate"
+    ],
+    "sources": [
+      "S39",
+      "S57",
+      "S67",
+      "S22",
+      "S45",
+      "S69",
+      "S17"
+    ],
+    "status": "Partly supported",
+    "note": "Each row rests on a separate trial; none compares all substrates under one protocol. The boiling-water pellet step and the 50:50 Master’s Mix are untested.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-6",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/variety",
+    "title": "Pick blue oyster",
+    "topics": [
+      "species",
+      "genetics"
+    ],
+    "sources": [
+      "S65",
+      "S70",
+      "S71",
+      "S40",
+      "S20"
+    ],
+    "status": "Editorial ranking",
+    "note": "Temperature fit and availability. No comparative trial of retail blue oyster strains was found.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-7",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/plan",
+    "title": "Your first grow from one syringe",
+    "topics": [
+      "fruiting",
+      "substrate",
+      "contamination"
+    ],
+    "sources": [
+      "S65",
+      "S66",
+      "PMC5658199",
+      "S22",
+      "S39"
+    ],
+    "status": "Guidance",
+    "note": "Steps follow cited ranges for spawn rate, humidity and incubation temperature. Timing is an estimate to record and revise.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "grow-methods-8",
+    "group": "Beginner grow methods",
+    "route": "grow-methods/evidence",
+    "title": "What the research shows, and what it doesn’t",
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "sources": [
+      "S65",
+      "S67",
+      "S68"
+    ],
+    "status": "Scope and limits",
+    "note": "Separates tested findings from gaps. The gaps are candidate studies in the beginner methods note.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-1",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/buy",
+    "title": "Everything to buy for a beginner bench",
+    "topics": [
+      "economics"
+    ],
+    "sources": [],
+    "status": "Product record",
+    "note": "Prices are shopping-list snapshots from November 30 and December 1, 2026. Recheck stock and price at checkout.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-2",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/box",
+    "title": "Build a still-air box (or buy one)",
+    "topics": [
+      "contamination"
+    ],
+    "sources": [],
+    "status": "Guidance",
+    "note": "Hobby and vendor instructions. No study compares a DIY tote with a commercial still-air box for contamination.",
+    "guideSources": [
+      {
+        "title": "Fungi Academy · How to build a still-air box",
+        "url": "https://fungiacademy.com/the-complete-still-air-box-guide/"
+      },
+      {
+        "title": "North Spore · How to use a still-air box",
+        "url": "https://northspore.com/blogs/the-black-trumpet/how-to-use-a-nocbox-still-air-box"
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-3",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/alcohol",
+    "title": "70% isopropyl alcohol: what it does and doesn’t do",
+    "topics": [
+      "contamination"
+    ],
+    "sources": [
+      "S84"
+    ],
+    "status": "Supported",
+    "note": "CDC evidence covers concentration, spores and flammability. Its use inside a still-air box is practical inference.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-4",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/tools",
+    "title": "Do I need a scalpel?",
+    "topics": [
+      "contamination",
+      "agar"
+    ],
+    "sources": [
+      "S01",
+      "S85"
+    ],
+    "status": "Practical choice",
+    "note": "Disposable sterile scalpels avoid flame use. Foil-wrapped steel tools were cleared of soil microbes after 15–30 minutes in the 2018 study; spore-level tool sterility was not tested.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-5",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/pot",
+    "title": "Sterilize agar, water and tools in the Instant Pot Pro",
+    "topics": [
+      "pressure",
+      "agar"
+    ],
+    "sources": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "status": "Partly supported",
+    "note": "150 minutes inactivated spore indicators in two other Instant Pot models. The Pro and mushroom media remain untested, so the guide keeps a control from every run.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-6",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/agar",
+    "title": "Make malt extract agar plates",
+    "topics": [
+      "agar"
+    ],
+    "sources": [
+      "S24",
+      "S02"
+    ],
+    "status": "Guidance",
+    "note": "Recipe strength matches common 2% malt, 2% agar media. Pouring and storage follow North Spore’s lesson.",
+    "guideSources": [],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-7",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/vials",
+    "title": "Which vials to buy for water storage",
+    "topics": [
+      "bank"
+    ],
+    "sources": [
+      "S72",
+      "S83"
+    ],
+    "status": "Product record",
+    "note": "Vial specifications come from vendor listings checked December 1, 2026. The low-cost listing gives no autoclave rating, so the guide asks for a test vial.",
+    "guideSources": [
+      {
+        "title": "Boekel Scientific · 2.0 mL external-thread cryovials",
+        "url": "https://www.boekelsci.com/2-0-ml-external-thread-cryovials-120043.html"
+      },
+      {
+        "title": "NEST Scientific · Sterile, autoclavable 2.0 mL cryovials",
+        "url": "https://www.nestscientificusa.com/2-0-ml-cryogenic-vial-self-standing-external-thread-sterile-50-pk-500-cs.html"
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "starter-lab-8",
+    "group": "Beginner lab setup",
+    "route": "starter-lab/week",
+    "title": "Your first lab week",
+    "topics": [
+      "agar",
+      "pressure"
+    ],
+    "sources": [
+      "S01",
+      "S24"
+    ],
+    "status": "Practical choice",
+    "note": "A schedule built from the steps above. Record actual cycle, cooling and incubation times.",
+    "guideSources": [],
+    "terms": []
   }
 ]

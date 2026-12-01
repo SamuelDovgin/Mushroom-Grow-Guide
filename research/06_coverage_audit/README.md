@@ -2,7 +2,7 @@
 
 Card titles and routes come from Mushroom Grow Guide. Each row identifies evidence that applies, the scope of the existing sources, or a study that could test the claim. Product records include the guide’s own listings. A linked study may support only one part of a card.
 
-**268 mapped entries** across learning, lab, culture bank, species, blue oyster, personal setup, shopping and planning. Shopping and supplier entries are inventory checks. Editorial rankings and calculators include explicit evidence limits.
+**284 mapped entries** across learning, lab, culture bank, beginner methods, beginner lab setup, species, blue oyster, personal setup, shopping and planning. Shopping and supplier entries are inventory checks. Editorial rankings and calculators include explicit evidence limits.
 
 ## Evidence labels
 
@@ -21,6 +21,8 @@ Card titles and routes come from Mushroom Grow Guide. Each row identifies eviden
 - [Blue oyster guide](#blue-oyster-guide)
 - [My setup](#my-setup)
 - [Culture bank](#culture-bank)
+- [Beginner grow methods](#beginner-grow-methods)
+- [Beginner lab setup](#beginner-lab-setup)
 - [Species profiles](#species-profiles)
 - [Species guide](#species-guide)
 - [Suppliers](#suppliers)
@@ -186,6 +188,32 @@ Card titles and routes come from Mushroom Grow Guide. Each row identifies eviden
 | [A label is missing or unreadable](../../index.html#culture-bank/problems) | Scope and limits | Loss of chain of identity is a records problem. A barcode cannot necessarily recover a retail strain identity. [S25](../source_docs/README.md#s25) |
 | [The freezer thawed or the power went out](../../index.html#culture-bank/problems) | Scope and limits | Log maximum temperature and thaw duration, then test regrowth and fruiting from matched backups. [S13](../source_docs/README.md#s13) · [S14](../source_docs/README.md#s14) |
 | [Every stored copy failed](../../index.html#culture-bank/problems) | Scope and limits | A clone or spawn sample may preserve the vegetative line. A new spore culture can produce a different strain. [S09](../source_docs/README.md#s09) · [S11](../source_docs/README.md#s11) · [S25](../source_docs/README.md#s25) |
+
+## Beginner grow methods
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Blue oyster on plain hardwood pellets, in a bag, fruited inside a ventilated tote](../../index.html#grow-methods) | Practical choice | Each element has direct or indirect support; the package is untested. A matched trial of pellet bags, straw bags and tubs by first-time growers would test it. [S65](../source_docs/README.md#s65) · [S39](../source_docs/README.md#s39) · [S67](../source_docs/README.md#s67) · [S68](../source_docs/README.md#s68) |
+| [Every beginner method compared](../../index.html#grow-methods/compare) | Open question | No study compares kits, buckets, bags and tubs for novice success. Rows summarize method documents and separate trials. [S21](../source_docs/README.md#s21) · [S16](../source_docs/README.md#s16) · [S57](../source_docs/README.md#s57) · [S22](../source_docs/README.md#s22) · [S56](../source_docs/README.md#s56) · [S39](../source_docs/README.md#s39) |
+| [The one-box tub, examined](../../index.html#grow-methods/one-box) | Partly supported | CO₂, light and humidity effects on oysters are documented. Tub fruiting of oysters has not been trialed; pioppino in a tub appears only in a creator video. [S68](../source_docs/README.md#s68) · [S18](../source_docs/README.md#s18) · [S65](../source_docs/README.md#s65) · [S45](../source_docs/README.md#s45) |
+| [Which mushroom fits each method](../../index.html#grow-methods/species) | Editorial ranking | Ratings combine species biology and method documents. Temperature notes use the review’s compiled ranges. [S65](../source_docs/README.md#s65) · [S40](../source_docs/README.md#s40) · [S20](../source_docs/README.md#s20) · [S26](../source_docs/README.md#s26) · [S39](../source_docs/README.md#s39) |
+| [Pellets, straw, soy hulls or coir?](../../index.html#grow-methods/substrate) | Partly supported | Each row rests on a separate trial; none compares all substrates under one protocol. The boiling-water pellet step and the 50:50 Master’s Mix are untested. [S39](../source_docs/README.md#s39) · [S57](../source_docs/README.md#s57) · [S67](../source_docs/README.md#s67) · [S22](../source_docs/README.md#s22) · [S45](../source_docs/README.md#s45) · [S69](../source_docs/README.md#s69) · [S17](../source_docs/README.md#s17) |
+| [Pick blue oyster](../../index.html#grow-methods/variety) | Editorial ranking | Temperature fit and availability. No comparative trial of retail blue oyster strains was found. [S65](../source_docs/README.md#s65) · [S70](../source_docs/README.md#s70) · [S71](../source_docs/README.md#s71) · [S40](../source_docs/README.md#s40) · [S20](../source_docs/README.md#s20) |
+| [Your first grow from one syringe](../../index.html#grow-methods/plan) | Guidance | Steps follow cited ranges for spawn rate, humidity and incubation temperature. Timing is an estimate to record and revise. [S65](../source_docs/README.md#s65) · [S66](../source_docs/README.md#s66) · [PMC5658199](../source_docs/README.md#pmc5658199) · [S22](../source_docs/README.md#s22) · [S39](../source_docs/README.md#s39) |
+| [What the research shows, and what it doesn’t](../../index.html#grow-methods/evidence) | Scope and limits | Separates tested findings from gaps. The gaps are candidate studies in the beginner methods note. [S65](../source_docs/README.md#s65) · [S67](../source_docs/README.md#s67) · [S68](../source_docs/README.md#s68) |
+
+## Beginner lab setup
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Everything to buy for a beginner bench](../../index.html#starter-lab/buy) | Product record | Prices are shopping-list snapshots from November 30 and December 1, 2026. Recheck stock and price at checkout. |
+| [Build a still-air box (or buy one)](../../index.html#starter-lab/box) | Guidance | Hobby and vendor instructions. No study compares a DIY tote with a commercial still-air box for contamination. |
+| [70% isopropyl alcohol: what it does and doesn’t do](../../index.html#starter-lab/alcohol) | Supported | CDC evidence covers concentration, spores and flammability. Its use inside a still-air box is practical inference. [S84](../source_docs/README.md#s84) |
+| [Do I need a scalpel?](../../index.html#starter-lab/tools) | Practical choice | Disposable sterile scalpels avoid flame use. Foil-wrapped steel tools were cleared of soil microbes after 15–30 minutes in the 2018 study; spore-level tool sterility was not tested. [S01](../source_docs/README.md#s01) · [S85](../source_docs/README.md#s85) |
+| [Sterilize agar, water and tools in the Instant Pot Pro](../../index.html#starter-lab/pot) | Partly supported | 150 minutes inactivated spore indicators in two other Instant Pot models. The Pro and mushroom media remain untested, so the guide keeps a control from every run. [S01](../source_docs/README.md#s01) · [S02](../source_docs/README.md#s02) · [S03](../source_docs/README.md#s03) · [S04](../source_docs/README.md#s04) |
+| [Make malt extract agar plates](../../index.html#starter-lab/agar) | Guidance | Recipe strength matches common 2% malt, 2% agar media. Pouring and storage follow North Spore’s lesson. [S24](../source_docs/README.md#s24) · [S02](../source_docs/README.md#s02) |
+| [Which vials to buy for water storage](../../index.html#starter-lab/vials) | Product record | Vial specifications come from vendor listings checked December 1, 2026. The low-cost listing gives no autoclave rating, so the guide asks for a test vial. [S72](../source_docs/README.md#s72) · [S83](../source_docs/README.md#s83) |
+| [Your first lab week](../../index.html#starter-lab/week) | Practical choice | A schedule built from the steps above. Record actual cycle, cooling and incubation times. [S01](../source_docs/README.md#s01) · [S24](../source_docs/README.md#s24) |
 
 ## Species profiles
 

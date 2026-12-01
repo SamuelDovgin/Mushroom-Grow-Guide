@@ -494,8 +494,8 @@
     "url": "https://smallfarms.cornell.edu/2025/04/the-science-of-diy-mushroom-substrates/",
     "review": "Appraised source",
     "kind": "Extension guidance",
-    "finding": "Research-informed extension context for selecting substrate, supplementation and treatment.",
-    "limits": "The card's recipes and seller prices require their own validation and accounting."
+    "finding": "Cornell’s farm trial soaked straw overnight in hydrated lime at pH 10–11, drained and neutralized it, then mixed 0.5 lb dry soy hulls and 0.5 lb spawn into each 10 lb of damp straw for four strains of blue and golden oyster. Bags with soy hulls produced about twice the yield and fruited 4–10 days sooner than unamended bags. Incubation ran two weeks at 65–75°F and fruiting at about 85% humidity with regular fresh air.",
+    "limits": "An extension article without replication statistics or contamination rates, for one lime protocol on straw. The author leaves open whether soy hulls behave the same in sawdust."
   },
   {
     "id": "S23",
@@ -1265,6 +1265,468 @@
     }
   },
   {
+    "id": "S65",
+    "year": 2019,
+    "topics": [
+      "fruiting",
+      "substrate",
+      "species",
+      "contamination"
+    ],
+    "title": "Factors affecting mushroom Pleurotus spp",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486501/",
+    "review": "Appraised source",
+    "kind": "Review",
+    "finding": "A review of cultivation factors for Pleurotus. Its Table 1 compiles best fruiting at 20–25 °C for P. ostreatus (harvest 5–25 °C) and P. pulmonarius (harvest 13–20 °C), 24–30 °C for P. djamor and 21–29 °C for P. citrinopileatus. It reports 85–97% humidity during fruiting, a light requirement for caps (coral-like stems in darkness), reduced CO₂ during fruiting, and studies where higher spawn rates shortened colonization and raised yield across 5–10%.",
+    "limits": "A secondary compilation across strains, substrates and conditions, drawing partly on grower manuals. The temperature table gives planning ranges, not a tested optimum for a retail blue oyster strain.",
+    "doi": "10.1016/j.sjbs.2016.12.005",
+    "pmid": "31048986",
+    "pmcid": "PMC6486501",
+    "journal": "Saudi journal of biological sciences",
+    "authors": [
+      "Marcelo Barba Bellettini",
+      "Fernanda Assumpção Fiorda",
+      "Helayne Aparecida Maieves",
+      "Gerson Lopes Teixeira",
+      "Suelen Ávila",
+      "Polyanna Silveira Hornung",
+      "Agenor Maccari Júnior",
+      "Rosemary Hoffmann Ribani"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "id": "S66",
+    "year": 2002,
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "title": "Influence of spawn rate and commercial delayed release nutrient levels on Pleurotus cornucopiae (oyster mushroom) yield, size, and time to production",
+    "url": "https://doi.org/10.1007/s00253-001-0915-2",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Pleurotus cornucopiae 608 on pasteurized cottonseed hulls and chopped wheat straw: maximum yield came at 3.75–5% spawn (wet weight) with 6% delayed-release supplement (Campbell’s S-41).",
+    "limits": "One species and a commercial substrate. Spawn was a wet-weight percentage, and the supplement was a delayed-release product designed for pasteurized substrate; it does not test soy hulls or hardwood pellets.",
+    "doi": "10.1007/s00253-001-0915-2",
+    "pmid": "11954801",
+    "journal": "Applied microbiology and biotechnology",
+    "authors": [
+      "D J Royse"
+    ]
+  },
+  {
+    "id": "S67",
+    "year": 2013,
+    "topics": [
+      "substrate",
+      "contamination"
+    ],
+    "title": "Heat treatment of wheat straw by immersion in hot water decreases mushroom yield in Pleurotus ostreatus",
+    "url": "https://doi.org/10.1016/j.riam.2012.11.004",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Wheat straw for P. ostreatus was prepared by hot-water immersion, steam sterilization, carbendazim or no treatment. Immersion gave the lowest biological efficiency (75.83%) and the fungicide arm the highest (106.93%); immersion reduced yield by at least 20% versus the other treatments. Sugars, N, P, K and Ca were found in the drained water, which the authors linked to the loss.",
+    "limits": "One strain and straw source. The untreated and fungicide arms are not home recommendations, and contamination risk differs by treatment. It does not test lime or pellets hydrated without draining.",
+    "doi": "10.1016/j.riam.2012.11.004",
+    "pmid": "23266315",
+    "journal": "Revista iberoamericana de micologia",
+    "authors": [
+      "Santiago Jaramillo Mejía",
+      "Edgardo Albertó"
+    ]
+  },
+  {
+    "id": "S68",
+    "year": 2023,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Cauliflower-shaped Pleurotus ostreatus cultivated in an atmosphere with high environmental carbon dioxide concentration",
+    "url": "https://doi.org/10.1080/00275514.2022.2149013",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "P. ostreatus grown at environmental CO₂ of 1% or more developed incomplete caps and stems, or no caps, and took a cauliflower shape, with changes in antioxidant enzymes, respiration and ATP synthesis.",
+    "limits": "A controlled-atmosphere study that frames the shape as a new product. It shows the direction of the CO₂ effect without setting a home fanning schedule or a threshold for normal caps.",
+    "doi": "10.1080/00275514.2022.2149013",
+    "pmid": "36651878",
+    "journal": "Mycologia",
+    "authors": [
+      "Yongjie Zhang",
+      "Yongqiang Dong",
+      "Peng Wang",
+      "Peilin Zhu",
+      "Yuanhui Li",
+      "Yu Lai",
+      "Jia Liu",
+      "Qinghong Liu"
+    ]
+  },
+  {
+    "id": "S69",
+    "year": 2022,
+    "topics": [
+      "substrate",
+      "species"
+    ],
+    "title": "The Edible Gray Oyster Fungi Pleurotus ostreatus (Jacq. ex Fr.) P. Kumm a Potent Waste Consumer, a Biofriendly Species with Antioxidant Activity Depending on the Growth Substrate",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8956126/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Grey oyster fruited on pine sawdust, coconut coir (fiber plus shell sawdust) and waste paper, each supplemented with 10% wheat bran and 2% gypsum and pasteurized. Paper gave the highest first-flush biological efficiency and yield, almost double pine sawdust; coir-grown mushrooms had the highest antioxidant measures and taste score.",
+    "limits": "First flush only, with yields reported in figures. The coir was supplemented and pasteurized, so it does not support coir plus grain spawn with no other food.",
+    "doi": "10.3390/jof8030274",
+    "pmid": "35330276",
+    "pmcid": "PMC8956126",
+    "journal": "Journal of fungi (Basel, Switzerland)",
+    "authors": [
+      "Raluca A Mihai",
+      "Erly J Melo Heras",
+      "Larisa I Florescu",
+      "Rodica D Catana"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S69.xml.gz",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8956126",
+      "format": "xml.gz",
+      "bytes": 31913,
+      "sha256": "43fc30c40a1593472590f2ed8e889e7b72dc4e37b842d1a0ac3386b22bbaa091"
+    }
+  },
+  {
+    "id": "S70",
+    "year": 1997,
+    "topics": [
+      "species",
+      "genetics"
+    ],
+    "title": "Studies on genus Pleurotus. VIII. Interaction between mycelial growth and yield",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15538821/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Nineteen Pleurotus strains (P. djamor, P. ostreatus and P. pulmonarius parents and fast-growing crosses) on barley straw ranged from 16.8% to 75.6% biological efficiency. With one exception, faster-growing crosses did not out-produce their parents.",
+    "limits": "A Spanish-language pilot-plant study weighted toward P. djamor crosses, appraised from the abstract. It shows spread between strains on one substrate, not the performance of named retail lines.",
+    "pmid": "15538821",
+    "journal": "Revista iberoamericana de micologia",
+    "authors": [
+      "D Salmones",
+      "R Gaitán-Hernández",
+      "R Pérez",
+      "G Guzmán"
+    ]
+  },
+  {
+    "id": "S71",
+    "year": 2011,
+    "topics": [
+      "species",
+      "substrate"
+    ],
+    "title": "Search for new naturally occurring strains of Pleurotus to improve yields: Pleurotus albidus as a novel proposed species for mushroom production",
+    "url": "https://doi.org/10.1016/j.riam.2010.12.001",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Fourteen wild Pleurotus strains from Argentina were grown on supplemented willow sawdust and supplemented and plain wheat straw. Growth rate, incubation time and yield were unrelated; strains differed significantly in form; a P. albidus strain reached 171.3% biological efficiency on straw, 82% above the commercial strain.",
+    "limits": "Wild isolates, not retail strains; P. albidus is uncommon in trade. Appraised from the abstract.",
+    "doi": "10.1016/j.riam.2010.12.001",
+    "pmid": "21241817",
+    "journal": "Revista iberoamericana de micologia",
+    "authors": [
+      "Bernardo E Lechner",
+      "Edgardo Albertó"
+    ]
+  },
+  {
+    "id": "S72",
+    "year": 1994,
+    "topics": [
+      "bank"
+    ],
+    "title": "Preserving cultures of wood-decaying Basidiomycotina using sterile distilled water in cryovials",
+    "url": "https://doi.org/10.1080/00275514.1994.12026408",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Described storing wood-decay basidiomycetes as agar plugs in sterile distilled water in cryovials, introduced at the USDA Center for Forest Mycology Research in 1985; 151 species were held for up to seven years.",
+    "limits": "Survival percentages and storage temperature were not confirmed from the full text in this pass.",
+    "doi": "10.1080/00275514.1994.12026408",
+    "journal": "Mycologia",
+    "authors": [
+      "Harold H. Burdsall",
+      "Elizabeth B. Dorworth"
+    ]
+  },
+  {
+    "id": "S73",
+    "year": 1999,
+    "topics": [
+      "bank"
+    ],
+    "title": "Preservation of tropical wood-inhabiting basidiomycetes",
+    "url": "https://doi.org/10.2307/3761546",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Tropical wood-inhabiting basidiomycetes stored in sterile water survived poorly at 4 °C (57% after 2.5 months) and well at 15 °C (92% after 10 months).",
+    "limits": "Tropical isolates. It supports warmer water storage for cold-sensitive cultures; it is not a pink-oyster-specific protocol.",
+    "doi": "10.2307/3761546",
+    "journal": "Mycologia",
+    "authors": [
+      "Suki C. Croan",
+      "Harold H. Burdsall",
+      "Rita M. Rentmeester"
+    ]
+  },
+  {
+    "id": "S74",
+    "year": 2014,
+    "topics": [
+      "bank",
+      "genetics"
+    ],
+    "title": "Preservation of live cultures of basidiomycetes – Recent methods",
+    "url": "https://doi.org/10.1016/j.funbio.2013.12.002",
+    "review": "Appraised source",
+    "kind": "Review",
+    "finding": "Reviews preservation of live basidiomycete cultures. Serial subculture is laborious, contamination-prone and does not prevent genetic and physiological change; freeze-drying is unsuitable for most basidiomycetes; water storage and cryopreservation are compared.",
+    "limits": "Culture-collection practice; household freezers and kitchen equipment are outside its scope. Appraised from the abstract.",
+    "doi": "10.1016/j.funbio.2013.12.002",
+    "journal": "Fungal Biology",
+    "authors": [
+      "Ladislav Homolka"
+    ]
+  },
+  {
+    "id": "S75",
+    "year": 2006,
+    "topics": [
+      "bank"
+    ],
+    "title": "Basidiomycete cryopreservation on perlite: Evaluation of a new method",
+    "url": "https://doi.org/10.1016/j.cryobiol.2006.02.003",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "With the perlite protocol in liquid nitrogen, all 442 basidiomycete strains survived three years, against 57.6% of 250 strains under the older agar-plug protocol.",
+    "limits": "Liquid nitrogen with controlled freezing; not a home method.",
+    "doi": "10.1016/j.cryobiol.2006.02.003",
+    "journal": "Cryobiology",
+    "authors": [
+      "Ladislav Homolka",
+      "Ludmila Lisá",
+      "František Nerud"
+    ]
+  },
+  {
+    "id": "S76",
+    "year": 2010,
+    "topics": [
+      "bank",
+      "genetics"
+    ],
+    "title": "Effect of long-term preservation of basidiomycetes on perlite in liquid nitrogen on their growth, morphological, enzymatic and genetic characteristics",
+    "url": "https://doi.org/10.1016/j.funbio.2010.08.009",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Thirty strains kept ten years on perlite in liquid nitrogen showed no morphological change, and sequencing of eight strains found no genetic change.",
+    "limits": "A small genetic sample and liquid nitrogen only.",
+    "doi": "10.1016/j.funbio.2010.08.009",
+    "journal": "Fungal Biology",
+    "authors": [
+      "Ladislav Homolka",
+      "Ludmila Lisá",
+      "Ivana Eichlerová",
+      "Vendula Valášková",
+      "Petr Baldrian"
+    ]
+  },
+  {
+    "id": "S77",
+    "year": 2014,
+    "topics": [
+      "bank"
+    ],
+    "title": "Preservation of basidiomycete strains on perlite using different protocols",
+    "url": "https://doi.org/10.1016/j.myc.2014.01.006",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Pre-freezing cultures to −80 °C at about 1 °C per minute before storage worked, while plunging them directly into liquid nitrogen or −80 °C without pre-freezing was unsuitable.",
+    "limits": "Laboratory freezers; a household freezer was not tested.",
+    "doi": "10.1016/j.myc.2014.01.006",
+    "journal": "Mycoscience",
+    "authors": [
+      "Ivana Eichlerová",
+      "Ladislav Homolka"
+    ]
+  },
+  {
+    "id": "S78",
+    "year": 2020,
+    "topics": [
+      "bank"
+    ],
+    "title": "Five-year cryopreservation at −80 °C of edible and medicinal basidiomycetes by wheat grain technique",
+    "url": "https://doi.org/10.1016/j.mimet.2020.106030",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "P. ostreatus, P. eryngii and Lentinula edodes stored on hard wheat grain at −80 °C were recovered after two to five years.",
+    "limits": "A −80 °C laboratory freezer; household −18 °C storage is a separate question. Appraised from the abstract.",
+    "doi": "10.1016/j.mimet.2020.106030",
+    "journal": "Journal of Microbiological Methods",
+    "authors": [
+      "Lienine Luiz Zaghi Junior",
+      "Miria Benetati Delgado Bertéli",
+      "Janyeli Dorini Silva de Freitas",
+      "Olavo Bilac Quaresma de Oliveira Filho",
+      "Ana Daniela Lopes",
+      "Suelen Pereira Ruiz",
+      "Juliana Silveira do Valle",
+      "Giani Andrea Linde",
+      "Nelson Barros Colauto"
+    ]
+  },
+  {
+    "id": "S79",
+    "year": 2004,
+    "topics": [
+      "bank",
+      "genetics"
+    ],
+    "title": "Mushroom cryopreservation and its effect on survival, yield and genetic stability",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15031742/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Stock cultures of ten mushroom species kept as wheat-grain spawn with 15% glycerol in liquid nitrogen recovered unchanged from 6 to 42 months in 9 of 11 stocks, with a 10% decline in two. Yield after 30 months matched pre-storage yield, with no DNA fingerprint change.",
+    "limits": "Liquid nitrogen; appraised from the abstract.",
+    "pmid": "15031742",
+    "journal": "Cryo letters",
+    "authors": [
+      "S K Singh",
+      "R C Upadhyay",
+      "Shwet Kamal",
+      "Mugdha Tiwari"
+    ]
+  },
+  {
+    "id": "S80",
+    "year": null,
+    "topics": [
+      "bank"
+    ],
+    "title": "ICH Q5D: Derivation and characterisation of cell substrates used for production of biotechnological/biological products",
+    "url": "https://www.ema.europa.eu/en/scientific-guidelines/ich-q5d-derivation-characterisation-cell-substrates-used-production-biotechnological-biological-products",
+    "review": "Appraised source",
+    "kind": "Agency guidance",
+    "finding": "ICH Q5D guidance on deriving and characterizing cell substrates for biological products, including master and working cell banks and testing of banked material.",
+    "limits": "Biopharmaceutical cell lines, not fungi. Cited only for the two-tier master/working bank concept.",
+    "authors": []
+  },
+  {
+    "id": "S81",
+    "year": 2022,
+    "topics": [
+      "bank"
+    ],
+    "title": "A Review of the Establishment of the Seed Lot System in the Production of Biological Products and Its Importance",
+    "url": "https://doi.org/10.22092/ari.2022.358890.2327",
+    "review": "Appraised source",
+    "kind": "Review",
+    "finding": "Describes establishing a seed lot system for production organisms: master and working seed lots, passage limits, storage, coding and labeling, and identity and purity testing.",
+    "limits": "Vaccine and microbial production context. Appraised from the abstract.",
+    "doi": "10.22092/ARI.2022.358890.2327",
+    "pmid": "37274891",
+    "pmcid": "PMC10237537",
+    "journal": "Archives of Razi Institute",
+    "authors": [
+      "S Soleimani"
+    ]
+  },
+  {
+    "id": "S82",
+    "year": 2014,
+    "topics": [
+      "bank"
+    ],
+    "title": "Conservation of the mycelia of the medicinal mushroom Humphreya coffeata (Berk.) Stey. in sterile distilled water",
+    "url": "https://doi.org/10.1016/j.mex.2014.04.002",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Mycelium-colonized filter-paper discs stored in sterile water at 4 °C kept a medicinal polypore viable for at least 18 months.",
+    "limits": "One medicinal species; a variant of water storage rather than an oyster test.",
+    "doi": "10.1016/j.mex.2014.04.002",
+    "journal": "MethodsX",
+    "authors": [
+      "Monserrat García-García",
+      "Leticia Rocha-Zavaleta",
+      "Norma A. Valdez-Cruz",
+      "Mauricio A. Trujillo-Roldán"
+    ]
+  },
+  {
+    "id": "S83",
+    "year": null,
+    "topics": [
+      "bank",
+      "contamination"
+    ],
+    "title": "Bacteriostatic Water for Injection label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87d6e9dc-fe3b-4593-ac9a-d7493d1959c7",
+    "review": "Appraised source",
+    "kind": "Manufacturer specification",
+    "finding": "The DailyMed label for Bacteriostatic Water for Injection lists benzyl alcohol, 9 mg/mL, as a preservative.",
+    "limits": "A drug label. The guide’s advice to avoid it for culture storage is an inference from the preservative, not a tested result.",
+    "authors": []
+  },
+  {
+    "id": "S84",
+    "year": null,
+    "topics": [
+      "contamination"
+    ],
+    "title": "CDC Chemical Disinfectants: Alcohol",
+    "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html",
+    "review": "Appraised source",
+    "kind": "Agency guidance",
+    "finding": "Alcohols are rapidly bactericidal, fungicidal and virucidal but do not destroy bacterial spores. The optimum concentration is 60–90% in water, and absolute alcohol is less bactericidal than alcohol-water mixtures. Alcohols are flammable and evaporate quickly.",
+    "limits": "Healthcare disinfection guidance. Its application to still-air box technique is practical inference.",
+    "authors": []
+  },
+  {
+    "id": "S85",
+    "year": null,
+    "topics": [
+      "contamination"
+    ],
+    "title": "FDA Best Way to Get Rid of Used Needles and Other Sharps",
+    "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps",
+    "review": "Appraised source",
+    "kind": "Agency guidance",
+    "finding": "Place used needles and other sharps in a sharps disposal container immediately, and dispose of it under community guidelines when about three-quarters full, such as drop-off sites, household hazardous waste collection or mail-back programs.",
+    "limits": "General consumer guidance; local rules vary.",
+    "authors": []
+  },
+  {
+    "id": "S86",
+    "year": 2020,
+    "topics": [
+      "species",
+      "substrate"
+    ],
+    "title": "Effects of Substrates on the Production of Fruiting Bodies and the Bioactive Components by Different Cordyceps militaris Strains (Ascomycetes)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32463998/",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Six Cordyceps militaris strains on rice, wheat and tussah pupae differed significantly: strain CM3 reached 62.26% and 54.48% biological efficiency on rice and wheat, and strain CM9 performed best on pupae.",
+    "limits": "An ascomycete grown in bottles; it supports strain and substrate matching for cordyceps, not oyster methods. Appraised from the abstract.",
+    "doi": "10.1615/IntJMedMushrooms.2019033257",
+    "pmid": "32463998",
+    "journal": "International journal of medicinal mushrooms",
+    "authors": [
+      "Shu-Xia Tao",
+      "Dan Xue",
+      "Zi-Hui Lu",
+      "Hai-Long Huang"
+    ]
+  },
+  {
     "id": "PMC12111476",
     "title": "The Domestication and Cultivation of Pholiota adiposa and Its High-Temperature Adaptability: Enhancing the Utilization of Agricultural Residues and Grain Nutrition in Northeast China",
     "year": 2025,
@@ -1369,5 +1831,61 @@
     },
     "finding": "Four named shiitake strains were compared with peach wood substitutions. Yield and arsenic accumulation varied by strain and treatment.",
     "limits": "Measured strain by wood interaction makes unknown orchard waste a poor universal recommendation. Wood source and tested strain are part of the result."
+  },
+  {
+    "id": "PMC3209878",
+    "title": "Storage and Preservation of Temperate Mushroom Cultures, Agaricus Bisporus and Pleurotus Florida",
+    "year": 2011,
+    "doi": "10.1007/s12088-011-0152-z",
+    "pmid": "22654171",
+    "authors": [
+      "Loveleen Kaur",
+      "S. Dhanda",
+      "H. S. Sodhi",
+      "S. Kapoor",
+      "P. K. Khanna"
+    ],
+    "journal": "Indian Journal of Microbiology",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3209878/",
+    "topics": [
+      "bank",
+      "food"
+    ],
+    "license": null,
+    "review": "Appraised source",
+    "finding": "Pleurotus florida discs in 10% glycerol after five months were 87.5% viable in liquid nitrogen, 75% at −20 °C and 50% at room temperature; Agaricus bisporus storage was also compared.",
+    "limits": "Five months and small samples; the −20 °C arm was a laboratory freezer. It cannot rate frost-free household freezers."
+  },
+  {
+    "id": "PMC5658199",
+    "title": "High temperature enhances the ability of Trichoderma asperellum to infect Pleurotus ostreatus mycelia",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0187055",
+    "pmid": "29073211",
+    "authors": [
+      "Zhiheng Qiu",
+      "Xiangli Wu",
+      "Jinxia Zhang",
+      "Chenyang Huang"
+    ],
+    "journal": "PLoS ONE",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5658199/",
+    "topics": [
+      "contamination",
+      "fruiting"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "review": "Appraised source",
+    "local": {
+      "path": "source_docs/PMC5658199.xml.gz",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5658199",
+      "format": "xml.gz",
+      "bytes": 20718,
+      "sha256": "3148b79b9dcc4f3a9b68a8adce37d3472b6ae57d4e5306efa840e7cdfd41f796"
+    },
+    "finding": "Heat-treated P. ostreatus mycelium was more easily infected and covered by Trichoderma asperellum, and conidia from mycelium grown at 36 °C germinated better than at 28 °C.",
+    "limits": "Plate and dual-culture experiments at 36 °C. It supports avoiding heat stress during colonization, not a specific temperature limit for bags."
   }
 ]

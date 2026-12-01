@@ -31,7 +31,7 @@ export function oysterGuide() {
     <h2>Start with blue oyster and hardwood pellets</h2>
     <p>One syringe of an identified culinary strain can supply many grows. Run two liquid culture jars for routine production, and bank the syringe early in sterile water vials and slants so you never have to buy it again.</p>
     <p>Use untreated hardwood pellets for the first block and save your fresh microgreen coir for a comparison. Your 6-quart Instant Pot Pro can be useful for small media trials. Purchased sterile grain and culture media simplify the first grow.</p>
-    <p class="chips"><a class="chip" href="#setup/current">My current setup</a><a class="chip" href="#setup/target">My target grow setup</a><a class="chip" href="#culture-bank">Culture bank</a></p>
+    <p class="chips"><a class="chip" href="#grow-methods">Compare grow methods</a><a class="chip" href="#setup/current">My current setup</a><a class="chip" href="#setup/target">My target grow setup</a><a class="chip" href="#culture-bank">Culture bank</a></p>
   </section>
   ${docLayout(toc('oyster-guide', 'Blue oyster guide topics', sections), `
 
