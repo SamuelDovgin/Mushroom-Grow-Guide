@@ -2,7 +2,7 @@
 
 Card titles and routes come from Mushroom Grow Guide. Each row identifies evidence that applies, the scope of the existing sources, or a study that could test the claim. Product records include the guide’s own listings. A linked study may support only one part of a card.
 
-**298 mapped entries** across learning, lab, culture bank, beginner methods, beginner lab setup, the one-syringe walkthrough, species, blue oyster, personal setup, shopping and planning. Shopping and supplier entries are inventory checks. Editorial rankings and calculators include explicit evidence limits.
+**356 mapped entries** across learning, lab, culture bank, beginner methods, beginner lab setup, the one-syringe walkthrough, species, blue oyster, personal setup, shopping and planning. Shopping and supplier entries are inventory checks. Editorial rankings and calculators include explicit evidence limits. On 1 December 2026 the guide was rebuilt around one plan: 58 entries were added for the new pages, and 133 earlier entries were marked as moved or retired in the card data. No entry was removed; old links redirect on the site.
 
 ## Evidence labels
 
@@ -29,6 +29,17 @@ Card titles and routes come from Mushroom Grow Guide. Each row identifies eviden
 - [Suppliers](#suppliers)
 - [Shopping cards](#shopping-cards)
 - [Tools and planning](#tools-and-planning)
+- [The plan (added 1 December 2026)](#the-plan-added-1-december-2026)
+- [Fix a problem (added 1 December 2026)](#fix-a-problem-added-1-december-2026)
+- [Bench cards (added 1 December 2026)](#bench-cards-added-1-december-2026)
+- [Trials (added 1 December 2026)](#trials-added-1-december-2026)
+- [Records and run sheet (added 1 December 2026)](#records-and-run-sheet-added-1-december-2026)
+- [Calculators (added 1 December 2026)](#calculators-added-1-december-2026)
+- [Beginner lab setup (added 1 December 2026)](#beginner-lab-setup-added-1-december-2026)
+- [After the harvest (added 1 December 2026)](#after-the-harvest-added-1-december-2026)
+- [Reference pages (added 1 December 2026)](#reference-pages-added-1-december-2026)
+- [Learning cards (rebuilt) (added 1 December 2026)](#learning-cards-rebuilt-added-1-december-2026)
+- [Moved and retired entries](#moved-and-retired-entries)
 
 ## Learning cards
 
@@ -392,5 +403,130 @@ Card titles and routes come from Mushroom Grow Guide. Each row identifies eviden
 | [Grow journal](../../index.html#grows) | Practical choice | Confirm harvest mass and stage tracking. Longitudinal records can test claims about first harvest and unit cost. [S23](../source_docs/README.md#s23) |
 | [Growing method finder](../../index.html#finder) | Practical choice | The route depends on user inputs. Compare suggested methods using real cost, labor, available space and success. [S21](../source_docs/README.md#s21) · [S23](../source_docs/README.md#s23) · [S26](../source_docs/README.md#s26) |
 | [Your full process, start to finish](../../index.html#process) | Scope and limits | Thirteen stages from purchase to harvest, each linked to its steps. Stage labels summarize the linked cards: water-vial banking is Supported; the Instant Pot cycle, broth, revival, bucket and fruiting stages are Partly supported; the still-air box, agar, vials, syringe plating and grain spawn rest on guidance. The largest untested pieces are the Pro itself, the boiling-water pellet step, plug-to-broth revival and the pellet-bucket route as a whole. [S01](../source_docs/README.md#s01) · [S02](../source_docs/README.md#s02) · [S12](../source_docs/README.md#s12) · [S21](../source_docs/README.md#s21) · [S24](../source_docs/README.md#s24) · [S31](../source_docs/README.md#s31) · [S39](../source_docs/README.md#s39) · [S65](../source_docs/README.md#s65) · [S66](../source_docs/README.md#s66) · [S68](../source_docs/README.md#s68) · [S72](../source_docs/README.md#s72) · [S84](../source_docs/README.md#s84) · [S87](../source_docs/README.md#s87) · [S89](../source_docs/README.md#s89) · [S90](../source_docs/README.md#s90) · [S91](../source_docs/README.md#s91) · [PMC5658199](../source_docs/README.md#pmc5658199) |
+
+## The plan (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Eight rules before you start](../../index.html#plan/rules) | Guidance | Each rule carries its reason and source. The degeneration and storage rules rest on studies; spore, burn and suspect-container rules are precautions. [S01](../source_docs/README.md#s01) · [S04](../source_docs/README.md#s04) · [S09](../source_docs/README.md#s09) · [S10](../source_docs/README.md#s10) · [S12](../source_docs/README.md#s12) · [S24](../source_docs/README.md#s24) · [S30](../source_docs/README.md#s30) · [S84](../source_docs/README.md#s84) · [S96](../source_docs/README.md#s96) · [S98](../source_docs/README.md#s98) |
+| [Place the first order](../../index.html#plan/order) | Product record | Prices come from the shopping list, each with the date it was checked. Limits: Prices and stock change; check them again at checkout. |
+| [Set up the bench](../../index.html#plan/bench) | Partly supported | Two studies found 150 minutes killed heat-resistant spore indicators in an Instant Pot DUO80 (2018) and an Ultra 60 (2025). The box follows Fungi Academy and North Spore; what 70% alcohol does comes from the CDC. Limits: Nobody has tested the Pro, mushroom media or your jars, so every run carries its own control. No study compares a homemade box with a bought one. Home trial: Validate your Instant Pot Pro. [S01](../source_docs/README.md#s01) · [S02](../source_docs/README.md#s02) · [S84](../source_docs/README.md#s84) · [S87](../source_docs/README.md#s87) |
+| [Syringe day](../../index.html#plan/syringe) | Guidance | Plating a culture before copying it is standard practice in North Spore’s lab guide. A plate shows contamination that broth hides. Limits: Your first homemade plates are untested, so the syringe goes on bought ones. [S24](../source_docs/README.md#s24) |
+| [Clean-up transfer](../../index.html#plan/cleanup) | Guidance | Moving the growing edge away from a contaminant is standard plate technique in North Spore’s lab guide. Limits: A clean-looking plate is a visual check; it cannot confirm identity. [S24](../source_docs/README.md#s24) |
+| [Fill the vault](../../index.html#plan/bank) | Supported | Cultures stored as agar plugs in sterile water at 5 °C: 57 of 69 revived after 20 years, and all three oyster isolates checked at 30 years were alive. Limits: Those were lab collections at a steady 5 °C with three oyster isolates, and nobody tested fruiting afterward. [S12](../source_docs/README.md#s12) · [S31](../source_docs/README.md#s31) · [S72](../source_docs/README.md#s72) |
+| [Prove the vault](../../index.html#plan/prove) | Partly supported | The storage studies revive plugs on agar, the way these steps do. Limits: Regrowth shows the culture is alive at that moment. Only a harvest shows it still fruits. [S12](../source_docs/README.md#s12) |
+| [Jar A and Jar B](../../index.html#plan/working) | Partly supported | In 2018, 15 minutes sterilized 1.5 L of nutrient broth, so the 150-minute cycle leaves a wide margin. The recipe and storage windows follow North Spore. Limits: Filtered-lid jars in the Pro are untested, and no study compares broth recipes. Home trial: Liquid culture age. [S01](../source_docs/README.md#s01) · [S24](../source_docs/README.md#s24) |
+| [Restart Jar A from the vault](../../index.html#plan/restart) | Partly supported | Repeated transfers lowered yield across flushes in a tested oyster line, and degeneration is documented in Pleurotus. The storage studies revive plugs on agar. Limits: Dropping a plug straight into broth is an untested shortcut. Home trial: A vault check with a harvest. [S09](../source_docs/README.md#s09) · [S10](../source_docs/README.md#s10) |
+| [Grain bags](../../index.html#plan/grain) | Guidance | Bought sterile grain avoids sterilizing dense grain in the Pro. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range. Limits: Colonization time varies with strain and temperature. [PMC5658199](../source_docs/README.md#pmc5658199) |
+| [Heat-treat the pellets](../../index.html#plan/food) | Partly supported | Plain oak pellets fruited blue oyster in a 20-bag farm trial. Wageningen compared pasteurization and sterilization methods for oyster substrate; Field & Forest’s own boiling-water recipe adds supplements. Limits: The boiling-water step itself has not been tested in a controlled study. Home trial: Hardwood with 25% coir. [S15](../source_docs/README.md#s15) · [S39](../source_docs/README.md#s39) · [S60](../source_docs/README.md#s60) · [S95](../source_docs/README.md#s95) |
+| [Pack the bucket](../../index.html#plan/bucket) | Partly supported | Perforated buckets matched plastic bags for yield with less contamination, 9% against 13%, and UW–Madison Extension documents the bucket method. More spawn shortens the time molds have. Limits: Pellets in a bucket have not been tested as a whole route. Your log is the test. Home trial: Bucket one as the baseline. [S21](../source_docs/README.md#s21) · [S39](../source_docs/README.md#s39) · [S66](../source_docs/README.md#s66) · [S90](../source_docs/README.md#s90) |
+| [Fruit and pick](../../index.html#plan/harvest) | Partly supported | Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented. Oysters grown at 1% CO₂ or more formed deformed clusters. Limits: No trial has tested this pellet-bucket route as a whole. Your harvest log is the test. Home trial: Light. [S65](../source_docs/README.md#s65) · [S68](../source_docs/README.md#s68) · [S96](../source_docs/README.md#s96) |
+| [Keep it rolling](../../index.html#plan/next) | Practical choice | A schedule built from the steps above. Limits: Your own dates set the real rhythm. Home trial: Spent-bucket reuse. |
+| [The year and beyond](../../index.html#plan/year) | Partly supported | Water-vial storage is supported for decades in lab collections. Slants last about 6–12 months by vendor windows. Limits: Home fridges swing more than lab ones; the yearly check covers that. Home trial: A vault check with a harvest. [S31](../source_docs/README.md#s31) |
+
+## Fix a problem (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Fix: Plates](../../index.html#fix/plate) | Scope and limits | Each row is labeled Study, Guidance or Grower practice with its own sources. Rows without a source are grower practice and say so. [S01](../source_docs/README.md#s01) · [S02](../source_docs/README.md#s02) · [S10](../source_docs/README.md#s10) · [S24](../source_docs/README.md#s24) · [S30](../source_docs/README.md#s30) |
+| [Fix: Jar A and Jar B](../../index.html#fix/jars) | Scope and limits | Each row is labeled Study, Guidance or Grower practice with its own sources. Rows without a source are grower practice and say so. [S24](../source_docs/README.md#s24) · [S30](../source_docs/README.md#s30) |
+| [Fix: Vials and slants](../../index.html#fix/vault) | Scope and limits | Each row is labeled Study, Guidance or Grower practice with its own sources. Rows without a source are grower practice and say so. [S10](../source_docs/README.md#s10) · [S12](../source_docs/README.md#s12) · [S31](../source_docs/README.md#s31) · [S81](../source_docs/README.md#s81) · [S98](../source_docs/README.md#s98) |
+| [Fix: Grain bag](../../index.html#fix/grain) | Scope and limits | Each row is labeled Study, Guidance or Grower practice with its own sources. Rows without a source are grower practice and say so. [PMC13462021](../source_docs/README.md#pmc13462021) · [PMC5658199](../source_docs/README.md#pmc5658199) · [S24](../source_docs/README.md#s24) · [S30](../source_docs/README.md#s30) |
+| [Fix: Bucket, colonizing](../../index.html#fix/colonizing) | Scope and limits | Each row is labeled Study, Guidance or Grower practice with its own sources. Rows without a source are grower practice and say so. [PMC13462021](../source_docs/README.md#pmc13462021) · [PMC5658199](../source_docs/README.md#pmc5658199) · [S21](../source_docs/README.md#s21) |
+| [Fix: Bucket, fruiting](../../index.html#fix/fruiting) | Scope and limits | Each row is labeled Study, Guidance or Grower practice with its own sources. Rows without a source are grower practice and say so. [PMC13364761](../source_docs/README.md#pmc13364761) · [PMC13462021](../source_docs/README.md#pmc13462021) · [S09](../source_docs/README.md#s09) · [S18](../source_docs/README.md#s18) · [S21](../source_docs/README.md#s21) · [S65](../source_docs/README.md#s65) · [S68](../source_docs/README.md#s68) · [S92](../source_docs/README.md#s92) · [S94](../source_docs/README.md#s94) · [S96](../source_docs/README.md#s96) · [S98](../source_docs/README.md#s98) |
+
+## Bench cards (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Bench card: Pot run](../../index.html#cards/pot) | Practical choice | A one-page summary of plan steps; numbers print from route.js. Evidence sits with the plan steps it condenses. [S01](../source_docs/README.md#s01) · [S02](../source_docs/README.md#s02) · [S84](../source_docs/README.md#s84) · [S87](../source_docs/README.md#s87) |
+| [Bench card: Syringe day](../../index.html#cards/syringe) | Practical choice | A one-page summary of plan steps; numbers print from route.js. Evidence sits with the plan steps it condenses. [S24](../source_docs/README.md#s24) |
+| [Bench card: Clean-up transfer](../../index.html#cards/cleanup) | Practical choice | A one-page summary of plan steps; numbers print from route.js. Evidence sits with the plan steps it condenses. [S24](../source_docs/README.md#s24) |
+| [Bench card: Banking session](../../index.html#cards/bank) | Practical choice | A one-page summary of plan steps; numbers print from route.js. Evidence sits with the plan steps it condenses. [S12](../source_docs/README.md#s12) · [S31](../source_docs/README.md#s31) · [S72](../source_docs/README.md#s72) |
+| [Bench card: Grain bag](../../index.html#cards/grain) | Practical choice | A one-page summary of plan steps; numbers print from route.js. Evidence sits with the plan steps it condenses. [PMC5658199](../source_docs/README.md#pmc5658199) |
+| [Bench card: Pack the bucket](../../index.html#cards/pack) | Practical choice | A one-page summary of plan steps; numbers print from route.js. Evidence sits with the plan steps it condenses. [S21](../source_docs/README.md#s21) · [S39](../source_docs/README.md#s39) · [S66](../source_docs/README.md#s66) · [S90](../source_docs/README.md#s90) |
+
+## Trials (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Trial: Bucket one as the baseline](../../index.html#trials/baseline) | Open question | What does this route yield in your room? Changes: Nothing: this is the reference every later trial compares with. Control: None Measure: Dry pellet weight, water added, days from packing to pins and to the first pick, every flush weighed, losses. [S21](../source_docs/README.md#s21) · [S39](../source_docs/README.md#s39) |
+| [Trial: Validate your Instant Pot Pro](../../index.html#trials/pot) | Open question | Does the 150-minute cycle sterilize a full load in your own Pro? Changes: Sealed spore-test ampoules inside a jar of water in a full load, run through one normal cycle. Control: One ampoule from the same box, not heated. Measure: Indicator color after the incubation its maker specifies. Check the incubation needs before buying. [S01](../source_docs/README.md#s01) · [S02](../source_docs/README.md#s02) |
+| [Trial: A vault check with a harvest](../../index.html#trials/vault) | Open question | Does a revived vault vial still fruit as well as the working line? Changes: The culture: a bucket from a fresh vault vial. Control: A bucket started the same week from the current Jar B. Measure: Grams per kilogram of dry pellets, days to pins, cap shape. [S12](../source_docs/README.md#s12) · [S98](../source_docs/README.md#s98) |
+| [Trial: Liquid culture age](../../index.html#trials/lcage) | Open question | Does the age of Jar B when you draw from it change the grain bag or the harvest? Changes: Jar B’s age at injection, for example 2 weeks against 6 weeks. Control: The younger jar. Measure: Days to a fully white grain bag, then harvest per bucket. [S08](../source_docs/README.md#s08) |
+| [Trial: Light](../../index.html#trials/light) | Open question | Does a cheap LED on a timer change pins or caps? Changes: Light: a daylight LED on a 12-hour timer. Control: Window light only, same room and bag. Measure: Days to pins, cap color and shape, harvest per bucket. [PMC13301140](../source_docs/README.md#pmc13301140) · [S99](../source_docs/README.md#s99) |
+| [Trial: Hardwood with 25% coir](../../index.html#trials/coir) | Open question | Does replacing a quarter of the pellets with coir change the harvest? Changes: 25% of the dry pellet weight swapped for coir, in small bags side by side. Control: Plain pellets at the same dry weight, spawn rate and strain. Measure: Grams per kilogram of dry substrate and contamination. Run it after two good baseline buckets. [S45](../source_docs/README.md#s45) · [S69](../source_docs/README.md#s69) |
+| [Trial: Spent-bucket reuse](../../index.html#trials/spent) | Open question | Does mixing some spent substrate into fresh pellets help or hurt? Changes: 10–20% spent substrate from a finished bucket mixed into fresh pellets. Control: Plain pellets. Measure: Days to pins, harvest per bucket, green mold. [S101](../source_docs/README.md#s101) · [S102](../source_docs/README.md#s102) |
+
+## Records and run sheet (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Dated run sheet](../../index.html#today) | Practical choice | Offsets from route.js schedule; recorded dates move dependent tasks. Timings are planning assumptions to replace with logged dates. [S21](../source_docs/README.md#s21) · [S24](../source_docs/README.md#s24) |
+| [Backup file](../../index.html#records/backup) | Practical choice | Software behavior covered by tests/records.test.mjs. |
+| [Batches traced to their culture, harvest by transfer count](../../index.html#grows) | Practical choice | Plots grams per kg dry pellets against passage. Degeneration can lower fruiting before plate growth changes. [S09](../source_docs/README.md#s09) · [S98](../source_docs/README.md#s98) |
+| [Bank log and planner](../../index.html#bank-log) | Practical choice | Reminder dates are covered by tests/calc.test.mjs; storage windows come from culture-bank methods. [S12](../source_docs/README.md#s12) |
+
+## Calculators (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Size a bucket](../../index.html#calculators/bucket) | Practical choice | Arithmetic from the plan’s pellet, water and grain weights; the fill weight is an estimate to measure. [S21](../source_docs/README.md#s21) · [S66](../source_docs/README.md#s66) |
+| [Space out the buckets](../../index.html#calculators/stagger) | Practical choice | Uses the plan’s grain, pinning and picking windows; your own dates replace them. [S21](../source_docs/README.md#s21) |
+| [What your harvests cost](../../index.html#calculators/cost) | Practical choice | Cost per pound and biological efficiency from logged batches. [S70](../source_docs/README.md#s70) |
+
+## Beginner lab setup (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Where agar is needed](../../index.html#starter-lab/agar-plan) | Guidance | Counts follow the route’s steps; every published revival goes through a plate. The agar-free archive on grain needs −80 °C. |
+| [Jar lids by contents](../../index.html#starter-lab/lids) | Guidance | Manufacturer and community guidance on filtered and injection-port lids. [S24](../source_docs/README.md#s24) |
+
+## After the harvest (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [When and how to pick](../../index.html#after-harvest/pick) | Guidance | Cap-edge timing follows extension and supplier guidance. [S16](../source_docs/README.md#s16) · [S21](../source_docs/README.md#s21) · [S96](../source_docs/README.md#s96) |
+| [Storing oysters](../../index.html#after-harvest/store) | Partly supported | A retail storage study tracked quality decline over 7–12 days; home storage containers were not tested. [S19](../source_docs/README.md#s19) |
+| [Drying oysters](../../index.html#after-harvest/dry) | Partly supported | Drying studies measured nutrients and drying curves, not home dehydrator settings. [PMC5608979](../source_docs/README.md) |
+| [Light and vitamin D2](../../index.html#after-harvest/vitamin) | Partly supported | UV reliably raises vitamin D2 (S106); a 2026 trial found UV mushrooms did not stop the winter fall in total vitamin D (S107). [S106](../source_docs/README.md#s106) · [S107](../source_docs/README.md#s107) |
+| [A spent bucket](../../index.html#after-harvest/spent) | Partly supported | Spent substrate supported other Pleurotus crops in two studies (S101, S102); reuse in this bucket is a home trial. [S101](../source_docs/README.md#s101) · [S102](../source_docs/README.md#s102) · [S21](../source_docs/README.md#s21) |
+
+## Reference pages (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Ready-to-fruit kits](../../index.html#kits) | Product record | Seller listings with checked dates; kits are off the route. [S54](../source_docs/README.md#s54) |
+| [Second-culture chooser](../../index.html#mushroom-tiers/guide) | Editorial ranking | Bucket fit, seasonal room fit and fridge banking derived from seller ranges and species biology. [S96](../source_docs/README.md#s96) |
+| [Shopping list on the route](../../index.html#purchase) | Product record | Every price carries the date it was checked; prices older than 90 days are flagged and fail the site check. |
+| [Sources and evidence index](../../index.html#resources) | Practical choice | Every guide source grouped by route stage and kind, linked to its archive record where one exists. |
+| [Decision log](../../index.html#decision-log) | Practical choice | Each route decision with its date, reason and pages touched; values live in route.js. |
+| [Home: where you are and what is next](../../index.html#home) | Practical choice | Built from the run sheet and records. |
+
+## Learning cards (rebuilt) (added 1 December 2026)
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Why start from a liquid culture instead of spores?](../../index.html#learn/cultures) | Guidance | A liquid culture is living mycelium of one strain; spores are a genetic mix. |
+| [Does the strain really matter?](../../index.html#learn/cultures) | Guidance | Yes. Strains of the same oyster can differ several-fold in yield. [S70](../source_docs/README.md#s70) · [S92](../source_docs/README.md#s92) |
+| [Why do cultures wear out?](../../index.html#learn/cultures) | Guidance | Every transfer adds age, and some lines lose vigor after many of them. [PMC11766388](../source_docs/README.md) · [S09](../source_docs/README.md#s09) · [S10](../source_docs/README.md#s10) · [S98](../source_docs/README.md#s98) |
+| [What is a passage number?](../../index.html#learn/cultures) | Guidance | A count of transfers from the original culture, starting with the syringe at P0. [S81](../source_docs/README.md#s81) |
+
+## Moved and retired entries
+
+Each earlier entry now carries `guideStatus` (current, moved or retired), and moved entries carry `nowAt` with the page that holds the claim today. Learning cards also carry `nowId`. The rows above are unchanged, and their links redirect.
+
+| Group | Moved | Retired | Now on |
+| --- | --- | --- | --- |
+| Learning cards | 21 | 20 | learn |
+| Cultivation Lab | 34 | 0 | culture-bank, grow-methods, purchase, starter-lab |
+| Blue oyster guide | 8 | 0 | calculators, grow-methods, trials |
+| My setup | 22 | 0 | plan, starter-lab |
+| Culture bank | 5 | 0 | bank-log, plan |
+| Species guide | 6 | 0 | mushroom-tiers |
+| Suppliers | 4 | 0 | kits |
+| Tools and planning | 3 | 1 | after-harvest, plan, today |
+| Beginner grow methods | 1 | 0 | plan |
+| One syringe, step by step | 8 | 0 | plan |
 
 See the [full card data](../card-evidence.json) for source links supplied by the guide and the research topics assigned to each entry.
