@@ -3,7 +3,11 @@ import { sources } from './content.js';
 
 // Shared building blocks for the long guide pages (Lab, Culture bank, oyster guide, My setup).
 
+// Keys cited but not defined; the check script fails if any appear.
+export const missingSources = new Set();
+
 export function sourcesLine(...keys) {
+  for (const key of keys) if (!Object.hasOwn(sources, key)) missingSources.add(key);
   const known = keys.filter(key => Object.hasOwn(sources, key));
   return known.length ? '<p class="lab-sources">Sources · ' + known.map(link).join(' · ') + '</p>' : '';
 }

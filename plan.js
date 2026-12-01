@@ -1,0 +1,319 @@
+// The plan: the whole route on one clock, counted from the day the syringe arrives.
+// Each step carries its numbers (from route.js), what done looks like, what to do if it isn't,
+// the rules that apply, and an evidence label with its limits.
+import { R, rules, schedule } from './route.js';
+import { icons, plateToVault, ladder, year, heat, bucket, gantt } from './plan-art.js';
+import { orderList, orderTotal, money, price, catalog } from './cart.js';
+import { sourcesLine } from './ui.js';
+import { link } from './tools.js';
+import { testedCounts, templateById } from './trials.js';
+import { fixRows } from './fix.js';
+
+// Which Fix stage each step's problems live in.
+const fixStageOf = { bench: 'plate', syringe: 'plate', cleanup: 'plate', bank: 'vault', prove: 'vault', working: 'jars', restart: 'vault', grain: 'grain', food: 'colonizing', bucket: 'colonizing', harvest: 'fruiting', next: 'fruiting', year: 'vault' };
+
+// Day of each run-sheet task, counting the arrival as day 1.
+const day = {};
+for (const task of schedule) day[task.id] = task.after ? day[task.after] + task.days : 1;
+
+const pelletBagLb = 40; // the catalog's hardwood item is a 40 lb bag
+const pelletCost = () => money(price('hardwood') * R.bucket.pelletsLb / pelletBagLb);
+
+const labels = {
+  supported: ['Supported', 'Studies test this step’s method and key numbers directly.'],
+  partly: ['Partly supported', 'Studies cover part of the step; a setting or step is still untested.'],
+  guidance: ['Guidance', 'Supplier, extension or experienced-grower instructions, not a controlled test.'],
+  product: ['Product record', 'Prices and specifications from listings.'],
+  practical: ['Practical choice', 'A planning or record-keeping tool built from the steps.']
+};
+const pill = key => `<span class="ev ev-${key}">${labels[key][0]}</span>`;
+const ruleById = Object.fromEntries(rules.map(rule => [rule[0], rule]));
+
+const terms = [
+  ['syringe', 'Liquid culture syringe', `Living mycelium in sugary broth. This is how you buy the strain: ${R.strain.name} from ${R.strain.seller}.`],
+  ['plate', 'Agar plate', 'A dish of jelly food. The culture grows out as a white circle; mold or bacteria show up as a different color or texture, so a plate is how you check it’s clean.'],
+  ['vial', 'The vault', `${R.bank.vials} screw-cap tubes of sterile distilled water, each holding a few tiny squares of agar with mycelium on them. In the fridge they nearly stop growing and keep for years.`],
+  ['slant', 'Backup slants', 'Small tubes of agar set at an angle with the culture growing on them. A second kind of backup that lasts about 6–12 months in the fridge.'],
+  ['jar', 'Jar A and Jar B', 'Mycelium growing in malt broth, in jars with a needle port. Jar A, the parent jar, only starts Jar B. Jar B, the working jar, feeds the grain bags.'],
+  ['grain', 'Grain spawn', 'Sterile grain the mycelium has grown all the way through: the starter you mix into the bulk food.'],
+  ['bucket', 'Substrate', 'The bulk food the mushrooms fruit from: plain hardwood fuel pellets, packed into a bucket with holes.'],
+  ['pot', 'Sterilize or pasteurize', 'Sterilizing kills everything and needs the pressure cooker. Pasteurizing only knocks the competition down, which is enough for fast-growing oysters.']
+];
+
+const pasteurizeOptions = [
+  ['Pellets + boiling water', 'The plan', `Boiling water over plain pellets, ${R.bucket.waterLb} lb to ${R.bucket.pelletsLb} lb, covered overnight.`, 'Nothing to drain, no thermometer, easy to weigh.', 'Not yet tested in a controlled study.', ['ffOysterDiy']],
+  ['Straw in a hot-water bath', 'UF/IFAS', 'Soak chopped straw, drain, hold at 165 °F for 1–2 hours, drain again.', 'The classic, documented home method.', 'Needs a big pot and a thermometer. Hot-water soaking cut yield by at least 20% in one study.', ['strawhtml', 'hotWaterStraw']],
+  ['Straw in a lime soak', 'Cornell, SARE', 'Soak straw overnight in hydrated-lime water at pH 10–11, then drain.', 'No heat, and the best yield of four straw treatments on one farm.', 'Lime is caustic: gloves, eye protection, pH strips.', ['limeStraw', 'substrate']],
+  ['Wood chips, hot soak', 'UW–Madison', 'Hot tap water plus 2 gallons of boiling water over 5–6 lb of chips, 12–24 hours, then drained.', 'The extension’s own bucket recipe.', 'More to soak and drain than pellets.', ['bucket']]
+];
+
+// The steps. when: the day label on the one clock.
+const steps = [
+  { id: 'order', icon: 'syringe', when: 'Before day 1', title: 'Place the first order',
+    what: 'One order covers the bench, the vault, the broth jars and the first bucket.',
+    todo: () => [
+      `Order everything on the list in one go: ${money(orderTotal(['now']).cents)} for ${orderTotal(['now']).count} products before shipping and tax. Agar powder and empty dishes (${money(orderTotal(['later']).cents)}) wait until you pour your own plates.`,
+      `On syringe day the ${R.strain.syringeMl} mL syringe is split: a drop on each of ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, and about ${R.syringeDay.keepMl} mL kept cold until the vault is proven.`,
+      `A syringe is rated for about ${R.strain.syringeFridgeMonths} months in the fridge. If the vault proof fails after that, re-bank from a clean syringe plate kept in the fridge, or buy a new syringe (${money(price(R.strain.catalogId))}).`,
+      `After the first round, each bucket costs a grain bag (${money(price('sterile-grain'))}) plus about ${pelletCost()} of pellets.`],
+    extra: () => `<details class="plan-order"><summary>The whole first order, ${money(orderTotal(['now']).cents)}</summary>${orderList({ id: 'plan-order-list' })}</details>`,
+    done: 'Everything on the list is in the house, and the syringe is in the fridge.', ifNot: ['#purchase', 'Shopping list'],
+    ev: ['product', 'Prices come from the shopping list, each with the date it was checked.', 'Prices and stock change; check them again at checkout.', ['harborBlue']] },
+  { id: 'bench', icon: 'box', when: `Days 1–${day.controls}`, title: 'Set up the bench',
+    what: 'A still-air box is a clear tote with two arm holes: still air means fewer floating spores land on your plates. The Instant Pot is the sterilizer.',
+    todo: () => [
+      'Day 1: build the box from the clear tote, wash it, and wipe it inside with 70% isopropyl alcohol.',
+      `Day 2: one pot run. Put ${R.pot.waterMl} mL of water in the pot, then two pint jars of agar, the Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with filtered or loose lids. ${R.pot.setting} for ${R.pot.minutes} minutes, Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}.`,
+      `Pour the agar into plates inside the box. Then leave everything closed: plates and broth ${R.pot.controlDays} days, vials ${R.pot.vialControlDays}. Anything that grows or clouds goes in the bin and the run is repeated.`,
+      'The bought plates are for syringe day. Your own plates are for later transfers once a batch stays clean.'],
+    done: 'Plates bare, broth clear and vials clear after the wait.', ifNot: ['#fix/plate', 'Growth on a blank plate'],
+    ev: ['partly', `Two studies found ${R.pot.minutes} minutes killed heat-resistant spore indicators in an Instant Pot DUO80 (2018) and an Ultra 60 (2025). The box follows Fungi Academy and North Spore; what 70% alcohol does comes from the CDC.`, 'Nobody has tested the Pro, mushroom media or your jars, so every run carries its own control. No study compares a homemade box with a bought one.', ['ipstudy', 'ipagar', 'nchfpVent', 'sabBuild', 'sabUse', 'cdcAlcohol']],
+    rules: ['pot', 'burns'], card: 'pot', trial: 'pot', more: ['#starter-lab', 'Bench and methods'] },
+  { id: 'syringe', icon: 'syringe', when: `Day ${day.syringe}`, title: 'Syringe day',
+    what: 'Agar shows whether the syringe is clean before you copy it twenty times.',
+    todo: () => [
+      `In the box, put a drop from the syringe on each of ${R.syringeDay.plates} bought plates.`,
+      `Inject ${R.syringeDay.jarAMl} mL into Jar A.`,
+      `Wipe the grain bag’s port with alcohol and inject ${R.syringeDay.grainMl} mL. The first bucket starts today.`,
+      `Label everything with the strain, P1 and the date. The syringe, with about ${R.syringeDay.keepMl} mL left, goes back in the fridge.`],
+    done: 'White growth spreading from each drop within about a week, with nothing else on the plate.', ifNot: ['#fix/plate', 'Growth that isn’t white'],
+    ev: ['guidance', 'Plating a culture before copying it is standard practice in North Spore’s lab guide. A plate shows contamination that broth hides.', 'Your first homemade plates are untested, so the syringe goes on bought ones.', ['labskills']],
+    rules: ['plate', 'suspect'], card: 'syringe' },
+  { id: 'cleanup', icon: 'wedge', when: `About day ${day.cleanup}`, title: 'Clean-up transfer',
+    what: 'Not every plate comes out perfect. You want even, white growth with nothing else on it.',
+    todo: () => [
+      'Choose the best plate.',
+      `With a sterile scalpel, cut a small wedge from its outer edge, where growth is newest, and move one to each of ${R.bank.cleanupPlates} fresh plates.`,
+      'Label them P2. This clean copy is the one you bank.',
+      'Keep the best syringe plate wrapped in the fridge until the vault is proven.'],
+    done: 'Even white growth on the new plates within a week.', ifNot: ['#fix/plate', 'Something else on the plate'],
+    ev: ['guidance', 'Moving the growing edge away from a contaminant is standard plate technique in North Spore’s lab guide.', 'A clean-looking plate is a visual check; it cannot confirm identity.', ['labskills']],
+    rules: ['plate'], card: 'cleanup' },
+  { id: 'bank', icon: 'vial', when: `About day ${day.bank}`, title: 'Fill the vault', figure: plateToVault,
+    what: 'The water vials are the long-term archive. The backup slants are a second kind of copy, so one failure cannot take the strain.',
+    todo: () => [
+      'When a clean-up plate is about two-thirds covered, cut everything in one sitting so every copy is identical.',
+      `Make ${R.bank.vials} vials, each with ${R.bank.vialFillMl} mL of sterile distilled water and ${R.bank.plugs} squares of ${R.bank.plugMm} mm from the growing edge, and ${R.bank.slants} backup slants from the same plate.`,
+      `Label every tube with strain, passage, container and date, for example ${R.bank.label}.`,
+      `Refrigerate them, with a few vials kept somewhere else. Hold ${R.bank.reserve} back for re-banking; the other ${R.bank.vials - R.bank.reserve} supply restarts.`,
+      'Log the vials and the slants as two entries in the bank log.'],
+    done: `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold and logged.`, ifNot: ['#fix/vault', 'Vials and slants'],
+    ev: ['supported', 'Cultures stored as agar plugs in sterile water at 5 °C: 57 of 69 revived after 20 years, and all three oyster isolates checked at 30 years were alive.', 'Those were lab collections at a steady 5 °C with three oyster isolates, and nobody tested fruiting afterward.', ['richter2008', 'richter2016', 'burdsall', 'kishWater']],
+    rules: ['early', 'vault'], card: 'bank', trial: 'vault', more: ['#culture-bank', 'How a culture bank works'] },
+  { id: 'prove', icon: 'plate', when: `About day ${day.prove}`, title: 'Prove the vault',
+    what: 'A backup you have never tested is not a backup yet.',
+    todo: () => [
+      'Put one vial plug and one slant scraping on two fresh plates.',
+      `Give them up to ${R.bank.reviveWeeks} weeks; plugs from storage can be slow to start.`,
+      'When both grow normally, log “Check passed” in the bank log. The syringe and its plates can go.',
+      'If one fails, test a second vial. If both fail, re-bank from the syringe plate in the fridge.'],
+    done: 'Both plates growing normally and the check logged.', ifNot: ['#fix/vault', 'A vial that won’t revive'],
+    ev: ['partly', 'The storage studies revive plugs on agar, the way these steps do.', 'Regrowth shows the culture is alive at that moment. Only a harvest shows it still fruits.', ['kishWater', 'richter2008']],
+    rules: ['harvest'], trial: 'vault' },
+  { id: 'working', icon: 'jar', when: `Day ${day.syringe}, then every ${R.working.jarBMonths} months`, title: 'Jar A and Jar B',
+    what: 'Liquid culture moves the strain into grain with a needle. Jar A only ever starts Jar B; Jar B feeds the grain bags.',
+    todo: () => [
+      `Jar A (${R.broth.jarA.waterMl} mL of broth) starts on syringe day. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
+      `About day ${day.jarb}, move a few mL of Jar A into Jar B (${R.broth.jarB.waterMl} mL) with a sterile syringe. Jar B is what you inject into grain.`,
+      `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`,
+      'Optional: before a new Jar B feeds a grain bag, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain bag itself is the test.',
+      'Never refill Jar A from Jar B.'],
+    done: 'Fluffy white clumps in clear broth.', ifNot: ['#fix/jars', 'Cloudy or sour broth'],
+    ev: ['partly', `In 2018, 15 minutes sterilized 1.5 L of nutrient broth, so the ${R.pot.minutes}-minute cycle leaves a wide margin. The recipe and storage windows follow North Spore.`, 'Filtered-lid jars in the Pro are untested, and no study compares broth recipes.', ['ipstudy', 'labskills', 'liquidKit']],
+    rules: ['vault', 'suspect'], trial: 'lcage', more: ['#starter-lab/broth', 'Broth recipe'] },
+  { id: 'restart', icon: 'vault', when: `Every ${R.working.jarAMonths} months`, title: 'Restart Jar A from the vault', figure: ladder,
+    what: 'Each copy of a copy is another chance for contamination, and oyster lines can lose vigor after many transfers. Restarting from the vault keeps every grow the same few steps from the syringe.',
+    todo: () => [
+      `Every ${R.working.jarAMonths} months, take one vault vial, lowest number first, and tap “Use one” in the bank log.`,
+      'Put a plug on a fresh plate (P3). When it grows clean, drop a wedge from its edge into a new Jar A (P4).',
+      'Retire the old Jar A once the new one has grown, and start the next Jar B from it.',
+      'Never put anything back into the vault.'],
+    done: 'A new Jar A growing from a clean plate, and one fewer vial in the bank log.', ifNot: ['#fix/vault', 'A vial that won’t revive'],
+    ev: ['partly', 'Repeated transfers lowered yield across flushes in a tested oyster line, and degeneration is documented in Pleurotus. The storage studies revive plugs on agar.', 'Dropping a plug straight into broth is an untested shortcut.', ['degeneration', 'degenerationReview', 'kishWater']],
+    rules: ['vault', 'harvest'], trial: 'vault' },
+  { id: 'grain', icon: 'grain', when: `Day ${day.syringe}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain bags',
+    what: 'The grain comes sterile in a bag with an injection port, so the Instant Pot never has to handle dense grain.',
+    todo: () => [
+      `Wipe the port with alcohol and inject ${R.syringeDay.grainMl} mL: the syringe the first time, Jar B after that.`,
+      `Keep it at ${R.grain.colonizeF} °F. Heat stress makes green mold more likely.`,
+      `When it is ${R.grain.massage}, massage the bag to spread it. It is ready when fully white, about ${R.grain.weeks} weeks after injecting.`,
+      'Add it in My grows as a new batch with its culture code and transfer count.'],
+    done: 'Fully white grain with no green.', ifNot: ['#fix/grain', 'A bag that stalls or turns green'],
+    ev: ['guidance', 'Bought sterile grain avoids sterilizing dense grain in the Pro. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.', 'Colonization time varies with strain and temperature.', ['greenMoldHeat']],
+    rules: ['suspect'], card: 'grain', trial: 'lcage' },
+  { id: 'food', icon: 'pot', when: 'The night before packing', title: 'Heat-treat the pellets', figure: heat, options: true,
+    what: 'This is pasteurizing, not sterilizing. It knocks back the molds already in the wood, and the oyster grows fast enough to take over before they recover.',
+    todo: () => [
+      `Stand the undrilled bucket on the floor and slowly pour about ${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water over about ${R.bucket.pelletsLb} lb of plain hardwood pellets.`,
+      'Wear oven mitts, keep children and pets away, and never carry a bucket of boiling water.',
+      'Cover it and leave it overnight. The pellets fall apart into damp sawdust and soak up all the water.',
+      `The ${R.bucket.pelletsLb} lb is an estimate of what fills the bucket. Write down what yours actually takes.`],
+    done: 'Cool, damp sawdust with no standing water.', ifNot: ['#fix/colonizing', 'Too wet or too dry'],
+    ev: ['partly', 'Plain oak pellets fruited blue oyster in a 20-bag farm trial. Wageningen compared pasteurization and sterilization methods for oyster substrate; Field & Forest’s own boiling-water recipe adds supplements.', 'The boiling-water step itself has not been tested in a controlled study.', ['pelletTrial', 'pasteurizationTrial', 'cornellMethods', 'ffOysterDiy']],
+    rules: ['burns'], trial: 'coir' },
+  { id: 'bucket', icon: 'bucket', when: `About day ${day.pack1}`, title: 'Pack the bucket', figure: bucket,
+    what: 'The bucket is the one box. Everything goes inside, and the mushrooms come out through small holes in the side.',
+    todo: () => [
+      `Drill it once: ${R.bucket.holeIn}-inch holes about ${R.bucket.holeSpacingIn} inches apart all around, ${R.bucket.holes} in all, starting about 3 inches from the top and bottom, plus ${R.bucket.drains} ${R.bucket.drainIn}-inch drain holes in the bottom. Wash the bucket and lid.`,
+      `With washed hands, layer double handfuls of the cooled sawdust with scatters of grain, pressing each layer down, until it is full. Use the whole grain bag, about ${R.bucket.spawnPercent}% of the hydrated weight.`,
+      'Finish with a thin plain layer so it fruits from the holes, not under the lid. Snap the lid on.',
+      `Stand it on a tray at ${R.bucket.colonizeF} °F, out of the sun and out of the bedroom, with a loose clear bag draped over it.`,
+      'Update the batch in My grows with the packing date and the dry pellet weight.'],
+    done: 'White growth showing in the holes within a week or two.', ifNot: ['#fix/colonizing', 'Green at a hole, or no growth'],
+    ev: ['partly', 'Perforated buckets matched plastic bags for yield with less contamination, 9% against 13%, and UW–Madison Extension documents the bucket method. More spawn shortens the time molds have.', 'Pellets in a bucket have not been tested as a whole route. Your log is the test.', ['bucket', 'bucketBags', 'pelletTrial', 'spawnRate']],
+    rules: ['spores'], card: 'pack', trial: 'baseline' },
+  { id: 'harvest', icon: 'mushrooms', when: `About day ${day.pins1} on`, title: 'Fruit and pick',
+    what: `Pins are the first tiny mushrooms. They show up in the holes about ${R.bucket.pinsWeeks} weeks after packing.`,
+    todo: () => [
+      `Once pins show, lift the bag and mist the outside of the bucket ${R.bucket.mist}, in indirect light. Aim for ${R.bucket.humidity} humidity.`,
+      'Long stems and small caps mean they want more air: open the bag more. Crispy, cracked edges mean they want more moisture.',
+      'Cut each cluster at the bucket wall as the cap edges start to flatten. Weigh it and log it.',
+      `Keep misting for more flushes over about ${R.bucket.pickWeeks} weeks, then compost the contents and reuse the bucket.`,
+      `Fruit it where your room is, ${R.fruitF.room} °F. North Spore says this strain fruits best cool, Field & Forest lists its blue oyster at ${R.fruitF.seller} °F, and a 2019 review puts the species’ optimum at ${R.fruitF.review} °F. The plan follows the room and your log records what happens.`],
+    done: 'Firm clusters with cupped caps, and every pick weighed.', ifNot: ['#fix/fruiting', 'Long stems, dry caps, green spots'],
+    ev: ['partly', 'Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented. Oysters grown at 1% CO₂ or more formed deformed clusters.', 'No trial has tested this pellet-bucket route as a whole. Your harvest log is the test.', ['pleurotusFactors', 'co2Shape', 'harborBlue', 'ffBlueGrain', 'sporeAllergy']],
+    rules: ['spores', 'harvest'], trial: 'light', more: ['#after-harvest', 'After the harvest'] },
+  { id: 'next', icon: 'grain', when: `About every ${R.timing.nextBucketWeeks} weeks`, title: 'Keep it rolling', figure: gantt,
+    what: 'Staggering buckets gives you mushrooms most weeks instead of all at once.',
+    todo: () => [
+      'Inject a new grain bag from Jar B about a week after packing each bucket, so the next bucket is ready as the last one winds down.',
+      'The stagger calculator dates each grain bag, packing day and Jar B refresh.',
+      'Log each bucket with its culture code and transfer count. A falling harvest line is the cue to restart from the vault.'],
+    done: 'One bucket fruiting while the next colonizes.', ifNot: ['#calculators/stagger', 'Stagger calculator'],
+    ev: ['practical', 'A schedule built from the steps above.', 'Your own dates set the real rhythm.', []],
+    rules: ['harvest'], card: 'grain', trial: 'spent' },
+  { id: 'year', icon: 'vault', when: `Each year, and every ${R.bank.renewYears} years`, title: 'The year and beyond', figure: year,
+    what: `The vault gives up about ${R.bank.vialsPerYear} vials a year: ${R.working.restartsPerYear} restarts and one spot check.`,
+    todo: () => [
+      `${R.working.restartsPerYear} times a year, restart Jar A from a vault vial.`,
+      `Once a year, open one extra vial to check it, and make ${R.bank.slants} fresh backup slants from a clean plate.`,
+      `Every ${R.bank.renewYears} years, re-bank: revive a vial, clean it up on a plate, and cut a new vault from that plate. Each re-bank adds two transfers.`,
+      'Once a year, fruit one bucket straight from a vault vial beside one from the working line: the vault trial.'],
+    done: 'The bank log shows checks passing and vials to spare.', ifNot: ['#fix/vault', 'Every copy failed'],
+    ev: ['partly', 'Water-vial storage is supported for decades in lab collections. Slants last about 6–12 months by vendor windows.', 'Home fridges swing more than lab ones; the yearly check covers that.', ['richter2016', 'agarstorage', 'mgkSlants']],
+    rules: ['vault', 'early'], trial: 'vault', more: ['#bank-log/planner', 'How long the bank lasts'] }
+];
+
+function evidence(step, tested) {
+  const [label, text, limits, keys] = step.ev;
+  const trial = step.trial ? templateById[step.trial] : null;
+  return `<details class="plan-ev"><summary>${pill(label)}${tested ? `<span class="ev ev-tested">Tested here: ${tested}</span>` : ''}<span>Evidence and limits</span></summary>
+    <dl class="stage-evidence"><div><dt>Evidence</dt><dd>${text}</dd></div><div><dt>Limits</dt><dd>${limits}${trial ? ` <a href="#trials/${step.trial}">The trial that would answer it: ${trial[1]}</a>` : ''}</dd></div></dl>
+    ${sourcesLine(...keys)}</details>`;
+}
+
+function fixList(stepId) {
+  const stage = fixStageOf[stepId];
+  if (!stage) return '';
+  const rows = fixRows.filter(([rowStage]) => rowStage === stage);
+  return `<details class="plan-fix"><summary>If something looks wrong: ${rows.length} signs and what to do</summary><ul>${rows.map(([rowStage, id, see]) => `<li><a href="#fix/${rowStage}-${id}">${see}</a></li>`).join('')}</ul></details>`;
+}
+
+function stepHtml(step, n, tested) {
+  const ruleChips = (step.rules ?? []).map(id => `<a class="rule-chip" href="#plan/rules">${ruleById[id][1]}</a>`).join('');
+  return `<li class="sg-step plan-step" id="plan-${step.id}">
+    <div class="sg-step-side"><span class="sg-num">${n}</span>${icons[step.icon]}</div>
+    <div class="sg-step-body">
+      <p class="sg-when">${step.when}</p>
+      <h3>${step.title}</h3>
+      <p class="sg-what">${step.what}</p>
+      <ul class="sg-todo">${step.todo().map(item => `<li>${item}</li>`).join('')}</ul>
+      ${ruleChips ? `<p class="plan-rules-inline" aria-label="Rules for this step">${ruleChips}</p>` : ''}
+      <dl class="plan-check"><div><dt>Done looks like</dt><dd>${step.done}</dd></div><div><dt>If not</dt><dd><a href="${step.ifNot[0]}">${step.ifNot[1]}</a></dd></div></dl>
+      ${fixList(step.id)}
+      ${step.extra ? step.extra() : ''}
+      ${step.figure ? `<div class="sg-figures">${step.figure}</div>` : ''}
+      ${step.options ? `<div class="sg-options-wrap" tabindex="0" role="region" aria-label="Ways to pasteurize the food"><table class="sg-options"><caption>Four ways to pasteurize the mushrooms’ food</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">How</th><th scope="col">Good</th><th scope="col">Watch out</th></tr></thead>
+        <tbody>${pasteurizeOptions.map(([name, by, how, good, watch, keys], i) => `<tr${i === 0 ? ' class="sg-pick"' : ''}><th scope="row">${name}<small>${by}</small></th><td data-label="How">${how}</td><td data-label="Good">${good}</td><td data-label="Watch out">${watch} ${keys.map(link).join(' · ')}</td></tr>`).join('')}</tbody>
+      </table></div>` : ''}
+      <p class="plan-links">${step.card ? `<a class="chip" href="#cards/${step.card}">Bench card</a>` : ''}${step.more ? `<a class="chip" href="${step.more[0]}">${step.more[1]}</a>` : ''}<a class="chip" href="#today">Run sheet</a></p>
+      ${evidence(step, tested[step.id])}
+    </div>
+  </li>`;
+}
+
+const parts = [
+  ['start', 'Before the syringe', 'Order once, then set up the bench in the first five days.', ['order', 'bench']],
+  ['bank-part', 'Build the vault', 'In the first month, while the culture is young: plate it, clean it up, bank it, prove it.', ['syringe', 'cleanup', 'bank', 'prove']],
+  ['line', 'Keep a working line', 'You never grow from the vault directly. Jar A and Jar B are refreshed from it.', ['working', 'restart']],
+  ['grow', 'Grow mushrooms', 'Jar B goes into grain, grain into a bucket of heat-treated wood, and the bucket fruits from its holes.', ['grain', 'food', 'bucket', 'harvest', 'next']],
+  ['long', 'For years', 'The vault, checked and renewed.', ['year']]
+];
+
+export function planPage(state = { trials: [] }) {
+  const tested = testedCounts(state);
+  const byId = Object.fromEntries(steps.map(step => [step.id, step]));
+  const total = orderTotal(['now']);
+  let n = 0;
+  const keys = [...new Set(steps.flatMap(step => step.ev[3]).concat(rules.flatMap(rule => rule[3])))];
+  return `<div class="sg plan">
+  <section class="sg-lead" aria-label="The plan in one paragraph">
+    <figure class="sg-photo"><img src="./assets/oyster.jpg" alt="A fan-shaped cluster of oyster mushrooms"><figcaption>Oyster mushrooms. ${link('photo')}</figcaption></figure>
+    <div class="sg-lead-copy">
+      <p class="sg-lede">You buy one ${money(price(R.strain.catalogId))} syringe of ${R.strain.name}, once. From it you make a fridge vault of ${R.bank.vials} identical copies, keep a working culture going from the vault, and grow buckets of mushrooms from the working culture. The goal is years of harvests without buying the strain again.</p>
+      <dl class="sg-facts">
+        <div><dt>First mushrooms</dt><dd>About ${R.timing.harvestFromArrival} after the syringe arrives</dd></div>
+        <div><dt>Vault vials used</dt><dd>About ${R.bank.vialsPerYear} a year</dd></div>
+        <div><dt>First order</dt><dd>${money(total.cents)}</dd></div>
+        <div><dt>Each later bucket</dt><dd>${money(price('sterile-grain') + price('hardwood') * R.bucket.pelletsLb / pelletBagLb)}</dd></div>
+      </dl>
+      <nav class="sg-jump" aria-label="Plan sections"><a href="#plan/rules">Rules</a><a href="#plan/picture">Big picture</a><a href="#plan/order">Order</a><a href="#plan/bench">Bench</a><a href="#plan/bank">Vault</a><a href="#plan/working">Working line</a><a href="#plan/grain">Grow</a><a href="#plan/year">Years</a></nav>
+    </div>
+  </section>
+
+  <section class="sg-section plan-rules" id="plan-rules">
+    <p class="sg-eyebrow">Before you start</p>
+    <h2>Eight rules</h2>
+    <p class="sg-intro">They carry most of the risk and most of the payoff. Each one repeats at the step where it applies.</p>
+    <ol class="rule-list">${rules.map(([id, rule, why]) => `<li id="plan-rule-${id}"><strong>${rule}</strong><span>${why}</span></li>`).join('')}</ol>
+    ${sourcesLine(...new Set(rules.flatMap(rule => rule[3])))}
+  </section>
+
+  <section class="sg-section" id="plan-picture">
+    <h2>The big picture</h2>
+    <p class="sg-intro">Three loops, from slowest to fastest. The vault is made once, the working line is refreshed from it every few months, and buckets go every few weeks.</p>
+    <div class="sg-flow">
+      ${[['1', 'Build the vault', 'once', [['syringe', 'Syringe', 'bought once'], ['plate', 'Plates', 'check it’s clean'], ['wedge', 'Clean plate', 'the copy you bank'], ['vault', 'Vault', `${R.bank.vials} vials + ${R.bank.slants} slants`]]],
+        ['2', 'Working line', `every ${R.working.jarBMonths}–4 months`, [['vial', 'Vault vial', 'one per restart'], ['plate', 'Plate', 'proves it’s clean'], ['jar', 'Jar A', 'parent jar'], ['jar', 'Jar B', 'working jar']]],
+        ['3', 'Grow', `about every ${R.timing.nextBucketWeeks} weeks`, [['grain', 'Grain bag', `${R.grain.weeks} weeks`], ['bucket', 'Bucket', `${R.bucket.colonizeWeeks} weeks`], ['mushrooms', 'Mushrooms', `about ${R.bucket.pickWeeks} weeks of picking`]]]]
+        .map(([num, name, cadence, nodes]) => `<div class="sg-band"><p class="sg-band-title"><span>${num}</span>${name}<em>${cadence}</em></p><ol class="sg-chain">${nodes.map(([ic, label, note]) => `<li>${icons[ic]}<strong>${label}</strong><small>${note}</small></li>`).join('')}</ol></div>`).join('<p class="sg-link-note">feeds</p>')}
+    </div>
+  </section>
+
+  <section class="sg-section" id="plan-terms">
+    <h2>What each thing is</h2>
+    <ul class="sg-terms">${terms.map(([ic, name, text]) => `<li>${icons[ic]}<div><strong>${name}</strong><p>${text}</p></div></li>`).join('')}</ul>
+  </section>
+
+  <section class="sg-section" id="plan-evidence">
+    <h2>How to read the evidence labels</h2>
+    <p class="sg-intro">Every step says how much research stands behind it. Open “Evidence and limits” on any step for the studies, what they did not test, and the home trial that would.</p>
+    <dl class="ev-legend">${Object.keys(labels).map(key => `<div><dt>${pill(key)}</dt><dd>${labels[key][1]}</dd></div>`).join('')}<div><dt><span class="ev ev-tested">Tested here</span></dt><dd>Your own finished trials on that step, from the Trials page.</dd></div></dl>
+  </section>
+
+  ${parts.map(([id, title, intro, ids]) => `<section class="sg-section" id="plan-${id}">
+    <h2>${title}</h2>
+    <p class="sg-intro">${intro}</p>
+    <ol class="sg-steps">${ids.map(stepId => stepHtml(byId[stepId], ++n, tested)).join('')}</ol>
+  </section>`).join('')}
+
+  <section class="sg-section" id="plan-records">
+    <h2>Record and back up</h2>
+    <p class="sg-intro">Your records are the only direct evidence this route will ever have.</p>
+    <ul class="sg-todo"><li>Log every grain bag and bucket in <a href="#grows">My grows</a> with its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: tap “Use one” for every vial you open.</li><li>Save a <a href="#records/backup">backup file</a> at least once a month. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
+  </section>
+
+  <section class="sg-section sg-sources" id="plan-sources">
+    <h2>Where the numbers come from</h2>
+    <details class="plan-sources-list"><summary>All ${keys.length} sources behind this page</summary><p>${keys.map(link).join(' · ')}</p></details>
+    <p class="help">Every number on this page is printed from one file, so it matches the run sheet, the bench cards and the bench pages. The reasons behind each value are in the <a href="#decision-log">decision log</a>.</p>
+  </section>
+</div>`;
+}
+
+export const planSteps = steps.map(step => [step.id, step.title]);
+export const knownCatalog = id => catalog.has(id);
+
+// Step data for the research coverage file: [id, title, evidence label, evidence, limits, source keys, trial].
+export const planStepData = steps.map(step => [step.id, step.title, labels[step.ev[0]][0], step.ev[1], step.ev[2], step.ev[3], step.trial ?? '']);

@@ -1,0 +1,167 @@
+// Pure calculations: run-sheet dates, bucket sizing, stagger planning and harvest economics.
+// No DOM access; tests/ cover every function here.
+import { R, schedule, loops } from './route.js';
+
+export const gramsPerPound = 453.59237;
+
+const toDate = iso => new Date(iso + 'T12:00:00');
+const iso = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-');
+
+export function addDays(day, days) {
+  const date = toDate(day);
+  date.setDate(date.getDate() + days);
+  return iso(date);
+}
+
+export const daysBetween = (from, to) => Math.round((toDate(to) - toDate(from)) / 864e5);
+
+export function addMonths(day, months) {
+  const date = toDate(day);
+  const dayOfMonth = date.getDate();
+  date.setMonth(date.getMonth() + months);
+  if (date.getDate() < dayOfMonth) date.setDate(0);
+  return iso(date);
+}
+
+/* ---------- Run sheet ---------- */
+// plan = { arrival, done: { taskId: date }, loops: { loopId: [dates] } }
+// Returns { taskId: { date, estimate, done } }. A recorded date replaces the estimate and every
+// task that follows it moves with it.
+export function planDates(plan = {}) {
+  const out = {};
+  for (const task of schedule) {
+    const base = task.after ? out[task.after]?.date : plan.arrival;
+    const estimate = base ? addDays(base, task.days) : '';
+    const recorded = plan.done?.[task.id] || '';
+    out[task.id] = { date: recorded || estimate, estimate, done: Boolean(recorded) };
+  }
+  return out;
+}
+
+// Next date each repeating loop is due: the last time it was done plus its interval, or its first
+// anchor task plus the interval. Backups count from the last backup file saved.
+export function loopDates(plan = {}, backupAt = '') {
+  const tasks = planDates(plan);
+  const out = {};
+  for (const loop of loops) {
+    const history = plan.loops?.[loop.id] ?? [];
+    const last = loop.id === 'backup' ? (backupAt || tasks[loop.from]?.date) : history.at(-1) || tasks[loop.from]?.date;
+    out[loop.id] = { last: history.at(-1) || (loop.id === 'backup' ? backupAt : ''), next: last ? addDays(last, loop.every) : '', count: history.length };
+  }
+  return out;
+}
+
+// Every dated item on the run sheet, sorted, with a status against today.
+export function runSheet(plan = {}, today, backupAt = '') {
+  if (!plan.arrival) return [];
+  const tasks = planDates(plan);
+  const rows = schedule.map(task => ({ id: task.id, kind: 'task', step: task.step, card: task.card, ...tasks[task.id] }));
+  const loopsDue = loopDates(plan, backupAt);
+  for (const loop of loops) {
+    if (!loopsDue[loop.id].next) continue;
+    rows.push({ id: loop.id, kind: 'loop', step: loop.step, date: loopsDue[loop.id].next, estimate: loopsDue[loop.id].next, done: false, count: loopsDue[loop.id].count });
+  }
+  for (const row of rows) {
+    row.status = row.done ? 'done' : row.date < today ? 'late' : row.date === today ? 'today' : daysBetween(today, row.date) <= 7 ? 'soon' : 'later';
+  }
+  rows.forEach((row, index) => { row.order = index; });
+  return rows.sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
+}
+
+// The next few open items, for the home page.
+export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !row.done).slice(0, count);
+
+// Where the grower is on the route: the five-step strip on the home page.
+export const stages = [['order', 'Order'], ['bench', 'Bench'], ['bank', 'Bank'], ['grain', 'Grain'], ['bucket', 'Bucket']];
+export function currentStage(plan = {}) {
+  const done = plan.done ?? {};
+  if (!plan.arrival) return 'order';
+  if (!done.syringe) return 'bench';
+  if (!done.bank) return 'bank';
+  if (!done.pack1) return 'grain';
+  return 'bucket';
+}
+
+/* ---------- Bucket ---------- */
+// Pellets and water by weight, the grain bag's share of the hydrated mix, and the total packed.
+export function bucketMix(pelletsLb = R.bucket.pelletsLb, waterRatio = R.bucket.waterLb / R.bucket.pelletsLb, grainLb = R.grain.bagLb) {
+  const waterLb = pelletsLb * waterRatio;
+  const hydratedLb = pelletsLb + waterLb;
+  const totalLb = hydratedLb + grainLb;
+  return {
+    pelletsLb, waterLb, waterGal: waterLb / 8.34, hydratedLb, grainLb, totalLb,
+    spawnPercent: 100 * grainLb / hydratedLb,
+    moisturePercent: 100 * waterLb / hydratedLb
+  };
+}
+
+// Dates to inject each grain bag, pack each bucket and refresh Jar B, for buckets every `everyWeeks`.
+export function staggerPlan(startDate, everyWeeks = R.timing.nextBucketWeeks, buckets = 4, grainWeeks = 3, jarBWeeks = 6) {
+  const rows = [];
+  for (let i = 0; i < buckets; i += 1) {
+    const inject = addDays(startDate, i * everyWeeks * 7);
+    const pack = addDays(inject, grainWeeks * 7);
+    rows.push({ bucket: i + 1, inject, pack, pins: addDays(pack, R.bucket.pinsWeeks * 7), lastPick: addDays(pack, (R.bucket.pinsWeeks + R.bucket.pickWeeks) * 7) });
+  }
+  const horizon = rows.at(-1).lastPick;
+  const jarB = [];
+  for (let day = startDate; day <= horizon; day = addDays(day, jarBWeeks * 7)) jarB.push(day);
+  return { rows, jarB };
+}
+
+/* ---------- Harvest economics ---------- */
+export const biologicalEfficiency = (freshGrams, drySubstrateGrams) => drySubstrateGrams > 0 ? 100 * freshGrams / drySubstrateGrams : null;
+export const costPerPound = (costDollars, freshGrams) => freshGrams > 0 ? costDollars * gramsPerPound / freshGrams : null;
+
+// Totals across logged batches: harvest, cost and cost per pound for batches with a cost entered.
+export function harvestTotals(grows = []) {
+  const yieldOf = grow => (grow.harvests ?? []).reduce((sum, flush) => sum + flush.weight, 0);
+  const costed = grows.filter(grow => grow.cost !== null && grow.cost !== undefined && grow.cost !== '' && yieldOf(grow) > 0);
+  const grams = grows.reduce((sum, grow) => sum + yieldOf(grow), 0);
+  const costGrams = costed.reduce((sum, grow) => sum + yieldOf(grow), 0);
+  const cost = costed.reduce((sum, grow) => sum + Number(grow.cost), 0);
+  return { grams, batches: grows.length, costed: costed.length, cost, perPound: costPerPound(cost, costGrams) };
+}
+
+// One point per bucket with a harvest: grams, grams per kg of dry pellets, and transfer count.
+export function passageSeries(grows = []) {
+  return grows
+    .filter(grow => (grow.harvests ?? []).length)
+    .map(grow => {
+      const grams = grow.harvests.reduce((sum, flush) => sum + flush.weight, 0);
+      return { id: grow.id, name: grow.name, started: grow.started, passage: grow.passage ?? null, grams, perKg: grow.dry > 0 ? 1000 * grams / grow.dry : null };
+    })
+    .sort((a, b) => a.started.localeCompare(b.started));
+}
+
+/* ---------- Bank reminders ---------- */
+// [check every (months), re-bank within (months)] per storage type, as in bank-log.js.
+export function bankStatus(entry, checkMonths, renewMonths, today) {
+  const nextCheck = addMonths(entry.lastCheck || entry.banked, checkMonths);
+  const renewBy = addMonths(entry.banked, renewMonths);
+  if (entry.left <= 0) return ['late', 'Empty — re-bank', nextCheck, renewBy];
+  if (today > renewBy) return ['late', 'Re-bank overdue', nextCheck, renewBy];
+  if (today >= addMonths(renewBy, -2)) return ['due', 'Re-bank soon', nextCheck, renewBy];
+  if (today >= nextCheck) return ['due', 'Viability check due', nextCheck, renewBy];
+  return ['', 'On track', nextCheck, renewBy];
+}
+
+/* ---------- Reference calculators ---------- */
+// A substrate blend by dry or hydrated weight. hardwoodFraction is the hardwood share of the dry mix.
+export function substrateMix({ weight, basis = 'dry', moisturePercent = 60, hardwoodFraction = 1, spawnPercent = R.bucket.spawnPercent }) {
+  const moisture = moisturePercent / 100;
+  const hydrated = basis === 'dry' ? weight / (1 - moisture) : weight;
+  const dry = hydrated * (1 - moisture);
+  const hardwood = dry * hardwoodFraction;
+  return { hydrated, dry, hardwood, other: dry - hardwood, water: hydrated - dry, spawn: hydrated * spawnPercent / 100 };
+}
+
+// Grain-to-grain expansion with no losses: jars per generation, and jars set aside when one jar per
+// generation is kept back for the next round.
+export function spawnExpansion(ratio, generations, reserveOne = false) {
+  const jars = Array.from({ length: generations + 1 }, (_, generation) => ratio ** (reserveOne ? Math.min(generation, 1) : generation));
+  return { jars, setAside: reserveOne ? generations * (ratio - 1) : null };
+}
+
+// Scale a recipe written for `base` grams of mushrooms to `weight` grams.
+export const scaleRecipe = (ingredients, weight, base = 250) => ingredients.map(([name, amount]) => [name, amount * weight / base]);

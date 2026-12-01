@@ -1,0 +1,178 @@
+// The route's numbers and decisions, in one place.
+// Every page prints these values instead of typing them, and `npm run check` fails if a
+// guarded phrase below is typed anywhere else. Change a value here and every page follows.
+// Decisions behind the values are listed in `decisions` at the bottom and shown on #decision-log.
+
+export const CHECKED = '2026-12-01';
+
+export const R = {
+  strain: {
+    name: '‘Harbor Blue’ blue oyster', short: 'Harbor Blue', code: 'NSPO1', seller: 'North Spore',
+    catalogId: 'harbor-lc', syringeMl: 10, syringeFridgeMonths: 2, bankCode: 'BO1'
+  },
+  // Instant Pot Pro, 6 quart. The Pro's High setting is 10.2–11.6 psi, not 15 psi.
+  pot: {
+    waterMl: 500, minutes: 150, setting: 'Pressure Cook on High', keepWarm: 'off',
+    release: 'natural release', releaseMinutes: '20–45', minWaterMl: 375, psi: '10.2–11.6 psi',
+    controlDays: 3, vialControlDays: 7, runHours: 4
+  },
+  agar: { waterMl: 500, maltG: 10, agarG: 10, percent: 2, jars: 2, plates: '20–24', packPlates: 5 },
+  broth: {
+    jarOz: 16, maxMl: 235, maltPercent: 3,
+    jarA: { waterMl: 200, maltG: 6 }, jarB: { waterMl: 225, maltG: 7 },
+    growDays: '7–14', fridgeMonths: 4, clearCheckDays: 3
+  },
+  // What the 10 mL syringe is split into, all in one still-air-box session on syringe day.
+  syringeDay: { plates: 3, jarAMl: '1–2', grainMl: '3–5', keepMl: '3–5' },
+  bank: {
+    vials: 20, reserve: 3, slants: 3, slantsBought: 5, cleanupPlates: 2, proofPlates: 2,
+    plugs: '3–4', plugMm: '5–6', vialMl: 2, vialFillMl: '1.2–1.5', reviveWeeks: 3,
+    renewYears: 3, slantRefreshMonths: 12, vialsPerYear: 5, label: 'BO1 · P2 · W07 · 2026-12-20'
+  },
+  working: { jarBMonths: '1–2', jarAMonths: '2–4', restartsPerYear: 4 },
+  grain: { bagLb: 3, colonizeF: '65–75', weeks: '2–3', massage: 'about a third white' },
+  bucket: {
+    gallons: 5, holeIn: '¼', holeSpacingIn: 3, holes: '30–40', drainIn: '⅛', drains: 'about ten',
+    pelletsLb: 10, waterLb: 15, waterGal: '1¾', spawnPercent: 12, colonizeF: '65–75',
+    colonizeWeeks: '2–3', pinsWeeks: 2, pickWeeks: 4, humidity: '85–95%', mist: 'at least twice a day'
+  },
+  // Fruiting temperature: the seller's figure and the study figure differ; the plan follows the room.
+  fruitF: { seller: '55–65', room: '55–75', review: '68–77', reviewC: '20–25' },
+  timing: { harvestFromArrival: '6–9 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },
+  names: {
+    vault: 'vault', vaultLong: 'the vault (sealed water vials)', slants: 'backup slants',
+    jarA: 'Jar A, the parent jar', jarB: 'Jar B, the working jar', line: 'working line'
+  }
+};
+
+// The eight rules the plan opens with and repeats where they apply. [id, rule, why, source keys]
+export const rules = [
+  ['plate', 'Plate the syringe before you copy it', 'A plate shows contamination that broth hides. Every copy you bank inherits whatever the syringe carried.', ['labskills']],
+  ['early', 'Bank in the first weeks, while the culture is young', `Fewer transfers sit behind every later grow, and a syringe is rated for about ${R.strain.syringeFridgeMonths} months in the fridge.`, ['richter2008', 'oysterStorage']],
+  ['vault', 'Start every Jar A from the vault, never from the last jar', 'Repeated transfers lowered yield in a tested oyster line. Restarting from the vault keeps every grow the same few steps from the syringe.', ['degeneration', 'degenerationReview']],
+  ['harvest', 'Judge a culture by its harvest, not its plate', 'A culture can grow normally on a plate and still fruit poorly. Grams per bucket, read against transfer count, is the test you can run at home.', ['degenerationWang']],
+  ['pot', 'Respect the pot', `Filtered or loose lids only, never a jar sealed tight. ${R.pot.minutes} minutes and a ${R.pot.release}. An aborted cycle does not count. Nothing living goes in.`, ['ipmanual', 'ipstudy']],
+  ['burns', 'Treat boiling water and alcohol as the burn risks', `Pour the ${R.bucket.waterGal} gallons of boiling water slowly, bucket on the floor, mitts on. No flame or hot tool near alcohol or the still-air box.`, ['cdcAlcohol']],
+  ['spores', 'Keep spores out of your lungs and your bedroom', 'Oyster spores are a documented allergen for growers. Keep the bag on, pick before the caps flatten, and never fruit a bucket where you sleep.', ['sporeAllergy']],
+  ['suspect', 'If it looks or smells wrong, close it and bin it', 'A suspect plate, jar or bag stays shut. Do not open it indoors or sniff it; bag it and throw it out.', ['labskills']]
+];
+
+// The six bench sessions with printable cards (#cards/<id>), and the Fix page's stages (#fix/<id>).
+export const sessions = [
+  ['pot', 'Pot run'], ['syringe', 'Syringe day'], ['cleanup', 'Clean-up transfer'],
+  ['bank', 'Banking session'], ['grain', 'Grain bag'], ['pack', 'Pack the bucket']
+];
+export const fixStages = [
+  ['plate', 'Plates'], ['jars', 'Jar A and Jar B'], ['vault', 'Vials and slants'],
+  ['grain', 'Grain bag'], ['colonizing', 'Bucket, colonizing'], ['fruiting', 'Bucket, fruiting']
+];
+
+// Run-sheet offsets in days. Each task starts `days` after the task it follows; a date the
+// grower records replaces the estimate and moves everything that depends on it.
+export const schedule = [
+  { id: 'arrive', after: null, days: 0, step: 'order' },
+  { id: 'box', after: 'arrive', days: 0, step: 'bench', card: 'pot' },
+  { id: 'pot', after: 'box', days: 1, step: 'bench', card: 'pot' },
+  { id: 'controls', after: 'pot', days: R.pot.controlDays, step: 'bench' },
+  { id: 'syringe', after: 'controls', days: 0, step: 'syringe', card: 'syringe' },
+  { id: 'cleanup', after: 'syringe', days: 7, step: 'cleanup', card: 'cleanup' },
+  { id: 'jarb', after: 'syringe', days: 14, step: 'working' },
+  { id: 'bank', after: 'cleanup', days: 8, step: 'bank', card: 'bank' },
+  { id: 'pack1', after: 'syringe', days: 21, step: 'bucket', card: 'pack' },
+  { id: 'prove', after: 'bank', days: 14, step: 'prove' },
+  { id: 'grain2', after: 'pack1', days: 7, step: 'grain', card: 'grain' },
+  { id: 'pins1', after: 'pack1', days: 14, step: 'harvest' },
+  { id: 'pick1', after: 'pins1', days: 5, step: 'harvest' },
+  { id: 'proved', after: 'prove', days: 14, step: 'prove' },
+  { id: 'pack2', after: 'grain2', days: 21, step: 'bucket', card: 'pack' }
+];
+
+// Repeating loops, counted from the last time each was done.
+export const loops = [
+  { id: 'grain', every: 28, from: 'grain2', step: 'grain' },
+  { id: 'jarb', every: 42, from: 'jarb', step: 'working' },
+  { id: 'restart', every: 91, from: 'syringe', step: 'restart' },
+  { id: 'slants', every: 365, from: 'bank', step: 'year' },
+  { id: 'rebank', every: 365 * 3, from: 'bank', step: 'year' },
+  { id: 'backup', every: 30, from: 'arrive', step: 'records' }
+];
+
+// Agar the route uses, step by step. Counts are plates unless the row says slants.
+export const agarUse = [
+  { step: 'syringe', what: 'Syringe day', plates: R.syringeDay.plates, bought: 'Yes: use bought plates', why: 'A plate is the only way to see the syringe is clean before you copy it.', year: 'first' },
+  { step: 'cleanup', what: 'Clean-up transfer', plates: R.bank.cleanupPlates, bought: 'Bought or your own', why: 'Moves the cleanest edge away from anything that came in with the syringe.', year: 'first' },
+  { step: 'bank', what: 'Banking session', slants: R.bank.slants, bought: 'Yes: bought slants', why: 'Vial plugs are cut from the clean-up plate, so the vault itself needs no extra agar.', year: 'first' },
+  { step: 'prove', what: 'Prove the vault', plates: R.bank.proofPlates, bought: 'Bought or your own', why: 'One vial plug and one slant scraping, to show the copies revive.', year: 'first' },
+  { step: 'restart', what: 'Each Jar A restart', plates: 1, perYear: R.working.restartsPerYear, bought: 'Bought or your own', why: 'Every published revival goes through a plate, and broth hides contamination.', year: 'every' },
+  { step: 'year', what: 'Yearly spot check and fresh slants', plates: 1, slants: R.bank.slants, bought: 'Bought slants', why: 'An extra vial checked once a year, and slants renewed before they dry out.', year: 'every' },
+  { step: 'working', what: 'Optional: a drop of each new Jar B', plates: 1, perYear: 6, optional: true, bought: 'Bought or your own', why: 'Catches a contaminated Jar B before it costs a grain bag. Skip it on the minimum-agar path.', year: 'every' }
+];
+
+// The whole first order: bench, bank, broth jars and the first bucket. [catalog id, quantity, note]
+// Tier 'now' is bought before syringe day; 'later' only if you pour your own plates; 'have' you probably own.
+export const firstOrder = [
+  ['Still-air box and tools', 'now', [
+    ['clear-tote', 1, 'Becomes the still-air box once you melt two arm holes in it.'],
+    ['alcohol', 2, 'For the box, gloves, jar and vial tops, and ports. 70% works better than 91% or 99%.'],
+    ['gloves', 1, 'Easier to keep clean than skin.'],
+    ['scalpels', 1, 'One per session, straight from the wrapper, with no flame.'],
+    ['syringes', 1, 'Move culture from Jar A to Jar B and from Jar B to grain.'],
+    ['needles', 1, 'Fit the syringes; a needle tip also lifts plugs out of vials.'],
+    ['sharps', 1, 'Used blades and needles go straight in.']
+  ]],
+  ['Plates, slants and the vault', 'now', [
+    ['poured-mea', 2, 'Ten bought plates: syringe day, the clean-up transfer and proving the vault.'],
+    ['slants', 1, 'Three backup slants for the bank and two spares.'],
+    ['cryovials', 1, 'A pack of 100: 20 for the vault and plenty for re-banking.'],
+    ['distilled-water', 1, 'For vials, broth and agar. Never bacteriostatic water.']
+  ]],
+  ['Broth for Jar A and Jar B', 'now', [
+    ['lc-lid', 2, 'A filtered injection-port lid for each 16 oz jar, so you can inject and draw without opening it.'],
+    ['malt', 1, 'Light dry malt extract: 6 g for Jar A, 7 g for Jar B, and the agar if you pour your own.']
+  ]],
+  ['Strain and the first bucket', 'now', [
+    ['harbor-lc', 1, 'The parent culture, bought once.'],
+    ['sterile-grain', 1, 'A sterile 3 lb bag with an injection port, so the Pro never handles dense grain.'],
+    ['hardwood', 1, 'A 40 lb bag of plain hardwood pellets fills about four buckets.'],
+    ['bucket', 2, 'One to drill, one kept whole for hydrating pellets.'],
+    ['bucket-lid', 1, 'For the drilled bucket.'],
+    ['clear-bag', 1, 'A pack of large clear bags to drape over the bucket.'],
+    ['mister', 1, 'For misting under the bag.'],
+    ['hygrometer', 1, 'Shows room temperature and humidity at the bucket.']
+  ]],
+  ['Only if you pour your own plates', 'later', [
+    ['agar-powder', 1, 'About 22 liters of agar per pound.'],
+    ['dishes', 1, 'Empty sterile Petri dishes, used straight from the sleeve.']
+  ]],
+  ['You probably own these', 'have', [
+    ['', 5, 'Wide-mouth pint (16 oz) Mason jars: two for broth, two for agar, one to hold the vials in the pot.', 'Pint wide-mouth Mason jars'],
+    ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale'],
+    ['', 1, 'Aluminum foil, an oven mitt, paper towels, a spray bottle, labels and a small lidded box for the fridge.', 'Kitchen odds and ends'],
+    ['', 1, 'Your 6-quart Instant Pot Pro, the sterilizer.', '6-quart Instant Pot Pro'],
+    ['', 1, 'A drill with ¼-inch and ⅛-inch bits, and a tray for the bucket.', 'Drill and tray']
+  ]]
+];
+
+// Phrases that must only ever be printed from R. The check script searches every other file.
+export const guarded = [
+  `${R.bank.vials} vials`, `${R.bank.vials} water vials`, `${R.pot.minutes} minutes on High`,
+  `${R.pot.waterMl} mL of water in the pot`, `${R.bucket.pelletsLb} lb of plain hardwood pellets`,
+  `${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water`, `inject ${R.syringeDay.grainMl} mL`,
+  `${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g`, `${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g`,
+  // Old values that disagreed with the route; they must not come back.
+  '10–15 vials', '10–15 sterile water vials', '10–20 sealed vials', 'and two slants', 'Jar A (master)', 'Master liquid culture',
+  '30 minutes at 15 psi', 'four to seven weeks from injecting', 'mom jar'
+];
+
+// The decisions behind the values. Newest first. [date, decision, why, pages]
+export const decisions = [
+  ['2026-12-01', 'Every new Jar A starts from a vault vial: vial, then a plate, then Jar A.', 'Keeps every working culture the same distance from the syringe. Slants are a second kind of backup, refreshed yearly, not the restart route.', ['plan', 'bank-log', 'culture-bank']],
+  ['2026-12-01', `Bank ${R.bank.vials} water vials and ${R.bank.slants} slants, ${R.bank.reserve} vials held back for re-banking.`, `About ${R.bank.vialsPerYear} vials a year (four restarts and a spot check) lasts past the ${R.bank.renewYears}-year re-bank, and the cryovial pack holds 100.`, ['plan', 'bank-log', 'starter-lab']],
+  ['2026-12-01', 'The 150-minute Instant Pot cycle is the routine, with a control plate, jar and vial in every run.', 'It killed spore indicators in two other Instant Pot models. No study has tested the Pro, so each run checks itself.', ['plan', 'starter-lab', 'cards']],
+  ['2026-12-01', `Broth is 3% light malt: ${R.broth.jarA.maltG} g in ${R.broth.jarA.waterMl} mL for Jar A, ${R.broth.jarB.maltG} g in ${R.broth.jarB.waterMl} mL for Jar B, each jar under half full.`, 'One recipe everywhere. North Spore’s 2% malt with yeast also works; no study ranks the two.', ['plan', 'starter-lab', 'learn']],
+  ['2026-12-01', `Syringe day splits the syringe: a drop on ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, the rest kept cold.`, 'Plates check purity, the grain bag starts the first harvest, and the reserve covers a failed vault proof.', ['plan', 'cards']],
+  ['2026-12-01', 'Names: the vault is the water vials, backup slants are the slants, Jar A is the parent jar and Jar B the working jar.', '“Master” had meant three different things on different pages.', ['plan', 'culture-bank', 'starter-lab', 'learn']],
+  ['2026-12-01', `Fruit at room temperature (${R.fruitF.room} °F); cooler is better for this strain.`, `The seller says Harbor Blue fruits best cool. Field & Forest lists its blue oyster at ${R.fruitF.seller} °F; a 2019 review puts the species optimum at ${R.fruitF.review} °F.`, ['plan', 'grow-methods']],
+  ['2026-12-01', 'Fruit in a drilled 5-gallon bucket under a loose clear bag.', 'Buckets matched bags for yield with less contamination in one trial, and there are no bags to throw away.', ['plan', 'grow-methods']],
+  ['2026-12-01', 'Buy North Spore ‘Harbor Blue’ (NSPO1) as a liquid culture syringe.', 'A named strain sold as a syringe and a plate, so it can be bought again, and it banks in the fridge.', ['plan', 'grow-methods']]
+];

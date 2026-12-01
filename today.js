@@ -1,0 +1,137 @@
+// The dated run sheet: every task on the route, counted from the day the syringe arrives.
+// Recording a date moves everything that depends on it. Dates and ticks are saved with the journal.
+import { R } from './route.js';
+import { runSheet, nextTasks, loopDates } from './calc.js';
+import { localDate, displayDate, renderCare, escape } from './journal.js';
+import { sectionHeading, toc, docLayout } from './ui.js';
+
+// [title, what to do, done looks like, if not (link), plan step]
+export const taskText = {
+  arrive: ['The syringe arrives', `Put it in the fridge unopened. It is rated for about ${R.strain.syringeFridgeMonths} months cold. Check the order against the list.`, 'Syringe cold, every item on the list here.', ['#purchase', 'Missing something? Check the shopping list.']],
+  box: ['Build the still-air box', 'Melt two arm holes in the clear tote, wash it, and wipe it inside with 70% alcohol.', 'A clean, dry box with smooth arm holes.', ['#starter-lab/box', 'Step by step']],
+  pot: ['Run the Instant Pot', `${R.pot.waterMl} mL of water, ${R.pot.setting} for ${R.pot.minutes} minutes, ${R.pot.release}: agar, Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with a control of each.`, 'Plates poured in the box, everything else closed and cooling.', ['#starter-lab/pot', 'Cycle aborted? It does not count; run it again.']],
+  controls: ['Check the controls', `Plates and broth have sat ${R.pot.controlDays} days, vials need ${R.pot.vialControlDays}.`, 'Plates bare, broth clear, nothing growing.', ['#fix/plate', 'Something grew? Bin that batch and run the pot again.']],
+  syringe: ['Syringe day', `In the box: a drop on each of ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag. The rest goes back in the fridge.`, 'Three plates, Jar A and the grain bag inoculated and labeled.', ['#fix/plate', 'What a bad plate looks like']],
+  cleanup: ['Clean-up transfer', `Pick the cleanest plate. Move a small wedge from its outer edge to each of ${R.bank.cleanupPlates} fresh plates.`, 'Even white growth on the new plates within a week.', ['#fix/plate', 'Growth that isn’t white']],
+  jarb: ['Start Jar B from Jar A', 'Jar A has grown for 1–2 weeks. Move a few mL into the Jar B broth with a sterile syringe.', 'Fluffy white clumps in clear broth within 1–2 weeks.', ['#fix/jars', 'Cloudy or sour broth']],
+  bank: ['Banking session', `When the clean-up plate is about two-thirds covered, cut ${R.bank.vials} vials of ${R.bank.plugs} plugs and ${R.bank.slants} slants in one sitting. Label and refrigerate.`, `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold, and logged in the bank log.`, ['#fix/vault', 'Vials and slants']],
+  pack1: ['Pack bucket 1', `The grain bag is fully white. The night before, pour ${R.bucket.waterLb} lb of boiling water over ${R.bucket.pelletsLb} lb of pellets; next day pack the drilled bucket in layers.`, `Bucket packed, lid on, loose bag over it, on a tray at ${R.bucket.colonizeF} °F.`, ['#fix/grain', 'Grain not white yet?']],
+  prove: ['Prove the vault', 'Put one vial plug and one slant scraping on two fresh plates.', `Both grow normally within ${R.bank.reviveWeeks} weeks.`, ['#fix/vault', 'A vial that won’t revive']],
+  grain2: ['Grain bag 2, from Jar B', `Wipe the port and inject ${R.syringeDay.grainMl} mL of Jar B.`, 'White spots spreading within a week.', ['#fix/grain', 'A bag that stalls or turns green']],
+  pins1: ['Pins in bucket 1', `Tiny mushrooms in the holes, about ${R.bucket.pinsWeeks} weeks after packing. Start misting under the bag.`, 'Pins in several holes.', ['#fix/colonizing', 'No pins on schedule']],
+  pick1: ['First harvest', 'Cut clusters at the bucket wall as the cap edges start to flatten. Weigh and log them.', 'The first pick logged in My grows.', ['#fix/fruiting', 'Long stems, dry caps, green spots']],
+  proved: ['Vault proven', 'Both proof plates grew normally: log “Check passed” in the bank log. The syringe reserve can go.', 'The bank log shows the check.', ['#fix/vault', 'One failed: test another. Both failed: re-bank from a syringe plate.']],
+  pack2: ['Pack bucket 2', 'Same as bucket 1, with grain bag 2.', 'Bucket 2 packed as bucket 1 winds down.', ['#fix/grain', 'Grain problems']]
+};
+export const loopText = {
+  grain: ['Next grain bag', `About every ${R.timing.nextBucketWeeks} weeks: inject a fresh bag from Jar B, so a new bucket is ready as the last one winds down.`, '#plan/next'],
+  jarb: ['Refresh Jar B', `Every ${R.working.jarBMonths} months: a few mL of Jar A into fresh broth.`, '#plan/working'],
+  restart: ['Restart Jar A from the vault', `Every ${R.working.jarAMonths} months: one vault vial, then a plate, then a new Jar A. Tap “Use one” in the bank log.`, '#plan/restart'],
+  slants: ['Yearly check and fresh slants', `Open one extra vial to check it, and make ${R.bank.slants} fresh backup slants.`, '#plan/year'],
+  rebank: ['Re-bank', `Every ${R.bank.renewYears} years: revive a vial, clean it up on a plate, and cut a new vault.`, '#plan/year'],
+  backup: ['Save a backup file', 'Records, then “Save a backup file”. It keeps the bank log and harvests safe beyond this browser.', '#records/backup']
+};
+
+const statusLabel = { late: 'Overdue', today: 'Today', soon: 'This week', later: 'Coming up', done: 'Done' };
+
+function row(item, plan) {
+  const today = localDate();
+  if (item.kind === 'loop') {
+    const [title, what, href] = loopText[item.id];
+    return `<li class="run-row is-${item.status}" id="today-${item.id}-loop">
+      <div class="run-date"><b>${displayDate(item.date)}</b><span class="status-pill ${item.status === 'late' ? 'late' : item.status === 'today' || item.status === 'soon' ? 'due' : ''}">${statusLabel[item.status]}</span></div>
+      <div class="run-body"><h3>${title} <small>repeats</small></h3><p>${what}</p>
+        <p class="run-links"><a href="${href}">In the plan</a>${item.count ? ` · done ${item.count} ${item.count === 1 ? 'time' : 'times'}` : ''}</p></div>
+      <div class="run-action">${item.id === 'backup' ? '<a class="small-button" href="#records/backup">Back up now</a>' : `<button class="small-button" type="button" data-loop-done="${item.id}">Done today</button>`}</div>
+    </li>`;
+  }
+  const [title, what, done, [fixHref, fixText]] = taskText[item.id];
+  const recorded = plan.done?.[item.id] ?? '';
+  return `<li class="run-row is-${item.status}" id="today-${item.id}">
+    <div class="run-date"><b>${displayDate(item.date)}</b><span class="status-pill ${item.status === 'late' ? 'late' : item.status === 'today' || item.status === 'soon' ? 'due' : item.status === 'done' ? 'ok' : ''}">${statusLabel[item.status]}</span>${!item.done && item.estimate ? '<small>estimate</small>' : ''}</div>
+    <div class="run-body"><h3>${title}</h3><p>${what}</p>
+      <p class="run-done"><strong>Done looks like:</strong> ${done}</p>
+      <p class="run-links"><a href="#plan/${item.step}">In the plan</a>${item.card ? ` · <a href="#cards/${item.card}">Bench card</a>` : ''} · <a href="${fixHref}">${fixText}</a></p></div>
+    <div class="run-action">${item.done
+      ? `<label class="run-edit">Done on <input type="date" value="${recorded}" max="${today}" data-plan-date="${item.id}"></label><button class="small-button" type="button" data-plan-undo="${item.id}">Not done</button>`
+      : `<button class="small-button" type="button" data-plan-done="${item.id}">Done today</button><label class="run-edit">or on <input type="date" max="${today}" data-plan-date="${item.id}" aria-label="Date ${escape(title)} was done"></label>`}</div>
+  </li>`;
+}
+
+export function runSheetList(state) {
+  const plan = state.plan;
+  const items = runSheet(plan, localDate(), state.backupAt);
+  const open = items.filter(item => !item.done);
+  const done = items.filter(item => item.done);
+  return `<ol class="run-list">${open.map(item => row(item, plan)).join('')}</ol>
+    ${done.length ? `<details class="run-done-list"><summary>Done (${done.length})</summary><ol class="run-list">${done.map(item => row(item, plan)).join('')}</ol></details>` : ''}`;
+}
+
+export function todayPage(state) {
+  const plan = state.plan;
+  const sections = [['sheet', 'Run sheet'], ['care', 'Bucket care'], ['start', 'The clock']];
+  const startForm = `<form class="run-start" data-plan-form>
+      <label>The day the syringe arrived (or will) <input type="date" name="arrival" required value="${plan.arrival}"></label>
+      <div class="form-actions"><button class="button" type="submit">${plan.arrival ? 'Move the start date' : 'Start the clock'}</button></div>
+    </form>`;
+  if (!plan.arrival) {
+    return `<section class="panel run-intro"><h2>Start the clock</h2>
+      <p>Enter the day the syringe arrives. The run sheet then dates every task through the first harvest and the first vault check, and keeps the repeating jobs on schedule after that.</p>
+      ${startForm}
+      <p class="help">Day 1 is the syringe’s arrival. The bench week fills days 1 to 5, syringe day is day 5, and the first harvest lands about ${R.timing.harvestFromArrival} later. <a href="#plan/order">Before then: the first order</a>.</p></section>
+      <section class="lab-section">${sectionHeading('today-care', '', 'Bucket care', 'Daily jobs for each active batch.')}${renderCare(state)}</section>`;
+  }
+  const upcoming = nextTasks(plan, localDate(), 3, state.backupAt);
+  return docLayout(toc('today', 'Today sections', sections), `
+    <section class="lab-section">
+      ${sectionHeading('today-sheet', '01 / RUN SHEET', 'Every dated task', `Counted from ${displayDate(plan.arrival)}. Record the real date of each task and everything after it moves.`)}
+      ${upcoming.length ? `<p class="run-next"><strong>Next:</strong> ${upcoming.map(item => `${item.kind === 'loop' ? loopText[item.id][0] : taskText[item.id][0]} (${displayDate(item.date)})`).join(' · ')}</p>` : ''}
+      ${runSheetList(state)}
+    </section>
+    <section class="lab-section">
+      ${sectionHeading('today-care', '02 / CARE', 'Bucket care', 'Daily jobs for each active batch in My grows.')}
+      ${renderCare(state)}
+    </section>
+    <section class="lab-section">
+      ${sectionHeading('today-start', '03 / THE CLOCK', 'Change the start date', 'Only needed if the arrival date was wrong. Recorded dates stay as they are.')}
+      ${startForm}
+    </section>`);
+}
+
+// Home page: where you are and what is next.
+export function homeTasks(state) {
+  if (!state.plan.arrival) return '';
+  return nextTasks(state.plan, localDate(), 3, state.backupAt).map(item => {
+    const title = item.kind === 'loop' ? loopText[item.id][0] : taskText[item.id][0];
+    const href = item.kind === 'loop' ? loopText[item.id][2] : `#today/${item.id}`;
+    return `<li class="is-${item.status}"><a href="${href}"><b>${displayDate(item.date)}</b><span>${title}</span></a></li>`;
+  }).join('');
+}
+
+export function applyPlanAction(state, { done, undo, date, loop, arrival }) {
+  const plan = state.plan;
+  const today = localDate();
+  if (arrival) {
+    plan.arrival = arrival;
+    plan.done.arrive = arrival <= today ? arrival : '';
+    if (!plan.done.arrive) delete plan.done.arrive;
+    return 'Start date saved.';
+  }
+  if (done) { plan.done[done] = today; return `${taskText[done][0]}: done today.`; }
+  if (undo) { delete plan.done[undo]; return `${taskText[undo][0]}: marked not done.`; }
+  if (date) {
+    const [id, value] = date;
+    if (!value) return '';
+    if (value > today) return 'A done date can’t be in the future.';
+    plan.done[id] = value;
+    return `${taskText[id][0]}: recorded ${displayDate(value)}. Later tasks moved to match.`;
+  }
+  if (loop) {
+    plan.loops[loop] ??= [];
+    plan.loops[loop].push(today);
+    return `${loopText[loop][0]}: done today. Next one scheduled.`;
+  }
+  return '';
+}
+
+export { loopDates };

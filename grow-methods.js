@@ -1,6 +1,7 @@
-import { usd } from './journal.js';
-import { purchaseCatalog } from './purchase-catalog.js';
-import { sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
+import { sectionHeading, toc, docLayout, sourcesLine, table } from './ui.js';
+import { R } from './route.js';
+import { money, price } from './cart.js';
+import { link } from './tools.js';
 import { strainSection, fruitingSection } from './decisions.js';
 
 // Beginner growing methods compared, with a single recommendation for a grower starting
@@ -9,10 +10,9 @@ import { strainSection, fruitingSection } from './decisions.js';
 const sections = [
   ['answer', 'The short answer'], ['compare', 'Methods compared'], ['fruiting', 'Fruiting setup'], ['one-box', 'Your one-box idea'],
   ['species', 'Which mushroom fits'], ['substrate', 'Pellets, straw, soy or coir'], ['variety', 'Pick one variety'],
-  ['strain', 'Where to buy the culture'], ['plan', 'Your first grow'], ['evidence', 'What research shows']
+  ['strain', 'Where to buy the culture'], ['more', 'More comparisons'], ['evidence', 'What research shows']
 ];
 
-const catalog = new Map(purchaseCatalog.flatMap(([, items]) => items).map(item => [item[0], item]));
 
 const methods = [
   {
@@ -82,22 +82,6 @@ const speciesRows = [
   ['Golden oyster', 'P. citrinopileatus', { kit: 'skip', sterile: 'skip', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'skip' }, 'Don’t grow it: invasive and harming native fungi in North America.']
 ];
 
-const growKit = [['harbor-lc', 1], ['sterile-grain', 1], ['hardwood', 1], ['bucket', 2], ['bucket-lid', 1], ['clear-bag', 1], ['mister', 1], ['hygrometer', 1]];
-
-// The first-grow kit as [catalog item, quantity] rows, shared with the one-syringe walkthrough.
-export const growKitRows = () => growKit.map(([id, qty]) => [catalog.get(id), qty]).filter(([item]) => item);
-
-function kitList() {
-  const rows = growKitRows();
-  const total = rows.reduce((sum, [item, qty]) => sum + item[3] * qty, 0);
-  return `<div class="grow-kit">
-    <ul>${rows.map(([item, qty]) => `<li><span>${item[1]}${qty > 1 ? ` × ${qty}` : ''} <small>${item[2]}</small></span><b>${usd(item[3] * qty / 100)}</b></li>`).join('')}</ul>
-    <p class="grow-kit-total"><span>Total before shipping and tax</span><strong>${usd(total / 100)}</strong></p>
-    <div class="form-actions"><button class="button" type="button" data-add-items="${growKit.map(([id, qty]) => id + ':' + qty).join(',')}">Add these to my shopping list</button><a class="button secondary" href="#purchase">Open the shopping list</a></div>
-    <p class="status" data-items-status role="status"></p>
-  </div>`;
-}
-
 function methodTable() {
   const rows = [['Starts from your syringe', 'syringe'], ['Prep', 'prep'], ['Sterilizing', 'sterile'], ['Daily care', 'care'], ['First harvest', 'harvest'], ['Mold risk', 'mold'], ['Cost', 'cost']];
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Beginner methods compared">
@@ -132,17 +116,17 @@ function speciesTable() {
 
 export function growMethodsPage() {
   return `<section class="panel decision">
-    <p class="eyebrow">MY RECOMMENDATION FOR YOU</p>
+    <p class="eyebrow">THE ROUTE, AND WHY</p>
     <h2>‘Harbor Blue’ blue oyster on plain hardwood pellets, in a 5-gallon bucket with holes</h2>
     <dl class="decision-grid">
-      <div><dt>Strain</dt><dd>‘Harbor Blue’ blue oyster (<i>Pleurotus ostreatus</i>, NSPO1), from North Spore’s $22 liquid culture syringe</dd></div>
+      <div><dt>Strain</dt><dd>${R.strain.name} (<i>Pleurotus ostreatus</i>, ${R.strain.code}), from ${R.strain.seller}’s ${money(price(R.strain.catalogId))} liquid culture syringe, banked in a vault of ${R.bank.vials} water vials</dd></div>
       <div><dt>Spawn</dt><dd>Inject the syringe into a pre-sterilized grain bag with an injection port</dd></div>
       <div><dt>Substrate</dt><dd>100% hardwood fuel pellets hydrated with boiling water, with nothing added</dd></div>
-      <div><dt>Container</dt><dd>A food-grade 5-gallon bucket drilled with ¼-inch holes, reused every round</dd></div>
+      <div><dt>Container</dt><dd>A food-grade ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, reused every round</dd></div>
       <div><dt>Fruiting</dt><dd>The mushrooms grow out of the holes, with a loose clear bag over the bucket to hold humidity</dd></div>
-      <div><dt>Daily care</dt><dd>Mist under the bag twice a day once pins show, in indirect light</dd></div>
+      <div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show, in indirect light</dd></div>
     </dl>
-    <p class="chips"><a class="chip" href="#grow-methods/plan">Step-by-step plan</a><a class="chip" href="#grow-methods/strain">Where to buy the culture</a><a class="chip" href="#grow-methods/fruiting">Fruiting setups compared</a><a class="chip" href="#grow-methods/substrate">Why pellets</a></p>
+    <p class="chips"><a class="chip" href="#plan">The plan, step by step</a><a class="chip" href="#grow-methods/strain">Where to buy the culture</a><a class="chip" href="#grow-methods/fruiting">Fruiting setups compared</a><a class="chip" href="#grow-methods/substrate">Why pellets</a></p>
   </section>
   ${docLayout(toc('grow-methods', 'Beginner grow method sections', sections), `
   <section class="lab-section">
@@ -178,7 +162,7 @@ export function growMethodsPage() {
       <li><h3>Air it more than once a day</h3><p>Fan twice a day at least. Long stems and small caps mean the box needs more air.</p></li>
       <li><h3>Let in some light</h3><p>Oysters need light to form caps. In complete darkness they grow coral-like stems with no caps. Indirect room light is enough.</p></li>
     </ol>
-    <div class="callout"><p><strong>That’s the pick.</strong> The oyster version of your idea is the bucket with holes: spawn and substrate go inside, and the mushrooms fruit out of the holes. See the <a href="#grow-methods/fruiting">fruiting setup</a> and the <a href="#grow-methods/plan">bucket steps</a>.</p></div>
+    <div class="callout"><p><strong>That’s the pick.</strong> The oyster version of your idea is the bucket with holes: spawn and substrate go inside, and the mushrooms fruit out of the holes. See the <a href="#grow-methods/fruiting">fruiting setup</a> and the <a href="#plan/bucket">bucket steps</a>.</p></div>
     ${sourcesLine('co2Shape', 'co2Morphology', 'pleurotusFactors', 'coirBlend', 'bucket', 'repeatGrowVideo')}
   </section>
 
@@ -231,21 +215,38 @@ export function growMethodsPage() {
   ${strainSection('08')}
 
   <section class="lab-section">
-    ${sectionHeading('grow-plan', '09 / STEP BY STEP', 'Your first grow from one syringe', 'About five to eight weeks from injecting the syringe to the first harvest, then about four weeks of picking from the same bucket.')}
-    <ol class="steps">
-      <li><span class="when">Day 0</span><h3>Inject the grain bag</h3><p>Wipe the bag’s port with 70% alcohol and inject 3–5 mL of the Harbor Blue syringe. Keep the rest in the fridge for agar and your <a href="#culture-bank">culture bank</a>.</p></li>
-      <li><span class="when">Days 3–21</span><h3>Let the grain colonize</h3><p>Keep it at 65–75 °F and out of heat: green mold infects heat-stressed oyster mycelium more easily. When about a third of the grain is white, massage the bag to spread it. Use it once it is fully white.</p></li>
-      <li><span class="when">Once</span><h3>Drill the bucket</h3><p>¼-inch holes about 3 inches apart all around the side, starting about 3 inches from the top and bottom, for 30–40 holes, plus about ten ⅛-inch drainage holes in the bottom. Wash the bucket and lid with soap and water. Keep the second bucket whole for soaking pellets.</p></li>
-      <li><span class="when">The evening before</span><h3>Hydrate the pellets</h3><p>In the undrilled bucket, pour about 15 lb (1¾ gallons) of boiling water over about 10 lb of plain hardwood pellets, the same 2-to-3 mix of pellets to water as a bag block. Cover it and leave it overnight; the pellets break down into moist sawdust. That should roughly fill the drilled bucket. On your first round, write down what it actually took.</p></li>
-      <li><span class="when">Next day</span><h3>Pack the bucket</h3><p>With washed hands in a clean, still room, layer two double handfuls of the cooled sawdust, then a scatter of grain, pressing each layer down, until the bucket is full. Use the whole 3 lb grain bag, about 12% of the hydrated weight: more spawn leaves molds less time, and Field & Forest suggests up to 20% for substrate that hasn’t been sterilized. Finish with a thin plain layer on top so it fruits from the holes rather than under the lid, then snap the lid on.</p></li>
-      <li><span class="when">About 2–3 weeks</span><h3>Colonize under a loose bag</h3><p>Stand it on a tray at 65–75 °F, out of direct sun, and drape a large clear bag loosely over it with a few slits. Leave it alone. After about two weeks, look for pins in the holes.</p></li>
-      <li><span class="when">Fruiting</span><h3>Mist under the bag</h3><p>Once pins show, lift the bag and mist the outside of the bucket at least twice a day, then drape it back, in indirect light. Aim for 85–95% humidity. Long stems and small caps mean it needs more air, so open the bag more; crispy, cracked edges mean it needs more moisture. If no pins appear after a week, try a cooler spot for a day or two.</p></li>
-      <li><span class="when">About 4 weeks</span><h3>Harvest, log, repeat</h3><p>Cut each cluster off at the bucket wall as the cap edges start to flatten, and weigh it in <a href="#grows">My grows</a>. Keep misting for the next flushes. When it stops producing, compost the contents, wash the bucket and start the next round.</p></li>
-    </ol>
-    <h3 class="steps-title">Shopping list for this plan</h3>
-    ${kitList()}
-    <p class="help">One 3 lb grain bag spawns one full bucket, and a 40 lb bag of pellets fills about four. Choose untreated 100% hardwood pellets with no additives. You’ll also need a drill with ¼- and ⅛-inch bits. Want small test blocks instead? The bag-in-tote setup in the <a href="#grow-methods/fruiting">fruiting section</a> uses the same pellet mix at 500 g per bag. <a href="#oyster-guide/recipes">Scale a recipe with the substrate calculator</a></p>
-    ${sourcesLine('bucket', 'bucketBags', 'greenMoldHeat', 'spawnRate', 'ffBlueGrain', 'pleurotusFactors', 'pelletTrial', 'sporeAllergy')}
+    ${sectionHeading('grow-more', '09 / MORE COMPARISONS', 'Substrates, treatments and timelines', 'Four tables carried over from the old blue oyster guide. The steps themselves are in the plan.')}
+    <p class="callout"><strong>The steps are in <a href="#plan">the plan</a>.</strong> It runs the whole route on one clock, from the first order to rolling buckets, with what done looks like at each step.</p>
+    ${table('Coir, straw and hardwood pellets for oysters', ['Characteristic', 'Coconut coir', 'Straw', 'Hardwood pellets'], [
+      ['Material', 'Coconut husk fiber or pith', 'Dried cereal stalks', 'Compressed sawdust'],
+      ['Storage', 'Compact and dry', 'Bulkier', 'Compact and dry'],
+      ['Preparation', 'Hydrates easily', 'Often needs chopping and draining', 'Easy to weigh and hydrate'],
+      ['Oyster yield', 'Weak when coir dominates the blend', 'High, and the best documented', 'High; plain oak pellets fruited blue oyster in a farm trial'],
+      ['Other gourmet species', 'Limited', 'Limited', 'Many'],
+      ['Mess', 'Low', 'Higher', 'Low']
+    ], true)}
+    ${table('Which substrate suits a first grow of each species', ['Mushroom', 'Straw', 'Coir blend', 'Hardwood', 'Supplemented hardwood'], [
+      ['Blue, pearl, pink, golden and phoenix oyster', 'Good start', 'Try with a protocol', 'Good start', 'Good start'],
+      ['King oyster', 'Try with a protocol', 'Skip', 'Good start', 'Good start'],
+      ['Lion’s mane', 'Skip', 'Skip', 'Good start', 'Good start'],
+      ['Shiitake and chestnut', 'Skip', 'Skip', 'Good start', 'Try with a protocol'],
+      ['Pioppino and enoki', 'Try with a protocol', 'Skip', 'Good start', 'Try with a protocol'],
+      ['Wine cap', 'Good start', 'Skip', 'Good start (outdoor chips)', 'Skip']
+    ], true)}
+    ${table('How each material is treated', ['Material', 'Treatment', 'On your route'], [
+      ['Agar, broth and water vials', 'Sterilization', `The ${R.pot.minutes}-minute Instant Pot cycle, with a control of each in every run`],
+      ['Hydrated grain', 'Sterilization', 'Bought sterile, so the Pro never handles dense grain'],
+      ['Plain hardwood pellets', 'Pasteurization', 'Boiling water poured over them, covered overnight'],
+      ['Straw', 'Pasteurization', 'Not on the route: a hot-water bath or a lime soak'],
+      ['Hardwood with soy hulls', 'Sterilization', 'Not on the route: needs a 15 psi canner or bought sterile bags']
+    ], true)}
+    ${table('Time to the first harvest, by starting material', ['Starting with', 'First harvest'], [
+      ['A ready-to-fruit block', 'About 1–3 weeks after opening it'],
+      ['Bought grain spawn', 'About 3–5 weeks: bucket colonizing, then pins'],
+      ['A liquid culture syringe', `About ${R.timing.harvestFromSyringe} from injecting the grain`]
+    ])}
+    <p class="help">The coir verdict follows trials where coir-heavy blends underperformed; a quarter-coir block is untested and is one of the <a href="#trials/coir">home trials</a>. Times vary with strain and room.</p>
+    ${sourcesLine('substrate', 'coirStudy', 'coirBlend', 'strawhtml', 'pelletTrial', 'tierOutdoor', 'tierSheets', 'ncat', 'ipstudy', 'ipagar')}
   </section>
 
   <section class="lab-section">
@@ -278,16 +279,4 @@ export function growMethodsPage() {
   </section>`)}`;
 }
 
-export function addItems(spec, quantities) {
-  let added = 0;
-  for (const part of spec.split(',')) {
-    const [id, qty] = part.split(':');
-    const want = Number(qty) || 1;
-    if (!catalog.has(id)) continue;
-    if ((quantities[id] || 0) < want) {
-      quantities[id] = want;
-      added += 1;
-    }
-  }
-  return added;
-}
+

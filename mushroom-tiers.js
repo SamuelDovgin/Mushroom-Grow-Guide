@@ -1,4 +1,7 @@
 import { link } from './tools.js';
+import { species } from './content.js';
+import { R, rules } from './route.js';
+import { catalog, price, money } from './cart.js';
 
 const tiers = [
   ['S', 'First-grow favorites', 'The strongest combination of forgiving setup, dependable harvests, and kitchen value.'],
@@ -10,12 +13,15 @@ const tiers = [
   ['F', 'Low priority for home growing', 'Primarily wild-sourced, or deliberately ranked down because of ecological risk.']
 ];
 
+// Printed from route.js so the spore advice reads the same on every page.
+const sporeRule = rules.find(([id]) => id === 'spores')[2];
+
 // Each entry: name, scientific name, setup, cultivation status, flavor, productivity, reason, references.
 const mushrooms = {
   S: [
     ['Blue oyster', 'Pleurotus ostreatus · blue cultivars', 'Indoor', 'Easy · Kit, pellet bucket or bag, often cool-preferring',
       'Savory and meaty with a firmer bite. The blue color is strongest on young caps.', 'High under suitable temperatures and airflow. Stuffy conditions can leave long stems and small caps.',
-      'The guide’s pick for a room that runs 55–75 °F, grown in a pellet bucket: a strong first choice for cooler indoor spaces, and its culture banks in the fridge. A ready-to-fruit kit is the simplest entry point; ‘Harbor Blue’ is the strain to buy as a culture.', ['north', 'tierOysters', 'ncat']],
+      `The guide’s pick and the strain your plan banks: ‘${R.strain.short}’ in a drilled pellet bucket, for a room that runs ${R.fruitF.room} °F. A strong first choice for cooler indoor spaces; a ready-to-fruit kit is the quick way to taste it without a lab. ${sporeRule}`, ['north', 'tierOysters', 'ncat', 'sporeAllergy']],
     ['Grey / pearl oyster', 'Pleurotus ostreatus · includes Grey Dove', 'Indoor', 'Easy · Ready-to-fruit block or DIY bucket',
       'Mild, savory, and tender. Browns well in a skillet.', 'High relative to most simple home setups. Fast clusters, with later flushes generally smaller.',
       'An excellent all-around first grow, handled the same way as blue. Easy to source and forgiving on several substrates when the strain matches your room.', ['tierBasics', 'tierOysters', 'bucket']],
@@ -154,9 +160,9 @@ const mushrooms = {
 // How each mushroom fruits and what it takes from a purchased culture, keyed by profile name:
 // [how to fruit it, starting from a culture (optional), extra source keys].
 const fruiting = {
-  'Blue oyster': ['From the sides. Pack spawned pellets into a 5-gallon bucket drilled with ¼-inch holes, keep a loose clear bag over it and mist under the bag twice a day; the mushrooms grow out of the holes. A bag with 1-inch X’s cut around it works too. Field & Forest lists its Blue Oyster at 55–65 °F; North Spore’s ‘Harbor Blue’ fruits best cool and still performs in warmer months.',
-    'The easiest route from a syringe: inject a sterile grain bag, then layer it with plain hardwood pellets hydrated with boiling water. Nothing needs pressure-sterilizing, and the culture banks in the fridge.', ['harborBlue', 'ffBlueGrain', 'bucket', 'ffOysterBlocks']],
-  'Grey / pearl oyster': ['The same as blue: holes in a bucket or X’s in a bag, humid air and plenty of fresh air. Field & Forest lists Grey Dove at 55–68 °F, and PoHu, the most productive oyster it has tested, at 55–85 °F.',
+  'Blue oyster': [`From the sides. Pack spawned pellets into a ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, keep a loose clear bag over it and mist under the bag ${R.bucket.mist}; the mushrooms grow out of the holes. A bag with 1-inch X’s cut around it works too. Field & Forest lists its Blue Oyster at ${R.fruitF.seller} °F; North Spore’s ‘${R.strain.short}’ fruits best cool and still performs in warmer months.`,
+    `Your plan’s route: the syringe goes onto bought plates, into Jar A and into a sterile grain bag, and the grain is layered with plain hardwood pellets hydrated with boiling water. The pellets need no pressure cooker, but the plates, broth and vault vials do: the bank steps use the ${R.pot.minutes}-minute Instant Pot cycle. The culture banks in the fridge. <a href="#plan">Follow the plan</a>`, ['harborBlue', 'ffBlueGrain', 'bucket', 'ffOysterBlocks', 'ipstudy']],
+  'Grey / pearl oyster': ['The same as blue: holes in a bucket or X’s in a bag, humid air and plenty of fresh air. Field & Forest lists its Grey Dove strain at 55–68 °F and fruits its grey oyster blocks at 55–70 °F; it lists PoHu, the most productive oyster it has tested, at 55–85 °F.',
     'The same pellet route as blue oyster. Banks in the fridge.', ['ffGreyDove', 'ffPohuGrain', 'ffOysterBlocks']],
   'Phoenix / Italian oyster': ['From the sides like other oysters: holes in a bucket or X’s in a bag. Field & Forest fruits its Italian oyster blocks at 55–70 °F and lists 50–70 °F for the strain; research puts the species’ best fruiting at 20–25 °C. Check the range of the strain you buy.',
     'The same pellet route as blue oyster. Banks in the fridge.', ['ffItalian', 'ffOysterBlocks', 'pleurotusFactors']],
@@ -209,34 +215,77 @@ const fruiting = {
   'Matsutake': ['Not at home: it needs living tree roots.']
 };
 
-// [mushroom, tier, fruits from, how to open it, fruiting range, route from a syringe, fridge bank]
+// The second-culture chooser. Rooms come from route.js: a winter room at the bottom of the grower's
+// range (about 55–65 °F) and a summer room above 70 °F. A range fits winter if it covers the winter
+// room's middle, and summer if it reaches the top of the room's range.
+const room = R.fruitF.room.split('–').map(Number);
+const winter = [room[0], room[0] + 10], summerFrom = room[1] - 5;
+const blueRange = R.fruitF.seller.split('–').map(Number);
+
+// [mushroom, tier, fruits from, how to open it, listed range, [low, high] °F, route from a syringe,
+//  [drilled bucket: 'yes' | 'try' | 'no', why], banks in the fridge]
 const glance = [
-  ['Blue oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–65 °F', 'Pellets and boiling water', 'Yes'],
-  ['Grey / pearl oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–68 °F (Grey Dove)', 'Pellets and boiling water', 'Yes'],
-  ['Phoenix / Italian oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '50–70 °F', 'Pellets and boiling water', 'Yes'],
-  ['PoHu oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–85 °F', 'Grain spawn into pellets', 'Yes'],
-  ['Pink oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '68–85 °F', 'Pellets and boiling water', 'No: room temperature'],
-  ['Lion’s mane', 'A', 'Sides', 'X’s, block upside down', '55–65 °F', 'Sterile bag, or pellets at 20% spawn', 'Yes'],
-  ['Shiitake', 'A', 'Whole block', 'Chill 24 hours, remove the bag', '60–68 °F', 'Sterile bag, then months', 'Yes'],
-  ['King oyster / king trumpet', 'B', 'Top', 'Cut the top off once pins form', '50–62 °F', 'Sterile bag', 'Yes'],
-  ['Black pearl king oyster', 'B', 'Top', 'Leave a 6-inch collar', '50–62 °F', 'Sterile bag', 'Yes'],
-  ['Chestnut mushroom', 'B', 'Front', 'One diagonal slash', '55–65 °F', 'Sterile bag', 'Yes'],
-  ['Pioppino / black poplar', 'B', 'Top', 'Closed until 2-inch pins', '60–72 °F', 'Sterile bag', 'Yes']
+  ['Blue oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', `${R.fruitF.seller} °F`, blueRange, 'Pellets and boiling water', ['yes', 'The plan’s bucket: it fruits from the holes.'], true],
+  ['Grey / pearl oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–68 °F (Grey Dove strain); blocks 55–70 °F', [55, 68], 'Pellets and boiling water', ['yes', 'Handled the same way as blue.'], true],
+  ['Phoenix / Italian oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '50–70 °F (strain); blocks 55–70 °F', [50, 70], 'Pellets and boiling water', ['yes', 'Side-fruiting, like blue.'], true],
+  ['PoHu oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–85 °F', [55, 85], 'Grain spawn into pellets', ['yes', 'Spawn a bucket straight from the grain bag.'], true],
+  ['Pink oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '68–85 °F', [68, 85], 'Pellets and boiling water', ['yes', 'Side-fruiting, in a warm room.'], false],
+  ['Lion’s mane', 'A', 'Sides', 'X’s, block upside down', '55–65 °F', [55, 65], 'Sterile bag, or pellets at 20% spawn', ['try', 'Side-fruiting, but it wants sterilized wood or a 20% spawn rate; untested in a bucket.'], true],
+  ['Shiitake', 'A', 'Whole block', 'Chill 24 hours, remove the bag', '60–68 °F', [60, 68], 'Sterile bag, then months', ['no', 'Fruits from the whole block after months of browning.'], true],
+  ['King oyster / king trumpet', 'B', 'Top', 'Cut the top off once pins form', '50–62 °F', [50, 62], 'Sterile bag', ['no', 'Fruits from the top of a sterile supplemented bag.'], true],
+  ['Black pearl king oyster', 'B', 'Top', 'Leave a 6-inch collar', '50–62 °F', [50, 62], 'Sterile bag', ['no', 'Fruits from the top of a sterile bag.'], true],
+  ['Chestnut mushroom', 'B', 'Front', 'One diagonal slash', '55–65 °F', [55, 65], 'Sterile bag', ['no', 'Fruits from one slash in a sterile block.'], true],
+  ['Pioppino / black poplar', 'B', 'Top', 'Closed until 2-inch pins', '60–72 °F', [60, 72], 'Sterile bag', ['no', 'Fruits from the top; a one-box tub suits it.'], true]
 ];
+
+// Which seasons a listed range fits: [['winter', 'summer'], label].
+function seasons([low, high]) {
+  const middle = (winter[0] + winter[1]) / 2;
+  const fits = [low <= middle && high >= middle && 'winter', high >= room[1] && 'summer'].filter(Boolean);
+  const label = fits.length === 2 ? 'Winter and summer'
+    : fits[0] === 'winter' ? (high > winter[1] ? `Winter, to ${high} °F` : 'Winter')
+      : fits[0] === 'summer' ? 'Summer' : 'Neither';
+  return [fits, label];
+}
+const seasonTone = fits => fits.length === 2 ? 'fit-best' : fits.length ? 'fit-ok' : 'fit-skip';
+const bucketBadge = { yes: ['fit-best', 'Yes'], try: ['fit-ok', 'Untested'], no: ['fit-skip', 'No'] };
+const chooser = new Map(glance.map(row => [row[0], { bucket: row[7][0], seasons: seasons(row[5])[0], fridge: row[8] ? 'yes' : 'no' }]));
+const slug = name => name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const words = text => text.toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).filter(word => word && word !== 'or');
+const allProfiles = () => Object.values(mushrooms).flat().map(([name]) => name);
+// The species guide's short names ("Grey or pearl oyster") point at the matching full profile.
+const profileFor = name => allProfiles().find(profile => words(name).every(word => words(profile).includes(word)));
 
 const total = Object.values(mushrooms).flat().length;
 const searchText = text => text.toLowerCase().replace(/[’']/g, '');
 
+function glanceRow([name, tier, where, open, range, limits, route, [bucket, bucketWhy], fridge], index) {
+  const [fits, seasonLabel] = seasons(limits);
+  const profile = profileFor(name) ?? name;
+  return `<tr${index === 0 ? ' class="is-pick"' : ''} data-glance-row data-bucket="${bucket}" data-season="${fits.join(' ')}" data-fridge="${fridge ? 'yes' : 'no'}">
+    <th scope="row"><a href="#mushroom-tiers/${slug(profile)}">${name}</a></th>
+    <td data-label="Tier"><span class="tier-letter tier-letter-sm" data-tier="${tier}">${tier}</span></td>
+    <td data-label="Fruits from">${where}</td>
+    <td data-label="Open the block">${open}</td>
+    <td data-label="Listed range">${range}</td>
+    <td data-label="Your room"><span class="fit ${seasonTone(fits)}">${seasonLabel}</span></td>
+    <td data-label="Drilled bucket"><span class="fit ${bucketBadge[bucket][0]}">${bucketBadge[bucket][1]}</span><small class="chooser-why">${bucketWhy}</small></td>
+    <td data-label="From a syringe">${route}</td>
+    <td data-label="Fridge bank">${fridge ? '<span class="fit fit-ok">Yes</span>' : '<span class="fit fit-skip">No</span><small class="chooser-why">Keep at room temperature</small>'}</td>
+  </tr>`;
+}
+
 export function mushroomTierPage() {
+  const pohu = catalog.get('pohu-grain');
   return `
     <section class="panel tier-overview">
-      <h2>What should I grow first?</h2>
+      <h2>Your first culture is chosen. Here is how to pick a second.</h2>
       <div class="tier-picks">
-        <p><strong>Best first indoor grow</strong> Blue oyster, strain ‘Harbor Blue’, on plain hardwood pellets in a 5-gallon bucket with holes. Grey or pearl oyster handles the same way, and PoHu covers a warm summer room. <a href="#grow-methods/strain">Where to buy it</a></p>
-        <p><strong>Best first outdoor grow</strong> Wine cap in a wood-chip bed. Choose shiitake for a longer-term log project.</p>
-        <p><strong>Best next kit for flavor or texture</strong> Try lion’s mane for a seafood-like bite, shiitake for umami, or king oyster for firm stems.</p>
+        <p><strong>Your first culture</strong> ‘${R.strain.short}’ blue oyster in a drilled pellet bucket, banked in the fridge. <a href="#plan">Follow the plan</a> · <a href="#grow-methods/strain">Why this strain</a></p>
+        <p><strong>A second culture for summer</strong> PoHu oyster, which Field & Forest lists at 55–85 °F, keeps a bucket going when the room passes ${summerFrom} °F. <a href="#mushroom-tiers/summer">The summer note</a></p>
+        <p><strong>Next for flavor or texture</strong> Lion’s mane, shiitake or king oyster. Each needs sterilized, supplemented blocks rather than the bucket, so a ready-to-fruit block is the easy way in. <a href="#kits">Kits</a></p>
       </div>
-      <p>Cornell recommends oysters, shiitake, and wine caps as accessible starting points. Shiitake led its specialty grower survey, with oysters and lion’s mane also popular. ${link('tierBasics')} · ${link('tierSurvey')}</p>
+      <p>Outdoors, wine cap in a wood-chip bed is the easiest start and shiitake on logs the longer project. Cornell recommends oysters, shiitake and wine caps as accessible starting points; shiitake led its specialty grower survey, with oysters and lion’s mane also popular. ${link('tierBasics')} · ${link('tierSurvey')}</p>
       <details>
         <summary>How the tiers were chosen</summary>
         <p>These S–F tiers are editorial judgments for a typical home grower. Likelihood of fruiting and beginner friendliness carry the most weight, followed by usable harvest, flavor, and novelty. Each profile also says how the mushroom fruits and what it takes to start it from a purchased culture with this guide’s beginner setup: an Instant Pot, a still-air box and no pressure canner. Ease assumes the setup listed. Commercially standard crops may still be hard at home, and climate or an ecological constraint can move a variety down the list.</p>
@@ -244,22 +293,40 @@ export function mushroomTierPage() {
       </details>
     </section>
     <section class="panel tier-glance" id="mushroom-tiers/fruiting">
-      <h2>How the beginner species fruit</h2>
-      <p class="muted">Indoor species you could start from a purchased culture, with where each one fruits from and how to open the block. Side-fruiting species suit a bucket with holes or a bag with cuts; top-fruiting ones are the few a one-box tub suits.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="How the beginner species fruit">
-        <table class="oyster-table oyster-table-wide"><caption>Fruiting at a glance</caption>
-          <thead><tr><th scope="col">Mushroom</th><th scope="col">Tier</th><th scope="col">Fruits from</th><th scope="col">Open the block</th><th scope="col">Fruiting range</th><th scope="col">From a syringe</th><th scope="col">Banks in the fridge</th></tr></thead>
-          <tbody>${glance.map(([name, tier, where, open, range, route, fridge], index) => `<tr${index === 0 ? ' class="is-pick"' : ''}><th scope="row">${name}</th><td><span class="tier-letter tier-letter-sm" data-tier="${tier}">${tier}</span></td><td>${where}</td><td>${open}</td><td>${range}</td><td>${route}</td><td>${fridge}</td></tr>`).join('')}</tbody>
+      <h2>Find a second culture</h2>
+      <p class="muted">The indoor species you could start from a bought culture, checked against your setup: does it fruit from the drilled bucket, does its listed range fit your room in winter (about ${winter[0]}–${winter[1]} °F) or summer (above ${summerFrom} °F), and can it join the vault in the fridge. The filters also narrow the full profiles further down.</p>
+      <form class="tier-filters" data-tier-filters role="search" aria-label="Filter mushrooms">
+        <div class="fields chooser-fields">
+          <label>Find a mushroom <input name="mushroom" type="search" placeholder="Name, flavor, or growing method"></label>
+          <label>Growing setup <select name="setup"><option value="">All setups</option><option>Indoor</option><option>Outdoor</option><option>Specialist</option></select></label>
+          <label>In the drilled bucket <select name="bucket"><option value="">Any fruiting setup</option><option value="yes">Fits the bucket</option><option value="try">Fits it, or worth a test bag</option></select></label>
+          <label>My room in <select name="season"><option value="">Any season</option><option value="winter">Winter, about ${winter[0]}–${winter[1]} °F</option><option value="summer">Summer, above ${summerFrom} °F</option></select></label>
+          <label>Banks in the fridge <select name="fridge"><option value="">Either way</option><option value="yes">Yes, it can join the vault</option></select></label>
+        </div>
+      </form>
+      <p class="help" data-glance-count role="status">${glance.length} of ${glance.length} indoor species</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Second-culture chooser">
+        <table class="oyster-table oyster-table-wide stack-table chooser-table"><caption>Indoor species against your bucket, room and fridge</caption>
+          <thead><tr><th scope="col">Mushroom</th><th scope="col">Tier</th><th scope="col">Fruits from</th><th scope="col">Open the block</th><th scope="col">Listed range</th><th scope="col">Your room</th><th scope="col">Drilled bucket</th><th scope="col">From a syringe</th><th scope="col">Fridge bank</th></tr></thead>
+          <tbody>${glance.map(glanceRow).join('')}</tbody>
         </table></div>
-      <p class="help">Ranges are the sellers’ own block and strain settings, mostly Field & Forest’s. “Sterile bag” means a bought sterile supplemented bag or a 15 psi canner. North Spore’s storage guidance rules out refrigerating pink oyster and almond agaricus cultures. <a href="#grow-methods/fruiting">Compare fruiting setups</a></p>
+      <p class="panel" data-glance-empty hidden>No indoor species fits all of these. Loosen a filter.</p>
+      <p class="help">Ranges are the sellers’ own strain and block settings, mostly Field & Forest’s; for grey and Italian oyster the strain listing and the block sheet differ, so both are shown. “Your room” compares each range with your room; “Drilled bucket” is the guide’s judgment from where each species fruits, and only the oysters are on the plan’s route. “Sterile bag” means a bought sterile supplemented bag or a 15 psi canner. North Spore’s storage guidance rules out refrigerating pink oyster and almond agaricus cultures. <a href="#grow-methods/fruiting">Compare fruiting setups</a></p>
       <p class="help">Sources · ${['ffOysterBlocks', 'ffLionBlocks', 'ffShiitakeBlocks', 'ffKingBlocks', 'ffPearlBlocks', 'ffChestnutBlocks', 'ffPioppinoBlocks', 'ffBlueGrain', 'ffGreyDove', 'ffItalian', 'ffPohuGrain', 'oysterStorage'].map(link).join(' · ')}</p>
-    </section>
-    <form class="tier-filters" data-tier-filters role="search" aria-label="Filter mushroom profiles">
-      <div class="fields">
-        <label>Find a mushroom <input name="mushroom" type="search" placeholder="Name, flavor, or growing method"></label>
-        <label>Growing setup <select name="setup"><option value="">All setups</option><option>Indoor</option><option>Outdoor</option><option>Specialist</option></select></label>
+      <div class="callout tier-summer" id="mushroom-tiers/summer">
+        <p><strong>When the room passes ${summerFrom} °F.</strong> Blue oyster’s listed range stops at ${blueRange[1]} °F, though North Spore says ‘${R.strain.short}’ still performs in warmer months. For the hot weeks, run a strain that likes heat: Field & Forest lists PoHu oyster at 55–85 °F and sells it as grain spawn (${money(price('pohu-grain'))} for ${pohu ? pohu[2] : '4 lb'}). Spawn a bucket straight from the bag, and plate two or three kernels in the still-air box to bank it beside ${R.strain.short}. Pink oyster fruits at 68–85 °F but can’t be refrigerated, so it can’t join the vault.</p>
+        <p class="help">Sources · ${['ffPohuGrain', 'harborBlue', 'ffBlueGrain', 'oysterStorage'].map(link).join(' · ')}</p>
       </div>
-    </form>
+    </section>
+    <section class="panel tier-guide" id="mushroom-tiers/guide">
+      <h2>Six common culinary mushrooms</h2>
+      <p class="muted">The short species guide, now kept here. Each name opens its full profile below.</p>
+      <ul class="tier-guide-list">${species.map(([name, scientific, note]) => {
+        const profile = profileFor(name);
+        return `<li><a href="#mushroom-tiers/${profile ? slug(profile) : 'fruiting'}"><strong>${name}</strong></a> <i>${scientific}</i><span>${note}</span></li>`;
+      }).join('')}</ul>
+      <p class="help">Sources · ${link('utah')} · ${link('cornell')}</p>
+    </section>
     <div class="tier-controls">
       <p class="help" data-tier-count role="status">${total} of ${total} profiles</p>
       <nav aria-label="Jump to a tier">${tiers.map(([tier]) => `<a class="chip" href="#mushroom-tiers/${tier}">Tier ${tier}</a>`).join('')}</nav>
@@ -270,8 +337,10 @@ export function mushroomTierPage() {
         <h2 tabindex="-1"><span class="tier-letter" data-tier="${tier}">${tier}</span> ${title}</h2>
         <p class="muted">${description}</p>
         <div class="tier-profiles">
-          ${mushrooms[tier].map(([name, scientific, setup, cultivation, flavor, productivity, reason, references]) => `
-            <details class="card tier-profile" data-tier-profile data-setup="${setup}">
+          ${mushrooms[tier].map(([name, scientific, setup, cultivation, flavor, productivity, reason, references]) => {
+            const fit = chooser.get(name);
+            return `
+            <details class="card tier-profile" id="mushroom-tiers/${slug(name)}" data-tier-profile data-setup="${setup}"${fit ? ` data-bucket="${fit.bucket}" data-season="${fit.seasons.join(' ')}" data-fridge="${fit.fridge}"` : ''}>
               <summary><h3>${name}</h3><p class="help"><i>${scientific}</i> · ${cultivation.split(' · ')[0]}</p></summary>
               <div class="card-body">
                 <dl class="tier-facts">
@@ -284,22 +353,46 @@ export function mushroomTierPage() {
                 </dl>
                 <p class="help">Sources · ${[...new Set([...references, ...(fruiting[name]?.[2] ?? [])])].map(link).join(' · ')}</p>
               </div>
-            </details>
-          `).join('')}
+            </details>`;
+          }).join('')}
         </div>
       </section>
     `).join('')}`;
 }
 
+// One form filters the chooser table and the profiles. The three chooser filters only know the
+// indoor species in the table, so a profile without chooser data is hidden while one is set.
 export function filterMushroomTiers(form) {
   const words = searchText(form.elements.mushroom.value).trim().split(/\s+/).filter(Boolean);
   const setup = form.elements.setup.value;
+  const bucket = form.elements.bucket?.value ?? '';
+  const season = form.elements.season?.value ?? '';
+  const fridge = form.elements.fridge?.value ?? '';
+  const choosing = Boolean(bucket || season || fridge);
+  const fits = item => Boolean(item.dataset.bucket) &&
+    (!bucket || (bucket === 'yes' ? item.dataset.bucket === 'yes' : ['yes', 'try'].includes(item.dataset.bucket))) &&
+    (!season || item.dataset.season.split(' ').includes(season)) &&
+    (!fridge || item.dataset.fridge === fridge);
+
+  let rows = 0;
+  const glanceRows = document.querySelectorAll('[data-glance-row]');
+  for (const row of glanceRows) {
+    const text = searchText(row.textContent);
+    const matches = fits(row) && (!setup || setup === 'Indoor') && words.every(word => text.includes(word));
+    row.hidden = !matches;
+    rows += Number(matches);
+  }
+  const glanceCount = document.querySelector('[data-glance-count]');
+  if (glanceCount) glanceCount.textContent = `${rows} of ${glanceRows.length} indoor species`;
+  const glanceEmpty = document.querySelector('[data-glance-empty]');
+  if (glanceEmpty) glanceEmpty.hidden = rows > 0;
+
   let shown = 0;
   for (const section of document.querySelectorAll('[data-tier-section]')) {
     let count = 0;
     for (const profile of section.querySelectorAll('[data-tier-profile]')) {
       const text = searchText(profile.querySelector('summary').textContent + ' ' + profile.querySelector('.tier-facts').textContent);
-      const matches = (!setup || profile.dataset.setup.includes(setup)) && words.every(word => text.includes(word));
+      const matches = (!setup || profile.dataset.setup.includes(setup)) && (!choosing || fits(profile)) && words.every(word => text.includes(word));
       profile.hidden = !matches;
       count += Number(matches);
     }

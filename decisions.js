@@ -1,5 +1,6 @@
 import { usd } from './journal.js';
-import { purchaseCatalog } from './purchase-catalog.js';
+import { purchaseCatalog, priceCheckedOn, longDate } from './purchase-catalog.js';
+import { R } from './route.js';
 import { sourcesLine, sectionHeading } from './ui.js';
 
 // The guide's two headline decisions, shared by the home page and the grow methods page:
@@ -9,7 +10,7 @@ const catalog = new Map(purchaseCatalog.flatMap(([, items]) => items).map(item =
 const price = id => catalog.has(id) ? usd(catalog.get(id)[3] / 100) : '';
 const listing = id => catalog.get(id)?.[5] ?? '#purchase';
 
-// Seller listings checked December 1, 2026. Ranges are the sellers' own figures.
+// Seller listings; each item's checked date is in purchase-catalog.js. Ranges are the sellers' own figures.
 const sellers = [
   { id: 'harbor-lc', pick: true, seller: 'North Spore', strain: '‘Harbor Blue’ (NSPO1)', format: '10 mL liquid culture syringe, with needle and alcohol wipe',
     range: 'Fruits best cool; also performs in warmer months', verdict: 'Your pick' },
@@ -49,7 +50,7 @@ const setups = [
 
 // [mushroom, where it fruits, how to open the block, fruiting range, humidity] from Field & Forest's block instructions.
 const cuts = [
-  ['Oysters', 'Sides', 'Cut 1-inch X’s in all four sides and two in the bottom, fold the top under and stand the block upside down', 'Grey and Italian 55–70 °F; blue 55–65 °F; pink 68–85 °F', 'Above 90%'],
+  ['Oysters', 'Sides', 'Cut 1-inch X’s in all four sides and two in the bottom, fold the top under and stand the block upside down', 'Grey and Italian blocks 55–70 °F (strain listings: Grey Dove 55–68 °F, Italian 50–70 °F); blue 55–65 °F; pink 68–85 °F', 'Above 90%'],
   ['Lion’s mane', 'Sides', 'The same X pattern as oysters; spines hang from each cut', '55–65 °F', '70–80%'],
   ['Chestnut', 'Front', 'One large diagonal slash across the front', '55–65 °F', '70–85%'],
   ['Pioppino', 'Top', 'Keep the bag closed until pins are 2 inches tall, then cut the top of the bag off', '60–72 °F', '60% or more'],
@@ -60,44 +61,9 @@ const cuts = [
 
 const fit = verdict => `<span class="fit ${/pick/i.test(verdict) ? 'fit-best' : /^skip\b|no gain/i.test(verdict) ? 'fit-skip' : 'fit-ok'}">${verdict}</span>`;
 
-export function homeDecisions() {
-  const shortList = ['harbor-lc', 'harbor-plate', 'blue-lc', 'pohu-grain'].map(id => sellers.find(row => row.id === id));
-  const setupList = [[0, 'Pick', 'Mist under a loose clear bag twice a day once pins show'], [1, 'Small batches', 'Handy for testing a new strain in small blocks'], [3, 'No gain', 'Bags on the floor beat hanging bags in a trial'], [4, 'Skip', 'Open tubs give oysters many small, leggy mushrooms']];
-  return `<div class="section-head"><div><p class="eyebrow">YOUR TWO BIG DECISIONS</p><h2 id="decisions-title">What to grow, and how to fruit it</h2></div><a class="text-link" href="#grow-methods">See the whole plan</a></div>
-    <div class="decision-cards">
-      <article class="decision-card">
-        <p class="eyebrow">01 · YOUR STRAIN</p>
-        <h3>‘Harbor Blue’ blue oyster</h3>
-        <p class="decision-lede">Buy North Spore’s Harbor Blue liquid culture syringe (${price('harbor-lc')}) and make it the parent culture for your bank.</p>
-        <ul class="decision-why">
-          <li><strong>Named and rebuyable.</strong> The same strain code, NSPO1, is sold as a syringe and an agar plate, so you can always buy the identical strain again.</li>
-          <li><strong>Fits your 55–75 °F room.</strong> North Spore says it fruits best cool and still performs in warmer months.</li>
-          <li><strong>Banks in the fridge.</strong> Blue oyster keeps in cold water vials and slants; pink oyster can’t be refrigerated.</li>
-        </ul>
-        <ul class="option-list" aria-label="Where to buy it">${shortList.map(row => `<li${row.pick ? ' class="is-pick"' : ''}><a href="${listing(row.id)}">${row.seller} · ${row.strain}</a><b>${price(row.id)}</b><span>${row.format}. ${row.verdict}.</span></li>`).join('')}</ul>
-        <div class="form-actions"><button class="button" type="button" data-add-items="harbor-lc:1">Add the syringe to my shopping list</button><a class="button secondary" href="#grow-methods/strain">Compare all sellers</a></div>
-        <p class="status" data-items-status role="status"></p>
-      </article>
-      <article class="decision-card">
-        <p class="eyebrow">02 · HOW TO FRUIT IT</p>
-        <h3>A 5-gallon bucket with holes</h3>
-        <p class="decision-lede">Your one-box idea, done the oyster way: spawned pellets packed into a food-grade bucket drilled with ¼-inch holes. The mushrooms fruit out of the holes, and a loose clear bag over the bucket keeps the air moist.</p>
-        <ul class="decision-why">
-          <li><strong>Same harvest as bags.</strong> In a 2013 trial, buckets matched plastic bags for yield and had less contamination (9% against 13%).</li>
-          <li><strong>Several harvests from one fill.</strong> UW–Madison Extension keeps misting and picking for about four weeks, then reuses the bucket.</li>
-          <li><strong>The cheapest to repeat.</strong> A ${price('bucket')} bucket you keep. Each round costs about $2 of pellets plus the spawn, with no bags to throw away.</li>
-        </ul>
-        <ul class="option-list" aria-label="Fruiting setups compared">${setupList.map(([index, label, note]) => `<li${index === 0 ? ' class="is-pick"' : ''}><a href="#grow-methods/fruiting">${setups[index][0]}</a>${fit(label)}<span>${note}.</span></li>`).join('')}</ul>
-        <div class="form-actions"><button class="button" type="button" data-add-items="bucket:2,bucket-lid:1,clear-bag:1">Add the bucket setup to my list</button><a class="button secondary" href="#grow-methods/plan">Bucket steps</a></div>
-        <p class="status" data-items-status role="status"></p>
-      </article>
-    </div>
-    <p class="decisions-foot">The full route: syringe → culture bank → grain bag → pellet bucket, about five to eight weeks to the first harvest, then about four weeks of picking. <a href="#syringe">The whole plan in pictures</a> · <a href="#grow-methods/fruiting">Compare fruiting setups</a> · <a href="#process">Full process map</a></p>`;
-}
-
 export function strainSection(number) {
   return `<section class="lab-section">
-    ${sectionHeading('grow-strain', number + ' / WHERE TO BUY', 'Your parent culture: which strain, from whom', 'Every blue oyster option worth considering, checked December 1, 2026, with each seller’s own fruiting range.')}
+    ${sectionHeading('grow-strain', number + ' / WHERE TO BUY', 'Your parent culture: which strain, from whom', `Every blue oyster option worth considering, with each seller’s own fruiting range. Listings checked ${longDate(sellers.map(row => catalog.get(row.id) ? priceCheckedOn(catalog.get(row.id)) : '').filter(Boolean).sort().at(-1))}.`)}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Blue oyster strains and sellers">
       <table class="oyster-table oyster-table-wide stack-table strain-table"><caption>Parent culture options</caption>
         <thead><tr><th scope="col">Seller and strain</th><th scope="col">What you get</th><th scope="col">Price</th><th scope="col">Listed fruiting range</th><th scope="col">Verdict</th></tr></thead>
