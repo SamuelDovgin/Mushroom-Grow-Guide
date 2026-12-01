@@ -15,3 +15,5 @@ The December 2026 follow-up prioritized recent fruiting and yield comparisons, d
 ## Beginner methods follow-up
 
 The December 1, 2026 beginner-methods pass searched PubMed through NCBI E-utilities and Crossref, because the Europe PMC API returned errors that day. Queries targeted Pleurotus spawn rate, carbon dioxide and fruiting morphology, straw heat treatment, coir substrates, soybean hull supplementation, green mold with heat, and strain variation in yield. Two extension and farm reports already in the catalog (S22 and S57) were reread for their numbers. The pass also appraised research and agency sources the guide already cited for the culture bank and beginner lab pages. Records appraised from abstracts say so in their limits. See the [beginner methods note](../08_beginner_methods/README.md).
+
+An air-removal check on December 1, 2026 read the NCHFP pressure-canner and electric multicooker pages (S87, S88), reread the CDC guideline already archived as S03, and searched both Instant Pot studies for any venting step.

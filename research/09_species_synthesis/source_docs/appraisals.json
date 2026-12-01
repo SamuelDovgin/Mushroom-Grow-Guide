@@ -1,0 +1,293 @@
+[
+  {
+    "id": "R01",
+    "year": 2022,
+    "class": "Developmental review",
+    "title": "Evolutionary Morphogenesis of Sexual Fruiting Bodies in Basidiomycota: Toward a New Evo-Devo Synthesis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8612260/",
+    "finding": "Compares initiation and development across basidiomycetes. Temperature, light and other environmental cues can act at different checkpoints, with species-specific sensitivity.",
+    "limits": "A mechanism synthesis. It does not prescribe a target for an unidentified retail culture.",
+    "accessed": "2026-12-01",
+    "doi": "10.1128/MMBR.00019-21"
+  },
+  {
+    "id": "R02",
+    "year": 2020,
+    "class": "Comparative genomic study",
+    "title": "Genomic Analysis Enlightens Agaricales Lifestyle Evolution and Increasing Peroxidase Diversity",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8480192/",
+    "finding": "Phylogenomics indicates distinct and partly convergent lignocellulose-decay lifestyles across Agaricales lineages.",
+    "limits": "Relatedness is a search cue. Genomic capacity does not establish yields or schedules on retail substrate.",
+    "accessed": "2026-12-01",
+    "doi": "10.1093/molbev/msaa301"
+  },
+  {
+    "id": "R03",
+    "year": 2024,
+    "class": "Land-grant extension",
+    "title": "Basic Procedures for Agaricus Mushroom Growing",
+    "url": "https://extension.psu.edu/basic-procedures-for-agaricus-mushroom-growing",
+    "finding": "Penn State distinguishes composting, spawning, case run, pinning and harvest. Its commercial example starts harvesting about 15–21 days after casing and 7–8 weeks from the beginning of composting.",
+    "limits": "A stage clock and process definition. It does not establish a single kit schedule or casing recipe.",
+    "accessed": "2026-12-01"
+  },
+  {
+    "id": "R04",
+    "year": 2025,
+    "class": "Primary crop and genomic study",
+    "title": "Pan-genome analysis reveals genomic variations during enoki mushroom domestication, with emphasis on genetic signatures of cap color and stipe length",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536602/",
+    "finding": "Compared 199 wild and cultivated Flammulina filiformis strains and documented supplemented-substrate growth and cold stimulation at 15 °C in the production comparison.",
+    "limits": "Cultivated enoki shape involves genetics and environment. This induction temperature is from one production method, and is not a later-stage universal temperature.",
+    "accessed": "2026-12-01",
+    "doi": "10.1016/j.jare.2024.11.005"
+  },
+  {
+    "id": "R05",
+    "year": 2021,
+    "class": "Research review",
+    "title": "Successes and challenges in the sustainable cultivation of edible mycorrhizal fungi – furthering the dream",
+    "url": "https://www.jstage.jst.go.jp/article/mycosci/62/1/62_MYC520/_html/-char/en",
+    "finding": "Distinguishes establishing tree symbiosis, field establishment and fruiting for truffles, chanterelles, boletes and matsutake.",
+    "limits": "The maturity of each cultivation system differs. Successful root infection cannot be counted as fruiting success.",
+    "accessed": "2026-12-01",
+    "doi": "10.47371/mycosci.2020.11.007"
+  },
+  {
+    "id": "R06",
+    "year": 2025,
+    "class": "Primary crop study",
+    "title": "Domestication Cultivation and Nutritional Analysis of Hericium coralloides",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12653868/",
+    "finding": "Research team isolated and fruited coral tooth strain SH001. It assayed growth under different conditions and reported fruit-body composition separately.",
+    "limits": "An in-vitro medium or temperature choice cannot be transferred to the cropping room. Existing core PMC12653868 provides a local copy.",
+    "accessed": "2026-12-01",
+    "doi": "10.3390/jof11110785"
+  },
+  {
+    "id": "R07",
+    "year": 2020,
+    "class": "Government institute technical manual",
+    "title": "Technologies Developed by ICAR-Directorate of Mushroom Research",
+    "url": "https://dmrsolan.res.in/TechnologiesDevelopedDMRBook20201.pdf",
+    "finding": "Separate crop sections document straw and casing for milky mushroom, as well as a warm adapted straw mushroom workflow.",
+    "limits": "Climate and identified crop matter. Agaricus casing and Volvariella production use different sequences. The original institute PDF remains linked.",
+    "accessed": "2026-12-01"
+  },
+  {
+    "id": "R08",
+    "year": 2026,
+    "class": "Primary field crop trial",
+    "title": "Exogenous Nutrient Bag Formulations Affect Soil Fertility and Microbial Communities in Morchella sextelata Cultivation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565747/",
+    "finding": "Compared outside nutrient-bag formulas for strain QJ-2. The top trial formulation yielded 1.32 kg/m² against 1.03 kg/m² for the control on that field system.",
+    "limits": "This is a documented QJ-2 soil crop. It does not establish an indoor recipe or transfer to other morel species.",
+    "accessed": "2026-12-01",
+    "doi": "10.3390/biology15171505",
+    "copy": {
+      "name": "R08.pdf",
+      "url": "https://mdpi-res.com/d_attachment/biology/biology-15-01505/article_deploy/biology-15-01505.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "bytes": 1875235,
+      "sha256": "f65ffc37a560b9ab10b6fa57d73fd75da5b93d499fffbdb00d57422f9f876649"
+    }
+  },
+  {
+    "id": "R09",
+    "year": 2025,
+    "class": "Primary crop trial",
+    "title": "Spent casing, Sphagnum moss, grass fibers, and green compost as peat alternatives in casing soils for Agaricus bisporus cultivation",
+    "url": "https://www.nature.com/articles/s41598-025-20453-4",
+    "finding": "Wageningen compared several peat alternatives on phase III compost, tracking yield and blotch over two flushes. Several tested replacements retained yield, with an exception for unsteamed grass.",
+    "limits": "Within those formulations, and not a recommendation to substitute random compost or coir. Publisher uses CC BY-NC-ND, so the full text remains linked here.",
+    "accessed": "2026-12-01",
+    "doi": "10.1038/s41598-025-20453-4"
+  },
+  {
+    "id": "R10",
+    "year": 2026,
+    "class": "Primary crop trial",
+    "title": "A New Record of Auricularia heimuer in Thailand: Optimal Conditions for Mycelial Growth, Inoculum Production, Cultivation Performance and a Favorable Nutritional Profile",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13705923/",
+    "finding": "Compared agar, inoculum and the yield of named Auricularia strains across substrate formulas. SL150 on rubber sawdust and Dipterocarpus leaves yielded 43.86 g/bag and 37.59% BE in the best combination. On plain rubber sawdust, the two A. heimuer lines had lower yield than the A. cornea comparator.",
+    "limits": "Useful for an identified wood ear line. Existing core PMC13705923 provides the catalog record. Common name alone does not match the tested species.",
+    "accessed": "2026-12-01",
+    "doi": "10.3390/life16101647"
+  },
+  {
+    "id": "R11",
+    "year": 2022,
+    "class": "Primary crop and composition study",
+    "title": "Biochemical Approaches on Commercial Strains of Agaricus subrufescens Growing under Two Environmental Cultivation Conditions",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9224743/",
+    "finding": "Compared commercial almond Agaricus strains in field and controlled systems with chemistry endpoints.",
+    "limits": "Shows cropping feasibility in both settings for certain strains. Its composition endpoint does not rank home productivity or bed recipes.",
+    "accessed": "2026-12-01",
+    "doi": "10.3390/jof8060616"
+  },
+  {
+    "id": "R12",
+    "year": 2026,
+    "class": "Primary domestication study",
+    "title": "Molecular Identification and Cultivation Optimization of a Wild Macrocybe gigantea Strain for Commercial Domestication",
+    "url": "https://eng.vjas.vn/index.php/vjas/article/view/728",
+    "finding": "Vietnam Journal of Agricultural Sciences reports identification of Mac-1 and comparisons of culture, spawn and fruiting substrate.",
+    "limits": "A single accession and its conditions. No basis for universal yield or a broad home schedule. Use with the older Kagoshima field work for compost context.",
+    "accessed": "2026-12-01",
+    "doi": "10.31817/vjas.2026.9.sp1.03"
+  },
+  {
+    "id": "R13",
+    "year": 2009,
+    "class": "Primary mechanism study",
+    "title": "Volatile C8 compounds and pseudomonads influence primordium formation of Agaricus bisporus",
+    "url": "https://researchers.mq.edu.au/en/publications/volatile-c8-compounds-and-pseudomonads-influence-primordium-forma/",
+    "finding": "Researchers measured casing, air exchange, and inhibition by fungal volatiles in relation to primordia.",
+    "limits": "Shows species-specific induction mechanisms. It does not demonstrate that a home casing should receive an isolated culture or added volatiles.",
+    "accessed": "2026-12-01",
+    "doi": "10.3852/07-194"
+  },
+  {
+    "id": "R14",
+    "year": 1978,
+    "class": "Primary vegetative-culture study",
+    "title": "Exogenous regulators in the mycelium of Pleurotus ostreatus after exogenous application",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/564319/",
+    "finding": "Synthetic vegetative culture was used to follow added plant growth regulators in the medium and mycelium.",
+    "limits": "Neither a fruit-body yield trial nor a validated production recipe for using a plant hormone.",
+    "accessed": "2026-12-01",
+    "doi": "10.1007/BF02876596"
+  },
+  {
+    "id": "R15",
+    "year": 2024,
+    "class": "Primary ecological study",
+    "title": "Modelling environmental drivers of Tuber melanosporum extraradical mycelium in productive holm oak plantations and forests",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0378112724003001",
+    "finding": "Measured environmental associations with soil mycelium in forests and truffle orchards associated with holm oak.",
+    "limits": "Soil mycelium distribution is an earlier and different endpoint from harvested truffle yield.",
+    "accessed": "2026-12-01"
+  },
+  {
+    "id": "R16",
+    "year": 2002,
+    "class": "Government forestry station crop trial",
+    "title": "Cultivation of Macrocybe gigantea (Massee) Pegler and Lodge",
+    "url": "https://www.pref.kagoshima.jp/ad09/documents/113252_20240502140953-1.pdf",
+    "finding": "The experimental station compared woody feeds and placement. Bark compost with wheat bran supported fruiting in the reported system.",
+    "limits": "Older single system. Mac-1 is a different study and should retain its own culture and recipe. Publisher copy is linked.",
+    "accessed": "2026-12-01"
+  },
+  {
+    "id": "SE01",
+    "year": 2025,
+    "class": "Primary crop and composition study",
+    "title": "Selenium Uptake by Hericium erinaceus Basidiocarps on Various Substrates and Their Effect on Growth and Yield",
+    "url": "https://www.mdpi.com/2077-0472/15/5/460",
+    "finding": "Jozífek and colleagues compared four named strains and different supplements. Best-yielding treatment differed by strain. In the supplement comparison, soybean hulls gave the highest reported biological efficiency, whereas the wheat-bran control gave the highest harvested tissue selenium.",
+    "limits": "Strain, substrate and endpoint are inseparable from the results. This does not supply a home dose or serving recommendation.",
+    "accessed": "2026-12-01",
+    "doi": "10.3390/agriculture15050460",
+    "copy": {
+      "name": "SE01.pdf",
+      "url": "https://mdpi-res.com/d_attachment/agriculture/agriculture-15-00460/article_deploy/agriculture-15-00460.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "bytes": 1123513,
+      "sha256": "f7139402936d07f61d255ac49b0cc173e2e89833b2be1ce7fd89d00571969e07"
+    }
+  },
+  {
+    "id": "SE02",
+    "year": 2025,
+    "class": "Primary crop and proteomics study",
+    "title": "Astral-based DIA proteomics analysis reveals the effects of selenium on Pleurotus pulmonarius",
+    "url": "https://www.nature.com/articles/s41598-025-13343-2",
+    "finding": "Xin xiu169 showed a higher yield in a lower treatment, reduced yield at the highest treatment, and increased harvested tissue selenium across treatments.",
+    "limits": "The abstract calls the highest treatment selenate and the methods/results call it selenite. The reported pattern of yield holds within the trial, while form/concentration transfer is unresolved. Publisher uses CC BY-NC-ND.",
+    "accessed": "2026-12-01",
+    "doi": "10.1038/s41598-025-13343-2"
+  },
+  {
+    "id": "SE03",
+    "year": 2026,
+    "class": "Primary crop and composition study",
+    "title": "Effects of Supplementation with Different Concentrations of Selenium on Fruiting Bodies and Substrate Microbial Community Dynamics in Pleurotus ostreatus Cultivation",
+    "url": "https://www.mdpi.com/2077-0472/16/17/1848",
+    "finding": "Daye 39 trial measured eight flushes. The highest treatments failed to fruit. Harvest selenium and yield differed across treatments and flushes.",
+    "limits": "A controlled single-cultivar study. Fresh/dry basis and chemical form need to be retained, and its values cannot be transferred to another cultivar or home food use.",
+    "accessed": "2026-12-01",
+    "doi": "10.3390/agriculture16171848",
+    "copy": {
+      "name": "SE03.pdf",
+      "url": "https://mdpi-res.com/d_attachment/agriculture/agriculture-16-01848/article_deploy/agriculture-16-01848.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "bytes": 828392,
+      "sha256": "377897740b1b52ec0c8939a39e788afddf4a6294b17dc7d2ce065d8eb78cb876"
+    }
+  },
+  {
+    "id": "SE04",
+    "year": 2026,
+    "class": "Primary composition study",
+    "title": "Influence of substrate selenium species on selenium metabolism in Pleurotus mushrooms: Selenite-induced synthesis of methylergothioneine and methylselenoneine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42966169/",
+    "finding": "Compared three edible Pleurotus species and two selenium forms using extracted fractions and chemical speciation.",
+    "limits": "A metabolite comparison and abstract-level appraisal. The resulting fractions do not rank edible yield or establish serving exposure.",
+    "accessed": "2026-12-01",
+    "doi": "10.1016/j.jtemb.2026.127983"
+  },
+  {
+    "id": "SE05",
+    "year": 2026,
+    "class": "Primary composition study",
+    "title": "Identification of new selenium compounds produced by edible mushrooms",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0308814625040154",
+    "finding": "Compared chemical forms taken up and transformed by P. ostreatus and H. coralloides.",
+    "limits": "Composition and analytical identification evidence. Species, tissue and source form must be tracked.",
+    "accessed": "2026-12-01",
+    "doi": "10.1016/j.foodchem.2025.146763"
+  },
+  {
+    "id": "SE06",
+    "year": 2018,
+    "class": "Primary composition study",
+    "title": "Effects of selenium application on Se content and speciation in Lentinula edodes",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29884371/",
+    "finding": "Measured selenium form and harvested concentration after controlled input changes and at different sampling times.",
+    "limits": "Input form and harvest timing affect reported composition. Abstract evidence does not provide a validated household application.",
+    "accessed": "2026-12-01",
+    "doi": "10.1016/j.foodchem.2018.05.087"
+  },
+  {
+    "id": "SE07",
+    "year": 2017,
+    "class": "Primary composition study",
+    "title": "Cultivation of Agaricus bisporus enriched with selenium, zinc and copper",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27218432/",
+    "finding": "Tested Se, Zn and Cu accumulation in harvested fruit bodies under enrichment conditions.",
+    "limits": "Multiple elements and a dry-mass reporting basis matter. This cannot establish safety for unmeasured fresh home produce.",
+    "accessed": "2026-12-01",
+    "doi": "10.1002/jsfa.7816"
+  },
+  {
+    "id": "SE08",
+    "year": 2018,
+    "class": "Primary multi-species crop study",
+    "title": "Selenium-rich mushrooms cultivation on a wheat straw substrate from seleniferous area in Punjab, India",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30262305/",
+    "finding": "Compared several edible species, including Volvariella and Pleurotus, on naturally Se-rich straw. Reported no reduction in productivity under their tested conditions.",
+    "limits": "Field-residue background and speciation differ from deliberate addition of a pure chemical. An abstract-level comparison.",
+    "accessed": "2026-12-01",
+    "doi": "10.1016/j.jtemb.2018.07.027"
+  },
+  {
+    "id": "SE09",
+    "year": null,
+    "class": "NIH public health guidance",
+    "title": "Selenium — Health Professional Fact Sheet",
+    "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+    "finding": "Summarizes essentiality and the health effects of excess intake.",
+    "limits": "General human nutrition context. Food selenium requires actual lot-specific measurement, particularly in an enriched crop.",
+    "accessed": "2026-12-01"
+  }
+]

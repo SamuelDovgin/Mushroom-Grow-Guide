@@ -1727,6 +1727,34 @@
     ]
   },
   {
+    "id": "S87",
+    "year": null,
+    "topics": [
+      "pressure"
+    ],
+    "title": "National Center for Home Food Preservation: Using Pressure Canners",
+    "url": "https://nchfp.uga.edu/how/can/general-information/using-pressure-canners/",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Air trapped in a pressure canner lowers the temperature reached at a given pressure and causes underprocessing, so USDA recommends venting every pressure canner for 10 minutes before pressurizing. Timing starts once a continuous funnel of steam leaves the open vent pipe; the weight goes on afterward and the canner pressurizes over the next 3–10 minutes.",
+    "limits": "Written for stovetop canners and food canning. It does not describe or validate air removal in an electric multicooker such as the Instant Pot Pro.",
+    "authors": []
+  },
+  {
+    "id": "S88",
+    "year": null,
+    "topics": [
+      "pressure"
+    ],
+    "title": "National Center for Home Food Preservation: Canning in Electric Multi-Cookers",
+    "url": "https://nchfp.uga.edu/newsflash/canning-in-electric-multi-cookers",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "NCHFP does not support USDA canning processes in electric multi-cookers. Reasons given: no thermal process work tracked jar temperatures in them; temperature, not pressure, is what matters, and air mixed into steam is cooler than pure steam at the same pressure; power fluctuations may go unnoticed; and small cookers heat and cool faster, losing lethality that USDA process times count on.",
+    "limits": "Food-canning guidance. It explains why an electric cooker’s pressure reading cannot stand in for a validated temperature, but it tests no mushroom media.",
+    "authors": []
+  },
+  {
     "id": "PMC12111476",
     "title": "The Domestication and Cultivation of Pholiota adiposa and Its High-Temperature Adaptability: Enhancing the Utilization of Agricultural Residues and Grain Nutrition in Northeast China",
     "year": 2025,

@@ -9,6 +9,7 @@ import { purchasePage, refreshPurchasePage, updatePurchaseQuantity } from './pur
 import { cultureBankPage, bankTracker, refreshBankPlan, submitBank, bankAction, initLifeChart } from './culture-bank.js';
 import { starterLabPage, addStarterKit } from './starter-lab.js';
 import { growMethodsPage, addItems } from './grow-methods.js';
+import { processPage } from './process-map.js';
 
 const state = initialState();
 state.purchaseQuantities ??= {};
@@ -32,6 +33,7 @@ const routeData = {
   suppliers: ['Compare starter kits', 'Prices in USD are snapshots from vendor listings checked November 30, 2026. Check the listing for current stock and shipping at checkout.', 'Starter kits'],
   purchase: ['Cultivation shopping list', 'Compare kits, cultures, media, substrate, equipment, and harvest supplies. Add what you need to estimate your cost.', 'Shopping list'],
   recipes: ['Cultivation recipes', 'Start with a published protocol for the species, spawn, and substrate you plan to use.', 'Recipes'],
+  process: ['Your full process, start to finish', 'Every stage from an empty table to a harvest and back to the bank, with links to the steps and the research behind each one.', 'Full process map'],
   lab: ['Cultivation Lab', 'Jars and lids, agar, liquid culture, grain spawn and the limits of an Instant Pot — the equipment side of making your own spawn.'],
   'starter-lab': ['Beginner lab setup', 'What to buy, how to build a still-air box, how long to run the Instant Pot, and how to make agar and water vials. No flow hood needed.'],
   'culture-bank': ['Culture bank', 'Buy a strain once. Store it several ways, draw a fresh working culture from the bank whenever you need one, and keep every grow a few transfers from the original.'],
@@ -50,7 +52,7 @@ const navLabel = route => routeData[route][2] ?? routeData[route][0];
 
 const siteMap = [
   ['Get started', ['start', 'grow-methods', 'finder', 'mushroom-tiers', 'species', 'suppliers', 'purchase']],
-  ['Make your own', ['starter-lab', 'culture-bank', 'lab', 'oyster-guide', 'recipes', 'equipment', 'setup']],
+  ['Make your own', ['process', 'starter-lab', 'culture-bank', 'lab', 'oyster-guide', 'recipes', 'equipment', 'setup']],
   ['Learn', ['learn', 'fundamentals', 'environment', 'harvest', 'troubleshoot', 'cooking']],
   ['Track and plan', ['grows', 'calendar', 'calculators', 'resources']]
 ];
@@ -69,9 +71,9 @@ const journeys = [
     ['purchase', 'Shopping list', 'Price out kits, cultures and supplies.']
   ]],
   ['Making your own', 'Keep a culture, make spawn and fill your own blocks.', [
+    ['process', 'Full process map', 'Every stage in order, with the research behind each.'],
     ['starter-lab', 'Beginner lab setup', 'What to buy, a still-air box, agar and Instant Pot times.'],
     ['culture-bank', 'Culture bank', 'Store one strain for years and draw working cultures from it.'],
-    ['lab', 'Cultivation Lab', 'Jars, agar, liquid culture and Instant Pot limits.'],
     ['oyster-guide', 'Blue oyster guide', 'From one syringe to three test blocks.']
   ]],
   ['Growing now', 'Track batches, fix problems and plan the next round.', [
@@ -141,6 +143,7 @@ function renderContent(route) {
     case 'culture-bank': return cultureBankPage(state);
     case 'starter-lab': return starterLabPage();
     case 'grow-methods': return growMethodsPage();
+    case 'process': return processPage();
     case 'setup': return setupPage(link);
     case 'oyster-guide': return oysterGuide();
     case 'equipment': return '<p class="page-actions">' + routeLink('purchase') + '</p>' + cards(route);
@@ -155,9 +158,9 @@ function renderContent(route) {
 
 // Old links that moved when the personal plan got its own page.
 const legacyHashes = { 'lab/target-setup': 'setup/target', 'lab/current-setup': 'setup/current' };
-const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/', 'culture-bank': 'bank-', setup: 'setup-', 'starter-lab': 'starter-', 'grow-methods': 'grow-' };
+const anchorPrefix = { learn: 'module-', lab: 'lab-', 'oyster-guide': 'oyster-', 'mushroom-tiers': 'mushroom-tiers/', 'culture-bank': 'bank-', setup: 'setup-', 'starter-lab': 'starter-', 'grow-methods': 'grow-', process: 'process-' };
 // Pages where an in-page link should scroll instead of re-rendering.
-const documentRoutes = new Set(['learn', 'lab', 'oyster-guide', 'mushroom-tiers', 'culture-bank', 'setup', 'starter-lab', 'grow-methods']);
+const documentRoutes = new Set(['learn', 'lab', 'oyster-guide', 'mushroom-tiers', 'culture-bank', 'setup', 'starter-lab', 'grow-methods', 'process']);
 
 function getRoute() {
   let hash = location.hash.slice(1);

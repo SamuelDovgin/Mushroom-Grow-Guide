@@ -126,6 +126,8 @@ export const sources = {
   basementStrains: ['SARE · Six oyster strains in an unheated Illinois basement (2024)', 'https://projects.sare.org/project-reports/fnc22-1358/'],
   pasteurizationTrial: ['Wageningen University · Pasteurization and sterilization methods for oyster substrate (2024)', 'https://research.wur.nl/en/publications/evaluation-of-different-pasteurization-and-sterilization-methods-/'],
   cornellMethods: ['Cornell Small Farms · Four methods of commercial cultivation', 'https://smallfarms.cornell.edu/resources/methods-of-commercial-mushroom-cultivation-in-the-northeastern-united-states/4-four-methods-of-commercial-cultivation/'],
+  nchfpVent: ['National Center for Home Food Preservation · Using pressure canners (10-minute venting)', 'https://nchfp.uga.edu/how/can/general-information/using-pressure-canners/'],
+  nchfpMulticooker: ['National Center for Home Food Preservation · Canning in electric multi-cookers', 'https://nchfp.uga.edu/newsflash/canning-in-electric-multi-cookers'],
   photo: ['Bernard Spragg. NZ · Oyster mushroom photograph (CC0)', 'https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus,_(26156491568).jpg']
 };
 
@@ -216,7 +218,7 @@ export const labTopics = [
   [
     "Can my Instant Pot Pro sterilize mushroom substrate?",
     "Useful for small-scale experiments, but not equivalent to a 15 PSI pressure canner.",
-    "<strong>What gets treated?</strong> Blank agar and liquid media, hydrated grain for spawn, and nutrient-rich fruiting substrate are treated before adding live mycelium. Plain straw can be pasteurized instead. Do not pressure-cook inoculated bags or living cultures.<br><br><strong>Equipment:</strong> The original 6-qt Pro reaches 10.2–11.6 PSI on High (roughly 115–117°C near sea level); a conventional 15 PSI canner reaches roughly 121°C. The 2018 and 2025 laboratory studies found that 150-minute cycles in tested Instant Pot models could inactivate steam biological indicators; neither validates a dense substrate bag or this Pro model. A longer timer is not proof of equivalent heat penetration.<br><br><strong>What growers report:</strong> One Reddit grower reported a successful blue oyster block after about three hours of Instant Pot treatment; another favors the device for agar and liquid culture rather than dense Master’s Mix; a bulk-substrate report describes a burn error. These are individual reports, not a controlled comparison or validated recipe.<br><br><strong>Operating limits:</strong> Use only equipment, containers and loads permitted by your exact manual. Never put loose sawdust on the heating base, allow plastic or expanding material near valves, use sealed non-venting containers, alter the pressure valve, or exceed fill limits. The 6-qt Pro lists 375 mL (1½ cups) minimum pressure-cooking liquid; that is not a validated water quantity for a prolonged substrate cycle. Use full natural release and wait for the float valve to drop; never force the lid. If a cycle aborts, do not count it as a completed treatment. A dedicated 15 PSI canner or purchased sterile substrate is the reliable next step for dense supplemented bags.",
+    "<strong>What gets treated?</strong> Blank agar and liquid media, hydrated grain for spawn, and nutrient-rich fruiting substrate are treated before adding live mycelium. Plain straw can be pasteurized instead. Do not pressure-cook inoculated bags or living cultures.<br><br><strong>Equipment:</strong> The original 6-qt Pro reaches 10.2–11.6 PSI on High (roughly 115–117°C near sea level); a conventional 15 PSI canner reaches roughly 121°C. The 2018 and 2025 laboratory studies found that 150-minute cycles in tested Instant Pot models could inactivate steam biological indicators; neither validates a dense substrate bag or this Pro model. A longer timer is not proof of equivalent heat penetration.<br><br><strong>What growers report:</strong> One Reddit grower reported a successful blue oyster block after about three hours of Instant Pot treatment; another favors the device for agar and liquid culture rather than dense Master’s Mix; a bulk-substrate report describes a burn error. These are individual reports, not a controlled comparison or validated recipe.<br><br><strong>Operating limits:</strong> Use only equipment, containers and loads permitted by your exact manual. Never put loose sawdust on the heating base, allow plastic or expanding material near valves, use sealed non-venting containers, alter the pressure valve, or exceed fill limits. The 6-qt Pro lists 375 mL (1½ cups) minimum pressure-cooking liquid; that is not a validated water quantity for a prolonged substrate cycle. A stovetop canner vents a steady stream of steam for 10 minutes before the weight goes on, because air left inside lowers the temperature at the same pressure; the Pro has no such stage and clears air only until its float valve seals. Use full natural release and wait for the float valve to drop; never force the lid. If a cycle aborts, do not count it as a completed treatment. A dedicated 15 PSI canner or purchased sterile substrate is the reliable next step for dense supplemented bags.",
     [
       "ipmanual",
       "ipstudy",
@@ -224,7 +226,9 @@ export const labTopics = [
       "stages",
       "ipreddit1",
       "ipreddit2",
-      "ipreddit3"
+      "ipreddit3",
+      "nchfpVent",
+      "nchfpMulticooker"
     ]
   ],
   [

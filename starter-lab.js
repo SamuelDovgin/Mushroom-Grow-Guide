@@ -7,7 +7,7 @@ import { card, sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
 
 const sections = [
   ['buy', 'What to buy'], ['box', 'Still-air box'], ['alcohol', '70% alcohol'], ['tools', 'Scalpel and tools'],
-  ['pot', 'Sterilizing in the Instant Pot'], ['agar', 'Make agar plates'], ['vials', 'Water vials'], ['week', 'Your first lab week']
+  ['pot', 'Sterilizing in the Instant Pot'], ['agar', 'Make agar plates'], ['broth', 'Liquid culture broth'], ['vials', 'Water vials'], ['week', 'Your first lab week']
 ];
 
 const catalog = new Map(purchaseCatalog.flatMap(([, items]) => items).map(item => [item[0], item]));
@@ -149,6 +149,7 @@ const potTable = `<div class="table-wrap" tabindex="0" role="region" aria-label=
     <thead><tr><th scope="col">Item</th><th scope="col">How to load it</th><th scope="col">Time on High</th><th scope="col">Why that long</th></tr></thead>
     <tbody>
       <tr><th scope="row">Agar</th><td data-label="How to load it">Up to 250 mL in a pint jar (half full at most), foil over the mouth or the lid loosened</td><td data-label="Time on High"><strong>150 min</strong></td><td data-label="Why that long">The only time that killed heat-resistant spore indicators in both Instant Pot studies. Agar made this way performed like autoclaved agar.</td></tr>
+      <tr><th scope="row">Liquid culture broth</th><td data-label="How to load it">16 oz jar no more than half full, filtered injection-port lid on finger-tight with foil over it</td><td data-label="Time on High"><span><strong>150 min</strong>, same run</span></td><td data-label="Why that long">Plain broth is the easiest load: 15 minutes cleared ordinary microbes from 1.5 L of broth in 2018. The 150-minute cycle adds the spore-level margin.</td></tr>
       <tr><th scope="row">Water vials</th><td data-label="How to load it">Vials two-thirds full, caps loosened a quarter turn, standing in a pint jar with foil over it</td><td data-label="Time on High"><span><strong>150 min</strong>, same run</span></td><td data-label="Why that long">Same evidence. Plain water is the easiest load, but the vials are your long-term bank.</td></tr>
       <tr><th scope="row">Steel tools</th><td data-label="How to load it">Two layers of foil, standing upright in a jar</td><td data-label="Time on High">Ride along in the 150-min run; at least 30 min on their own</td><td data-label="Why that long">Foil-wrapped tools were clean after 15 min; hinged scissors needed 30. That test used soil microbes, not spores.</td></tr>
       <tr><th scope="row">Empty jars and lids for later</th><td data-label="How to load it">Foil over the mouth</td><td data-label="Time on High">Same run</td><td data-label="Why that long">Saves a separate cycle.</td></tr>
@@ -173,7 +174,7 @@ export function starterLabPage() {
   return `<section class="panel guide-intro">
     <h2>A small lab on your kitchen table</h2>
     <p>Agar work and a culture bank need four things: a still box of air to work in, 70% alcohol to wipe things down, sterile disposable tools, and a way to sterilize agar and water. Your 6-quart Instant Pot Pro handles the last one with a long cycle. No flow hood, no autoclave.</p>
-    <p class="chips"><a class="chip" href="#starter-lab/buy">What to buy</a><a class="chip" href="#starter-lab/pot">Instant Pot times</a><a class="chip" href="#starter-lab/agar">Agar recipe</a><a class="chip" href="#culture-bank">Culture bank</a></p>
+    <p class="chips"><a class="chip" href="#starter-lab/buy">What to buy</a><a class="chip" href="#starter-lab/pot">Instant Pot times</a><a class="chip" href="#starter-lab/agar">Agar recipe</a><a class="chip" href="#culture-bank">Culture bank</a><a class="chip" href="#process">Full process map</a></p>
   </section>
   ${docLayout(toc('starter-lab', 'Beginner lab setup sections', sections), `
   <section class="lab-section">
@@ -239,6 +240,7 @@ export function starterLabPage() {
     <ol class="steps">
       <li><span class="when">Before you start</span><h3>Rack in, 500 mL of water</h3><p>Both Instant Pot studies used 500 mL of water in the pot. That is more than the Pro’s 375 mL minimum, a sensible margin for a long cycle.</p></li>
       <li><span class="when">Loading</span><h3>Jars on the rack, lids loose</h3><p>Agar jars no more than half full, foil over each mouth or two-piece lids just loose enough to vent. Nothing should touch the lid or block the valves, and the lid must close normally.</p></li>
+      <li><span class="when">As it heats</span><h3>Let it push the air out on its own</h3><p>Air left in the pot makes it cooler at the same pressure reading. That is why stovetop canners vent a steady stream of steam for 10 minutes before the weight goes on. The Instant Pot has no venting stage: as it heats, steam pushes some air out past the float valve until the valve rises and seals. Don’t hold the float valve down or switch the release to Venting to stretch this out; no tested procedure exists for the Pro. Both studies’ 150-minute results came from normal cycles like this.</p></li>
       <li><span class="when">Settings</span><h3>Pressure Cook, High, 150 minutes</h3><p>Use the custom Pressure Cook program with Keep Warm off. The Pro’s Sterilize preset stops at 30 minutes, too short for this. On High the Pro runs at 10.2–11.6 psi.</p></li>
       <li><span class="when">After the cycle</span><h3>Natural release only</h3><p>Let the pressure fall on its own until the float valve drops, usually 20–45 minutes or more. Venting quickly can make hot liquid boil over. Open the lid away from your face.</p></li>
       <li><span class="when">Every run</span><h3>Keep a control</h3><p>Set aside one poured plate and one water vial from every run and leave them closed at room temperature for three days. In the 2018 test, media that wasn’t sterile showed growth within one to three days at 30 °C; a cooler room can take a little longer. A clean control doesn’t prove sterility, but a contaminated one tells you the whole run failed.</p></li>
@@ -247,8 +249,11 @@ export function starterLabPage() {
       `<p>A lab autoclave reaches about 121 °C at 15 psi. On High, Instant Pots run at 10.2–11.6 psi, about 115–118 °C, so they need longer.</p>
       <ul><li><strong>2018, Instant Pot DUO80:</strong> 15 minutes sterilized 1.5 L of broth or agar of ordinary microbes. Foil-wrapped steel tools coated in soil microbes were clean after 15 minutes; hinged scissors needed 30. Heat-resistant spore indicators sitting at the bottom of a liter of water needed at least 150 minutes; half survived 120.</li>
       <li><strong>2025, Instant Pot Ultra 60:</strong> with 500 mL of water in the pot, 45, 90 and 120 minutes did not reliably kill the spore indicator; 150 minutes killed it in both runs. Agar made with that cycle grew test bacteria much like autoclaved agar. The authors kept each flask no more than half full to prevent boil-over.</li></ul>
-      <p>Neither study tested the Pro, mushroom agar or your jars, which is why every run keeps a control. Some growers use 30–45 minutes for agar and report few problems; that is experience, not a tested cycle.</p>`,
-      ['ipstudy', 'ipagar', 'ipmanual', 'cdcSteam', 'noPourReddit'])}
+      <p><strong>Trapped air.</strong> A pressure reading counts air and steam together, but only the steam sets the temperature. At the Pro’s 11.6 psi, pure steam is about 117 °C; the same reading with 2 psi of trapped air is closer to 115 °C. USDA has stovetop canners vent for 10 minutes for this reason, and the CDC notes that air left in a steam sterilizer slows heating, especially in dense or wrapped loads. Neither Instant Pot study describes a venting step before pressurizing, so their 150-minute results already include whatever air the cooker clears on its own. That is one more reason not to shorten the cycle.</p>
+      <p>The 2018 study vented each cooker within five minutes of the end of a run. This guide uses natural release instead, because jars of hot liquid can boil over when pressure drops fast.</p>
+      <p>Neither study tested the Pro, mushroom agar or your jars, which is why every run keeps a control. Some growers use 30–45 minutes for agar and report few problems; that is experience, not a tested cycle.</p>
+      <p><strong>Canning food is different.</strong> The National Center for Home Food Preservation does not support USDA canning processes in electric multicookers: temperatures inside jars haven’t been studied in them, and small cookers heat up and cool down faster than the canners those times were built on.</p>`,
+      ['ipstudy', 'ipagar', 'ipmanual', 'cdcSteam', 'nchfpVent', 'nchfpMulticooker', 'noPourReddit'])}
   </section>
 
   <section class="lab-section">
@@ -276,7 +281,30 @@ export function starterLabPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('starter-vials', '07 / BANK VIALS', 'Which vials to buy for water storage', '2 mL polypropylene cryovials with an external-thread screw cap and a silicone seal.')}
+    ${sectionHeading('starter-broth', '07 / LIQUID CULTURE', 'Make liquid culture broth', 'The two jars from the two-jar method, cooked in the same run as your agar and checked before anything living goes in.')}
+    <div class="lab-recipe-grid">
+      <div class="lab-recipe-overview"><p class="lab-eyebrow">PER 16 OZ JAR · 3% MALT</p><h3>Broth for the two jars</h3>
+        <table class="lab-table"><tr><td>Jar A (master)</td><td>200 mL distilled water + 6 g light dry malt extract</td></tr><tr><td>Jar B (working)</td><td>225 mL distilled water + 7 g light dry malt extract</td></tr><tr><td>Agar</td><td><strong>None</strong> — it must stay liquid</td></tr></table>
+        <p>North Spore’s broth uses 2% malt plus 0.2% yeast instead (4 g malt and 0.4 g yeast per 200 mL). Both are working recipes; no study ranks them. Pick one and keep it the same between batches.</p></div>
+      <div class="lab-recipe-overview"><p class="lab-eyebrow">WHAT YOU NEED</p><h3>Jars and lids</h3>
+        <p>Two 16 oz wide-mouth jars, each with a <strong>filtered injection-port lid</strong>: a 0.22 µm gas-exchange filter plus a self-healing port, so you can inject and draw culture without opening the jar.</p>
+        <p>Rather skip cooking broth? A sterile broth kit from the shopping list replaces steps 1–5.</p></div>
+    </div>
+    <ol class="steps">
+      <li><span class="when">Mix</span><h3>Dissolve the malt</h3><p>Stir the malt extract into warm distilled water until no clumps remain, then pour each jar’s amount. Malt dissolves easily; nothing needs to cook first.</p></li>
+      <li><span class="when">Fill</span><h3>Stay under half full</h3><p>A 16 oz jar holds about 470 mL, so keep each jar under about 235 mL. That leaves room to swirl and keeps hot broth from boiling over; the 2025 Instant Pot study kept its flasks no more than half full for exactly that reason.</p></li>
+      <li><span class="when">Cap</span><h3>Lid finger-tight, foil on top</h3><p>Screw the filtered lid on finger-tight, or as its maker directs for pressure cooking; the filter lets the jar breathe, and a jar must never be sealed airtight. Cover the lid with a square of foil to keep the filter dry and the port clean.</p></li>
+      <li><span class="when">Cook</span><h3>150 minutes with the agar</h3><p>Stand the jars on the rack with the rest of the load and follow the Instant Pot steps above: 500 mL of water in the pot, Pressure Cook on High for 150 minutes, natural release. If everything doesn’t sit flat on the rack, run the broth in a second cycle.</p></li>
+      <li><span class="when">3 days</span><h3>Cool, then watch for clouding</h3><p>Leave the sealed jars at room temperature for three days before using them. Broth that stays clear passed; cloudy or filmy broth failed and goes in the trash unopened. In the 2018 study, media that wasn’t sterile turned cloudy within one to three days at 30 °C.</p></li>
+      <li><span class="when">Inoculate</span><h3>Through the port, in the still-air box</h3><p>Wipe the port with 70% alcohol and let it dry. With a new sterile needle, inject a few milliliters from your syringe into Jar A. Jar B gets a few milliliters from Jar A once Jar A has grown. Label each jar with strain, passage, date and its role.</p></li>
+      <li><span class="when">1–2 weeks</span><h3>Grow it out</h3><p>Keep the jars at 65–75 °F and swirl gently once a day without splashing the filter. North Spore’s kit develops visible mycelium in about 7–14 days.</p></li>
+      <li><span class="when">Before a big batch</span><h3>Test it, then store it</h3><p>Broth can hide bacteria, so put a drop on a plate or inoculate one small grain jar first. Refrigerate an established master of a cold-tolerant strain. North Spore rates colonized broth from its kit for up to four months but gives the liquid cultures it sells two months, so plan on a fresh Jar A from the bank every two to four months. Never refrigerate pink oyster culture.</p></li>
+    </ol>
+    ${sourcesLine('ipstudy', 'ipagar', 'liquidKit', 'oysterStorage', 'labskills', 'cdcAlcohol', 'lcReddit')}
+  </section>
+
+  <section class="lab-section">
+    ${sectionHeading('starter-vials', '08 / BANK VIALS', 'Which vials to buy for water storage', '2 mL polypropylene cryovials with an external-thread screw cap and a silicone seal.')}
     <div class="lab-recipe-grid">
       <article class="lab-recipe-overview"><p class="lab-eyebrow">WHAT TO LOOK FOR</p><h3>2 mL cryovials</h3><ul>
         <li><strong>Polypropylene</strong>, the plastic used for lab vials that go through heat and cold.</li>
@@ -303,11 +331,11 @@ export function starterLabPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('starter-week', '08 / PUTTING IT TOGETHER', 'Your first lab week', 'From an empty table to a syringe on agar in about five days.')}
+    ${sectionHeading('starter-week', '09 / PUTTING IT TOGETHER', 'Your first lab week', 'From an empty table to a syringe on agar in about five days.')}
     <ol class="steps">
       <li><span class="when">Day 1 · 30 minutes</span><h3>Build and clean the still-air box</h3><p>Melt the holes, smooth them, wash the box and let it air out.</p></li>
-      <li><span class="when">Day 2 · about 4 hours, mostly waiting</span><h3>One Instant Pot run</h3><p>Two pint jars of agar, a pint jar of 15 water vials and your foil-wrapped tools: 500 mL of water in the pot, 150 minutes on High, natural release. Pour plates in the box once the jars are comfortable to hold, then tighten the vial caps.</p></li>
-      <li><span class="when">Days 3–5</span><h3>Wait and check</h3><p>Plates upside down and vials on the counter. Throw out anything with growth or cloudiness. Your control plate and vial tell you how the run went.</p></li>
+      <li><span class="when">Day 2 · about 4 hours, mostly waiting</span><h3>One Instant Pot run</h3><p>Agar, a pint jar of 15 water vials, the two broth jars and your foil-wrapped tools, as many as sit flat on the rack: 500 mL of water in the pot, 150 minutes on High, natural release. Run a second cycle for anything that doesn’t fit. Pour plates in the box once the agar is comfortable to hold, then tighten the vial caps.</p></li>
+      <li><span class="when">Days 3–5</span><h3>Wait and check</h3><p>Plates upside down, vials and broth jars on the counter. Throw out anything with growth or cloudiness. Your control plate and vial tell you how the run went.</p></li>
       <li><span class="when">Day 5</span><h3>Syringe onto plates</h3><p>Put a drop from the purchased syringe on two or three of the <em>purchased</em> plates, and start Jar A. Keep your homemade plates for practice and later transfers until a few batches stay clean.</p></li>
       <li><span class="when">Days 10–21</span><h3>Clean up and bank</h3><p>Move the cleanest edge to a fresh plate, then cut that plate into your water vials and slants in one session.</p></li>
     </ol>

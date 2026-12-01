@@ -130,7 +130,7 @@ export const purchaseCatalog = [
   ['Preparation, containers, and monitoring', [
     ['canner', 'Presto 23-quart pressure canner', 'Model 01781', 18599, 'Blain’s Farm & Fleet',
       'https://www.farmandfleet.com/products/532883-presto-23-qt-pressure-canner-with-recipe-book-and-canning-rack.html', 'culture block',
-      'For recipes requiring pressure processing. Verify stove compatibility, the correct rack, and the protocol’s operating requirements.'],
+      'For recipes requiring pressure processing. Verify stove compatibility, the correct rack, and the protocol’s operating requirements. Vent a steady stream of steam for 10 minutes before adding the weight, as USDA directs.'],
     ['bucket', 'Food-grade 5-gallon bucket', '1 bucket, lid separate', 598, 'Home Depot', depot('300197644'), 'bucket',
       'A reusable container for an oyster bucket. Use a compatible lid and an appropriate drill bit if you do not already have them.'],
     ['log-bit', 'Brad-point bit for plug spawn', '5/16 in, one bit', 750, 'Field & Forest', field('5-16-brad-point-drill-bit'), 'logs',

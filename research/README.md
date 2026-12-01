@@ -16,6 +16,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 | What paper or other evidence would support each card? | [06 · Guide card coverage audit](06_coverage_audit/README.md) |
 | What should I buy for home grows, and how much water should I add? | [07 · DIY substrates, species and hydration](07_diy_substrates/README.md) |
 | Which beginner method, substrate and oyster should I start with? | [08 · Beginner methods: kits, bags, buckets, tubs and beds](08_beginner_methods/README.md) |
+| How should I compare species, plan each stage, or read the selenium studies? | [09 · Beginner-to-expert species synthesis](09_species_synthesis/README.md) |
 
 ## What the evidence says
 
@@ -26,7 +27,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 
 ## Browse and maintain the archive
 
-The [source catalog](source_docs/README.md) contains **373 records**, including **88 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **375 records**, including **90 appraised sources**. There are **216 local full-text captures**, consisting of **38 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)

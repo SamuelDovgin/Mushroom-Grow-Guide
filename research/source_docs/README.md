@@ -1,6 +1,6 @@
 # Source catalog
 
-**373 records · 38 PDFs · 178 compressed full-text articles · 157 URL-only records.**
+**375 records · 38 PDFs · 178 compressed full-text articles · 159 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -889,6 +889,28 @@ Six Cordyceps militaris strains on rice, wheat and tussah pupae differed signifi
 An ascomycete grown in bottles; it supports strain and substrate matching for cordyceps, not oyster methods. Appraised from the abstract.
 
 [Original source](https://pubmed.ncbi.nlm.nih.gov/32463998/)
+
+<a id="s87"></a>
+### S87 · National Center for Home Food Preservation: Using Pressure Canners
+
+Extension guidance
+
+Air trapped in a pressure canner lowers the temperature reached at a given pressure and causes underprocessing, so USDA recommends venting every pressure canner for 10 minutes before pressurizing. Timing starts once a continuous funnel of steam leaves the open vent pipe; the weight goes on afterward and the canner pressurizes over the next 3–10 minutes.
+
+Written for stovetop canners and food canning. It does not describe or validate air removal in an electric multicooker such as the Instant Pot Pro.
+
+[Original source](https://nchfp.uga.edu/how/can/general-information/using-pressure-canners/)
+
+<a id="s88"></a>
+### S88 · National Center for Home Food Preservation: Canning in Electric Multi-Cookers
+
+Extension guidance
+
+NCHFP does not support USDA canning processes in electric multi-cookers. Reasons given: no thermal process work tracked jar temperatures in them; temperature, not pressure, is what matters, and air mixed into steam is cooler than pure steam at the same pressure; power fluctuations may go unnoticed; and small cookers heat and cool faster, losing lethality that USDA process times count on.
+
+Food-canning guidance. It explains why an electric cooker’s pressure reading cannot stand in for a validated temperature, but it tests no mushroom media.
+
+[Original source](https://nchfp.uga.edu/newsflash/canning-in-electric-multi-cookers)
 
 <a id="pmc12111476"></a>
 ### PMC12111476 · The Domestication and Cultivation of Pholiota adiposa and Its High-Temperature Adaptability: Enhancing the Utilization of Agricultural Residues and Grain Nutrition in Northeast China

@@ -1,0 +1,18 @@
+{
+  "fan_oyster_substrate": ["Pleurotus ostreatus, Pleurotus pulmonarius, Pleurotus djamor", "substrate, sawdust, wood pellets, straw, coir", true],
+  "fan_oyster_fruiting": ["Pleurotus ostreatus, Pleurotus pulmonarius, Pleurotus djamor", "fruiting, humidity, carbon dioxide, pinning, flush"],
+  "other_pleurotus": ["Pleurotus eryngii, Pleurotus tuoliensis, Pleurotus citrinopileatus", "substrate, casing, maturation, fruiting, yield", true],
+  "master_cultures": ["Pleurotus, Lentinula edodes, Hericium erinaceus, Cordyceps militaris", "subculture, degeneration, cryopreservation, storage, passage"],
+  "agar_and_broth": ["Pleurotus, Lentinula edodes, Hericium erinaceus", "agar, liquid spawn, submerged culture, culture medium"],
+  "shiitake": ["Lentinula edodes", "sawdust, wood, browning, maturation, logs, fruiting", true],
+  "hericium": ["Hericium erinaceus, Hericium coralloides, Hericium americanum", "substrate, sawdust, fruiting, yield", true],
+  "chestnut_nameko_pioppino": ["Pholiota adiposa, Pholiota microspora, Pholiota nameko, Cyclocybe aegerita, Agrocybe aegerita, Cyclocybe cylindracea", "sawdust, fruiting, substrate, cultivation", true],
+  "enoki_beech_elm_ear": ["Flammulina filiformis, Flammulina velutipes, Hypsizygus marmoreus, Hypsizygus ulmarius, Auricularia heimuer, Auricularia cornea", "fruiting, substrate, temperature, bottle"],
+  "maitake_brackets": ["Grifola frondosa, Ganoderma lucidum, Trametes versicolor, Laetiporus sulphureus, Sparassis crispa, Sparassis latifolia", "fruiting, domestication, substrate, yield"],
+  "casing_and_compost": ["Agaricus bisporus, Agaricus subrufescens, Macrocybe gigantea, Coprinus comatus, Lepista nuda, Collybia nuda", "casing, compost, cultivation, substrate, yield", true],
+  "straw_and_wine_cap": ["Stropharia rugosoannulata, Calocybe indica, Volvariella volvacea", "straw, substrate, yield, temperature, fruiting", true],
+  "partner_and_specialty": ["Tremella fuciformis, Cordyceps militaris, Morchella importuna, Morchella rufobrunnea", "fruiting, cultivation, domestication, nutrient bags", true],
+  "tree_associated": ["Tuber melanosporum, Cantharellus cibarius, Boletus edulis, Tricholoma matsutake", "orchard, cultivation, inoculation, fruiting"],
+  "selenium_oyster": ["Pleurotus ostreatus, Pleurotus djamor, Pleurotus pulmonarius, Pleurotus geesteranus, Pleurotus eryngii", "selenium, selenite, selenate", true],
+  "selenium_wood_and_compost": ["Hericium erinaceus, Hericium coralloides, Lentinula edodes, Agaricus bisporus, Grifola frondosa, Ganoderma lucidum", "selenium, selenite, selenate", true]
+}
