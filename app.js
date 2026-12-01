@@ -6,7 +6,7 @@ import { setupPage } from './my-setup.js';
 import { oysterGuide } from './oyster-guide.js';
 import { filterMushroomTiers, mushroomTierPage } from './mushroom-tiers.js';
 import { purchasePage, refreshPurchasePage, updatePurchaseQuantity } from './purchase.js';
-import { cultureBankPage, bankTracker, refreshBankPlan, submitBank, bankAction } from './culture-bank.js';
+import { cultureBankPage, bankTracker, refreshBankPlan, submitBank, bankAction, initLifeChart } from './culture-bank.js';
 
 const state = initialState();
 state.purchaseQuantities ??= {};
@@ -166,8 +166,9 @@ function getRoute() {
 const anchorTarget = (route, anchor) => anchor ? document.getElementById((anchorPrefix[route] ?? 'batch-') + anchor) : null;
 
 function focusTarget(target) {
-  const heading = target.matches('h1, h2, h3') ? target : target.querySelector('h2, h3') ?? target;
-  if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+  const heading = target.matches('h1, h2, h3') ? target
+    : target.matches('details') ? target.querySelector('summary') : target.querySelector('h2, h3') ?? target;
+  if (!heading.matches('summary') && !heading.hasAttribute('tabindex')) heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
   target.scrollIntoView();
 }
@@ -180,12 +181,19 @@ function setupToc(route) {
   updateToc();
 }
 let currentTocLink = null;
+const wideLayout = matchMedia('(min-width: 1100px)');
+// Everything above this line on screen is covered by the sticky header (and the contents bar on narrow screens).
+function stickyOffset() {
+  const header = document.querySelector('.header').getBoundingClientRect().bottom;
+  const toc = !wideLayout.matches && view.querySelector('.toc');
+  return Math.max(header, toc ? toc.getBoundingClientRect().bottom : 0) + 24;
+}
 function updateToc() {
   if (!tocTargets.length) return;
-  const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-offset')) || 120;
+  const offset = stickyOffset();
   let current = tocTargets[0][1];
   for (const [target, item] of tocTargets) {
-    if (target.getBoundingClientRect().top - offset - 8 <= 0) current = item;
+    if (target.getBoundingClientRect().top - offset <= 0) current = item;
     else break;
   }
   if (current === currentTocLink) return;
@@ -221,6 +229,7 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
     if (message) view.querySelector('.status').textContent = message;
     view.querySelectorAll('[data-tool]').forEach(refreshAnyTool);
     if (route === 'purchase') refreshPurchasePage(view, state.purchaseQuantities);
+    if (route === 'culture-bank') initLifeChart(view);
   } else {
     tocTargets = [];
   }
@@ -258,7 +267,7 @@ function redrawBank(message = '', focusId = '') {
   if (!tracker) return;
   tracker.outerHTML = bankTracker(state, message);
   const status = view.querySelector('[data-bank-status]');
-  const focus = focusId && document.getElementById('bank-entry-' + focusId);
+  const focus = focusId ? document.getElementById('bank-entry-' + focusId) : null;
   (focus?.querySelector('h3') ?? status)?.focus({ preventScroll: Boolean(focus) });
 }
 

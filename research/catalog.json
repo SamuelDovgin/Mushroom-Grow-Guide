@@ -20,7 +20,18 @@
       "format": "pdf",
       "bytes": 1193122,
       "sha256": "c2f323ca93cf8df9e1024c459cbb60d9a72a466771d3f7cbe34c77eb3a32628e"
-    }
+    },
+    "authors": [
+      "Vaille A. Swenson",
+      "Amanda D. Stacy",
+      "Michael O. Gaylor",
+      "Blake Ushijima",
+      "Benjamin Philmus",
+      "Loralyn M. Cozy",
+      "Nina M. Videau",
+      "Patrick Videau"
+    ],
+    "journal": "PLOS ONE"
   },
   {
     "id": "S02",
@@ -44,7 +55,16 @@
       "format": "pdf",
       "bytes": 915803,
       "sha256": "6a1f8124d6000ca684d991a13c98d0bd14c808889847675a59d074763dce6466"
-    }
+    },
+    "authors": [
+      "Joseph E. Rubin",
+      "Florence Huby",
+      "Roshan P. Madalagama",
+      "Shyamali de Alwis",
+      "Melinda Wyshynski",
+      "Rasika Jinadasa"
+    ],
+    "journal": "PLOS ONE"
   },
   {
     "id": "S03",
@@ -74,12 +94,12 @@
     "topics": [
       "pressure"
     ],
-    "title": "Instant Pot operating-pressure FAQ and model manual directory",
-    "url": "https://instantpot.com/pages/frequently-asked-questions",
+    "title": "Instant Pot Pro 6-quart operating pressure and model 112-0123-01 manual",
+    "url": "https://manualsfile.com/product/pznbq0xd1s.html",
     "review": "Appraised source",
     "kind": "Manufacturer or vendor guidance",
-    "finding": "Instant Pot lists 10.2–11.6 psi on High for the Pro. The model manual is the basis for capacity, liquid and operating limits.",
-    "limits": "Manufacturer cooking specifications do not demonstrate sterilization or accessory approval."
+    "finding": "The 112-0123-01 Pro manual lists High at 10.2–11.6 psi and 375 mL as the 6-quart minimum for normal pressure cooking. The official product manual directory also lists the Pro 6QT separately from the Pro Plus.",
+    "limits": "The minimum for ordinary cooking and the listed pressure range do not establish water needs, pressure equivalence or sterilization for a long mushroom-media load."
   },
   {
     "id": "S05",
@@ -201,7 +221,7 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660624/",
     "review": "Appraised source",
     "kind": "Research article",
-    "finding": "Successive transfers at passages 1, 5, 10 and 15 were sampled. DNA damage accumulated and the authors included fruiting yield as a performance endpoint.",
+    "finding": "Successive transfers at passages 1, 5, 10 and 15 were sampled. DNA damage accumulated and the commercial mushroom rate declined across five flushes as passage increased in the tested line.",
     "limits": "There is no universal passage ceiling or head-to-head ranking of home-market cultivars here.",
     "doi": "10.3390/molecules25214920",
     "pmcid": "PMC7660624",
@@ -240,7 +260,15 @@
     "kind": "Research article",
     "finding": "Fast- and slow-growing monokaryotic siblings of DkN001 differed in oxidative-stress responses and growth phenotypes.",
     "limits": "Mechanistic evidence in related monokaryons does not rank commercial dikaryons or predict blue, pearl or PoHu longevity.",
-    "doi": "10.3390/jof7100862"
+    "doi": "10.3390/jof7100862",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": {
+      "path": "source_docs/S10.pdf",
+      "url": "https://mdpi-res.com/d_attachment/jof/jof-07-00862/article_deploy/jof-07-00862-v2.pdf",
+      "format": "pdf",
+      "bytes": 3481211,
+      "sha256": "76c32ba28a480cbe44d91c8bcfb6e819c5b1596d508b3a55190af514a5f84d15"
+    }
   },
   {
     "id": "S11",
@@ -286,7 +314,11 @@
     "review": "Appraised source",
     "kind": "Research article",
     "finding": "57 of 69 evaluated isolates grew vigorously after 20 years, including 30 of 34 saprotrophic isolates and 27 of 35 mycorrhizal isolates.",
-    "limits": "This assesses regrowth under a collection protocol. It does not give home shelf-life, room-temperature storage, or unchanged fruiting guarantees."
+    "limits": "This assesses regrowth under a collection protocol. It does not give home shelf-life, room-temperature storage, or unchanged fruiting guarantees.",
+    "doi": "10.1139/w08-049",
+    "authors": [
+      "Dana L. Richter"
+    ]
   },
   {
     "id": "S13",
@@ -326,7 +358,9 @@
     "review": "Appraised source",
     "kind": "Research article",
     "finding": "Florida f6 and 45 spore-derived isolates were included in 12-year preservation work using perlite or straw-based cryopreservation.",
-    "limits": "Recovery and enzyme activity do not demonstrate unchanged yield after serial propagation or home freezing."
+    "limits": "Recovery and enzyme activity do not demonstrate unchanged yield after serial propagation or home freezing.",
+    "doi": "10.1016/j.funbio.2015.10.004",
+    "pmid": "26615755"
   },
   {
     "id": "S15",
@@ -426,13 +460,14 @@
       "species",
       "genetics"
     ],
-    "title": "Invasive golden oyster mushroom research",
+    "title": "Invasive golden oyster mushrooms are disrupting native fungal communities as they spread throughout North America",
     "url": "https://pubmed.ncbi.nlm.nih.gov/40675152/",
     "review": "Appraised source",
     "kind": "Research article",
     "finding": "Veerabahu and colleagues compared wood-decay fungal communities associated with invasive golden oyster and documented changes in native fungal communities.",
     "limits": "Evidence of ecological impact supports caution about spread. It does not measure the success of indoor kits or establish local regulation.",
-    "pmid": "40675152"
+    "pmid": "40675152",
+    "doi": "10.1016/j.cub.2025.06.049"
   },
   {
     "id": "S21",
@@ -544,12 +579,14 @@
     "topics": [
       "species"
     ],
-    "title": "Cultivation of elm oyster on different substrates",
+    "title": "Commercial Cultivation of the Elm Oyster Mushroom Hypsizygus ulmarius (Agricomycetes) on Different Substrates and Its Medicinal Benefits",
     "url": "https://pubmed.ncbi.nlm.nih.gov/36374985/",
     "review": "Appraised source",
     "kind": "Research article",
     "finding": "Substrate comparison for the edible elm oyster provides a route to species-specific growth evidence.",
-    "limits": "Elm oyster is Hypsizygus, so direct transfer of Pleurotus yield data is weak."
+    "limits": "Elm oyster is Hypsizygus, so direct transfer of Pleurotus yield data is weak.",
+    "doi": "10.1615/IntJMedMushrooms.2022045380",
+    "pmid": "36374985"
   },
   {
     "id": "S28",
@@ -557,12 +594,15 @@
     "topics": [
       "species"
     ],
-    "title": "Indoor cultivation of Morchella rufobrunnea",
+    "title": "Fungal and bacterial community dynamics in substrates during the cultivation of morels (Morchella rufobrunnea) indoors",
     "url": "https://pubmed.ncbi.nlm.nih.gov/31603508/",
     "review": "Appraised source",
     "kind": "Research article",
     "finding": "Indoor fruiting research provides evidence that the species can fruit under controlled conditions.",
-    "limits": "A controlled system is not evidence of dependable home yields."
+    "limits": "A controlled system is not evidence of dependable home yields.",
+    "doi": "10.1093/femsle/fnz215",
+    "pmid": "31603508",
+    "pmcid": "PMC6836762"
   },
   {
     "id": "S29",
@@ -571,13 +611,25 @@
       "bank"
     ],
     "title": "Preservation and Distribution of Fungal Cultures",
-    "url": "https://www.fpl.fs.usda.gov/documnts/pdf2004/fpl_2004_nakasone001.pdf",
+    "url": "https://research.fs.usda.gov/treesearch/7115",
     "review": "Appraised source",
     "kind": "Agency guidance",
     "finding": "US Forest Service culture-collection chapter covers water, refrigerated storage and cryogenic methods and why their success differs by taxon.",
     "limits": "Cross-taxon guidance cannot establish spacing of home vitality checks or fruiting retention for blue oyster.",
     "public_pdf": "https://www.fpl.fs.usda.gov/documnts/pdf2004/fpl_2004_nakasone001.pdf",
-    "license": "https://www.fs.usda.gov/about-agency/policies-and-links"
+    "license": "https://www.fs.usda.gov/about-agency/policies-and-links",
+    "authors": [
+      "Karen K. Nakasone",
+      "Stephen W. Peterson",
+      "Shung-Chang Jong"
+    ],
+    "local": {
+      "path": "source_docs/S29.pdf",
+      "url": "https://research.fs.usda.gov/download/treesearch/7115.pdf",
+      "format": "pdf",
+      "bytes": 98121,
+      "sha256": "124514c326013f6e5765aa932429c1e05bd6d4ef67425e88c4e67a4bccbced07"
+    }
   },
   {
     "id": "S30",
@@ -604,7 +656,13 @@
     "kind": "Research article",
     "review": "Appraised source",
     "finding": "A long-term collection followed 54 isolates at 5 °C. Three of three Pleurotus isolates included in the 30-year evaluation survived.",
-    "limits": "The Pleurotus denominator was three. This tested survival in refrigerated sterile water, without continuous passaging or a fruiting-yield comparison."
+    "limits": "The Pleurotus denominator was three. This tested survival in refrigerated sterile water, without continuous passaging or a fruiting-yield comparison.",
+    "doi": "10.1139/cjm-2016-0272",
+    "authors": [
+      "Dana L. Richter",
+      "Thomas A. Dixon",
+      "James E. Smith"
+    ]
   },
   {
     "id": "S32",
@@ -631,17 +689,89 @@
   {
     "id": "S33",
     "title": "Effect of Preservation Periods and Subcultures on Fruiting Body Formation of Cordyceps militaris In Vitro",
-    "year": 2011,
+    "year": 2006,
     "topics": [
       "bank",
       "species"
     ],
-    "url": "https://doi.org/10.4489/MYCO.2011.39.4.308",
-    "doi": "10.4489/MYCO.2011.39.4.308",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3769573/",
+    "doi": "10.4489/MYCO.2006.34.4.196",
     "kind": "Research article",
     "review": "Appraised source",
     "finding": "Compared preservation durations and repeated subculture using fruiting body formation as an endpoint in cultivated Cordyceps.",
-    "limits": "Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit."
+    "limits": "Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit.",
+    "pmcid": "PMC3769573",
+    "pmid": "24039498"
+  },
+  {
+    "id": "S34",
+    "title": "Comparison of effectiveness of wood decay fungi maintained by annual subculture on agar and stored in sterile water for 18 years",
+    "year": 2010,
+    "topics": [
+      "bank"
+    ],
+    "doi": "10.1139/w10-001",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20453914/",
+    "finding": "Fourteen isolates from 12 species were maintained as annual agar transfers or cold water stocks for 18 years and compared in a wood decay assay. Two taxa showed significant differences in opposite directions.",
+    "limits": "This compares retention of decay ability in a small collection. It does not measure edible oyster fruiting yield or establish a home storage superiority claim.",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "pmid": "20453914"
+  },
+  {
+    "id": "S35",
+    "title": "Long-term maintenance of fungal cultures on perlite in cryovials – an alternative for agar slants",
+    "year": 2008,
+    "topics": [
+      "bank"
+    ],
+    "doi": "10.1007/s12223-008-0084-0",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19381480/",
+    "finding": "After four years of perlite cryostorage, 33 of 35 tested basidiomycete strains were viable with the assessed characteristics unchanged.",
+    "limits": "The results refer to perlite cryovials and the study’s assays. Household glycerol stocks, oil-overlay durability and fruiting retention are separate questions.",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "pmid": "19381480"
+  },
+  {
+    "id": "S36",
+    "title": "Production of liquid spawn of an edible grey oyster mushroom, Pleurotus pulmonarius (Fr.) Quél by submerged fermentation and sporophore yield on rubber wood sawdust",
+    "year": 2013,
+    "topics": [
+      "liquid",
+      "substrate"
+    ],
+    "doi": "10.1016/j.scienta.2013.06.026",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0304423813003129",
+    "finding": "A 2 L stirred-tank system made liquid spawn for rubberwood sawdust. In the reported system liquid spawn produced greater yield than grain spawn.",
+    "limits": "The organism, oxygen transfer, substrate, inoculum and equipment differ from a 16 oz home broth jar.",
+    "review": "Appraised source",
+    "kind": "Research article"
+  },
+  {
+    "id": "S37",
+    "title": "Comparative evaluation of different spawn substrates on the growth and yield of oyster mushroom",
+    "year": 2023,
+    "topics": [
+      "liquid",
+      "substrate"
+    ],
+    "doi": null,
+    "url": "https://epubs.icar.org.in/index.php/MR/article/view/137484",
+    "finding": "For P. djamor the wheat-grain control colonized and pinned earlier than liquid spawn and gave a higher reported yield (68% versus 54% in the publisher abstract). The study also compared straw-based and wheat-grain spawn for two oyster species.",
+    "limits": "The strain and production methods differed from the P. pulmonarius comparison in S36. The publisher abstract establishes the direction but does not warrant home-scale generalization.",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "authors": [
+      "Parul Verma",
+      "Manoj Nath",
+      "Annu Sharma",
+      "Anupam Barh",
+      "Shwet Kamal",
+      "Ved Prakash Sharma",
+      "Anil Kumar"
+    ],
+    "journal": "Mushroom Research"
   },
   {
     "id": "PMC10000407",
@@ -856,38 +986,6 @@
       "format": "xml.gz",
       "bytes": 27523,
       "sha256": "7656ba957a3578729283a21ede09ea5179b26c2e28ea58646cba13ec7f7fc3e9"
-    }
-  },
-  {
-    "id": "PMC10273186",
-    "title": "Pyrrole alkaloids from the fruiting bodies of edible mushroom Lentinula edodes†",
-    "year": 2023,
-    "doi": "10.1039/d3ra02672h",
-    "pmid": "37333796",
-    "authors": [
-      "Zhen-Zhu Zhao",
-      "Fei Zhang",
-      "Bao-Yu Ji",
-      "Ning Zhou",
-      "Hui Chen",
-      "Yan-Jun Sun",
-      "Wei-Sheng Feng",
-      "Xiao-Ke Zheng"
-    ],
-    "journal": "RSC Advances",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10273186/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/3.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC10273186.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10273186",
-      "format": "xml.gz",
-      "bytes": 15117,
-      "sha256": "4ee5f42f63a2765d852c21577ddf79f6d5a164cf0d0ad1e61457e262c2490921"
     }
   },
   {
@@ -1487,29 +1585,6 @@
     }
   },
   {
-    "id": "PMC10907780",
-    "title": "Hydroponics: Exploring innovative sustainable technologies and applications across crop production, with Emphasis on potato mini-tuber cultivation",
-    "year": 2024,
-    "doi": "10.1016/j.heliyon.2024.e26823",
-    "pmid": "38434318",
-    "authors": [
-      "Sasireka Rajendran",
-      "Tenzing Domalachenpa",
-      "Himanshu Arora",
-      "Pai Li",
-      "Abhishek Sharma",
-      "Gaurav Rajauria"
-    ],
-    "journal": "Heliyon",
-    "kind": "Review",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10907780/",
-    "topics": [
-      "species"
-    ],
-    "license": null,
-    "review": "Indexed by title and publication metadata"
-  },
-  {
     "id": "PMC10968387",
     "title": "The Nitrogen Content in the Fruiting Body and Mycelium of Pleurotus Ostreatus and Its Utilization as a Medium Component in Thraustochytrid Fermentation",
     "year": 2024,
@@ -1884,38 +1959,6 @@
       "format": "xml.gz",
       "bytes": 20428,
       "sha256": "5c0d3d2e66b5d95ff61d31097be666d92b87c0967c39d32b329dd479828cd380"
-    }
-  },
-  {
-    "id": "PMC11279603",
-    "title": "Coffee with Cordyceps militaris and Hericium erinaceus Fruiting Bodies as a Source of Essential Bioactive Substances",
-    "year": 2024,
-    "doi": "10.3390/ph17070955",
-    "pmid": "39065803",
-    "authors": [
-      "Katarzyna Kała",
-      "Małgorzata Cicha-Jeleń",
-      "Kamil Hnatyk",
-      "Agata Krakowska",
-      "Katarzyna Sułkowska-Ziaja",
-      "Agnieszka Szewczyk",
-      "Jan Lazur",
-      "Bożena Muszyńska"
-    ],
-    "journal": "Pharmaceuticals",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11279603/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC11279603.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11279603",
-      "format": "xml.gz",
-      "bytes": 26065,
-      "sha256": "e35e32cec9a74d9c6149e1df929678e512461ad4b95fd74157f126ef4e00fd9c"
     }
   },
   {
@@ -2392,33 +2435,6 @@
     }
   },
   {
-    "id": "PMC11773572",
-    "title": "Uncovering Hericenones from the Fruiting Bodies of Hericium erinaceus through Interdisciplinary Collaboration",
-    "year": 2024,
-    "doi": "10.1021/acs.jnatprod.4c01018",
-    "pmid": "39723452",
-    "authors": [
-      "Junhong Wang",
-      "Jing Wu",
-      "Ryo Yamaguchi",
-      "Kaoru Nagai",
-      "Chengwei Liu",
-      "Jae-Hoon Choi",
-      "Hirofumi Hirai",
-      "Xiaonan Xie",
-      "Shoji Kobayashi",
-      "Hirokazu Kawagishi"
-    ],
-    "journal": "Journal of Natural Products",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11773572/",
-    "topics": [
-      "species"
-    ],
-    "license": null,
-    "review": "Indexed by title and publication metadata"
-  },
-  {
     "id": "PMC11808364",
     "title": "Effect of Common Variables on Autoclave Best Practices in Rodent Barrier Programs",
     "year": 2025,
@@ -2606,39 +2622,6 @@
       "format": "pdf",
       "bytes": 1120374,
       "sha256": "4790605dacdd6009252499b16b9f8d4cce5c19ef3ea790fde142af6abb7a65f6"
-    }
-  },
-  {
-    "id": "PMC11946224",
-    "title": "Cylindracin, a Fruiting Body-Specific Protein of Cyclocybe cylindracea, Represses the Egg-Laying and Development of Caenorhabditis elegans and Drosophila melanogaster",
-    "year": 2025,
-    "doi": "10.3390/toxins17030118",
-    "pmid": "40137891",
-    "authors": [
-      "Yamato Kuratani",
-      "Akira Matsumoto",
-      "Ayako Shigenaga",
-      "Koji Miyahara",
-      "Keisuke Ekino",
-      "Noriaki Saigusa",
-      "Hiroto Ohta",
-      "Makoto Iwata",
-      "Shoji Ando"
-    ],
-    "journal": "Toxins",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946224/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC11946224.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11946224",
-      "format": "xml.gz",
-      "bytes": 38558,
-      "sha256": "e8fb82436c2750be8419847068ee7264deb1a87d5278e770b91003acac7daaa9"
     }
   },
   {
@@ -2854,41 +2837,6 @@
       "format": "xml.gz",
       "bytes": 36051,
       "sha256": "040167cbd7dc65a6f03a77d478139fbeffce61ccba814901c8eba8e5fe0692e1"
-    }
-  },
-  {
-    "id": "PMC12294627",
-    "title": "Neuroprotective Terpenoids Derived from Hericium erinaceus Fruiting Bodies: Isolation, Structural Elucidation, and Mechanistic Insights",
-    "year": 2025,
-    "doi": "10.3390/ijms26146606",
-    "pmid": "40724855",
-    "authors": [
-      "Ying Cao",
-      "Qiaona Wang",
-      "Lu Li",
-      "Haitao Jiang",
-      "Bianjiang Zhang",
-      "Yulong Wu",
-      "Feng Zhou",
-      "Chun Hua",
-      "Guangming Huo",
-      "Shengjie Li",
-      "Jianmei Li"
-    ],
-    "journal": "International Journal of Molecular Sciences",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12294627/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC12294627.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12294627",
-      "format": "xml.gz",
-      "bytes": 28456,
-      "sha256": "ce021d8466f5447c40542025c1557858643f89bfad32faa97fdf9548058fd524"
     }
   },
   {
@@ -5177,30 +5125,6 @@
     "review": "Indexed by title and publication metadata"
   },
   {
-    "id": "PMC3769573",
-    "title": "Effect of Preservation Periods and Subcultures on Fruiting Body Formation of Cordyceps militaris In Vitro",
-    "year": 2006,
-    "doi": "10.4489/MYCO.2006.34.4.196",
-    "pmid": "24039498",
-    "authors": [
-      "Jae-Mo Sung",
-      "Young-Jin Park",
-      "Je-O Lee",
-      "Sang-Kuk Han",
-      "Won-Ho Lee",
-      "Sung-Keun Choi",
-      "Bhushan Shrestha"
-    ],
-    "journal": "Mycobiology",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3769573/",
-    "topics": [
-      "bank"
-    ],
-    "license": null,
-    "review": "Indexed by title and publication metadata"
-  },
-  {
     "id": "PMC3769576",
     "title": "Genes Expressed During Fruiting Body Formation of Agrocybe cylindracea",
     "year": 2006,
@@ -5317,35 +5241,6 @@
     "review": "Indexed by title and publication metadata"
   },
   {
-    "id": "PMC3990617",
-    "title": "Removal of Emulsified Oil from Water by Fruiting Bodies of Macro-Fungus (Auricularia polytricha)",
-    "year": 2014,
-    "doi": "10.1371/journal.pone.0095162",
-    "pmid": "24743498",
-    "authors": [
-      "Xunan Yang",
-      "Mengting Guo",
-      "Yinghai Wu",
-      "Qunhe Wu",
-      "Renduo Zhang"
-    ],
-    "journal": "PLoS ONE",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3990617/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC3990617.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3990617",
-      "format": "xml.gz",
-      "bytes": 16238,
-      "sha256": "fa7022da3e1e174464e7b87fe35e08ef23ca540a1e2669622d5a5099de4c8436"
-    }
-  },
-  {
     "id": "PMC4004946",
     "title": "Enhancement of β-Glucan Content in the Cultivation of Cauliflower Mushroom (Sparassis latifolia) by Elicitation",
     "year": 2014,
@@ -5414,34 +5309,6 @@
       "format": "pdf",
       "bytes": 1803304,
       "sha256": "73b67440e3a76eeee06cd5792d27a0e17eda4e05941508032bd0a9a4e86435b2"
-    }
-  },
-  {
-    "id": "PMC4131651",
-    "title": "New alkaloids from the fruiting bodies of Ganoderma sinense",
-    "year": 2011,
-    "doi": "10.1007/s13659-011-0026-4",
-    "pmid": null,
-    "authors": [
-      "Jie-Qing Liu",
-      "Cui-Fang Wang",
-      "Xing-Rong Peng",
-      "Ming-Hua Qiu"
-    ],
-    "journal": "Natural Products and Bioprospecting",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4131651/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC4131651.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4131651",
-      "format": "xml.gz",
-      "bytes": 3635,
-      "sha256": "b67ce4a124c42e79ea1690c3a403c423bc042199038f2236e9015e0c4e82c35b"
     }
   },
   {
@@ -6661,33 +6528,6 @@
     }
   },
   {
-    "id": "PMC6803303",
-    "title": "Heterologous Production and Functional Characterization of Ageritin, a Novel Type of Ribotoxin Highly Expressed during Fruiting of the Edible Mushroom Agrocybe aegerita",
-    "year": 2019,
-    "doi": "10.1128/AEM.01549-19",
-    "pmid": "31444206",
-    "authors": [
-      "Annageldi Tayyrov",
-      "Sophie Azevedo",
-      "Robert Herzog",
-      "Eva Vogt",
-      "Simon Arzt",
-      "Peter Lüthy",
-      "Pie Müller",
-      "Martin Rühl",
-      "Florian Hennicke",
-      "Markus Künzler"
-    ],
-    "journal": "Applied and Environmental Microbiology",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6803303/",
-    "topics": [
-      "species"
-    ],
-    "license": null,
-    "review": "Indexed by title and publication metadata"
-  },
-  {
     "id": "PMC6856248",
     "title": "Optimization of agro-residues as substrates for Pleurotus pulmonarius production",
     "year": 2019,
@@ -7071,33 +6911,6 @@
     }
   },
   {
-    "id": "PMC7426358",
-    "title": "Mycoparasite Hypomyces odoratus infests Agaricus xanthodermus fruiting bodies in nature",
-    "year": 2020,
-    "doi": "10.1186/s13568-020-01085-5",
-    "pmid": "32789751",
-    "authors": [
-      "Kiran Lakkireddy",
-      "Weeradej Khonsuntia",
-      "Ursula Kües"
-    ],
-    "journal": "AMB Express",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7426358/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC7426358.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7426358",
-      "format": "xml.gz",
-      "bytes": 41215,
-      "sha256": "8af36350ead64c2b4c41912b25cc054f3b22c03435a715413bc2d88bf00d515b"
-    }
-  },
-  {
     "id": "PMC7476530",
     "title": "Molecular Markers for Detecting a Wide Range of Trichoderma spp. that Might Potentially Cause Green Mold in Pleurotus eryngii",
     "year": 2020,
@@ -7235,38 +7048,6 @@
       "format": "pdf",
       "bytes": 897883,
       "sha256": "7c65112451b58db2d7bac4b918a7184e2f076da85bdacffe90bb1891d0af1063"
-    }
-  },
-  {
-    "id": "PMC7582721",
-    "title": "Gene Organization, Expression, and Localization of Ribotoxin-Like Protein Ageritin in Fruiting Body and Mycelium of Agrocybe aegerita",
-    "year": 2020,
-    "doi": "10.3390/ijms21197158",
-    "pmid": "32998313",
-    "authors": [
-      "Ilaria Baglivo",
-      "Sara Ragucci",
-      "Paolo D’Incecco",
-      "Nicola Landi",
-      "Rosita Russo",
-      "Franco Faoro",
-      "Paolo V. Pedone",
-      "Antimo Di Maro"
-    ],
-    "journal": "International Journal of Molecular Sciences",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582721/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC7582721.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7582721",
-      "format": "xml.gz",
-      "bytes": 23852,
-      "sha256": "eca3c0ce6c862d73f457ef0f4b2967a0fba22688ce55de98f101c6bfe16a2042"
     }
   },
   {
@@ -7815,37 +7596,6 @@
       "format": "xml.gz",
       "bytes": 23912,
       "sha256": "3a0ce77d05bef1c54762a8a742a044faf9dbd4a1c4b5d9caab43f801e1f288e1"
-    }
-  },
-  {
-    "id": "PMC8677669",
-    "title": "Terminal Cyclohexane-Type Meroterpenoids from the Fruiting Bodies of Ganoderma cochlear",
-    "year": 2021,
-    "doi": "10.3389/fchem.2021.783705",
-    "pmid": "34926404",
-    "authors": [
-      "Fu-Ying Qin",
-      "Te Xu",
-      "Yan-Peng Li",
-      "Hao-Xing Zhang",
-      "Dan Cai",
-      "Li-Zhong Liu",
-      "Yong-Xian Cheng"
-    ],
-    "journal": "Frontiers in Chemistry",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8677669/",
-    "topics": [
-      "species"
-    ],
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
-    "local": {
-      "path": "source_docs/PMC8677669.xml.gz",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8677669",
-      "format": "xml.gz",
-      "bytes": 23536,
-      "sha256": "3595420c7f96f9e221d6e6579ef65083ac9613bb26bc39bebb231b35734b2070"
     }
   },
   {
@@ -8667,31 +8417,6 @@
       "bytes": 21148,
       "sha256": "4dbb12f999beec8d48a7d5055f53d9ae08c21f1dcf2083af2b1636f2eea03194"
     }
-  },
-  {
-    "id": "PMC9589201",
-    "title": "Microflora for improving the Auricularia auricula spent mushroom substrate for Protaetia brevitarsis production",
-    "year": 2022,
-    "doi": "10.1016/j.isci.2022.105307",
-    "pmid": "36300006",
-    "authors": [
-      "Baohai Du",
-      "Huina Xuan",
-      "Lili Geng",
-      "Weihang Li",
-      "Jie Zhang",
-      "Wensheng Xiang",
-      "Rongmei Liu",
-      "Changlong Shu"
-    ],
-    "journal": "iScience",
-    "kind": "Research article",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9589201/",
-    "topics": [
-      "species"
-    ],
-    "license": null,
-    "review": "Indexed by title and publication metadata"
   },
   {
     "id": "PMC9598386",

@@ -1,0 +1,786 @@
+# Source catalog
+
+**327 records · 30 PDFs · 177 compressed full-text articles · 120 URL-only records.**
+
+The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
+
+The [dated source log](research_resource_log_2026-12-01.txt) records the source class, scope and preservation status. The [SHA-256 manifest](archived_source_sha256_manifest_2026-12-01.tsv) checks local downloads. The [machine-readable catalog](../catalog.json) has the identifiers and full attribution metadata.
+
+A compressed XML file contains the licensed NCBI JATS article text. Use `gzip -dc FILE.xml.gz` to read it. The publisher link remains the place to retrieve figure images, supplements and page layout. Some articles in the catalog are only linked because a redistributable local copy was unavailable or capture failed.
+
+## Appraised sources
+
+<a id="s01"></a>
+### S01 · Assessment and verification of commercially available pressure cookers for laboratory sterilization
+
+Vaille A. Swenson, Amanda D. Stacy, Michael O. Gaylor, Blake Ushijima, Benjamin Philmus, Loralyn M. Cozy, Nina M. Videau, Patrick Videau. 2018 · 10.1371/journal.pone.0208769 · Research article
+
+Four electric cookers were compared. The Instant Pot IP-DUO80 was the only tested cooker that consistently inactivated the resistant steam indicator at the reported 150-minute benchmark. At 120 minutes half the ampoules were inactivated.
+
+The indicator was in a water challenge setup. This is neither a Pro 6 qt result nor a heat-penetration test of a grain jar or dense bag.
+
+[Original source](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208769) · [PDF](S01.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s02"></a>
+### S02 · Evaluation of a commercial pressure cooker for the preparation of agar media for a diagnostic microbiology laboratory
+
+Joseph E. Rubin, Florence Huby, Roshan P. Madalagama, Shyamali de Alwis, Melinda Wyshynski, Rasika Jinadasa. 2025 · 10.1371/journal.pone.0336988 · Research article
+
+Ultra 60 bench study: the steam indicator was inactivated on 2 of 2 attempts at 150 minutes. Three diagnostic agars at 120 mL per flask were compared with autoclaved media. Selected colony traits and susceptibility test results were similar.
+
+Equipment and media were specific. This did not test mushroom malt-yeast agar, no-pour Mason jars, broth jars, grain or supplemented substrates.
+
+[Original source](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0336988) · [PDF](S02.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s03"></a>
+### S03 · CDC Steam Sterilization
+
+2023 · Agency guidance · Agency guidance
+
+Healthcare guidance describes steam, pressure, temperature, time, air removal and mechanical, chemical and biological monitoring.
+
+Healthcare guidance explains the principles. Its device-specific examples do not certify household gear or cultivation loads.
+
+[Original source](https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html) · [PDF](S03.pdf) · [Rights statement](https://www.cdc.gov/other/agencymaterials.html)
+
+<a id="s04"></a>
+### S04 · Instant Pot Pro 6-quart operating pressure and model 112-0123-01 manual
+
+Undated · Manufacturer or vendor guidance · Manufacturer or vendor guidance
+
+The 112-0123-01 Pro manual lists High at 10.2–11.6 psi and 375 mL as the 6-quart minimum for normal pressure cooking. The official product manual directory also lists the Pro 6QT separately from the Pro Plus.
+
+The minimum for ordinary cooking and the listed pressure range do not establish water needs, pressure equivalence or sterilization for a long mushroom-media load.
+
+[Original source](https://manualsfile.com/product/pznbq0xd1s.html)
+
+<a id="s05"></a>
+### S05 · The Effects of Temperature and Nutritional Conditions on Mycelium Growth of Two Oyster Mushrooms
+
+Ha Thi Hoa, Chun-Li Wang. 2015 · 10.5941/MYCO.2015.43.1.14 · Research article
+
+PDA and yam dextrose agar favored radial growth for the tested P. ostreatus. Four media including malt extract agar performed similarly for the tested P. cystidiosus.
+
+The endpoint was vegetative growth of selected isolates. It does not rank home malt-yeast formulas for yield or purity.
+
+[Original source](https://www.tandfonline.com/doi/full/10.5941/MYCO.2015.43.1.14)
+
+<a id="s06"></a>
+### S06 · Strain-specific features of Pleurotus ostreatus growth in vitro and some of its biological activities
+
+Tetiana Krupodorova, Victor Barshteyn, Victoria Tsygankova, Mustafa Sevindik, Yaroslav Blume. 2024 · 10.1186/s12896-024-00834-9 · Research article
+
+The edible oyster strains tested differed in radial growth and dry biomass. Nine natural liquid media produced different growth outcomes.
+
+Media were not the guide’s exact 2% malt plus yeast and 3% malt preparations. Biomass and fruiting are distinct outcomes.
+
+[Original source](https://link.springer.com/article/10.1186/s12896-024-00834-9) · [PDF](S06.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s07"></a>
+### S07 · Development of a Novel Spawn (Block Spawn) of an Edible Mushroom, Pleurotus ostreatus, in Liquid Culture and its Cultivation Evaluation
+
+Wei-Rui Zhang, Sheng-Rong Liu, Yun-Bo Kuang, Shi-Zhong Zheng. 2019 · 10.1080/12298093.2018.1552648 · Research article
+
+The authors grew solid carrier blocks in liquid culture and assessed colonization and fruiting against conventional sawdust spawn.
+
+This was a particular carrier and cultivation system. It does not establish that a small syringe-to-grain workflow outperforms agar.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6450586/)
+
+<a id="s08"></a>
+### S08 · Screening and Quality Evaluation of Submerged Culture Media Formulations for Pleurotus pulmonarius
+
+Jiling Song, Qiangjun Lang, Xingyu Lin, Song Wang, Weidong Yuan. 2026 · 10.3390/jof12050310 · Research article
+
+The research compared ten liquid-spawn formulations and assessed vigor and downstream fruiting. Inoculum age affected yield, quality and morphology in the tested system.
+
+A commercial submerged process for phoenix oyster cannot validate kitchen-scale blue-oyster broth or its shelf life.
+
+[Original source](https://www.mdpi.com/2309-608X/12/5/310) · [JATS XML (.gz)](S08.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s09"></a>
+### S09 · Label-Free Proteomics Reveals the Molecular Mechanism of Subculture Induced Strain Degeneration and Discovery of Indicative Index for Degeneration in Pleurotus ostreatus
+
+Weiwei Zhu, Jinbo Hu, Jingliang Chi, Yang Li, Bing Yang, Wenli Hu, Fei Chen, Chong Xu, Linshan Chai, Yongming Bao. 2020 · 10.3390/molecules25214920 · Research article
+
+Successive transfers at passages 1, 5, 10 and 15 were sampled. DNA damage accumulated and the commercial mushroom rate declined across five flushes as passage increased in the tested line.
+
+There is no universal passage ceiling or head-to-head ranking of home-market cultivars here.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7660624/) · [JATS XML (.gz)](S09.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s10"></a>
+### S10 · Strain Degeneration in Pleurotus ostreatus: A Genotype Dependent Oxidative Stress Process Which Triggers Oxidative Stress, Cellular Detoxifying and Cell Wall Reshaping Genes
+
+2021 · 10.3390/jof7100862 · Research article
+
+Fast- and slow-growing monokaryotic siblings of DkN001 differed in oxidative-stress responses and growth phenotypes.
+
+Mechanistic evidence in related monokaryons does not rank commercial dikaryons or predict blue, pearl or PoHu longevity.
+
+[Original source](https://www.mdpi.com/2309-608X/7/10/862) · [PDF](S10.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s11"></a>
+### S11 · Asymmetric mitonuclear interactions trigger transgressive inheritance and mitochondria-dependent heterosis in hybrids of the model system Pleurotus ostreatus
+
+Edurne Garde, Gumer Pérez, Idoia Jiménez, María Isabel Calvo, Antonio G. Pisabarro, Lucía Ramírez. 2025 · 10.3897/imafungus.16.165520 · Research article
+
+Laboratory crosses and contrasts among genotypes investigated how nuclear and mitochondrial backgrounds contribute to growth and degeneration-associated variation.
+
+The model strains are not a longitudinal trial of retail cultivars.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12595512/) · [JATS XML (.gz)](S11.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s12"></a>
+### S12 · Revival of saprotrophic and mycorrhizal basidiomycete cultures after 20 years in cold storage in sterile water
+
+Dana L. Richter. 2008 · 10.1139/w08-049 · Research article
+
+57 of 69 evaluated isolates grew vigorously after 20 years, including 30 of 34 saprotrophic isolates and 27 of 35 mycorrhizal isolates.
+
+This assesses regrowth under a collection protocol. It does not give home shelf-life, room-temperature storage, or unchanged fruiting guarantees.
+
+[Original source](https://digitalcommons.mtu.edu/michigantech-p/12383/)
+
+<a id="s13"></a>
+### S13 · Cryopreservation at −20 and −70 °C of Pleurotus ostreatus on Grains
+
+Talita Rafaele D’Agostini Mantovani, Henrique Susumu Tanaka, Suzana Harue Umeo, Lienine Luiz Zaghi Junior, Juliana Silveira do Valle, Luzia Doretto Paccola-Meirelles, Giani Andrea Linde, Nelson Barros Colauto. 2012 · 10.1007/s12088-012-0289-4 · Research article
+
+Regrowth was checked after one and three years. Temperature, grain carrier and cryoprotectant changed recovery, particularly at −20 °C.
+
+Controlled storage results are not a general endorsement of a cycling household freezer or of unchanged crop performance.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3460119/)
+
+<a id="s14"></a>
+### S14 · Long term storage of Pleurotus ostreatus and Trametes versicolor isolates using different cryopreservation techniques and its impact on laccase activity
+
+2016 · 10.1016/j.funbio.2015.10.004 · Research article
+
+Florida f6 and 45 spore-derived isolates were included in 12-year preservation work using perlite or straw-based cryopreservation.
+
+Recovery and enzyme activity do not demonstrate unchanged yield after serial propagation or home freezing.
+
+[Original source](https://pubmed.ncbi.nlm.nih.gov/26615755/)
+
+<a id="s15"></a>
+### S15 · Evaluation of different pasteurization and sterilization methods for oyster mushroom substrates
+
+2024 · 10.55251/jmbfs.10428 · Research article
+
+Compared oyster production on straw-based material under hot air, hot water, lime and autoclave treatments with yield and resource-use endpoints.
+
+The substrate and scale matter. This study does not validate equal-parts hardwood and soy hulls or an Instant Pot cycle.
+
+[Original source](https://research.wur.nl/en/publications/evaluation-of-different-pasteurization-and-sterilization-methods-/)
+
+<a id="s16"></a>
+### S16 · UF/IFAS Cultivation of Oyster Mushrooms on Straw
+
+Undated · Extension guidance · Extension guidance
+
+Extension cultivation protocol documents hot-water straw pasteurization and subsequent growth and harvesting.
+
+It supports a specified straw workflow. It cannot replace a treatment validation for grain or supplemented bags.
+
+[Original source](https://ask.ifas.ufl.edu/publication/SS662)
+
+<a id="s17"></a>
+### S17 · Cultivation potential of oyster mushroom (Pleurotus ostreatus) using agricultural wastes as substrates
+
+2024 · 10.58993/ijh/2024.81.2.12 · Research article
+
+A five-feedstock bag comparison included coir pith. Sawdust and sugarcane trash produced the highest yields among the tested treatments.
+
+Coir pith alone does not predict the performance of the guide’s 25% coir and hardwood blend.
+
+[Original source](https://www.journal.iahs.org.in/index.php/ijh/article/view/2514)
+
+<a id="s18"></a>
+### S18 · Characterization of Fruitbody Morphology on Various Environmental Conditions in Pleurotus ostreatus
+
+2003 · 10.4489/MYCO.2003.31.3.145 · Research article
+
+Controlled fruiting work linked CO₂ and other environmental variables with cap and stipe morphology.
+
+The response supports airflow as a diagnostic lead. Shape alone cannot isolate the cause or set one home CO₂ target.
+
+[Original source](https://www.tandfonline.com/doi/abs/10.4489/MYCO.2003.31.3.145)
+
+<a id="s19"></a>
+### S19 · Microbiological Safety and Sensory Quality of Cultivated Mushrooms (Pleurotus eryngii, Pleurotus ostreatus and Lentinula edodes) at Retail Level and Post-Retail Storage
+
+Simone Schill, Beatrix Stessl, Nadia Meier, Alexander Tichy, Martin Wagner, Martina Ludewig. 2021 · 10.3390/foods10040816 · Research article
+
+The retail study tested oyster, king oyster and shiitake from multiple producers and monitored microbial and sensory changes during storage at 4 °C.
+
+A retail cohort does not establish a precise life for every home batch or compare every type of breathable packaging.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8070540/) · [JATS XML (.gz)](S19.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s20"></a>
+### S20 · Invasive golden oyster mushrooms are disrupting native fungal communities as they spread throughout North America
+
+2025 · 10.1016/j.cub.2025.06.049 · Research article
+
+Veerabahu and colleagues compared wood-decay fungal communities associated with invasive golden oyster and documented changes in native fungal communities.
+
+Evidence of ecological impact supports caution about spread. It does not measure the success of indoor kits or establish local regulation.
+
+[Original source](https://pubmed.ncbi.nlm.nih.gov/40675152/)
+
+<a id="s21"></a>
+### S21 · University of Wisconsin Extension Growing Mushrooms in Buckets
+
+Undated · Extension guidance · Extension guidance
+
+Documents a practical bucket workflow using hardwood chips and edible oyster spawn.
+
+This is extension guidance. No general head-to-head superiority over straw bags or kits is established.
+
+[Original source](https://forestry.extension.wisc.edu/learn/grow-and-gather/mushrooms-in-buckets/)
+
+<a id="s22"></a>
+### S22 · Cornell Small Farms The Science of DIY Mushroom Substrates
+
+2025 · Extension guidance · Extension guidance
+
+Research-informed extension context for selecting substrate, supplementation and treatment.
+
+The card's recipes and seller prices require their own validation and accounting.
+
+[Original source](https://smallfarms.cornell.edu/2025/04/the-science-of-diy-mushroom-substrates/)
+
+<a id="s23"></a>
+### S23 · Cornell Small Farms Seven Stages of Cultivation
+
+Undated · Extension guidance · Extension guidance
+
+Extension reference for documenting transitions from inoculum to spawn run, fruiting and harvest.
+
+Stage definitions are useful across builds. Timings and yields vary with strain and production process.
+
+[Original source](https://smallfarms.cornell.edu/resources/methods-of-commercial-mushroom-cultivation-in-the-northeastern-united-states/2-seven-stages-of-cultivation/)
+
+<a id="s24"></a>
+### S24 · North Spore Lab Skills: Plates, Slants and Liquid Culture
+
+Undated · Manufacturer or vendor guidance · Manufacturer or vendor guidance
+
+Vendor procedures attribute the guide's malt and yeast formulas and describe how plates, slants and broth are used.
+
+Supplier procedure is a practical reference. Comparative media performance and shelf life need controlled studies.
+
+[Original source](https://northspore.com/blogs/the-black-trumpet/lab-skills-plates-slants-liquid-culture)
+
+<a id="s25"></a>
+### S25 · DNA Barcoding Mushroom Spawn Using EF-1α Barcodes: A Case Study in Oyster Mushrooms (Pleurotus)
+
+Peng Zhao, Sen-Peng Ji, Xian-Hao Cheng, Tolgor Bau, Hong-Xin Dong, Xing-Xi Gao. 2021 · 10.3389/fmicb.2021.624347 · Research article
+
+The study compared identity markers on oyster mushroom spawn and examined species assignment.
+
+A species barcode cannot establish commercial genotype identity, purity, fruiting yield or stability over passages.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8176306/) · [JATS XML (.gz)](S25.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s26"></a>
+### S26 · Cornell Small Farms Outdoor Production
+
+Undated · Extension guidance · Extension guidance
+
+Documents outdoor cultivation systems and species-specific approaches, including wood-based substrates and logs.
+
+Extension methods establish practical examples. They do not validate the guide’s complete S–F rankings or flavor judgments.
+
+[Original source](https://smallfarms.cornell.edu/resources/outdoor-production/)
+
+<a id="s27"></a>
+### S27 · Commercial Cultivation of the Elm Oyster Mushroom Hypsizygus ulmarius (Agricomycetes) on Different Substrates and Its Medicinal Benefits
+
+2022 · 10.1615/IntJMedMushrooms.2022045380 · Research article
+
+Substrate comparison for the edible elm oyster provides a route to species-specific growth evidence.
+
+Elm oyster is Hypsizygus, so direct transfer of Pleurotus yield data is weak.
+
+[Original source](https://pubmed.ncbi.nlm.nih.gov/36374985/)
+
+<a id="s28"></a>
+### S28 · Fungal and bacterial community dynamics in substrates during the cultivation of morels (Morchella rufobrunnea) indoors
+
+2019 · 10.1093/femsle/fnz215 · Research article
+
+Indoor fruiting research provides evidence that the species can fruit under controlled conditions.
+
+A controlled system is not evidence of dependable home yields.
+
+[Original source](https://pubmed.ncbi.nlm.nih.gov/31603508/)
+
+<a id="s29"></a>
+### S29 · Preservation and Distribution of Fungal Cultures
+
+Karen K. Nakasone, Stephen W. Peterson, Shung-Chang Jong. 2004 · Agency guidance · Agency guidance
+
+US Forest Service culture-collection chapter covers water, refrigerated storage and cryogenic methods and why their success differs by taxon.
+
+Cross-taxon guidance cannot establish spacing of home vitality checks or fruiting retention for blue oyster.
+
+[Original source](https://research.fs.usda.gov/treesearch/7115) · [PDF](S29.pdf) · [Rights statement](https://www.fs.usda.gov/about-agency/policies-and-links)
+
+<a id="s30"></a>
+### S30 · North Spore culture product storage
+
+Undated · Manufacturer or vendor guidance · Manufacturer or vendor guidance
+
+Supplier storage guidance groups products by culture format and temperature tolerance.
+
+Advice applies to the supplier’s products. It does not establish a four-month or two-month biological limit for every home broth.
+
+[Original source](https://north-spore.reamaze.com/kb/general-mushroom-info/product-storage)
+
+<a id="s31"></a>
+### S31 · Revival of saprotrophic and mycorrhizal basidiomycete cultures after 30 years in cold storage in sterile water
+
+Dana L. Richter, Thomas A. Dixon, James E. Smith. 2016 · 10.1139/cjm-2016-0272 · Research article
+
+A long-term collection followed 54 isolates at 5 °C. Three of three Pleurotus isolates included in the 30-year evaluation survived.
+
+The Pleurotus denominator was three. This tested survival in refrigerated sterile water, without continuous passaging or a fruiting-yield comparison.
+
+[Original source](https://digitalcommons.mtu.edu/michigantech-p/468/)
+
+<a id="s32"></a>
+### S32 · Ecology and Management of Commercially Harvested Chanterelle Mushrooms
+
+2003 · Agency technical report · Agency technical report
+
+The report documents host associations and earlier controlled greenhouse fruiting of chanterelles with inoculated seedlings.
+
+Experimental tree-dependent fruiting does not establish a dependable home block or orchard crop.
+
+[Original source](https://research.fs.usda.gov/treesearch/5298) · [PDF](S32.pdf) · [Rights statement](https://www.fs.usda.gov/about-agency/policies-and-links)
+
+<a id="s33"></a>
+### S33 · Effect of Preservation Periods and Subcultures on Fruiting Body Formation of Cordyceps militaris In Vitro
+
+2006 · 10.4489/MYCO.2006.34.4.196 · Research article
+
+Compared preservation durations and repeated subculture using fruiting body formation as an endpoint in cultivated Cordyceps.
+
+Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3769573/)
+
+<a id="s34"></a>
+### S34 · Comparison of effectiveness of wood decay fungi maintained by annual subculture on agar and stored in sterile water for 18 years
+
+2010 · 10.1139/w10-001 · Research article
+
+Fourteen isolates from 12 species were maintained as annual agar transfers or cold water stocks for 18 years and compared in a wood decay assay. Two taxa showed significant differences in opposite directions.
+
+This compares retention of decay ability in a small collection. It does not measure edible oyster fruiting yield or establish a home storage superiority claim.
+
+[Original source](https://pubmed.ncbi.nlm.nih.gov/20453914/)
+
+<a id="s35"></a>
+### S35 · Long-term maintenance of fungal cultures on perlite in cryovials – an alternative for agar slants
+
+2008 · 10.1007/s12223-008-0084-0 · Research article
+
+After four years of perlite cryostorage, 33 of 35 tested basidiomycete strains were viable with the assessed characteristics unchanged.
+
+The results refer to perlite cryovials and the study’s assays. Household glycerol stocks, oil-overlay durability and fruiting retention are separate questions.
+
+[Original source](https://pubmed.ncbi.nlm.nih.gov/19381480/)
+
+<a id="s36"></a>
+### S36 · Production of liquid spawn of an edible grey oyster mushroom, Pleurotus pulmonarius (Fr.) Quél by submerged fermentation and sporophore yield on rubber wood sawdust
+
+2013 · 10.1016/j.scienta.2013.06.026 · Research article
+
+A 2 L stirred-tank system made liquid spawn for rubberwood sawdust. In the reported system liquid spawn produced greater yield than grain spawn.
+
+The organism, oxygen transfer, substrate, inoculum and equipment differ from a 16 oz home broth jar.
+
+[Original source](https://www.sciencedirect.com/science/article/pii/S0304423813003129)
+
+<a id="s37"></a>
+### S37 · Comparative evaluation of different spawn substrates on the growth and yield of oyster mushroom
+
+Parul Verma, Manoj Nath, Annu Sharma, Anupam Barh, Shwet Kamal, Ved Prakash Sharma, Anil Kumar. 2023 · Research article · Research article
+
+For P. djamor the wheat-grain control colonized and pinned earlier than liquid spawn and gave a higher reported yield (68% versus 54% in the publisher abstract). The study also compared straw-based and wheat-grain spawn for two oyster species.
+
+The strain and production methods differed from the P. pulmonarius comparison in S36. The publisher abstract establishes the direction but does not warrant home-scale generalization.
+
+[Original source](https://epubs.icar.org.in/index.php/MR/article/view/137484)
+
+## Reading queue
+
+A record can appear in several topic lists. Counts in the archive overview use unique records.
+
+### Steam and pressure equipment
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC1145205 | [Sterilisation in the laboratory autoclave using direct air displacement by steam.](https://pmc.ncbi.nlm.nih.gov/articles/PMC1145205/) | 1978 | Source link |
+| PMC11808364 | [Effect of Common Variables on Autoclave Best Practices in Rodent Barrier Programs](https://pmc.ncbi.nlm.nih.gov/articles/PMC11808364/) | 2025 | Source link |
+| PMC374823 | [COAGULATION AND STERILIZATION OF LOEFFLER'S MEDIUM IN THE AUTOCLAVE](https://pmc.ncbi.nlm.nih.gov/articles/PMC374823/) | 1924 | Source link |
+| PMC545417 | [Studies on Steam Sterilization and the Effects of Air in the Autoclave](https://pmc.ncbi.nlm.nih.gov/articles/PMC545417/) | 1938 | Source link |
+| PMC7828345 | [Sensors in the Autoclave-Modelling and Implementation of the IoT Steam Sterilization Procedure Counter](https://pmc.ncbi.nlm.nih.gov/articles/PMC7828345/) | 2021 | [JATS XML (.gz)](PMC7828345.xml.gz) |
+
+### Agar and solid media
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC11657188 | [Beeswax waste improves the mycelial growth, fruiting body yield, and quality of oyster mushrooms (Pleurotus ostreatus)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11657188/) | 2024 | [JATS XML (.gz)](PMC11657188.xml.gz) |
+| PMC12747207 | [Fatty acid synthesis: A critical factor determining mycelial growth rate in Pleurotus tuoliensis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12747207/) | 2025 | [JATS XML (.gz)](PMC12747207.xml.gz) |
+| PMC13518488 | [Nitrogen Source Screening on Agar Medium Followed by Submerged Cultivation of Pleurotus albidus Mycelium for Nutritional and Amino Acid Characterization](https://pmc.ncbi.nlm.nih.gov/articles/PMC13518488/) | 2026 | [JATS XML (.gz)](PMC13518488.xml.gz) |
+| PMC4204971 | [Morphology and mycelial growth rate of Pleurotus spp. strains from the Mexican mixtec region](https://pmc.ncbi.nlm.nih.gov/articles/PMC4204971/) | 2014 | Source link |
+| PMC6874929 | [Performance of Low-Cost Agar from Gracilaria salicornia on Tissue Culture of Pleurotus HK-37](https://pmc.ncbi.nlm.nih.gov/articles/PMC6874929/) | 2019 | [JATS XML (.gz)](PMC6874929.xml.gz) |
+| PMC8155663 | [Effects of Phosphoryl Oligosaccharides of Calcium (POs-Ca) on Mycelial Growth and Fruiting Body Development of the Edible Mushroom, Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC8155663/) | 2020 | Source link |
+| PMC8631619 | [Effect of common foods as supplements for the mycelium growth of Ganoderma lucidum and Pleurotus ostreatus on solid substrates](https://pmc.ncbi.nlm.nih.gov/articles/PMC8631619/) | 2021 | [JATS XML (.gz)](PMC8631619.xml.gz) |
+| PMC9029326 | [Preliminary Studies on the Effects of Oyster Mushroom Spherical Virus China Strain on the Mycelial Growth and Fruiting Body Yield of the Edible Mushroom Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC9029326/) | 2022 | [JATS XML (.gz)](PMC9029326.xml.gz) |
+
+### Liquid culture and submerged spawn
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10297003 | [Mycoprotein Production by Submerged Fermentation of the Edible Mushroom Pleurotus ostreatus in a Batch Stirred Tank Bioreactor Using Agro-Industrial Hydrolysate](https://pmc.ncbi.nlm.nih.gov/articles/PMC10297003/) | 2023 | [JATS XML (.gz)](PMC10297003.xml.gz) |
+| PMC11660803 | [Antioxidant capacities and non-volatile metabolites changes after solid-state fermentation of soybean using oyster mushroom (Pleurotus ostreatus) mycelium](https://pmc.ncbi.nlm.nih.gov/articles/PMC11660803/) | 2024 | [JATS XML (.gz)](PMC11660803.xml.gz) |
+| PMC11912283 | [Digital Analysis of Mycelium Growth and Mycelium Density In Vitro of Pleurotus ostreatus with Submerged Fermentation as Substrate Treatment](https://pmc.ncbi.nlm.nih.gov/articles/PMC11912283/) | 2025 | Source link |
+| PMC13511797 | [Effect of Low-Frequency Alternating Magnetic Field-Assisted Liquid Fermentation on Extracellular Polysaccharides Structural Characteristics and Biosynthesis of Pleurotus citrinopileatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511797/) | 2026 | [JATS XML (.gz)](PMC13511797.xml.gz) |
+| PMC13518488 | [Nitrogen Source Screening on Agar Medium Followed by Submerged Cultivation of Pleurotus albidus Mycelium for Nutritional and Amino Acid Characterization](https://pmc.ncbi.nlm.nih.gov/articles/PMC13518488/) | 2026 | [JATS XML (.gz)](PMC13518488.xml.gz) |
+| PMC170782 | [Exponential growth kinetics for Polyporus versicolor and Pleurotus ostreatus in submerged culture.](https://pmc.ncbi.nlm.nih.gov/articles/PMC170782/) | 1977 | Source link |
+| PMC3346406 | [Transcriptional and Enzymatic Profiling of Pleurotus ostreatus Laccase Genes in Submerged and Solid-State Fermentation Cultures](https://pmc.ncbi.nlm.nih.gov/articles/PMC3346406/) | 2012 | Source link |
+| PMC3388712 | [Biological Activities of the Polysaccharides Produced in Submerged Culture of Two Edible Pleurotus ostreatus Mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC3388712/) | 2012 | Source link |
+| PMC5055507 | [Effect of textile dyes on activity and differential regulation of laccase genes from Pleurotus ostreatus grown in submerged fermentation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5055507/) | 2016 | [PDF](PMC5055507.pdf) |
+| PMC6268715 | [Submerged Fermentation of the Edible Mushroom Pleurotus ostreatus in a Batch Stirred Tank Bioreactor as a Promising Alternative for the Effective Production of Bioactive Metabolites](https://pmc.ncbi.nlm.nih.gov/articles/PMC6268715/) | 2012 | [JATS XML (.gz)](PMC6268715.xml.gz) |
+| PMC7381666 | [Glucose counteracts wood-dependent induction of lignocellulolytic enzyme secretion in monokaryon and dikaryon submerged cultures of the white-rot basidiomycete Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7381666/) | 2020 | [JATS XML (.gz)](PMC7381666.xml.gz) |
+| PMC7477055 | [An analysis of exo-polygalacturonase bioprocess in submerged and solid-state fermentation by Pleurotus ostreatus using pomelo peel powder as carbon source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7477055/) | 2020 | [JATS XML (.gz)](PMC7477055.xml.gz) |
+| PMC7734227 | [Bioactivity assessment of exopolysaccharides produced by Pleurotus pulmonarius in submerged culture with different agro-waste residues](https://pmc.ncbi.nlm.nih.gov/articles/PMC7734227/) | 2020 | Source link |
+| PMC8831669 | [Stain removing, juice-clarifying, and starch-liquefying potentials of amylase from Pleurotus tuberregium in submerged fermentation system](https://pmc.ncbi.nlm.nih.gov/articles/PMC8831669/) | 2022 | [JATS XML (.gz)](PMC8831669.xml.gz) |
+| PMC91124 | [Mechanism of Peroxidase Inactivation in Liquid Cultures of the Ligninolytic Fungus Pleurotus pulmonarius](https://pmc.ncbi.nlm.nih.gov/articles/PMC91124/) | 1999 | Source link |
+| PMC91593 | [Regulation of Peroxidase Transcript Levels in Liquid Cultures of the Ligninolytic Fungus Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC91593/) | 1999 | Source link |
+
+### Preservation and repeated passage
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10117847 | [Integrated enzymes activity and transcriptome reveal the effect of exogenous melatonin on the strain degeneration of Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC10117847/) | 2023 | [JATS XML (.gz)](PMC10117847.xml.gz) |
+| PMC10397519 | [Oxidative damage from repeated tissue isolation for subculturing causes degeneration in Volvariella volvacea](https://pmc.ncbi.nlm.nih.gov/articles/PMC10397519/) | 2023 | [JATS XML (.gz)](PMC10397519.xml.gz) |
+| PMC10607669 | [Effects of MAT1-2 Spore Ratios on Fruiting Body Formation and Degeneration in the Heterothallic Fungus Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607669/) | 2023 | [JATS XML (.gz)](PMC10607669.xml.gz) |
+| PMC10817986 | [Molecular mechanisms underlying phenotypic degeneration in Cordyceps militaris: insights from transcriptome reanalysis and osmotic stress studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC10817986/) | 2024 | [JATS XML (.gz)](PMC10817986.xml.gz) |
+| PMC11243967 | [Effects of mating-type ratio imbalance on the degeneration of Cordyceps militaris subculture and preventative measures](https://pmc.ncbi.nlm.nih.gov/articles/PMC11243967/) | 2024 | [JATS XML (.gz)](PMC11243967.xml.gz) |
+| PMC11766388 | [Molecular Mechanism During Mycelium Subculture Degeneration of Volvariella volvacea](https://pmc.ncbi.nlm.nih.gov/articles/PMC11766388/) | 2024 | [JATS XML (.gz)](PMC11766388.xml.gz) |
+| PMC13321679 | [Parallel and comparative transcriptome and proteome provide insight into degeneration-related key candidates in Agaricus bisporus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13321679/) | 2026 | Source link |
+| PMC3209878 | [Storage and Preservation of Temperate Mushroom Cultures, Agaricus Bisporus and Pleurotus Florida](https://pmc.ncbi.nlm.nih.gov/articles/PMC3209878/) | 2011 | Source link |
+| PMC5657973 | [Transcriptome-wide analysis reveals the progress of Cordyceps militaris subculture degeneration](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657973/) | 2017 | [PDF](PMC5657973.pdf) |
+| PMC5913820 | [Long-term cryopreservation of basidiomycetes](https://pmc.ncbi.nlm.nih.gov/articles/PMC5913820/) | 2018 | Source link |
+| PMC5913831 | [Cryopreservation at −75 °C of Agaricus subrufescens on wheat grains with sucrose](https://pmc.ncbi.nlm.nih.gov/articles/PMC5913831/) | 2018 | Source link |
+| PMC6733957 | [Characteristics Analysis Reveals the Progress of Volvariella volvacea Mycelium Subculture Degeneration](https://pmc.ncbi.nlm.nih.gov/articles/PMC6733957/) | 2019 | [JATS XML (.gz)](PMC6733957.xml.gz) |
+| PMC8400478 | [Culture Degeneration Reduces Sex-Related Gene Expression, Alters Metabolite Production and Reduces Insect Pathogenic Response in Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC8400478/) | 2021 | [JATS XML (.gz)](PMC8400478.xml.gz) |
+
+### Genetics, strain identity and breeding
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10100773 | [Transformation of Compatible Mating-Type Genes in Monokaryons Triggers Fruiting Body Development by Activating Mating Pathways in Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC10100773/) | 2023 | [JATS XML (.gz)](PMC10100773.xml.gz) |
+| PMC11084086 | [Intraspecific and interspecific variations in the synonymous codon usage in mitochondrial genomes of 8 pleurotus strains](https://pmc.ncbi.nlm.nih.gov/articles/PMC11084086/) | 2024 | [JATS XML (.gz)](PMC11084086.xml.gz) |
+| PMC12387193 | [Chromosome-Level Genome Announcement of the Monokaryotic Pleurotus ostreatus Strain PC80](https://pmc.ncbi.nlm.nih.gov/articles/PMC12387193/) | 2025 | [JATS XML (.gz)](PMC12387193.xml.gz) |
+| PMC12524856 | [Production of β-Glucans by Pleurotus ostreatus: Cultivation and Genetic Background](https://pmc.ncbi.nlm.nih.gov/articles/PMC12524856/) | 2025 | [PDF](PMC12524856.pdf) |
+| PMC12712628 | [﻿Taxonomy and phylogeny of the Pleurotus djamor complex with descriptions of a new species from China](https://pmc.ncbi.nlm.nih.gov/articles/PMC12712628/) | 2025 | [JATS XML (.gz)](PMC12712628.xml.gz) |
+| PMC12733182 | [Development of Hybrid Pleurotus cystidiosus Strains with Enhanced Functional Properties](https://pmc.ncbi.nlm.nih.gov/articles/PMC12733182/) | 2025 | [PDF](PMC12733182.pdf) |
+| PMC13660232 | [Deep sequencing of single Pleurotus ostreatus strain revealed mixed infection of seven RNA viruses](https://pmc.ncbi.nlm.nih.gov/articles/PMC13660232/) | 2026 | [JATS XML (.gz)](PMC13660232.xml.gz) |
+| PMC3426667 | [Genetic Diversity of the Edible Mushroom Pleurotus sp. by Amplified Fragment Length Polymorphism](https://pmc.ncbi.nlm.nih.gov/articles/PMC3426667/) | 2012 | [JATS XML (.gz)](PMC3426667.xml.gz) |
+| PMC3683140 | [Diversity of Trichoderma spp. causing Pleurotus green mould diseases in Central Europe](https://pmc.ncbi.nlm.nih.gov/articles/PMC3683140/) | 2012 | [JATS XML (.gz)](PMC3683140.xml.gz) |
+| PMC3730573 | [Cultivation of different strains of king oyster mushroom (Pleurotus eryngii) on saw dust and rice straw in Bangladesh](https://pmc.ncbi.nlm.nih.gov/articles/PMC3730573/) | 2010 | Source link |
+| PMC3741600 | [Screening of Cell Cycle-Related Genes of Pleurotus eryngii Using Yeast Mutant Strains](https://pmc.ncbi.nlm.nih.gov/articles/PMC3741600/) | 2010 | Source link |
+| PMC3749385 | [Phylogenetic Relationship in Different Commercial Strains of Pleurotus nebrodensis Based on ITS Sequence and RAPD](https://pmc.ncbi.nlm.nih.gov/articles/PMC3749385/) | 2009 | Source link |
+| PMC4004947 | [Isolation of a Variant Strain of Pleurotus eryngii and the Development of Specific DNA Markers to Identify the Variant Strain](https://pmc.ncbi.nlm.nih.gov/articles/PMC4004947/) | 2014 | Source link |
+| PMC4136793 | [Identification and Functional Analysis of Pheromone and Receptor Genes in the B3 Mating Locus of Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC4136793/) | 2014 | [PDF](PMC4136793.pdf) |
+| PMC4204971 | [Morphology and mycelial growth rate of Pleurotus spp. strains from the Mexican mixtec region](https://pmc.ncbi.nlm.nih.gov/articles/PMC4204971/) | 2014 | Source link |
+| PMC4434417 | [Aflatoxin B1 degradation during co-cultivation of Aspergillus flavus and Pleurotus ostreatus strains on rice straw](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434417/) | 2014 | [PDF](PMC4434417.pdf) |
+| PMC5755439 | [A genetic linkage map of Pleurotus tuoliensis integrated with physical mapping of the de novo sequenced genome and the mating type loci](https://pmc.ncbi.nlm.nih.gov/articles/PMC5755439/) | 2018 | [JATS XML (.gz)](PMC5755439.xml.gz) |
+| PMC6023295 | [Assessment of Genetic Diversity among Pleurotus spp. Isolates from Jordan](https://pmc.ncbi.nlm.nih.gov/articles/PMC6023295/) | 2018 | [PDF](PMC6023295.pdf) |
+| PMC6133853 | [Functional properties of flours and protein concentrates of 3 strains of the edible mushroom Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6133853/) | 2018 | Source link |
+| PMC6604391 | [Purification and biochemical characterization of a novel thermostable protease from the oyster mushroom Pleurotus sajor-caju strain CTM10057 with industrial interest](https://pmc.ncbi.nlm.nih.gov/articles/PMC6604391/) | 2019 | [JATS XML (.gz)](PMC6604391.xml.gz) |
+| PMC6675806 | [Development of high yielding strain of Pleurotus tuber-regium: fructification, nutritional and phylogenetic studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC6675806/) | 2019 | Source link |
+| PMC6684725 | [Genetic improvement in Pleurotus (oyster mushroom): a review](https://pmc.ncbi.nlm.nih.gov/articles/PMC6684725/) | 2019 | Source link |
+| PMC6963638 | [Resistance Sources to Brown Blotch Disease (Pseudomonas tolaasii) in a Diverse Collection of Pleurotus Mushroom Strains](https://pmc.ncbi.nlm.nih.gov/articles/PMC6963638/) | 2019 | [JATS XML (.gz)](PMC6963638.xml.gz) |
+| PMC8022975 | [Genomic analyses of two Italian oyster mushroom Pleurotus pulmonarius strains](https://pmc.ncbi.nlm.nih.gov/articles/PMC8022975/) | 2021 | [PDF](PMC8022975.pdf) |
+| PMC8022983 | [Genome sequence of the oyster mushroom Pleurotus ostreatus strain PC9](https://pmc.ncbi.nlm.nih.gov/articles/PMC8022983/) | 2021 | [JATS XML (.gz)](PMC8022983.xml.gz) |
+| PMC8292520 | [Development of improved strain in species of Pleurotus by gamma irradiation](https://pmc.ncbi.nlm.nih.gov/articles/PMC8292520/) | 2021 | Source link |
+| PMC8538256 | [Data-Mining Techniques: A New Approach to Identifying the Links among Hybrid Strains of Pleurotus with Culture Media](https://pmc.ncbi.nlm.nih.gov/articles/PMC8538256/) | 2021 | [JATS XML (.gz)](PMC8538256.xml.gz) |
+| PMC8783721 | [Genetic and Chemical Diversity of Edible Mushroom Pleurotus Species](https://pmc.ncbi.nlm.nih.gov/articles/PMC8783721/) | 2022 | [PDF](PMC8783721.pdf) |
+| PMC9147170 | [Biochemical Evaluation of Agaricus and Pleurotus Strains in Batch Cultures for Production Optimization of Valuable Metabolites](https://pmc.ncbi.nlm.nih.gov/articles/PMC9147170/) | 2022 | [JATS XML (.gz)](PMC9147170.xml.gz) |
+| PMC92458 | [Genetic Linkage Map of the Edible Basidiomycete Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC92458/) | 2000 | Source link |
+| PMC93032 | [Relationship between Monokaryotic Growth Rate and Mating Type in the Edible Basidiomycete Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC93032/) | 2001 | Source link |
+
+### Substrate, spawn and yield
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10805826 | [Comparative transcriptomic insights into the domestication of Pleurotus abieticola for coniferous cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC10805826/) | 2024 | [JATS XML (.gz)](PMC10805826.xml.gz) |
+| PMC10822690 | [Bacterial communities during composting cultivation of oyster mushroom Pleurotus floridanus using broken eggs as the nitrogen source and study of agronomic and nutritional properties](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822690/) | 2024 | [JATS XML (.gz)](PMC10822690.xml.gz) |
+| PMC10981651 | [Comparative studies on the cultivation, yield, and nutritive value of an edible mushroom, Pleurotus tuber-regium (Rumph. ex Fr.) Singer, grown under different agro waste substrates](https://pmc.ncbi.nlm.nih.gov/articles/PMC10981651/) | 2024 | Source link |
+| PMC11009439 | [Unlocking the growth potential: harnessing the power of synbiotics to enhance cultivation of Pleurotus spp.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11009439/) | 2024 | Source link |
+| PMC11123215 | [Valorization of Ginkgo biloba Leaf Powder as a Substrate in King Oyster Mushroom (Pleurotus eryngii) Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11123215/) | 2024 | [JATS XML (.gz)](PMC11123215.xml.gz) |
+| PMC11180080 | [Antioxidant capacity of Pleurotus ostreatus (Jacq.) P. Kumm influenced by growth substrates](https://pmc.ncbi.nlm.nih.gov/articles/PMC11180080/) | 2024 | [JATS XML (.gz)](PMC11180080.xml.gz) |
+| PMC1134804 | [Direct oxidation of polymeric substrates by multifunctional manganese peroxidase isoenzyme from Pleurotus ostreatus without redox mediators](https://pmc.ncbi.nlm.nih.gov/articles/PMC1134804/) | 2004 | Source link |
+| PMC11429835 | [Evaluation of the Influence of Varied Juncao Grass Substrates on Physiological and Enzymatic Reactions of Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC11429835/) | 2024 | [PDF](PMC11429835.pdf) |
+| PMC11431118 | [The Role of Camellia Shell Substrates in Modulating the Nutritional Characteristics of Pleurotus pulmonarius](https://pmc.ncbi.nlm.nih.gov/articles/PMC11431118/) | 2024 | [JATS XML (.gz)](PMC11431118.xml.gz) |
+| PMC11538048 | [Effects of spent substrate of oyster mushroom (Pleurotus ostreatus) on ruminal fermentation, microbial community and growth performance in Hu sheep](https://pmc.ncbi.nlm.nih.gov/articles/PMC11538048/) | 2024 | [JATS XML (.gz)](PMC11538048.xml.gz) |
+| PMC11561020 | [Effects of hap2 deletion on mnp/vp transcription in Pleurotus ostreatus grown on lignocellulosic substrates](https://pmc.ncbi.nlm.nih.gov/articles/PMC11561020/) | 2024 | [JATS XML (.gz)](PMC11561020.xml.gz) |
+| PMC11639820 | [Bio-Valorization of Spent Coffee Grounds and Potato Peel as Substrates for Pleurotus ostreatus Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639820/) | 2024 | [PDF](PMC11639820.pdf) |
+| PMC11686195 | [Impact of bottom ash addition on Pleurotus ostreatus cultivation on coffee ground substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC11686195/) | 2024 | Source link |
+| PMC11749117 | [Growth and Yield Performance of Pleurotus ostreatus Cultivated on Agricultural Residues](https://pmc.ncbi.nlm.nih.gov/articles/PMC11749117/) | 2024 | Source link |
+| PMC11841171 | [Growth Characteristics of Pseudomonas putida and Pleurotus ostreatus After Co-Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11841171/) | 2025 | Source link |
+| PMC11941170 | [Enzymatic Activity and Nutrient Profile Assessment of Three Pleurotus Species Under Pasteurized Cenchrus fungigraminus Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11941170/) | 2025 | [PDF](PMC11941170.pdf) |
+| PMC12260337 | [Spent Pleurotus substrate as organic fertilizer to improve yield and soil fertility: the case of baby leaf lettuce production](https://pmc.ncbi.nlm.nih.gov/articles/PMC12260337/) | 2025 | [JATS XML (.gz)](PMC12260337.xml.gz) |
+| PMC12299871 | [Enhancing the Yield of Pleurotus ostreatus Through the Addition of Nucleotides and Nucleosides](https://pmc.ncbi.nlm.nih.gov/articles/PMC12299871/) | 2025 | [JATS XML (.gz)](PMC12299871.xml.gz) |
+| PMC12373932 | [Effect of acid modification of Biochar derived from spent mushroom substrate on the production of oyster mushroom (Pleurotus ostreatus)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12373932/) | 2025 | Source link |
+| PMC12524856 | [Production of β-Glucans by Pleurotus ostreatus: Cultivation and Genetic Background](https://pmc.ncbi.nlm.nih.gov/articles/PMC12524856/) | 2025 | [PDF](PMC12524856.pdf) |
+| PMC12619757 | [Novel chia (Salvia Hispanica L.) residue-based substrate formulations for oyster mushroom (Pleurotus ostreatus) cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12619757/) | 2025 | [JATS XML (.gz)](PMC12619757.xml.gz) |
+| PMC12663327 | [Agri-food wastes as substrates for oyster mushroom (Pleurotus ostreatus) cultivation and their agricultural potential](https://pmc.ncbi.nlm.nih.gov/articles/PMC12663327/) | 2025 | [JATS XML (.gz)](PMC12663327.xml.gz) |
+| PMC12679777 | [Genomic insights and SSR marker development for trait improvement in Pleurotus giganteus for tropical cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12679777/) | 2025 | Source link |
+| PMC12985026 | [Impact of Ginger Straw on Cultivation and Quality of Pleurotus geesteranus and Hericium erinaceus](https://pmc.ncbi.nlm.nih.gov/articles/PMC12985026/) | 2026 | [JATS XML (.gz)](PMC12985026.xml.gz) |
+| PMC13025609 | [Microbial Community Dynamics Driven by Different Nitrogen Sources During Forestry Waste Composting for Pleurotus ostreatus Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13025609/) | 2026 | [JATS XML (.gz)](PMC13025609.xml.gz) |
+| PMC13165960 | [Research on Precise Detection Methods for the Maturity of Pleurotus ostreatus in Complex Mushroom Cultivation Environments](https://pmc.ncbi.nlm.nih.gov/articles/PMC13165960/) | 2026 | [JATS XML (.gz)](PMC13165960.xml.gz) |
+| PMC13301140 | [Effects of Dynamic Light Regimes on Yield and Quality Properties of Pleurotus pulmonarius Cultivar ‘Jinxiu’](https://pmc.ncbi.nlm.nih.gov/articles/PMC13301140/) | 2026 | [JATS XML (.gz)](PMC13301140.xml.gz) |
+| PMC13413766 | [Improving Annatto Residue Bioconversion for Pleurotus ostreatus var. Florida Cultivation via Supplementation Strategies](https://pmc.ncbi.nlm.nih.gov/articles/PMC13413766/) | 2026 | [JATS XML (.gz)](PMC13413766.xml.gz) |
+| PMC13495359 | [Taste characterization of okara and okara-derived substrates fermented by Pleurotus ostreatus mycelium](https://pmc.ncbi.nlm.nih.gov/articles/PMC13495359/) | 2026 | Source link |
+| PMC13666356 | [Physicochemical Assessment of Plant-Derived Residues as Potential Components of Substrates for Pleurotus ostreatus Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13666356/) | 2026 | [JATS XML (.gz)](PMC13666356.xml.gz) |
+| PMC13667281 | [Metabolic Responses of Pleurotus djamor to Lignocellulosic Substrate Gradients](https://pmc.ncbi.nlm.nih.gov/articles/PMC13667281/) | 2026 | [JATS XML (.gz)](PMC13667281.xml.gz) |
+| PMC13806465 | [Effects of a Composite Additive on Yield, Microbial Community, and Carbon–Nitrogen Transformation During Volvariella volvacea Cultivation on Spent Pleurotus eryngii Substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC13806465/) | 2026 | [JATS XML (.gz)](PMC13806465.xml.gz) |
+| PMC3626950 | [Evaluation of Burma Reed as Substrate for Production of Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC3626950/) | 2012 | Source link |
+| PMC3730573 | [Cultivation of different strains of king oyster mushroom (Pleurotus eryngii) on saw dust and rice straw in Bangladesh](https://pmc.ncbi.nlm.nih.gov/articles/PMC3730573/) | 2010 | Source link |
+| PMC3755186 | [Fruitbody Development of Pleurotus ostreatus via Bottle Cultivation Using Recycled Substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC3755186/) | 2008 | Source link |
+| PMC3774852 | [Effect of 'Azotobacter' Bioinoculant on the Growth and Substrate Utilization Potential of Pleurotus eous Seed Spawn](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774852/) | 2005 | Source link |
+| PMC4250492 | [Cultivation of oyster mushroom Pleurotus ostreatus on date-palm leaves mixed with other agro-wastes in Saudi Arabia](https://pmc.ncbi.nlm.nih.gov/articles/PMC4250492/) | 2014 | Source link |
+| PMC4281436 | [Assessing the Effect of Composting Cassava Peel Based Substrates on the Yield, Nutritional Quality, and Physical Characteristics of Pleurotus ostreatus (Jacq. ex Fr.) Kummer](https://pmc.ncbi.nlm.nih.gov/articles/PMC4281436/) | 2014 | [JATS XML (.gz)](PMC4281436.xml.gz) |
+| PMC4434417 | [Aflatoxin B1 degradation during co-cultivation of Aspergillus flavus and Pleurotus ostreatus strains on rice straw](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434417/) | 2014 | [PDF](PMC4434417.pdf) |
+| PMC4731647 | [The Effects of Different Substrates on the Growth, Yield, and Nutritional Composition of Two Oyster Mushrooms (Pleurotus ostreatus and Pleurotus cystidiosus)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4731647/) | 2015 | Source link |
+| PMC5050175 | [Growth and yield performance of Pleurotus ostreatus (Jacq. Fr.) Kumm (oyster mushroom) on different substrates](https://pmc.ncbi.nlm.nih.gov/articles/PMC5050175/) | 2016 | [JATS XML (.gz)](PMC5050175.xml.gz) |
+| PMC5849906 | [Bioprospecting of powdered pineapple rind as an organic supplement of composted sawdust for Pleurotus ostreatus mushroom cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5849906/) | 2017 | [JATS XML (.gz)](PMC5849906.xml.gz) |
+| PMC6037074 | [Yield, Nutritional Content, and Antioxidant Activity of Pleurotus ostreatus on Corncobs Supplemented with Herb Residues](https://pmc.ncbi.nlm.nih.gov/articles/PMC6037074/) | 2018 | Source link |
+| PMC6259746 | [Effect of Calcinated Oyster Shell Powder on Growth, Yield, Spawn Run, and Primordial Formation of King Oyster Mushroom (Pleurotus Eryngii)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6259746/) | 2011 | [PDF](PMC6259746.pdf) |
+| PMC6328809 | [Pleurotus spp. cultivation on Brachiaria sp. straw treatment with alkaline water](https://pmc.ncbi.nlm.nih.gov/articles/PMC6328809/) | 2018 | Source link |
+| PMC6680548 | [Upgrading Grape Pomace through Pleurotus spp. Cultivation for the Production of Enzymes and Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC6680548/) | 2019 | [JATS XML (.gz)](PMC6680548.xml.gz) |
+| PMC6856248 | [Optimization of agro-residues as substrates for Pleurotus pulmonarius production](https://pmc.ncbi.nlm.nih.gov/articles/PMC6856248/) | 2019 | [PDF](PMC6856248.pdf) |
+| PMC6969873 | [Evaluation of waste paper for cultivation of oyster mushroom (Pleurotus ostreatus) with some added supplementary materials](https://pmc.ncbi.nlm.nih.gov/articles/PMC6969873/) | 2020 | [PDF](PMC6969873.pdf) |
+| PMC6978373 | [The PoV mycovirus affects extracellular enzyme expression and fruiting body yield in the oyster mushroom, Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6978373/) | 2020 | [JATS XML (.gz)](PMC6978373.xml.gz) |
+| PMC7249068 | [Elemental Content in Pleurotus ostreatus and Cyclocybe cylindracea Mushrooms: Correlations with Concentrations in Cultivation Substrates and Effects on the Production Process](https://pmc.ncbi.nlm.nih.gov/articles/PMC7249068/) | 2020 | [JATS XML (.gz)](PMC7249068.xml.gz) |
+| PMC7578210 | [Production and composition of Pleurotus ostreatus cultivated on Lithovit®-Amino25 supplemented spent substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC7578210/) | 2020 | [PDF](PMC7578210.pdf) |
+| PMC7832515 | [Cultivation and Nutritional Value of Prominent Pleurotus spp.: An Overview](https://pmc.ncbi.nlm.nih.gov/articles/PMC7832515/) | 2020 | Source link |
+| PMC7979848 | [Evaluation of spent mushroom substrate after cultivation of Pleurotus ostreatus as a new raw material for xylooligosaccharides production using crude xylanases from Aspergillus flavus KUB2](https://pmc.ncbi.nlm.nih.gov/articles/PMC7979848/) | 2021 | Source link |
+| PMC8290044 | [Cultivation of Kabul Dhingri (Pleurotus eryngii) mushroom by standardizing protocols in subtropical zones of world](https://pmc.ncbi.nlm.nih.gov/articles/PMC8290044/) | 2021 | [JATS XML (.gz)](PMC8290044.xml.gz) |
+| PMC8620842 | [Spent Pleurotus ostreatus Substrate Has Potential for Managing Fusarium Wilt of Banana](https://pmc.ncbi.nlm.nih.gov/articles/PMC8620842/) | 2021 | [JATS XML (.gz)](PMC8620842.xml.gz) |
+| PMC8684267 | [Development of a consortium-based microbial agent beneficial to composting of distilled grain waste for Pleurotus ostreatus cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC8684267/) | 2021 | [JATS XML (.gz)](PMC8684267.xml.gz) |
+| PMC8693279 | [The yield and quality of Pleurotus abieticola grown on nematode-infected Pinus massoniana chips](https://pmc.ncbi.nlm.nih.gov/articles/PMC8693279/) | 2021 | Source link |
+| PMC9098300 | [Cultivation of Different Oyster Mushroom (Pleurotus species) on Coffee Waste and Determination of Their Relative Biological Efficiency and Pectinase Enzyme Production, Ethiopia](https://pmc.ncbi.nlm.nih.gov/articles/PMC9098300/) | 2022 | [JATS XML (.gz)](PMC9098300.xml.gz) |
+| PMC91631 | [Heterologous Expression of Pleurotus eryngii Peroxidase Confirms Its Ability To Oxidize Mn2+ and Different Aromatic Substrates](https://pmc.ncbi.nlm.nih.gov/articles/PMC91631/) | 1999 | Source link |
+| PMC9407111 | [Valorization of Green Biomass: Alfalfa Pulp as a Substrate for Oyster Mushroom Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC9407111/) | 2022 | [JATS XML (.gz)](PMC9407111.xml.gz) |
+| PMC9646717 | [Primordial initiation, yield and yield component traits of two genotypes of oyster mushroom (Pleurotus spp.) as affected by various rates of lime](https://pmc.ncbi.nlm.nih.gov/articles/PMC9646717/) | 2022 | [JATS XML (.gz)](PMC9646717.xml.gz) |
+| PMC9708699 | [Substrate composition effect on the nutritional quality of Pleurotus ostreatus (MK751847) fruiting body](https://pmc.ncbi.nlm.nih.gov/articles/PMC9708699/) | 2022 | Source link |
+
+### Fruiting and environment
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10100773 | [Transformation of Compatible Mating-Type Genes in Monokaryons Triggers Fruiting Body Development by Activating Mating Pathways in Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC10100773/) | 2023 | [JATS XML (.gz)](PMC10100773.xml.gz) |
+| PMC10179115 | [Silencing of the Laccase (lacc2) Gene from Pleurotus ostreatus Causes Important Effects on the Formation of Toxocyst-like Structures and Fruiting Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC10179115/) | 2023 | [JATS XML (.gz)](PMC10179115.xml.gz) |
+| PMC10402744 | [Comparative analysis of proteomes and transcriptomes revealed the molecular mechanism of development and nutrition of Pleurotus giganteus at different fruiting body development stages](https://pmc.ncbi.nlm.nih.gov/articles/PMC10402744/) | 2023 | [JATS XML (.gz)](PMC10402744.xml.gz) |
+| PMC10572553 | [The Biological Action and Structural Characterization of Eryngitin 3 and 4, Ribotoxin-like Proteins from Pleurotus eryngii Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC10572553/) | 2023 | [JATS XML (.gz)](PMC10572553.xml.gz) |
+| PMC10968387 | [The Nitrogen Content in the Fruiting Body and Mycelium of Pleurotus Ostreatus and Its Utilization as a Medium Component in Thraustochytrid Fermentation](https://pmc.ncbi.nlm.nih.gov/articles/PMC10968387/) | 2024 | [PDF](PMC10968387.pdf) |
+| PMC11657188 | [Beeswax waste improves the mycelial growth, fruiting body yield, and quality of oyster mushrooms (Pleurotus ostreatus)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11657188/) | 2024 | [JATS XML (.gz)](PMC11657188.xml.gz) |
+| PMC12272587 | [Influence of Pleurotus sapidus fruiting bodies on the performance, cecal microbiome, and gene expression in the liver and breast muscle of broilers](https://pmc.ncbi.nlm.nih.gov/articles/PMC12272587/) | 2025 | [JATS XML (.gz)](PMC12272587.xml.gz) |
+| PMC13687431 | [Valorization of textile waste through biodegradation, fruiting body production, and mycelium composite formation by Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13687431/) | 2026 | [JATS XML (.gz)](PMC13687431.xml.gz) |
+| PMC13742156 | [Overexpression of Po-cat1 Influences the MAPK Signaling Pathway by Inhibiting H2O2 Production and PoPTP1 Transcription, Thereby Affecting the Fruiting Development of Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13742156/) | 2026 | Source link |
+| PMC13806296 | [Comparative Profiling of Bioactive Metabolites and Enzymatic Activities in Extracts from Stem-Base Waste and Fruiting Bodies of Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC13806296/) | 2026 | [JATS XML (.gz)](PMC13806296.xml.gz) |
+| PMC3385085 | [Assessment of Antioxidant and Phenolic Compound Concentrations as well as Xanthine Oxidase and Tyrosinase Inhibitory Properties of Different Extracts of Pleurotus citrinopileatus Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC3385085/) | 2011 | Source link |
+| PMC3730901 | [Consequence of the antioxidant activities and tyrosinase inhibitory effects of various extracts from the fruiting bodies of Pleurotus ferulae](https://pmc.ncbi.nlm.nih.gov/articles/PMC3730901/) | 2011 | Source link |
+| PMC3741522 | [Antioxidant Activities and Tyrosinase Inhibitory Effects of Different Extracts from Pleurotus ostreatus Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC3741522/) | 2010 | Source link |
+| PMC3774854 | [Changes of Enzyme Activities and Compositions of Abnormal Fruiting Bodies Grown under Artificial Environmental Conditions in Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774854/) | 2005 | Source link |
+| PMC4204971 | [Morphology and mycelial growth rate of Pleurotus spp. strains from the Mexican mixtec region](https://pmc.ncbi.nlm.nih.gov/articles/PMC4204971/) | 2014 | Source link |
+| PMC6049180 | [Comparative study on the antioxidant activity of methanolic and aqueous extracts from the fruiting bodies of an edible mushroom Pleurotus djamor](https://pmc.ncbi.nlm.nih.gov/articles/PMC6049180/) | 2016 | Source link |
+| PMC6271693 | [Appraisal of Antioxidant and Anti-Inflammatory Activities of Various Extracts from the Fruiting Bodies of Pleurotus florida](https://pmc.ncbi.nlm.nih.gov/articles/PMC6271693/) | 2014 | [JATS XML (.gz)](PMC6271693.xml.gz) |
+| PMC6680548 | [Upgrading Grape Pomace through Pleurotus spp. Cultivation for the Production of Enzymes and Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC6680548/) | 2019 | [JATS XML (.gz)](PMC6680548.xml.gz) |
+| PMC6969877 | [Transcriptomic profiling sheds light on the blue-light and red-light response of oyster mushroom (Pleurotus ostreatus)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6969877/) | 2020 | [JATS XML (.gz)](PMC6969877.xml.gz) |
+| PMC6978373 | [The PoV mycovirus affects extracellular enzyme expression and fruiting body yield in the oyster mushroom, Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6978373/) | 2020 | [JATS XML (.gz)](PMC6978373.xml.gz) |
+| PMC7070737 | [Selenium and Zinc Biofortification of Pleurotus eryngii Mycelium and Fruiting Bodies as a Tool for Controlling Their Biological Activity](https://pmc.ncbi.nlm.nih.gov/articles/PMC7070737/) | 2020 | [JATS XML (.gz)](PMC7070737.xml.gz) |
+| PMC8155663 | [Effects of Phosphoryl Oligosaccharides of Calcium (POs-Ca) on Mycelial Growth and Fruiting Body Development of the Edible Mushroom, Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC8155663/) | 2020 | Source link |
+| PMC8198667 | [Supplementation with Magnesium Salts—A Strategy to Increase Nutraceutical Value of Pleurotus djamor Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC8198667/) | 2021 | [PDF](PMC8198667.pdf) |
+| PMC8829048 | [Structural Characterization and Anticoagulant Activity of a 3-O-Methylated Heteroglycan From Fruiting Bodies of Pleurotus placentodes](https://pmc.ncbi.nlm.nih.gov/articles/PMC8829048/) | 2022 | [JATS XML (.gz)](PMC8829048.xml.gz) |
+| PMC9029326 | [Preliminary Studies on the Effects of Oyster Mushroom Spherical Virus China Strain on the Mycelial Growth and Fruiting Body Yield of the Edible Mushroom Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC9029326/) | 2022 | [JATS XML (.gz)](PMC9029326.xml.gz) |
+| PMC9244624 | [Effects of Different Bud Thinning Methods on Nutritional Quality and Antioxidant Activities of Fruiting Bodies of Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC9244624/) | 2022 | [JATS XML (.gz)](PMC9244624.xml.gz) |
+| PMC9708699 | [Substrate composition effect on the nutritional quality of Pleurotus ostreatus (MK751847) fruiting body](https://pmc.ncbi.nlm.nih.gov/articles/PMC9708699/) | 2022 | Source link |
+
+### Contamination and process comparisons
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC124683 | [Morphological and Molecular Identification of Trichoderma Isolates on North American Mushroom Farms](https://pmc.ncbi.nlm.nih.gov/articles/PMC124683/) | 1998 | Source link |
+| PMC13111447 | [Microbial contamination and microbiome composition of fresh edible mushrooms: a critical review](https://pmc.ncbi.nlm.nih.gov/articles/PMC13111447/) | 2026 | [JATS XML (.gz)](PMC13111447.xml.gz) |
+| PMC13302646 | [Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13302646/) | 2026 | [JATS XML (.gz)](PMC13302646.xml.gz) |
+| PMC13364761 | [Preventive application of Delftia acidovorans suppresses Pseudomonas tolaasii-induced brown blotch in Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13364761/) | 2026 | [JATS XML (.gz)](PMC13364761.xml.gz) |
+| PMC13462021 | [Interactions of Trichoderma spp. (green mold) and cultivated mushrooms: enzymatic competition, nutritional preferences, environmental factors, and control approaches](https://pmc.ncbi.nlm.nih.gov/articles/PMC13462021/) | 2026 | Source link |
+| PMC13669513 | [Dual Evidence of Trichoderma pleuroti Antagonism against Pleurotus pulmonarius: Direct Inhibition and Volatile-Mediated Bioassays with Volatilome Fingerprinting](https://pmc.ncbi.nlm.nih.gov/articles/PMC13669513/) | 2026 | [JATS XML (.gz)](PMC13669513.xml.gz) |
+| PMC2168202 | [Genetically Closely Related but Phenotypically Divergent Trichoderma Species Cause Green Mold Disease in Oyster Mushroom Farms Worldwide▿ †](https://pmc.ncbi.nlm.nih.gov/articles/PMC2168202/) | 2007 | Source link |
+| PMC3683140 | [Diversity of Trichoderma spp. causing Pleurotus green mould diseases in Central Europe](https://pmc.ncbi.nlm.nih.gov/articles/PMC3683140/) | 2012 | [JATS XML (.gz)](PMC3683140.xml.gz) |
+| PMC3755207 | [In Vitro Antagonistic Characteristics of Bacilli Isolates against Trichoderma spp. and Three Species of Mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC3755207/) | 2008 | Source link |
+| PMC3768897 | [Pathogenic variation in isolates of Pseudomonas causing the brown blotch of cultivated mushroom, Agaricus bisporus](https://pmc.ncbi.nlm.nih.gov/articles/PMC3768897/) | 2012 | Source link |
+| PMC3769556 | [Two New Species of Trichoderma Associated with Green Mold of Oyster Mushroom Cultivation in Korea](https://pmc.ncbi.nlm.nih.gov/articles/PMC3769556/) | 2006 | Source link |
+| PMC4077555 | [Bdellovibrio bacteriovorus HD100 guards against Pseudomonas tolaasii brown-blotch lesions on the surface of post-harvest Agaricus bisporus supermarket mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC4077555/) | 2014 | [PDF](PMC4077555.pdf) |
+| PMC4323299 | [Efficiency of treatments for controlling Trichoderma spp during spawning in cultivation of lignicolous mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC4323299/) | 2014 | Source link |
+| PMC5658199 | [High temperature enhances the ability of Trichoderma asperellum to infect Pleurotus ostreatus mycelia](https://pmc.ncbi.nlm.nih.gov/articles/PMC5658199/) | 2017 | [JATS XML (.gz)](PMC5658199.xml.gz) |
+| PMC6901246 | [Isolation and Characterization of Airborne Mushroom Damaging Trichoderma spp. from Indoor Air of Cultivation Houses Used for Oak Wood Mushroom Production Using Sawdust Media](https://pmc.ncbi.nlm.nih.gov/articles/PMC6901246/) | 2019 | Source link |
+| PMC6963638 | [Resistance Sources to Brown Blotch Disease (Pseudomonas tolaasii) in a Diverse Collection of Pleurotus Mushroom Strains](https://pmc.ncbi.nlm.nih.gov/articles/PMC6963638/) | 2019 | [JATS XML (.gz)](PMC6963638.xml.gz) |
+| PMC7261844 | [Six Multiplex TaqManTM-qPCR Assays for Quantitative Diagnostics of Pseudomonas Species Causative of Bacterial Blotch Diseases of Mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC7261844/) | 2020 | [JATS XML (.gz)](PMC7261844.xml.gz) |
+| PMC7476530 | [Molecular Markers for Detecting a Wide Range of Trichoderma spp. that Might Potentially Cause Green Mold in Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC7476530/) | 2020 | Source link |
+| PMC92388 | [Application of Siderotyping for Characterization of Pseudomonas tolaasii and “Pseudomonas reactans” Isolates Associated with Brown Blotch Disease of Cultivated Mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC92388/) | 2000 | Source link |
+| PMC9318549 | [Phylogenetic Analysis of Trichoderma Species Associated with Green Mold Disease on Mushrooms and Two New Pathogens on Ganoderma sichuanense](https://pmc.ncbi.nlm.nih.gov/articles/PMC9318549/) | 2022 | [JATS XML (.gz)](PMC9318549.xml.gz) |
+| PMC9639550 | [The complete mitochondrial genome of the poisonous mushroom Trichoderma cornu-damae (Hypocreaceae)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639550/) | 2022 | [JATS XML (.gz)](PMC9639550.xml.gz) |
+| PMC9867037 | [Inhibition of Tolaasin Cytotoxicity Causing Brown Blotch Disease in Cultivated Mushrooms Using Tolaasin Inhibitory Factors](https://pmc.ncbi.nlm.nih.gov/articles/PMC9867037/) | 2023 | [JATS XML (.gz)](PMC9867037.xml.gz) |
+| PMC9912299 | [Prevalence and contamination patterns of Listeria monocytogenes in Pleurotus eryngii (king oyster mushroom) production plants](https://pmc.ncbi.nlm.nih.gov/articles/PMC9912299/) | 2023 | [JATS XML (.gz)](PMC9912299.xml.gz) |
+| PMC9953464 | [Molecular Approaches for Detection of Trichoderma Green Mold Disease in Edible Mushroom Production](https://pmc.ncbi.nlm.nih.gov/articles/PMC9953464/) | 2023 | [JATS XML (.gz)](PMC9953464.xml.gz) |
+
+### Postharvest and cooking
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10000407 | [Advances in Postharvest Storage and Preservation Strategies for Pleurotus eryngii](https://pmc.ncbi.nlm.nih.gov/articles/PMC10000407/) | 2023 | [JATS XML (.gz)](PMC10000407.xml.gz) |
+| PMC10534207 | [Inhibitive effects of phytic acid combined with glutathione on the browning and oxidation of King Oyster mushroom (Pleurotus eryngii) slices during drying and storage](https://pmc.ncbi.nlm.nih.gov/articles/PMC10534207/) | 2023 | [JATS XML (.gz)](PMC10534207.xml.gz) |
+| PMC10778364 | [Effect of Combined Chitosan and Hyperbranched Poly-L-Lysine Based Coating on Prolonging the Shelf Life of Oyster Mushroom (Pleurotus ostreatus)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10778364/) | 2023 | [JATS XML (.gz)](PMC10778364.xml.gz) |
+| PMC10824988 | [Assessing the nutritional quality of Pleurotus ostreatus (oyster mushroom)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10824988/) | 2024 | [JATS XML (.gz)](PMC10824988.xml.gz) |
+| PMC11120248 | [Pre- and Postharvest Strategies for Pleurotus ostreatus Mushroom in a Circular Economy Approach](https://pmc.ncbi.nlm.nih.gov/articles/PMC11120248/) | 2024 | [JATS XML (.gz)](PMC11120248.xml.gz) |
+| PMC11241075 | [What Are the Sensory Attributes Associated with Consumer Acceptance of Yellow Oyster Mushrooms (Pleurotus citrinopileatus)?](https://pmc.ncbi.nlm.nih.gov/articles/PMC11241075/) | 2024 | [PDF](PMC11241075.pdf) |
+| PMC11311425 | [Fish Fillet Analogue Using Formulation Based on Mushroom (Pleurotus ostreatus) and Enzymatic Treatment: Texture, Sensory, Aromatic Profile and Physicochemical Characterization](https://pmc.ncbi.nlm.nih.gov/articles/PMC11311425/) | 2024 | [PDF](PMC11311425.pdf) |
+| PMC11319547 | [Effect of steam cooking and particle size on the nutritional composition, phytochemicals and antioxidant activities of oyster mushroom (Pleurotus ostreatus) powder](https://pmc.ncbi.nlm.nih.gov/articles/PMC11319547/) | 2024 | Source link |
+| PMC11337655 | [Effects of oyster mushroom (Pleurotus ostreatus) stem residue supplementation on growth performance, meat quality and health status of broilers](https://pmc.ncbi.nlm.nih.gov/articles/PMC11337655/) | 2024 | Source link |
+| PMC12041666 | [Comparative Effects of Putrescine, Salicylic Acid, Citric Acid, and Methyl Jasmonate on Postharvest Quality and Storage Life of Pleurotus ostreatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC12041666/) | 2025 | [JATS XML (.gz)](PMC12041666.xml.gz) |
+| PMC12887059 | [Characterization of saltiness-enhancing peptides from Pleurotus eryngii: identification, sensory evaluations, and mechanism of saltiness-enhancing](https://pmc.ncbi.nlm.nih.gov/articles/PMC12887059/) | 2026 | [JATS XML (.gz)](PMC12887059.xml.gz) |
+| PMC2820988 | [Effect of Asafoetida Extract on Growth and Quality of Pleurotus ferulic](https://pmc.ncbi.nlm.nih.gov/articles/PMC2820988/) | 2009 | [JATS XML (.gz)](PMC2820988.xml.gz) |
+| PMC3209878 | [Storage and Preservation of Temperate Mushroom Cultures, Agaricus Bisporus and Pleurotus Florida](https://pmc.ncbi.nlm.nih.gov/articles/PMC3209878/) | 2011 | Source link |
+| PMC4397301 | [Influence of customized cooking methods on the phenolic contents and antioxidant activities of selected species of oyster mushrooms (Pleurotus spp.)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4397301/) | 2014 | Source link |
+| PMC5608979 | [Nutritional quality of Oyster Mushroom (Pleurotus Ostreatus) as affected by osmotic pretreatments and drying methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC5608979/) | 2017 | [JATS XML (.gz)](PMC5608979.xml.gz) |
+| PMC6392850 | [Effect of Pleurotus ostreatus powder addition in vegetable soup on ß‐glucan content, sensory perception, and acceptability](https://pmc.ncbi.nlm.nih.gov/articles/PMC6392850/) | 2019 | [PDF](PMC6392850.pdf) |
+| PMC9136210 | [Impact of drying methods on the quality of grey (Pleurotus sajor caju) and pink (Pleurotus djamor) oyster mushrooms](https://pmc.ncbi.nlm.nih.gov/articles/PMC9136210/) | 2022 | Source link |
+| PMC9262719 | [Antioxidant activity of Cinnamomum cassia extract and quality of raw chicken patties added with C. cassia powder and Pleurotus sajor-caju powder as functional ingredients during storage](https://pmc.ncbi.nlm.nih.gov/articles/PMC9262719/) | 2022 | [PDF](PMC9262719.pdf) |
+| PMC9778142 | [Use of Pleurotus ostreatus to Enhance the Oxidative Stability of Pork Patties during Storage and In Vitro Gastrointestinal Digestion](https://pmc.ncbi.nlm.nih.gov/articles/PMC9778142/) | 2022 | [JATS XML (.gz)](PMC9778142.xml.gz) |
+| PMC9914764 | [Pleurotus ostreatus Grown on Agro-Industrial Residues: Studies on Microbial Contamination and Shelf-Life Prediction under Different Packaging Types and Storage Temperatures](https://pmc.ncbi.nlm.nih.gov/articles/PMC9914764/) | 2023 | [JATS XML (.gz)](PMC9914764.xml.gz) |
+
+### Resource use and economics
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC11991638 | [Maize Cultivation in Sun Mushroom Post-Harvest Areas: Yield, Soil Chemical Properties, and Economic Viability](https://pmc.ncbi.nlm.nih.gov/articles/PMC11991638/) | 2025 | [JATS XML (.gz)](PMC11991638.xml.gz) |
+| PMC13472422 | [Economic, nutritional, and efficiency assessment of recycled casing soil and compost nutritional supplements for sustainable white button mushroom cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13472422/) | 2026 | [JATS XML (.gz)](PMC13472422.xml.gz) |
+| PMC13514713 | [Enhancing Mushroom Growing Substrate Through Biochar and Agro-Waste Integration to Promote Overall Productivity and Economic Impact in Lentinus squarrosulus Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13514713/) | 2026 | [JATS XML (.gz)](PMC13514713.xml.gz) |
+
+### Specialty species and ecology
+
+| ID | Record | Year | Access |
+| --- | --- | --- | --- |
+| PMC10012344 | [The study of early screening technique for fruiting ability of Lentinula edodes hybrid progenies](https://pmc.ncbi.nlm.nih.gov/articles/PMC10012344/) | 2022 | Source link |
+| PMC10140996 | [Velvet Family Members Regulate Pigment Synthesis of the Fruiting Bodies of Auricularia cornea](https://pmc.ncbi.nlm.nih.gov/articles/PMC10140996/) | 2023 | [JATS XML (.gz)](PMC10140996.xml.gz) |
+| PMC10169959 | [Two-stage cultivation strategies for optimal production of Ganoderma pellets with potential application in the vegan food industry](https://pmc.ncbi.nlm.nih.gov/articles/PMC10169959/) | 2023 | Source link |
+| PMC10298262 | [Effects of Different Nitrogen Levels on Lignocellulolytic Enzyme Production and Gene Expression under Straw-State Cultivation in Stropharia rugosoannulata](https://pmc.ncbi.nlm.nih.gov/articles/PMC10298262/) | 2023 | [JATS XML (.gz)](PMC10298262.xml.gz) |
+| PMC10407233 | [Analysis and modification of central carbon metabolism in Hypsizygus marmoreus for improving mycelial growth performance and fruiting body yield](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407233/) | 2023 | [JATS XML (.gz)](PMC10407233.xml.gz) |
+| PMC10455658 | [Large-Scale Field Cultivation of Morchella and Relevance of Basic Knowledge for Its Steady Production](https://pmc.ncbi.nlm.nih.gov/articles/PMC10455658/) | 2023 | [JATS XML (.gz)](PMC10455658.xml.gz) |
+| PMC10456065 | [Substrate Optimization for Shiitake (Lentinula edodes (Berk.) Pegler) Mushroom Production in Ethiopia](https://pmc.ncbi.nlm.nih.gov/articles/PMC10456065/) | 2023 | [JATS XML (.gz)](PMC10456065.xml.gz) |
+| PMC10532715 | [Dicarboxylic Amino Acid Permease 7219 Regulates Fruiting Body Type of Auricularia heimuer](https://pmc.ncbi.nlm.nih.gov/articles/PMC10532715/) | 2023 | [JATS XML (.gz)](PMC10532715.xml.gz) |
+| PMC10778291 | [Disentangling the Tissue-Specific Variations of Volatile Flavor Profiles of the Lentinula edodes Fruiting Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC10778291/) | 2023 | [JATS XML (.gz)](PMC10778291.xml.gz) |
+| PMC10820783 | [Evaluation of Rice Straw, Corncob, and Soybean Straw as Substrates for the Cultivation of Lepista sordida](https://pmc.ncbi.nlm.nih.gov/articles/PMC10820783/) | 2024 | [JATS XML (.gz)](PMC10820783.xml.gz) |
+| PMC10879320 | [Influence of cultivation substrate on antioxidant activities and triterpenoid profiles of the fruiting body of Ganoderma lucidum](https://pmc.ncbi.nlm.nih.gov/articles/PMC10879320/) | 2024 | [JATS XML (.gz)](PMC10879320.xml.gz) |
+| PMC11066026 | [The impact of continuous cultivation of Ganoderma lucidum on soil nutrients, enzyme activity, and fruiting body metabolites](https://pmc.ncbi.nlm.nih.gov/articles/PMC11066026/) | 2024 | [JATS XML (.gz)](PMC11066026.xml.gz) |
+| PMC11151849 | [Lentinula edodes substrate formulation using multilayer perceptron-genetic algorithm: a critical production checkpoint](https://pmc.ncbi.nlm.nih.gov/articles/PMC11151849/) | 2024 | [JATS XML (.gz)](PMC11151849.xml.gz) |
+| PMC11196847 | [Submerged cultivation and phytochemical analysis of medicinal mushrooms (Trametes sp.)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11196847/) | 2024 | [JATS XML (.gz)](PMC11196847.xml.gz) |
+| PMC11204606 | [Effects of Light on the Fruiting Body Color and Differentially Expressed Genes in Flammulina velutipes](https://pmc.ncbi.nlm.nih.gov/articles/PMC11204606/) | 2024 | [JATS XML (.gz)](PMC11204606.xml.gz) |
+| PMC11355433 | [Characterization of PEBP-like Genes and Function of Capebp1 and Capebp5 in Fruiting Body Regeneration in Cyclocybe aegerita](https://pmc.ncbi.nlm.nih.gov/articles/PMC11355433/) | 2024 | [JATS XML (.gz)](PMC11355433.xml.gz) |
+| PMC11749003 | [Effects of Blue Light on Fruiting Body Production and Ergothioneine Content During Sawdust Cultivation of Shiitake (Lentinula edodes)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11749003/) | 2024 | Source link |
+| PMC11856532 | [The Influence of the Divergent Substrate on Physicochemical Properties and Metabolite Profiling of Agrocybe cylindracea Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11856532/) | 2025 | [JATS XML (.gz)](PMC11856532.xml.gz) |
+| PMC11856722 | [Analysis of Gene Regulatory Network and Transcription Factors in Different Tissues of the Stropharia rugosoannulata Fruiting Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC11856722/) | 2025 | [JATS XML (.gz)](PMC11856722.xml.gz) |
+| PMC11897120 | [Cultivation methods and biology of Lentinula edodes](https://pmc.ncbi.nlm.nih.gov/articles/PMC11897120/) | 2025 | Source link |
+| PMC11969743 | [Influences of substrate and tissue type on erinacine production and biosynthetic gene expression in Hericium erinaceus](https://pmc.ncbi.nlm.nih.gov/articles/PMC11969743/) | 2025 | [JATS XML (.gz)](PMC11969743.xml.gz) |
+| PMC12111476 | [The Domestication and Cultivation of Pholiota adiposa and Its High-Temperature Adaptability: Enhancing the Utilization of Agricultural Residues and Grain Nutrition in Northeast China](https://pmc.ncbi.nlm.nih.gov/articles/PMC12111476/) | 2025 | [JATS XML (.gz)](PMC12111476.xml.gz) |
+| PMC12113283 | [Feasibility of Bamboo Sawdust as Sustainable Alternative Substrate for Auricularia heimuer Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12113283/) | 2025 | [JATS XML (.gz)](PMC12113283.xml.gz) |
+| PMC12295879 | [Evolution of Potential Distribution Areas and Cultivation Zones of Morchella esculenta (L.) Pers. Under Climate Warming: Application of Ensemble Models and Production Dynamics Models](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295879/) | 2025 | [JATS XML (.gz)](PMC12295879.xml.gz) |
+| PMC12348041 | [Influence of Plant-Based Substrate Composition and Extraction Method on Accumulation of Bioactive Compounds in Hericium erinaceus (Bull.) Pers. Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC12348041/) | 2025 | [JATS XML (.gz)](PMC12348041.xml.gz) |
+| PMC12470810 | [Mechanism of Enzyme Activity Regulation and Strain-Specific Response of Lentinula edodes Cultivation Adaptability Under Peach Wood Substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC12470810/) | 2025 | [JATS XML (.gz)](PMC12470810.xml.gz) |
+| PMC12653868 | [Domestication Cultivation and Nutritional Analysis of Hericium coralloides](https://pmc.ncbi.nlm.nih.gov/articles/PMC12653868/) | 2025 | [JATS XML (.gz)](PMC12653868.xml.gz) |
+| PMC12733512 | [Integrated Transcriptomic and Metabolomic Profiling Reveals Monotonic Molecular Signatures During Fruiting Body Development of Coprinus comatus](https://pmc.ncbi.nlm.nih.gov/articles/PMC12733512/) | 2025 | [JATS XML (.gz)](PMC12733512.xml.gz) |
+| PMC12843477 | [Effect of Different Light Quality and Photoperiod on Mycelium and Fruiting Body Growth of Tricholoma giganteum](https://pmc.ncbi.nlm.nih.gov/articles/PMC12843477/) | 2025 | [JATS XML (.gz)](PMC12843477.xml.gz) |
+| PMC12994843 | [Enhanced ganoderic acids production by using thermotolerant Ganoderma tsugae at high-temperature liquid cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12994843/) | 2026 | [JATS XML (.gz)](PMC12994843.xml.gz) |
+| PMC12999686 | [Transcriptomic insights into fruiting body malformations in Lentinula edodes](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999686/) | 2026 | [JATS XML (.gz)](PMC12999686.xml.gz) |
+| PMC13117257 | [Effects of Cultivation Substrate Differences on Quality Formation and Polysaccharide Composition Characteristics of Tremella fuciformis](https://pmc.ncbi.nlm.nih.gov/articles/PMC13117257/) | 2026 | [JATS XML (.gz)](PMC13117257.xml.gz) |
+| PMC13117637 | [Regional Cultivation Forms of Hericium erinaceus Across China’s Climatic Zones: A Scoping Review and Analytical Lens for Climate-Adaptive Production](https://pmc.ncbi.nlm.nih.gov/articles/PMC13117637/) | 2026 | [JATS XML (.gz)](PMC13117637.xml.gz) |
+| PMC13206235 | [Structural, Interfacial, Gelling, and Digestive Properties of Protein from Grifola frondosa Fruiting Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC13206235/) | 2026 | [JATS XML (.gz)](PMC13206235.xml.gz) |
+| PMC13317020 | [Accumulation characteristics of mineral elements in the fruiting bodies of Lentinula edodes from main production areas in China](https://pmc.ncbi.nlm.nih.gov/articles/PMC13317020/) | 2026 | [JATS XML (.gz)](PMC13317020.xml.gz) |
+| PMC13360935 | [Non-Volatile Taste Profile Dynamics Across Developmental Stages of Agaricus bisporus Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC13360935/) | 2026 | [JATS XML (.gz)](PMC13360935.xml.gz) |
+| PMC13369557 | [Exploration of the potential utilization value in Cordyceps militaris substrate after industrial cultivation in terms of nutritional and pharmaceutical applications](https://pmc.ncbi.nlm.nih.gov/articles/PMC13369557/) | 2026 | Source link |
+| PMC13412684 | [Enhanced Production and Profiling of Ganoderic Acids in Ganoderma lucidum Mycelia via Two-Stage Cultivation and GNPS-Guided Metabolomics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13412684/) | 2026 | [JATS XML (.gz)](PMC13412684.xml.gz) |
+| PMC13413351 | [Tissue-Specific Transcriptomic Programs Coordinate Fruiting Body Formation and Development in Grifola frondosa](https://pmc.ncbi.nlm.nih.gov/articles/PMC13413351/) | 2026 | [JATS XML (.gz)](PMC13413351.xml.gz) |
+| PMC13608428 | [Environmentally Associated Developmental Reprogramming from Mycelial Growth to Fruiting Body Formation in Morchella eximia Under Off-Season Industrial Cultivation](https://pmc.ncbi.nlm.nih.gov/articles/PMC13608428/) | 2026 | [JATS XML (.gz)](PMC13608428.xml.gz) |
+| PMC13675805 | [Effects of cultivation methods and growth stages on bioactive compound profiles and antioxidant capacity in Ganoderma lucidum: a comparative analysis of normal versus antler-shaped fruiting bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC13675805/) | 2026 | Source link |
+| PMC13705923 | [A New Record of Auricularia heimuer in Thailand: Optimal Conditions for Mycelial Growth, Inoculum Production, Cultivation Performance and a Favorable Nutritional Profile](https://pmc.ncbi.nlm.nih.gov/articles/PMC13705923/) | 2026 | [JATS XML (.gz)](PMC13705923.xml.gz) |
+| PMC13806465 | [Effects of a Composite Additive on Yield, Microbial Community, and Carbon–Nitrogen Transformation During Volvariella volvacea Cultivation on Spent Pleurotus eryngii Substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC13806465/) | 2026 | [JATS XML (.gz)](PMC13806465.xml.gz) |
+| PMC204285 | [Fruiting at High Temperature and Its Genetic Control in the Basidiomycete Flammulina velutipes](https://pmc.ncbi.nlm.nih.gov/articles/PMC204285/) | 1988 | Source link |
+| PMC251689 | [Purification and Identification of the Fruiting-Inducing Substances in Coprinus macrorhizus](https://pmc.ncbi.nlm.nih.gov/articles/PMC251689/) | 1973 | Source link |
+| PMC251690 | [Metabolism of Adenosine 3′,5′-Cyclic Monophosphate and Induction of Fruiting Bodies in Coprinus macrorhizus](https://pmc.ncbi.nlm.nih.gov/articles/PMC251690/) | 1973 | Source link |
+| PMC294677 | [Relationship between deficiency of phosphoglucose isomerase in Coprinus macrorhizus and fruiting body formation.](https://pmc.ncbi.nlm.nih.gov/articles/PMC294677/) | 1980 | Source link |
+| PMC3599174 | [Successful large-scale production of fruiting bodies of Laetiporus sulphureus (Bull.: Fr.) Murrill on an artificial substrate](https://pmc.ncbi.nlm.nih.gov/articles/PMC3599174/) | 2012 | [JATS XML (.gz)](PMC3599174.xml.gz) |
+| PMC3741561 | [Cultural Characteristics and Fruiting Body Production in Cordyceps bassiana](https://pmc.ncbi.nlm.nih.gov/articles/PMC3741561/) | 2010 | Source link |
+| PMC3741564 | [Optimum Conditions for Artificial Fruiting Body Formation of Cordyceps cardinalis](https://pmc.ncbi.nlm.nih.gov/articles/PMC3741564/) | 2010 | Source link |
+| PMC3749448 | [Ergosterol and Water Changes in Tricholoma matsutake Soil Colony during the Mushroom Fruiting Season](https://pmc.ncbi.nlm.nih.gov/articles/PMC3749448/) | 2009 | Source link |
+| PMC3763178 | [Stable Formation of Fruiting Body in Cordyceps bassiana](https://pmc.ncbi.nlm.nih.gov/articles/PMC3763178/) | 2007 | Source link |
+| PMC3769561 | [Selection of Superior Strains of Cordyceps militaris with Enhanced Fruiting Body Productivity](https://pmc.ncbi.nlm.nih.gov/articles/PMC3769561/) | 2006 | Source link |
+| PMC3769576 | [Genes Expressed During Fruiting Body Formation of Agrocybe cylindracea](https://pmc.ncbi.nlm.nih.gov/articles/PMC3769576/) | 2006 | Source link |
+| PMC3774883 | [Distribution and in vitro Fruiting of Cordyceps militaris in Korea](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774883/) | 2005 | Source link |
+| PMC3905124 | [Influence of Food Waste Compost on the Yield and Mineral Content of Ganoderma lucidum, Lentinula edodes, and Pholiota adipose Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC3905124/) | 2013 | Source link |
+| PMC4004946 | [Enhancement of β-Glucan Content in the Cultivation of Cauliflower Mushroom (Sparassis latifolia) by Elicitation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4004946/) | 2014 | Source link |
+| PMC4206800 | [Determination of Glucan Contents in the Fruiting Bodies and Mycelia of Lentinula edodes Cultivars](https://pmc.ncbi.nlm.nih.gov/articles/PMC4206800/) | 2014 | Source link |
+| PMC4383556 | [Transcriptome Analysis and Its Application in Identifying Genes Associated with Fruiting Body Development in Basidiomycete Hypsizygus marmoreus](https://pmc.ncbi.nlm.nih.gov/articles/PMC4383556/) | 2015 | [JATS XML (.gz)](PMC4383556.xml.gz) |
+| PMC4397376 | [Isolation and Characterization of Monokaryotic Strains of Lentinula edodes Showing Higher Fruiting Rate and Better Fruiting Body Production](https://pmc.ncbi.nlm.nih.gov/articles/PMC4397376/) | 2015 | Source link |
+| PMC4397378 | [Identification of the Genes Involved in the Fruiting Body Production and Cordycepin Formation of Cordyceps militaris Fungus](https://pmc.ncbi.nlm.nih.gov/articles/PMC4397378/) | 2015 | Source link |
+| PMC5187758 | [A Jacalin-Related Lectin Regulated the Formation of Aerial Mycelium and Fruiting Body in Flammulina velutipes](https://pmc.ncbi.nlm.nih.gov/articles/PMC5187758/) | 2016 | [JATS XML (.gz)](PMC5187758.xml.gz) |
+| PMC5595706 | [Biodegradation of ramie stalk by Flammulina velutipes: mushroom production and substrate utilization](https://pmc.ncbi.nlm.nih.gov/articles/PMC5595706/) | 2017 | [JATS XML (.gz)](PMC5595706.xml.gz) |
+| PMC5805168 | [Effect of fruiting body bacteria on the growth of Tricholoma matsutake and its related molds](https://pmc.ncbi.nlm.nih.gov/articles/PMC5805168/) | 2018 | [JATS XML (.gz)](PMC5805168.xml.gz) |
+| PMC6033772 | [Enhancement of quality retention of Grifola frondosa fruiting bodies by erythorbic acid treatment](https://pmc.ncbi.nlm.nih.gov/articles/PMC6033772/) | 2018 | Source link |
+| PMC6037080 | [Development of a Molecular Marker for Fruiting Body Pattern in Auricularia auricula-judae](https://pmc.ncbi.nlm.nih.gov/articles/PMC6037080/) | 2018 | Source link |
+| PMC6059060 | [Potential molecular mechanisms for fruiting body formation of Cordyceps illustrated in the case of Cordyceps sinensis](https://pmc.ncbi.nlm.nih.gov/articles/PMC6059060/) | 2017 | [JATS XML (.gz)](PMC6059060.xml.gz) |
+| PMC6319459 | [Scratching Stimuli of Mycelia Influence Fruiting Body Production and ROS-Scavenging Gene Expression of Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC6319459/) | 2018 | Source link |
+| PMC6333644 | [Metabolic Profiling of Pleurotus tuoliensis During Mycelium Physiological Maturation and Exploration on a Potential Indicator of Mycelial Maturation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6333644/) | 2019 | [JATS XML (.gz)](PMC6333644.xml.gz) |
+| PMC6392821 | [Effects of 1‐methylcyclopropene on the quality attributes of harvested Chinese mushroom (Volvariella volvacea) fruiting bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC6392821/) | 2019 | [JATS XML (.gz)](PMC6392821.xml.gz) |
+| PMC6626090 | [Comparative transcriptome analysis reveals potential fruiting body formation mechanisms in Morchella importuna](https://pmc.ncbi.nlm.nih.gov/articles/PMC6626090/) | 2019 | [JATS XML (.gz)](PMC6626090.xml.gz) |
+| PMC6917577 | [Transcriptional Changes on Blight Fruiting Body of Flammulina velutipes Caused by Two New Bacterial Pathogens](https://pmc.ncbi.nlm.nih.gov/articles/PMC6917577/) | 2019 | [JATS XML (.gz)](PMC6917577.xml.gz) |
+| PMC7175373 | [Cmfhp Gene Mediates Fruiting Body Development and Carotenoid Production in Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC7175373/) | 2020 | [JATS XML (.gz)](PMC7175373.xml.gz) |
+| PMC7249068 | [Elemental Content in Pleurotus ostreatus and Cyclocybe cylindracea Mushrooms: Correlations with Concentrations in Cultivation Substrates and Effects on the Production Process](https://pmc.ncbi.nlm.nih.gov/articles/PMC7249068/) | 2020 | [JATS XML (.gz)](PMC7249068.xml.gz) |
+| PMC7541202 | [Multilocus phylogeny- and fruiting feature-assisted delimitation of European Cyclocybe aegerita from a new Asian species complex and related species](https://pmc.ncbi.nlm.nih.gov/articles/PMC7541202/) | 2020 | [JATS XML (.gz)](PMC7541202.xml.gz) |
+| PMC7554690 | [Fatty Acids and Stable Isotope Ratios in Shiitake Mushrooms (Lentinula edodes) Indicate the Origin of the Cultivation Substrate Used: A Preliminary Case Study in Korea](https://pmc.ncbi.nlm.nih.gov/articles/PMC7554690/) | 2020 | [JATS XML (.gz)](PMC7554690.xml.gz) |
+| PMC7587577 | [Effect of Strain, Wood Substrate and Cold Treatment on the Yield and β-Glucan Content of Ganoderma lucidum Fruiting Bodies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7587577/) | 2020 | [JATS XML (.gz)](PMC7587577.xml.gz) |
+| PMC8097960 | [Transcriptome of different fruiting stages in the cultivated mushroom Cyclocybe aegerita suggests a complex regulation of fruiting and reveals enzymes putatively involved in fungal oxylipin biosynthesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8097960/) | 2021 | [JATS XML (.gz)](PMC8097960.xml.gz) |
+| PMC8110776 | [Macrosynteny analysis between Lentinula edodes and Lentinula novae-zelandiae reveals signals of domestication in Lentinula edodes](https://pmc.ncbi.nlm.nih.gov/articles/PMC8110776/) | 2021 | [JATS XML (.gz)](PMC8110776.xml.gz) |
+| PMC8159124 | [The Pacific Tree-Parasitic Fungus Cyclocybe parasitica Exhibits Monokaryotic Fruiting, Showing Phenotypes Known from Bracket Fungi and from Cyclocybe aegerita](https://pmc.ncbi.nlm.nih.gov/articles/PMC8159124/) | 2021 | [JATS XML (.gz)](PMC8159124.xml.gz) |
+| PMC8397075 | [Distinct Compartmentalization of Microbial Community and Potential Metabolic Function in the Fruiting Body of Tricholoma matsutake](https://pmc.ncbi.nlm.nih.gov/articles/PMC8397075/) | 2021 | [JATS XML (.gz)](PMC8397075.xml.gz) |
+| PMC8659016 | [Constituents from the Fruiting Bodies of Trametes cubensis and Trametes suaveolens in Vietnam and Their Anti-Inflammatory Bioactivity](https://pmc.ncbi.nlm.nih.gov/articles/PMC8659016/) | 2021 | [JATS XML (.gz)](PMC8659016.xml.gz) |
+| PMC8760411 | [Relationship between fruiting body development and extracellular laccase production in the edible mushroom Flammulina velutipes](https://pmc.ncbi.nlm.nih.gov/articles/PMC8760411/) | 2022 | Source link |
+| PMC9060681 | [Effects of corn stalk cultivation substrate on the growth of the slippery mushroom (Pholiota microspora)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9060681/) | 2019 | [JATS XML (.gz)](PMC9060681.xml.gz) |
+| PMC9076582 | [A Putative Guanosine Triphosphate Cyclohydrolase I Named CaGCH1 Is Involved in Hyphal Branching and Fruiting Development in Cyclocybe aegerita](https://pmc.ncbi.nlm.nih.gov/articles/PMC9076582/) | 2022 | [JATS XML (.gz)](PMC9076582.xml.gz) |
+| PMC9222559 | [Transcriptome and Differentially Expressed Gene Profiles in Mycelium, Primordium and Fruiting Body Development in Stropharia rugosoannulata](https://pmc.ncbi.nlm.nih.gov/articles/PMC9222559/) | 2022 | [JATS XML (.gz)](PMC9222559.xml.gz) |
+| PMC9225556 | [Mating-Type Genes Play an Important Role in Fruiting Body Development in Morchella sextelata](https://pmc.ncbi.nlm.nih.gov/articles/PMC9225556/) | 2022 | [JATS XML (.gz)](PMC9225556.xml.gz) |
+| PMC9225563 | [Pan-Genomes Provide Insights into the Genetic Basis of Auricularia heimuer Domestication](https://pmc.ncbi.nlm.nih.gov/articles/PMC9225563/) | 2022 | [JATS XML (.gz)](PMC9225563.xml.gz) |
+| PMC92332 | [A Fruiting Body Tissue Method for Efficient Agrobacterium-Mediated Transformation of Agaricus bisporus](https://pmc.ncbi.nlm.nih.gov/articles/PMC92332/) | 2000 | Source link |
+| PMC9247108 | [De novo transcriptome assembly and comprehensive assessment provide insight into fruiting body formation of Sparassis latifolia](https://pmc.ncbi.nlm.nih.gov/articles/PMC9247108/) | 2022 | [JATS XML (.gz)](PMC9247108.xml.gz) |
+| PMC9315786 | [Multi-Omics Analysis of Low-Temperature Fruiting Highlights the Promising Cultivation Application of the Nutrients Accumulation in Hypsizygus marmoreus](https://pmc.ncbi.nlm.nih.gov/articles/PMC9315786/) | 2022 | [JATS XML (.gz)](PMC9315786.xml.gz) |
+| PMC9318406 | [Transcriptome Analysis Explored the Differential Genes’ Expression During the Development of the Stropharia rugosoannulata Fruiting Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC9318406/) | 2022 | [JATS XML (.gz)](PMC9318406.xml.gz) |
+| PMC9444836 | [A novel gene, Le-Dd10, is involved in fruiting body formation of Lentinula edodes](https://pmc.ncbi.nlm.nih.gov/articles/PMC9444836/) | 2022 | [JATS XML (.gz)](PMC9444836.xml.gz) |
+| PMC9598386 | [Cordyceps militaris—Fruiting Bodies, Mycelium, and Supplements: Valuable Component of Daily Diet](https://pmc.ncbi.nlm.nih.gov/articles/PMC9598386/) | 2022 | [JATS XML (.gz)](PMC9598386.xml.gz) |
+| PMC9598893 | [Cmcrf1, a Putative Zn2Cys6 Fungal Transcription Factor, Is Involved in Conidiation, Carotenoid Production, and Fruiting Body Development in Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC9598893/) | 2022 | [JATS XML (.gz)](PMC9598893.xml.gz) |
+| PMC9604896 | [Epidemic Identification of Fungal Diseases in Morchella Cultivation across China](https://pmc.ncbi.nlm.nih.gov/articles/PMC9604896/) | 2022 | [JATS XML (.gz)](PMC9604896.xml.gz) |
+| PMC9685806 | [Research progress of Auricularia heimuer on cultivation physiology and molecular biology](https://pmc.ncbi.nlm.nih.gov/articles/PMC9685806/) | 2022 | [JATS XML (.gz)](PMC9685806.xml.gz) |
+| PMC9879602 | [Composition analysis and prebiotics properties of polysaccharides extracted from Lepista sordida submerged cultivation mycelium](https://pmc.ncbi.nlm.nih.gov/articles/PMC9879602/) | 2023 | [JATS XML (.gz)](PMC9879602.xml.gz) |
+| PMC9942997 | [Multilayer perceptron-genetic algorithm as a promising tool for modeling cultivation substrate of Auricularia cornea Native to Iran](https://pmc.ncbi.nlm.nih.gov/articles/PMC9942997/) | 2023 | [JATS XML (.gz)](PMC9942997.xml.gz) |
+

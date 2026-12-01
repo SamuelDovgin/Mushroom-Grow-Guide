@@ -29,7 +29,7 @@ const substrateMatches = [
 export function oysterGuide() {
   return `<section class="panel guide-intro">
     <h2>Start with blue oyster and hardwood pellets</h2>
-    <p>One syringe of an identified culinary strain can supply many grows. Start with two liquid culture jars for routine production, or save two early agar slants for longer-term preservation.</p>
+    <p>One syringe of an identified culinary strain can supply many grows. Run two liquid culture jars for routine production, and bank the syringe early in sterile water vials and slants so you never have to buy it again.</p>
     <p>Use untreated hardwood pellets for the first block and save your fresh microgreen coir for a comparison. Your 6-quart Instant Pot Pro can be useful for small media trials. Purchased sterile grain and culture media simplify the first grow.</p>
     <p class="chips"><a class="chip" href="#setup/current">My current setup</a><a class="chip" href="#setup/target">My target grow setup</a><a class="chip" href="#culture-bank">Culture bank</a></p>
   </section>
@@ -65,15 +65,16 @@ export function oysterGuide() {
     <p>For regular grows, you can run the strain in two liquid culture jars and check the working jar on a small batch of grain before scaling up. <a href="#lab/liquid-only">Read the two-jar liquid culture method</a>.</p>
     <p>For the long term, bank the syringe early: one clean agar plate cut into sterile water vials and a couple of slants. Revive one vial whenever you need a fresh master jar or working plate, and keep the rest sealed. Record strain, supplier, date and generation on every container. <a href="#culture-bank">Plan your culture bank</a></p>
     ${table('Approximate storage planning', ['Format', 'Check or use within'], [
-      ['Colonized grain', '1–3 months refrigerated for cold-tolerant strains'],
-      ['Liquid culture', '1–3 months is a planning window. Follow the product’s storage directions.'],
-      ['Working agar plate', '1–3 months refrigerated, depending on condition'],
+      ['Colonized grain', 'Up to about 4 months refrigerated for cold-tolerant strains'],
+      ['Liquid culture', 'Purchased syringes up to 2 months refrigerated; colonized kit broth up to about 4 months'],
+      ['Working agar plate', '1–3 months refrigerated, up to 6 with a viability check'],
       ['Agar slant', '6–12 months refrigerated for suitable species. Check viability around month six.'],
-      ['Professional cryopreservation', 'Potentially many years with a suitable protocol']
+      ['Sterile water vials', 'Check yearly and re-bank within about 3 years. In one study, 82.6% of forest mushroom cultures revived after 20 years at 5 °C.'],
+      ['Frozen at −80 °C or colder', '10 years or more. Oyster isolates grew unchanged after 12 years in liquid nitrogen.']
     ])}
-    <p>Storage life varies with strain, medium and temperature. Pink oyster is cold-sensitive. Check its supplier’s instructions before storing it. Verify that a fresh culture grows before retiring the older master.</p>
+    <p>Storage life varies with strain, medium and temperature. Pink oyster is cold-sensitive: keep its cultures and water vials at room temperature. Verify that a fresh culture grows before retiring the older master.</p>
     <p><a href="#culture-bank/methods">Compare every storage method</a></p>
-    ${refs('labskills', 'oysterStorage', 'psu')}
+    ${refs('storage', 'labskills', 'richter2008', 'oysterCryo')}
   </section>
 
   <section class="panel oyster-section" id="oyster-varieties">

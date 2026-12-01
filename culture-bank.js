@@ -8,20 +8,20 @@ const sections = [
   ['tracker', 'My culture bank'], ['labels', 'Labels and records'], ['problems', 'When something fails']
 ];
 
-// Storage types for the planner and tracker:
+// Storage types for the planner and tracker, matching the planning windows in culture-methods.js:
 // [label, label code, check every (months), plan to re-bank within (months)]
 export const storageTypes = {
   water: ['Sterile water vials', 'W', 12, 36],
   slant: ['Agar slants, refrigerated', 'S', 6, 12],
-  oil: ['Slants under mineral oil', 'O', 12, 36],
-  frozen: ['Frozen glycerol vials (−80 °C)', 'F', 12, 60],
-  homefrozen: ['Frozen glycerol vials (home freezer)', 'HF', 3, 12],
+  frozen: ['Frozen vials at −80 °C or colder', 'F', 24, 120],
+  homefrozen: ['Frozen vials in a home freezer', 'F', 3, 12],
+  oil: ['Slants under mineral oil', 'O', 3, 6],
   lc: ['Liquid culture', 'LC', 1, 4],
-  grain: ['Colonized grain', 'GR', 1, 3],
-  plate: ['Agar plates', 'P', 1, 3],
-  spores: ['Spore prints or syringes', 'SP', 12, 24]
+  grain: ['Refrigerated spawn', 'GR', 1, 4],
+  plate: ['Agar plates', 'PL', 1, 3],
+  spores: ['Spore prints', 'SP', 12, 24]
 };
-const bankable = ['water', 'slant', 'oil', 'frozen', 'homefrozen'];
+const bankable = ['water', 'slant', 'frozen', 'homefrozen', 'oil'];
 
 function addMonths(iso, months) {
   const date = new Date(iso + 'T12:00:00');
@@ -33,7 +33,7 @@ function addMonths(iso, months) {
 
 /* ---------- Lifespan chart (log time axis, two shades of one hue) ---------- */
 const axis = [0.25, 480]; // months: one week to forty years
-const ticks = [[0.25, '1 wk'], [1, '1 mo'], [6, '6 mo'], [12, '1 yr'], [60, '5 yr'], [120, '10 yr'], [360, '30 yr']];
+const ticks = [[0.25, '1 wk', true], [1, '1 mo'], [6, '6 mo', true], [12, '1 yr'], [60, '5 yr', true], [120, '10 yr'], [360, '30 yr', true]];
 const position = months => 100 * (Math.log10(months) - Math.log10(axis[0])) / (Math.log10(axis[1]) - Math.log10(axis[0]));
 const duration = months => months < 1 ? Math.round(months * 4.35) + ' wk' : months < 12 ? Math.round(months) + ' mo' : +(months / 12).toFixed(1) + ' yr';
 
@@ -46,21 +46,21 @@ function lifeChart() {
     const left = position(low), mid = position(high), right = position(Math.max(documented, high));
     const labelRight = right > 78;
     const label = method.lifeLabel;
-    const tip = `${method.name}|Plan for ${label}|${method.documented ? 'Longest documented: ' + method.documented[1] : 'No longer survival documented'}|${roles[method.role][0]}`;
+    const tip = `${method.name}|Renew within ${label}|${method.documented ? 'Longest documented: ' + method.documented[1] : 'No longer survival documented'}|${roles[method.role][0]}`;
     return `<li class="life-row"><span id="life-${method.id}">${method.name}</span>
       <div class="life-track" tabindex="0" role="img" aria-labelledby="life-${method.id}" aria-describedby="life-${method.id}-text" data-tip="${escape(tip)}">${grid}
         <b style="left:${left.toFixed(2)}%;width:${Math.max(mid - left, 1.2).toFixed(2)}%"></b>
-        ${documented > high ? `<b class="ext" style="left:${mid.toFixed(2)}%;width:${(right - mid).toFixed(2)}%"></b>` : ''}
+        ${documented > high ? `<b class="ext" style="left:calc(${mid.toFixed(2)}% + 2px);width:calc(${(right - mid).toFixed(2)}% - 2px)"></b>` : ''}
         <em style="${labelRight ? `right:${(100 - left).toFixed(2)}%;padding:0 .45rem 0 0` : `left:${right.toFixed(2)}%`}">${label}</em>
-        <span class="visually-hidden" id="life-${method.id}-text">Plan for ${label}. ${method.documented ? 'Longest documented: ' + method.documented[1] + '.' : ''}</span>
+        <span class="visually-hidden" id="life-${method.id}-text">Renew within ${label}. ${method.documented ? 'Longest documented: ' + method.documented[1] + '.' : ''}</span>
       </div></li>`;
   }).join('');
   return `<figure class="life-chart" aria-labelledby="life-title">
     <h3 id="life-title">How long each method keeps a culture alive</h3>
     <p class="help">Log scale. Dark bars are sensible home planning windows; light extensions are the longest survival reported in studies or by suppliers, usually under lab conditions.</p>
-    <div class="life-legend" aria-hidden="true"><span><i style="--swatch:var(--green)"></i>Plan to renew within</span><span><i style="--swatch:#9db8a4"></i>Longest documented survival</span></div>
+    <div class="life-legend" aria-hidden="true"><span><i style="--swatch:var(--green)"></i>Renew within (home planning window)</span><span><i style="--swatch:#9db8a4"></i>Longest documented survival</span></div>
     <ol class="life-rows">${rows}</ol>
-    <div class="life-axis" aria-hidden="true"><span></span><div>${ticks.map(([months, text]) => `<span style="left:${position(months).toFixed(2)}%">${text}</span>`).join('')}</div></div>
+    <div class="life-axis" aria-hidden="true"><span></span><div>${ticks.map(([months, text, minor]) => `<span style="left:${position(months).toFixed(2)}%"${minor ? ' data-minor' : ''}>${text}</span>`).join('')}</div></div>
     <div class="life-tip" role="tooltip" hidden></div>
   </figure>`;
 }
@@ -69,9 +69,15 @@ export function initLifeChart(root) {
   const chart = root.querySelector('.life-chart');
   if (!chart) return;
   const tip = chart.querySelector('.life-tip');
-  const show = track => {
+  const place = (track, x) => {
+    const box = chart.getBoundingClientRect();
+    const row = track.getBoundingClientRect();
+    const anchor = x ?? track.querySelector('b').getBoundingClientRect().left;
+    tip.style.top = (row.bottom - box.top + 6) + 'px';
+    tip.style.left = Math.min(Math.max(anchor - box.left + 12, 8), box.width - tip.offsetWidth - 8) + 'px';
+  };
+  const show = (track, x) => {
     const [name, plan, documented, role] = track.dataset.tip.split('|');
-    tip.replaceChildren();
     const strong = document.createElement('strong');
     strong.textContent = plan;
     const lines = [name, documented, role].map(text => {
@@ -79,20 +85,18 @@ export function initLifeChart(root) {
       line.textContent = text;
       return line;
     });
-    tip.append(strong, ...lines);
+    tip.replaceChildren(strong, ...lines);
     tip.hidden = false;
-    const box = chart.getBoundingClientRect();
-    const row = track.getBoundingClientRect();
-    tip.style.top = (row.bottom - box.top + 6) + 'px';
-    tip.style.left = Math.min(Math.max(row.left - box.left, 8), box.width - tip.offsetWidth - 8) + 'px';
+    place(track, x);
     track.classList.add('is-active');
   };
   const hide = track => {
     tip.hidden = true;
-    track?.classList.remove('is-active');
+    track.classList.remove('is-active');
   };
   chart.querySelectorAll('.life-track').forEach(track => {
-    track.addEventListener('pointerenter', () => show(track));
+    track.addEventListener('pointerenter', event => show(track, event.clientX));
+    track.addEventListener('pointermove', event => place(track, event.clientX));
     track.addEventListener('pointerleave', () => hide(track));
     track.addEventListener('focus', () => show(track));
     track.addEventListener('blur', () => hide(track));
@@ -102,7 +106,7 @@ export function initLifeChart(root) {
 /* ---------- Method cards and comparison table ---------- */
 function methodCard(method) {
   const [roleName, roleStyle] = roles[method.role];
-  const facts = [['Plan for', method.lifeLabel], ['Needs', method.needs], ['Effort', method.effort]];
+  const facts = [['Renew within', method.lifeLabel], ['Needs', method.needs], ['Effort', method.effort]];
   return `<details class="lab-card method-card" id="bank-method-${method.id}">
     <summary><span class="lab-eyebrow">${method.aka}</span><span class="lab-card-heading">${method.name}<span class="role-pill" style="${roleStyle}">${roleName}</span></span><span class="lab-answer">${method.summary}</span>
       <span class="method-facts">${facts.map(([label, value]) => `<span>${label} <b>${value}</b></span>`).join('')}</span><span class="lab-open" aria-hidden="true">Show details</span></summary>
@@ -113,13 +117,13 @@ function methodCard(method) {
 function comparisonTable() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Storage methods compared">
     <table class="oyster-table oyster-table-wide"><caption>Storage methods compared</caption>
-      <thead><tr><th scope="col">Method</th><th scope="col">Plan to renew within</th><th scope="col">Longest documented</th><th scope="col">What it needs</th><th scope="col">Best job</th></tr></thead>
+      <thead><tr><th scope="col">Method</th><th scope="col">Renew within</th><th scope="col">Longest documented</th><th scope="col">What it needs</th><th scope="col">Best job</th></tr></thead>
       <tbody>${methods.map(method => `<tr><th scope="row"><a href="#culture-bank/method-${method.id}">${method.name}</a></th><td>${method.lifeLabel}</td><td>${method.documented ? method.documented[1] : '—'}</td><td>${method.needs}</td><td>${roles[method.role][0]}</td></tr>`).join('')}</tbody>
     </table></div>`;
 }
 
 /* ---------- Planner ---------- */
-const plannerTypes = ['water', 'slant', 'oil', 'frozen', 'homefrozen'];
+const plannerTypes = ['water', 'slant', 'frozen', 'homefrozen'];
 export const bankPlanner = () => `<section class="panel grow-calculator" aria-labelledby="planner-title">
   <h2 id="planner-title">How long will my bank last?</h2>
   <p>Each fresh working culture opens one container, and one more goes to a yearly viability check. Keep a few containers in reserve so you can always re-bank.</p>
@@ -129,7 +133,7 @@ export const bankPlanner = () => `<section class="panel grow-calculator" aria-la
     <label>Kept in reserve for re-banking <input required type="number" name="reserve" value="3" min="0" max="100" step="1"></label>
     <label>Fresh working cultures per year <input required type="number" name="restarts" value="4" min="1" max="52" step="1"></label>
   </div><div class="result" data-output role="status"></div></form>
-  <p class="help">Generation counts assume the bank is cut from the second plate after the syringe (G2), each restart goes bank vial → plate → liquid culture, and each re-bank adds two transfers. The liquid-only comparison starts every new jar from the previous jar.</p>
+  <p class="help">Passage counts assume the bank is cut from the second plate after the syringe (P2), each restart goes bank vial → plate → Jar A, and each re-bank adds two transfers. The liquid-only comparison starts every new jar from the jar before it.</p>
 </section>`;
 
 export function refreshBankPlan(form) {
@@ -151,18 +155,18 @@ export function refreshBankPlan(form) {
   const limitedBy = supplyMonths <= renewMonths ? 'containers run out first' : `plan to re-bank ${label.toLowerCase()} within ${duration(renewMonths)}`;
   const years = 10;
   const rebanks = Math.max(0, Math.ceil(years * 12 / cycleMonths) - 1);
-  const bankGeneration = 2 + 2 * rebanks;
-  const bankRoute = bankGeneration + 2;
-  const liquidRoute = 1 + restarts * years;
+  const bankPassage = 2 + 2 * rebanks;
+  const bankRoute = bankPassage + 2;
+  const liquidRoute = restarts * years;
   output.innerHTML = `<strong>Re-bank about every ${duration(cycleMonths)} (${limitedBy}).</strong>
     <dl class="metrics">
       <div><dt>Containers used per year</dt><dd>${perYear}</dd></div>
       <div><dt>Bank supplies</dt><dd>${duration(supplyMonths)}</dd></div>
       <div><dt>Re-banks in ${years} years</dt><dd>${rebanks}</dd></div>
-      <div><dt>Working culture in year ${years}</dt><dd>G${bankRoute}</dd></div>
-      <div><dt>Liquid-to-liquid chain instead</dt><dd>G${liquidRoute}</dd></div>
+      <div><dt>Jar A in year ${years}</dt><dd>P${bankRoute}</dd></div>
+      <div><dt>Liquid-to-liquid chain instead</dt><dd>P${liquidRoute}</dd></div>
     </dl>
-    <p>With a bank, the culture you grow from in year ${years} is about ${bankRoute} transfers from the syringe. Feeding each new jar from the last one would put it about ${liquidRoute} transfers away.</p>`;
+    <p>With a bank, the jar you grow from in year ${years} is about ${bankRoute} transfers from the syringe. Starting each new jar from the last one would put it about ${liquidRoute} transfers away.</p>`;
 }
 
 /* ---------- Tracker ---------- */
@@ -188,7 +192,7 @@ function bankForm(entry) {
       <label>Strain <input name="strain" required maxlength="80" placeholder="Blue oyster (North Spore lot 1123)" value="${escape(entry?.strain)}"></label>
       <label>Short code <input name="code" maxlength="12" placeholder="BO1" value="${escape(entry?.code)}"></label>
       <label>Storage method <select name="type">${options(entry?.type ?? 'water')}</select></label>
-      <label>Generation (G number) <input name="generation" type="number" min="0" max="99" step="1" required value="${entry?.generation ?? 2}"></label>
+      <label>Passage (P number) <input name="generation" type="number" min="0" max="99" step="1" required value="${entry?.generation ?? 2}"></label>
       <label>Containers made <input name="count" type="number" min="1" max="500" step="1" required value="${entry?.count ?? 12}"></label>
       ${entry ? `<label>Containers left <input name="left" type="number" min="0" max="500" step="1" required value="${entry.left}"></label>` : ''}
       <label>Date banked <input name="banked" type="date" required max="${today}" value="${entry?.banked ?? today}"></label>
@@ -205,7 +209,7 @@ function bankEntry(entry) {
   const title = [entry.code, entry.strain].filter(Boolean).map(escape).join(' · ');
   return `<article class="record bank-entry" id="bank-entry-${entry.id}">
     <div class="bank-entry-head">
-      <div><h3 tabindex="-1">${title}</h3><p>${label} · G${entry.generation} · Banked ${displayDate(entry.banked)}${entry.location ? ' · ' + escape(entry.location) : ''}</p></div>
+      <div><h3 tabindex="-1">${title}</h3><p>${label} · P${entry.generation} · Banked ${displayDate(entry.banked)}${entry.location ? ' · ' + escape(entry.location) : ''}</p></div>
       <span class="status-pill ${tone}">${statusText}</span>
     </div>
     <dl class="metrics">
@@ -234,11 +238,11 @@ export function bankTracker(state, message = '') {
   const upcoming = bank.filter(entry => entry.left > 0).map(entry => entryStatus(entry)[2]).sort()[0];
   return `<section class="bank-tracker" data-bank-tracker aria-labelledby="bank-tracker-title">
     <p class="status" data-bank-status role="status" tabindex="-1">${escape(message)}</p>
-    <dl class="metrics">
+    ${bank.length ? `<dl class="metrics bank-summary">
       <div><dt>Strains</dt><dd>${strains}</dd></div>
       <div><dt>Containers stored</dt><dd>${left}</dd></div>
       <div><dt>Next viability check</dt><dd>${upcoming ? displayDate(upcoming) : '—'}</dd></div>
-    </dl>
+    </dl>` : ''}
     ${bank.length && methodsUsed < 2 ? '<p class="callout warn"><strong>Single point of failure.</strong> Everything in this bank uses one storage method. Add a second method, such as slants beside water vials, so one failure cannot take the strain with it.</p>' : ''}
     <div class="two bank-columns">
       <div class="stack" aria-label="Banked cultures">${bank.length ? bank.map(bankEntry).join('') : '<div class="panel"><h3>No cultures banked yet</h3><p>Add each batch of vials, slants or frozen tubes as you make them. The tracker reminds you when a viability check or re-bank is due.</p></div>'}</div>
@@ -254,7 +258,7 @@ export function submitBank(form, state) {
   if (!storageTypes[values.type]) return ['Choose a storage method.', ''];
   const count = Math.floor(Number(values.count));
   const generation = Math.floor(Number(values.generation));
-  if (!(count >= 1 && count <= 500) || !(generation >= 0 && generation <= 99)) return ['Check the container count and generation.', ''];
+  if (!(count >= 1 && count <= 500) || !(generation >= 0 && generation <= 99)) return ['Check the container count and passage number.', ''];
   if (!values.banked || values.banked > localDate()) return ['Enter a banking date on or before today.', ''];
   const existing = state.bank.find(entry => entry.id === form.dataset.id);
   const left = existing ? Math.max(0, Math.min(count, Math.floor(Number(values.left)))) : count;
@@ -299,29 +303,32 @@ export function cultureBankPage(state) {
   return `<section class="panel guide-intro bank-intro">
     <h2>One purchase, many years of grows</h2>
     <p>A culture bank is the same idea labs use to keep a production strain stable: make a batch of identical, sealed <strong>master</strong> copies right after you get the culture, then start every <strong>working</strong> culture from one of those copies instead of from the last working culture. Your grain and blocks always sit a few transfers from the original, however many years you keep going.</p>
+    <p>For oyster, lion’s mane and shiitake, the backbone is <strong>sterile water vials</strong>: cheap and low-effort, and in a long-term study most forest mushroom cultures stored this way revived after 20 years. Fridge slants give quick access, and frozen vials are an optional extra.</p>
     <p class="chips"><a class="chip" href="#culture-bank/build">Build the bank</a><a class="chip" href="#culture-bank/revive">Turn a vial into liquid culture</a><a class="chip" href="#culture-bank/planner">Bank planner</a><a class="chip" href="#culture-bank/tracker">My culture bank</a></p>
   </section>
   ${docLayout(toc('culture-bank', 'Culture bank sections', sections), `
   <section class="lab-section">
     ${sectionHeading('bank-system', '01 / THE SYSTEM', 'How a culture bank works', 'Two tiers: a master bank you rarely touch and working cultures you use up. Production never feeds back into the bank.')}
-    <ol class="bank-tiers" aria-label="Generations from syringe to fruiting block">
-      <li><span class="gen">G0</span><strong>Purchased syringe</strong><p>Used once to start plates and your first liquid culture.</p></li>
-      <li><span class="gen">G1–G2</span><strong>Clean-up plates</strong><p>Move the cleanest growing edge to a fresh plate.</p></li>
-      <li class="is-bank"><span class="gen">G2 · MASTER</span><strong>Master bank</strong><p>Cut from one clean plate at the same time. Sealed and stored in two places.</p>
+    <ol class="bank-tiers" aria-label="Passages from syringe to fruiting block">
+      <li><span class="gen">P0</span><strong>Purchased syringe</strong><p>Used once to start plates and your first liquid culture.</p></li>
+      <li><span class="gen">P1–P2</span><strong>Clean-up plates</strong><p>Move the cleanest growing edge to a fresh plate.</p></li>
+      <li class="is-bank"><span class="gen">P2 · MASTER</span><strong>Master bank</strong><p>Cut from one clean plate in one session. Sealed and kept in two places.</p>
         <ul><li>Water vials</li><li>Slants</li><li>Optional frozen</li></ul></li>
-      <li><span class="gen">G3–G4</span><strong>Working culture</strong><p>Revive one vial on a plate, then start a liquid culture jar.</p></li>
-      <li><span class="gen">G5+</span><strong>Grain and blocks</strong><p>Used up in production. Never returned to the bank.</p></li>
+      <li><span class="gen">P3–P5</span><strong>Working culture</strong><p>Revive one vial on a plate, then start Jar A and Jar B.</p></li>
+      <li><span class="gen">P6+</span><strong>Grain and blocks</strong><p>Used up in production. Never returned to the bank.</p></li>
     </ol>
     <div class="compare-pair">
-      <div><h3>Liquid-to-liquid chain</h3><span class="big">G21</span><p>Four new jars a year for five years, each started from the jar before it. Every transfer adds age and any hidden contaminant.</p></div>
-      <div class="good"><h3>Culture bank</h3><span class="big">G4</span><p>Four restarts a year for five years, each from a sealed vial. Every working jar is the same distance from the original.</p></div>
+      <div><h3>Liquid-to-liquid chain</h3><span class="big">P20</span><p>Four new jars a year for five years, each started from the jar before it. Every transfer adds age and carries forward any hidden contaminant.</p></div>
+      <div class="good"><h3>Culture bank</h3><span class="big">P4</span><p>Four restarts a year for five years, each Jar A started from a sealed vial. Every working jar sits the same distance from the syringe.</p></div>
     </div>
+    <p class="help compare-note">Why it matters: oyster subcultured from passage 1 to 15 showed rising DNA damage and falling yields, and paddy straw mushroom stopped fruiting after a few generations of repeated subculturing.</p>
     <div class="rule-321" aria-label="The 3-2-1 backup rule for cultures">
       <div><b>3</b><strong>copies or more</strong><p>Many small containers, so one contaminated or dead vial costs one restart, not the strain.</p></div>
-      <div><b>2</b><strong>storage methods</strong><p>Water vials plus slants, oil or frozen tubes. Methods fail for different reasons.</p></div>
+      <div><b>2</b><strong>storage methods</strong><p>Water vials plus slants or frozen vials. Methods fail for different reasons.</p></div>
       <div><b>1</b><strong>somewhere else</strong><p>A second box in another fridge, drawer or house, in case of a power cut, spill or move.</p></div>
     </div>
-    <p class="help">The 3-2-1 rule is borrowed from data backups. The two-tier bank follows the seed-lot idea used for production cultures in microbiology.</p>
+    <p class="help">The 3-2-1 rule is borrowed from data backups. The two-tier bank follows the master and working cell bank system used for production cultures in biotechnology.</p>
+    ${sourcesLine('cellBank', 'seedLot', 'degeneration', 'degenerationStraw', 'stametsP')}
   </section>
 
   <section class="lab-section">

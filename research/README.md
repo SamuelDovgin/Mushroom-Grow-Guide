@@ -1,0 +1,34 @@
+# Mushroom cultivation research archive
+
+*Compiled December 1, 2026.*
+
+This archive follows the Microgreen Guide research project’s numbered topic notes, coverage audit, dated source log and hashed local files. It supports the cultivation guide with evidence on edible mushrooms, with the most detailed appraisal on the original 6-quart Instant Pot Pro, oyster agar and liquid culture, and whether strains remain productive after storage or repeated transfer.
+
+## Start here
+
+| Research question | Evidence note |
+| --- | --- |
+| Can the Instant Pot sterilize media or substrate? | [01 · Steam treatment and the 6-quart Instant Pot Pro](01_steam_and_instant_pot/README.md) |
+| Which agar, liquid culture or spawn method has evidence? | [02 · Agar, broth and spawn](02_agar_and_liquid_culture/README.md) |
+| Which strains keep growing and fruiting after many transfers? | [03 · Strain stability and culture preservation](03_culture_preservation_and_strains/README.md) |
+| How do straw, hardwood, coir and supplemented blocks compare? | [04 · Substrates, production and fruiting](04_substrates_and_fruiting/README.md) |
+| What supports the species rankings, harvest advice and cost claims? | [05 · Species choice, handling and cost](05_species_postharvest_and_cost/README.md) |
+| What paper or other evidence would support each card? | [06 · Guide card coverage audit](06_coverage_audit/README.md) |
+
+## What the evidence says
+
+- Tested Instant Pot models inactivated biological indicators under specific conditions. The original 6-quart Pro and the guide’s exact mushroom agar, broth, grain and dense block loads remain unvalidated in the reviewed studies. [S01 and S02](01_steam_and_instant_pot/README.md#the-two-direct-studies)
+- Agar performance and liquid biomass depend on species, strain and medium. The guide’s exact malt-based recipes are working formulations. A useful direct comparison follows the same strain through agar, broth, grain and harvest. [Media evidence](02_agar_and_liquid_culture/README.md)
+- Repeated passage can degrade oyster culture performance. Long storage with later recovery is documented for some isolates. Commercial strain names do not come with a comparative, many-passage fruiting record in the sources reviewed here. [Culture evidence](03_culture_preservation_and_strains/README.md)
+
+## Browse and maintain the archive
+
+The [source catalog](source_docs/README.md) contains **327 records**, including **37 appraised sources**. There are **207 local full-text captures**, consisting of **30 PDFs** and **177 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+
+- [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
+- [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)
+- [Source catalog data](catalog.json) and [appraised-source data](reviewed-sources.json)
+- [Card evidence data](card-evidence.json)
+- [Search and appraisal method](source_docs/search_method.md)
+
+For the state of evidence on any card, start with its audit row and visit the appraised source. For a new source, keep a stable ID, study design, organism or equipment identification, endpoint, limitation and preservation status. Report changing vendor prices or instructions with a new observation date. Store and hash full text only where the available terms permit redistribution.
