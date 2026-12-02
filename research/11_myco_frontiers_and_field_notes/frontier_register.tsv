@@ -1,0 +1,17 @@
+lane	existing archive connection	new topic records	status	open question for next pass
+wild mycorrhizal ecology	09_species_synthesis/source_docs/README.md#r05	M01-M03	Added	Compare model maps with regional voucher-based inventories and site-level time series.
+wood-decay ecology	09_species_synthesis/source_docs/README.md#r02	M04	Added	Find longer-term and multi-region field trials linking wood traits, community succession and mass loss.
+fungal names and DNA identification	09_species_synthesis/source_docs/README.md#r02; core S104	M05-M06,M11	Extended	Trace retail cultivation strains to deposited vouchers, sequence records and validated reference strains.
+citizen science and fungarium data	09_species_synthesis/04_search_workflow.md	M07-M10	Added	Compare curation rates, voucher links and taxonomic update practices among projects.
+substrate chemistry and food composition	07_diy_substrates; 10_frontier_and_upkeep	M12-M14; core PMC13666356	Extended	Find paired raw-feedstock and edible-tissue chemical studies with independent substrate batches.
+mycoremediation and mycofiltration	10_frontier_and_upkeep reading queue	M15-M18	Added	Appraise field scale, contaminant mass balance, transformation products and spent-filter disposal endpoints.
+mycelium materials and life cycle	core PMC13687431	M19-M20; core PMC13687431	Extended	Compare commercial-scale inventories, durability and end-of-life performance with declared system boundaries.
+spore exposure and respiratory health	core S96	M21-M23; core S96	Extended	Find home-scale exposure measurements with task timing, species confirmation and an appropriate comparison group.
+Psilocybe taxonomy and chemistry	not previously covered in cultivation archive	M24-M31	Added	Compare voucher-authenticated genomes and chemical assays across taxa and laboratories; keep the literature record non-operational.
+synthetic psilocybin clinical evidence	not a fungal-cultivation endpoint	M32-M33	Separated	Track clinical-trial records separately from whole-mushroom or fungal biology evidence.
+grower forums and unusual materials	08_beginner_methods; 10_frontier_and_upkeep	M34-M41	Added	Build a dated, edible-species-only sample of grow logs with location, substrate mass, failures and harvest records where stated.
+fungal insect pests	existing archive has contamination and pest leads but few identified insect studies	M42-M47	Extended	Search small-home-grow surveys and confirm fly identity before transferring commercial Agaricus IPM results.
+plant pathology and fungal antagonism	core green-mold and bacterial records	existing core sources only	Existing	Separate pathogen taxonomy, crop loss, biological control and household-cleanup claims.
+yeasts, molds, lichens and non-mushroom fungi	partly outside the current crop archive	no new dedicated source set	Open	Add independent source lanes rather than treating mushroom-forming basidiomycetes as the whole fungal kingdom.
+mycorrhizal crop domestication	09_species_synthesis R05	existing R05; M01-M03 ecology context	Open	Follow each named crop from root colonization to field establishment and verified fruiting as distinct endpoints.
+medicinal mushroom claims and product quality	09_species_synthesis and postharvest sources	no new therapeutic-claim review	Open	Build a separate, regulator- and trial-based review of species identity, product standardization, dose and clinical endpoints.

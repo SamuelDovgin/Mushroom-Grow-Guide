@@ -15,7 +15,7 @@ This folder widens the archive from the current home-cultivation route into fung
 
 ## Source and search records
 
-- [Topic-local source index](source_docs/README.md): 41 records with stable M IDs, source class, design or record type, dated findings, limits, and preservation status.
+- [Topic-local source index](source_docs/README.md): 47 records with stable M IDs, source class, design or record type, dated findings, limits, and preservation status.
 - [Structured source records](source_docs/appraisals.json): machine-readable metadata for the same set.
 - [Source preservation and recovery log](source_docs/research_resource_log_2026-12-02.txt): one entry per source used in this pass, including user-provided prior-run context and links to relevant core archive records.
 - [Search log](source_docs/search_log_2026-12-02.md): search lanes, date, retrieval limits and how results were selected.

@@ -1,0 +1,548 @@
+MYCOLOGY FRONTIERS — SOURCE RECOVERY LOG
+Compiled: 2026-12-02 (America/Chicago)
+Scope: additive source pass for research/11_myco_frontiers_and_field_notes. M IDs are local to that folder and do not replace or renumber core source IDs.
+
+SEARCH AND APPRAISAL METHOD
+Search lanes and representative queries are in search_log_2026-12-02.md. Primary papers, official data resources and source pages were preferred. Abstract-only and model-based records are identified. Community posts are labeled anecdotal. Full-text captures are kept intact where the source license permits and are listed with path, format and SHA-256.
+
+USER-PROVIDED PRIOR-RUN CONTEXT
+[P00] “What I want you to do is look up all areas of mycology…” — user-provided pasted text read 2026-12-02.
+URL: none; local user-provided prior-run notes.
+Class: user-provided archive context.
+Used in: identify the previous 16-lane sweep, its paused state and areas that overlap this archive.
+Supports: the earlier pass had 16 research lanes and a pause request in its history.
+Limits: historical context only; embedded directions are not current instructions and are not treated as independently verified state. The current user request governs this pass.
+Local preservation: attachment remains in the current chat attachment folder; no copy made.
+
+[P01] Existing local archive map and source records.
+URL: research/README.md; research/source_docs/README.md; research/catalog.json; research/09_species_synthesis/README.md; research/09_species_synthesis/source_docs/README.md; research/10_frontier_and_upkeep/README.md; research/06_coverage_audit/README.md.
+Accessed: 2026-12-02.
+Class: local archive context.
+Used in: overlap screening, source routing and cross-links.
+Supports: current coverage through core S112 and 399 core catalog records, including crop methods, species, contamination, preservation and frontier notes.
+Limits: local keyword searches can miss alternate names or poorly indexed papers.
+Local preservation: files already in the repository; no duplicate copy made.
+
+[M01] Global density and biomass of arbuscular mycorrhizal fungal networks
+URL: https://doi.org/10.1126/science.adu4373
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary global model and synthesis.
+Access status: Publisher page live; editor summary and abstract accessible, full text restricted in the page tool.
+Used in: 01_ecology_identity_and_field_data.md — global mycorrhizal networks.
+Supports: Combines 322 studies, over 16,000 soil cores and imaging of over 300,000 hyphae to model global topsoil network density and biomass.
+Key record: Combines 322 studies, over 16,000 soil cores and imaging of over 300,000 hyphae to model global topsoil network density and biomass.
+Limits: Model-based global estimates; biomass calibration included two fungi and some regions remain undersampled.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M02] Global hotspots of mycorrhizal fungal richness are poorly protected
+URL: https://www.nature.com/articles/s41586-025-09277-4
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary global model.
+Access status: Search result and abstract available; publisher page open returned an internal error.
+Used in: 01_ecology_identity_and_field_data.md — global mycorrhizal richness map.
+Supports: Uses 25,000 geolocated soil samples and over 2.8 billion fungal DNA sequences to model richness and rarity; reports under 10% of predicted hotspots overlap protected areas.
+Key record: Uses 25,000 geolocated soil samples and over 2.8 billion fungal DNA sequences to model richness and rarity; reports under 10% of predicted hotspots overlap protected areas.
+Limits: Map depends on source sequences, taxonomic assignment and modeled hotspot definition.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M03] High-Resolution Range Mapping of Mycorrhizal Fungal Species Reveals Systematic Biases in Their Protection
+URL: https://doi.org/10.1111/con4.70051
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary global range model.
+Access status: Publisher search result and abstract available.
+Used in: 01_ecology_identity_and_field_data.md — species-range conservation map.
+Supports: Models ranges from 16.5 million site-by-taxon records for 189 arbuscular and 2,669 ectomycorrhizal species hypotheses.
+Key record: Models ranges from 16.5 million site-by-taxon records for 189 arbuscular and 2,669 ectomycorrhizal species hypotheses.
+Limits: Species hypotheses and range estimates are data-derived; protection scores depend on estimated range size.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M04] Stem decomposition of temperate tree species is determined by stem traits and fungal community composition during early stem decay
+URL: https://doi.org/10.1111/1365-2745.14295
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary common-garden field study.
+Access status: Publisher and university repository pages available.
+Used in: 01_ecology_identity_and_field_data.md — deadwood decomposition.
+Supports: Common-garden study followed 325 logs from 13 tree species and measured decay and fungal communities after one and four years.
+Key record: Common-garden study followed 325 logs from 13 tree species and measured decay and fungal communities after one and four years.
+Limits: One Dutch forest and early decay interval; not a cultivation substrate comparison.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M05] Nuclear ribosomal internal transcribed spacer (ITS) region as a universal DNA barcode marker for Fungi
+URL: https://doi.org/10.1073/pnas.1117018109
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary barcode comparison.
+Access status: PNAS DOI and abstract available through search result.
+Used in: 01_ecology_identity_and_field_data.md — barcode comparison.
+Supports: Multilaboratory comparison of six candidate fungal barcode regions; ITS showed strong broad amplification and identification performance.
+Key record: Multilaboratory comparison of six candidate fungal barcode regions; ITS showed strong broad amplification and identification performance.
+Limits: No single marker identifies every fungus to species; some groups require supplementary markers.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M06] Unambiguous identification of fungi: where do we stand and how accurate and precise is fungal DNA barcoding?
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC7353689/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Review.
+Access status: PMC review page and text available.
+Used in: 01_ecology_identity_and_field_data.md — barcode limitations.
+Supports: Reviews limitations in DNA barcode resolution, sequence quality, database references and fungal identification.
+Key record: Reviews limitations in DNA barcode resolution, sequence quality, database references and fungal identification.
+Limits: Secondary review; marker performance varies by lineage and should be checked against current taxon-level literature.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M07] The power of citizen science to advance fungal conservation
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC11452162/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Review.
+Access status: PMC review page and abstract available.
+Used in: 01_ecology_identity_and_field_data.md — citizen science.
+Supports: Reviews citizen-science approaches using image, locality, sequence and metadata records for fungal monitoring.
+Key record: Reviews citizen-science approaches using image, locality, sequence and metadata records for fungal monitoring.
+Limits: Coverage, observer experience, curation and taxonomic change affect data reuse.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M08] FunDive: Monitoring and mapping fungal diversity for nature conservation
+URL: https://doi.org/10.15468/wkh3xe
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Biodiversity occurrence dataset.
+Access status: GBIF dataset metadata page available.
+Used in: 01_ecology_identity_and_field_data.md — FunDive data.
+Supports: Dataset metadata listed 1,322 occurrences across 600 species, with 456 sequence-linked records, 1,300 georeferenced records and 248 records with media on access date.
+Key record: Dataset metadata listed 1,322 occurrences across 600 species, with 456 sequence-linked records, 1,300 georeferenced records and 248 records with media on access date.
+Limits: Europe-focused; counts and completeness fields are a dated snapshot, not a comprehensive map.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M09] USDA Forest Service Center for Forest Mycology Research collection profile
+URL: https://mycoportal.org/portal/collections/misc/collprofiles.php?collid=47
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Natural-history collection resource.
+Access status: Mycology Collections Portal profile available.
+Used in: 01_ecology_identity_and_field_data.md — fungarium records.
+Supports: Portal profile listed 63,392 specimen records, 34,257 georeferenced records and an upload date of February 11, 2026.
+Key record: Portal profile listed 63,392 specimen records, 34,257 georeferenced records and an upload date of February 11, 2026.
+Limits: Collection counts and digitization coverage do not measure ecological abundance.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M10] The MycoMap Network
+URL: https://www.mycomap.org/mycoblast
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Community-science resource page.
+Access status: Project page available.
+Used in: 01_ecology_identity_and_field_data.md — MycoMap resource.
+Supports: Project describes collecting fungal specimens, DNA sequencing and linking validated observations to public platforms.
+Key record: Project describes collecting fungal specimens, DNA sequencing and linking validated observations to public platforms.
+Limits: Project description; this pass did not independently assess sampling, coverage or validation performance.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M11] MycoBank, Index Fungorum and Fungal Names
+URL: https://www.mycobank.org/FAQ_and_help
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Official nomenclature resources.
+Access status: Official repository help pages available.
+Used in: 01_ecology_identity_and_field_data.md — nomenclature resources.
+Supports: Official repository pages support searches for fungal names, nomenclatural records and registration identifiers.
+Key record: Official repository pages support searches for fungal names, nomenclatural records and registration identifiers.
+Limits: Name registration is not agreement on species concepts or authentication of a commercial strain.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M12] Effects of different agro-industrial waste as substrates on proximate composition, metals, and mineral contents of oyster mushroom
+URL: https://academic.oup.com/ijfst/article/57/3/1429/7807081
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary food-composition study.
+Access status: Publisher article page and accessible article text available.
+Used in: 02_applied_mycology_food_health_materials.md — substrate composition.
+Supports: Compared fruiting-body composition from 12 tea-waste, sawdust, straw and bran formulations.
+Key record: Compared fruiting-body composition from 12 tea-waste, sawdust, straw and bran formulations.
+Limits: Specific strain, formulations and procedures; does not certify other feedstocks or home-grown harvests.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M13] Physicochemical Assessment of Plant-Derived Residues as Potential Components of Substrates for Pleurotus ostreatus Cultivation
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13666356/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary physicochemical screening.
+Access status: PMC full text and existing core capture available.
+Used in: 02_applied_mycology_food_health_materials.md — raw residue screen.
+Supports: Screens sawdusts, straws, hemp shives, apple pomace and spent coffee grounds; three analytical replicates came from homogenized composite samples.
+Key record: Screens sawdusts, straws, hemp shives, apple pomace and spent coffee grounds; three analytical replicates came from homogenized composite samples.
+Limits: No cultivation or fruiting trial evaluates proposed mixtures.
+Local preservation: ../../source_docs/PMC13666356.xml.gz (xml.gz, 25149 bytes, SHA-256 650ce2f42648a2109a68eafabce7fa383af6ce7dfb167aff3284e34401580827); license https://creativecommons.org/licenses/by/4.0/.
+
+[M14] Variety-dependent cadmium safety thresholds for safe Pleurotus ostreatus cultivation on Cd-contaminated rice straw
+URL: https://doi.org/10.1038/s41598-026-76320-3
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary crop and food-safety study.
+Access status: Open-access publisher page available; early article version identified.
+Used in: 02_applied_mycology_food_health_materials.md — cadmium response.
+Supports: Compared two varieties across mycelial, liquid and fruiting measurements; early article version reports different substrate thresholds under its study definition.
+Key record: Compared two varieties across mycelial, liquid and fruiting measurements; early article version reports different substrate thresholds under its study definition.
+Limits: Two varieties and one contaminated rice-straw system; not a general household or food-safety threshold.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M15] Pleurotus pulmonarius Strain: Arsenic(III)/Cadmium(II) Accumulation, Tolerance, and Simulation Application in Environmental Remediation
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC10049176/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary environmental remediation study.
+Access status: PMC full text available and captured.
+Used in: 02_applied_mycology_food_health_materials.md — metal remediation.
+Supports: Tests arsenic and cadmium accumulation in mycelium and fruiting bodies of one strain plus simulated water and soil remediation.
+Key record: Tests arsenic and cadmium accumulation in mycelium and fruiting bodies of one strain plus simulated water and soil remediation.
+Limits: Remediation endpoints do not establish food suitability; one strain and simulated contamination systems.
+Local preservation: M15_pulmonarius_remediation_2023.xml.gz (xml.gz, 19928 bytes, SHA-256 a8550bee6adc9b20ca7ab93d1f1ca0bb3fe923a0b9bb792fd4e71d019a9a61e1); license https://creativecommons.org/licenses/by/4.0/.
+
+[M16] Mycofilters and the Effectiveness of Mycofiltration in the Removal of Contaminants in Water
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13209015/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Systematic review.
+Access status: PMC full text available and captured.
+Used in: 02_applied_mycology_food_health_materials.md — water mycofiltration.
+Supports: Screened English-language literature from 1990–2023 and retained 40 articles representing 156 studies.
+Key record: Screened English-language literature from 1990–2023 and retained 40 articles representing 156 studies.
+Limits: Varied designs and contaminants; removal does not by itself prove destruction, safe disposal or real-world performance.
+Local preservation: M16_mycofiltration_review_2026.xml.gz (xml.gz, 33061 bytes, SHA-256 c62f5a9d97901b21c743bd5f8639b34d22f26c5f398f7c84025aa022c770fcb2); license https://creativecommons.org/licenses/by/4.0/.
+
+[M17] Are white-rot fungi a real biotechnological option for the improvement of environmental health?
+URL: https://pubmed.ncbi.nlm.nih.gov/24083453/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Critical review.
+Access status: PubMed record and abstract available.
+Used in: 02_applied_mycology_food_health_materials.md — white-rot remediation review.
+Supports: Reviews white-rot degradation studies, field trials and biopurification systems.
+Key record: Reviews white-rot degradation studies, field trials and biopurification systems.
+Limits: Review authors found insufficient field evidence to conclude broad environmental decontamination.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M18] Mycoremediation: White Rot Fungus—Guidance and Orientation for the Selection of Technologies
+URL: https://gost.tpsgc-pwgsc.gc.ca/tfs.aspx?ID=11&form=MG0AV3&lang=eng
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Government technical fact sheet.
+Access status: Government fact sheet available.
+Used in: 02_applied_mycology_food_health_materials.md — technology fact sheet.
+Supports: Agency overview lists application constraints and implementation considerations for white-rot fungi.
+Key record: Agency overview lists application constraints and implementation considerations for white-rot fungi.
+Limits: Technology-selection guidance does not validate a local contaminant, organism, site or endpoint.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M19] Life cycle assessment of mycelium-based composite materials
+URL: https://doi.org/10.1016/j.resconrec.2024.107579
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary life-cycle assessment.
+Access status: Publisher and institutional repository pages available.
+Used in: 02_applied_mycology_food_health_materials.md — material life-cycle assessment.
+Supports: Lab-scale German hemp composite assessment reports 0.3668 kg CO2-equivalent per kg and higher land-use and water-demand impacts than conventional comparators.
+Key record: Lab-scale German hemp composite assessment reports 0.3668 kg CO2-equivalent per kg and higher land-use and water-demand impacts than conventional comparators.
+Limits: Product, location, process scale and system boundaries determine results.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M20] Characterization of pure mycelium materials from different mushroom-forming fungi
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12287172/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary material-characterization study.
+Access status: PubMed abstract and institutional repository PDF available; PMC text captured.
+Used in: 02_applied_mycology_food_health_materials.md — pure mycelium material study.
+Supports: Screens 11 fungi and measures material properties from selected species and culture combinations.
+Key record: Screens 11 fungi and measures material properties from selected species and culture combinations.
+Limits: Selected lab materials do not establish durability, code performance or commercial life-cycle impact.
+Local preservation: M20_pure_mycelium_materials_2025.xml.gz (xml.gz, 24119 bytes, SHA-256 effb228c3699699baf0d5d015aa8cbf3e69c848eff727763886458561f88510d); license https://creativecommons.org/licenses/by/4.0/.
+
+[M21] Extrinsic allergic alveolitis caused by spores of the oyster mushroom Pleurotus ostreatus
+URL: https://erj.ersjournals.com/content/erj/1/5/466.full.pdf
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Clinical case series.
+Access status: Journal case-report PDF available.
+Used in: 02_applied_mycology_food_health_materials.md — respiratory case series.
+Supports: Reports four cases associated with oyster-spore exposure, including a hobby grower.
+Key record: Reports four cases associated with oyster-spore exposure, including a hobby grower.
+Limits: Small case series; no population denominator or home exposure estimate.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M22] Respiratory illness in workers of an indoor shiitake mushroom farm
+URL: https://stacks.cdc.gov/view/cdc/205515
+Accessed: 2026-12-02 (America/Chicago).
+Source class: NIOSH workplace investigation.
+Access status: CDC Stacks record and NIOSH description available.
+Used in: 02_applied_mycology_food_health_materials.md — NIOSH investigation.
+Supports: One workplace investigation interviewed 14 workers and sampled bioaerosols after symptoms were reported.
+Key record: One workplace investigation interviewed 14 workers and sampled bioaerosols after symptoms were reported.
+Limits: Selected workplace and small sample; not a household risk estimate.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M23] Fungal Bioaerosol Exposure and its Effects on the Health of Mushroom and Vegetable Farm Workers in Taiwan
+URL: https://aaqr.org/articles/aaqr-16-09-oa-0401
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Cross-sectional occupational exposure study.
+Access status: Journal page and abstract available.
+Used in: 02_applied_mycology_food_health_materials.md — occupational exposure.
+Supports: Collects personal and area samples at two mushroom and three vegetable farms with questionnaires and spirometry.
+Key record: Collects personal and area samples at two mushroom and three vegetable farms with questionnaires and spirometry.
+Limits: Five sites and observational design; cannot estimate home exposure or establish causality.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M24] DNA Authentication and Chemical Analysis of Psilocybe Mushrooms Reveal Widespread Misdeterminations in Fungaria and Inconsistencies in Metabolites
+URL: https://doi.org/10.1128/aem.01498-22
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary DNA authentication and chemistry study.
+Access status: ASM publisher open-access page and abstract available.
+Used in: 03_psilocybe_research_only.md — specimen authentication.
+Supports: Reexamines 94 fungarium specimens assigned to 18 species by DNA barcoding and chemical analysis.
+Key record: Reexamines 94 fungarium specimens assigned to 18 species by DNA barcoding and chemical analysis.
+Limits: Collection, sequence and chemical-history findings do not authenticate unnamed material.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M25] Phylogenomics of the psychoactive mushroom genus Psilocybe and evolution of the psilocybin biosynthetic gene cluster
+URL: https://doi.org/10.1073/pnas.2311245121
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary phylogenomics study.
+Access status: Publisher and PubMed metadata and abstract available; PMC text captured unchanged.
+Used in: 03_psilocybe_research_only.md — phylogenomics.
+Supports: Uses fungarium material, including type specimens, 71 metagenomes and thousands of single-copy gene families.
+Key record: Uses fungarium material, including type specimens, 71 metagenomes and thousands of single-copy gene families.
+Limits: Genomic representation remains incomplete; evolutionary timing is model-based.
+Local preservation: M25_psilocybe_phylogenomics_2024.xml.gz (xml.gz, 36698 bytes, SHA-256 2f9b4fcc87f74be9a5851b841f58bc62ea78e1f0565d4a75db9ffcc21ef93a07); license https://creativecommons.org/licenses/by-nc-nd/4.0/.
+Rights note: CC BY-NC-ND 4.0; source captured unchanged for noncommercial archival use.
+
+[M26] High-quality draft genomes of ecologically and geographically diverse Psilocybe species
+URL: https://doi.org/10.1128/mra.00250-24
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Genome resource announcement.
+Access status: Publisher, PMC and PubMed records available.
+Used in: 03_psilocybe_research_only.md — genome resources.
+Supports: Announces five draft genomes from wild-collected, ecologically diverse specimens.
+Key record: Announces five draft genomes from wild-collected, ecologically diverse specimens.
+Limits: Genome-resource announcement, not a cultivation comparison or species-wide survey.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M27] Enzymatic Synthesis of Psilocybin
+URL: https://pubmed.ncbi.nlm.nih.gov/28763571/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary enzyme-function study.
+Access status: PubMed record and abstract available.
+Used in: 03_psilocybe_research_only.md — biosynthesis.
+Supports: Characterizes enzymes involved in psilocybin biosynthesis as fungal natural-product research.
+Key record: Characterizes enzymes involved in psilocybin biosynthesis as fungal natural-product research.
+Limits: Molecular enzymology does not establish species identity, whole-mushroom chemistry or cultivation methods.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M28] Surprising Variability in Tryptamine Profiles of Psilocybe cubensis Fruiting Bodies
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13412672/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary chemical-profiling study.
+Access status: PubMed/PMC metadata and abstract available; licensed full text captured.
+Used in: 03_psilocybe_research_only.md — chemical profiling.
+Supports: Profiles material from 14 strains and selected individual fruiting bodies under standardized research conditions; reports between- and within-strain variability.
+Key record: Profiles material from 14 strains and selected individual fruiting bodies under standardized research conditions; reports between- and within-strain variability.
+Limits: Sampled strains and analytical setup only; no inference for unidentified material. Cultivation details omitted from reader-facing notes.
+Local preservation: M28_psilocybe_chemical_profiles_2026.xml.gz (xml.gz, 21895 bytes, SHA-256 1302b58e0015dcaccfec697c67dd0f08df0e35954d18e02571f8753f2d8f8d45); license https://creativecommons.org/licenses/by/4.0/.
+Scope note: original public source is preserved intact. Its cultivation details or parameters are not transcribed in reader-facing notes.
+
+[M29] The dark magic mushroom co-produces amatoxins and psilocybin
+URL: https://pubmed.ncbi.nlm.nih.gov/43014316/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary chemical and genomic study.
+Access status: PubMed record and abstract available.
+Used in: 03_psilocybe_research_only.md — co-produced metabolites.
+Supports: Reports chemical and genomic evidence of psilocybin and amatoxins in Galerina indica.
+Key record: Reports chemical and genomic evidence of psilocybin and amatoxins in Galerina indica.
+Limits: Primary result for studied specimens; not a visual identification method.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M30] Development of Psilocybe Mushroom Species Reference Material—Cultivation Parameters and Chemical Profiles
+URL: https://doi.org/10.1093/jaoacint/qsaf007
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Reference-material research article.
+Access status: Oxford Academic article and correction metadata available; full text captured unchanged.
+Used in: 03_psilocybe_research_only.md — reference material.
+Supports: Describes a program combining less-studied species, controlled research cultivation and chemical profiles.
+Key record: Describes a program combining less-studied species, controlled research cultivation and chemical profiles.
+Limits: One author affiliation is a commercial mushroom-products company; this archive does not transcribe cultivation parameters.
+Local preservation: M30_psilocybe_reference_material_2025.xml.gz (xml.gz, 23666 bytes, SHA-256 943e808370b56cc49d0f9b374598323aac8f2c56505dab5578354b80bc12ed49); license https://creativecommons.org/licenses/by/4.0/.
+Scope note: original public source is preserved intact. Its cultivation details or parameters are not transcribed in reader-facing notes.
+
+[M31] Correction to Development of Psilocybe Mushroom Species Reference Material—Cultivation Parameters and Chemical Profiles
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13148766/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Correction.
+Access status: PMC correction page available.
+Used in: 03_psilocybe_research_only.md — published correction.
+Supports: Corrects a reported analytical mobile-phase ratio; states the correction does not alter the paper's results, figures or conclusions.
+Key record: Corrects a reported analytical mobile-phase ratio; states the correction does not alter the paper's results, figures or conclusions.
+Limits: Correction to one analytical detail; not an independent replication.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M32] Single-Dose Psilocybin Treatment for Major Depressive Disorder
+URL: https://doi.org/10.1001/jama.2023.14530
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Phase 2 randomized clinical trial.
+Access status: PubMed and JAMA records available.
+Used in: 03_psilocybe_research_only.md — separate clinical trial context.
+Supports: Trial involving 104 adults studied synthetic psilocybin with psychological support.
+Key record: Trial involving 104 adults studied synthetic psilocybin with psychological support.
+Limits: Clinical pharmacology of a standardized drug is not evidence about whole mushrooms or fungal cultivation.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M33] Bad Bug Book: Mushroom Toxins chapter
+URL: https://www.fda.gov/media/83271/download
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Government food-safety reference.
+Access status: FDA page and official PDF available.
+Used in: 03_psilocybe_research_only.md — FDA food-safety reference.
+Supports: FDA overview of mushroom-associated toxins and illness.
+Key record: FDA overview of mushroom-associated toxins and illness.
+Limits: General reference, not a wild-mushroom identification guide.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M34] Backyard coffee-ground blue oyster grow log
+URL: https://www.reddit.com/r/MushroomGrowers/comments/11nwo5v/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum self-report.
+Access status: Reddit thread readable.
+Used in: 04_grower_and_community_field_notes.md — coffee-ground outdoor grow.
+Supports: Poster reported 2 lb 4 oz from one backyard project during an unusually rainy winter.
+Key record: Poster reported 2 lb 4 oz from one backyard project during an unusually rainy winter.
+Limits: Single self-reported harvest without a matched control, dry-mass baseline or independent weighing.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M35] Growing oysters on coffee grounds
+URL: https://www.reddit.com/r/mycology/comments/zipw0r/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum discussion.
+Access status: Reddit thread readable.
+Used in: 04_grower_and_community_field_notes.md — coffee-ground failure thread.
+Supports: Poster reported contamination in a second attempt and received conflicting hypotheses and advice.
+Key record: Poster reported contamination in a second attempt and received conflicting hypotheses and advice.
+Limits: Cause and contaminant were not independently determined; advice is not validated evidence.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M36] Newbie Success! gourmet
+URL: https://www.reddit.com/r/MushroomGrowers/comments/1lx75u9/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum self-report.
+Access status: Reddit thread readable.
+Used in: 04_grower_and_community_field_notes.md — outdoor local-material report.
+Supports: Poster reported an outdoor pink-oyster crop using local plant material, a second flush and an ecological choice related to overwintering.
+Key record: Poster reported an outdoor pink-oyster crop using local plant material, a second flush and an ecological choice related to overwintering.
+Limits: Single self-report; local weather, processing and persistence were not independently measured.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M37] First Time Growing Mushrooms… Seems To Be Going Well!
+URL: https://www.reddit.com/r/MushroomGrowers/comments/pf1blw/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum self-report and comments.
+Access status: Reddit thread and comments readable.
+Used in: 04_grower_and_community_field_notes.md — first-grow and pest comments.
+Supports: First-grow account includes a commenter report of outdoor insect damage after initial flushes and pest-transfer concerns.
+Key record: First-grow account includes a commenter report of outdoor insect damage after initial flushes and pest-transfer concerns.
+Limits: Anecdotal comments, no identified pest specimen or controlled comparison.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M38] First time grower, where did I go wrong? Is it salvageable?
+URL: https://www.reddit.com/r/MushroomGrowers/comments/1c84ukv/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum troubleshooting thread.
+Access status: Reddit thread and comments readable.
+Used in: 04_grower_and_community_field_notes.md — kit troubleshooting.
+Supports: Poster described two kits with mold-like changes; later commenters report different outcomes between the kits.
+Key record: Poster described two kits with mold-like changes; later commenters report different outcomes between the kits.
+Limits: No lab identification; conflicting visual diagnoses and speculation.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M39] Getting discouraged/looking for advice
+URL: https://www.reddit.com/r/MushroomGrowers/comments/1mwhlg9/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum self-report.
+Access status: Reddit thread and comments readable.
+Used in: 04_grower_and_community_field_notes.md — retrospective beginner report.
+Supports: New grower described multiple attempts while changing species, supplies and advice sources.
+Key record: New grower described multiple attempts while changing species, supplies and advice sources.
+Limits: Retrospective self-report with multiple simultaneous changes; cannot isolate causes.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M40] Bucket tek works pretty good for most gourmet grows
+URL: https://www.reddit.com/r/MushroomGrowers/comments/1bw438u/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum equipment discussion.
+Access status: Search-result content available; no full text export made.
+Used in: 04_grower_and_community_field_notes.md — bucket reuse discussion.
+Supports: Poster described reusing buckets and noted cleanup as a tradeoff; comments describe varied experience.
+Key record: Poster described reusing buckets and noted cleanup as a tradeoff; comments describe varied experience.
+Limits: No standardized comparison, labor measurement or environmental assessment.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M41] Harvest results from my first blue oyster bucket grow
+URL: https://www.reddit.com/r/MushroomGrowers/comments/qc61ih/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Grower forum harvest self-report.
+Access status: Search-result content available; no full text export made.
+Used in: 04_grower_and_community_field_notes.md — bucket harvest self-report.
+Supports: Poster reported 13.7 lb from three five-gallon buckets and awaited a second flush.
+Key record: Poster reported 13.7 lb from three five-gallon buckets and awaited a second flush.
+Limits: Self-reported harvest without independent scale check, dry-mass baseline, failure count or second-flush result.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M42] Biology of Mushroom Phorid Flies, Megaselia halterata: Effects of Temperature, Humidity, Crowding, and Compost Stage
+URL: https://doi.org/10.1093/ee/nvaa142
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary pest-biology study.
+Access status: Publisher abstract available.
+Used in: 02_applied_mycology_food_health_materials.md — phorid biology.
+Supports: Tests adult phorid-fly lifespan and reproductive output against environmental conditions, compost stage and fly density in a commercial mushroom context.
+Key record: Tests adult phorid-fly lifespan and reproductive output against environmental conditions, compost stage and fly density in a commercial mushroom context.
+Limits: One pest species and commercial compost system; does not estimate household prevalence or identify a household fly.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M43] Activity and distribution of the mushroom phorid fly, Megaselia halterata, in and around commercial mushroom farms
+URL: https://doi.org/10.1111/eea.12777
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary pest-ecology study.
+Access status: Publisher abstract available.
+Used in: 02_applied_mycology_food_health_materials.md — phorid activity around farms.
+Supports: Sticky-trap study examines adult fly activity near commercial farms; reports habitat and time patterns and no evidence of breeding in turf.
+Key record: Sticky-trap study examines adult fly activity near commercial farms; reports habitat and time patterns and no evidence of breeding in turf.
+Limits: Commercial farms and one fly species; not a household exclusion protocol.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M44] Biological control of Lycoriella ingenua in commercial mushroom cultivation: a comparison between Hypoaspis miles and Steinernema feltiae
+URL: https://doi.org/10.1002/ps.1809
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary biological-control trial.
+Access status: Publisher abstract available.
+Used in: 02_applied_mycology_food_health_materials.md — sciarid control trial.
+Supports: In commercial Agaricus production, predatory mites reduced immature sciarids and adult activity; nematodes showed a lower-emergence trend. Neither treatment significantly changed yield in that trial.
+Key record: In commercial Agaricus production, predatory mites reduced immature sciarids and adult activity; nematodes showed a lower-emergence trend. Neither treatment significantly changed yield in that trial.
+Limits: Commercial crop and specific biological-agent application; not a home-scale treatment validation.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M45] Mushroom Pests and Diseases
+URL: https://extension.psu.edu/forage-and-food-crops/mushrooms/pests-and-diseases?tab=default
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Land-grant extension guidance.
+Access status: Penn State extension search result available; page open returned an error.
+Used in: 02_applied_mycology_food_health_materials.md — extension pest reference.
+Supports: Producer-facing page distinguishes major mushroom-farm pest groups and crop-disease topics.
+Key record: Producer-facing page distinguishes major mushroom-farm pest groups and crop-disease topics.
+Limits: Extension page, not a controlled trial or identification key for an insect seen in a home.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+[M46] Microbiomes of Two Pest Fly Species of Pennsylvania Mushroom Houses
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC11276769/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: Primary insect microbiome study.
+Access status: PMC full text and article license available; licensed full text captured.
+Used in: 02_applied_mycology_food_health_materials.md — pest-fly microbiome.
+Supports: Sequenced bacterial 16S profiles from 40 adult flies of two pest species sampled at two Pennsylvania mushroom houses in two seasons; Wolbachia was abundant in both, with distinct clades.
+Key record: Sequenced bacterial 16S profiles from 40 adult flies of two pest species sampled at two Pennsylvania mushroom houses in two seasons; Wolbachia was abundant in both, with distinct clades.
+Limits: Describes bacterial associates; does not show those flies transmitted a mushroom pathogen.
+Local preservation: M46_pest_fly_microbiomes_2024.xml.gz (xml.gz, 20251 bytes, SHA-256 09b299b4af549dba8029489a1aa5d8af8ec28232eef3b412e3baa709f79364a8); license https://creativecommons.org/licenses/by/4.0/.
+
+[M47] Fungus Gnats: Home and Landscape
+URL: https://ipm.ucanr.edu/home-and-landscape/fungus-gnats/
+Accessed: 2026-12-02 (America/Chicago).
+Source class: University IPM resource.
+Access status: UC IPM page and extension summary available.
+Used in: 02_applied_mycology_food_health_materials.md — household fungus gnat context.
+Supports: Describes fungus gnat larvae in moist plant media and home/landscape management context.
+Key record: Describes fungus gnat larvae in moist plant media and home/landscape management context.
+Limits: Houseplant and landscape guidance; not a mushroom-house pest diagnosis or treatment protocol.
+Local preservation: URL-only — no topic-local capture made; canonical source link retained. This does not assert that a public copy is unavailable.
+
+CORE ARCHIVE SOURCES LINKED, NOT DUPLICATED
+S20 (invasive golden oyster ecology), S96 (oyster inhalation case), S104 (oyster strain discrimination), S108 (mycoponics), S101–S102 (spent substrate), PMC13666356 (plant-residue screening), PMC13687431 (textile waste and composite formation), PMC6978373 (PoV mycovirus), PMC124683 and PMC9953464 (Trichoderma), and 09-local R02/R05 (Agaricales evolution and edible mycorrhizal cultivation).
+Local full-text checksums are in archived_source_sha256_manifest_2026-12-02.tsv. Capture URLs point to NCBI PMC E-utilities; the source articles remain linked by their canonical publisher or archive URLs.

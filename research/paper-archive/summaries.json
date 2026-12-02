@@ -57,5 +57,179 @@
     ],
     "limits": "The abstract does not specify replication, harvest window, losses or enough preparation detail to reproduce the comparison. It does not establish a head-to-head advantage over hardwood.",
     "implication": "Treat wheat straw as a substrate lead for lion’s mane. Compare it with your current substrate using the same strain and record dry substrate weight and each flush."
+  },
+  {
+    "id": "PMC13667281",
+    "basis": "full text",
+    "design": "Controlled pink oyster (Pleurotus djamor) trial with 11 formulas and three independent bags per formula. Dried coconut fiber or coffee husk replaced 20–100% of barley straw on a dry-mass basis. The control was all barley straw. Each steam-pasteurized bag began with 1 kg of dry substrate.",
+    "finding": "The best replacement fraction depended on the material. Pink oyster performed best at lower coconut-fiber fractions and higher coffee-husk fractions.",
+    "results": [
+      {
+        "value": "At 20–40% coconut fiber, the authors report biological efficiency values of 73.6–101.2%, compared with 17.0–65.8% across the 60–100% coconut-fiber treatments. Biological efficiency was fresh yield divided by initial dry substrate mass.",
+        "locator": "§§2.1 and 3.2, Figure 1c"
+      },
+      {
+        "value": "The 60–80% coffee-husk range gave the highest productivity, with biological efficiency reaching 171.9%. The reported range at 20–40% husk was 44.2–80.8%.",
+        "locator": "§2.1, Figure 1b and 1d"
+      }
+    ],
+    "limits": "Three bags per formula and a controlled fruiting room. The coconut fiber came from previous greenhouse crops and the coffee ingredient was husk from coffee processing. The paper leaves the number of flushes unspecified in its harvest methods.",
+    "implication": "Use the study to choose a small pink-oyster comparison against a straw control. Keep the source material and dry weight consistent and log all flushes."
+  },
+  {
+    "id": "Maroof-2026-Pulmonarius",
+    "title": "Influence of different agro-residues and chemicals on the yield and physical traits of Pleurotus pulmonarius",
+    "year": 2026,
+    "authors": [
+      "Ammar Maroof",
+      "Wasim Khan",
+      "Naila Shah",
+      "Abdul Basit",
+      "Zakir Ullah",
+      "Heba I. Mohamed",
+      "Haiam O. Elkatry",
+      "Ahmed Mahmoud Ismail",
+      "Mohamed M. El-Mogy",
+      "Wael Elmenofy",
+      "Mohamed El Oirdi",
+      "Abdelrahman R. Ahmed"
+    ],
+    "journal": "Cogent Food & Agriculture",
+    "kind": "Research article",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/23311932.2026.2694832",
+    "doi": "10.1080/23311932.2026.2694832",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "basis": "full text",
+    "design": "A randomized bag trial compared four base substrates for phoenix oyster (Pleurotus pulmonarius), each with no added experimental supplement, urea, yeast extract or glucose. There were three biological replicates per combination, with duplicate bags averaged within a replicate. The preparation protocol describes a shared wheat-bran and calcium-carbonate addition and drum steam treatment.",
+    "finding": "Wheat straw with yeast extract gave the largest cumulative fresh harvest. Wheat straw with glucose colonized fastest and finished its crop at about the same time as the higher-yielding yeast-extract treatment.",
+    "results": [
+      {
+        "value": "Fresh yield across the cropping period was 461.96 g per bag for wheat straw with yeast extract, 433.11 g for wheat straw with glucose and 285.44 g for the sawdust control without an added experimental supplement.",
+        "locator": "§§2.5, 2.14 and 3.10, Figure 5B"
+      },
+      {
+        "value": "Wheat straw with glucose took 15.98 days to colonize versus 17.42 days for the straw control. The total crop lasted 78.94 days with glucose and 79.07 days with yeast extract.",
+        "locator": "§§3.1 and 3.11, Figures 1A and 6A"
+      }
+    ],
+    "limits": "Results come from a small controlled bag trial using commercial grain spawn. The largest yield difference changes base substrate and supplement together. The common wheat-bran addition makes the sawdust comparison different from a plain hardwood-pellet recipe.",
+    "implication": "When testing a supplement, compare it with an otherwise identical straw bag and track both days to harvest and cumulative fresh weight."
+  },
+  {
+    "id": "S39",
+    "basis": "full text",
+    "design": "Western SARE-funded farm trials in Southern Oregon compared whole chipped hemp stalks with oak sawdust pellets. The blue oyster trial began with 20 bags per combination of substrate and 0% or 10% wheat bran. The lion’s mane trial used 32 bags per substrate with zero added bran. Both trials weighed the first flush.",
+    "finding": "Plain chipped hemp gave a heavier average first flush than plain oak for both blue oyster and lion’s mane. The bran-supplemented oyster groups had lower sample means than the corresponding plain-substrate groups.",
+    "results": [
+      {
+        "value": "Blue oyster averaged 520.2 ± 68.8 g on plain hemp and 358.0 ± 57.6 g on plain oak (mean ± SD, 20 bags each). With bran, the hemp mean was 499.6 g from 20 bags. The oak mean was 349.7 g from 19 fruiting bags, with one nonfruiting bag excluded.",
+        "locator": "Objective 1, Table 1"
+      },
+      {
+        "value": "Lion’s mane averaged 315.2 ± 41.8 g on plain hemp and 271.0 ± 62.2 g on plain oak (mean ± SD, 32 bags each). All 64 bags fruited.",
+        "locator": "Objective 1, Table 2"
+      }
+    ],
+    "limits": "This is a funded on-farm report from one location, with first-flush data only. Its prose describes an oak yield benefit from bran, but the means in Table 1 run in the other direction. The tested hemp was whole chipped stalk material.",
+    "implication": "The plain-oak results give an in-study comparison for both species. A follow-up grow can compare whole chipped stalks with oak while keeping species, bag size and harvest window aligned."
+  },
+  {
+    "id": "TSA-6789",
+    "title": "Agricultural waste from the Puebla highlands as substrates for the cultivation of lion’s mane mushroom (Hericium erinaceus (Bull.) Pers.)",
+    "year": 2026,
+    "authors": [
+      "Andrea Barajas-Montiel",
+      "Ricardo Irving Pérez-López",
+      "María de los Ángeles Valencia de Ita",
+      "Conrado Parraguirre Lezama",
+      "Omar Romero-Arenas",
+      "Antonio Rivera",
+      "Anabel Romero López"
+    ],
+    "journal": "Tropical and Subtropical Agroecosystems",
+    "kind": "Research article",
+    "url": "https://revistatsa.uady.mx/TSA/en/article/view/6789",
+    "doi": "10.56369/tsaes.6789",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "topics": [
+      "substrate",
+      "fruiting"
+    ],
+    "basis": "full text",
+    "design": "A randomized block study fruited the MA He1 lion’s mane strain on five local residues and a control composed of 50% oak sawdust, 30% wheatgrass and 20% corn cobs. The authors report 30 replicates per treatment in duplicate.",
+    "finding": "Corn cobs and the mixed oak control gave the strongest fruiting results and shared the same statistical group for biological efficiency. Corn stover, pine sawdust, pine needles and wheatgrass performed poorly on their own.",
+    "results": [
+      {
+        "value": "Biological efficiency was 64.72% for corn cobs and 63.58% for the mixed control. Figure 6 places the other four substrates in a lower statistical group.",
+        "locator": "Figure 6 and Results, biological efficiency and production rate"
+      }
+    ],
+    "limits": "The trial used one identified strain and a mixed benchmark. The abstract’s conclusion singles out corn stover, whereas Figure 6 and the main conclusion favor corn cobs. The comparison does not establish a yield advantage over plain hardwood pellets.",
+    "implication": "Corn cobs are a plausible lion’s mane trial material. Track cobs and stover as distinct inputs and compare against an established block from the same culture."
+  },
+  {
+    "id": "PMC13302646",
+    "topics": [
+      "contamination",
+      "substrate",
+      "pressure"
+    ],
+    "basis": "full text",
+    "design": "After screening 20 oyster strains for growth, the authors fruited Pleurotus ostreatus PXF9 in bags on a base of Juncao grass and coffee parchment with wheat bran. They compared full autoclaving with aseptic inoculation, short autoclaving with open inoculation, and a lime soak with open inoculation. Yield covered three flushes.",
+    "finding": "Full treatment gave the highest yield and fastest colonization of the grass-and-parchment groups. Both lower-input treatments also fruited, with lower biological efficiency.",
+    "results": [
+      {
+        "value": "Three-flush biological efficiency was 83.03 ± 1.00% for the full treatment, 64.41 ± 1.00% for short autoclaving and 54.05 ± 1.00% for the lime soak (mean ± reported SD).",
+        "locator": "Tables 1 and 5"
+      },
+      {
+        "value": "Mean time to full colonization was 21.33 days with the full treatment and 28.00 days in each lower-input group.",
+        "locator": "Table 3"
+      }
+    ],
+    "limits": "Heat treatment, lime additions and inoculation conditions differed across groups, so the yield effect of heat alone cannot be isolated. The trial used a selected strain and tropical feedstocks in bags. It did not test hot water poured over hardwood pellets.",
+    "implication": "If comparing lower-input treatments on a single substrate, keep inoculation and spawn consistent and record losses, time to colonize and cumulative yield."
+  },
+  {
+    "id": "AgriEngineering-2025-342",
+    "title": "Evaluation of Reuse of Spent Mushroom Substrate for New Pleurotus ostreatus Crop Cycle",
+    "year": 2025,
+    "authors": [
+      "Wagner Gonçalves Vieira Junior",
+      "Lucas da Silva Alves",
+      "Jadson Belém de Moura",
+      "Adriano Taffarel Camargo de Paula",
+      "Marcos Antônio da Silva Freitas",
+      "Manuel Álvarez Orti",
+      "Francisco José Gea Alegría",
+      "Diego Cunha Zied"
+    ],
+    "journal": "AgriEngineering",
+    "kind": "Research article",
+    "url": "https://www.mdpi.com/2624-7402/7/10/342",
+    "doi": "10.3390/agriengineering7100342",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "topics": [
+      "substrate"
+    ],
+    "basis": "full text",
+    "design": "Three successive Pleurotus ostreatus crop cycles used strain POS 22/03 and 2 kg wet eucalyptus-sawdust bags with ten replicates per treatment. After generating spent substrate in the first cycle, the researchers reused it at 5%, 10% and 20%, mainly in place of fresh supplements. Controls used 0% spent substrate.",
+    "finding": "Reusing spent substrate as a substitute for fresh bran and other supplements generally reduced productivity in this system. The original recipes with more fresh supplementation yielded more.",
+    "results": [
+      {
+        "value": "Before reuse, the two baseline formulas yielded 30.66 and 23.90 g fresh mushrooms per 100 g initial wet substrate for the higher- and lower-supplement formulas, respectively.",
+        "locator": "§§2.7 and 3.1, Table 1"
+      },
+      {
+        "value": "In the second crop cycle, productivity generally declined as the spent-substrate dose rose from 0% through 5%, 10% and 20%, while fresh supplements fell.",
+        "locator": "§§2.2 and 3.2, Figure 2"
+      }
+    ],
+    "limits": "Replacing fresh supplements changes both spent-substrate fraction and available nutrition. The test used one strain and autoclaved eucalyptus blocks. The reported productivity uses wet substrate mass, whereas standard biological efficiency uses dry mass.",
+    "implication": "If trying leftover block material, keep a fresh-substrate control and distinguish a test of replacing the base material from a test of replacing supplements."
   }
 ]

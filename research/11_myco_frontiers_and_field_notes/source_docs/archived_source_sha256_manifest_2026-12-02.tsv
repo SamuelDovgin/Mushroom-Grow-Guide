@@ -1,0 +1,8 @@
+id	file	bytes	sha256	license	capture_url
+M15	M15_pulmonarius_remediation_2023.xml.gz	19928	a8550bee6adc9b20ca7ab93d1f1ca0bb3fe923a0b9bb792fd4e71d019a9a61e1	https://creativecommons.org/licenses/by/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10049176
+M16	M16_mycofiltration_review_2026.xml.gz	33061	c62f5a9d97901b21c743bd5f8639b34d22f26c5f398f7c84025aa022c770fcb2	https://creativecommons.org/licenses/by/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13209015
+M28	M28_psilocybe_chemical_profiles_2026.xml.gz	21895	1302b58e0015dcaccfec697c67dd0f08df0e35954d18e02571f8753f2d8f8d45	https://creativecommons.org/licenses/by/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13412672
+M20	M20_pure_mycelium_materials_2025.xml.gz	24119	effb228c3699699baf0d5d015aa8cbf3e69c848eff727763886458561f88510d	https://creativecommons.org/licenses/by/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12287172
+M25	M25_psilocybe_phylogenomics_2024.xml.gz	36698	2f9b4fcc87f74be9a5851b841f58bc62ea78e1f0565d4a75db9ffcc21ef93a07	https://creativecommons.org/licenses/by-nc-nd/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10801892
+M30	M30_psilocybe_reference_material_2025.xml.gz	23666	943e808370b56cc49d0f9b374598323aac8f2c56505dab5578354b80bc12ed49	https://creativecommons.org/licenses/by/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12733971
+M46	M46_pest_fly_microbiomes_2024.xml.gz	20251	09b299b4af549dba8029489a1aa5d8af8ec28232eef3b412e3baa709f79364a8	https://creativecommons.org/licenses/by/4.0/	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11276769

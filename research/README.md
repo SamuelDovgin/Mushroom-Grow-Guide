@@ -33,6 +33,8 @@ Use **Learn → Sources → Paper Archive** on the site for the searchable paper
 
 The [source catalog](source_docs/README.md) contains **399 records**, including **123 appraised sources**. There are **222 local full-text captures**, consisting of **44 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
+Topic 11 keeps a separate set of **47 locally indexed records** and **7 local full-text captures** so the core source counts and identifiers stay stable.
+
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)
 - [Source catalog data](catalog.json) and [appraised-source data](reviewed-sources.json)

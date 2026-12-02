@@ -54,6 +54,22 @@ Tarigan et al. collected personal and area samples at five farms—two mushroom 
 
 The core archive already appraises a later oyster inhalation case as [S96](../source_docs/README.md#s96). These records add an older case series and workplace measurements; they do not create a home exposure threshold.
 
+## Mushroom-farm flies and other crop pests
+
+### Phorid and sciarid fly records
+
+Jenkins et al. studied adult *Megaselia halterata* lifespan and reproduction in relation to ambient conditions, compost stage and fly density. Mazin et al. used sticky traps around commercial mushroom houses and found adult phorid activity differed by surrounding habitat and time of day; they reported no evidence of breeding in turf. Both papers concern a commercial Agaricus context, and neither sets a household treatment rule. [M42](source_docs/README.md#m42) · [M43](source_docs/README.md#m43)
+
+Jess and Schweizer compared a predatory mite and an entomopathogenic nematode for sciarid suppression in commercial *Agaricus bisporus* production. The mite reduced immature sciarids and adult activity; the nematode showed a lower-emergence trend. Neither treatment significantly changed mushroom yield in the study, and mite application required substantially more labor. This is a production trial, not a home-scale intervention test. [M44](source_docs/README.md#m44)
+
+Penn State Extension’s mushroom pest page distinguishes sciarid and phorid flies and includes mites, nematodes and other crop problems. The page is extension guidance for producers, not a diagnostic key for every fly seen near a home grow. [M45](source_docs/README.md#m45)
+
+### Fly-associated bacteria and household fungus gnats
+
+Sakamoto et al. sequenced bacterial 16S profiles from 40 adult flies of two pest species collected at two Pennsylvania mushroom houses in two seasons. *Wolbachia* was the most abundant genus in both species, with different phylogenetic clades. The study describes bacterial associates; it does not show that these sampled flies transmitted a crop pathogen. [M46](source_docs/README.md#m46)
+
+UC IPM’s household fungus-gnat page addresses plant pots and home landscapes. It describes larvae living in moist organic media and emphasizes that household fungus gnat guidance is not a mushroom-crop diagnosis. The household and mushroom-farm sources describe different settings and taxa; an insect seen near a grow cannot be assigned to one from a casual name alone. [M47](source_docs/README.md#m47)
+
 ## Cross-links to existing culture and crop evidence
 
 - Existing culture-virus evidence: [PMC6978373](../source_docs/README.md#pmc6978373).
@@ -67,4 +83,5 @@ The core archive already appraises a later oyster inhalation case as [S96](../so
 - Which raw-material surveys are followed by independent cultivation and edible-tissue chemical analysis?
 - What environmental endpoints are assessed after a mycofilter reaches saturation?
 - Which mushroom-farm exposure measurements include species identification, task timing and controls?
+- Which pest-fly species actually occur in small home grows, and which farm findings transfer to that setting?
 
