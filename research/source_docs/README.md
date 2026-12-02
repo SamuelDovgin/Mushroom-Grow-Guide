@@ -1,6 +1,6 @@
 # Source catalog
 
-**395 records · 38 PDFs · 178 compressed full-text articles · 179 URL-only records.**
+**395 records · 44 PDFs · 178 compressed full-text articles · 177 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -107,7 +107,7 @@ Successive transfers at passages 1, 5, 10 and 15 were sampled. DNA damage accumu
 
 There is no universal passage ceiling or head-to-head ranking of home-market cultivars here.
 
-[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7660624/) · [JATS XML (.gz)](S09.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7660624/) · [JATS XML (.gz)](S09.xml.gz) · [PDF](S09.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
 
 <a id="s10"></a>
 ### S10 · Strain Degeneration in Pleurotus ostreatus: A Genotype Dependent Oxidative Stress Process Which Triggers Oxidative Stress, Cellular Detoxifying and Cell Wall Reshaping Genes
@@ -371,7 +371,7 @@ Compared preservation durations and repeated subculture using fruiting body form
 
 Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit.
 
-[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3769573/)
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3769573/) · [PDF](S33.pdf) · [Rights statement](https://creativecommons.org/licenses/by-nc/3.0/)
 
 <a id="s34"></a>
 ### S34 · Comparison of effectiveness of wood decay fungi maintained by annual subculture on agar and stored in sterile water for 18 years
@@ -1264,6 +1264,78 @@ Appraised from the abstract; the archived JATS file holds the full text. A bioco
 
 [Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC13364761/) · [JATS XML (.gz)](PMC13364761.xml.gz) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
 
+## Strain degeneration by passage
+
+*Added 2 December 2026.* Five reading-queue papers read in full and appraised for the culture bank page's passage chart, plus readable PDF copies of the oyster study (S09) and the 2006 Cordyceps study (S33). Each PDF is the open-access copy from PubMed Central, kept under its own license.
+
+What a passage means differs between studies, so the numbers below are only comparable within a study.
+
+| Study | Species | One step is | Yield | Growth speed | Other |
+| --- | --- | --- | --- | --- | --- |
+| [S09](#s09) Zhu et al. 2020 | Oyster, *P. ostreatus* | One agar tube transfer | Total of five flushes, as % of dry substrate: P1 47.9, P5 42.4, P10 37.0, P15 34.2 (measured from Figure 8F) | Not reported | Cells with DNA breaks (TUNEL): 1.56%, 3.59%, 7.14%, 9.44% |
+| [PMC10397519](#pmc10397519) Zhao et al. 2023 | Paddy straw, *V. volvacea* | A grow-out and a new tissue clone | Biological efficiency T0 22.2%, peak about 25.2% at T4, 18.7% at T10, 14.8% at T12, 7.87% at T18, none at T19 | 0.947 mm/h at T0, peak about 1.05 at T2–T4, 0.90 at T12, 0.80 at T19 | Values other than T18 and T19 read from Figures 1B and 3B |
+| [PMC11766388](#pmc11766388) Feng et al. 2024 | Paddy straw | About 30 agar transfers (4 months at one every 4 days) | M1 not different, M2 −54.7%, M3 −80.7%, M4–M5 no mushrooms | Colony diameter shrank | Primordia 5.8 days later by M5 |
+| [PMC6733957](#pmc6733957) Chen et al. 2019 | Paddy straw | About 22 agar transfers (3 months) | Not measured | 0.0503 cm/h at M0, 0.0534 at M1, 0.041 at M6 | Nutrient contents fell |
+| [PMC5657973](#pmc5657973) Yin et al. 2017 | *Cordyceps militaris* | One generation | Smaller fruiting bodies at the fourth, none at the fifth | — | — |
+| [S33](#s33) Sung et al. 2006 | *Cordyceps militaris* | One agar subculture, every two weeks | Stable to the second to sixth subculture, then a sharp fall | — | — |
+
+The enoki study (S98) is not open access, so only its abstract is summarized and no copy is kept.
+
+<a id="pmc10397519"></a>
+### PMC10397519 · Oxidative damage from repeated tissue isolation for subculturing causes degeneration in Volvariella volvacea
+
+Fengyun Zhao, Qiaoli Wang, XueMing An, Qiangfei Tan, Jianmin Yun, Yubin Zhang. 2023 · 10.3389/fmicb.2023.1210496 · Research article
+
+A commercial paddy straw strain was re-cloned from its own fruit body 19 times (T1–T19). Yield rose for the first four clones (biological efficiency about 22% to 25%), fell from about T8, was 64.5% below the original at T18 (7.87%), and T19 formed no mushrooms. Mycelial growth rate changed far less: about 5% below the original at T12 and 16% below at T19.
+
+Paddy straw mushroom, a warm-growing species that cannot be stored cold and degenerates fast; one strain. Each generation was a grow-out and a new tissue clone, not a plate transfer. Values between T0 and T18 are read from the published figures.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10397519/) · [JATS XML (.gz)](PMC10397519.xml.gz) · [PDF](PMC10397519.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="pmc11766388"></a>
+### PMC11766388 · Molecular Mechanism During Mycelium Subculture Degeneration of Volvariella volvacea
+
+Lidan Feng, Lujuan Wang, Yuanxi Lei, Jie Li, Fengyun Zhao. 2024 · 10.3390/jof11010007 · Research article
+
+A paddy straw strain was subcultured on agar every 4 days and sampled every 4 months (M1–M5, about 30 transfers each). Biological efficiency was unchanged at M1, 54.7% lower at M2 and 80.7% lower at M3; M4 and M5 formed primordia but no mushrooms. Colony diameter shrank, and primordia came 5.8 days later by M5.
+
+One strain of a fast-degenerating warm-season species. Transfer counts are derived from the stated 4-day schedule.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11766388/) · [JATS XML (.gz)](PMC11766388.xml.gz) · [PDF](PMC11766388.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="pmc6733957"></a>
+### PMC6733957 · Characteristics Analysis Reveals the Progress of Volvariella volvacea Mycelium Subculture Degeneration
+
+Xiao Chen, Zheng Zhang, Xiaoxia Liu, Bo Cui, Wentao Miao, Weiwei Cheng, Fengyun Zhao. 2019 · 10.3389/fmicb.2019.02045 · Research article
+
+The same paddy straw strain was subcultured every 4 days for 18 months and sampled every 3 months (M1–M6). Mycelial growth rate rose from 0.0503 to 0.0534 cm/h at M1, then fell to 0.041 cm/h at M6, 18% below the original; biomass and nutrient contents fell too.
+
+Measured mycelium and nutrients, not fruiting. One strain of a fast-degenerating species.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6733957/) · [JATS XML (.gz)](PMC6733957.xml.gz) · [PDF](PMC6733957.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="pmc5657973"></a>
+### PMC5657973 · Transcriptome-wide analysis reveals the progress of Cordyceps militaris subculture degeneration
+
+Juan Yin, Xiangdong Xin, Yujie Weng, Zhongzheng Gui. 2017 · 10.1371/journal.pone.0186279 · Research article
+
+Cordyceps militaris was cultured for six generations. Changes appeared from the third generation, fruiting bodies were much smaller at the fourth, and by the fifth only mycelium grew.
+
+Cordyceps is an ascomycete whose degeneration is tied to its mating-type balance, so its speed does not transfer to oysters.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657973/) · [PDF](PMC5657973.pdf) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="pmc13321679"></a>
+### PMC13321679 · Parallel and comparative transcriptome and proteome provide insight into degeneration-related key candidates in Agaricus bisporus
+
+Yuanping Lu, Huiqing Zheng, Binrong Ke, Zhongjie Guo, Zhixin Cai, Zhiheng Zeng, Wenzhi Chen, Hui Zeng, Meiyuan Chen. 2026 · 10.1186/s12864-026-12813-9 · Research article
+
+Degenerated button mushroom strains grew like the normal strain on agar but grew abnormally and did not fruit on compost. Transcriptome and proteome comparisons point to degeneration-related candidate genes.
+
+Button mushroom on compost; the number of transfers was not the variable studied.
+
+[Original source](https://pmc.ncbi.nlm.nih.gov/articles/PMC13321679/) · [PDF](PMC13321679.pdf) · [Rights statement](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
 ## Reading queue
 
 A record can appear in several topic lists. Counts in the archive overview use unique records. Each queued record carries a first-pass triage tag (Promote, Watch or Set aside) in the [catalog data](../catalog.json); [10 · Frontier scan and upkeep](../10_frontier_and_upkeep/README.md#triage-of-the-reading-queue) explains the tags and lists the Promote records. A tag never removes a record, and a record appraised after this queue was built stays listed here with a link to its appraisal.
@@ -1317,16 +1389,16 @@ A record can appear in several topic lists. Counts in the archive overview use u
 | ID | Record | Year | Access |
 | --- | --- | --- | --- |
 | PMC10117847 | [Integrated enzymes activity and transcriptome reveal the effect of exogenous melatonin on the strain degeneration of Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC10117847/) | 2023 | [JATS XML (.gz)](PMC10117847.xml.gz) |
-| PMC10397519 | [Oxidative damage from repeated tissue isolation for subculturing causes degeneration in Volvariella volvacea](https://pmc.ncbi.nlm.nih.gov/articles/PMC10397519/) | 2023 | [JATS XML (.gz)](PMC10397519.xml.gz) |
+| PMC10397519 | [Oxidative damage from repeated tissue isolation for subculturing causes degeneration in Volvariella volvacea](https://pmc.ncbi.nlm.nih.gov/articles/PMC10397519/) | 2023 | [JATS XML (.gz)](PMC10397519.xml.gz) · [PDF](PMC10397519.pdf) · [appraised](#pmc10397519) |
 | PMC10607669 | [Effects of MAT1-2 Spore Ratios on Fruiting Body Formation and Degeneration in the Heterothallic Fungus Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607669/) | 2023 | [JATS XML (.gz)](PMC10607669.xml.gz) |
 | PMC10817986 | [Molecular mechanisms underlying phenotypic degeneration in Cordyceps militaris: insights from transcriptome reanalysis and osmotic stress studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC10817986/) | 2024 | [JATS XML (.gz)](PMC10817986.xml.gz) |
 | PMC11243967 | [Effects of mating-type ratio imbalance on the degeneration of Cordyceps militaris subculture and preventative measures](https://pmc.ncbi.nlm.nih.gov/articles/PMC11243967/) | 2024 | [JATS XML (.gz)](PMC11243967.xml.gz) |
-| PMC11766388 | [Molecular Mechanism During Mycelium Subculture Degeneration of Volvariella volvacea](https://pmc.ncbi.nlm.nih.gov/articles/PMC11766388/) | 2024 | [JATS XML (.gz)](PMC11766388.xml.gz) |
-| PMC13321679 | [Parallel and comparative transcriptome and proteome provide insight into degeneration-related key candidates in Agaricus bisporus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13321679/) | 2026 | Source link |
-| PMC5657973 | [Transcriptome-wide analysis reveals the progress of Cordyceps militaris subculture degeneration](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657973/) | 2017 | [PDF](PMC5657973.pdf) |
+| PMC11766388 | [Molecular Mechanism During Mycelium Subculture Degeneration of Volvariella volvacea](https://pmc.ncbi.nlm.nih.gov/articles/PMC11766388/) | 2024 | [JATS XML (.gz)](PMC11766388.xml.gz) · [PDF](PMC11766388.pdf) · [appraised](#pmc11766388) |
+| PMC13321679 | [Parallel and comparative transcriptome and proteome provide insight into degeneration-related key candidates in Agaricus bisporus](https://pmc.ncbi.nlm.nih.gov/articles/PMC13321679/) | 2026 | [PDF](PMC13321679.pdf) · [appraised](#pmc13321679) |
+| PMC5657973 | [Transcriptome-wide analysis reveals the progress of Cordyceps militaris subculture degeneration](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657973/) | 2017 | [PDF](PMC5657973.pdf) · [appraised](#pmc5657973) |
 | PMC5913820 | [Long-term cryopreservation of basidiomycetes](https://pmc.ncbi.nlm.nih.gov/articles/PMC5913820/) | 2018 | Source link |
 | PMC5913831 | [Cryopreservation at −75 °C of Agaricus subrufescens on wheat grains with sucrose](https://pmc.ncbi.nlm.nih.gov/articles/PMC5913831/) | 2018 | Source link |
-| PMC6733957 | [Characteristics Analysis Reveals the Progress of Volvariella volvacea Mycelium Subculture Degeneration](https://pmc.ncbi.nlm.nih.gov/articles/PMC6733957/) | 2019 | [JATS XML (.gz)](PMC6733957.xml.gz) |
+| PMC6733957 | [Characteristics Analysis Reveals the Progress of Volvariella volvacea Mycelium Subculture Degeneration](https://pmc.ncbi.nlm.nih.gov/articles/PMC6733957/) | 2019 | [JATS XML (.gz)](PMC6733957.xml.gz) · [PDF](PMC6733957.pdf) · [appraised](#pmc6733957) |
 | PMC8400478 | [Culture Degeneration Reduces Sex-Related Gene Expression, Alters Metabolite Production and Reduces Insect Pathogenic Response in Cordyceps militaris](https://pmc.ncbi.nlm.nih.gov/articles/PMC8400478/) | 2021 | [JATS XML (.gz)](PMC8400478.xml.gz) |
 
 ### Genetics, strain identity and breeding

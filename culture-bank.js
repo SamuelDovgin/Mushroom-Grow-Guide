@@ -3,12 +3,13 @@ import { sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
 import { methods, roles, labels, agarCallout } from './culture-methods.js';
 import { R, schedule } from './route.js';
 import { storagePathsSection } from './storage-paths.js';
+import { degenerationSection } from './degeneration.js';
 
 // How a culture bank works, and every storage method growers use. The bank steps themselves
 // live in the plan (#plan/bank, #plan/restart, #plan/year); the log lives in #bank-log.
 
 const sections = [
-  ['start', 'Start from what you have'], ['system', 'How a bank works'], ['methods', 'Storage methods'], ['route', 'On your route'],
+  ['start', 'Start from what you have'], ['system', 'How a bank works'], ['wearout', 'How fast cultures wear out'], ['methods', 'Storage methods'], ['route', 'On your route'],
   ['labels', 'Labels and records'], ['problems', 'When something fails']
 ];
 
@@ -142,6 +143,7 @@ export function cultureBankPage(state = {}) {
       <div class="good"><h3>Culture bank</h3><span class="big">P${firstJarA}–P${lastJarA}</span><p>${restarts} restarts a year for ${years} years, each Jar A from a sealed vault vial: P${firstJarA} until the year-${R.bank.renewYears} re-bank adds two transfers, P${lastJarA} after it. Every working jar between re-banks sits the same distance from the mushroom you cloned.</p></div>
     </div>
     <p class="help compare-note">Why it matters: oyster subcultured from passage 1 to 15 showed rising DNA damage and falling yields, paddy straw mushroom stopped fruiting after a few generations of repeated subculturing, and a subcultured enoki line grew as fast as its parent on plates but fruited poorly. That last one is why the plan judges a culture by its harvest, not its plate.</p>
+    ${degenerationSection()}
     <div class="rule-321" aria-label="The 3-2-1 backup rule for cultures">
       <div><b>3</b><strong>copies or more</strong><p>Many small containers, so one contaminated or dead vial costs one restart, not the strain.</p></div>
       <div><b>2</b><strong>storage methods</strong><p>The vault vials plus backup slants or frozen vials. Methods fail for different reasons.</p></div>

@@ -1,7 +1,7 @@
 // One command for the site's integrity: `npm run check` (or `node scripts/check.mjs`).
 // Fails on a dead internal link, an unused or missing source, a route number typed outside
 // route.js, a price older than 90 days, a page that fails to render, or a module nothing imports.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { webcrypto } from 'node:crypto';
@@ -72,6 +72,8 @@ function checkHash(hash, from) {
 }
 for (const [route, page] of Object.entries(html)) {
   for (const [, hash] of page.matchAll(/href="#([^"]*)"/g)) checkHash(hash, `#${route}`);
+  // Links into the research archive must point at a file that is in the repository.
+  for (const [, file] of page.matchAll(/href="(research\/[^"#]+)/g)) if (!existsSync(new URL('../' + file, import.meta.url))) fail('links', `#${route} links to ${file}, which is not in the repository`);
 }
 const indexHtml = readFileSync('index.html', 'utf8');
 for (const [, hash] of indexHtml.matchAll(/href="#([^"]*)"/g)) checkHash(hash, 'index.html');

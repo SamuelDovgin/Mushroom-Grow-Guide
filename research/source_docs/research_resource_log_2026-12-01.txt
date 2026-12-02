@@ -4444,3 +4444,9 @@ Class: local guide content
 Used in: card evidence map
 Finding: Cards and topics inventoried from the working tree. Source links supplied by existing cards are captured separately from the appraised evidence in card-evidence.json.
 Limits: Vendor and community links inherited from the guide were retained as leads. Their live state was not rechecked in bulk.
+
+[LOCAL03] Readable PDF copies of the degeneration studies (added 2 December 2026)
+Class: local capture of open-access articles
+Used in: culture bank page, "How fast cultures wear out"
+Finding: Six PubMed Central open-access PDFs added: S09, PMC6733957, PMC10397519 and PMC11766388 beside their existing JATS text, and first local copies of S33 and PMC13321679. Five reading-queue records were appraised from their full text.
+Limits: Each copy keeps its own license (CC BY, CC BY-NC for S33, CC BY-NC-ND for PMC13321679). The enoki study S98 is not open access and stays a link.

@@ -1,5 +1,10 @@
 // Sources added for the plan, the run sheet, records and trials. [label, url]
 export const extraSources = {
+  volvaTissue2023: ['Frontiers in Microbiology · Paddy straw mushroom re-cloned 19 times: the harvest fell, then stopped (Zhao et al. 2023)', 'https://doi.org/10.3389/fmicb.2023.1210496'],
+  volvaSubculture2019: ['Frontiers in Microbiology · Paddy straw mushroom growth over 18 months of transfers (Chen et al. 2019)', 'https://doi.org/10.3389/fmicb.2019.02045'],
+  cordycepsYin2017: ['PLOS ONE · Cordyceps militaris degeneration over six generations (Yin et al. 2017)', 'https://doi.org/10.1371/journal.pone.0186279'],
+  cordycepsSung2006: ['Mycobiology · Cordyceps fruiting held for a few subcultures, then fell (Sung et al. 2006)', 'https://doi.org/10.4489/MYCO.2006.34.4.196'],
+  agaricusDegen2026: ['BMC Genomics · Degenerated button mushroom strains grew on agar but did not fruit (Lu et al. 2026)', 'https://doi.org/10.1186/s12864-026-12813-9'],
   castellani1963: ['Mycopathologia · Fungi kept alive for years in sterile distilled water, the method’s origin (Castellani 1963)', 'https://pubmed.ncbi.nlm.nih.gov/14057950/'],
   ufSpawn: ['UF/IFAS · Isolating mother cultures and preparing spawn for oyster mushrooms (SS663)', 'https://ask.ifas.ufl.edu/publication/SS663'],
   ucSpawn: ['UC ANR · Substrates, sterilization and spawn: grain jars cooked twice, a day apart', 'https://ucanr.edu/sites/default/files/2011-06/111961.pdf'],

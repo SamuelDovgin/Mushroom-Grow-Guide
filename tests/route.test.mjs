@@ -128,3 +128,18 @@ test('storage paths: every start reaches the vault, and each ranking puts a sens
   assert.equal(criteria.length, 5);
   assert.match(html, /data-path="kit"(?![^>]*hidden)/, 'the kit path shows by default');
 });
+
+test('degeneration chart: numbers match what the papers state', async () => {
+  const { degenerationData, degenerationSection } = await import('../degeneration.js');
+  const { oyster, clones, agarYield, agarGrowth } = degenerationData;
+  assert.deepEqual(oyster.dna, [1.56, 3.59, 7.14, 9.44], 'TUNEL percentages from Zhu et al. 2020');
+  assert.equal(clones.be.length, 20, 'T0 to T19');
+  assert.equal(clones.be[18], 7.87, 'T18 biological efficiency stated in the text');
+  assert.equal(clones.be[19], 0, 'T19 formed no mushrooms');
+  assert.ok(Math.abs(100 * (1 - clones.be[18] / clones.be[0]) - 64.5) < 0.6, 'T18 is 64.5% below T0, as stated');
+  assert.deepEqual(agarYield.map(([, v]) => v), [100, 100, 45.3, 19.3, 0, 0], 'Feng et al. 2024: −54.71% and −80.72%');
+  assert.deepEqual(agarGrowth.map(([, v]) => v), [0.0503, 0.0534, 0.041], 'Chen et al. 2019 growth rates');
+  for (const series of [oyster.yield, clones.growth]) for (const v of series) assert.ok(v > 0);
+  const html = degenerationSection();
+  for (const file of ['S09.pdf', 'PMC10397519.pdf', 'PMC11766388.pdf', 'PMC6733957.pdf', 'PMC5657973.pdf', 'S33.pdf', 'PMC13321679.pdf']) assert.ok(html.includes(`research/source_docs/${file}`), file);
+});

@@ -245,6 +245,13 @@
       "format": "xml.gz",
       "bytes": 26368,
       "sha256": "384d11802002d0c43a1e365f0e0d6016eb627d79a6624f62fa62e7f794b6f3c6"
+    },
+    "localPdf": {
+      "path": "source_docs/S09.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7660624.1/PMC7660624.1.pdf",
+      "format": "pdf",
+      "bytes": 4260258,
+      "sha256": "dd718e0a6e083a7d4a810b6e45e1a7e2ca4b4ad79d040f7c829660c1d278dcfa"
     }
   },
   {
@@ -701,7 +708,15 @@
     "finding": "Compared preservation durations and repeated subculture using fruiting body formation as an endpoint in cultivated Cordyceps.",
     "limits": "Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit.",
     "pmcid": "PMC3769573",
-    "pmid": "24039498"
+    "pmid": "24039498",
+    "local": {
+      "path": "source_docs/S33.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3769573.1/PMC3769573.1.pdf",
+      "format": "pdf",
+      "bytes": 639752,
+      "sha256": "3e96320d15e39c9e6228ef95cd9cb4d2e9102ee76886fb57e671e657e270d4d4"
+    },
+    "license": "https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
     "id": "S34",
@@ -2569,7 +2584,7 @@
       "bank"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC10397519.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10397519",
@@ -2582,7 +2597,16 @@
       "note": "Repeated tissue isolation caused degeneration in paddy straw mushroom; supports restarting from the vault.",
       "date": "2026-12-01",
       "method": "first pass by title and topic"
-    }
+    },
+    "localPdf": {
+      "path": "source_docs/PMC10397519.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10397519.1/PMC10397519.1.pdf",
+      "format": "pdf",
+      "bytes": 13188342,
+      "sha256": "d5d12684120ae541233a3272e37f42e1f49797fc216e1b4ff3c88cf81bc5cc70"
+    },
+    "finding": "A commercial paddy straw strain was re-cloned from its own fruit body 19 times (T1–T19). Yield rose for the first four clones (biological efficiency about 22% to 25%), fell from about T8, was 64.5% below the original at T18 (7.87%), and T19 formed no mushrooms. Mycelial growth rate changed far less: about 5% below the original at T12 and 16% below at T19.",
+    "limits": "Paddy straw mushroom, a warm-growing species that cannot be stored cold and degenerates fast; one strain. Each generation was a grow-out and a new tissue clone, not a plate transfer. Values between T0 and T18 are read from the published figures."
   },
   {
     "id": "PMC10402744",
@@ -4200,7 +4224,7 @@
       "bank"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC11766388.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11766388",
@@ -4213,7 +4237,16 @@
       "note": "Subculture degeneration in paddy straw mushroom; background for the vault.",
       "date": "2026-12-01",
       "method": "first pass by title and topic"
-    }
+    },
+    "localPdf": {
+      "path": "source_docs/PMC11766388.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11766388.1/PMC11766388.1.pdf",
+      "format": "pdf",
+      "bytes": 3843949,
+      "sha256": "4a2296a46da0ffbdeb291acc78fe8a8b77a23fd8ac78de0576f3a7ae4e8140d0"
+    },
+    "finding": "A paddy straw strain was subcultured on agar every 4 days and sampled every 4 months (M1–M5, about 30 transfers each). Biological efficiency was unchanged at M1, 54.7% lower at M2 and 80.7% lower at M3; M4 and M5 formed primordia but no mushrooms. Colony diameter shrank, and primordia came 5.8 days later by M5.",
+    "limits": "One strain of a fast-degenerating warm-season species. Transfer counts are derived from the stated 4-day schedule."
   },
   {
     "id": "PMC11808364",
@@ -5805,14 +5838,23 @@
     "topics": [
       "bank"
     ],
-    "license": null,
-    "review": "Indexed by title and publication metadata",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "review": "Appraised source",
     "triage": {
       "tag": "Watch",
       "note": "Degeneration candidates in button mushroom; background for the vault.",
       "date": "2026-12-01",
       "method": "first pass by title and topic"
-    }
+    },
+    "local": {
+      "path": "source_docs/PMC13321679.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13321679.1/PMC13321679.1.pdf",
+      "format": "pdf",
+      "bytes": 5998025,
+      "sha256": "c8adc425dfd250d2e8e658de6bb9ea30b51e8596c4a1bba2c032a6caea768b85"
+    },
+    "finding": "Degenerated button mushroom strains grew like the normal strain on agar but grew abnormally and did not fruit on compost. Transcriptome and proteome comparisons point to degeneration-related candidate genes.",
+    "limits": "Button mushroom on compost; the number of transfers was not the variable studied."
   },
   {
     "id": "PMC13360935",
@@ -8313,7 +8355,7 @@
       "bank"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC5657973.pdf",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5657973.1/PMC5657973.1.pdf",
@@ -8326,7 +8368,9 @@
       "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
       "date": "2026-12-01",
       "method": "first pass by title and topic"
-    }
+    },
+    "finding": "Cordyceps militaris was cultured for six generations. Changes appeared from the third generation, fruiting bodies were much smaller at the fourth, and by the fifth only mycelium grew.",
+    "limits": "Cordyceps is an ascomycete whose degeneration is tied to its mating-type balance, so its speed does not transfer to oysters."
   },
   {
     "id": "PMC5658199",
@@ -9200,7 +9244,7 @@
       "bank"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "review": "Indexed by title and publication metadata",
+    "review": "Appraised source",
     "local": {
       "path": "source_docs/PMC6733957.xml.gz",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6733957",
@@ -9213,7 +9257,16 @@
       "note": "Subculture degeneration in paddy straw mushroom; background for the vault.",
       "date": "2026-12-01",
       "method": "first pass by title and topic"
-    }
+    },
+    "localPdf": {
+      "path": "source_docs/PMC6733957.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6733957.1/PMC6733957.1.pdf",
+      "format": "pdf",
+      "bytes": 1269192,
+      "sha256": "5a1269f8df61aaac29be4dd915b37c1cd18fc204880c2786be3dc6c75ca98ff7"
+    },
+    "finding": "The same paddy straw strain was subcultured every 4 days for 18 months and sampled every 3 months (M1–M6). Mycelial growth rate rose from 0.0503 to 0.0534 cm/h at M1, then fell to 0.041 cm/h at M6, 18% below the original; biomass and nutrient contents fell too.",
+    "limits": "Measured mycelium and nutrients, not fruiting. One strain of a fast-degenerating species."
   },
   {
     "id": "PMC6856248",

@@ -1340,3 +1340,40 @@ Merged into style.css at the end of the rebuild. */
 .path-glossary dd{margin:.15rem 0 0;font-size:.88rem}
 @media (max-width:900px){.path-toggle{grid-template-columns:repeat(2,minmax(0,1fr))}.path-glossary dl{grid-template-columns:minmax(0,1fr)}.rank-meters{grid-template-columns:repeat(2,max-content)}}
 @media (max-width:640px){.path-toggle{grid-template-columns:minmax(0,1fr)}.path-chain{grid-auto-flow:row;grid-auto-columns:auto;gap:1.3rem}.path-chain li{grid-template-columns:44px minmax(0,1fr);justify-items:start;column-gap:.75rem;text-align:left}.path-chain li .sg-icon{grid-row:span 4;width:44px;height:44px}.path-chain li+li::before{content:"↓";left:.9rem;top:-1.2rem}}
+
+/* ---------- Culture bank: how fast cultures wear out ---------- */
+.wear{margin:1.6rem 0 1.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.wear h3{margin:0 0 .4rem}
+.wear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0 .4rem}
+.wear-panel{margin:0;padding:.8rem .9rem .5rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.wear-panel figcaption{display:grid;gap:.1rem;margin-bottom:.3rem}
+.wear-panel figcaption strong{color:var(--forest);font-size:.95rem}
+.wear-panel figcaption span{color:var(--muted);font-size:.78rem}
+.wear-panel svg{display:block;width:100%;height:auto;overflow:visible}
+.wear-gridline{stroke:#e2e6dd;stroke-width:1}
+.wear-tick,.wear-axis,.wear-val,.wear-mark-t,.wear-band-t{font:600 9px var(--sans);fill:#6f776a}
+.wear-axis{font-weight:700;fill:#4d5549}
+.wear-val{fill:var(--forest);font-weight:750}
+.wear-line{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.wear-line.wear-yield{stroke:#1f4d3a}
+.wear-line.wear-growth{stroke:#c0832a;stroke-dasharray:5 4}
+.wear-dot.wear-yield{fill:#1f4d3a}
+.wear-dot.wear-growth{fill:#c0832a}
+.wear-band{fill:#f2d98c;opacity:.45}
+.wear-band-t{fill:#6b5414}
+.wear-mark{stroke:#9aa395;stroke-dasharray:3 3}
+.wear-bar{fill:#3f7a5c}
+.wear-key{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.2rem 0 1rem;font-size:.82rem;color:var(--muted)}
+.wear-key span::before{content:"";display:inline-block;width:1.4rem;height:0;margin-right:.4rem;vertical-align:middle;border-top:2.5px solid #1f4d3a}
+.wear-key .wear-key-growth::before{border-top:2.5px dashed #c0832a}
+.wear-key .wear-key-band::before{height:.7rem;border:0;background:#f2d98c;opacity:.8}
+.wear-table small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.wear-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.wear-cards .callout{margin:0}
+.wear-bought{margin:1rem 0;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius-sm)}
+.wear-bought h4{margin:0 0 .4rem;color:var(--forest)}
+.wear-chain{list-style:none;margin:.6rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.wear-chain li{display:flex;align-items:center;gap:.5rem;padding:.45rem .7rem;background:var(--sage-2);border-radius:999px;font-size:.86rem}
+.wear-chain li+li::before{content:"→";color:var(--green);font-weight:700;margin-right:.1rem}
+.wear-chain b{color:var(--forest);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.wear-grid,.wear-cards{grid-template-columns:minmax(0,1fr)}}
