@@ -95,7 +95,8 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
   const group = groupOf(route);
   document.querySelectorAll('.header a, .footer a').forEach(item => {
     const target = item.hash.slice(1);
-    const current = target === route || (item.closest('.primary-nav') && target === groupHome[group]);
+    // A group's name in the top bar marks every page in that group. "Today" names one page, so it marks only that page.
+    const current = target === route || (item.closest('.primary-nav') && target === groupHome[group] && item.textContent === group);
     if (current) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   });
@@ -404,9 +405,70 @@ document.addEventListener('click', event => {
 });
 
 /* ---------- Return to the source of a guide link ---------- */
+// Following a link saves where you were on the page you left: the scroll position and the open cards.
+// Back restores it. A link inside a page's own text also leaves a "Back to ..." button on the page
+// it opens, so the way back is on screen.
 history.scrollRestoration = 'manual';
 const currentPage = () => home.hidden ? view : home;
 const linksTo = (page, href) => [...page.querySelectorAll('a[href^="#"]')].filter(link => link.getAttribute('href') === href);
+const returnBar = document.querySelector('.return-bar');
+let leaving = null;
+
+const positionNow = () => ({
+  x: window.scrollX, y: window.scrollY,
+  openDetails: [...currentPage().querySelectorAll('details')].flatMap((details, index) => details.open ? [details.id || index] : [])
+});
+function savePosition(extra = {}) {
+  history.replaceState({ ...history.state, guidePosition: { ...positionNow(), ...extra } }, '');
+}
+
+// A browser drops history state written while a page unloads. So a reload, a tab the phone closed
+// in the background, and the way back from a source on another site find their place in session storage.
+const spotKey = 'mushroom-lab-spot';
+function saveSpot() {
+  try {
+    sessionStorage.setItem(spotKey, JSON.stringify({ hash: location.hash, ...positionNow() }));
+  } catch {
+    // Without storage the page opens at its top.
+  }
+}
+function savedSpot() {
+  try {
+    const spot = JSON.parse(sessionStorage.getItem(spotKey));
+    return spot?.hash === location.hash ? spot : null;
+  } catch {
+    return null;
+  }
+}
+window.addEventListener('pagehide', saveSpot);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveSpot(); });
+
+// The page a link opened gets a button back to the page it was followed from. Moving around inside
+// that page keeps the button, one step further from the page it returns to.
+function markReturn(from, route) {
+  const sameRoute = from.route === route;
+  const carried = sameRoute && from.returnTo;
+  const returnTo = carried ? { label: carried.label, steps: carried.steps + 1 }
+    : from.inText ? { label: sameRoute ? 'where you were' : navLabel(from.route), steps: 1 } : null;
+  if (returnTo) history.replaceState({ ...history.state, returnTo }, '');
+}
+
+function showReturn() {
+  const returnTo = history.state?.returnTo;
+  returnBar.hidden = !returnTo;
+  document.body.classList.toggle('has-return', Boolean(returnTo));
+  if (returnTo) returnBar.querySelector('[data-return-label]').textContent = 'Back to ' + returnTo.label;
+}
+
+returnBar.addEventListener('click', event => {
+  const returnTo = history.state?.returnTo;
+  if (!returnTo) return;
+  if (event.target.closest('[data-return-dismiss]')) {
+    history.replaceState({ ...history.state, returnTo: null }, '');
+    showReturn();
+    currentPage().querySelector('h1')?.focus({ preventScroll: true });
+  } else if (event.target.closest('[data-return]')) history.go(-returnTo.steps);
+});
 
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
@@ -422,17 +484,19 @@ document.addEventListener('click', event => {
   if (!href || href === '#main' || href === location.hash || (link.target && link.target !== '_self')) return;
 
   const page = currentPage();
-  const openDetails = [...page.querySelectorAll('details')].flatMap((details, index) => details.open ? [details.id || index] : []);
-  history.replaceState({ ...history.state, guidePosition: {
-    x: window.scrollX, y: window.scrollY, openDetails, href, linkIndex: linksTo(page, href).indexOf(link)
-  } }, '');
+  savePosition({ href, linkIndex: linksTo(page, href).indexOf(link) });
+  // Menus, tables of contents, crumbs and the home page are navigation, so they leave no button.
+  leaving = {
+    route: parseHash(location.hash.slice(1))[0], inText: view.contains(link) && !link.closest('nav, .page-head'),
+    returnTo: history.state.returnTo, at: performance.now()
+  };
 });
 
 function restoreGuidePosition(position) {
   const page = currentPage();
   const opened = new Set(position.openDetails);
   page.querySelectorAll('details').forEach((details, index) => { details.open = opened.has(details.id || index); });
-  const link = linksTo(page, position.href)[position.linkIndex];
+  const link = position.href ? linksTo(page, position.href)[position.linkIndex] : null;
   (link ?? page.querySelector('h1'))?.focus({ preventScroll: true });
   window.scrollTo(position.x, position.y);
   updateToc();
@@ -443,12 +507,18 @@ window.addEventListener('hashchange', event => {
   if (location.hash === '#main') return;
   const [route, anchor] = getRoute();
   const previousRoute = parseHash(new URL(event.oldURL).hash.slice(1))[0];
+  // A link that was just clicked opens a new history entry, which has no saved position yet.
+  const from = leaving && performance.now() - leaving.at < 1500 ? leaving : null;
+  leaving = null;
   const position = history.state?.guidePosition;
   if (position) {
     if (route !== previousRoute) render();
     restoreGuidePosition(position);
+    showReturn();
     return;
   }
+  if (from) markReturn(from, route);
+  showReturn();
   if (documentRoutes.has(route) && route === previousRoute) {
     const target = anchorTarget(route, anchor);
     if (target && !target.hidden) {
@@ -462,6 +532,7 @@ window.addEventListener('hashchange', event => {
   }
   render({ navigate: true });
 });
-const initialPosition = history.state?.guidePosition;
+const initialPosition = savedSpot() ?? history.state?.guidePosition;
 render({ navigate: Boolean(location.hash) && !initialPosition });
 if (initialPosition) restoreGuidePosition(initialPosition);
+showReturn();

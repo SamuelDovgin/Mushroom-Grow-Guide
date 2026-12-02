@@ -6,24 +6,38 @@ import { backupNotice } from './records.js';
 import { link } from './tools.js';
 import { icons } from './plan-art.js';
 
+// [icon, title, three links]. Each link: [page name, what is on it, href]. Every link lands on a
+// page with content of its own; the menu lists the rest.
 const topics = [
   ['mushrooms', 'First grow', [
-    ['Start here', '#start'], ['Find your method', '#finder'], ['Compare kits', '#kits/compare']
+    ['Start here', 'Checklist and the first weeks', '#start'],
+    ['Find your method', 'Three questions, one suggestion', '#finder'],
+    ['Compare kits', 'Kits side by side', '#kits/compare']
   ]],
   ['bucket', 'Manage a grow', [
-    ['Pack a bucket', '#plan/bucket'], ['After the harvest', '#after-harvest'], ['My setup', '#setup']
+    ['Pack a bucket', 'Pellets and grain spawn into a bucket', '#plan/bucket'],
+    ['After the harvest', 'Pick, store, dry and cook', '#after-harvest'],
+    ['My setup', 'Your cultures, bench and room', '#setup']
   ]],
   ['box', 'Bench and recipes', [
-    ['Cultivation Lab', '#lab'], ['Bench and methods', '#starter-lab'], ['Recipes', '#recipes']
+    ['Cultivation Lab', 'Every bench session in order', '#lab'],
+    ['Bench and methods', 'Still-air box, pot, agar and vials', '#starter-lab'],
+    ['Recipes', 'Agar, broth, the pot run, one bucket', '#recipes']
   ]],
   ['vault', 'Culture storage', [
-    ['How a culture bank works', '#culture-bank'], ['Compare storage methods', '#culture-bank/methods'], ['How fast cultures wear out', '#culture-bank/wearout']
+    ['How a culture bank works', 'One vault of identical copies', '#culture-bank'],
+    ['Compare storage methods', 'How long each one keeps a culture', '#culture-bank/methods'],
+    ['How fast cultures wear out', 'What the studies measured', '#culture-bank/wearout']
   ]],
   ['slant', 'Learn and compare', [
-    ['Learning cards', '#learn'], ['Choose a species', '#mushroom-tiers'], ['Reference and sources', '#reference']
+    ['Learning cards', 'Short answers, one card each', '#learn'],
+    ['Choose a species', 'What to grow after oysters', '#mushroom-tiers'],
+    ['Why this route', 'The evidence behind each choice', '#grow-methods']
   ]],
   ['jar', 'Records and backup', [
-    ['Records dashboard', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log']
+    ['Records dashboard', 'Your totals and the backup file', '#records'],
+    ['My grows', 'Every batch and every harvest', '#grows'],
+    ['Bank log', 'What is in the vault and what is due', '#bank-log']
   ]]
 ];
 
@@ -49,23 +63,32 @@ function routeStrip(stage) {
 function topicCard([icon, title, links], backup) {
   return `<article class="topic-card">
     <div class="topic-head">${icons[icon]}<h3>${title}</h3></div>
-    <ul class="topic-links" role="list">${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
+    <ul class="topic-links" role="list">${links.map(([label, hint, href]) => `<li><a href="${href}"><span>${label}</span><small>${hint}</small></a></li>`).join('')}</ul>
     ${backup ? `<p class="topic-note">${backup} <a href="#records/backup">Save a backup</a></p>` : ''}
   </article>`;
 }
 
 export function homePage(state) {
-  const started = Boolean(state.plan.arrival);
-  const stage = currentStage(state.plan, localDate());
+  // Three states: no start date saved, a date saved for a kit that has not arrived, and a grow under way.
+  const today = localDate();
+  const arrival = state.plan.arrival;
+  const waiting = Boolean(arrival) && arrival > today;
+  const started = Boolean(arrival) && !waiting;
+  const stage = currentStage(state.plan, today);
   const task = homeTask(state);
   const backup = backupNotice(state);
+  const lede = started ? 'Pick up your grow from the dated run sheet.'
+    : waiting ? 'Your kit hasn’t arrived yet. Tick off the first-kit checklist while you wait.'
+    : 'Harvest from a kit first. When you’re ready, use that kit to start a culture and grow your own buckets.';
+  const [firstHref, firstLabel] = started ? ['#today', 'Open your run sheet']
+    : ['#start/checklist', waiting ? 'Get ready for your kit' : 'Start with your kit'];
   return `<section class="home-now" aria-labelledby="now-title">
     <div class="shell home-now-inner">
       <div class="home-now-copy">
         <h1 id="now-title" tabindex="-1">Grow your first oyster mushrooms</h1>
-        <p class="lede">${started ? 'Pick up your grow from the dated run sheet.' : 'Harvest from a kit first. When you’re ready, use that kit to start a culture and grow your own buckets.'}</p>
+        <p class="lede">${lede}</p>
         <div class="actions">
-          ${started ? '<a class="button light" href="#today">Open your run sheet</a>' : '<a class="button light" href="#start/checklist">Start with your kit</a>'}
+          <a class="button light" href="${firstHref}">${firstLabel}</a>
           <a class="button ghost" href="#purchase">Shopping list</a>
           <a class="button ghost" href="#fix">Fix a problem</a>
         </div>
