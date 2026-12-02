@@ -6,7 +6,7 @@ import { displayDate, grams } from './journal.js';
 import { homeTasks, taskText } from './today.js';
 import { backupNotice } from './records.js';
 import { nextBankCheck } from './bank-log.js';
-import { orderTotal, money } from './cart.js';
+import { orderTotal, money, catalog } from './cart.js';
 import { link } from './tools.js';
 import { icons } from './plan-art.js';
 import { modules } from './content.js';
@@ -36,8 +36,8 @@ const topics = () => [
     fixStages.map(([id, title]) => [title, `#fix/${id}`])],
   ['jar', 'Your records', 'Dated tasks, every batch traced to its culture, the bank log, trials and a backup file.', ['#records', 'Records'],
     [['Today’s tasks', '#today'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Save a backup file', '#records/backup']]],
-  ['grain', 'Species and more', '41 mushrooms compared, a second culture for summer, kits, and every source behind the guide.', ['#mushroom-tiers', 'Choose a species'],
-    [['A second culture', '#mushroom-tiers/summer'], ['Ready-to-fruit kits', '#kits'], ['Bench cards to print', '#cards'], ['Sources and evidence', '#resources'], ['Decision log', '#decision-log']]]
+  ['grain', 'Species and more', `41 mushrooms compared, your second culture (${R.second.name.toLowerCase()}) and where to buy both, kits, and every source behind the guide.`, ['#mushroom-tiers', 'Choose a species'],
+    [[`${R.second.name}, your second culture`, '#mushroom-tiers/lions-mane'], ['Where to buy the cultures', '#purchase/cultures'], ['A strain for summer', '#mushroom-tiers/summer'], ['Ready-to-fruit kits', '#kits'], ['Bench cards to print', '#cards'], ['Sources and evidence', '#resources']]]
 ];
 
 function numbers(state) {
@@ -108,10 +108,11 @@ export function homePage(state) {
       </article>
     </section>
     <section class="home-block home-decided" aria-labelledby="decided-title">
-      <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your two decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
+      <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your three decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
       <ul class="home-decisions">
         <li><strong>Strain:</strong> ${R.strain.name} (${R.strain.code}) from ${R.strain.seller}, bought once as a liquid culture syringe. <a href="#grow-methods/strain">Why</a></li>
         <li><strong>Fruiting:</strong> a drilled ${R.bucket.gallons}-gallon bucket of plain hardwood pellets under a loose clear bag. <a href="#grow-methods/fruiting">Why</a></li>
+        <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, bought as a ${catalog.get(R.second.catalogId)[4]} syringe beside the first order. <a href="#purchase/cultures">Where to buy</a></li>
       </ul>
     </section>
   </div>`;

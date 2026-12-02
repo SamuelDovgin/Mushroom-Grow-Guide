@@ -2,7 +2,30 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { R, schedule, sessions, fixStages, rules, firstOrder, agarUse, decisions } from '../route.js';
 import { catalog, orderTotal, routeIds } from '../cart.js';
+import { cultureSellers } from '../purchase-catalog.js';
 import { routeData, legacy, resolveHash } from '../site.js';
+
+test('the second culture is priced, and the culture sellers are complete and ranked', () => {
+  assert.ok(catalog.has(R.second.catalogId), R.second.catalogId);
+  assert.ok(!firstOrder.some(([, , items]) => items.some(([id]) => id === R.second.catalogId)), 'the second culture is its own order');
+  let lastTier = 0;
+  for (const seller of cultureSellers) {
+    assert.match(seller.checked, /^\d{4}-\d{2}-\d{2}$/, seller.id);
+    for (const [cents, strain, stock, url] of [seller.blue, seller.lion]) {
+      assert.ok(Number.isInteger(cents) && cents > 0, `${seller.id} price`);
+      assert.ok(strain, `${seller.id} strain`);
+      assert.ok(['in stock', 'out of stock', 'backordered'].includes(stock), `${seller.id} stock`);
+      assert.match(url, /^https:\/\//, `${seller.id} listing`);
+    }
+    assert.ok(seller.shipCents === null || Number.isInteger(seller.shipCents), `${seller.id} shipping`);
+    const tier = 'SABC'.indexOf(seller.tier);
+    assert.ok(tier >= lastTier, `${seller.id} is listed after a lower tier`);
+    lastTier = tier;
+  }
+  const row = id => cultureSellers.find(seller => seller.id === id);
+  assert.equal(row('north-spore').blue[0], catalog.get(R.strain.catalogId)[3], 'Harbor Blue costs the same in the table and the catalog');
+  assert.equal(row('myco-labs').lion[0], catalog.get(R.second.catalogId)[3], 'the second culture costs the same in the table and the catalog');
+});
 
 test('the vault outlasts the re-bank window', () => {
   const usable = R.bank.vials - R.bank.reserve;

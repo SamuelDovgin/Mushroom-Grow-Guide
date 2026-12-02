@@ -44,9 +44,9 @@ export const purchaseCatalog = [
     ['harbor-plate', '‘Harbor Blue’ blue oyster plate culture', '1 agar plate, made to order', 7499, 'North Spore', north('blue-oyster-pleurotus-cultures'), 'culture',
       'The same strain already on agar, so you can cut the culture bank without the syringe-to-plate step. Choose NSPO1 on the listing.', '', '2026-12-01'],
     ['blue-lc', 'Blue oyster liquid culture', '10 mL syringe', 1250, 'Midwest Grow Kits', midwest('blue-oyster-liquid-culture-syringe-10cc'), 'culture block',
-      'A lower-cost first-generation isolate. The strain isn’t named, and the seller’s syringe and plate pages give different fruiting ranges.', '', '2026-11-30'],
-    ['lion-lc', 'Lion’s mane liquid culture', '10 mL syringe', 1250, 'Midwest Grow Kits', midwest('lions-mane-liquid-culture-syringe-10cc'), 'culture block',
-      'A named culinary culture for a hardwood-block project. Match the fruiting method to the species.', '', '2026-11-30'],
+      'A lower-cost first-generation isolate. The strain isn’t named, and the seller’s syringe and plate pages give different fruiting ranges.', '', '2026-12-01'],
+    ['lion-lc', 'Lion’s mane liquid culture', '10 mL syringe, G1 isolate', 1250, 'Myco Labs', 'https://www.mycolabs.com/lion-s-mane-liquid-culture-syringe-10cc', 'culture block',
+      'In stock at Myco Labs, which ships the same or next day. The strain isn’t named, and the live-culture guarantee runs 5 days from delivery, so put a drop on a plate the day it arrives. Midwest Grow Kits sells the same syringe but had it backordered.', '', '2026-12-01'],
     ['blue-plate', 'Blue oyster living agar culture', '1 colonized plate', 2000, 'Midwest Grow Kits', midwest('blue-oyster-colonized-agar-plate'), 'culture',
       'A starting culture for transfers or backups. A piece of tissue from a known cultivated culinary mushroom is a separate starting option.', '', '2026-11-30'],
     ['chestnut-plate', 'Chestnut living agar culture', '1 colonized plate', 2000, 'Midwest Grow Kits', midwest('chestnut-mushroom-colonized-agar-plate'), 'culture',
@@ -199,6 +199,64 @@ export const purchaseCatalog = [
   ]]
 ];
 
+/* ---------- Culture sellers: every shop checked for blue oyster and lion’s mane syringes ---------- */
+// Ranked for a culture you mean to bank and keep for years, shown on #purchase/cultures.
+// blue and lion: [USD cents, strain and size, stock, listing]. shipCents: the cheapest service the seller quoted for
+// two 10 mL syringes to a sample Kansas City ZIP (null when no quote was possible). guarantee: [short, detail].
+// Tiers: S buy here, A good alternative, B fine with a catch, C skip for this plan. `checked` dates the whole row.
+const mycoLabs = slug => 'https://www.mycolabs.com/' + slug;
+export const cultureSellers = [
+  { id: 'north-spore', tier: 'S', seller: 'North Spore', url: 'https://northspore.com/collections/liquid-cultures',
+    blue: [2200, '‘Harbor Blue’ PO1, 10 mL', 'in stock', north('blue-oyster-liquid-culture-syringe')],
+    lion: [2200, '‘Lion’s Brain’ HE1, 10 mL', 'out of stock', north('lions-mane-liquid-culture-syringe')],
+    shipCents: 1300, ship: 'ground', freeOver: 199,
+    guarantee: ['30 days', 'Free replacement if it arrives damaged or contaminated, or doesn’t grow; store credit to 90 days'],
+    verdict: 'Buy the blue oyster here: the named strain the plan is built on, with time to read your first plates before the guarantee ends. Costly to ship alone, but it rides with the rest of your North Spore order.',
+    checked: '2026-12-01' },
+  { id: 'myco-labs', tier: 'S', seller: 'Myco Labs', url: mycoLabs('mushroom-genetics'),
+    blue: [1250, 'G1 isolate, no strain name, 10 mL', 'in stock', mycoLabs('blue-oyster-liquid-culture-syringe-10cc')],
+    lion: [1250, 'G1 isolate, no strain name, 10 mL', 'in stock', mycoLabs('lion-s-mane-liquid-culture-syringe-10cc')],
+    shipCents: 625, ship: 'USPS Ground Advantage', freeOver: 75,
+    guarantee: ['5 days', 'Free replacement with a photo, counted from delivery'],
+    verdict: 'Buy the lion’s mane here: in stock, ships the same or next day, and liquid cultures were advertised as buy 2, get 1 free. Plate a drop the day it arrives, because the guarantee is short.',
+    checked: '2026-12-01' },
+  { id: 'field-forest', tier: 'A', seller: 'Field & Forest', url: 'https://fieldforest.net/culture-bank/liquid-cultures/',
+    blue: [1500, 'No strain name; 20 mL is $20', 'in stock', field('blue-oyster-pleurotus-ostreatus-liquid-culture')],
+    lion: [1500, 'No strain name; 20 mL is $20', 'in stock', 'https://fieldforest.net/lions-mane-hericium-erinaceus-liquid-culture/liquid-spawn-culture-bank'],
+    shipCents: 1655, ship: 'FedEx', freeOver: 200,
+    guarantee: ['Limited', 'Warrants vigorous spawn, not a harvest, and asks you to use a syringe within 20 days'],
+    verdict: 'The long-established spawn maker, and its terms let you propagate its cultures for your own use. FedEx-only shipping makes two syringes cost about half again as much as at Myco Labs.',
+    checked: '2026-12-01' },
+  { id: 'midwest', tier: 'B', seller: 'Midwest Grow Kits', url: 'https://www.midwestgrowkits.com/',
+    blue: [1250, 'Myco Labs G1 isolate, 10 mL', 'in stock', midwest('blue-oyster-liquid-culture-syringe-10cc')],
+    lion: [1250, 'Myco Labs G1 isolate, 10 mL', 'backordered', midwest('lions-mane-liquid-culture-syringe-10cc')],
+    shipCents: 695, ship: 'USPS Ground Advantage', freeOver: 99,
+    guarantee: ['7 days', 'Liquid cultures can be returned only unopened'],
+    verdict: 'The same Myco Labs syringes, but the lion’s mane was backordered.',
+    checked: '2026-12-01' },
+  { id: 'out-grow', tier: 'B', seller: 'Out-Grow', url: 'https://www.out-grow.com/',
+    blue: [1082, 'P. columbinus, no strain name, 10 mL', 'in stock', 'https://www.out-grow.com/products/blue-oyster-mushroom-pleurotus-columbinus'],
+    lion: [1082, 'No strain name, 10 mL; also a warm-weather lion’s mane', 'in stock', 'https://www.out-grow.com/products/lions-mane-hericium-erinaceus'],
+    shipCents: 986, ship: 'USPS Ground Advantage', freeOver: 150,
+    guarantee: ['None stated', 'Replaces only defective or damaged items; opened cultures can’t be returned'],
+    verdict: 'The cheapest syringes, with the weakest promise if one arrives contaminated.',
+    checked: '2026-12-01' },
+  { id: 'liquid-fungi', tier: 'C', seller: 'Liquid Fungi', url: 'https://liquidfungi.com/',
+    blue: [1500, 'var. columbinus, no strain name', 'in stock', 'https://liquidfungi.com/products/blue-oyster-mushroom-liquid-culture-syringe-spore-free-live-mycelium'],
+    lion: [1500, 'No strain name', 'in stock', 'https://liquidfungi.com/products/lions-mane-mushroom-liquid-culture-syringe'],
+    shipCents: 800, ship: 'economy flat rate', freeOver: 150,
+    guarantee: ['Claimed', 'The blue oyster listing promises contamination-free; perishables can’t be returned'],
+    verdict: 'Fair prices and shipping, but no strain names, and the blue oyster’s “selected by NASA” claim is not one you can check.',
+    checked: '2026-12-01' },
+  { id: 'booming-acres', tier: 'C', seller: 'Booming Acres', url: 'https://boomingacres.com/',
+    blue: [1200, 'No strain name, 10 mL', 'in stock', 'https://boomingacres.com/products/lions-mane-10ml-liquid-culture-syringe/'],
+    lion: [1200, 'No strain name, 10 mL', 'in stock', 'https://boomingacres.com/products/lions-mane-10ml-liquid-culture-syringe/'],
+    shipCents: null, ship: '', freeOver: 150,
+    guarantee: ['All sales final', 'Problems are handled case by case'],
+    verdict: 'The lowest price on the day, with 20% off sitewide ($9.60 a syringe), but all sales are final and it names no strains.',
+    checked: '2026-12-01' }
+];
+
 /* ---------- Price dates: the one source every page reads ---------- */
 export const PRICE_MAX_DAYS = 90;
 const isoToday = () => {
@@ -221,10 +279,12 @@ function datesText(dates) {
 }
 
 // { earliest, latest, dates, text: 'November 30 and December 1, 2026', stale: [ids older than PRICE_MAX_DAYS] }
+// Culture-seller rows count too, as 'seller:<id>', so the check flags them when they go stale.
 export function priceDates(today = isoToday()) {
-  const items = purchaseCatalog.flatMap(([, list]) => list);
-  const dates = [...new Set(items.map(priceCheckedOn))].sort();
-  return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: items.filter(item => isStale(priceCheckedOn(item), today)).map(item => item[0]) };
+  const checked = purchaseCatalog.flatMap(([, list]) => list).map(item => [item[0], priceCheckedOn(item)])
+    .concat(cultureSellers.map(seller => ['seller:' + seller.id, seller.checked]));
+  const dates = [...new Set(checked.map(([, date]) => date))].sort();
+  return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: checked.filter(([, date]) => isStale(date, today)).map(([id]) => id) };
 }
 
 // Kept for older imports: the same text priceDates() gives.
@@ -235,7 +295,7 @@ export const purchasePriceDate = priceDates().text;
 export const purchaseAdvice = {
   'tabletop-kit': ['optional', 'A kit for a gift or a quick side grow; not part of the plan.'],
   'blue-kit': ['optional', 'A ready-to-fruit block to try blue oyster while your own first bucket colonizes.'],
-  'lion-kit': ['optional', 'The easy way to try lion’s mane, which needs blocks the bucket can’t replace.'],
+  'lion-kit': ['optional', 'A ready-to-fruit block, to taste lion’s mane before your own culture fruits.'],
   'pohu-kit': ['skip', 'A block kit; PoHu grain spawn is the cheaper way to add the strain to a bucket.'],
   'pohu-grain': ['optional', 'The second strain for a summer room: spawn a bucket straight from the bag.'],
   'ff-blue-grain': ['optional', 'Ready-made spawn if a grain bag fails and you want the next bucket on schedule.'],
@@ -244,7 +304,6 @@ export const purchaseAdvice = {
   'shiitake-plugs': ['skip', 'An outdoor log project, not part of the indoor plan.'],
   'harbor-plate': ['optional', 'The same strain already on agar: a fallback if the syringe or the vault fails.'],
   'blue-lc': ['optional', `A cheaper strain with no name; the plan buys ${R.strain.short} because it can be bought again.`],
-  'lion-lc': ['skip', 'Lion’s mane needs sterilized, supplemented blocks the plan doesn’t make.'],
   'blue-plate': ['optional', 'An unnamed blue oyster already on agar, as a cheap backup start.'],
   'chestnut-plate': ['skip', 'Chestnut fruits from sterile blocks, not from the bucket.'],
   'still-air': ['optional', 'Buy instead of building the tote box.'],
@@ -262,7 +321,7 @@ export const purchaseAdvice = {
   'chopped-straw': ['skip', 'Straw needs a hot-water bath or lime; the plan uses pellets and boiling water.'],
   aspen: ['skip', 'Not part of the pellet bucket.'],
   soy: ['skip', 'Soy-hull blocks need a 15 psi canner, which the plan skips.'],
-  'masters-mix': ['skip', 'Sterile supplemented bags for other species; oysters in the bucket don’t need them.'],
+  'masters-mix': ['optional', 'A sterile supplemented bag: the standard way to fruit lion’s mane from its grain bag. Oysters in the bucket don’t need it.'],
   'wood-lovr': ['skip', 'A sterile bag for other species; not needed for the bucket.'],
   coir: ['optional', 'For the 25% coir trial after two plain buckets. You may already have coir.'],
   compost: ['skip', 'For outdoor beds and casing layers, not the bucket.'],

@@ -15,7 +15,7 @@ export const routeData = {
   'grow-methods': ['Why this route', 'Kits, buckets, bags, tubs and beds compared with the research, and why the plan uses a syringe, a culture bank and a drilled bucket.', 'Why this route', '2026-12-01'],
   'starter-lab': ['Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth, jar lids and water vials in detail, with the evidence for each.', 'Bench and methods', '2026-12-01'],
   'culture-bank': ['How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years, and every storage method growers use, compared.', 'Culture bank methods', '2026-12-01'],
-  'mushroom-tiers': ['Choose a species', 'Compare 41 mushrooms for home growing, and find a second culture that fits your bucket, your room by season and your fridge.', 'Choose a species', '2026-12-01'],
+  'mushroom-tiers': ['Choose a species', 'Compare 41 mushrooms for home growing, see where lion’s mane, your second culture, fits, and check any other against your bucket, your room by season and your fridge.', 'Choose a species', '2026-12-01'],
   'after-harvest': ['After the harvest', 'Picking, storing, drying and cooking oysters, vitamin D from light, and what to do with a spent bucket.', 'After the harvest', '2026-12-01'],
   learn: ['Learning cards', 'Short answers to the questions behind the plan, from how mushrooms grow to why a plate shows contamination broth hides.', 'Learning cards', '2026-12-01'],
   kits: ['Ready-to-fruit kits', 'Kits are not on your route, but they make a good gift or a quick side grow. Here is what to expect from one.', 'Kits', '2026-12-01'],

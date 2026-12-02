@@ -67,14 +67,14 @@ const methods = [
 
 // [species, scientific name, fruiting temperature note, ratings by method id, note]
 const fit = {
-  best: ['Best', 'fit-best'], works: ['Works', 'fit-ok'], skip: ['Skip', 'fit-skip']
+  best: ['Best', 'fit-best'], works: ['Works', 'fit-ok'], try: ['Try', 'fit-ok'], skip: ['Skip', 'fit-skip']
 };
 const speciesRows = [
   ['Blue oyster', 'Pleurotus ostreatus', { kit: 'best', sterile: 'best', pellets: 'best', straw: 'best', tub: 'works', outdoor: 'works' }, 'Fruits best at 20–25 °C and harvests down to cool rooms.'],
   ['Grey or pearl oyster', 'P. ostreatus', { kit: 'best', sterile: 'best', pellets: 'best', straw: 'best', tub: 'works', outdoor: 'works' }, 'Same species as blue; very similar handling.'],
   ['Phoenix or Italian oyster', 'P. pulmonarius', { kit: 'best', sterile: 'best', pellets: 'works', straw: 'best', tub: 'works', outdoor: 'works' }, 'Sold for warmer rooms; studies put its best fruiting at 20–25 °C.'],
   ['Pink oyster', 'P. djamor', { kit: 'best', sterile: 'works', pellets: 'works', straw: 'best', tub: 'works', outdoor: 'skip' }, 'Needs warmth (24–30 °C fruiting). Short shelf life; never refrigerate the culture.'],
-  ['Lion’s mane', 'Hericium erinaceus', { kit: 'best', sterile: 'best', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'works' }, 'A supplemented hardwood block is the standard; dries out easily.'],
+  ['Lion’s mane', 'Hericium erinaceus', { kit: 'best', sterile: 'best', pellets: 'try', straw: 'skip', tub: 'skip', outdoor: 'works' }, 'Your second culture. A supplemented hardwood block is the standard; plain pellets at about 20% spawn are untested in a bucket. Dries out easily.'],
   ['King oyster', 'P. eryngii', { kit: 'best', sterile: 'best', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'skip' }, 'Needs supplemented sawdust and cooler, controlled fruiting.'],
   ['Pioppino', 'Cyclocybe aegerita', { kit: 'best', sterile: 'best', pellets: 'skip', straw: 'skip', tub: 'best', outdoor: 'skip' }, 'Needs supplemented hardwood. Fruits from the top, so a tub suits it; the dub-tub video grows it this way.'],
   ['Shiitake', 'Lentinula edodes', { kit: 'best', sterile: 'works', pellets: 'skip', straw: 'skip', tub: 'skip', outdoor: 'best' }, 'Long maturation indoors; logs outdoors are the classic route.'],

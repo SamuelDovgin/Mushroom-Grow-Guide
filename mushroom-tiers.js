@@ -38,7 +38,7 @@ const mushrooms = {
       'Choose it for a warm room and a colorful project if you can cook the harvest promptly.', ['tierOysters', 'tierSheets']],
     ['Lion’s mane', 'Hericium erinaceus', 'Indoor', 'Easy with a kit · Standard supplemented hardwood blocks',
       'Delicate and slightly sweet, with a texture often compared to crab or lobster.', 'Moderate to good on a suitable block. Humidity and fresh air affect cluster shape and quality.',
-      'An excellent second kit or a first for someone who wants a distinctive texture. More sensitive to drying than most oyster kits.', ['lion', 'ncat', 'tierSurvey']],
+      'A distinctive texture and an easy kit, but it wants a supplemented block and dries out faster than oysters. It is your second culture.', ['lion', 'ncat', 'tierSurvey']],
     ['Shiitake', 'Lentinula edodes', 'Indoor · Outdoor', 'Standard · Mature fruiting block or hardwood logs',
       'Deep umami, earthy aroma, and chewy caps. Good dried as well as fresh.', 'Reliable with an established strain. Blocks need time to mature, while suitable logs can crop over several seasons.',
       'One of Cornell’s beginner picks and the most commonly grown species in its grower survey. Choose a mature block for speed or logs for repeat seasonal harvests.', ['tierBasics', 'tierOutdoor', 'tierSurvey']],
@@ -171,7 +171,7 @@ const fruiting = {
   'Pink oyster': ['From holes in a bucket or X’s in a bag, in warmth: Field & Forest fruits its blocks at 68–85 °F. Cook the harvest the day you pick it.',
     'The same pellet route, but never refrigerate the culture: bank it at room temperature.', ['ffOysterBlocks', 'oysterStorage']],
   'Lion’s mane': ['From the sides, with the same X pattern as oysters and the block standing upside down; spines hang from each cut. Field & Forest fruits it at 55–65 °F and 70–80% humidity. It dries out easily.',
-    'Field & Forest recommends sterilized sawdust or pellets and gives a 20% spawn rate for substrate that isn’t sterilized. On oak pellets with nothing added, it averaged about 271 g per bag in an Oregon farm trial’s first flush. Banks in the fridge.', ['ffLionBlocks', 'ffLionGrain', 'pelletTrial']],
+    `Field & Forest recommends sterilized sawdust or pellets and gives a 20% spawn rate for substrate that isn’t sterilized. On oak pellets with nothing added, it averaged about 271 g per bag in an Oregon farm trial’s first flush. Banks in the fridge. Your plan buys it as a ${catalog.get(R.second.catalogId)[4]} syringe: <a href="#purchase/cultures">where to buy it</a>.`, ['ffLionBlocks', 'ffLionGrain', 'pelletTrial']],
   'Shiitake': ['Out of the bag: chill the mature block for 24 hours, take it out of the bag and fruit it at 60–68 °F and 80–90% humidity. Hardwood logs outdoors are the slower, multi-season route.',
     'Needs sterilized, supplemented sawdust and a long incubation: Field & Forest’s LE3790 block strain does best at 16 weeks. Buy a ready-to-fruit block, or use logs.', ['ffShiitakeBlocks', 'ffShiitakeGrain']],
   'Wine cap / king stropharia': ['Outdoors in a wood-chip bed; the weather sets the timing.', 'Start the bed with sawdust spawn rather than a syringe.', []],
@@ -279,11 +279,11 @@ export function mushroomTierPage() {
   const pohu = catalog.get('pohu-grain');
   return `
     <section class="panel tier-overview">
-      <h2>Your first culture is chosen. Here is how to pick a second.</h2>
+      <h2>Both cultures are chosen. Here is how the rest compare.</h2>
       <div class="tier-picks">
         <p><strong>Your first culture</strong> ‘${R.strain.short}’ blue oyster in a drilled pellet bucket, banked in the fridge. <a href="#plan">Follow the plan</a> · <a href="#grow-methods/strain">Why this strain</a></p>
-        <p><strong>A second culture for summer</strong> PoHu oyster, which Field & Forest lists at 55–85 °F, keeps a bucket going when the room passes ${summerFrom} °F. <a href="#mushroom-tiers/summer">The summer note</a></p>
-        <p><strong>Next for flavor or texture</strong> Lion’s mane, shiitake or king oyster. Each needs sterilized, supplemented blocks rather than the bucket, so a ready-to-fruit block is the easy way in. <a href="#kits">Kits</a></p>
+        <p><strong>Your second culture</strong> ${R.second.name}, a ${catalog.get(R.second.catalogId)[4]} syringe: a different family and texture, banked in the fridge like the blue and fruited in the same cool room, best from a sterile supplemented bag. <a href="#purchase/cultures">Where to buy it</a> · <a href="#mushroom-tiers/lions-mane">Its profile</a></p>
+        <p><strong>For summer, or a third</strong> PoHu oyster, which Field & Forest lists at 55–85 °F, keeps a bucket going when the room passes ${summerFrom} °F. Shiitake and king oyster need sterilized blocks, so a ready-to-fruit block is the easy way to try them. <a href="#mushroom-tiers/summer">The summer note</a> · <a href="#kits">Kits</a></p>
       </div>
       <p>Outdoors, wine cap in a wood-chip bed is the easiest start and shiitake on logs the longer project. Cornell recommends oysters, shiitake and wine caps as accessible starting points; shiitake led its specialty grower survey, with oysters and lion’s mane also popular. ${link('tierBasics')} · ${link('tierSurvey')}</p>
       <details>
@@ -293,7 +293,7 @@ export function mushroomTierPage() {
       </details>
     </section>
     <section class="panel tier-glance" id="mushroom-tiers/fruiting">
-      <h2>Find a second culture</h2>
+      <h2>Check any culture against your setup</h2>
       <p class="muted">The indoor species you could start from a bought culture, checked against your setup: does it fruit from the drilled bucket, does its listed range fit your room in winter (about ${winter[0]}–${winter[1]} °F) or summer (above ${summerFrom} °F), and can it join the vault in the fridge. The filters also narrow the full profiles further down.</p>
       <form class="tier-filters" data-tier-filters role="search" aria-label="Filter mushrooms">
         <div class="fields chooser-fields">

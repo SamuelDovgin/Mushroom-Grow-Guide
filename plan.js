@@ -4,6 +4,7 @@
 import { R, rules, schedule } from './route.js';
 import { icons, plateToVault, ladder, year, heat, bucket, gantt } from './plan-art.js';
 import { orderList, orderTotal, money, price, catalog } from './cart.js';
+import { cultureSellers } from './purchase-catalog.js';
 import { sourcesLine } from './ui.js';
 import { link } from './tools.js';
 import { testedCounts, templateById } from './trials.js';
@@ -18,6 +19,13 @@ for (const task of schedule) day[task.id] = task.after ? day[task.after] + task.
 
 const pelletBagLb = 40; // the catalog's hardwood item is a 40 lb bag
 const pelletCost = () => money(price('hardwood') * R.bucket.pelletsLb / pelletBagLb);
+
+// The second culture is its own order; its seller and guarantee come from the shopping list's seller table.
+function secondCultureOrder() {
+  const seller = catalog.get(R.second.catalogId)[4];
+  const days = cultureSellers.find(row => row.seller === seller)?.guarantee[0];
+  return `Your second culture, ${R.second.name.toLowerCase()}, is a separate order: a ${money(price(R.second.catalogId))} syringe from ${seller}, plus its own grain bag (${money(price('sterile-grain'))}).${days ? ` Its guarantee lasts ${days} from delivery, so put a drop on a plate the day it arrives.` : ''} <a href="#purchase/cultures">Where to buy the cultures</a>`;
+}
 
 const labels = {
   supported: ['Supported', 'Studies test this step’s method and key numbers directly.'],
@@ -55,10 +63,11 @@ const steps = [
       `Order everything on the list in one go: ${money(orderTotal(['now']).cents)} for ${orderTotal(['now']).count} products before shipping and tax. Agar powder and empty dishes (${money(orderTotal(['later']).cents)}) wait until you pour your own plates.`,
       `On syringe day the ${R.strain.syringeMl} mL syringe is split: a drop on each of ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, and about ${R.syringeDay.keepMl} mL kept cold until the vault is proven.`,
       `A syringe is rated for about ${R.strain.syringeFridgeMonths} months in the fridge. If the vault proof fails after that, re-bank from a clean syringe plate kept in the fridge, or buy a new syringe (${money(price(R.strain.catalogId))}).`,
+      secondCultureOrder(),
       `After the first round, each bucket costs a grain bag (${money(price('sterile-grain'))}) plus about ${pelletCost()} of pellets.`],
     extra: () => `<details class="plan-order"><summary>The whole first order, ${money(orderTotal(['now']).cents)}</summary>${orderList({ id: 'plan-order-list' })}</details>`,
     done: 'Everything on the list is in the house, and the syringe is in the fridge.', ifNot: ['#purchase', 'Shopping list'],
-    ev: ['product', 'Prices come from the shopping list, each with the date it was checked.', 'Prices and stock change; check them again at checkout.', ['harborBlue']] },
+    ev: ['product', 'Prices come from the shopping list, each with the date it was checked.', 'Prices and stock change; check them again at checkout.', ['harborBlue', 'nsReplacement', 'mycoLabsFaq']] },
   { id: 'bench', icon: 'box', when: `Days 1–${day.controls}`, title: 'Set up the bench',
     what: 'A still-air box is a clear tote with two arm holes: still air means fewer floating spores land on your plates. The Instant Pot is the sterilizer.',
     todo: () => [

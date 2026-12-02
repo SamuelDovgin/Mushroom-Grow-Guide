@@ -1,16 +1,20 @@
 import { escape } from './journal.js';
-import { purchaseCatalog, purchaseMethods, purchaseAdvice, priceDates, priceCheckedOn, isStale, shortDate, PRICE_MAX_DAYS } from './purchase-catalog.js';
+import { purchaseCatalog, purchaseMethods, purchaseAdvice, priceDates, priceCheckedOn, isStale, shortDate, longDate, PRICE_MAX_DAYS, cultureSellers } from './purchase-catalog.js';
 import { orderRows, orderTotal, catalog, money } from './cart.js';
+import { link } from './tools.js';
 import { R } from './route.js';
 
-// The shopping list opens on the route's first order. Everything else the guide has priced is one
-// switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
+// The shopping list opens on the route's first order and the second culture. Everything else the guide
+// has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
 
 const products = purchaseCatalog.flatMap(([, items]) => items);
 const normalize = text => text.toLowerCase().replace(/[’']/g, '');
 // id → { tier: 'now' | 'later', qty } for every catalog item on the route.
 const route = new Map(orderRows(['now', 'later']).filter(row => row.item).map(row => [row.id, row]));
 const routeNow = [...route.values()].filter(row => row.tier === 'now');
+// What the list shows before any filter: the route's items and the second culture.
+const second = R.second.catalogId;
+const defaultView = new Set([...route.keys(), second]);
 const advice = { optional: ['fit-ok', 'Optional'], skip: ['fit-skip', 'Skip for now'] };
 
 // What one more bucket costs after the first: a grain bag and one bucket's worth of pellets.
@@ -23,6 +27,7 @@ function label(id) {
   const onRoute = route.get(id);
   if (onRoute?.tier === 'now') return `<span class="fit fit-best">On your route</span><span class="purchase-why">${onRoute.qty > 1 ? `The plan uses ${onRoute.qty}.` : 'In the first order.'}</span>`;
   if (onRoute) return '<span class="fit fit-ok">On your route, later</span><span class="purchase-why">Only if you pour your own plates.</span>';
+  if (id === second) return `<span class="fit fit-best">Your second culture</span><span class="purchase-why">A separate order from the first. <a href="#purchase/cultures">Why this seller</a></span>`;
   const [kind, why] = purchaseAdvice[id] ?? ['optional', ''];
   return `<span class="fit ${advice[kind][0]}">${advice[kind][1]}</span><span class="purchase-why">${escape(why)}</span>`;
 }
@@ -32,7 +37,7 @@ function renderProduct(item, quantities) {
   const quantity = quantities[id] || 0;
   const checked = priceCheckedOn(item);
   const amazonURL = 'https://www.amazon.com/s?k=' + encodeURIComponent(amazon || name);
-  return `<article class="panel purchase-item" data-product="${id}" data-uses="${uses}" data-route="${route.get(id)?.tier ?? ''}">
+  return `<article class="panel purchase-item" data-product="${id}" data-uses="${uses}" data-route="${route.get(id)?.tier ?? (id === second ? 'second' : '')}">
     <div class="purchase-item-head">
       <h3>${escape(name)}</h3>
       <div class="purchase-price"><strong>${money(cents)}</strong><span>${escape(pack)}</span></div>
@@ -48,11 +53,63 @@ function renderProduct(item, quantities) {
   </article>`;
 }
 
+// The two cultures and every seller checked for them, ranked for a culture you mean to keep for years.
+const tierLabel = { S: ['fit-best', 'Buy here'], A: ['fit-ok', 'Good alternative'], B: ['fit-ok', 'Fine, with a catch'], C: ['fit-skip', 'Skip for this plan'] };
+const sellerById = new Map(cultureSellers.map(seller => [seller.id, seller]));
+
+// Each cell's content sits in one <div>, so the phone layout keeps it beside its label.
+function syringeCell([cents, strain, stock, url]) {
+  const flag = stock === 'in stock' ? '' : ` <span class="fit fit-skip">${escape(stock[0].toUpperCase() + stock.slice(1))}</span>`;
+  return `<div><a href="${escape(url)}">${money(cents)}</a>${flag}<small class="chooser-why">${escape(strain)}</small></div>`;
+}
+
+function deliveredCell({ blue, lion, shipCents, ship, freeOver }) {
+  const syringes = blue[0] + lion[0];
+  const waiting = [blue, lion].some(([, , stock]) => stock !== 'in stock') ? ' · once both are in stock' : '';
+  if (shipCents === null) return `<div>${money(syringes)} + shipping<small class="chooser-why">Shipping at checkout · free over $${freeOver}${waiting}</small></div>`;
+  return `<div><strong>${money(syringes + shipCents)}</strong><small class="chooser-why">${money(shipCents)} ${escape(ship)} · free over $${freeOver}${waiting}</small></div>`;
+}
+
+function sellerRow(seller, index) {
+  const [kind, words] = tierLabel[seller.tier];
+  const stale = isStale(seller.checked) ? ` <span class="status-pill late">Checked ${shortDate(seller.checked)}: recheck before buying</span>` : '';
+  return `<tr${seller.tier === 'S' ? ' class="is-pick"' : ''}>
+    <th scope="row">${index + 1}. <a href="${escape(seller.url)}">${escape(seller.seller)}</a> <span class="fit ${kind}">${seller.tier} · ${words}</span></th>
+    <td data-label="Blue oyster">${syringeCell(seller.blue)}</td>
+    <td data-label="Lion’s mane">${syringeCell(seller.lion)}</td>
+    <td data-label="Both, delivered">${deliveredCell(seller)}</td>
+    <td data-label="If one arrives bad"><div>${escape(seller.guarantee[0])}<small class="chooser-why">${escape(seller.guarantee[1])}</small></div></td>
+    <td data-label="Verdict"><div>${escape(seller.verdict)}${stale}</div></td>
+  </tr>`;
+}
+
+function culturesSection() {
+  const blue = catalog.get(R.strain.catalogId), lion = catalog.get(second), grain = catalog.get('sterile-grain');
+  const parent = sellerById.get('north-spore'), lionSeller = sellerById.get('myco-labs');
+  const checked = cultureSellers.map(seller => seller.checked).sort().at(-1);
+  return `<section class="panel" id="purchase-cultures">
+      <h2>Where to buy the two cultures</h2>
+      <p>${R.strain.name} from ${escape(blue[4])}, and ${R.second.name.toLowerCase()} from ${escape(lion[4])}. ${cultureSellers.length} sellers carry both as syringes. They are ranked here for a culture you mean to bank and keep for years, where a strain name and time to check the culture matter more than a few dollars.</p>
+      <div class="tier-picks">
+        <p><strong>Blue oyster: ${escape(blue[4])}, ${money(blue[3])}</strong>Already in your first order. ‘${R.strain.short}’ is the strain the plan’s numbers come from, you can buy it again by name if the vault ever fails, and ${escape(blue[4])} replaces a bad culture within ${parent.guarantee[0]}, long enough to read your syringe-day plates.</p>
+        <p><strong>${R.second.name}: ${escape(lion[4])}, ${money(lion[3])}</strong>In stock and cheap to ship (${money(lionSeller.shipCents)} for two syringes), and liquid cultures were advertised as buy 2, get 1 free. The isolate has no strain name and the guarantee lasts ${lionSeller.guarantee[0]} from delivery, so put a drop on a plate the day it arrives.</p>
+        <p><strong>What lion’s mane adds</strong>Its own sterile grain bag (${money(grain[3])}), filled from the syringe like the blue’s, and room in the fridge vault. Field & Forest suggests 5–10% spawn for sterilized substrate and 20% for substrate that isn’t sterilized; a farm trial got about 271 g a bag, first flush only, on plain oak pellets. A drilled bucket is untested. ${link('ffLionGrain')} · ${link('pelletTrial')}</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Culture sellers ranked">
+        <table class="oyster-table oyster-table-wide stack-table chooser-table"><caption>Blue oyster and lion’s mane syringes, ranked for this plan</caption>
+          <thead><tr><th scope="col">Seller</th><th scope="col">Blue oyster</th><th scope="col">Lion’s mane</th><th scope="col">Both, delivered</th><th scope="col">If one arrives bad</th><th scope="col">Verdict</th></tr></thead>
+          <tbody>${cultureSellers.map(sellerRow).join('')}</tbody>
+        </table>
+      </div>
+      <p class="help">Prices, stock and shipping checked ${longDate(checked)}. Shipping is the cheapest service each seller quoted for two 10 mL syringes to a sample Kansas City address, so yours will differ by a few dollars, and sales and stock change daily. Tiers: S, buy here; A, a good alternative; B, fine with a catch; C, skip for this plan.</p>
+    </section>`;
+}
+
 export function purchasePage(quantities) {
   const now = orderTotal(['now']), later = orderTotal(['later']);
   const dates = priceDates();
   const counts = { optional: 0, skip: 0 };
-  for (const [id] of products) if (!route.has(id)) counts[purchaseAdvice[id]?.[0] ?? 'optional'] += 1;
+  for (const [id] of products) if (!defaultView.has(id)) counts[purchaseAdvice[id]?.[0] ?? 'optional'] += 1;
   return `
     <section class="panel purchase-guide" id="purchase-route">
       <h2>Your route’s first order</h2>
@@ -62,16 +119,17 @@ export function purchasePage(quantities) {
         <div><dt>Later, only if you pour your own plates</dt><dd>${money(later.cents)}</dd><dd class="purchase-sum-note">${later.count} products</dd></div>
         <div><dt>Each bucket after the first</dt><dd>${money(nextBucketCents())}</dd><dd class="purchase-sum-note">A grain bag and ${R.bucket.pelletsLb} lb of pellets</dd></div>
       </dl>
-      <p class="chips"><a class="chip" href="#plan/order">The order in the plan</a><a class="chip" href="#starter-lab/buy">Why each bench item</a><a class="chip" href="#mushroom-tiers">A second species</a><a class="chip" href="#kits">Ready-to-fruit kits</a></p>
-      <p class="help">The list below opens on the ${route.size} items your route uses. The switch shows all ${products.length}: ${counts.optional} optional and ${counts.skip} the plan skips for now, each with a reason. Prices are in USD, checked ${dates.text}; ${dates.stale.length ? `${dates.stale.length} are more than ${PRICE_MAX_DAYS} days old and flagged` : `none is more than ${PRICE_MAX_DAYS} days old`}. Totals use the linked pack sizes and exclude shipping and tax. Amazon links open searches for comparing current offers.</p>
+      <p class="chips"><a class="chip" href="#plan/order">The order in the plan</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#starter-lab/buy">Why each bench item</a><a class="chip" href="#mushroom-tiers">A second species</a><a class="chip" href="#kits">Ready-to-fruit kits</a></p>
+      <p class="help">The list below opens on the ${route.size} items your route uses and your second culture. The switch shows all ${products.length}: ${counts.optional} optional and ${counts.skip} the plan skips for now, each with a reason. Prices are in USD, checked ${dates.text}; ${dates.stale.length ? `${dates.stale.length} are more than ${PRICE_MAX_DAYS} days old and flagged` : `none is more than ${PRICE_MAX_DAYS} days old`}. Totals use the linked pack sizes and exclude shipping and tax. Amazon links open searches for comparing current offers.</p>
     </section>
+    ${culturesSection()}
     <form data-purchase-filters class="purchase-filters" role="search" aria-label="Filter cultivation supplies" id="purchase-filters">
       <div class="fields">
         <label>Search supplies <input name="search" type="search" placeholder="Try agar, bucket, or vials"></label>
         <label>Growing method <select name="method"><option value="">All methods</option>${purchaseMethods.map(([key, text]) => `<option value="${key}">${text}</option>`).join('')}</select></label>
         <label>Production stage <select name="stage"><option value="">All stages</option>${purchaseCatalog.map(([title], index) => `<option value="${index}">${title}</option>`).join('')}</select></label>
       </div>
-      <label class="inline purchase-view"><input type="checkbox" name="everything"> Show all ${products.length} priced items, not only the ${route.size} on your route</label>
+      <label class="inline purchase-view"><input type="checkbox" name="everything"> Show all ${products.length} priced items, not only the ${defaultView.size} for your route</label>
     </form>
     <div class="purchase-list-bar">
       <p class="purchase-total" data-purchase-total role="status"></p>
@@ -142,7 +200,7 @@ export function refreshPurchasePage(view, quantities, { filter = true } = {}) {
     section.hidden = count === 0;
     shown += count;
   }
-  const of = selectedOnly ? `${selected} on your list` : showAll ? `${products.length} products` : `${route.size} route items`;
+  const of = selectedOnly ? `${selected} on your list` : showAll ? `${products.length} products` : `${defaultView.size} route items`;
   view.querySelector('[data-purchase-count]').textContent = `Showing ${shown} of ${of}`;
   const empty = view.querySelector('[data-purchase-empty]');
   empty.hidden = shown > 0;

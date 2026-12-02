@@ -52,7 +52,7 @@ export function kitsPage() {
     <ul class="kits-reasons">
       <li><strong>A gift.</strong> Someone who wants to watch mushrooms grow, with no bench, no culture and no waiting for grain.</li>
       <li><strong>A quick side grow.</strong> Something to fruit on the counter in the weeks your first grain bag and bucket are colonizing.</li>
-      <li><strong>A taste of a second species.</strong> Fruit a lion’s mane or pink oyster block before you give a culture a place in your fridge. <a href="#mushroom-tiers">Choose a species</a></li>
+      <li><strong>A taste of another species.</strong> A lion’s mane block lets you taste your second culture before your own syringe fruits; a pink oyster block suits a warm room. <a href="#mushroom-tiers">Choose a species</a></li>
     </ul>
   </section>
 

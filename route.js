@@ -10,6 +10,9 @@ export const R = {
     name: '‘Harbor Blue’ blue oyster', short: 'Harbor Blue', code: 'NSPO1', seller: 'North Spore',
     catalogId: 'harbor-lc', syringeMl: 10, syringeFridgeMonths: 2, bankCode: 'BO1'
   },
+  // The second culture, chosen 2026-12-01: a syringe bought beside the first order. It is not on the run sheet yet.
+  // Where to buy it, and why that seller, is on #purchase/cultures (data in purchase-catalog.js cultureSellers).
+  second: { name: 'Lion’s mane', latin: 'Hericium erinaceus', catalogId: 'lion-lc' },
   // Instant Pot Pro, 6 quart. The Pro's High setting is 10.2–11.6 psi, not 15 psi.
   pot: {
     waterMl: 500, minutes: 150, setting: 'Pressure Cook on High', keepWarm: 'off',
@@ -166,6 +169,7 @@ export const guarded = [
 
 // The decisions behind the values. Newest first. [date, decision, why, pages]
 export const decisions = [
+  ['2026-12-01', `Add ${R.second.name.toLowerCase()} as a second culture, bought as a Myco Labs syringe beside the first order. Blue oyster stays ‘${R.strain.short}’ from ${R.strain.seller}.`, 'Lion’s mane is a different family with a different texture, banks in the fridge, and fruits in the same cool room. Myco Labs had it in stock at $12.50 with about $6 shipping, while North Spore’s named lion’s mane strain was out of stock. Harbor Blue stays the parent: it is a named strain you can buy again, and North Spore replaces a bad culture within 30 days, long enough to read the first plates.', ['purchase', 'mushroom-tiers']],
   ['2026-12-01', 'Every new Jar A starts from a vault vial: vial, then a plate, then Jar A.', 'Keeps every working culture the same distance from the syringe. Slants are a second kind of backup, refreshed yearly, not the restart route.', ['plan', 'bank-log', 'culture-bank']],
   ['2026-12-01', `Bank ${R.bank.vials} water vials and ${R.bank.slants} slants, ${R.bank.reserve} vials held back for re-banking.`, `About ${R.bank.vialsPerYear} vials a year (four restarts and a spot check) lasts past the ${R.bank.renewYears}-year re-bank, and the cryovial pack holds 100.`, ['plan', 'bank-log', 'starter-lab']],
   ['2026-12-01', 'The 150-minute Instant Pot cycle is the routine, with a control plate, jar and vial in every run.', 'It killed spore indicators in two other Instant Pot models. No study has tested the Pro, so each run checks itself.', ['plan', 'starter-lab', 'cards']],

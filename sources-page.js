@@ -38,7 +38,7 @@ const archive = {
 // Route stages, in the order the plan runs. A key not listed falls into Fix (if the Fix page added it) or Background.
 const stages = [
   ['order', 'Choosing and ordering', 'The strain, the sellers, and why a named culture beats spores. Kit listings sit here too.',
-    'harborBlue harborPlate mgkBlueLc mgkBluePlate ffBlueGrain ffPohuGrain strainYield1997 strainYield2011 preFruitTemp basementStrains sporesVsSpawn roots field north west lion pellet'],
+    'harborBlue harborPlate mgkBlueLc mgkBluePlate nsReplacement mycoLabsLion mycoLabsFaq ffTerms ffBlueGrain ffPohuGrain strainYield1997 strainYield2011 preFruitTemp basementStrains sporesVsSpawn roots field north west lion pellet'],
   ['bench', 'The bench', 'The still-air box, alcohol, sharps, the Instant Pot, jar lids and agar.',
     'sabBuild sabUse cdcAlcohol cdcSteam sharps ipmanual proofficial ipstudy ipagar nchfpVent nchfpMulticooker ipreddit1 ipreddit2 ipreddit3 ipSiliconeReport ipSiliconeLiner ipSiliconeReddit prestoRack prestoRackSize instantRoastingRack agarreddit noPourReddit jarSupplies'],
   ['bank', 'The vault', 'Keeping a culture for years: water vials, slants, freezing, and the bank system itself.',

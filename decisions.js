@@ -79,8 +79,8 @@ export function strainSection(number) {
         <li>Three oyster strains differed by a few degrees in the temperature they needed before fruiting, worth 10–15% of yield.</li>
         <li>The sellers’ ranges above are their own figures, not trials. A named strain with a stated range is still the cheapest way to cut the gamble.</li></ul></div>
     </div>
-    <div class="callout"><p><strong>Buying two?</strong> Make the second a different strain: Field & Forest’s PoHu grain spawn (${price('pohu-grain')} for 4 lb) lists fruiting at 55–85 °F, so it keeps producing when summer pushes your room past 70 °F. Spawn a bucket from the bag right away and plate two or three kernels in the still-air box to bank it. Grow both side by side and keep the one your room favors.</p></div>
-    <p class="chips"><a class="chip" href="#culture-bank/build">Bank it in week one</a><a class="chip" href="#purchase">Shopping list</a></p>
+    <div class="callout"><p><strong>Your second culture is ${R.second.name.toLowerCase()},</strong> a ${price(R.second.catalogId)} ${catalog.get(R.second.catalogId)[4]} syringe, and the shopping list ranks every seller of both cultures with shipping and guarantees. For a second oyster, the one to add is Field & Forest’s PoHu grain spawn (${price('pohu-grain')} for 4 lb): it lists fruiting at 55–85 °F, so it keeps producing when summer pushes your room past 70 °F. Spawn a bucket from the bag and plate two or three kernels in the still-air box to bank it.</p></div>
+    <p class="chips"><a class="chip" href="#culture-bank/build">Bank it in week one</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#purchase">Shopping list</a></p>
     ${sourcesLine('harborBlue', 'harborPlate', 'mgkBlueLc', 'mgkBluePlate', 'ffBlueGrain', 'ffPohuGrain', 'oysterStorage', 'strainYield1997', 'preFruitTemp')}
   </section>`;
 }
