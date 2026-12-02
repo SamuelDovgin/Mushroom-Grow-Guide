@@ -3,7 +3,7 @@
 import { localDate, displayDate, grams, withDefaults } from './journal.js';
 import { harvestTotals, daysBetween } from './calc.js';
 import { routeData, siteMap, navLabel } from './site.js';
-import { nextBankCheck } from './bank-log.js';
+import { nextBankCheck, checkDue } from './bank-log.js';
 
 export const backupFileName = (day = localDate()) => `mushroom-lab-backup-${day}.json`;
 
@@ -53,7 +53,7 @@ export function recordsPage(state) {
       <div><dt>Buckets running</dt><dd>${running}</dd></div>
       <div><dt>Last harvest</dt><dd>${last ? `${grams(last.weight)}, ${displayDate(last.date)}` : '—'}</dd></div>
       <div><dt>Harvest per bucket</dt><dd>${perBucket}</dd></div>
-      <div><dt>Next vault check</dt><dd>${check ? displayDate(check) : '—'}</dd></div>` : ''}
+      <div><dt>Next vault check</dt><dd>${checkDue(check)}</dd></div>` : ''}
     </dl>
     <ul class="hub-grid">${routes.map(route => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${routeData[route][1]}</span></a></li>`).join('')}</ul>
     <section class="lab-section" id="records-backup" aria-labelledby="backup-title">

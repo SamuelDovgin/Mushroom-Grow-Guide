@@ -1253,12 +1253,14 @@ Merged into style.css at the end of the rebuild. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---------- Culture bank: start from what you have ---------- */
-.store-paths{display:grid;gap:1rem}
-.path-toggle,.rank-toggle{border:0;margin:0;padding:0;display:grid;gap:.6rem}
+.store-paths{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+/* A fieldset refuses to be narrower than its contents unless min-width is reset; without it the row of sort
+   buttons pushed the whole page wider than a phone screen. */
+.path-toggle,.rank-toggle{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.6rem}
 .path-toggle{grid-template-columns:repeat(3,minmax(0,1fr))}
 .path-toggle legend{font-weight:700;color:var(--forest);margin-bottom:.5rem;padding:0}
 .path-option{position:relative;display:flex;flex-direction:column;gap:.25rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--sage-2);cursor:pointer}
-.path-option input,.rank-option input{position:absolute;opacity:0;pointer-events:none}
+.path-option input,.rank-option input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .path-option strong{color:var(--forest);font-size:.95rem;line-height:1.3}
 .path-option>span{font-size:.84rem;color:var(--muted);line-height:1.4}
 .path-option em{margin-top:auto;padding-top:.3rem;font-style:normal;font-size:.78rem;font-weight:700;color:var(--forest)}
@@ -1279,7 +1281,7 @@ Merged into style.css at the end of the rebuild. */
 .path-shared{margin:0}
 .rank-block{margin-top:.6rem}
 .rank-block h3{margin:0}
-.rank-toggle{grid-auto-flow:column;grid-auto-columns:max-content;gap:.4rem;overflow-x:auto;padding:.2rem 0 .4rem}
+.rank-toggle{display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem 0 .4rem}
 .rank-option{position:relative;padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.86rem;font-weight:650;color:var(--forest);cursor:pointer;white-space:nowrap}
 .rank-option.is-on{background:var(--forest);border-color:var(--forest);color:#fff}
 .rank-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.6rem;counter-reset:rank}
@@ -1301,6 +1303,7 @@ Merged into style.css at the end of the rebuild. */
 .path-glossary dt{font-weight:700;color:var(--forest)}
 .path-glossary dd{margin:.15rem 0 0;font-size:.88rem}
 @media (max-width:900px){.path-toggle{grid-template-columns:repeat(2,minmax(0,1fr))}.path-glossary dl{grid-template-columns:minmax(0,1fr)}.rank-meters{grid-template-columns:repeat(2,max-content)}}
+@media (max-width:360px){.rank-meters{grid-template-columns:max-content}}
 @media (max-width:640px){.path-toggle{grid-template-columns:minmax(0,1fr)}.path-chain{grid-auto-flow:row;grid-auto-columns:auto;gap:1.3rem}.path-chain li{grid-template-columns:44px minmax(0,1fr);justify-items:start;column-gap:.75rem;text-align:left}.path-chain li .sg-icon{grid-row:span 4;width:44px;height:44px}.path-chain li+li::before{content:"↓";left:.9rem;top:-1.2rem}}
 
 /* ---------- Culture bank: how fast cultures wear out ---------- */

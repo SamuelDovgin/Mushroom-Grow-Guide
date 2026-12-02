@@ -59,13 +59,9 @@ export function kitsPage() {
 
   <section class="lab-section">
     ${sectionHeading('kits-expect', '02 / WHAT TO EXPECT', 'From the box to the first harvest', 'Follow the seller’s own sheet; kits differ in how they open and how much misting they want.')}
-    <ol class="steps">
-      <li><span class="when">Before it arrives</span><h3>Pick the spot</h3><p>A washable tray in indirect light, at room temperature, away from heating vents and direct sun, somewhere you pass every day.</p></li>
-      <li><span class="when">Day one</span><h3>Read the directions, then open it</h3><p>Some kits want a soak, others a cut in the bag and misting. Write down the date you opened it.</p></li>
-      <li><span class="when">Every day</span><h3>Mist and watch</h3><p>Mist as the kit says so the opening never dries out, and look for pins: the tiny first mushrooms.</p></li>
-      <li><span class="when">About 1–3 weeks after opening</span><h3>First harvest</h3><p>Sellers’ own estimates: Field &amp; Forest lists 10–21 days after the block leaves cold storage, North Spore as little as seven days, Back to the Roots about ten. Pick when the cap edges start to flatten, and weigh each flush in <a href="#grows">My grows</a>.</p></li>
-      <li><span class="when">After the first flush</span><h3>Rest it and try again</h3><p>Rest or rehydrate the block the way the seller describes. Yields change from flush to flush, and a block that looks contaminated is done.</p></li>
-    </ol>
+    <p>Every kit runs the same way. Some want a soak and others a cut in the bag; after that you mist so the opening never dries out, pick when the cap edges start to flatten, and rest or rehydrate the block the way the seller describes for a second flush. A block that looks contaminated is done.</p>
+    <p><strong>The first harvest comes about 1–3 weeks after opening.</strong> Sellers’ own estimates: Field &amp; Forest lists 10–21 days after the block leaves cold storage, North Spore as little as seven days, Back to the Roots about ten.</p>
+    <p class="chips"><a class="chip" href="#plan/kit">Your kit, step by step</a><a class="chip" href="#start/weeks">The days, from the box to clone day</a><a class="chip" href="#after-harvest/pick">When to pick</a></p>
     <p class="callout warn"><strong>${spores[1]}.</strong> ${spores[2]}</p>
     ${sourcesLine('field', 'north', 'roots', 'second', 'florida', 'sporeAllergy')}
   </section>
@@ -83,14 +79,13 @@ export function kitsPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('kits-checklist', '04 / FIRST KIT CHECKLIST', 'Before you order', 'Five checks that save a wasted block.')}
+    ${sectionHeading('kits-checklist', '04 / FIRST KIT CHECKLIST', 'Before you order', 'Three checks that save a wasted block.')}
     <ol class="kits-checklist">
       <li>Choose a ready-to-fruit block whose listed fruiting range suits your room, and look for the words “ready to fruit” or “fully colonized”.</li>
-      <li>See whether it includes a mister, or have a clean spray bottle ready.</li>
-      <li>Set aside a washable tray and a kitchen scale, so every flush gets weighed.</li>
-      <li>Read the seller’s directions before you open it, and note the date you do.</li>
+      <li>See whether it includes a mister.</li>
       <li>Buy one block first; divide the full checkout total by the blocks you expect to fruit before you buy a multi-pack.</li>
     </ol>
+    <p class="help">Getting ready for the day it arrives is on the <a href="#start/checklist">first-kit checklist</a>.</p>
     <p class="chips"><a class="chip" href="#plan">The plan</a><a class="chip" href="#mushroom-tiers">Choose a species</a><a class="chip" href="#purchase">Shopping list</a></p>
     ${sourcesLine('florida', 'utah', 'field')}
   </section>`;

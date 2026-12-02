@@ -55,8 +55,8 @@ export function setupPage(state) {
 
   <section class="block" id="setup-target">
     ${sectionHeading('setup-routine', '02 / WHERE IT’S GOING', 'The routine you are building', `Once the first bucket fruits, the route settles into these loops: a new bucket about every ${R.timing.nextBucketWeeks} weeks, fed by a working culture that is renewed from the vault.`)}
-    <ul class="hub-grid">${Object.entries(loopText).map(([id, [title, text, href]]) => `<li><a class="hub-card" href="${href}"><strong>${title}</strong><span>${text}${due?.[id]?.next ? ` Next: ${displayDate(due[id].next)}.` : ''}</span></a></li>`).join('')}</ul>
-    ${due ? '' : '<p class="help">Enter the day the kit arrives on the <a href="#today">Today</a> page to see when each one is next due.</p>'}
+    <ul class="hub-grid">${Object.entries(loopText).map(([id, [title, , href, often]]) => `<li><a class="hub-card" href="${href}"><strong>${title}</strong><span>${often}.${due?.[id]?.next ? ` Next: ${displayDate(due[id].next)}.` : ''}</span></a></li>`).join('')}</ul>
+    <p class="help">Each one opens the page that explains it. ${due ? 'Your <a href="#today">run sheet</a> has the “Done today” buttons.' : 'Enter the day the kit arrives on the <a href="#today">Today</a> page to see when each one is next due.'}</p>
     <p class="chips"><a class="chip" href="#today">Today</a><a class="chip" href="#bank-log">Bank log</a><a class="chip" href="#grows">My grows</a><a class="chip" href="#calculators/stagger">Space out buckets</a></p>
   </section>`;
 }

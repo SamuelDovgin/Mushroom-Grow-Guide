@@ -27,13 +27,14 @@ export const taskText = {
   grain2: ['Grain bag 2, from Jar B', `Wipe the port and inject ${R.syringeDay.grainMl} mL of Jar B.`, 'White spots spreading within a week.', ['#fix/grain', 'A bag that stalls or turns green']],
   pack2: ['Pack bucket 2', 'Same as bucket 1, with grain bag 2.', 'Bucket 2 packed as bucket 1 winds down.', ['#fix/grain', 'Grain problems']]
 };
+// The jobs that repeat: [title, what to do, where the plan explains it, how often].
 export const loopText = {
-  grain: ['Next grain bag', `About every ${R.timing.nextBucketWeeks} weeks: inject a fresh bag from Jar B, so a new bucket is ready as the last one winds down.`, '#plan/next'],
-  jarb: ['Refresh Jar B', `Every ${R.working.jarBMonths} months: a few mL of Jar A into fresh broth.`, '#plan/working'],
-  restart: ['Restart Jar A from the vault', `Every ${R.working.jarAMonths} months: one vault vial, then a plate, then a new Jar A. Tap “Use one” in the bank log.`, '#plan/restart'],
-  slants: ['Yearly check and fresh slants', `Open one extra vial to check it, and make ${R.bank.slants} fresh backup slants.`, '#plan/year'],
-  rebank: ['Re-bank', `Every ${R.bank.renewYears} years: revive a vial, clean it up on a plate, and cut a new vault.`, '#plan/year'],
-  backup: ['Save a backup file', 'Records, then “Save a backup file”. It keeps the bank log and harvests safe beyond this browser.', '#records/backup']
+  grain: ['Next grain bag', `About every ${R.timing.nextBucketWeeks} weeks: inject a fresh bag from Jar B, so a new bucket is ready as the last one winds down.`, '#plan/next', `About every ${R.timing.nextBucketWeeks} weeks`],
+  jarb: ['Refresh Jar B', `Every ${R.working.jarBMonths} months: a few mL of Jar A into fresh broth.`, '#plan/working', `Every ${R.working.jarBMonths} months`],
+  restart: ['Restart Jar A from the vault', `Every ${R.working.jarAMonths} months: one vault vial, then a plate, then a new Jar A. Tap “Use one” in the bank log.`, '#plan/restart', `Every ${R.working.jarAMonths} months`],
+  slants: ['Yearly check and fresh slants', `Open one extra vial to check it, and make ${R.bank.slants} fresh backup slants.`, '#plan/year', 'Once a year'],
+  rebank: ['Re-bank', `Every ${R.bank.renewYears} years: revive a vial, clean it up on a plate, and cut a new vault.`, '#plan/year', `Every ${R.bank.renewYears} years`],
+  backup: ['Save a backup file', 'Records, then “Save a backup file”. It keeps the bank log and harvests safe beyond this browser.', '#records/backup', 'About once a month']
 };
 
 const statusLabel = { late: 'Overdue', today: 'Today', soon: 'This week', later: 'Coming up', done: 'Done' };

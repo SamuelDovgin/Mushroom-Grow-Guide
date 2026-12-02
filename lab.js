@@ -1,9 +1,8 @@
 // Cultivation Lab: the bench side of the route on one page. Each session in the still-air box in order,
-// with its day, its printable card and the plan step behind it, then the repeating lab work and the
-// pages that explain each method. Restored on 2 December 2026 as the hub for the lab pages.
+// with its day, its printable card and the plan step behind it, then a pointer to the repeating lab work
+// and the pages that explain each method. Restored on 2 December 2026 as the hub for the lab pages.
 import { R, sessions, schedule } from './route.js';
 import { dayNumber } from './calc.js';
-import { loopText } from './today.js';
 import { sectionHeading } from './ui.js';
 
 // What happens in each session, in a line. Numbers come from route.js.
@@ -31,7 +30,8 @@ const methods = [
 
 export function labPage() {
   const rows = sessions.map(([id, title]) => {
-    const task = schedule.find(entry => entry.card === id);
+    // A session's own task when it has one (the pot run), else the first task that uses its card.
+    const task = schedule.find(entry => entry.id === id) ?? schedule.find(entry => entry.card === id);
     return { id, title, day: dayNumber(task.id), step: task.step };
   });
   return `<section class="panel lab-intro">
@@ -46,7 +46,7 @@ export function labPage() {
 
   <section class="block" id="lab-loops">
     ${sectionHeading('lab-repeat', '02 / AFTER THAT', 'The lab work that repeats', 'Small sessions that keep the working culture young and the vault proven.')}
-    <ul class="hub-grid">${['jarb', 'restart', 'slants', 'rebank'].map(id => `<li><a class="hub-card" href="${loopText[id][2]}"><strong>${loopText[id][0]}</strong><span>${loopText[id][1]}</span></a></li>`).join('')}</ul>
+    <p>After the first bucket, four small jobs come round again, from a fresh Jar B every ${R.working.jarBMonths} months to a re-bank every ${R.bank.renewYears} years. <a href="#today">Your run sheet</a> dates each one, and the plan has the how: <a href="#plan/line">Keep a working line</a> and <a href="#plan/long">For years</a>.</p>
   </section>
 
   <section class="block" id="lab-methods">

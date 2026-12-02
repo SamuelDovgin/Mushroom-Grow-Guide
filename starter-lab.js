@@ -1,5 +1,5 @@
 import { card, sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
-import { R, agarUse, schedule, rules } from './route.js';
+import { R, agarUse, rules } from './route.js';
 import { catalog, price, money, orderList, orderTotal, orderSpec, addItems } from './cart.js';
 
 // Bench and methods: the detail behind the bench steps in the plan. Still-air box, 70% alcohol,
@@ -15,13 +15,6 @@ const sections = [
 // The first order is shared with the plan, the home page and the shopping list.
 export const addStarterKit = quantities => addItems(orderSpec(['now']), quantities);
 export const starterKitTotal = () => orderTotal(['now']);
-
-// Day number of a run-sheet task, counting the day the order arrives as day 1.
-function dayOf(id) {
-  let day = 1;
-  for (let task = schedule.find(item => item.id === id); task && task.after !== null; task = schedule.find(item => item.id === task.after)) day += task.days;
-  return day;
-}
 
 const ruleNote = id => {
   const [, title, why] = rules.find(([key]) => key === id);
@@ -238,7 +231,6 @@ const lcAgarTable = `<div class="table-wrap" tabindex="0" role="region" aria-lab
 
 /* ---------- Page ---------- */
 export function starterLabPage() {
-  const cloneDay = dayOf('clone');
   return `<section class="panel guide-intro">
     <h2>A small lab on your kitchen table</h2>
     <p>Agar work and the vault need four things: a still box of air to work in, 70% alcohol to wipe things down, sterile disposable tools, and a way to sterilize broth, water and agar. Your 6-quart Instant Pot Pro does the last one with a long cycle, and every run carries its own control. No flow hood, no autoclave.</p>
@@ -359,7 +351,7 @@ export function starterLabPage() {
     <ol class="steps">
       <li><span class="when">Mix</span><h3>Weigh into cold water</h3><p>Stir the malt and agar into the distilled water, then pour ${R.agar.waterMl / R.agar.jars} mL into each pint jar. The agar won’t dissolve until it gets hot; it melts during the cycle.</p></li>
       <li><span class="when">Cover</span><h3>Foil or a loose band</h3><p>Foil over the mouth, or the lid snug and then backed off slightly so pressure can escape.</p></li>
-      <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Add any foil-wrapped tools and the rest of the load, then follow the Instant Pot steps above with a ${R.pot.release}.</p></li>
+      <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Add any foil-wrapped tools and the rest of the load, then follow <a href="#starter-lab/pot">the Instant Pot steps above</a>.</p></li>
       <li><span class="when">Cool</span><h3>Swirl, then wait until you can hold it</h3><p>With an oven mitt, swirl each jar gently to mix the melted agar. Move the jars into the still-air box and wait until they are comfortable to hold, but don’t let them set.</p></li>
       <li><span class="when">Pour</span><h3>Bottom of the stack up</h3><p>Stack the plates, lift the stack above the bottom plate, pour about 20 mL into it and close it; work up the stack. Open each plate only as far as the jar needs.</p></li>
       <li><span class="when">Set and check</span><h3>Lids on, then ${R.pot.controlDays} days on the counter</h3><p>Leave the plates until firm, flip them upside down and keep them closed at room temperature for ${R.pot.controlDays} days. Throw out any plate with growth; bag and store the clean ones upside down. Keep homemade plates for practice and later transfers until a few batches stay clean; clone day uses bought plates.</p></li>
@@ -384,7 +376,7 @@ export function starterLabPage() {
       <li><span class="when">Mix</span><h3>Dissolve the malt</h3><p>Stir the malt extract into warm distilled water until no clumps remain, then pour each jar’s amount. Malt dissolves easily; nothing needs to cook first.</p></li>
       <li><span class="when">Fill</span><h3>Stay under half full</h3><p>A ${R.broth.jarOz} oz jar holds about 470 mL, so keep each jar under ${R.broth.maxMl} mL. That leaves room to swirl and keeps hot broth from boiling over; the 2025 Instant Pot study kept its flasks no more than half full for exactly that reason.</p></li>
       <li><span class="when">Cap</span><h3>Lid finger-tight, foil on top</h3><p>Screw the filtered lid on finger-tight, or as its maker directs for pressure cooking; the filter lets the jar breathe, and a jar must never be sealed airtight. Cover the lid with a square of foil to keep the filter dry and the port clean.</p></li>
-      <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Stand the jars on the rack with the vials and follow the Instant Pot steps above: ${R.pot.waterMl} mL of water, ${R.pot.setting} for ${R.pot.minutes} minutes, a ${R.pot.release}. If everything doesn’t sit flat on the rack, run the rest in a second cycle.</p></li>
+      <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Stand the jars on the rack with the vials and follow <a href="#starter-lab/pot">the Instant Pot steps above</a>. If everything doesn’t sit flat on the rack, run the rest in a second cycle.</p></li>
       <li><span class="when">${R.broth.clearCheckDays} days</span><h3>Cool, then watch for clouding</h3><p>Leave the jars at room temperature for ${R.broth.clearCheckDays} days before using them. Broth that stays clear passed; cloudy or filmy broth failed and goes in the trash unopened. In the 2018 study, media that wasn’t sterile turned cloudy within one to three days at 30 °C.</p></li>
       <li><span class="when">Inoculate</span><h3>In the still-air box</h3><p>Wipe the lid and port with 70% alcohol and let them dry. The first Jar A gets one small square from the clean-up plate on banking day, dropped in with the lid lifted just long enough. Every later Jar A gets a square the same way, from a plate grown from a vault vial (<a href="#plan/restart">restart from the vault</a>). Jar B gets a few mL from Jar A once Jar A has grown. Label each jar with its <a href="#bank-log/codes">culture code</a>.</p></li>
       <li><span class="when">${R.broth.growDays} days</span><h3>Grow it out</h3><p>Keep the jars at ${R.grain.colonizeF} °F, the same as the grain, and swirl gently once a day without splashing the filter. North Spore’s kit develops visible mycelium in about ${R.broth.growDays} days.</p></li>
@@ -425,16 +417,9 @@ export function starterLabPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('starter-week', '11 / PUTTING IT TOGETHER', 'Your first lab weeks', 'From an empty table to a clone on agar, on the same clock as the plan and your run sheet.')}
-    <ol class="steps">
-      <li><span class="when">Day ${dayOf('arrive')} · the kit arrives</span><h3>Soak the kit, then build the box</h3><p>Soak the kit ${R.kit.soakHours} hours as its booklet says, set it in indirect light and mist it twice a day. Then melt the box’s arm holes, smooth them, clean the box and let it air out: about 30 minutes of work. <a href="#plan/kit">The kit in the plan</a></p></li>
-      <li><span class="when">Day ${dayOf('pot')} · about ${R.pot.runHours} hours, mostly waiting</span><h3>One Instant Pot run</h3><p>The two broth jars, the pint jar of ${R.bank.vials} vault vials and any foil-wrapped tools: ${R.pot.waterMl} mL of water in the cooker, ${R.pot.setting} for ${R.pot.minutes} minutes, a ${R.pot.release}. Agar goes in only if you pour your own plates; a second run is fine.</p></li>
-      <li><span class="when">Days ${dayOf('pot') + 1}–${dayOf('controls')}</span><h3>Wait and check</h3><p>Broth on the counter for ${R.broth.clearCheckDays} days, vials for ${R.pot.vialControlDays}. Throw out anything cloudy. The control tells you how the run went.</p></li>
-      <li><span class="when">About day ${dayOf('pins')}</span><h3>Pins on the kit</h3><p>Tiny mushrooms appear ${R.kit.pinWeek} after the soak. Keep misting. Clone day comes while they are young and firm, before the caps flatten.</p></li>
-      <li><span class="when">Day ${cloneDay}</span><h3>Clone day</h3><p>In one session in the box: tear a young, firm mushroom open and put ${R.clone.pieces} pieces of its inside on each of ${R.clone.plates} <em>bought</em> plates. Pick the rest of the cluster the next day. <a href="#cards/clone">Print the clone day card</a></p></li>
-      <li><span class="when">Then</span><h3>Clean-up and banking</h3><p>The clean-up transfer comes around day ${dayOf('cleanup')} and banking around day ${dayOf('bank')}. The plan and your run sheet carry on from here, and move if a step runs late.</p></li>
-    </ol>
+    ${sectionHeading('starter-week', '11 / PUTTING IT TOGETHER', 'Your first lab weeks', 'From an empty table to a clone on agar. This page is the how; the order and the dates are kept in one place each.')}
+    <p>The bench sessions in order, with the day each falls on and its printable card, are on <a href="#lab/sessions">Cultivation Lab</a>. <a href="#plan/bench">The plan</a> has every step with what done looks like, and <a href="#today">your run sheet</a> dates each task from the day the kit arrives and moves it if a step runs late.</p>
     ${ruleNote('suspect')}
-    <p class="chips"><a class="chip" href="#plan">The plan</a><a class="chip" href="#today">Your run sheet</a><a class="chip" href="#cards/pot">Pot run card</a><a class="chip" href="#purchase">Shopping list</a></p>
+    <p class="chips"><a class="chip" href="#cards/pot">Pot run card</a><a class="chip" href="#cards/clone">Clone day card</a><a class="chip" href="#purchase">Shopping list</a></p>
   </section>`)}`;
 }

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { backupJson, parseBackup, backupFileName, backupNotice } from '../records.js';
-import { withDefaults } from '../journal.js';
+import { withDefaults, displayDate } from '../journal.js';
+import { checkDue } from '../bank-log.js';
 import { applyPlanAction } from '../today.js';
 import { applyTrialAction, testedCounts } from '../trials.js';
 
@@ -27,6 +28,13 @@ test('bad files are refused with a reason', () => {
   assert.throws(() => parseBackup('not json'), /valid JSON/);
   assert.throws(() => parseBackup('{"app":"mushroom-lab","state":{"version":2}}'), /no journal/);
   assert.throws(() => parseBackup('{"version":1,"grows":[],"bank":"x"}'), /bank log/);
+});
+
+test('a vault check that has come round reads as due, not as the next one', () => {
+  assert.equal(checkDue('', '2026-12-02'), '—');
+  assert.equal(checkDue('2026-12-10', '2026-12-02'), displayDate('2026-12-10'));
+  assert.equal(checkDue('2026-12-02', '2026-12-02'), 'Due today');
+  assert.equal(checkDue('2026-11-01', '2026-12-02'), 'Due since ' + displayDate('2026-11-01'));
 });
 
 test('backup reminders appear only when there is something to lose', () => {

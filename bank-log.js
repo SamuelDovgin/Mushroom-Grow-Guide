@@ -137,7 +137,7 @@ export function bankTracker(state, message = '') {
     ${bank.length ? `<dl class="metrics bank-summary">
       <div><dt>Strains</dt><dd>${strains}</dd></div>
       <div><dt>Containers stored</dt><dd>${left}</dd></div>
-      <div><dt>Next viability check</dt><dd>${upcoming ? displayDate(upcoming) : '—'}</dd></div>
+      <div><dt>Next viability check</dt><dd>${checkDue(upcoming)}</dd></div>
     </dl>` : ''}
     ${bank.length && methodsUsed < 2 ? '<p class="callout warn"><strong>Single point of failure.</strong> Everything in this bank uses one storage method. Add the backup slants beside the vault vials, so one failure cannot take the strain with it.</p>' : ''}
     <div class="two bank-columns">
@@ -217,3 +217,9 @@ export function nextBankCheck(state) {
   const dates = state.bank.filter(entry => entry.left > 0).map(entry => entryStatus(entry)[2]).sort();
   return dates[0] ?? '';
 }
+
+// That date for a summary tile. A check that has come round reads as due, so a date in the past is
+// never shown as the next one.
+export const checkDue = (date, today = localDate()) => !date ? '—'
+  : date > today ? displayDate(date)
+  : date === today ? 'Due today' : `Due since ${displayDate(date)}`;
