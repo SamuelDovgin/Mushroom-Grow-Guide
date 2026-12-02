@@ -13,7 +13,7 @@ export const routeData = {
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
   grows: ['My grows', 'Each grain bag and bucket, traced to the culture it came from, with every pick weighed.', 'My grows', '2026-12-02'],
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
-  purchase: ['Shopping list', 'Your route’s first order, with one total. Everything else the guide has priced is one switch away.', 'Shopping list', '2026-12-02'],
+  purchase: ['Shopping list', 'Four versions of your list, from making nearly everything yourself to buying the hard parts. Tick what you have, and the total is what’s left to buy.', 'Shopping list', '2026-12-02'],
   trials: ['Trials', 'Small side-by-side tests that turn your buckets into evidence. Change one thing, keep the rest equal, weigh every flush.', 'Trials', '2026-12-01'],
   calculators: ['Calculators', 'Size a bucket, space out the next ones, and see what your harvests cost per pound.', 'Calculators', '2026-12-02'],
   reference: ['Reference', 'The deeper pages behind the plan: the reasoning, the methods and the background, for when you want to know why.', 'Reference', '2026-12-02'],
