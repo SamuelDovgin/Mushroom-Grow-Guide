@@ -1253,7 +1253,18 @@ Merged into style.css at the end of the rebuild. */
 .finder-route{margin-top:1rem}
 @media (max-width:560px){.lab-sessions>li{grid-template-columns:minmax(0,1fr);gap:.3rem}}
 
-/* ---------- Home: the whole guide in order ---------- */
+/* ---------- Home: quick links and the whole guide ---------- */
+.home-shortcut-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;list-style:none;margin:.8rem 0 0;padding:0}
+.home-shortcut{grid-template-rows:auto auto 1fr;align-content:start;padding:.8rem .9rem}
+.home-shortcut-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.home-shortcut-top .sg-icon{width:34px;height:34px}
+.home-shortcut-top span{color:var(--green);font-size:1.15rem}
+.home-shortcut strong{font-size:1.12rem;line-height:1.2}
+.home-shortcut>span:last-child{line-height:1.35}
+.home-shortcut:hover strong{text-decoration:underline}
+@media (max-width:999px){.home-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:680px){.home-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:360px){.home-shortcut-grid{grid-template-columns:minmax(0,1fr)}}
 .home-guide{padding:clamp(1.2rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);box-shadow:0 10px 30px rgba(23,48,38,.07)}
 .home-guide-head{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap}
 .home-guide-head h2{margin:0}

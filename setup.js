@@ -51,6 +51,7 @@ export function setupPage(state) {
       <div><dt>Batches running</dt><dd>${active}</dd></div>
       <div><dt>Last backup</dt><dd>${state.backupAt ? displayDate(state.backupAt) : 'Never'}</dd></div>
     </dl>
+    <p class="callout"><strong>Supply inventory</strong> Choose a make-or-buy method and check what you already own. <a href="#purchase/lists">Open your shopping checklist</a></p>
   </section>
 
   <section class="block" id="setup-target">

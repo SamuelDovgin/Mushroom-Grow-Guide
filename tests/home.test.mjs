@@ -7,6 +7,17 @@ globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
 const home = plan => homePage(withDefaults({ plan }));
 
+test('home page: five quick links appear before the guide and topics', () => {
+  const page = home({});
+  const shortcuts = page.match(/<nav class="home-block home-shortcuts sg-tokens"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(shortcuts);
+  assert.deepEqual([...shortcuts[1].matchAll(/href="(#[^"]+)"/g)].map(([, href]) => href), [
+    '#setup/current', '#culture-bank/start', '#plan/grain', '#plan/food', '#paper-archive'
+  ]);
+  assert.ok(shortcuts.index < page.indexOf('id="guide-title"'));
+  assert.ok(page.indexOf('id="guide-title"') < page.indexOf('id="explore-title"'));
+});
+
 test('home page: the growing guide highlights the current stop', () => {
   const currentStop = plan => home(plan).match(/<li class="guide-stop is-here" aria-current="step">[\s\S]*?<h3><a href="(#[^"]+)">/)?.[1];
   assert.equal(currentStop({}), '#start');

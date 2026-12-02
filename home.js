@@ -12,6 +12,24 @@ import { icons } from './plan-art.js';
 import { modules } from './content.js';
 import { cardIds } from './pages.js';
 
+const shortcuts = [
+  ['box', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
+  ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
+  ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
+  ['bucket', 'Grow oyster buckets', 'Pasteurize substrate, pack buckets, and fruit.', '#plan/food'],
+  ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
+];
+
+function quickLinks() {
+  return `<nav class="home-block home-shortcuts sg-tokens" aria-labelledby="quick-links-title">
+    <h2 id="quick-links-title">Quick links</h2>
+    <ul class="home-shortcut-grid" role="list">${shortcuts.map(([icon, title, description, href]) => `<li><a class="hub-card home-shortcut" href="${href}">
+      <span class="home-shortcut-top" aria-hidden="true">${icons[icon]}<span>→</span></span>
+      <strong>${title}</strong><span>${description}</span>
+    </a></li>`).join('')}</ul>
+  </nav>`;
+}
+
 const stageNext = {
   kit: ['Fruit the kit', '#plan/kit'],
   bench: ['Set up the bench', '#plan/bench'],
@@ -121,6 +139,7 @@ export function homePage(state) {
     </div>
   </section>
   <div class="shell home-body">
+    ${quickLinks()}
     ${guideCard(stage)}
     <section class="home-block" aria-labelledby="explore-title">
       <div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2 id="explore-title">Pick a topic</h2></div><a class="text-link" href="#learn">${read} of ${cardIds.length} learning cards read</a></div>
