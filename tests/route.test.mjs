@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { R, schedule, sessions, fixStages, rules, firstOrder, agarUse, decisions } from '../route.js';
 import { catalog, orderTotal, routeIds } from '../cart.js';
 import { cultureSellers } from '../purchase-catalog.js';
-import { routeData, legacy, resolveHash } from '../site.js';
+import { routeData, legacy, resolveHash, siteMap, groupHome } from '../site.js';
+import { cardIds } from '../pages.js';
 
 test('the second culture is priced, and the culture sellers are complete and ranked', () => {
   assert.ok(catalog.has(R.second.catalogId), R.second.catalogId);
@@ -69,4 +70,13 @@ test('old links land on pages that exist', () => {
     const route = resolveHash(from).split('/')[0];
     assert.ok(routeData[route], `${from} → ${resolveHash(from)}`);
   }
+});
+
+test('every page sits in exactly one menu group, and restored cards keep their old ids', () => {
+  const grouped = siteMap.flatMap(([, routes]) => routes);
+  assert.equal(new Set(grouped).size, grouped.length, 'a page is listed in two groups');
+  for (const route of Object.keys(routeData)) assert.ok(grouped.includes(route), `${route} is in no menu group`);
+  for (const [group, home] of Object.entries(groupHome)) assert.ok(routeData[home], `${group} lands on ${home}`);
+  assert.equal(new Set(cardIds).size, cardIds.length, 'two learning cards share an id');
+  for (const id of ['start-1', 'start-7', 'environment-3', 'troubleshoot-5', 'recipes-6', 'recipes-10', 'equipment-2', 'grows-3']) assert.ok(cardIds.includes(id), id);
 });

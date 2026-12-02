@@ -112,6 +112,30 @@ export const cooking = () => `<section class="panel"><h2>Scale a skillet recipe<
   ${number('weight', 'Fresh harvest (g)', 250, .1)}</div><div class="result" data-output role="status"></div></form>
   <p class="help">${link('cook')} · ${link('recipes')}</p></section>`;
 
+// Find your method: three questions, one suggestion. Restored on 2 December 2026 from the guide's first
+// version, with a fifth goal for keeping one culture for years, which is this guide's own plan.
+export const finderPage = () => `<section class="panel finder-panel"><h2>Three questions</h2><form data-tool="finder"><div class="fields">
+  <label>What matters most? <select name="goal"><option value="easy">Easiest first harvest</option><option value="culture">Keep one culture for years</option><option value="value">Lowest ongoing cost</option><option value="variety">Try a different culinary species</option><option value="outdoor">Low-maintenance outdoor growing</option></select></label>
+  <label>Starting budget <select name="budget"><option value="low">Under $25</option><option value="mid" selected>$25–75</option><option value="high">$75+</option></select></label>
+  <label>Typical indoor temperature <select name="temperature"><option value="cool">Cool (55–65 °F)</option><option value="normal" selected>Moderate (65–75 °F)</option><option value="warm">Warm (75–85 °F)</option></select></label>
+  </div><div class="result" data-output role="status"></div></form></section>
+  <section class="panel finder-route"><h2>Where this guide’s plan sits</h2><p>It answers “keep one culture for years”: a ready-to-fruit ${R.parent.name.toLowerCase()} kit first, cloned onto agar, banked as a fridge vault, and grown on in drilled buckets. It needs a still-air box and an Instant Pot, and the bench order costs more than a kit, but each later bucket costs a grain bag and some pellets.</p>
+  <p class="chips"><a class="chip" href="#plan">The plan</a><a class="chip" href="#grow-methods/compare">Every method compared</a><a class="chip" href="#start">Start here</a></p></section>`;
+
+function finderAnswer(values) {
+  const strain = { cool: 'a cool-fruiting blue or grey oyster', normal: 'a pearl or grey oyster', warm: 'a warm-fruiting pink oyster' }[values.temperature];
+  const budget = { low: 'Compare delivered prices; sales bring several kits under $25.', mid: 'Budget for one kit and anything it leaves out.', high: 'Start with one batch and save the rest for the next grow.' }[values.budget];
+  const choices = {
+    easy: ['A ready-to-fruit oyster kit', `Look for ${strain} kit rated for your room. ${budget}`, 'kits', 'Compare kits'],
+    culture: ['Fruit a kit, then clone and bank it', `Start from ${values.temperature === 'warm' ? 'a pearl or blue oyster kit fruited in your coolest spot, since pink oyster suits a warm room but can’t be banked in the fridge' : `${strain} kit`}. Clone a young mushroom onto agar and keep a fridge vault of copies: this is the guide’s plan.`, 'plan', 'Open the plan'],
+    value: ['An oyster bucket', `After your first kit, a drilled bucket of plain hardwood pellets with grain spawn is the cheapest method to repeat. Try ${strain} strain. ${budget}`, 'recipes', 'Recipes'],
+    variety: ['A ready-to-fruit lion’s mane kit', `${values.temperature === 'warm' ? 'Find a cooler spot that matches the kit’s directions. ' : 'Check that your room fits the seller’s fruiting range. '}${budget}`, 'mushroom-tiers', 'Choose a species'],
+    outdoor: ['Shiitake logs or a wine cap bed', 'Choose a shaded outdoor site and check the species’ local season. Start with one log or a small bed.', 'mushroom-tiers/guide', 'Six common mushrooms']
+  };
+  const [title, text, route, label] = choices[values.goal];
+  return `<strong>${title}</strong><p>${text.trim()}</p><a href="#${route}">${label}</a>`;
+}
+
 export function refreshTool(form) {
   const output = form.querySelector('[data-output]');
   if (!form.checkValidity()) {
@@ -168,6 +192,10 @@ export function refreshTool(form) {
         ? `${wholeNumber.format(expansion.setAside)} jars set aside for fruiting, 1 reserved for expansion`
         : `${jars.at(-1)[1]} jars in G${generations}`;
       output.innerHTML = `<strong>${summary}</strong>` + metrics(jars);
+      break;
+    }
+    case 'finder': {
+      output.innerHTML = finderAnswer(values);
       break;
     }
     case 'cooking': {

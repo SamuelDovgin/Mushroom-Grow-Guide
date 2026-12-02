@@ -10,7 +10,7 @@ import { homePage } from './home.js';
 import { applyPlanAction } from './today.js';
 import { applyTrialAction } from './trials.js';
 import { backupJson, backupFileName, parseBackup } from './records.js';
-import { routeData, siteMap, primaryNav, navLabel, groupOf, parseHash, anchorPrefix, documentRoutes } from './site.js';
+import { routeData, siteMap, primaryNav, navLabel, groupOf, groupHome, parseHash, anchorPrefix, documentRoutes } from './site.js';
 import { renderPage, cardIds, readCount } from './pages.js';
 
 const state = initialState();
@@ -101,8 +101,8 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
   currentTocLink = null;
   if (!isHome) {
     const [title, intro, , checked] = routeData[route];
-    const groupHome = { Learn: 'learn', Plan: 'plan', Fix: 'fix', Records: 'records', Reference: 'reference' }[group];
-    view.innerHTML = `<header class="page-head"><p class="crumbs"><a href="#home">Home</a>${group && groupHome !== route ? `<span aria-hidden="true">/</span><a href="#${groupHome}">${group}</a>` : ''}</p><h1 tabindex="-1">${title}</h1><p class="page-intro">${intro}</p>${checked ? `<p class="checked-line">Last checked against the plan ${displayDate(checked)} · <a href="#decision-log">Decision log</a></p>` : ''}</header>` +
+    const landing = groupHome[group];
+    view.innerHTML = `<header class="page-head"><p class="crumbs"><a href="#home">Home</a>${group && landing !== route ? `<span aria-hidden="true">/</span><a href="#${landing}">${group}</a>` : ''}</p><h1 tabindex="-1">${title}</h1><p class="page-intro">${intro}</p>${checked ? `<p class="checked-line">Last checked against the plan ${displayDate(checked)} · <a href="#decision-log">Decision log</a></p>` : ''}</header>` +
       '<p class="status" role="status" data-page-status></p>' + renderPage(route, state);
     if (message) view.querySelector('[data-page-status]').textContent = message;
     view.querySelectorAll('[data-tool]').forEach(refreshAnyTool);
@@ -235,6 +235,12 @@ view.addEventListener('change', event => {
     refreshPurchasePage(view, state.purchaseQuantities, { filter: Boolean(dataset.purchaseSelect) });
     const notice = persist();
     if (notice) view.querySelector('[data-purchase-total]').textContent += notice;
+  }
+  if (dataset.shop) {
+    state.shopping[dataset.shop] = checked;
+    const count = document.querySelector('#start-check-count');
+    if (count) count.textContent = `${view.querySelectorAll('[data-shop]:checked').length} of ${view.querySelectorAll('[data-shop]').length} ready`;
+    persist();
   }
   if (dataset.read) {
     state.read[dataset.read] = checked;

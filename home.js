@@ -22,23 +22,24 @@ const stageNext = {
 };
 
 // [icon, title, what it is, main link, [label, href] links]
+// Eight cards in the menu's order: Start, Learn, Lab, Grow, Records.
 const topics = () => [
-  ['mushrooms', 'Learn the basics', `${cardIds.length} short cards, from how mushrooms grow to why cultures wear out. Open any card, mark it read, come back later.`, ['#learn', 'All learning cards'],
-    modules.map(([id, title]) => [title, `#learn/${id}`])],
+  ['mushrooms', 'Start here', `Your ${R.parent.name.toLowerCase()} kit arrives ${displayDate(R.parent.arrives)}. A checklist, the first weeks on one clock, and the questions every first grow raises.`, ['#start', 'Start here'],
+    [['First-kit checklist', '#start/checklist'], ['From the box to clone day', '#start/weeks'], ['Fruit the kit', '#plan/kit'], ['Find your method', '#finder'], ['Kits compared', '#kits/compare']]],
   ['wedge', 'The plan', 'Your route from one kit to a vault in the fridge and rolling buckets, as cards you can open in any order.', ['#plan', 'Open the plan'],
-    [['Eight rules before you start', '#plan/rules'], ['Fruit the kit', '#plan/kit'], ['Clone day', '#plan/clone'], ['Fill the vault', '#plan/bank'], ['Fruit and pick', '#plan/harvest'], [`${R.second.name}, the second culture`, '#plan/lion']]],
-  ['box', 'Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth and water vials, each explained.', ['#starter-lab', 'Bench and methods'],
-    [['Build a still-air box', '#starter-lab/box'], ['The Instant Pot cycle', '#starter-lab/pot'], ['Jar lids', '#starter-lab/lids'], ['Make agar plates', '#starter-lab/agar'], ['Where agar is needed', '#starter-lab/agar-plan']]],
+    [['Eight rules before you start', '#plan/rules'], ['Clone day', '#plan/clone'], ['Fill the vault', '#plan/bank'], ['Fruit and pick', '#plan/harvest'], [`${R.second.name}, the second culture`, '#plan/lion'], ['The shopping list', '#purchase']]],
+  ['slant', 'Learn the basics', `${cardIds.length} short cards, from your first kit to why cultures wear out. Open any card, mark it read, come back later.`, ['#learn', 'All learning cards'],
+    modules.map(([id, title]) => [title, `#learn/${id}`])],
+  ['grain', 'Species and more', `41 mushrooms compared, your second culture (${R.second.name.toLowerCase()}), why this route, and every source behind the guide.`, ['#mushroom-tiers', 'Choose a species'],
+    [[`${R.second.name}, your second culture`, '#mushroom-tiers/lions-mane'], ['Six common mushrooms', '#mushroom-tiers/guide'], ['A strain for summer', '#mushroom-tiers/summer'], ['Why this route', '#grow-methods'], ['After the harvest', '#after-harvest'], ['Sources and evidence', '#resources']]],
+  ['box', 'The lab', 'Every sitting at the bench in order, from the pot run to packing a bucket, and how each method works.', ['#lab', 'Cultivation Lab'],
+    [['Your lab sessions', '#lab/order'], ['Clone day card', '#cards/clone'], ['Build a still-air box', '#starter-lab/box'], ['The Instant Pot cycle', '#starter-lab/pot'], ['Where agar is needed', '#starter-lab/agar-plan'], ['Recipes', '#recipes']]],
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
-  ['bucket', 'Grow and harvest', 'Why a drilled bucket, how to pack and fruit it, and what to do with the mushrooms.', ['#grow-methods', 'Why this route'],
-    [['Every method compared', '#grow-methods/compare'], ['Pack the bucket', '#plan/bucket'], ['After the harvest', '#after-harvest'], ['Size a bucket', '#calculators/bucket']]],
-  ['plate', 'Fix a problem', 'What you see, the likely cause, what to do, and whether to keep it or throw it out.', ['#fix', 'Fix a problem'],
-    fixStages.map(([id, title]) => [title, `#fix/${id}`])],
-  ['jar', 'Your records', 'Dated tasks, every batch traced to its culture, the bank log, trials and a backup file.', ['#records', 'Records'],
-    [['Today’s tasks', '#today'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Save a backup file', '#records/backup']]],
-  ['grain', 'Species and more', `41 mushrooms compared, your second culture (${R.second.name.toLowerCase()}) and where to buy both, kits, and every source behind the guide.`, ['#mushroom-tiers', 'Choose a species'],
-    [[`${R.second.name}, your second culture`, '#mushroom-tiers/lions-mane'], ['Where to buy the cultures', '#purchase/cultures'], ['A strain for summer', '#mushroom-tiers/summer'], ['Ready-to-fruit kits', '#kits'], ['Bench cards to print', '#cards'], ['Sources and evidence', '#resources']]]
+  ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
+    [['Pack the bucket', '#plan/bucket'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket']]],
+  ['jar', 'Your records', 'Every batch traced to its culture, the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
+    [['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];
 
 function numbers(state) {
@@ -82,7 +83,7 @@ export function homePage(state) {
         <p class="eyebrow">THE MUSHROOM LAB · ${R.parent.name.toUpperCase()} · ${R.second.name.toUpperCase()}</p>
         <h1 id="now-title" tabindex="-1">Fruit a kit, clone it, and grow from it for years.</h1>
         <p class="lede">Short cards to learn from, a plan to follow when you’re ready, and records that keep your culture going. Start anywhere.</p>
-        <div class="actions"><a class="button light" href="#learn">Browse the learning cards</a><a class="button ghost" href="#plan">Open the plan</a></div>
+        <div class="actions"><a class="button light" href="#start">Start with your kit</a><a class="button ghost" href="#plan">Open the plan</a><a class="button ghost" href="#learn">Learning cards</a></div>
         <dl class="home-facts"><div><dt>First order</dt><dd>${money(orderTotal(['now']).cents)}</dd></div><div><dt>First harvest</dt><dd>From the kit, ${R.timing.kitHarvest} after it arrives</dd></div><div><dt>First bucket</dt><dd>About ${R.timing.bucketHarvest} after the kit arrives</dd></div><div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show</dd></div></dl>
       </div>
       <figure class="home-photo"><img src="./assets/oyster.jpg" alt="Overlapping fan-shaped oyster mushroom caps"><figcaption><i>Pleurotus ostreatus</i> · ${link('photo')}</figcaption></figure>

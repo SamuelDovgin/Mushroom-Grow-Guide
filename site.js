@@ -1,6 +1,11 @@
 // Routes, menus and redirects. No DOM access here, so the check script can import it in Node.
 // Each page: [title, intro, menu label, last checked against the plan].
 export const routeData = {
+  start: ['Start here', 'Your kit, a first-kit checklist, the first weeks on one clock, and the questions every first grow raises.', 'Start here', '2026-12-02'],
+  finder: ['Find your method', 'Three questions about your goal, budget and room, and one suggestion for where to start.', 'Find your method', '2026-12-02'],
+  lab: ['Cultivation Lab', 'Every sitting at the bench in order, with its day, its printable card and the method behind it.', 'Cultivation Lab', '2026-12-02'],
+  recipes: ['Cultivation recipes', 'The route’s agar, broth, pot run and bucket in one place, and the published protocols the guide draws on.', 'Recipes', '2026-12-02'],
+  setup: ['My setup', 'Your two cultures, your bench and room, and the routine you are building toward, read from your records.', 'My setup', '2026-12-02'],
   plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-02'],
   cards: ['Bench cards', 'Six one-page cards for the six sessions at the bench. Print one, prop it beside the still-air box, and work down it with gloved hands.', 'Bench cards', '2026-12-02'],
   fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
@@ -11,7 +16,7 @@ export const routeData = {
   purchase: ['Shopping list', 'Your route’s first order, with one total. Everything else the guide has priced is one switch away.', 'Shopping list', '2026-12-02'],
   trials: ['Trials', 'Small side-by-side tests that turn your buckets into evidence. Change one thing, keep the rest equal, weigh every flush.', 'Trials', '2026-12-01'],
   calculators: ['Calculators', 'Size a bucket, space out the next ones, and see what your harvests cost per pound.', 'Calculators', '2026-12-02'],
-  reference: ['Reference', 'The reasoning, methods and background behind the plan, for when you want to know why.', 'Reference', '2026-12-01'],
+  reference: ['Reference', 'The deeper pages behind the plan: the reasoning, the methods and the background, for when you want to know why.', 'Reference', '2026-12-02'],
   'grow-methods': ['Why this route', 'Kits, buckets, bags, tubs and beds compared with the research, and why the plan clones a kit, banks it and fruits it in a drilled bucket.', 'Why this route', '2026-12-02'],
   'starter-lab': ['Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth, jar lids and water vials in detail, with the evidence for each.', 'Bench and methods', '2026-12-02'],
   'culture-bank': ['How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years, and every storage method growers use, compared.', 'Culture bank methods', '2026-12-02'],
@@ -25,18 +30,18 @@ export const routeData = {
 
 export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] ?? route;
 
-// Home plus five destinations. Every page is in one group, so it is two taps from home.
+// Home plus five groups, in the order a grower meets them. Every page is in exactly one group, so it is
+// two taps from home, and the first page in each group is that group's landing page.
 export const siteMap = [
-  ['Learn', ['learn', 'grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest']],
-  ['Plan', ['plan', 'cards', 'today']],
-  ['Fix', ['fix']],
-  ['Records', ['records', 'today', 'grows', 'bank-log', 'purchase', 'trials', 'calculators']],
-  ['Reference', ['reference', 'kits', 'resources', 'decision-log']]
+  ['Start', ['start', 'plan', 'kits', 'finder', 'purchase']],
+  ['Learn', ['learn', 'mushroom-tiers', 'grow-methods', 'after-harvest', 'reference', 'resources']],
+  ['Lab', ['lab', 'starter-lab', 'culture-bank', 'cards', 'recipes']],
+  ['Grow', ['today', 'fix', 'setup', 'calculators', 'trials']],
+  ['Records', ['records', 'grows', 'bank-log', 'decision-log']]
 ];
-export const primaryNav = [['learn', 'Learn'], ['plan', 'Plan'], ['fix', 'Fix'], ['records', 'Records'], ['reference', 'Reference']];
-// A page listed in two menu groups belongs to this one for breadcrumbs and the header highlight.
-const homeGroup = { today: 'Records' };
-export const groupOf = route => homeGroup[route] ?? siteMap.find(([, routes]) => routes.includes(route))?.[0] ?? '';
+export const groupHome = Object.fromEntries(siteMap.map(([group, routes]) => [group, routes[0]]));
+export const primaryNav = siteMap.map(([group, routes]) => [routes[0], group]);
+export const groupOf = route => siteMap.find(([, routes]) => routes.includes(route))?.[0] ?? '';
 
 // Old links keep working. A full "route/anchor" match wins; otherwise the route alone is mapped
 // and its old anchor dropped, unless the anchor is kept on the new page (keepAnchor).
@@ -46,14 +51,15 @@ export const legacy = {
   'culture-bank/planner': 'bank-log/planner', 'culture-bank/tracker': 'bank-log/tracker',
   'lab/liquid-only': 'starter-lab/broth', 'lab/pressure': 'starter-lab/pot', 'lab/jars': 'starter-lab/lids', 'lab/agar': 'starter-lab/agar',
   'lab/liquid': 'starter-lab/broth', 'lab/library': 'culture-bank', 'lab/shopping': 'purchase', 'lab/masters': 'grow-methods/substrate', 'lab/straw': 'grow-methods/substrate',
-  'lab/target-setup': 'plan', 'lab/current-setup': 'plan', 'setup/target': 'plan', 'setup/current': 'plan', 'setup/instant-pot': 'starter-lab/pot',
+  'lab/target-setup': 'setup/target', 'lab/current-setup': 'setup/current', 'setup/instant-pot': 'starter-lab/pot',
+  'learn/environment': 'learn/start', 'learn/troubleshoot': 'learn/start', 'learn/grows': 'learn/equipment', 'learn/cooking': 'learn/harvest',
   'oyster-guide/recipes': 'calculators/bucket', 'oyster-guide/trial': 'trials', 'oyster-guide/substrates': 'grow-methods/more',
   'syringe/picture': 'plan/picture', 'syringe/terms': 'plan/terms', 'syringe/bank': 'plan/bank', 'syringe/working': 'plan/working',
   'syringe/grow': 'plan/grain', 'syringe/safety': 'plan/rules', 'syringe/cost': 'plan/order',
   'process/bench': 'plan/bench', 'process/bank': 'plan/bank', 'process/grow': 'plan/grain', 'process/read': 'plan/evidence',
-  start: 'plan', finder: 'plan', suppliers: 'kits', species: 'mushroom-tiers', environment: 'plan/bucket', equipment: 'purchase',
-  recipes: 'starter-lab', syringe: 'plan', process: 'plan', setup: 'plan', 'oyster-guide': 'grow-methods/more', troubleshoot: 'fix',
-  calendar: 'today', harvest: 'plan/harvest', fundamentals: 'learn/fundamentals', lab: 'starter-lab', cooking: 'after-harvest'
+  suppliers: 'kits', species: 'mushroom-tiers/guide', environment: 'learn/start', equipment: 'learn/equipment',
+  syringe: 'plan/syringe', process: 'plan/picture', 'oyster-guide': 'grow-methods/more', troubleshoot: 'fix',
+  calendar: 'today', harvest: 'plan/harvest', fundamentals: 'learn/fundamentals', cooking: 'after-harvest'
 };
 
 // Element ids on each page are this prefix plus the anchor in the link (#route/anchor).
@@ -61,12 +67,13 @@ export const anchorPrefix = {
   plan: 'plan-', cards: 'card-', fix: 'fix-', today: 'today-', records: 'records-', grows: 'batch-', 'bank-log': 'banklog-',
   purchase: 'purchase-', trials: 'trial-', calculators: 'calc-', reference: 'ref-', learn: 'module-', 'grow-methods': 'grow-',
   'starter-lab': 'starter-', 'culture-bank': 'bank-', 'mushroom-tiers': 'mushroom-tiers/', 'after-harvest': 'harvest-',
-  kits: 'kits-', resources: 'src-', 'decision-log': 'decision-'
+  kits: 'kits-', resources: 'src-', 'decision-log': 'decision-', start: 'start-', finder: 'finder-', lab: 'lab-',
+  recipes: 'recipes-', setup: 'setup-'
 };
 
 // Pages where an in-page link scrolls instead of re-rendering.
 export const documentRoutes = new Set(['plan', 'cards', 'fix', 'today', 'records', 'trials', 'calculators', 'reference', 'learn', 'grow-methods',
-  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'decision-log', 'bank-log']);
+  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup']);
 
 export function resolveHash(hash) {
   const full = legacy[hash];

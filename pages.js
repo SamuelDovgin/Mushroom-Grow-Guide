@@ -1,8 +1,8 @@
 // Page bodies for every route, as HTML strings. No DOM access, so the check script can render
 // every page in Node and test its links. app.js puts the result on screen and wires the events.
 import { modules } from './content.js';
-import { link, calculatorsPage } from './tools.js';
-import { routeData, siteMap, navLabel } from './site.js';
+import { link, calculatorsPage, finderPage } from './tools.js';
+import { routeData, navLabel } from './site.js';
 import { decisions } from './route.js';
 import { renderGrows } from './journal.js';
 import { purchasePage } from './purchase.js';
@@ -20,15 +20,22 @@ import { cardsPage } from './session-cards.js';
 import { kitsPage } from './kits.js';
 import { afterHarvestPage } from './after-harvest.js';
 import { sourcesPage } from './sources-page.js';
+import { startPage } from './start.js';
+import { labPage } from './lab.js';
+import { recipesPage } from './recipes.js';
+import { setupPage } from './setup.js';
 import { displayDate } from './journal.js';
 
-export const cardIds = modules.flatMap(([id, , cards]) => cards.map((_, i) => id + '-' + (i + 1)));
+// A card's id is its module and position, unless it carries its own as a sixth element (the restored cards do).
+const cardIdOf = (moduleId, card, index) => card[5] || moduleId + '-' + (index + 1);
+export const cardIds = modules.flatMap(([id, , cards]) => cards.map((card, i) => cardIdOf(id, card, i)));
 export const readCount = state => cardIds.filter(id => state.read[id]).length;
 
 const routeLink = route => `<a class="chip" href="#${route}">${navLabel(route)}</a>`;
 
-function learnCard(state, id, [question, answer, details, refs, extra], index) {
-  const cardId = id + '-' + (index + 1);
+function learnCard(state, id, entry, index) {
+  const [question, answer, details, refs, extra] = entry;
+  const cardId = cardIdOf(id, entry, index);
   const read = Boolean(state.read[cardId]);
   return `<details class="lab-card learn-card${read ? ' is-read' : ''}" id="card-${cardId}">
     <summary><h3 class="lab-card-heading">${question}</h3><span class="lab-answer">${answer}</span><span class="lab-open" aria-hidden="true">Read more</span><span class="read-badge">Read</span></summary>
@@ -40,8 +47,12 @@ function learnCard(state, id, [question, answer, details, refs, extra], index) {
 }
 
 // Deeper pages a learner moves on to from the cards.
-const deeper = [['grow-methods', 'Why a kit clone, a bank and a bucket'], ['starter-lab', 'The box, the pot, agar, broth and vials'], ['culture-bank', 'Every way to keep a strain for years'],
-  ['mushroom-tiers', '41 mushrooms and a second culture'], ['after-harvest', 'Picking, storing, drying and cooking'], ['fix', 'What went wrong and what to do']];
+const deeper = [['start', 'Your kit, a checklist and the first weeks'], ['grow-methods', 'Why a kit clone, a bank and a bucket'], ['lab', 'Every bench session in order'],
+  ['culture-bank', 'Every way to keep a strain for years'], ['mushroom-tiers', '41 mushrooms and a second culture'], ['recipes', 'Agar, broth, the pot run and the bucket'],
+  ['after-harvest', 'Picking, storing, drying and cooking'], ['fix', 'What went wrong and what to do']];
+
+// The cards of one module, for pages that show a module of their own (Start here, Recipes).
+const moduleCards = (state, moduleId) => modules.find(([id]) => id === moduleId)[2].map((entry, index) => learnCard(state, moduleId, entry, index)).join('');
 
 function learnPage(state) {
   const total = cardIds.length, done = readCount(state);
@@ -53,11 +64,12 @@ function learnPage(state) {
     modules.map(([id, title, entries]) => `<section class="block" id="module-${id}"><h2>${title}</h2><div class="lab-card-grid">${entries.map((entry, index) => learnCard(state, id, entry, index)).join('')}</div></section>`).join('');
 }
 
-// A hub page: one card per destination in its menu group.
-function hubPage(group, intro) {
-  const routes = siteMap.find(([name]) => name === group)[1].filter(route => route !== group.toLowerCase());
+// A hub page: one card per destination.
+function hubPage(routes, intro = '') {
   return `${intro}<ul class="hub-grid">${routes.map(route => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${routeData[route][1]}</span></a></li>`).join('')}</ul>`;
 }
+// The deeper pages behind the plan, from every menu group.
+const referenceRoutes = ['grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'decision-log'];
 
 function decisionLogPage() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Decision log">
@@ -80,7 +92,12 @@ export function renderPage(route, state) {
     case 'purchase': return purchasePage(state.purchaseQuantities);
     case 'trials': return trialsPage(state);
     case 'calculators': return calculatorsPage(state);
-    case 'reference': return hubPage('Reference', '');
+    case 'reference': return hubPage(referenceRoutes);
+    case 'start': return startPage(state, moduleCards(state, 'start'));
+    case 'finder': return finderPage();
+    case 'lab': return labPage();
+    case 'recipes': return recipesPage(moduleCards(state, 'recipes'));
+    case 'setup': return setupPage(state);
     case 'grow-methods': return growMethodsPage();
     case 'starter-lab': return starterLabPage();
     case 'culture-bank': return cultureBankPage();

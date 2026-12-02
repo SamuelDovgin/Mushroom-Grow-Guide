@@ -1,0 +1,56 @@
+// Cultivation Lab: the bench side of the route on one page. Each session in the still-air box in order,
+// with its day, its printable card and the plan step behind it, then the repeating lab work and the
+// pages that explain each method. Restored on 2 December 2026 as the hub for the lab pages.
+import { R, sessions, schedule } from './route.js';
+import { dayNumber } from './calc.js';
+import { loopText } from './today.js';
+import { sectionHeading } from './ui.js';
+
+// What happens in each session, in a line. Numbers come from route.js.
+const sessionLine = {
+  pot: 'Broth jars, vault vials and any plates you pour, sterilized in the Instant Pot with a control in every run.',
+  clone: `${R.clone.pieces} pieces from inside a young mushroom on each of ${R.clone.plates} bought plates.`,
+  cleanup: 'The cleanest growing edge moved to a fresh plate, away from anything that came in on the tissue.',
+  bank: `The clean-up plate cut into ${R.bank.vials} vault vials and ${R.bank.slants} backup slants in one sitting, plus a square for Jar A.`,
+  grain: `${R.syringeDay.grainMl} mL of Jar B into a sterile grain bag, through its port.`,
+  pack: `A grain bag that is white all the way through, layered with heat-treated pellets in the drilled ${R.bucket.gallons}-gallon bucket.`
+};
+
+// [route#anchor, title, what it covers]
+const methods = [
+  ['starter-lab/box', 'Build a still-air box', 'The clear tote that keeps air still while a plate or jar is open.'],
+  ['starter-lab/pot', 'The Instant Pot cycle', 'Water, setting, time and release for the Pro, and why every run carries a control.'],
+  ['starter-lab/agar-plan', 'Where agar is needed', 'Every plate and slant the route uses, step by step and year by year.'],
+  ['starter-lab/broth', 'Liquid culture broth', 'Jar A and Jar B: the recipe, the lids and how long each keeps.'],
+  ['starter-lab/vials', 'Vault vials', 'Which vials to buy for water storage, and how they are filled.'],
+  ['culture-bank', 'How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years.'],
+  ['bank-log', 'Bank log', 'The vault you made, what is left, and when each check or re-bank is due.'],
+  ['recipes', 'Recipes', 'The route’s own recipes in one place, and the published ones it draws on.'],
+  ['fix/plate', 'Plate problems', 'Mold, wet spots, no growth, and what to do about each.']
+];
+
+export function labPage() {
+  const rows = sessions.map(([id, title]) => {
+    const task = schedule.find(entry => entry.card === id);
+    return { id, title, day: dayNumber(task.id), step: task.step };
+  });
+  return `<section class="panel lab-intro">
+    <p>Everything you do at the bench happens in a few short sittings at the still-air box. Here they are in order, each with the day it falls on, its one-page bench card and the plan step it belongs to. Day 1 is the day the kit arrives.</p>
+    <p class="chips"><a class="chip" href="#cards">All bench cards</a><a class="chip" href="#starter-lab">Bench and methods</a><a class="chip" href="#plan/rules">The eight rules</a></p>
+  </section>
+
+  <section class="block" id="lab-sessions">
+    ${sectionHeading('lab-order', '01 / IN ORDER', 'Your lab sessions', 'The first time through. The run sheet moves them if a step runs late.')}
+    <ol class="lab-sessions">${rows.map(({ id, title, day, step }) => `<li><span class="when">Day ${day}</span><div><h3>${title}</h3><p>${sessionLine[id]}</p><p class="chips"><a class="chip" href="#cards/${id}">Bench card</a><a class="chip" href="#plan/${step}">In the plan</a></p></div></li>`).join('')}</ol>
+  </section>
+
+  <section class="block" id="lab-loops">
+    ${sectionHeading('lab-repeat', '02 / AFTER THAT', 'The lab work that repeats', 'Small sessions that keep the working culture young and the vault proven.')}
+    <ul class="hub-grid">${['jarb', 'restart', 'slants', 'rebank'].map(id => `<li><a class="hub-card" href="${loopText[id][2]}"><strong>${loopText[id][0]}</strong><span>${loopText[id][1]}</span></a></li>`).join('')}</ul>
+  </section>
+
+  <section class="block" id="lab-methods">
+    ${sectionHeading('lab-how', '03 / THE METHODS', 'How each piece works', 'The detail behind the sessions, with the evidence for each.')}
+    <ul class="hub-grid">${methods.map(([href, title, text]) => `<li><a class="hub-card" href="#${href}"><strong>${title}</strong><span>${text}</span></a></li>`).join('')}</ul>
+  </section>`;
+}

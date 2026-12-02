@@ -68,6 +68,13 @@ export function runSheet(plan = {}, today, backupAt = '') {
   return rows.sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
 }
 
+// Day number of a scheduled task, counting the day the kit arrives as Day 1.
+export function dayNumber(id) {
+  let day = 1;
+  for (let task = schedule.find(entry => entry.id === id); task; task = task.after ? schedule.find(entry => entry.id === task.after) : null) day += task.days;
+  return day;
+}
+
 // The next few open items, for the home page.
 export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !row.done).slice(0, count);
 

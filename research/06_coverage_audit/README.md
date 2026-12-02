@@ -524,9 +524,36 @@ The route now starts from a ready-to-fruit kit: fruit it, clone a young mushroom
 | [Lion’s mane, the second culture](../../index.html#plan/lion) | Guidance | Field & Forest fruits lion’s mane from sterilized, supplemented blocks and lists its fruiting range; cloning a fresh fruit body restarts a strain. Limits: Lion’s mane on plain pellets in a bucket is untested. |
 | [How do I clone a mushroom from a kit?](../../index.html#learn/cultures) | Guidance | Tear a young, firm mushroom open in the still-air box and put small pieces of its inside on agar. [S24](../source_docs/README.md#s24) |
 
+### Restored learning cards
+
+The 20 learning cards retired on 1 December are back on the site under their old ids, rewritten for the kit start. Their entries now carry `guideStatus: restored`, with `nowAt` for the module that holds them; every original field is unchanged.
+
+| Card | Id | Assessment | Now on |
+| --- | --- | --- | --- |
+| [What is the easiest way to start growing mushrooms?](../../index.html#learn/start) | `start-1` | Guidance | learn/start |
+| [What type of mushroom grow bag should I buy?](../../index.html#learn/start) | `start-2` | Guidance | learn/start |
+| [Which mushrooms are easiest to grow?](../../index.html#learn/start) | `start-3` | Partly supported | learn/start |
+| [Where can I purchase my first grow bag?](../../index.html#learn/start) | `start-4` | Product record | learn/start |
+| [What can I learn from experienced growers?](../../index.html#learn/start) | `start-5` | Practical choice | learn/start |
+| [When do multi-packs make sense?](../../index.html#learn/start) | `start-6` | Practical choice | learn/start |
+| [What should I buy on day one?](../../index.html#learn/start) | `start-7` | Guidance | learn/start |
+| [Where should I put my first kit?](../../index.html#learn/start) | `environment-1` | Partly supported | learn/start |
+| [What do I do when the kit arrives?](../../index.html#learn/start) | `environment-2` | Product record | learn/start |
+| [How long until the first harvest?](../../index.html#learn/start) | `environment-3` | Product record | learn/start |
+| [Which DIY growing method should I try first?](../../index.html#learn/recipes) | `recipes-6` | Guidance | learn/recipes |
+| [How do I grow oysters in a bucket?](../../index.html#learn/recipes) | `recipes-7` | Guidance | learn/recipes |
+| [Can I make oyster blocks without a pressure cooker?](../../index.html#learn/recipes) | `recipes-8` | Product record | learn/recipes |
+| [What is Master’s Mix?](../../index.html#learn/recipes) | `recipes-9` | Partly supported | learn/recipes |
+| [Where can I find published growing recipes?](../../index.html#learn/recipes) | `recipes-10` | Guidance | learn/recipes |
+| [What if the kit is slow or the caps look odd?](../../index.html#learn/start) | `troubleshoot-5` | Partly supported | learn/start |
+| [What equipment is worth buying first?](../../index.html#learn/equipment) | `equipment-1` | Practical choice | learn/equipment |
+| [What does an automated grow setup control?](../../index.html#learn/equipment) | `equipment-2` | Partly supported | learn/equipment |
+| [What should I do today?](../../index.html#learn/equipment) | `grows-2` | Practical choice | learn/equipment |
+| [Which method should I start with?](../../index.html#learn/equipment) | `grows-3` | Practical choice | learn/equipment |
+
 ## Moved and retired entries
 
-Each earlier entry now carries `guideStatus` (current, moved or retired), and moved entries carry `nowAt` with the page that holds the claim today. Learning cards also carry `nowId`. The rows above are unchanged, and their links redirect.
+Each earlier entry now carries `guideStatus` (current, moved, retired or, since 2 December, restored), and moved entries carry `nowAt` with the page that holds the claim today. Learning cards also carry `nowId`. The rows above are unchanged, and their links redirect.
 
 | Group | Moved | Retired | Now on |
 | --- | --- | --- | --- |

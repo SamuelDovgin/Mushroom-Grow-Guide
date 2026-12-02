@@ -178,7 +178,7 @@ export const guarded = [
   '30 minutes at 15 psi', 'four to seven weeks from injecting', 'mom jar'
 ];
 
-// The decisions behind the values. Newest first. [date, decision, why, pages]
+// The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
   ['2026-12-02', `Start from a ${'Back to the Roots'} oyster kit: fruit it, clone a young pearl oyster onto agar, and bank the clone. Do the same with ${'lion’s mane'} from a kit bought on sale.`, 'Fruiting a kit teaches the fruiting half first, and a clone of a healthy mushroom gives a culture for the price of the kit. Pearl oyster is the same species as blue oyster, so the vault, the working line and the bucket stay as they were. The Harbor Blue syringe stays the fallback if a clone fails or a named strain is wanted.', ['plan', 'today', 'kits', 'cards']],

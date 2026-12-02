@@ -26,8 +26,10 @@
     ],
     "terms": [],
     "guideClaim": "Buy a fully colonized, ready-to-fruit oyster kit.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-1"
   },
   {
     "id": "start-2",
@@ -54,8 +56,10 @@
     ],
     "terms": [],
     "guideClaim": "Look for “ready to fruit” or “fully colonized” on the listing.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-2"
   },
   {
     "id": "start-3",
@@ -88,8 +92,10 @@
     ],
     "terms": [],
     "guideClaim": "Start with a grey, pearl, or blue oyster kit suited to your room.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-3"
   },
   {
     "id": "start-4",
@@ -118,8 +124,10 @@
     ],
     "terms": [],
     "guideClaim": "Compare complete kits by delivered price, room temperature, and included supplies.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-4"
   },
   {
     "id": "start-5",
@@ -144,8 +152,10 @@
     ],
     "terms": [],
     "guideClaim": "Use grow reports to spot practical questions to ask before buying.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-5"
   },
   {
     "id": "start-6",
@@ -170,8 +180,10 @@
     ],
     "terms": [],
     "guideClaim": "Try one block first, then compare delivered cost per block.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-6"
   },
   {
     "id": "start-7",
@@ -198,8 +210,10 @@
     ],
     "terms": [],
     "guideClaim": "One ready-to-fruit kit and a mister if the kit needs one.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "start-7"
   },
   {
     "id": "fundamentals-1",
@@ -342,8 +356,10 @@
     ],
     "terms": [],
     "guideClaim": "Choose a washable spot with indirect light, room air, and a stable temperature.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "environment-1"
   },
   {
     "id": "environment-2",
@@ -374,8 +390,10 @@
     ],
     "terms": [],
     "guideClaim": "Read the supplier’s directions before opening or soaking the block.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "environment-2"
   },
   {
     "id": "environment-3",
@@ -406,8 +424,10 @@
     ],
     "terms": [],
     "guideClaim": "Plan for roughly one to three weeks after activating a ready-to-fruit oyster kit.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "environment-3"
   },
   {
     "id": "environment-4",
@@ -853,8 +873,10 @@
     ],
     "terms": [],
     "guideClaim": "An oyster bucket with purchased spawn is a good first DIY project.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/recipes",
+    "nowId": "recipes-6"
   },
   {
     "id": "recipes-7",
@@ -878,8 +900,10 @@
     ],
     "terms": [],
     "guideClaim": "Use the UW–Madison bucket protocol with clean hardwood chips and oyster spawn.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/recipes",
+    "nowId": "recipes-7"
   },
   {
     "id": "recipes-8",
@@ -909,8 +933,10 @@
     ],
     "terms": [],
     "guideClaim": "Use a documented low-tech pellet method built for oyster spawn.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/recipes",
+    "nowId": "recipes-8"
   },
   {
     "id": "recipes-9",
@@ -937,8 +963,10 @@
     ],
     "terms": [],
     "guideClaim": "It is a dry blend of equal weights hardwood and soy hulls.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/recipes",
+    "nowId": "recipes-9"
   },
   {
     "id": "recipes-10",
@@ -977,8 +1005,10 @@
     ],
     "terms": [],
     "guideClaim": "Choose a complete guide from a university extension or the supplier of your spawn.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/recipes",
+    "nowId": "recipes-10"
   },
   {
     "id": "troubleshoot-1",
@@ -1141,8 +1171,10 @@
     ],
     "terms": [],
     "guideClaim": "Check activation date, strain temperature, moisture, and air exchange.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/start",
+    "nowId": "troubleshoot-5"
   },
   {
     "id": "equipment-1",
@@ -1171,8 +1203,10 @@
     ],
     "terms": [],
     "guideClaim": "Start with a kit, its mister if required, a tray, and a scale for logging.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/equipment",
+    "nowId": "equipment-1"
   },
   {
     "id": "equipment-2",
@@ -1200,8 +1234,10 @@
     ],
     "terms": [],
     "guideClaim": "It manages humidity, air exchange, light, and sometimes temperature.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/equipment",
+    "nowId": "equipment-2"
   },
   {
     "id": "equipment-3",
@@ -1374,8 +1410,10 @@
     ],
     "terms": [],
     "guideClaim": "Use the care checklist for the current stage of each active batch.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/equipment",
+    "nowId": "grows-2"
   },
   {
     "id": "grows-3",
@@ -1405,8 +1443,10 @@
     ],
     "terms": [],
     "guideClaim": "Choose a method based on your goal, indoor temperature, and budget.",
-    "guideStatus": "retired",
-    "guideStatusDate": "2026-12-01"
+    "guideStatus": "restored",
+    "guideStatusDate": "2026-12-02",
+    "nowAt": "learn/equipment",
+    "nowId": "grows-3"
   },
   {
     "id": "lab-46",
