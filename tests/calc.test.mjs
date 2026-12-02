@@ -73,6 +73,7 @@ test('run sheet status against today', () => {
 
 test('where you are on the route', () => {
   assert.equal(currentStage({}), 'kit');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: {} }, '2026-12-02'), 'kit');
   assert.equal(currentStage({ arrival: '2026-12-03', done: {} }), 'bench');
   assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x' } }), 'clone');
   assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x', clone: 'x' } }), 'bank');

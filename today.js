@@ -102,14 +102,12 @@ export function todayPage(state) {
     </section>`);
 }
 
-// Home page: where you are and what is next.
-export function homeTasks(state) {
-  if (!state.plan.arrival) return '';
-  return nextTasks(state.plan, localDate(), 3, state.backupAt).map(item => {
-    const title = item.kind === 'loop' ? loopText[item.id][0] : taskText[item.id][0];
-    const href = item.kind === 'loop' ? loopText[item.id][2] : `#today/${item.id}`;
-    return `<li class="is-${item.status}"><a href="${href}"><b>${displayDate(item.date)}</b><span>${title}</span></a></li>`;
-  }).join('');
+export function homeTask(state) {
+  const [item] = nextTasks(state.plan, localDate(), 1, state.backupAt);
+  if (!item) return '';
+  const title = item.kind === 'loop' ? loopText[item.id][0] : taskText[item.id][0];
+  const href = item.kind === 'loop' ? loopText[item.id][2] : `#today/${item.id}`;
+  return `<p class="home-task is-${item.status}"><a href="${href}"><b>Next · ${displayDate(item.date)}</b><span>${title}</span></a></p>`;
 }
 
 export function applyPlanAction(state, { done, undo, date, loop, arrival }) {

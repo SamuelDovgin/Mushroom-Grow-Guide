@@ -3,6 +3,7 @@
 import { localDate, displayDate, grams, withDefaults } from './journal.js';
 import { harvestTotals, daysBetween } from './calc.js';
 import { routeData, siteMap, navLabel } from './site.js';
+import { nextBankCheck } from './bank-log.js';
 
 export const backupFileName = (day = localDate()) => `mushroom-lab-backup-${day}.json`;
 
@@ -37,11 +38,22 @@ export function recordsPage(state) {
   const vials = state.bank.filter(entry => entry.type === 'water').reduce((sum, entry) => sum + Math.max(0, entry.left), 0);
   const routes = siteMap.find(([group]) => group === 'Records')[1].filter(route => route !== 'records');
   const notice = backupNotice(state);
+  const buckets = state.grows.filter(grow => grow.method === 'Oyster bucket');
+  const running = buckets.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost').length;
+  const last = state.grows.flatMap(grow => grow.harvests ?? []).sort((a, b) => b.date.localeCompare(a.date))[0];
+  const picked = buckets.filter(grow => grow.harvests?.length);
+  const perBucket = picked.length ? grams(Math.round(harvestTotals(picked).grams / picked.length)) : '—';
+  const check = nextBankCheck(state);
   return `<dl class="metrics records-metrics">
       <div><dt>Batches logged</dt><dd>${state.grows.length}</dd></div>
       <div><dt>Harvested</dt><dd>${grams(totals.grams)}</dd></div>
       <div><dt>Vault vials left</dt><dd>${state.bank.length ? vials : '—'}</dd></div>
       <div><dt>Last backup</dt><dd>${state.backupAt ? displayDate(state.backupAt) : 'Never'}</dd></div>
+      ${state.grows.length || state.bank.length ? `
+      <div><dt>Buckets running</dt><dd>${running}</dd></div>
+      <div><dt>Last harvest</dt><dd>${last ? `${grams(last.weight)}, ${displayDate(last.date)}` : '—'}</dd></div>
+      <div><dt>Harvest per bucket</dt><dd>${perBucket}</dd></div>
+      <div><dt>Next vault check</dt><dd>${check ? displayDate(check) : '—'}</dd></div>` : ''}
     </dl>
     <ul class="hub-grid">${routes.map(route => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${routeData[route][1]}</span></a></li>`).join('')}</ul>
     <section class="lab-section" id="records-backup" aria-labelledby="backup-title">

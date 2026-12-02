@@ -18,7 +18,7 @@
     <div class="shell header-inner">
       <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span class="brand-the">The </span>Mushroom Lab</a>
       <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#start">Start</a><a href="#learn">Learn</a><a href="#lab">Lab</a><a href="#today">Grow</a><a href="#records">Records</a>
+        <a href="#start">Start</a><a href="#learn">Learn</a><a href="#lab">Lab</a><a href="#today">Today</a><a href="#records">Records</a>
       </nav>
       <div class="header-actions">
         <a class="journal-link" href="#today">Today</a>
@@ -29,7 +29,7 @@
       <nav class="shell site-menu-inner" aria-label="All sections"></nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div id="home"></div>
     <div class="shell inner" id="view" hidden></div>
     <noscript><p class="shell">Enable JavaScript to use the guide and growing tools. For a first grow, see <a href="https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/">UF/IFAS Growing Mushrooms at Home</a>.</p></noscript>
@@ -37,7 +37,10 @@
   <footer class="footer">
     <div class="shell">
       <div class="footer-top"><a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>The Mushroom Lab</a><p class="help">Your records are saved only in this browser. <a href="#records/backup">Save a backup file</a> to keep them safe.</p></div>
-      <nav class="footer-map" aria-label="Site map"></nav>
+      <details class="footer-directory">
+        <summary>Site map</summary>
+        <nav class="footer-map" aria-label="Site map"></nav>
+      </details>
     </div>
   </footer>
 </body>

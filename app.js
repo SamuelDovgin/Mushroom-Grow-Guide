@@ -36,7 +36,7 @@ function renderHome() {
 /* ---------- Routing ---------- */
 function getRoute() {
   const [route, anchor, redirected] = parseHash(location.hash.slice(1));
-  if (redirected) history.replaceState(null, '', '#' + redirected);
+  if (redirected) history.replaceState(history.state, '', '#' + redirected);
   return [route, anchor];
 }
 
@@ -95,7 +95,7 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
   const group = groupOf(route);
   document.querySelectorAll('.header a, .footer a').forEach(item => {
     const target = item.hash.slice(1);
-    const current = target === route || (item.closest('.primary-nav') && group && item.textContent === group);
+    const current = target === route || (item.closest('.primary-nav') && target === groupHome[group]);
     if (current) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   });
@@ -270,8 +270,8 @@ view.addEventListener('change', event => {
   }
   if (dataset.shop) {
     state.shopping[dataset.shop] = checked;
-    const count = document.querySelector('#start-check-count');
-    if (count) count.textContent = `${view.querySelectorAll('[data-shop]:checked').length} of ${view.querySelectorAll('[data-shop]').length} ready`;
+    const group = event.target.closest('[data-checklist]');
+    if (group) group.querySelector('[data-check-count]').textContent = `${group.querySelectorAll('[data-shop]:checked').length} of ${group.querySelectorAll('[data-shop]').length} ready`;
     persist();
   }
   if (dataset.read) {
@@ -403,11 +403,52 @@ document.addEventListener('click', event => {
   if (!menu.hidden && !event.target.closest('.header')) setMenu(false);
 });
 
+/* ---------- Return to the source of a guide link ---------- */
+history.scrollRestoration = 'manual';
+const currentPage = () => home.hidden ? view : home;
+const linksTo = (page, href) => [...page.querySelectorAll('a[href^="#"]')].filter(link => link.getAttribute('href') === href);
+
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  const main = document.getElementById('main');
+  main.focus({ preventScroll: true });
+  main.scrollIntoView();
+});
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  const href = link?.getAttribute('href');
+  if (!href || href === '#main' || href === location.hash || (link.target && link.target !== '_self')) return;
+
+  const page = currentPage();
+  const openDetails = [...page.querySelectorAll('details')].flatMap((details, index) => details.open ? [details.id || index] : []);
+  history.replaceState({ ...history.state, guidePosition: {
+    x: window.scrollX, y: window.scrollY, openDetails, href, linkIndex: linksTo(page, href).indexOf(link)
+  } }, '');
+});
+
+function restoreGuidePosition(position) {
+  const page = currentPage();
+  const opened = new Set(position.openDetails);
+  page.querySelectorAll('details').forEach((details, index) => { details.open = opened.has(details.id || index); });
+  const link = linksTo(page, position.href)[position.linkIndex];
+  (link ?? page.querySelector('h1'))?.focus({ preventScroll: true });
+  window.scrollTo(position.x, position.y);
+  updateToc();
+}
+
 window.addEventListener('hashchange', event => {
   setMenu(false);
   if (location.hash === '#main') return;
   const [route, anchor] = getRoute();
   const previousRoute = parseHash(new URL(event.oldURL).hash.slice(1))[0];
+  const position = history.state?.guidePosition;
+  if (position) {
+    if (route !== previousRoute) render();
+    restoreGuidePosition(position);
+    return;
+  }
   if (documentRoutes.has(route) && route === previousRoute) {
     const target = anchorTarget(route, anchor);
     if (target && !target.hidden) {
@@ -421,4 +462,6 @@ window.addEventListener('hashchange', event => {
   }
   render({ navigate: true });
 });
-render({ navigate: Boolean(location.hash) });
+const initialPosition = history.state?.guidePosition;
+render({ navigate: Boolean(location.hash) && !initialPosition });
+if (initialPosition) restoreGuidePosition(initialPosition);

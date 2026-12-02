@@ -79,8 +79,8 @@ export function strainSection(number) {
         <li><strong>Room fit.</strong> North Spore calls it a very productive commercial strain from Pennsylvania that fruits best cool but performs in warmer months. Its figure: 1–2 lb from the first flush of a 5 lb supplemented block.</li>
         <li><strong>Bankable.</strong> Blue oyster cultures keep in the fridge, which the water-vial bank relies on.</li></ul></div>
       <div class="lab-recipe-overview"><p class="lab-eyebrow">WHY THE STRAIN MATTERS</p><h3>Strains differ more than colors do</h3><ul>
-        <li>Across 19 oyster strains on the same straw, biological efficiency ran from about 17% to 76%.</li>
-        <li>Three oyster strains differed by a few degrees in the temperature they needed before fruiting, worth 10–15% of yield.</li>
+        <li>Three commercial oyster strains differed by a few degrees in the temperature they needed before fruiting, worth up to 10–15% of yield.</li>
+        <li>Across 19 strains of pink, pearl and phoenix oyster and their crosses on the same straw, biological efficiency ran from about 17% to 76%. That range compares species as well as strains.</li>
         <li>The sellers’ ranges above are their own figures, not trials. A named strain with a stated range is still the cheapest way to cut the gamble.</li></ul></div>
     </div>
     <div class="callout"><p><strong>Your second culture is ${R.second.name.toLowerCase()},</strong> from a kit bought on sale (${price(R.second.kitId)} listed) and cloned the same way. A ${price(R.second.catalogId)} ${catalog.get(R.second.catalogId)[4]} syringe is its fallback, and the shopping list ranks every seller of both cultures with shipping and guarantees. For a second oyster, the one to add is Field & Forest’s PoHu grain spawn (${price('pohu-grain')} for 4 lb): it lists fruiting at 55–85 °F, so it keeps producing when summer pushes your room past 70 °F. Spawn a bucket from the bag and plate two or three kernels in the still-air box to bank it.</p></div>

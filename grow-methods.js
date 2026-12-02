@@ -208,7 +208,7 @@ export function growMethodsPage() {
           <tr><th scope="row">Golden (<i>P. citrinopileatus</i>)</th><td>21–29 °C</td><td>Never: it is invasive in North America</td></tr>
         </tbody>
       </table></div>
-    <p><strong>Buy a named strain from a seller who lists its fruiting range.</strong> Strains differ widely: across 19 oyster strains grown on the same straw, biological efficiency ranged from about 17% to 76%, and in two studies the fastest-growing strains weren’t the most productive. Your kit doesn’t name its strain, so your harvest log is how you judge it; ‘Harbor Blue’, below, is the named fallback.</p>
+    <p><strong>Buy a named strain from a seller who lists its fruiting range.</strong> Oysters vary a lot by species and strain: across 19 strains of pink, pearl and phoenix oyster grown on the same straw, biological efficiency ranged from about 17% to 76%, and in two studies the fastest-growing strains weren’t the most productive. Your kit doesn’t name its strain, so your harvest log is how you judge it; ‘Harbor Blue’, below, is the named fallback.</p>
     ${sourcesLine('pleurotusFactors', 'strainYield1997', 'strainYield2011', 'basementStrains', 'tierGold')}
   </section>
 

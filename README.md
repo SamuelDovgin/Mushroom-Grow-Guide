@@ -1,6 +1,6 @@
 # The Mushroom Lab
 
-A static guide to one plan: buy a ‘Harbor Blue’ blue oyster culture once, bank it in a fridge vault, and grow rolling buckets from it for years. No build step; open `index.html` through any static server.
+A static guide to fruiting a pearl oyster kit, saving a culture from it, and growing a series of buckets. A named ‘Harbor Blue’ culture is the fallback. Serve `index.html` with any static server. The site has no build step.
 
 ```sh
 python3 -m http.server 8417   # then open http://localhost:8417

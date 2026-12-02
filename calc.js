@@ -78,11 +78,10 @@ export function dayNumber(id) {
 // The next few open items, for the home page.
 export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !row.done).slice(0, count);
 
-// Where the grower is on the route: the five-step strip on the home page.
-export const stages = [['kit', 'Kit'], ['bench', 'Bench'], ['clone', 'Clone'], ['bank', 'Bank'], ['grain', 'Grain'], ['bucket', 'Bucket']];
-export function currentStage(plan = {}) {
+// The current milestone on the home page.
+export function currentStage(plan = {}, today = '') {
   const done = plan.done ?? {};
-  if (!plan.arrival) return 'kit';
+  if (!plan.arrival || (today && plan.arrival > today)) return 'kit';
   if (!done.controls) return 'bench';
   if (!done.clone) return 'clone';
   if (!done.bank) return 'bank';

@@ -17,13 +17,13 @@ export const startChecklist = [
   'A young, firm mushroom chosen to clone before you pick the rest'
 ];
 
-// [schedule task, what happens, the detail]
-const firstWeeks = () => [
-  ['arrive', 'Soak it, then start misting', `Soak the kit ${R.kit.soakHours} hours as its booklet says, set it in indirect light, and mist it ${R.kit.sprays} sprays twice a day. Build the still-air box the same day.`],
-  ['pins', 'Pins', `Tiny mushrooms show ${R.kit.pinWeek} after the soak. Keep misting; they grow fast, and clone day comes while they are young and firm.`],
-  ['clone', 'Clone day', `Tear a young, firm mushroom open in the still-air box and put ${R.clone.pieces} pieces of its inside on each of ${R.clone.plates} bought plates.`],
-  ['kitpick', 'Pick the rest', `Twist the cluster off at ${R.kit.capIn}-inch caps, before the edges flatten and drop spores. Weigh it and log it in My grows.`],
-  ['kitbonus', 'The bonus crop', 'Rest the kit, then grow a second crop the way the booklet describes. The clone plates are growing in the meantime.']
+// The timeline orients a new grower. The linked plan cards carry the instructions.
+const firstWeeks = [
+  ['arrive', 'Set up the kit', '#plan/kit', 'Follow the kit booklet. If you’re cloning later, set up the bench while the kit grows.'],
+  ['pins', 'Watch for pins', '#plan/kit', 'Pins are the first tiny mushrooms. Keep misting and watch how quickly they grow.'],
+  ['clone', 'Clone a young mushroom', '#plan/clone', 'If you’re saving a culture, choose a young, firm mushroom before picking the rest.'],
+  ['kitpick', 'Pick the rest', '#after-harvest/pick', 'Weigh what you pick and log it in My grows.'],
+  ['kitbonus', 'Grow a bonus crop', '#plan/kit', 'Use the booklet to start a second crop while the clone plates grow.']
 ];
 
 function whenCell(id, dates) {
@@ -31,27 +31,39 @@ function whenCell(id, dates) {
   return dates?.[id]?.date ? `${day} · ${displayDate(dates[id].date)}` : day;
 }
 
+function checklistGroup(title, items, offset, checkedItems) {
+  const checked = items.filter((_, i) => checkedItems[i + offset]).length;
+  return `<div class="start-check-group" data-checklist>
+    <h3>${title}</h3><p class="help" data-check-count>${checked} of ${items.length} ready</p>
+    <div class="stack">${items.map((item, i) => {
+      const id = i + offset;
+      return `<label class="inline"><input type="checkbox" data-shop="${id}" ${checkedItems[id] ? 'checked' : ''}> ${item}</label>`;
+    }).join('')}</div>
+  </div>`;
+}
+
 export function startPage(state, kitCards) {
   const kit = catalog.get(R.parent.kitId), lionKit = catalog.get(R.second.kitId);
   const dates = state.plan?.arrival ? planDates(state.plan) : null;
-  const checked = startChecklist.filter((_, i) => state.shopping?.[i]).length;
+  const checkedItems = state.shopping ?? {};
+  const kitChecks = 4;
   return `<section class="panel start-intro">
     <p class="eyebrow">YOUR START</p>
     <h2>A ${escape(R.parent.name.toLowerCase())} kit, arriving ${displayDate(R.parent.arrives)}</h2>
     <p>Your ${escape(kit[1])} (${money(kit[3])}) starts the whole route. Fruit it to learn how mushrooms grow, clone a young mushroom from it onto agar, and that clone becomes the culture you grow from for years. ${R.second.name} comes the same way, from a ${escape(lionKit[1].toLowerCase())} bought on sale.</p>
-    <p class="chips"><a class="chip" href="#plan/kit">Fruit the kit</a><a class="chip" href="#plan/clone">Clone day</a><a class="chip" href="#today">Your run sheet</a><a class="chip" href="#plan">The whole plan</a></p>
+    <p class="chips"><a class="chip" href="#today">${dates ? 'Your run sheet' : 'Set your start date'}</a><a class="chip" href="#purchase">Shopping list</a><a class="chip" href="#plan">The whole plan</a></p>
   </section>
 
   <div class="two start-two">
     <section class="panel" id="start-checklist">
       <h2>First-kit checklist</h2>
-      <p class="help" id="start-check-count">${checked} of ${startChecklist.length} ready</p>
-      <div class="stack">${startChecklist.map((item, i) => `<label class="inline"><input type="checkbox" data-shop="${i}" ${state.shopping?.[i] ? 'checked' : ''}> ${item}</label>`).join('')}</div>
+      ${checklistGroup('Ready the kit', startChecklist.slice(0, kitChecks), 0, checkedItems)}
+      ${checklistGroup('If you’ll clone from the kit', startChecklist.slice(kitChecks), kitChecks, checkedItems)}
     </section>
     <section class="panel" id="start-weeks">
       <h2>From the box to clone day</h2>
       ${dates ? '' : '<p class="help">Enter the day the kit arrives on the <a href="#today">Today</a> page and these get dates.</p>'}
-      <ol class="steps start-steps">${firstWeeks().map(([id, title, text]) => `<li><span class="when">${whenCell(id, dates)}</span><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol>
+      <ol class="steps start-steps">${firstWeeks.map(([id, title, href, text]) => `<li><span class="when">${whenCell(id, dates)}</span><h3><a href="${href}">${title}</a></h3><p>${text}</p></li>`).join('')}</ol>
       ${sourcesLine('roots', 'labskills')}
     </section>
   </div>
@@ -62,12 +74,11 @@ export function startPage(state, kitCards) {
   </section>
 
   <section class="block" id="start-next">
-    <h2>Then</h2>
+    <h2>Choose what to do next</h2>
     <ul class="hub-grid">
       <li><a class="hub-card" href="#finder"><strong>Find your method</strong><span>Three questions, one suggestion for where to go after a kit.</span></a></li>
       <li><a class="hub-card" href="#lab"><strong>Cultivation Lab</strong><span>Every bench session in order, from the pot run to packing a bucket.</span></a></li>
       <li><a class="hub-card" href="#mushroom-tiers/guide"><strong>Six common mushrooms</strong><span>The common culinary mushrooms in one short list, each linked to its profile.</span></a></li>
-      <li><a class="hub-card" href="#purchase"><strong>Shopping list</strong><span>The bench order, priced, with both kits and the fallback cultures.</span></a></li>
     </ul>
   </section>`;
 }
