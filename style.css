@@ -1277,7 +1277,9 @@ Merged into style.css at the end of the rebuild. */
 .guide-num span{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--forest);color:#fff;font-size:.8rem;font-weight:750}
 .guide-num em{font-style:normal;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);background:var(--gold);padding:.12rem .45rem;border-radius:999px}
 .guide-stop h3{margin:0;font-size:1.05rem}
-.guide-stop h3 a{color:var(--forest);text-decoration:none}
+.guide-stop h3 a{display:flex;align-items:center;gap:.4rem;color:var(--forest);text-decoration:none}
+.guide-stop-icon{flex:none}
+.guide-stop-icon .sg-icon{width:2.125rem;height:2.125rem}
 .guide-stop h3 a:hover{text-decoration:underline}
 .guide-stop>p:not(.guide-num){margin:0;font-size:.86rem;color:var(--muted);line-height:1.45}
 .guide-stop ul{list-style:none;margin:.3rem 0 0;padding:.5rem 0 0;border-top:1px solid var(--line);display:grid;gap:.3rem;font-size:.88rem}

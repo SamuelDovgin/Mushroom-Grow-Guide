@@ -64,12 +64,12 @@ const topics = () => [
 // The big card at the top of home: the whole guide in the order a grower uses it, six stops, each
 // with its pages. The stop that holds the current step of the route is marked.
 const guideStops = () => [
-  ['start', 'Get ready', 'Your kit, a first-kit checklist, and the one order for the bench.', [['Start here', '#start'], ['Find your method', '#finder'], ['Kits', '#kits'], ['Shopping list', '#purchase']]],
-  ['plan', 'Know the plan', 'The whole route on one clock, from the kit to the next bucket, as cards.', [['The plan', '#plan'], ['Eight rules', '#plan/rules'], ['Clone day', '#plan/clone'], [R.second.name, '#plan/lion'], ['Decision log', '#decision-log']]],
-  ['learn', 'Learn the why', `${cardIds.length} short cards, and the pages that go deeper.`, [['Learning cards', '#learn'], ['Your first kit', '#learn/start'], ['Choose a species', '#mushroom-tiers'], ['Why this route', '#grow-methods'], ['Sources', '#resources']]],
-  ['lab', 'At the bench', 'Every session in the still-air box, in order, each with a card to print.', [['Cultivation Lab', '#lab'], ['Bench cards', '#cards'], ['Bench and methods', '#starter-lab'], ['Recipes', '#recipes'], ['Culture bank', '#culture-bank']]],
-  ['grow', 'Grow and fix', 'What to do today, and what to do when something looks wrong.', [['Today', '#today'], ['Fix a problem', '#fix'], ['My setup', '#setup'], ['Calculators', '#calculators'], ['After the harvest', '#after-harvest']]],
-  ['records', 'Keep records', 'Every batch traced to its culture, the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
+  ['start', 'mushrooms', 'Get ready', 'Your kit, a first-kit checklist, and the one order for the bench.', [['Start here', '#start'], ['Find your method', '#finder'], ['Kits', '#kits'], ['Shopping list', '#purchase']]],
+  ['plan', 'wedge', 'Know the plan', 'The whole route on one clock, from the kit to the next bucket, as cards.', [['The plan', '#plan'], ['Eight rules', '#plan/rules'], ['Clone day', '#plan/clone'], [R.second.name, '#plan/lion'], ['Decision log', '#decision-log']]],
+  ['learn', 'slant', 'Learn the why', `${cardIds.length} short cards, and the pages that go deeper.`, [['Learning cards', '#learn'], ['Your first kit', '#learn/start'], ['Choose a species', '#mushroom-tiers'], ['Why this route', '#grow-methods'], ['Sources', '#resources']]],
+  ['lab', 'box', 'At the bench', 'Every session in the still-air box, in order, each with a card to print.', [['Cultivation Lab', '#lab'], ['Bench cards', '#cards'], ['Bench and methods', '#starter-lab'], ['Recipes', '#recipes'], ['Culture bank', '#culture-bank']]],
+  ['grow', 'bucket', 'Grow and fix', 'What to do today, and what to do when something looks wrong.', [['Today', '#today'], ['Fix a problem', '#fix'], ['My setup', '#setup'], ['Calculators', '#calculators'], ['After the harvest', '#after-harvest']]],
+  ['records', 'jar', 'Keep records', 'Every batch traced to its culture, the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
 ];
 // The stop each stage of the route belongs to: the kit is getting ready, the bench work runs through
 // the first grain bag, and the bucket is growing.
@@ -77,15 +77,15 @@ const stopOfStage = { kit: 'start', bench: 'lab', clone: 'lab', bank: 'lab', gra
 
 function guideCard(stage) {
   const here = stopOfStage[stage];
-  return `<section class="home-block home-guide" aria-labelledby="guide-title">
+  return `<section class="home-block home-guide sg-tokens" aria-labelledby="guide-title">
       <div class="home-guide-head">
         <div><p class="eyebrow">THE WHOLE GUIDE, IN ORDER</p><h2 id="guide-title">From your kit to a vault and rolling buckets</h2>
           <p class="home-guide-lede">Six stops, in the order you’ll use them. Each opens the pages for that stage; the marked stop is where you are on the route now.</p></div>
         <div class="actions"><a class="button" href="#start">Start here</a></div>
       </div>
-      <ol class="guide-stops">${guideStops().map(([id, title, text, links], i) => `<li class="guide-stop${id === here ? ' is-here' : ''}"${id === here ? ' aria-current="step"' : ''}>
+      <ol class="guide-stops">${guideStops().map(([id, icon, title, text, links], i) => `<li class="guide-stop${id === here ? ' is-here' : ''}"${id === here ? ' aria-current="step"' : ''}>
         <p class="guide-num"><span>${i + 1}</span>${id === here ? '<em>You are here</em>' : ''}</p>
-        <h3><a href="${links[0][1]}">${title}</a></h3>
+        <h3><a href="${links[0][1]}"><span class="guide-stop-icon" aria-hidden="true">${icons[icon]}</span>${title}</a></h3>
         <p>${text}</p>
         <ul>${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
       </li>`).join('')}</ol>
