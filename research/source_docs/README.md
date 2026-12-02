@@ -1,6 +1,6 @@
 # Source catalog
 
-**395 records · 44 PDFs · 178 compressed full-text articles · 177 URL-only records.**
+**399 records · 44 PDFs · 178 compressed full-text articles · 181 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -1219,6 +1219,50 @@ Mycoponics grows mycelium on porous ceramic tubes fed with liquid nutrient mediu
 Appraised from the abstract. A laboratory system with custom ceramics and a defined medium; yield per run and contamination over repeated runs are not in the abstract. A far-horizon method, not a home route.
 
 [Original source](https://doi.org/10.1002/biot.70184) · [Rights statement](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="s109"></a>
+### S109 · Care and handling of cultures of the cultivated mushroom (Agaricus bisporus)
+
+Daniel J. Royse, Vija Wilkinson. Undated · Extension guidance
+
+Penn State’s mushroom lab guide for Agaricus cultures: grow a received culture 2–4 weeks to confirm its typical traits, move it to fresh agar within 1–2 weeks, take pieces no larger than 3 × 3 mm from several areas but never the original center plug or a sector, check new transfers weekly for sectoring, store 4–6-week-old agar cultures at 4 °C for up to 4 months, transfer room-temperature cultures at least every 60 days, and keep cultures in liquid nitrogen, as the lab has since the early 1980s. “No method is available to determine the ultimate productivity of a culture on agar.”
+
+Button mushroom practice from a university lab. It gives no passage limit, and its long-term step needs liquid nitrogen. Linked, not captured: no open license.
+
+[Original source](https://plantpath.psu.edu/about/facilities/mushroom/cultures-spawn/care-handling.pdf)
+
+<a id="s110"></a>
+### S110 · Liquid mycelium culture: recipe, professional method and mistakes to avoid
+
+Undated · Manufacturer or vendor guidance
+
+Advises working from a mother culture on agar or a slant, making separate working cultures for production, and labeling generations G0, G1, G2. Repeated liquid-to-liquid expansion raises the risk of genetic drift and declining vigor, and grain-to-grain expansion risks drift, senescence and latent contaminants. Gives no safe number of generations.
+
+Supplier guidance with no data behind the limits. Linked, not captured: no open license.
+
+[Original source](https://lamycosphere.com/en/blogs/the-futur-is-fungi/culture-liquide-de-mycelium-recette-methode-pro-erreurs-a-eviter)
+
+<a id="s111"></a>
+### S111 · Liquid Fungi frequently asked questions: culture generation and mother cultures
+
+Undated · Manufacturer or vendor guidance
+
+Mother cultures are kept on plates or slants at 39 °F and rotated out every three months; every liquid culture sold is G2, made directly from a living sample on a plate.
+
+One vendor’s stated practice, not a test of how long its lines hold. Linked, not captured: no open license.
+
+[Original source](https://liquidfungi.com/apps/frequently-asked-questions)
+
+<a id="s112"></a>
+### S112 · Fungi Perfecti mushroom grain spawn: getting started
+
+Undated · Manufacturer or vendor guidance
+
+Sells only first- or second-generation grain masters, each expandable up to 1,000 times its mass, and describes expanding grain ten times and then each second-generation bag ten times, so one bag makes 100.
+
+Vendor guidance; it does not measure yield across those generations. Linked, not captured: no open license.
+
+[Original source](https://fungi.com/blogs/articles/mushroom-grain-spawn)
 
 <a id="pmc13302646"></a>
 ### PMC13302646 · Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods

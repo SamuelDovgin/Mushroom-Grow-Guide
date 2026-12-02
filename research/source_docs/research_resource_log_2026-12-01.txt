@@ -4450,3 +4450,9 @@ Class: local capture of open-access articles
 Used in: culture bank page, "How fast cultures wear out"
 Finding: Six PubMed Central open-access PDFs added: S09, PMC6733957, PMC10397519 and PMC11766388 beside their existing JATS text, and first local copies of S33 and PMC13321679. Five reading-queue records were appraised from their full text.
 Limits: Each copy keeps its own license (CC BY, CC BY-NC for S33, CC BY-NC-ND for PMC13321679). The enoki study S98 is not open access and stays a link.
+
+[S109–S112] Culture practice guides from a university lab and three suppliers (added 2 December 2026)
+Class: extension and vendor guidance
+Used in: culture bank page, "How experienced home growers handle it"
+Finding: Penn State's culture handling guide, La Mycosphère's liquid culture guide, Liquid Fungi's FAQ and Fungi Perfecti's grain spawn page, each summarized with the practice it states.
+Limits: Practice, not trials. None carries an open license, so each stays a link and no copy is kept.

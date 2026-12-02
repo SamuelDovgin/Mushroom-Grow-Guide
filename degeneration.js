@@ -114,6 +114,51 @@ export function degenerationSection() {
     </div>
     ${sourcesLine('degeneration', 'volvaTissue2023', 'degenerationStraw', 'volvaSubculture2019', 'cordycepsYin2017', 'cordycepsSung2006', 'degenerationWang', 'agaricusDegen2026', 'degenerationReview', 'stametsP', 'ufSpawn')}
     <p class="help">Every paper above is kept in the guide’s <a href="https://github.com/SamuelDovgin/Mushroom-Grow-Guide/blob/main/research/source_docs/README.md#strain-degeneration-by-passage">research archive</a> as an open-access PDF or text, except the enoki study, which isn’t open access.</p>
+    ${practiceSection()}
+  </div>`;
+}
+
+// How experienced home growers and small labs keep a strain young, from their own published practice. These are
+// guides and supplier policies, not trials; each line says who does it.
+const routine = [
+  ['Bank first, while the culture is young', 'Clean up the isolate on agar, pick a uniform plate, and store many sealed copies before anything else: slants, water vials, or liquid nitrogen in a lab. Penn State’s mushroom lab has stored its cultures in liquid nitrogen since the early 1980s; Fungi Perfecti keeps master cultures under deep refrigeration so most of its strains are “genetically just a few weeks old.”', ['pennStateCultures', 'stametsP']],
+  ['Work forward, never back', 'A mother culture on agar or a slant feeds working cultures, and working cultures feed production. Nothing from production goes back into the bank. La Mycosphère’s rule: work from a mother culture, make working cultures for production, and label every generation G0, G1, G2.', ['laMycosphereLc']],
+  ['Keep each chain short', 'Vendors who state their numbers work close to the plate: Liquid Fungi makes every liquid culture jar straight from a living plate, so all of it is G2. Fungi Perfecti sells only first- or second-generation grain masters and describes two rounds of grain-to-grain expansion, ten bags each. La Mycosphère warns that jar-to-jar liquid culture risks drift and lost vigor, and grain-to-grain risks drift, senescence and hidden contaminants.', ['liquidFungiFaq', 'fpGrainSpawn', 'laMycosphereLc']],
+  ['Refresh on a schedule, not when it fails', 'Liquid Fungi rotates its mother cultures every three months; UF/IFAS re-plates stored mother cultures every 6–12 months; Penn State moves a new culture to fresh agar within one to two weeks, and transfers agar cultures kept out of the fridge at least every 60 days.', ['liquidFungiFaq', 'ufSpawn', 'pennStateCultures']],
+  ['Transfer the right piece', 'Take from the growing edge in small pieces, never from the original plug in the middle, and never from a sector that looks or grows differently. North Spore suggests switching between agar recipes now and then to slow senescence.', ['pennStateCultures', 'labskills']],
+  ['Judge by the harvest and keep a log', 'Penn State: “no method is available to determine the ultimate productivity of a culture on agar.” So the crop is the test: log each line’s transfer count and every harvest, and grow a new isolate beside the current line before switching.', ['pennStateCultures', 'degeneration']]
+];
+
+// [what, the usual limit, who says so]
+const limits = [
+  ['Liquid culture', 'Made from a plate each time, not jar to jar: G1–G2', 'Liquid Fungi; La Mycosphère gives no number but says to limit generations'],
+  ['Grain spawn', 'One grain master, then one or two grain-to-grain rounds', 'Fungi Perfecti'],
+  ['Mother culture on agar', 'Refreshed every 3–12 months, or kept frozen', 'Liquid Fungi; UF/IFAS; Penn State'],
+  ['Working cultures', 'Restarted from the bank rather than copied forward', 'Penn State; La Mycosphère; this guide’s vault']
+];
+
+function practiceSection() {
+  return `<div class="wear-practice" id="bank-practice">
+    <h4>How experienced home growers handle it</h4>
+    <p>Advanced hobbyists and small labs mostly don’t wait for a culture to fail. They keep a young, sealed bank, work forward from it, keep every chain short, and restart from the bank on a schedule. Here is that routine as university labs and culture sellers publish it, with who does each step.</p>
+    <ol class="practice-steps">${routine.map(([title, text, keys]) => `<li><strong>${title}</strong><p>${text}</p>${sourcesLine(...keys)}</li>`).join('')}</ol>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="The usual limits">
+      <table class="oyster-table stack-table wear-table"><caption>The usual limits, and who says so</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Usual limit</th><th scope="col">Who says so</th></tr></thead>
+        <tbody>${limits.map(([what, limit, who]) => `<tr><th scope="row">${what}</th><td data-label="Usual limit">${limit}</td><td data-label="Who says so">${who}</td></tr>`).join('')}</tbody>
+      </table></div>
+    <div class="wear-bought">
+      <h4>So when do they buy a fresh culture?</h4>
+      <p>No guide or study gives one passage number for it, and the strains differ too much for one to hold. Growers with a bank rarely need to rebuy: they restart from it, and re-bank from a revived vial before it runs low. They buy a fresh culture, or start again from a new clone or spores, when one of these happens:</p>
+      <ul class="practice-buy">
+        <li><strong>The bank is gone or fails its check:</strong> vials that won’t revive, or contamination in the stored copies.</li>
+        <li><strong>A freshly revived vial underperforms</strong> its own logged baseline. One slow bucket can be the room; two in a row from a new vial point at the culture.</li>
+        <li><strong>Sectoring, odd colors or contamination keep coming back</strong> after clean-up transfers.</li>
+        <li><strong>A better strain appears:</strong> they run it side by side against the current line and switch only if it wins.</li>
+      </ul>
+      <p><strong>A threshold from the data, for your plan.</strong> In the oyster line the harvest was about 11% lower by P5, 23% by P10 and 29% by P15. Keep working cultures at P${routeBand[0]}–P${routeBand[1]} from the vault, re-bank from a vault vial when the schedule says, and treat a revived vial whose buckets come in a quarter or more below your first buckets, two runs in a row, as the signal to buy a fresh named culture. That quarter is this guide’s suggestion, matching the P10 loss above, not a published standard.</p>
+    </div>
+    <p class="help">These practice guides and supplier pages are summarized in the <a href="https://github.com/SamuelDovgin/Mushroom-Grow-Guide/blob/main/research/source_docs/README.md#s109">research archive</a> (S109–S112) but linked rather than copied: unlike the open-access papers above, their licenses don’t allow a copy.</p>
   </div>`;
 }
 

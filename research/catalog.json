@@ -12062,5 +12062,65 @@
       "date": "2026-12-01",
       "method": "first pass by title and topic"
     }
+  },
+  {
+    "id": "S109",
+    "year": null,
+    "topics": [
+      "bank",
+      "agar"
+    ],
+    "title": "Care and handling of cultures of the cultivated mushroom (Agaricus bisporus)",
+    "url": "https://plantpath.psu.edu/about/facilities/mushroom/cultures-spawn/care-handling.pdf",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Penn State’s mushroom lab guide for Agaricus cultures: grow a received culture 2–4 weeks to confirm its typical traits, move it to fresh agar within 1–2 weeks, take pieces no larger than 3 × 3 mm from several areas but never the original center plug or a sector, check new transfers weekly for sectoring, store 4–6-week-old agar cultures at 4 °C for up to 4 months, transfer room-temperature cultures at least every 60 days, and keep cultures in liquid nitrogen, as the lab has since the early 1980s. “No method is available to determine the ultimate productivity of a culture on agar.”",
+    "limits": "Button mushroom practice from a university lab. It gives no passage limit, and its long-term step needs liquid nitrogen. Linked, not captured: no open license.",
+    "authors": [
+      "Daniel J. Royse",
+      "Vija Wilkinson"
+    ]
+  },
+  {
+    "id": "S110",
+    "year": null,
+    "topics": [
+      "liquid",
+      "bank"
+    ],
+    "title": "Liquid mycelium culture: recipe, professional method and mistakes to avoid",
+    "url": "https://lamycosphere.com/en/blogs/the-futur-is-fungi/culture-liquide-de-mycelium-recette-methode-pro-erreurs-a-eviter",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Advises working from a mother culture on agar or a slant, making separate working cultures for production, and labeling generations G0, G1, G2. Repeated liquid-to-liquid expansion raises the risk of genetic drift and declining vigor, and grain-to-grain expansion risks drift, senescence and latent contaminants. Gives no safe number of generations.",
+    "limits": "Supplier guidance with no data behind the limits. Linked, not captured: no open license."
+  },
+  {
+    "id": "S111",
+    "year": null,
+    "topics": [
+      "liquid",
+      "bank"
+    ],
+    "title": "Liquid Fungi frequently asked questions: culture generation and mother cultures",
+    "url": "https://liquidfungi.com/apps/frequently-asked-questions",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Mother cultures are kept on plates or slants at 39 °F and rotated out every three months; every liquid culture sold is G2, made directly from a living sample on a plate.",
+    "limits": "One vendor’s stated practice, not a test of how long its lines hold. Linked, not captured: no open license."
+  },
+  {
+    "id": "S112",
+    "year": null,
+    "topics": [
+      "bank",
+      "substrate"
+    ],
+    "title": "Fungi Perfecti mushroom grain spawn: getting started",
+    "url": "https://fungi.com/blogs/articles/mushroom-grain-spawn",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Sells only first- or second-generation grain masters, each expandable up to 1,000 times its mass, and describes expanding grain ten times and then each second-generation bag ten times, so one bag makes 100.",
+    "limits": "Vendor guidance; it does not measure yield across those generations. Linked, not captured: no open license."
   }
 ]

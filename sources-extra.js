@@ -1,5 +1,9 @@
 // Sources added for the plan, the run sheet, records and trials. [label, url]
 export const extraSources = {
+  pennStateCultures: ['Penn State · Care and handling of cultures of the cultivated mushroom (Royse and Wilkinson)', 'https://plantpath.psu.edu/about/facilities/mushroom/cultures-spawn/care-handling.pdf'],
+  laMycosphereLc: ['La Mycosphère · Liquid culture: recipes, method and the mistakes to avoid', 'https://lamycosphere.com/en/blogs/the-futur-is-fungi/culture-liquide-de-mycelium-recette-methode-pro-erreurs-a-eviter'],
+  liquidFungiFaq: ['Liquid Fungi · FAQ: G2 cultures and mother cultures rotated every three months', 'https://liquidfungi.com/apps/frequently-asked-questions'],
+  fpGrainSpawn: ['Fungi Perfecti · Mushroom grain spawn: first- or second-generation grain masters', 'https://fungi.com/blogs/articles/mushroom-grain-spawn'],
   volvaTissue2023: ['Frontiers in Microbiology · Paddy straw mushroom re-cloned 19 times: the harvest fell, then stopped (Zhao et al. 2023)', 'https://doi.org/10.3389/fmicb.2023.1210496'],
   volvaSubculture2019: ['Frontiers in Microbiology · Paddy straw mushroom growth over 18 months of transfers (Chen et al. 2019)', 'https://doi.org/10.3389/fmicb.2019.02045'],
   cordycepsYin2017: ['PLOS ONE · Cordyceps militaris degeneration over six generations (Yin et al. 2017)', 'https://doi.org/10.1371/journal.pone.0186279'],
