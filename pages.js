@@ -24,6 +24,7 @@ import { startPage } from './start.js';
 import { labPage } from './lab.js';
 import { recipesPage } from './recipes.js';
 import { setupPage } from './setup.js';
+import { whatsNewPage } from './whats-new.js';
 import { displayDate } from './journal.js';
 
 // A card's id is its module and position, unless it carries its own as a sixth element (the restored cards do).
@@ -98,6 +99,7 @@ export function renderPage(route, state) {
     case 'lab': return labPage();
     case 'recipes': return recipesPage(moduleCards(state, 'recipes'));
     case 'setup': return setupPage(state);
+    case 'whats-new': return whatsNewPage();
     case 'grow-methods': return growMethodsPage();
     case 'starter-lab': return starterLabPage();
     case 'culture-bank': return cultureBankPage();
