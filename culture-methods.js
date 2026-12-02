@@ -31,7 +31,7 @@ export const methods = [
       ['Watch for', 'Cloudy water, film or colored specks mean contamination: discard that vial closed. Use plain distilled water, not bacteriostatic water, which carries a benzyl alcohol preservative. Check water levels once a year.'],
       ['Species notes', 'Tropical wood-decay fungi in water survived far better at 15 °C than at 4 °C. Keep pink oyster vials at room temperature.']
     ]),
-    sources: ['richter2008', 'richter2016', 'richter2010', 'burdsall', 'croan1999', 'kishWater', 'bacteriostatic']
+    sources: ['castellani1963', 'richter2008', 'richter2016', 'richter2010', 'burdsall', 'croan1999', 'kishWater', 'bacteriostatic']
   },
   {
     id: 'slant', name: 'Agar slants in the fridge', aka: 'Backup slants · culture tubes', role: 'backup',

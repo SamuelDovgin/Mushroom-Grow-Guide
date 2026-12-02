@@ -20,7 +20,7 @@ export const displayDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString
 
 // Everything the site saves lives in one object. Older saves gain the newer fields with defaults.
 export function withDefaults(saved = {}) {
-  const state = { version: 1, grows: [], read: {}, shopping: {}, tasks: {}, purchaseQuantities: {}, bank: [], trials: [], backupAt: '', ...saved };
+  const state = { version: 1, grows: [], read: {}, shopping: {}, tasks: {}, purchaseQuantities: {}, bank: [], trials: [], backupAt: '', have: {}, listVariant: '', listHideHave: false, ...saved };
   state.plan = { arrival: '', done: {}, loops: {}, ...(saved.plan ?? {}) };
   state.plan.done ??= {};
   state.plan.loops ??= {};

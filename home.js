@@ -50,12 +50,11 @@ const guideStops = () => [
   ['learn', 'Learn the why', `${cardIds.length} short cards, and the pages that go deeper.`, [['Learning cards', '#learn'], ['Your first kit', '#learn/start'], ['Choose a species', '#mushroom-tiers'], ['Why this route', '#grow-methods'], ['Sources', '#resources']]],
   ['lab', 'At the bench', 'Every session in the still-air box, in order, each with a card to print.', [['Cultivation Lab', '#lab'], ['Bench cards', '#cards'], ['Bench and methods', '#starter-lab'], ['Recipes', '#recipes'], ['Culture bank', '#culture-bank']]],
   ['grow', 'Grow and fix', 'What to do today, and what to do when something looks wrong.', [['Today', '#today'], ['Fix a problem', '#fix'], ['My setup', '#setup'], ['Calculators', '#calculators'], ['After the harvest', '#after-harvest']]],
-  ['records', 'Keep records', 'Every batch traced to its culture, the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['What’s new', '#whats-new']]]
+  ['records', 'Keep records', 'Every batch traced to its culture, the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
 ];
 // The stop each stage of the route belongs to: the kit is getting ready, the bench work runs through
 // the first grain bag, and the bucket is growing.
 const stopOfStage = { kit: 'start', bench: 'lab', clone: 'lab', bank: 'lab', grain: 'lab', bucket: 'grow' };
-const restoredCards = modules.flatMap(([, , cards]) => cards).filter(card => card[5]).length;
 
 function guideCard(state) {
   const here = stopOfStage[currentStage(state.plan)];
@@ -63,7 +62,7 @@ function guideCard(state) {
       <div class="home-guide-head">
         <div><p class="eyebrow">THE WHOLE GUIDE, IN ORDER</p><h2 id="guide-title">From your kit to a vault and rolling buckets</h2>
           <p class="home-guide-lede">Six stops, in the order you’ll use them. Each opens the pages for that stage; the marked stop is where you are on the route now.</p></div>
-        <div class="actions"><a class="button" href="#start">Start here</a><a class="button secondary" href="#whats-new">What’s new</a></div>
+        <div class="actions"><a class="button" href="#start">Start here</a></div>
       </div>
       <ol class="guide-stops">${guideStops().map(([id, title, text, links], i) => `<li class="guide-stop${id === here ? ' is-here' : ''}"${id === here ? ' aria-current="step"' : ''}>
         <p class="guide-num"><span>${i + 1}</span>${id === here ? '<em>You are here</em>' : ''}</p>
@@ -71,7 +70,6 @@ function guideCard(state) {
         <p>${text}</p>
         <ul>${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
       </li>`).join('')}</ol>
-      <p class="home-guide-new"><strong>New in December:</strong> the route starts from your ${R.parent.name.toLowerCase()} kit, cloned onto agar; the earlier pages and ${restoredCards} learning cards are back; and the menu is regrouped into Start, Learn, Lab, Grow and Records. <a href="#whats-new">Everything that changed</a></p>
     </section>`;
 }
 

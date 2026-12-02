@@ -2,7 +2,7 @@
 import { initialState, saveState, localDate, submitJournal, displayDate } from './journal.js';
 import { refreshTool } from './tools.js';
 import { filterMushroomTiers } from './mushroom-tiers.js';
-import { refreshPurchasePage, updatePurchaseQuantity } from './purchase.js';
+import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded } from './purchase.js';
 import { refreshBankPlan, submitBank, bankAction, bankTracker } from './bank-log.js';
 import { initLifeChart } from './culture-bank.js';
 import { addItems } from './cart.js';
@@ -230,6 +230,25 @@ view.addEventListener('change', event => {
   }
   if (dataset.trialResult) { applyTrialAction(state, { result: [dataset.trialResult, event.target.value] }); persist(); return; }
   if ('backupLoad' in dataset) return loadBackup(event.target);
+  if ('listVariant' in dataset) {
+    state.listVariant = event.target.value;
+    persist();
+    render();
+    view.querySelector('[data-list-variant]:checked')?.focus({ preventScroll: true });
+    return;
+  }
+  if (dataset.have) {
+    state.have[dataset.have] = checked;
+    persist();
+    refreshListSums(view, state);
+    return;
+  }
+  if ('listHideHave' in dataset) {
+    state.listHideHave = checked;
+    persist();
+    view.querySelector('#purchase-lists')?.classList.toggle('hide-have', checked);
+    return;
+  }
   if (dataset.purchaseSelect || dataset.purchaseQuantity) {
     updatePurchaseQuantity(event.target, state.purchaseQuantities);
     refreshPurchasePage(view, state.purchaseQuantities, { filter: Boolean(dataset.purchaseSelect) });
@@ -300,6 +319,18 @@ view.addEventListener('click', event => {
   const itemsButton = event.target.closest('[data-add-items]');
   if (itemsButton) {
     addItemsFrom(itemsButton);
+    return;
+  }
+  if (event.target.closest('[data-list-add]')) {
+    let added = 0;
+    for (const row of stillNeeded(state)) {
+      if (state.purchaseQuantities[row.id]) continue;
+      state.purchaseQuantities[row.id] = row.qty;
+      added += 1;
+    }
+    const notice = persist();
+    refreshPurchasePage(view, state.purchaseQuantities);
+    view.querySelector('[data-list-status]').textContent = (added ? `Added ${added} ${added === 1 ? 'item' : 'items'} to My list, further down the page.` : 'Everything you still need is already on My list.') + notice;
     return;
   }
   const cardsToggle = event.target.closest('[data-cards]');

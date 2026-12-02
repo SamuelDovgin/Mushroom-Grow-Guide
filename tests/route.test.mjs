@@ -80,3 +80,28 @@ test('every page sits in exactly one menu group, and restored cards keep their o
   assert.equal(new Set(cardIds).size, cardIds.length, 'two learning cards share an id');
   for (const id of ['start-1', 'start-7', 'environment-3', 'troubleshoot-5', 'recipes-6', 'recipes-10', 'equipment-2', 'grows-3']) assert.ok(cardIds.includes(id), id);
 });
+
+test('shopping list versions: every item is priced, and the make-it-yourself ones buy nothing pre-made', async () => {
+  const { listVariants, variantTotals, variantRows } = await import('../shopping-lists.js');
+  const { withDefaults } = await import('../journal.js');
+  for (const variant of listVariants) for (const [, tier, items] of variant.groups) for (const [id, qty] of items) {
+    if (id) assert.ok(catalog.has(id), `${variant.id}: ${id}`);
+    assert.ok(Number.isInteger(qty) && qty > 0, `${variant.id}: ${id} quantity`);
+    assert.ok(['now', 'later', 'have'].includes(tier), `${variant.id}: tier ${tier}`);
+  }
+  const buys = variant => new Set(variant.groups.filter(([, tier]) => tier === 'now').flatMap(([, , items]) => items.map(([id]) => id)));
+  for (const variant of listVariants.filter(v => v.id !== 'plan')) {
+    for (const premade of ['poured-mea', 'slants', 'lc-lid', 'broth-kit', 'agar-mix']) assert.ok(!buys(variant).has(premade), `${variant.id} buys ${premade}`);
+    if (variant.id.startsWith('diy')) assert.ok(!buys(variant).has('sterile-grain'), `${variant.id} buys sterile grain`);
+    assert.ok(buys(variant).has('bucket-2'), `${variant.id} uses 2-gallon buckets`);
+  }
+  const state = withDefaults();
+  const diy = listVariants.find(v => v.id === 'diy-pot');
+  const before = variantTotals(diy, state);
+  const firstBuy = variantRows(diy, state)[0][2][0];
+  state.have[firstBuy.key] = true;
+  const after = variantTotals(diy, state);
+  assert.equal(before.toBuyCents - after.toBuyCents, firstBuy.cents, 'ticking “have it” takes the item off the total');
+  const owned = variantRows(diy, withDefaults()).flatMap(([, , rows]) => rows).filter(row => row.owned).map(row => row.name);
+  for (const name of ['6-quart Instant Pot Pro', 'A pillowcase']) assert.ok(owned.includes(name), `${name} starts as owned`);
+});

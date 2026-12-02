@@ -1262,14 +1262,30 @@ Merged into style.css at the end of the rebuild. */
 .guide-stop>p:not(.guide-num){margin:0;font-size:.86rem;color:var(--muted);line-height:1.45}
 .guide-stop ul{list-style:none;margin:.3rem 0 0;padding:.5rem 0 0;border-top:1px solid var(--line);display:grid;gap:.3rem;font-size:.88rem}
 .guide-stop.is-here{background:#fffaf0;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.home-guide-new{margin:1.1rem 0 0;font-size:.92rem;color:var(--ink)}
 @media (max-width:1180px){.guide-stops{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-stop::after{display:none}}
 @media (max-width:640px){.guide-stops{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- What's new ---------- */
-.new-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1rem}
-.new-card{margin:0;display:flex;flex-direction:column;gap:.4rem}
-.new-card h3{margin:0;color:var(--forest)}
-.new-card p{margin:0}
-.new-card .chips{margin-top:auto;padding-top:.3rem}
-@media (max-width:760px){.new-grid{grid-template-columns:minmax(0,1fr)}}
+/* ---------- Shopping list: four versions, with a have-it check on every row ---------- */
+.list-toggle{border:0;margin:1rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.list-option{position:relative;display:flex;flex-direction:column;gap:.25rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--sage-2);cursor:pointer}
+.list-option input{position:absolute;opacity:0;pointer-events:none}
+.list-option strong{color:var(--forest);font-size:.95rem;line-height:1.3}
+.list-option span{font-size:.84rem;color:var(--muted);line-height:1.4}
+.list-option em{margin-top:auto;padding-top:.35rem;font-style:normal;font-size:.8rem;font-weight:700;color:var(--forest)}
+.list-option.is-on{background:#fffaf0;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.list-option:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.list-summary{margin:.5rem 0}
+.list-bar{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin:.8rem 0 .4rem}
+.list-table caption{text-align:left;font-weight:700;color:var(--forest);padding:.4rem 0}
+.list-tier{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border-radius:999px;font-size:.7rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;background:var(--sage-2);color:var(--forest);vertical-align:middle}
+.list-tier-later{background:#f3efe2}
+.list-tier-have{background:#e6efe8}
+.list-table th small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.list-table .list-have{width:6.5rem;white-space:nowrap}
+.list-table .list-note{font-size:.88rem}
+.list-table tr.is-have th,.list-table tr.is-have td{color:var(--muted)}
+.list-table tr.is-have th a{text-decoration:line-through}
+.shop-lists.hide-have tr.is-have{display:none}
+@media (max-width:900px){.list-toggle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.list-toggle{grid-template-columns:minmax(0,1fr)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

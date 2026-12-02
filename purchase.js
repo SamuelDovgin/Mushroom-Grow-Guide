@@ -1,8 +1,9 @@
 import { escape } from './journal.js';
 import { purchaseCatalog, purchaseMethods, purchaseAdvice, priceDates, priceCheckedOn, isStale, shortDate, longDate, PRICE_MAX_DAYS, cultureSellers } from './purchase-catalog.js';
-import { orderRows, orderTotal, catalog, money } from './cart.js';
+import { orderRows, catalog, money } from './cart.js';
 import { link } from './tools.js';
 import { R } from './route.js';
+import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
 
 // The shopping list opens on the route's first order and the second culture. Everything else the guide
 // has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
@@ -17,12 +18,6 @@ const routeNow = [...route.values()].filter(row => row.tier === 'now');
 const second = R.second.catalogId;
 const defaultView = new Set([...route.keys(), R.parent.kitId, R.second.kitId, R.strain.catalogId, second]);
 const advice = { optional: ['fit-ok', 'Optional'], skip: ['fit-skip', 'Skip for now'] };
-
-// What one more bucket costs after the first: a grain bag and one bucket's worth of pellets.
-function nextBucketCents() {
-  const grain = catalog.get('sterile-grain'), pellets = catalog.get('hardwood');
-  return grain[3] + Math.round(pellets[3] * R.bucket.pelletsLb / parseFloat(pellets[2]));
-}
 
 function label(id) {
   const onRoute = route.get(id);
@@ -111,20 +106,83 @@ function culturesSection() {
     </section>`;
 }
 
-export function purchasePage(quantities) {
-  const now = orderTotal(['now']), later = orderTotal(['later']);
+/* ---------- Your list: four versions, with a have-it check on every row ---------- */
+const chosenVariant = state => variantById.get(state.listVariant) ?? variantById.get(defaultVariant);
+
+function listRow(row) {
+  const name = row.url ? `<a href="${escape(row.url)}">${escape(row.name)}</a>` : escape(row.name);
+  return `<tr data-list-row="${row.key}" data-tier="${row.tier}" data-cents="${row.cents}"${row.owned ? ' class="is-have"' : ''}>
+    <td class="list-have"><label class="inline"><input type="checkbox" data-have="${row.key}" ${row.owned ? 'checked' : ''} aria-label="I already have ${escape(row.name)}"> <span>Have it</span></label></td>
+    <th scope="row">${name}${row.pack ? `<small>${escape(row.pack)}${row.retailer ? ` · ${escape(row.retailer)}` : ''}</small>` : ''}</th>
+    <td data-label="Qty">${row.qty}</td>
+    <td data-label="Price">${row.cents ? money(row.cents) : '—'}</td>
+    <td data-label="Why" class="list-note">${row.note}</td>
+  </tr>`;
+}
+
+// Each version's card shows what it still costs up front and per bucket, so the four compare at a glance.
+const variantCost = (variant, state) => `${money(variantTotals(variant, state).toBuyCents)} to buy · ${money(variant.perBucket[0])} a bucket`;
+
+// The sums box, filled on the server and refreshed in place when a check changes.
+const sums = totals => `<div><dt>Still to buy now</dt><dd data-list-buy>${money(totals.toBuyCents)}</dd><dd class="purchase-sum-note" data-list-buy-note>${totals.toBuyCount} ${totals.toBuyCount === 1 ? 'item' : 'items'}, before shipping and tax</dd></div>
+  <div><dt>Already have</dt><dd data-list-have>${totals.haveCount} of ${totals.rowCount}</dd><dd class="purchase-sum-note">Tick “Have it” on anything you own</dd></div>`;
+
+function listsSection(state) {
+  const variant = chosenVariant(state);
+  const totals = variantTotals(variant, state);
+  const tierWord = { now: 'Buy now', later: 'Later, optional', have: 'Owned' };
+  return `<section class="panel shop-lists${state.listHideHave ? ' hide-have' : ''}" id="purchase-lists" data-list-variant-id="${variant.id}">
+      <h2>Your list</h2>
+      <p>Four versions of the same route, from making nearly everything yourself to buying the hard parts. Pick one, tick what you already have, and the total is what’s left to buy.</p>
+      <fieldset class="list-toggle"><legend class="sr-only">Which version of the list</legend>
+        ${listVariants.map(option => `<label class="list-option${option === variant ? ' is-on' : ''}"><input type="radio" name="list-variant" value="${option.id}" data-list-variant ${option === variant ? 'checked' : ''}><strong>${option.name}</strong><span>${option.short}</span><em data-variant-cost="${option.id}">${variantCost(option, state)}</em></label>`).join('')}
+      </fieldset>
+      <p class="list-summary">${variant.summary}</p>
+      <p class="callout${variant.id === 'diy-pot' ? ' warn' : ''}">${variant.caveat}</p>
+      <dl class="metrics purchase-sums" data-list-sums>${sums(totals)}
+        <div><dt>Each bucket after the first</dt><dd>${money(variant.perBucket[0])}</dd><dd class="purchase-sum-note">${variant.perBucket[1]}, with the pellets</dd></div>
+      </dl>
+      <div class="list-bar"><label class="inline"><input type="checkbox" data-list-hide-have ${state.listHideHave ? 'checked' : ''}> Hide what I already have</label>
+        <button class="small-button" type="button" data-list-add>Put what I still need on my list</button></div>
+      <p class="status" data-list-status role="status"></p>
+      ${variantRows(variant, state).map(([title, tier, rows]) => `<div class="table-wrap" tabindex="0" role="region" aria-label="${escape(title)}">
+        <table class="oyster-table oyster-table-wide stack-table list-table"><caption>${title} <span class="list-tier list-tier-${tier}">${tierWord[tier]}</span></caption>
+          <thead><tr><th scope="col">Have it</th><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Why</th></tr></thead>
+          <tbody>${rows.map(listRow).join('')}</tbody>
+        </table></div>`).join('')}
+      <p class="help">Prices are from the catalog below, each with the date it was checked. Grain sterilizing: ${['ufSpawn', 'ucSpawn', 'grocycleGrain'].map(link).join(' · ')}. Buckets: ${link('bucket')}.</p>
+    </section>`;
+}
+
+// Refresh the sums and the row's look after a have-it check, without redrawing the page.
+export function refreshListSums(view, state) {
+  const section = view.querySelector('#purchase-lists');
+  if (!section) return;
+  const totals = variantTotals(chosenVariant(state), state);
+  section.querySelector('[data-list-buy]').textContent = money(totals.toBuyCents);
+  section.querySelector('[data-list-buy-note]').textContent = `${totals.toBuyCount} ${totals.toBuyCount === 1 ? 'item' : 'items'}, before shipping and tax`;
+  section.querySelector('[data-list-have]').textContent = `${totals.haveCount} of ${totals.rowCount}`;
+  for (const row of section.querySelectorAll('[data-list-row]')) row.classList.toggle('is-have', Boolean(row.querySelector('[data-have]')?.checked));
+  for (const option of listVariants) {
+    const cost = section.querySelector(`[data-variant-cost="${option.id}"]`);
+    if (cost) cost.textContent = variantCost(option, state);
+  }
+}
+
+// Every catalog row the chosen version still needs, as quantities for "My list".
+export function stillNeeded(state) {
+  return variantRows(chosenVariant(state), state).flatMap(([, tier, rows]) => rows).filter(row => row.id && row.tier === 'now' && !row.owned);
+}
+
+export function purchasePage(state) {
+  const quantities = state.purchaseQuantities;
   const dates = priceDates();
   const counts = { optional: 0, skip: 0 };
   for (const [id] of products) if (!defaultView.has(id)) counts[purchaseAdvice[id]?.[0] ?? 'optional'] += 1;
-  return `
+  return `${listsSection(state)}
     <section class="panel purchase-guide" id="purchase-route">
-      <h2>Your route’s first order</h2>
-      <p>Everything for the still-air box, the vault, the broth jars and the first bucket of ${R.parent.name.toLowerCase()}.</p>
-      <dl class="metrics purchase-sums">
-        <div><dt>First order</dt><dd>${money(now.cents)}</dd><dd class="purchase-sum-note">${now.count} products, before shipping and tax</dd></div>
-        <div><dt>Later, only if you pour your own plates</dt><dd>${money(later.cents)}</dd><dd class="purchase-sum-note">${later.count} products</dd></div>
-        <div><dt>Each bucket after the first</dt><dd>${money(nextBucketCents())}</dd><dd class="purchase-sum-note">A grain bag and ${R.bucket.pelletsLb} lb of pellets</dd></div>
-      </dl>
+      <h2>Everything the guide has priced</h2>
+      <p>The catalog behind every version above, with a reason for each item and a link to buy it.</p>
       <p class="chips"><a class="chip" href="#plan/order">The order in the plan</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#starter-lab/buy">Why each bench item</a><a class="chip" href="#mushroom-tiers">A second species</a><a class="chip" href="#kits">Ready-to-fruit kits</a></p>
       <p class="help">The list below opens on the ${route.size} items your route uses and your second culture. The switch shows all ${products.length}: ${counts.optional} optional and ${counts.skip} the plan skips for now, each with a reason. Prices are in USD, checked ${dates.text}; ${dates.stale.length ? `${dates.stale.length} are more than ${PRICE_MAX_DAYS} days old and flagged` : `none is more than ${PRICE_MAX_DAYS} days old`}. Totals use the linked pack sizes and exclude shipping and tax. Amazon links open searches for comparing current offers.</p>
     </section>
@@ -140,7 +198,7 @@ export function purchasePage(quantities) {
     <div class="purchase-list-bar">
       <p class="purchase-total" data-purchase-total role="status"></p>
       <div class="purchase-bar-controls">
-        <label class="inline"><input type="checkbox" data-purchase-select="route" data-purchase-route> Whole first order on my list</label>
+        <label class="inline"><input type="checkbox" data-purchase-select="route" data-purchase-route> The plan’s first order on my list</label>
         <label class="inline"><input type="checkbox" data-purchase-only> My list only</label>
       </div>
     </div>

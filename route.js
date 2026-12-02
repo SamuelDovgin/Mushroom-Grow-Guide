@@ -46,6 +46,12 @@ export const R = {
     pelletsLb: 10, waterLb: 15, waterGal: '1¾', spawnPercent: 12, colonizeF: '65–75',
     colonizeWeeks: '2–3', pinsWeeks: 2, pickWeeks: 4, humidity: '85–95%', mist: 'at least twice a day'
   },
+  // The 2-gallon bucket the make-it-yourself shopping lists use: the 5-gallon numbers scaled by volume, with the
+  // same 12% grain share. UW–Madison's bucket method is 5 gallons; no trial has compared bucket sizes.
+  smallBucket: { gallons: 2, pelletsLb: 4, waterLb: 6, waterGal: '¾', grainLb: '1–1¼', grainJars: 2, holes: '15–20', drains: 'about five', spawnPercent: 12 },
+  // Grain jars made at home (UF/IFAS SS663 soaks millet about 12 hours; GroCycle simmers 10–20 minutes and leaves
+  // 1–2 inches of headroom). A 15 psi canner runs quart jars 90 minutes; UC cooks jars twice, 24 hours apart.
+  grainJar: { soakHours: 12, simmerMin: '10–20', headroomIn: '1–2', cannerMinutes: 90, cannerQuarts: 7, potPints: 4, potRuns: 2, gapHours: 24 },
   // Fruiting temperature: the seller's figure and the study figure differ; the plan follows the room.
   fruitF: { seller: '55–65', room: '55–75', review: '68–77', reviewC: '20–25' },
   timing: { kitHarvest: 'about 10 days', bucketHarvest: '11–13 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },
