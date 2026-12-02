@@ -40,7 +40,7 @@ function learnCard(state, id, [question, answer, details, refs, extra], index) {
 }
 
 // Deeper pages a learner moves on to from the cards.
-const deeper = [['grow-methods', 'Why a bucket, a syringe and a bank'], ['starter-lab', 'The box, the pot, agar, broth and vials'], ['culture-bank', 'Every way to keep a strain for years'],
+const deeper = [['grow-methods', 'Why a kit clone, a bank and a bucket'], ['starter-lab', 'The box, the pot, agar, broth and vials'], ['culture-bank', 'Every way to keep a strain for years'],
   ['mushroom-tiers', '41 mushrooms and a second culture'], ['after-harvest', 'Picking, storing, drying and cooking'], ['fix', 'What went wrong and what to do']];
 
 function learnPage(state) {
@@ -63,7 +63,7 @@ function decisionLogPage() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Decision log">
     <table class="oyster-table oyster-table-wide decision-table"><caption>Decisions behind the plan, newest first</caption>
       <thead><tr><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Pages it touched</th></tr></thead>
-      <tbody>${decisions.map(([date, decision, why, pages], i) => `<tr id="decision-${i + 1}"><th scope="row">${displayDate(date)}</th><td>${decision}</td><td>${why}</td><td>${pages.map(routeLink).join(' ')}</td></tr>`).join('')}</tbody>
+      <tbody>${decisions.map(([date, decision, why, pages, replaced], i) => `<tr id="decision-${i + 1}"${replaced ? ' class="is-replaced"' : ''}><th scope="row">${displayDate(date)}</th><td>${decision}${replaced ? ` <em class="replaced-note">Replaced ${displayDate(replaced)}</em>` : ''}</td><td>${why}</td><td>${pages.map(routeLink).join(' ')}</td></tr>`).join('')}</tbody>
     </table></div>
     <p class="help">When a decision changes, add a row here first, then change the value in <code>route.js</code>. Every page prints the route’s numbers from that one file.</p>`;
 }

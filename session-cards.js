@@ -9,7 +9,7 @@ import { sourcesLine, toc, docLayout } from './ui.js';
 const rule = Object.fromEntries(rules.map(([id, text, why], i) => [id, { n: i + 1, text, why }]));
 const task = id => schedule.find(entry => entry.id === id);
 
-// Day number on the run sheet, counting the day the syringe arrives as Day 1.
+// Day number on the run sheet, counting the day the kit arrives as Day 1.
 function dayOf(id) {
   let day = 1;
   for (let entry = task(id); entry; entry = entry.after ? task(entry.after) : null) day += entry.days;
@@ -20,13 +20,13 @@ const span = days => ({ 7: 'a week', 14: 'two weeks', 21: 'three weeks', 28: 'fo
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const pad = n => String(n).padStart(2, '0');
 const F = `${R.grain.colonizeF} °F`;
-const code = R.strain.bankCode;
+const code = R.parent.code;
 
 // step: the plan step (#plan/<step>); fix: the Fix page section or row (#fix/<fix>).
 const cards = {
   pot: {
     step: 'bench', fix: 'plate-control', keys: ['ipstudy', 'ipagar', 'ipmanual'],
-    when: `Day ${dayOf('pot')} after the syringe arrives · about ${R.pot.runHours} hours, mostly waiting`,
+    when: `Day ${dayOf('pot')} after the kit arrives · about ${R.pot.runHours} hours, mostly waiting`,
     layout: [
       'The Instant Pot Pro and rack, foil, an oven mitt',
       `Jar A: ${R.broth.jarA.waterMl} mL distilled water, ${R.broth.jarA.maltG} g light malt. Jar B: ${R.broth.jarB.waterMl} mL, ${R.broth.jarB.maltG} g. Filtered lids finger-tight`,
@@ -58,48 +58,44 @@ const cards = {
     ],
     rules: ['pot', 'burns']
   },
-  syringe: {
-    step: 'syringe', fix: 'plate', keys: ['labskills', 'sabUse', 'oysterStorage'],
-    when: `Day ${dayOf('syringe')}, once the controls are clean · about 45 minutes`,
+  clone: {
+    step: 'clone', fix: 'plate', keys: ['labskills', 'sabUse', 'stametsP'],
+    when: `Day ${dayOf('clone')}, once the controls are clean and the kit has young mushrooms · about 30 minutes`,
     layout: [
       'The still-air box, gloves, 70% alcohol and paper towels',
-      `${R.syringeDay.plates} bought agar plates`,
-      'Jar A, blank broth that passed its check',
-      `The ${R.grain.bagLb} lb sterile grain bag`,
-      'The syringe with its needle, and the sharps container',
+      `${R.clone.plates} bought agar plates`,
+      'One young, firm mushroom picked from the kit today, before its cap flattens',
+      'A fresh sterile scalpel, straight from its wrapper, and the sharps container',
       'A pencil, labels and tape'
     ],
     moves: [
-      'Wipe the box, gloves, plate edges and both ports with alcohol; let it dry. No flame anywhere near.',
-      'Shake the syringe hard to break up the culture.',
-      `Lift each plate lid just enough to put one drop near the middle. All ${numberWords[R.syringeDay.plates]} plates.`,
-      `Inject ${R.syringeDay.jarAMl} mL into Jar A through its port.`,
-      `Inject ${R.syringeDay.grainMl} mL into the grain bag through its port.`,
-      `Scoop the cap back onto the needle one-handed; the syringe and its last ${R.syringeDay.keepMl} mL go in the fridge.`,
-      `Plates upside down. Everything at ${F}, out of direct sun.`
+      'Wipe the box, gloves and plate edges with alcohol; let it dry. No flame anywhere near.',
+      'Wipe the outside of the mushroom with a paper towel damp with alcohol, then let it dry.',
+      'Tear the mushroom open by hand, lengthwise through the stem, so the inside is exposed without a blade touching the outside.',
+      `With the scalpel, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap.`,
+      `Lift each plate lid just enough to set the piece down. ${R.clone.pieces} pieces a plate, all ${numberWords[R.clone.plates]} plates, a fresh piece each time.`,
+      'Tape the plates shut. Blade into the sharps container.',
+      `Plates upside down at ${F}, out of direct sun.`
     ],
     numbers: [
-      ['Plates', `${R.syringeDay.plates}, one drop each`],
-      ['Into Jar A', `${R.syringeDay.jarAMl} mL`],
-      ['Into the grain bag', `${R.syringeDay.grainMl} mL`],
-      ['Kept cold', `${R.syringeDay.keepMl} mL, up to ${R.strain.syringeFridgeMonths} months`],
+      ['Plates', `${R.clone.plates}, ${R.clone.pieces} pieces each`],
+      ['Piece size', `About ${R.clone.pieceMm} mm`],
       ['Room', F]
     ],
-    label: `Plates <b>${code} · P1 · PL1</b> to <b>PL${R.syringeDay.plates}</b> and the date. Jar A <b>${code} · P1 · Jar A</b> and the date. The bag <b>${code} · P1 · GR</b> and the date.`,
+    label: `Plates <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session.`,
     check: [
-      'Daily, without opening: white growth from each drop within about a week.',
-      `Jar A: clear broth with white clouds of mycelium in ${R.broth.growDays} days.`,
-      `The bag: white spreading from the port; massage it at ${R.grain.massage}.`,
+      'Daily, without opening: white, fuzzy growth leaving the tissue within a few days.',
+      'Shiny, wet, colored or fuzzy green: that plate or piece is contaminated. Clean up from the best one.',
       'Green, black, wet or cloudy: see Fix.'
     ],
     rules: ['plate', 'early', 'suspect']
   },
   cleanup: {
     step: 'cleanup', fix: 'plate', keys: ['labskills', 'sabUse'],
-    when: `About ${span(gap('cleanup'))} after syringe day (Day ${dayOf('cleanup')}) · about 20 minutes`,
+    when: `About ${span(gap('cleanup'))} after clone day (Day ${dayOf('cleanup')}) · about 20 minutes`,
     layout: [
       'The still-air box, gloves and 70% alcohol',
-      'The syringe plates',
+      'The clone plates',
       `${R.bank.cleanupPlates} fresh plates`,
       'One sterile scalpel, straight from its wrapper',
       'The sharps container, a pencil and labels'
@@ -110,7 +106,7 @@ const cards = {
       'Set it mycelium side down in the middle of a fresh plate, and close the plate.',
       `Repeat until all ${numberWords[R.bank.cleanupPlates]} fresh plates have a wedge.`,
       'Scalpel into the sharps container.',
-      'Wrap the best syringe plate and keep it in the fridge until the vault is proven.'
+      'Wrap the best clone plate and keep it in the fridge until the vault is proven.'
     ],
     numbers: [
       ['Fresh plates', `${R.bank.cleanupPlates}`],
@@ -133,6 +129,7 @@ const cards = {
       'The best clean-up plate',
       `${R.bank.vials} sterile vials that passed their ${R.pot.vialControlDays}-day check`,
       `${R.bank.slants} bought slants`,
+      'Jar A, blank broth that passed its check',
       'A sterile scalpel, and a sterile needle to lift squares',
       'Labels written in pencil; a lidded box for the fridge'
     ],
@@ -140,6 +137,7 @@ const cards = {
       `In the box, cut the outer ring of growth into squares about ${R.bank.plugMm} mm across.`,
       `One vial at a time: open it, drop in ${R.bank.plugs} squares, close it tight.`,
       `Scrape a small piece onto each of the ${numberWords[R.bank.slants]} slants and recap them.`,
+      'Drop one more square into Jar A through its opened lid, then close it: the first working culture.',
       'Wipe each container with alcohol and label it.',
       'Most go in the fridge box; a few vials go to a second place, such as another fridge.',
       'Log the vials and the slants as two entries in the Bank log.'
@@ -160,7 +158,7 @@ const cards = {
   },
   grain: {
     step: 'grain', fix: 'grain', keys: ['greenMoldHeat', 'labskills'],
-    when: `About every ${R.timing.nextBucketWeeks} weeks, ${span(gap('grain2'))} after packing the last bucket · about 15 minutes. The first bag is injected on syringe day.`,
+    when: `About every ${R.timing.nextBucketWeeks} weeks, ${span(gap('grain2'))} after packing the last bucket · about 15 minutes. The first bag comes from the first Jar B.`,
     layout: [
       'Gloves, 70% alcohol and paper towels',
       'Jar B',

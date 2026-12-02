@@ -10138,5 +10138,143 @@
     "guideClaim": "A count of transfers from the original culture, starting with the syringe at P0.",
     "guideStatus": "current",
     "added": "2026-12-01"
+  },
+  {
+    "id": "plan-kit",
+    "group": "The plan",
+    "route": "plan/kit",
+    "title": "Fruit the kit",
+    "topics": [
+      "fruiting",
+      "species"
+    ],
+    "sources": [
+      "S65",
+      "S68",
+      "S96"
+    ],
+    "status": "Guidance",
+    "note": "The kit’s booklet: soak, mist twice a day, pins in about a week, harvest at 1–2 inch caps. The effects of light, air and temperature match the oyster literature. Limits: Kit timings vary with the room. Buyers report some kits arriving dry or already pinning inside the bag.",
+    "guideSources": [
+      {
+        "title": "Back to the Roots · Original Mushroom Grow Kit",
+        "url": "https://backtotheroots.com/products/mushroom-grow-kit"
+      },
+      {
+        "title": "Saudi Journal of Biological Sciences · What affects oyster mushroom growth, a review (Bellettini et al. 2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486501/"
+      },
+      {
+        "title": "Mycologia · Oysters grown at high CO₂ turn cauliflower-shaped (2023)",
+        "url": "https://doi.org/10.1080/00275514.2022.2149013"
+      },
+      {
+        "title": "International Journal of Occupational Medicine and Environmental Health · Anaphylaxis after inhaling oyster mushroom spores (2021)",
+        "url": "https://doi.org/10.13075/ijomeh.1896.01610"
+      }
+    ],
+    "terms": [],
+    "guideClaim": "Fruit the kit",
+    "guideStatus": "current",
+    "added": "2026-12-02"
+  },
+  {
+    "id": "plan-clone",
+    "group": "The plan",
+    "route": "plan/clone",
+    "title": "Clone day",
+    "topics": [
+      "agar",
+      "genetics",
+      "contamination"
+    ],
+    "sources": [
+      "S24"
+    ],
+    "status": "Guidance",
+    "note": "Cloning a fresh fruit body onto agar is a standard way to start or restart a culture, and it keeps the strain of the mushroom it came from. Plating before copying is standard in North Spore’s lab guide. Limits: A kit clone carries the kit’s unknown passage history, and the strain is unnamed, so your vault is the only copy you will have.",
+    "guideSources": [
+      {
+        "title": "Fungi Perfecti · The Stamets P Value system for counting transfers",
+        "url": "https://fungi.com/blogs/articles/stamets-p-value-system"
+      },
+      {
+        "title": "North Spore · Mushroom spores vs. spawn",
+        "url": "https://northspore.com/blogs/the-black-trumpet/mushroom-spores-mushroom-spawn-what-is-the-difference"
+      },
+      {
+        "title": "North Spore · Plates, slants and liquid culture",
+        "url": "https://northspore.com/blogs/the-black-trumpet/lab-skills-plates-slants-liquid-culture"
+      }
+    ],
+    "terms": [],
+    "guideClaim": "Clone day",
+    "guideStatus": "current",
+    "added": "2026-12-02"
+  },
+  {
+    "id": "plan-lion",
+    "group": "The plan",
+    "route": "plan/lion",
+    "title": "Lion’s mane, the second culture",
+    "topics": [
+      "species",
+      "substrate",
+      "bank"
+    ],
+    "sources": [],
+    "status": "Guidance",
+    "note": "Field & Forest fruits lion’s mane from sterilized, supplemented blocks and lists its fruiting range; cloning a fresh fruit body restarts a strain. Limits: Lion’s mane on plain pellets in a bucket is untested.",
+    "guideSources": [
+      {
+        "title": "Field & Forest · Fruiting lion’s mane blocks",
+        "url": "https://fieldforest.net/how-to-grow-lion-s-mane-from-ready-to-fruit-blocks/"
+      },
+      {
+        "title": "Field & Forest · Lion’s mane grain spawn and spawn rates",
+        "url": "https://fieldforest.net/lions-mane-hericium-erinaceus-millet-grain-spawn/"
+      },
+      {
+        "title": "Fungi Perfecti · The Stamets P Value system for counting transfers",
+        "url": "https://fungi.com/blogs/articles/stamets-p-value-system"
+      }
+    ],
+    "terms": [],
+    "guideClaim": "Lion’s mane, the second culture",
+    "guideStatus": "current",
+    "added": "2026-12-02"
+  },
+  {
+    "id": "learn-cultures-7",
+    "group": "Learning cards (rebuilt)",
+    "route": "learn/cultures",
+    "title": "How do I clone a mushroom from a kit?",
+    "topics": [
+      "agar",
+      "genetics"
+    ],
+    "sources": [
+      "S24"
+    ],
+    "status": "Guidance",
+    "note": "Tear a young, firm mushroom open in the still-air box and put small pieces of its inside on agar.",
+    "guideSources": [
+      {
+        "title": "North Spore · Plates, slants and liquid culture",
+        "url": "https://northspore.com/blogs/the-black-trumpet/lab-skills-plates-slants-liquid-culture"
+      },
+      {
+        "title": "North Spore · How to use a still-air box",
+        "url": "https://northspore.com/blogs/the-black-trumpet/how-to-use-a-nocbox-still-air-box"
+      },
+      {
+        "title": "Fungi Perfecti · The Stamets P Value system for counting transfers",
+        "url": "https://fungi.com/blogs/articles/stamets-p-value-system"
+      }
+    ],
+    "terms": [],
+    "guideClaim": "Tear a young, firm mushroom open in the still-air box and put small pieces of its inside on agar.",
+    "guideStatus": "current",
+    "added": "2026-12-02"
   }
 ]

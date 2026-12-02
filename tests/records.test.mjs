@@ -44,11 +44,11 @@ test('run sheet actions record and undo dates', () => {
   assert.equal(state.plan.done.arrive, '2020-01-01');
   applyPlanAction(state, { arrival: '2999-01-01' });
   assert.equal(state.plan.done.arrive, undefined, 'a future arrival is not done yet');
-  applyPlanAction(state, { date: ['syringe', '2020-01-06'] });
-  assert.equal(state.plan.done.syringe, '2020-01-06');
-  assert.match(applyPlanAction(state, { date: ['syringe', '2999-01-01'] }), /future/);
-  applyPlanAction(state, { undo: 'syringe' });
-  assert.equal(state.plan.done.syringe, undefined);
+  applyPlanAction(state, { date: ['clone', '2020-01-06'] });
+  assert.equal(state.plan.done.clone, '2020-01-06');
+  assert.match(applyPlanAction(state, { date: ['clone', '2999-01-01'] }), /future/);
+  applyPlanAction(state, { undo: 'clone' });
+  assert.equal(state.plan.done.clone, undefined);
   applyPlanAction(state, { loop: 'jarb' });
   assert.equal(state.plan.loops.jarb.length, 1);
 });

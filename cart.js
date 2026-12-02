@@ -17,7 +17,7 @@ export function orderRows(tiers = ['now', 'later', 'have']) {
     }));
 }
 
-// Total of the "now" tier, the order you place before syringe day.
+// Total of the "now" tier, the order you place before clone day.
 export function orderTotal(tiers = ['now']) {
   const rows = orderRows(tiers).filter(row => row.item);
   return { cents: rows.reduce((sum, row) => sum + row.cents, 0), count: rows.length };

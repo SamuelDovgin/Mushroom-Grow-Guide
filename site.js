@@ -1,26 +1,26 @@
 // Routes, menus and redirects. No DOM access here, so the check script can import it in Node.
 // Each page: [title, intro, menu label, last checked against the plan].
 export const routeData = {
-  plan: ['The plan', 'Your whole route on one clock, from the order to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-01'],
-  cards: ['Bench cards', 'Six one-page cards for the six sessions at the bench. Print one, prop it beside the still-air box, and work down it with gloved hands.', 'Bench cards', '2026-12-01'],
-  fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-01'],
-  today: ['Today', 'Your dated run sheet: every task on the route from the day the syringe arrives, and the daily care for each bucket.', 'Today', '2026-12-01'],
+  plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-02'],
+  cards: ['Bench cards', 'Six one-page cards for the six sessions at the bench. Print one, prop it beside the still-air box, and work down it with gloved hands.', 'Bench cards', '2026-12-02'],
+  fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
+  today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-02'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
-  grows: ['My grows', 'Each grain bag and bucket, traced to the culture it came from, with every pick weighed.', 'My grows', '2026-12-01'],
-  'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-01'],
-  purchase: ['Shopping list', 'Your route’s first order, with one total. Everything else the guide has priced is one switch away.', 'Shopping list', '2026-12-01'],
+  grows: ['My grows', 'Each grain bag and bucket, traced to the culture it came from, with every pick weighed.', 'My grows', '2026-12-02'],
+  'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
+  purchase: ['Shopping list', 'Your route’s first order, with one total. Everything else the guide has priced is one switch away.', 'Shopping list', '2026-12-02'],
   trials: ['Trials', 'Small side-by-side tests that turn your buckets into evidence. Change one thing, keep the rest equal, weigh every flush.', 'Trials', '2026-12-01'],
-  calculators: ['Calculators', 'Size a bucket, space out the next ones, and see what your harvests cost per pound.', 'Calculators', '2026-12-01'],
+  calculators: ['Calculators', 'Size a bucket, space out the next ones, and see what your harvests cost per pound.', 'Calculators', '2026-12-02'],
   reference: ['Reference', 'The reasoning, methods and background behind the plan, for when you want to know why.', 'Reference', '2026-12-01'],
-  'grow-methods': ['Why this route', 'Kits, buckets, bags, tubs and beds compared with the research, and why the plan uses a syringe, a culture bank and a drilled bucket.', 'Why this route', '2026-12-01'],
-  'starter-lab': ['Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth, jar lids and water vials in detail, with the evidence for each.', 'Bench and methods', '2026-12-01'],
-  'culture-bank': ['How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years, and every storage method growers use, compared.', 'Culture bank methods', '2026-12-01'],
-  'mushroom-tiers': ['Choose a species', 'Compare 41 mushrooms for home growing, see where lion’s mane, your second culture, fits, and check any other against your bucket, your room by season and your fridge.', 'Choose a species', '2026-12-01'],
+  'grow-methods': ['Why this route', 'Kits, buckets, bags, tubs and beds compared with the research, and why the plan clones a kit, banks it and fruits it in a drilled bucket.', 'Why this route', '2026-12-02'],
+  'starter-lab': ['Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth, jar lids and water vials in detail, with the evidence for each.', 'Bench and methods', '2026-12-02'],
+  'culture-bank': ['How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years, and every storage method growers use, compared.', 'Culture bank methods', '2026-12-02'],
+  'mushroom-tiers': ['Choose a species', 'Compare 41 mushrooms for home growing, see where lion’s mane, your second culture, fits, and check any other against your bucket, your room by season and your fridge.', 'Choose a species', '2026-12-02'],
   'after-harvest': ['After the harvest', 'Picking, storing, drying and cooking oysters, vitamin D from light, and what to do with a spent bucket.', 'After the harvest', '2026-12-01'],
-  learn: ['Learning cards', 'Short answers to the questions behind the plan, from how mushrooms grow to why a plate shows contamination broth hides.', 'Learning cards', '2026-12-01'],
-  kits: ['Ready-to-fruit kits', 'Kits are not on your route, but they make a good gift or a quick side grow. Here is what to expect from one.', 'Kits', '2026-12-01'],
+  learn: ['Learning cards', 'Short answers to the questions behind the plan, from how mushrooms grow to why a plate shows contamination broth hides.', 'Learning cards', '2026-12-02'],
+  kits: ['Ready-to-fruit kits', 'Your route starts with a kit: fruit it, then clone a young mushroom from it. Here is what to expect from one, and where to buy the next.', 'Kits', '2026-12-02'],
   resources: ['Sources and evidence', 'Every source the guide cites, grouped by the step it supports and labeled by kind, with links into the research archive.', 'Sources', '2026-12-01'],
-  'decision-log': ['Decision log', 'Each choice behind the plan, when it was made, why, and which pages it touched.', 'Decision log', '2026-12-01']
+  'decision-log': ['Decision log', 'Each choice behind the plan, when it was made, why, and which pages it touched.', 'Decision log', '2026-12-02']
 };
 
 export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] ?? route;

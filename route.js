@@ -10,9 +10,15 @@ export const R = {
     name: '‘Harbor Blue’ blue oyster', short: 'Harbor Blue', code: 'NSPO1', seller: 'North Spore',
     catalogId: 'harbor-lc', syringeMl: 10, syringeFridgeMonths: 2, bankCode: 'BO1'
   },
-  // The second culture, chosen 2026-12-01: a syringe bought beside the first order. It is not on the run sheet yet.
-  // Where to buy it, and why that seller, is on #purchase/cultures (data in purchase-catalog.js cultureSellers).
-  second: { name: 'Lion’s mane', latin: 'Hericium erinaceus', catalogId: 'lion-lc' },
+  // The second culture. Decided 2026-12-02: cloned from a lion's mane kit bought on sale, like the first.
+  // A syringe (catalogId) stays the fallback; sellers are on #purchase/cultures (purchase-catalog.js cultureSellers).
+  second: { name: 'Lion’s mane', latin: 'Hericium erinaceus', catalogId: 'lion-lc', kitId: 'lion-kit', code: 'LM1', fruitF: '55–65', humidity: '70–80%' },
+  // Where the first culture really comes from (decided 2026-12-02): fruit a kit, then clone a young
+  // mushroom onto agar. The named strain above stays the fallback if the clone fails.
+  parent: { name: 'Pearl oyster', latin: 'Pleurotus ostreatus', code: 'PO1', kitId: 'bttr-kit', kitName: 'Back to the Roots organic oyster kit', bought: '2026-12-01', arrives: '2026-12-09' },
+  // The kit's own instructions (its booklet) and the clone session.
+  kit: { soakHours: '6–10', sprays: '7–8', pinWeek: 'about a week', capIn: '1–2' },
+  clone: { plates: 3, pieces: '2–3', pieceMm: '3–5' },
   // Instant Pot Pro, 6 quart. The Pro's High setting is 10.2–11.6 psi, not 15 psi.
   pot: {
     waterMl: 500, minutes: 150, setting: 'Pressure Cook on High', keepWarm: 'off',
@@ -25,12 +31,13 @@ export const R = {
     jarA: { waterMl: 200, maltG: 6 }, jarB: { waterMl: 225, maltG: 7 },
     growDays: '7–14', fridgeMonths: 4, clearCheckDays: 3
   },
-  // What the 10 mL syringe is split into, all in one still-air-box session on syringe day.
+  // Starting from a syringe instead of a clone: what the 10 mL syringe is split into, in one still-air-box session.
+  // grainMl is also the dose of Jar B for every grain bag.
   syringeDay: { plates: 3, jarAMl: '1–2', grainMl: '3–5', keepMl: '3–5' },
   bank: {
     vials: 20, reserve: 3, slants: 3, slantsBought: 5, cleanupPlates: 2, proofPlates: 2,
     plugs: '3–4', plugMm: '5–6', vialMl: 2, vialFillMl: '1.2–1.5', reviveWeeks: 3,
-    renewYears: 3, slantRefreshMonths: 12, vialsPerYear: 5, label: 'BO1 · P2 · W07 · 2026-12-20'
+    renewYears: 3, slantRefreshMonths: 12, vialsPerYear: 5, label: 'PO1 · P2 · W07 · 2027-01-02'
   },
   working: { jarBMonths: '1–2', jarAMonths: '2–4', restartsPerYear: 4 },
   grain: { bagLb: 3, colonizeF: '65–75', weeks: '2–3', massage: 'about a third white' },
@@ -41,7 +48,7 @@ export const R = {
   },
   // Fruiting temperature: the seller's figure and the study figure differ; the plan follows the room.
   fruitF: { seller: '55–65', room: '55–75', review: '68–77', reviewC: '20–25' },
-  timing: { harvestFromArrival: '6–9 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },
+  timing: { kitHarvest: 'about 10 days', bucketHarvest: '11–13 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },
   names: {
     vault: 'vault', vaultLong: 'the vault (sealed water vials)', slants: 'backup slants',
     jarA: 'Jar A, the parent jar', jarB: 'Jar B, the working jar', line: 'working line'
@@ -50,9 +57,9 @@ export const R = {
 
 // The eight rules the plan opens with and repeats where they apply. [id, rule, why, source keys]
 export const rules = [
-  ['plate', 'Plate the syringe before you copy it', 'A plate shows contamination that broth hides. Every copy you bank inherits whatever the syringe carried.', ['labskills']],
-  ['early', 'Bank in the first weeks, while the culture is young', `Fewer transfers sit behind every later grow, and a syringe is rated for about ${R.strain.syringeFridgeMonths} months in the fridge.`, ['richter2008', 'oysterStorage']],
-  ['vault', 'Start every Jar A from the vault, never from the last jar', 'Repeated transfers lowered yield in a tested oyster line. Restarting from the vault keeps every grow the same few steps from the syringe.', ['degeneration', 'degenerationReview']],
+  ['plate', 'Grow it on a plate before you copy it', 'A plate shows contamination that broth hides. Every copy you bank inherits whatever the first plate carried, so only a clean edge gets copied.', ['labskills']],
+  ['early', 'Bank in the first weeks, while the clone is young', 'Fewer transfers sit behind every later grow. Once a clean plate exists, copy it into the vault before anything else.', ['richter2008', 'oysterStorage']],
+  ['vault', 'Start every Jar A from the vault, never from the last jar', 'Repeated transfers lowered yield in a tested oyster line. Restarting from the vault keeps every grow the same few steps from the mushroom you cloned.', ['degeneration', 'degenerationReview']],
   ['harvest', 'Judge a culture by its harvest, not its plate', 'A culture can grow normally on a plate and still fruit poorly. Grams per bucket, read against transfer count, is the test you can run at home.', ['degenerationWang']],
   ['pot', 'Respect the pot', `Filtered or loose lids only, never a jar sealed tight. ${R.pot.minutes} minutes and a ${R.pot.release}. An aborted cycle does not count. Nothing living goes in.`, ['ipmanual', 'ipstudy']],
   ['burns', 'Treat boiling water and alcohol as the burn risks', `Pour the ${R.bucket.waterGal} gallons of boiling water slowly, bucket on the floor, mitts on. No flame or hot tool near alcohol or the still-air box.`, ['cdcAlcohol']],
@@ -62,7 +69,7 @@ export const rules = [
 
 // The six bench sessions with printable cards (#cards/<id>), and the Fix page's stages (#fix/<id>).
 export const sessions = [
-  ['pot', 'Pot run'], ['syringe', 'Syringe day'], ['cleanup', 'Clean-up transfer'],
+  ['pot', 'Pot run'], ['clone', 'Clone day'], ['cleanup', 'Clean-up transfer'],
   ['bank', 'Banking session'], ['grain', 'Grain bag'], ['pack', 'Pack the bucket']
 ];
 export const fixStages = [
@@ -73,20 +80,24 @@ export const fixStages = [
 // Run-sheet offsets in days. Each task starts `days` after the task it follows; a date the
 // grower records replaces the estimate and moves everything that depends on it.
 export const schedule = [
-  { id: 'arrive', after: null, days: 0, step: 'order' },
+  { id: 'arrive', after: null, days: 0, step: 'kit' },
   { id: 'box', after: 'arrive', days: 0, step: 'bench', card: 'pot' },
   { id: 'pot', after: 'box', days: 1, step: 'bench', card: 'pot' },
   { id: 'controls', after: 'pot', days: R.pot.controlDays, step: 'bench' },
-  { id: 'syringe', after: 'controls', days: 0, step: 'syringe', card: 'syringe' },
-  { id: 'cleanup', after: 'syringe', days: 7, step: 'cleanup', card: 'cleanup' },
-  { id: 'jarb', after: 'syringe', days: 14, step: 'working' },
+  { id: 'pins', after: 'arrive', days: 7, step: 'kit' },
+  { id: 'clone', after: 'pins', days: 2, step: 'clone', card: 'clone' },
+  { id: 'kitpick', after: 'clone', days: 1, step: 'kit' },
+  { id: 'cleanup', after: 'clone', days: 7, step: 'cleanup', card: 'cleanup' },
+  { id: 'kitbonus', after: 'kitpick', days: 10, step: 'kit' },
   { id: 'bank', after: 'cleanup', days: 8, step: 'bank', card: 'bank' },
-  { id: 'pack1', after: 'syringe', days: 21, step: 'bucket', card: 'pack' },
+  { id: 'jarb', after: 'bank', days: 10, step: 'working' },
   { id: 'prove', after: 'bank', days: 14, step: 'prove' },
-  { id: 'grain2', after: 'pack1', days: 7, step: 'grain', card: 'grain' },
+  { id: 'grain1', after: 'jarb', days: 10, step: 'grain', card: 'grain' },
+  { id: 'proved', after: 'prove', days: 14, step: 'prove' },
+  { id: 'pack1', after: 'grain1', days: 21, step: 'bucket', card: 'pack' },
   { id: 'pins1', after: 'pack1', days: 14, step: 'harvest' },
   { id: 'pick1', after: 'pins1', days: 5, step: 'harvest' },
-  { id: 'proved', after: 'prove', days: 14, step: 'prove' },
+  { id: 'grain2', after: 'pack1', days: 7, step: 'grain', card: 'grain' },
   { id: 'pack2', after: 'grain2', days: 21, step: 'bucket', card: 'pack' }
 ];
 
@@ -94,7 +105,7 @@ export const schedule = [
 export const loops = [
   { id: 'grain', every: 28, from: 'grain2', step: 'grain' },
   { id: 'jarb', every: 42, from: 'jarb', step: 'working' },
-  { id: 'restart', every: 91, from: 'syringe', step: 'restart' },
+  { id: 'restart', every: 91, from: 'bank', step: 'restart' },
   { id: 'slants', every: 365, from: 'bank', step: 'year' },
   { id: 'rebank', every: 365 * 3, from: 'bank', step: 'year' },
   { id: 'backup', every: 30, from: 'arrive', step: 'records' }
@@ -102,8 +113,8 @@ export const loops = [
 
 // Agar the route uses, step by step. Counts are plates unless the row says slants.
 export const agarUse = [
-  { step: 'syringe', what: 'Syringe day', plates: R.syringeDay.plates, bought: 'Yes: use bought plates', why: 'A plate is the only way to see the syringe is clean before you copy it.', year: 'first' },
-  { step: 'cleanup', what: 'Clean-up transfer', plates: R.bank.cleanupPlates, bought: 'Bought or your own', why: 'Moves the cleanest edge away from anything that came in with the syringe.', year: 'first' },
+  { step: 'clone', what: 'Clone day', plates: R.clone.plates, bought: 'Yes: use bought plates', why: 'A plate is the only way to see the clone is clean before you copy it.', year: 'first' },
+  { step: 'cleanup', what: 'Clean-up transfer', plates: R.bank.cleanupPlates, bought: 'Bought or your own', why: 'Moves the cleanest edge away from anything that came in on the tissue.', year: 'first' },
   { step: 'bank', what: 'Banking session', slants: R.bank.slants, bought: 'Yes: bought slants', why: 'Vial plugs are cut from the clean-up plate, so the vault itself needs no extra agar.', year: 'first' },
   { step: 'prove', what: 'Prove the vault', plates: R.bank.proofPlates, bought: 'Bought or your own', why: 'One vial plug and one slant scraping, to show the copies revive.', year: 'first' },
   { step: 'restart', what: 'Each Jar A restart', plates: 1, perYear: R.working.restartsPerYear, bought: 'Bought or your own', why: 'Every published revival goes through a plate, and broth hides contamination.', year: 'every' },
@@ -112,7 +123,7 @@ export const agarUse = [
 ];
 
 // The whole first order: bench, bank, broth jars and the first bucket. [catalog id, quantity, note]
-// Tier 'now' is bought before syringe day; 'later' only if you pour your own plates; 'have' you probably own.
+// Tier 'now' is bought before clone day; 'later' only if you pour your own plates; 'have' you probably own.
 export const firstOrder = [
   ['Still-air box and tools', 'now', [
     ['clear-tote', 1, 'Becomes the still-air box once you melt two arm holes in it.'],
@@ -124,7 +135,7 @@ export const firstOrder = [
     ['sharps', 1, 'Used blades and needles go straight in.']
   ]],
   ['Plates, slants and the vault', 'now', [
-    ['poured-mea', 2, 'Ten bought plates: syringe day, the clean-up transfer and proving the vault.'],
+    ['poured-mea', 2, 'Ten bought plates: clone day, the clean-up transfer and proving the vault.'],
     ['slants', 1, 'Three backup slants for the bank and two spares.'],
     ['cryovials', 1, 'A pack of 100: 20 for the vault and plenty for re-banking.'],
     ['distilled-water', 1, 'For vials, broth and agar. Never bacteriostatic water.']
@@ -133,8 +144,7 @@ export const firstOrder = [
     ['lc-lid', 2, 'A filtered injection-port lid for each 16 oz jar, so you can inject and draw without opening it.'],
     ['malt', 1, 'Light dry malt extract: 6 g for Jar A, 7 g for Jar B, and the agar if you pour your own.']
   ]],
-  ['Strain and the first bucket', 'now', [
-    ['harbor-lc', 1, 'The parent culture, bought once.'],
+  ['The first bucket', 'now', [
     ['sterile-grain', 1, 'A sterile 3 lb bag with an injection port, so the Pro never handles dense grain.'],
     ['hardwood', 1, 'A 40 lb bag of plain hardwood pellets fills about four buckets.'],
     ['bucket', 2, 'One to drill, one kept whole for hydrating pellets.'],
@@ -148,6 +158,7 @@ export const firstOrder = [
     ['dishes', 1, 'Empty sterile Petri dishes, used straight from the sleeve.']
   ]],
   ['You probably own these', 'have', [
+    ['bttr-kit', 1, 'Your pearl oyster kit, bought December 1 and due December 9: fruit it, then clone a young mushroom from it.'],
     ['', 5, 'Wide-mouth pint (16 oz) Mason jars: two for broth, two for agar, one to hold the vials in the pot.', 'Pint wide-mouth Mason jars'],
     ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale'],
     ['', 1, 'Aluminum foil, an oven mitt, paper towels, a spray bottle, labels and a small lidded box for the fridge.', 'Kitchen odds and ends'],
@@ -168,15 +179,18 @@ export const guarded = [
 ];
 
 // The decisions behind the values. Newest first. [date, decision, why, pages]
+// [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
-  ['2026-12-01', `Add ${R.second.name.toLowerCase()} as a second culture, bought as a Myco Labs syringe beside the first order. Blue oyster stays ‘${R.strain.short}’ from ${R.strain.seller}.`, 'Lion’s mane is a different family with a different texture, banks in the fridge, and fruits in the same cool room. Myco Labs had it in stock at $12.50 with about $6 shipping, while North Spore’s named lion’s mane strain was out of stock. Harbor Blue stays the parent: it is a named strain you can buy again, and North Spore replaces a bad culture within 30 days, long enough to read the first plates.', ['purchase', 'mushroom-tiers']],
-  ['2026-12-01', 'Every new Jar A starts from a vault vial: vial, then a plate, then Jar A.', 'Keeps every working culture the same distance from the syringe. Slants are a second kind of backup, refreshed yearly, not the restart route.', ['plan', 'bank-log', 'culture-bank']],
+  ['2026-12-02', `Start from a ${'Back to the Roots'} oyster kit: fruit it, clone a young pearl oyster onto agar, and bank the clone. Do the same with ${'lion’s mane'} from a kit bought on sale.`, 'Fruiting a kit teaches the fruiting half first, and a clone of a healthy mushroom gives a culture for the price of the kit. Pearl oyster is the same species as blue oyster, so the vault, the working line and the bucket stay as they were. The Harbor Blue syringe stays the fallback if a clone fails or a named strain is wanted.', ['plan', 'today', 'kits', 'cards']],
+  ['2026-12-02', 'Lion’s mane fruits from sterile, supplemented bags, not the pellet bucket.', 'Its sellers fruit it from supplemented sawdust; on plain oak pellets it is untested. The Instant Pot does not sterilize dense blocks, so the bags are bought sterile.', ['plan', 'mushroom-tiers']],
+  ['2026-12-01', `Add ${R.second.name.toLowerCase()} as a second culture, bought as a Myco Labs syringe beside the first order. Blue oyster stays ‘${R.strain.short}’ from ${R.strain.seller}.`, 'Lion’s mane is a different family with a different texture, banks in the fridge, and fruits in the same cool room. Myco Labs had it in stock at $12.50 with about $6 shipping, while North Spore’s named lion’s mane strain was out of stock. Harbor Blue stays the parent: it is a named strain you can buy again, and North Spore replaces a bad culture within 30 days, long enough to read the first plates.', ['purchase', 'mushroom-tiers'], '2026-12-02'],
+  ['2026-12-01', 'Every new Jar A starts from a vault vial: vial, then a plate, then Jar A.', 'Keeps every working culture the same distance from the original culture. Slants are a second kind of backup, refreshed yearly, not the restart route.', ['plan', 'bank-log', 'culture-bank']],
   ['2026-12-01', `Bank ${R.bank.vials} water vials and ${R.bank.slants} slants, ${R.bank.reserve} vials held back for re-banking.`, `About ${R.bank.vialsPerYear} vials a year (four restarts and a spot check) lasts past the ${R.bank.renewYears}-year re-bank, and the cryovial pack holds 100.`, ['plan', 'bank-log', 'starter-lab']],
   ['2026-12-01', 'The 150-minute Instant Pot cycle is the routine, with a control plate, jar and vial in every run.', 'It killed spore indicators in two other Instant Pot models. No study has tested the Pro, so each run checks itself.', ['plan', 'starter-lab', 'cards']],
   ['2026-12-01', `Broth is 3% light malt: ${R.broth.jarA.maltG} g in ${R.broth.jarA.waterMl} mL for Jar A, ${R.broth.jarB.maltG} g in ${R.broth.jarB.waterMl} mL for Jar B, each jar under half full.`, 'One recipe everywhere. North Spore’s 2% malt with yeast also works; no study ranks the two.', ['plan', 'starter-lab', 'learn']],
-  ['2026-12-01', `Syringe day splits the syringe: a drop on ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, the rest kept cold.`, 'Plates check purity, the grain bag starts the first harvest, and the reserve covers a failed vault proof.', ['plan', 'cards']],
+  ['2026-12-01', `Syringe day splits the syringe: a drop on ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, the rest kept cold.`, 'Plates check purity, the grain bag starts the first harvest, and the reserve covers a failed vault proof.', ['plan', 'cards'], '2026-12-02'],
   ['2026-12-01', 'Names: the vault is the water vials, backup slants are the slants, Jar A is the parent jar and Jar B the working jar.', '“Master” had meant three different things on different pages.', ['plan', 'culture-bank', 'starter-lab', 'learn']],
   ['2026-12-01', `Fruit at room temperature (${R.fruitF.room} °F); cooler is better for this strain.`, `The seller says Harbor Blue fruits best cool. Field & Forest lists its blue oyster at ${R.fruitF.seller} °F; a 2019 review puts the species optimum at ${R.fruitF.review} °F.`, ['plan', 'grow-methods']],
   ['2026-12-01', 'Fruit in a drilled 5-gallon bucket under a loose clear bag.', 'Buckets matched bags for yield with less contamination in one trial, and there are no bags to throw away.', ['plan', 'grow-methods']],
-  ['2026-12-01', 'Buy North Spore ‘Harbor Blue’ (NSPO1) as a liquid culture syringe.', 'A named strain sold as a syringe and a plate, so it can be bought again, and it banks in the fridge.', ['plan', 'grow-methods']]
+  ['2026-12-01', 'Buy North Spore ‘Harbor Blue’ (NSPO1) as a liquid culture syringe.', 'A named strain sold as a syringe and a plate, so it can be bought again, and it banks in the fridge.', ['plan', 'grow-methods'], '2026-12-02']
 ];

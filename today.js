@@ -1,4 +1,4 @@
-// The dated run sheet: every task on the route, counted from the day the syringe arrives.
+// The dated run sheet: every task on the route, counted from the day the kit arrives.
 // Recording a date moves everything that depends on it. Dates and ticks are saved with the journal.
 import { R } from './route.js';
 import { runSheet, nextTasks, loopDates } from './calc.js';
@@ -7,20 +7,24 @@ import { sectionHeading, toc, docLayout } from './ui.js';
 
 // [title, what to do, done looks like, if not (link), plan step]
 export const taskText = {
-  arrive: ['The syringe arrives', `Put it in the fridge unopened. It is rated for about ${R.strain.syringeFridgeMonths} months cold. Check the order against the list.`, 'Syringe cold, every item on the list here.', ['#purchase', 'Missing something? Check the shopping list.']],
+  arrive: ['The kit arrives', `Day 1. Cut an X in the bag, lift the flaps, scratch the white surface lightly with a fork, and soak the bag face down for ${R.kit.soakHours} hours. Then back in the box, in indirect light.`, 'The bag soaked and back in its box, out of direct sun.', ['#plan/kit', 'Fruit the kit']],
   box: ['Build the still-air box', 'Melt two arm holes in the clear tote, wash it, and wipe it inside with 70% alcohol.', 'A clean, dry box with smooth arm holes.', ['#starter-lab/box', 'Step by step']],
   pot: ['Run the Instant Pot', `${R.pot.waterMl} mL of water, ${R.pot.setting} for ${R.pot.minutes} minutes, ${R.pot.release}: agar, Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with a control of each.`, 'Plates poured in the box, everything else closed and cooling.', ['#starter-lab/pot', 'Cycle aborted? It does not count; run it again.']],
-  controls: ['Check the controls', `Plates and broth have sat ${R.pot.controlDays} days, vials need ${R.pot.vialControlDays}.`, 'Plates bare, broth clear, nothing growing.', ['#fix/plate', 'Something grew? Bin that batch and run the pot again.']],
-  syringe: ['Syringe day', `In the box: a drop on each of ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag. The rest goes back in the fridge.`, 'Three plates, Jar A and the grain bag inoculated and labeled.', ['#fix/plate', 'What a bad plate looks like']],
+  controls: ['Check the controls', `Plates and broth have sat ${R.pot.controlDays} days, vials need ${R.pot.vialControlDays}.`, 'Plates bare, broth clear, nothing growing: the bench is ready for clone day.', ['#fix/plate', 'Something grew? Bin that batch and run the pot again.']],
+  pins: ['Pins on the kit', `Mist under the flaps twice a day, ${R.kit.sprays} sprays each time. Tiny bumps appear where you scratched, ${R.kit.pinWeek} after soaking.`, 'Pins forming; pick the firmest young cluster to clone in a day or two.', ['#fix/fruiting', 'No pins after two weeks']],
+  clone: ['Clone day', `In the still-air box, tear a young, firm mushroom open and put ${R.clone.pieces} pieces of inner tissue on each of ${R.clone.plates} bought plates. Label them ${R.parent.code} · P1 and the date.`, 'White growth starting from the tissue within a few days, with nothing else on the plate.', ['#fix/plate', 'Growth that isn’t white']],
+  kitpick: ['Harvest the kit', `Twist clusters off at the base when the caps are ${R.kit.capIn} inches across. Weigh them and log the harvest in My grows.`, 'The kit’s first crop picked and logged.', ['#fix/fruiting', 'Dry, cracked or leggy mushrooms']],
+  kitbonus: ['Try a bonus crop', 'Repeat the kit’s set-up on the other side of the bag: cut, scratch, soak, mist.', 'A second, usually smaller, crop.', ['#plan/kit', 'Fruit the kit']],
   cleanup: ['Clean-up transfer', `Pick the cleanest plate. Move a small wedge from its outer edge to each of ${R.bank.cleanupPlates} fresh plates.`, 'Even white growth on the new plates within a week.', ['#fix/plate', 'Growth that isn’t white']],
+  bank: ['Banking session', `When the clean-up plate is about two-thirds covered, cut ${R.bank.vials} vials of ${R.bank.plugs} plugs and ${R.bank.slants} slants in one sitting, and drop one wedge into Jar A. Label and refrigerate.`, `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold and logged; Jar A started.`, ['#fix/vault', 'Vials and slants']],
   jarb: ['Start Jar B from Jar A', 'Jar A has grown for 1–2 weeks. Move a few mL into the Jar B broth with a sterile syringe.', 'Fluffy white clumps in clear broth within 1–2 weeks.', ['#fix/jars', 'Cloudy or sour broth']],
-  bank: ['Banking session', `When the clean-up plate is about two-thirds covered, cut ${R.bank.vials} vials of ${R.bank.plugs} plugs and ${R.bank.slants} slants in one sitting. Label and refrigerate.`, `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold, and logged in the bank log.`, ['#fix/vault', 'Vials and slants']],
-  pack1: ['Pack bucket 1', `The grain bag is fully white. The night before, pour ${R.bucket.waterLb} lb of boiling water over ${R.bucket.pelletsLb} lb of pellets; next day pack the drilled bucket in layers.`, `Bucket packed, lid on, loose bag over it, on a tray at ${R.bucket.colonizeF} °F.`, ['#fix/grain', 'Grain not white yet?']],
   prove: ['Prove the vault', 'Put one vial plug and one slant scraping on two fresh plates.', `Both grow normally within ${R.bank.reviveWeeks} weeks.`, ['#fix/vault', 'A vial that won’t revive']],
-  grain2: ['Grain bag 2, from Jar B', `Wipe the port and inject ${R.syringeDay.grainMl} mL of Jar B.`, 'White spots spreading within a week.', ['#fix/grain', 'A bag that stalls or turns green']],
+  grain1: ['The first grain bag', `Wipe the port and inject ${R.syringeDay.grainMl} mL of Jar B into a sterile grain bag.`, 'White spots spreading within a week.', ['#fix/grain', 'A bag that stalls or turns green']],
+  proved: ['Vault proven', 'Both proof plates grew normally: log “Check passed” in the bank log. The clone plates can go.', 'The bank log shows the check.', ['#fix/vault', 'One failed: test another. Both failed: re-bank from a clean-up plate.']],
+  pack1: ['Pack bucket 1', `The grain bag is fully white. The night before, pour ${R.bucket.waterLb} lb of boiling water over ${R.bucket.pelletsLb} lb of pellets; next day pack the drilled bucket in layers.`, `Bucket packed, lid on, loose bag over it, on a tray at ${R.bucket.colonizeF} °F.`, ['#fix/grain', 'Grain not white yet?']],
   pins1: ['Pins in bucket 1', `Tiny mushrooms in the holes, about ${R.bucket.pinsWeeks} weeks after packing. Start misting under the bag.`, 'Pins in several holes.', ['#fix/colonizing', 'No pins on schedule']],
-  pick1: ['First harvest', 'Cut clusters at the bucket wall as the cap edges start to flatten. Weigh and log them.', 'The first pick logged in My grows.', ['#fix/fruiting', 'Long stems, dry caps, green spots']],
-  proved: ['Vault proven', 'Both proof plates grew normally: log “Check passed” in the bank log. The syringe reserve can go.', 'The bank log shows the check.', ['#fix/vault', 'One failed: test another. Both failed: re-bank from a syringe plate.']],
+  pick1: ['First bucket harvest', 'Cut clusters at the bucket wall as the cap edges start to flatten. Weigh and log them.', 'The first pick logged in My grows.', ['#fix/fruiting', 'Long stems, dry caps, green spots']],
+  grain2: ['Grain bag 2, from Jar B', `Wipe the port and inject ${R.syringeDay.grainMl} mL of Jar B.`, 'White spots spreading within a week.', ['#fix/grain', 'A bag that stalls or turns green']],
   pack2: ['Pack bucket 2', 'Same as bucket 1, with grain bag 2.', 'Bucket 2 packed as bucket 1 winds down.', ['#fix/grain', 'Grain problems']]
 };
 export const loopText = {
@@ -71,14 +75,14 @@ export function todayPage(state) {
   const plan = state.plan;
   const sections = [['sheet', 'Run sheet'], ['care', 'Bucket care'], ['start', 'The clock']];
   const startForm = `<form class="run-start" data-plan-form>
-      <label>The day the syringe arrived (or will) <input type="date" name="arrival" required value="${plan.arrival}"></label>
+      <label>The day the kit arrived (or will) <input type="date" name="arrival" required value="${plan.arrival || R.parent.arrives}"></label>
       <div class="form-actions"><button class="button" type="submit">${plan.arrival ? 'Move the start date' : 'Start the clock'}</button></div>
     </form>`;
   if (!plan.arrival) {
     return `<section class="panel run-intro"><h2>Start the clock</h2>
-      <p>Enter the day the syringe arrives. The run sheet then dates every task through the first harvest and the first vault check, and keeps the repeating jobs on schedule after that.</p>
+      <p>Enter the day your ${R.parent.name.toLowerCase()} kit arrives. The run sheet then dates every task: fruiting the kit, clone day, the vault, the first bucket and the first vault check, and keeps the repeating jobs on schedule after that.</p>
       ${startForm}
-      <p class="help">Day 1 is the syringe’s arrival. The bench week fills days 1 to 5, syringe day is day 5, and the first harvest lands about ${R.timing.harvestFromArrival} later. <a href="#plan/order">Before then: the first order</a>.</p></section>
+      <p class="help">Day 1 is the kit’s arrival. The kit fruits in ${R.timing.kitHarvest} while the bench gets ready, clone day is about day 10, and your own first bucket fruits about ${R.timing.bucketHarvest} in. <a href="#plan/order">Before then: the first order</a>.</p></section>
       <section class="lab-section">${sectionHeading('today-care', '', 'Bucket care', 'Daily jobs for each active batch.')}${renderCare(state)}</section>`;
   }
   const upcoming = nextTasks(plan, localDate(), 3, state.backupAt);

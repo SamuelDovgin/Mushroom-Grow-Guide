@@ -18,22 +18,26 @@ test('run sheet dates follow route.js offsets from the arrival date', () => {
   const dates = planDates({ arrival: '2026-12-03' });
   assert.equal(dates.arrive.date, '2026-12-03');
   assert.equal(dates.pot.date, '2026-12-04');
-  assert.equal(dates.syringe.date, addDays('2026-12-04', R.pot.controlDays));
-  assert.equal(dates.cleanup.date, addDays(dates.syringe.date, 7));
+  assert.equal(dates.controls.date, addDays('2026-12-04', R.pot.controlDays));
+  assert.equal(dates.pins.date, '2026-12-10');
+  assert.equal(dates.clone.date, '2026-12-12');
+  assert.ok(dates.clone.date > dates.controls.date, 'plates are proven clean before clone day');
+  assert.equal(dates.cleanup.date, addDays(dates.clone.date, 7));
   assert.equal(dates.bank.date, addDays(dates.cleanup.date, 8));
-  assert.equal(dates.pack1.date, addDays(dates.syringe.date, 21));
+  assert.equal(dates.pack1.date, addDays(dates.grain1.date, 21));
   assert.ok(Object.values(dates).every(day => !day.done));
 });
 
 test('recording a real date moves only the tasks that depend on it', () => {
   const before = planDates({ arrival: '2026-12-03' });
-  const after = planDates({ arrival: '2026-12-03', done: { syringe: '2026-12-10' } });
-  assert.equal(after.syringe.date, '2026-12-10');
-  assert.ok(after.syringe.done);
-  assert.equal(after.cleanup.date, '2026-12-17');
-  assert.equal(after.pack1.date, '2026-12-31');
-  assert.equal(after.pick1.date, addDays('2026-12-31', 19));
+  const after = planDates({ arrival: '2026-12-03', done: { clone: '2026-12-15' } });
+  assert.equal(after.clone.date, '2026-12-15');
+  assert.ok(after.clone.done);
+  assert.equal(after.cleanup.date, '2026-12-22');
+  assert.equal(after.bank.date, '2026-12-30');
+  assert.equal(after.pick1.date, addDays(after.pack1.date, 19));
   assert.equal(after.pot.date, before.pot.date, 'earlier tasks stay put');
+  assert.equal(after.pins.date, before.pins.date, "the kit's pins do not depend on clone day");
 });
 
 test('every schedule task follows a task listed before it', () => {
@@ -60,19 +64,20 @@ test('run sheet status against today', () => {
   const status = id => rows.find(row => row.id === id && row.kind === 'task').status;
   assert.equal(status('box'), 'done');
   assert.equal(status('pot'), 'late');
-  assert.equal(status('syringe'), 'today');
-  assert.equal(status('cleanup'), 'soon');
+  assert.equal(status('controls'), 'today');
+  assert.equal(status('pins'), 'soon');
   assert.equal(status('pack2'), 'later');
   assert.equal(nextTasks(plan, '2026-12-07', 3)[0].id, 'pot');
   assert.deepEqual(runSheet({}, '2026-12-07'), []);
 });
 
 test('where you are on the route', () => {
-  assert.equal(currentStage({}), 'order');
+  assert.equal(currentStage({}), 'kit');
   assert.equal(currentStage({ arrival: '2026-12-03', done: {} }), 'bench');
-  assert.equal(currentStage({ arrival: '2026-12-03', done: { syringe: 'x' } }), 'bank');
-  assert.equal(currentStage({ arrival: '2026-12-03', done: { syringe: 'x', bank: 'x' } }), 'grain');
-  assert.equal(currentStage({ arrival: '2026-12-03', done: { syringe: 'x', bank: 'x', pack1: 'x' } }), 'bucket');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x' } }), 'clone');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x', clone: 'x' } }), 'bank');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x', clone: 'x', bank: 'x' } }), 'grain');
+  assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x', clone: 'x', bank: 'x', pack1: 'x' } }), 'bucket');
 });
 
 test('bucket calculator uses the plan defaults', () => {

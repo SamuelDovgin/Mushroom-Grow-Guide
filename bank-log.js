@@ -35,7 +35,7 @@ export const bankPlanner = () => `<section class="panel grow-calculator" aria-la
     <label>Kept in reserve for re-banking <input required type="number" name="reserve" value="${R.bank.reserve}" min="0" max="100" step="1"></label>
     <label>Fresh working cultures per year <input required type="number" name="restarts" value="${R.working.restartsPerYear}" min="1" max="52" step="1"></label>
   </div><div class="result" data-output role="status"></div></form>
-  <p class="help">Passage counts assume the bank is cut from the second plate after the syringe (P2), each restart goes vault vial → plate → Jar A, and each re-bank adds two transfers. The liquid-only comparison starts every new jar from the jar before it.</p>
+  <p class="help">Passage counts assume the bank is cut from the clean-up plate, two transfers from the mushroom you cloned (P2), each restart goes vault vial → plate → Jar A, and each re-bank adds two transfers. The liquid-only comparison starts every new jar from the jar before it.</p>
 </section>`;
 
 export function refreshBankPlan(form) {
@@ -68,7 +68,7 @@ export function refreshBankPlan(form) {
       <div><dt>Jar A in year ${years}</dt><dd>P${bankRoute}</dd></div>
       <div><dt>Liquid-to-liquid chain instead</dt><dd>P${liquidRoute}</dd></div>
     </dl>
-    <p>With a bank, the jar you grow from in year ${years} is about ${bankRoute} transfers from the syringe. Starting each new jar from the last one would put it about ${liquidRoute} transfers away.</p>`;
+    <p>With a bank, the jar you grow from in year ${years} is about ${bankRoute} transfers from the mushroom you cloned. Starting each new jar from the last one would put it about ${liquidRoute} transfers away.</p>`;
 }
 
 /* ---------- Tracker ---------- */
@@ -85,8 +85,8 @@ function bankForm(entry) {
   const today = localDate();
   return `<form data-form="bank" data-bank-form="entry" ${entry ? `data-id="${entry.id}"` : ''}>
     <div class="fields">
-      <label>Strain <input name="strain" required maxlength="80" placeholder="${R.strain.short} (North Spore lot number)" value="${escape(entry?.strain)}"></label>
-      <label>Short code <input name="code" maxlength="12" placeholder="${R.strain.bankCode}" value="${escape(entry?.code)}"></label>
+      <label>Strain <input name="strain" required maxlength="80" placeholder="${R.parent.name} (cloned from the kit)" value="${escape(entry?.strain)}"></label>
+      <label>Short code <input name="code" maxlength="12" placeholder="${R.parent.code}" value="${escape(entry?.code)}"></label>
       <label>Storage method <select name="type">${options(entry?.type ?? 'water')}</select></label>
       <label>Passage (P number) <input name="generation" type="number" min="0" max="99" step="1" required value="${entry?.generation ?? 2}"></label>
       <label>Containers made <input name="count" type="number" min="1" max="500" step="1" required value="${entry?.count ?? R.bank.vials}"></label>
@@ -202,12 +202,12 @@ export function bankLogPage(state) {
     ${bankTracker(state)}
   </section>
   <section class="lab-section">
-    ${sectionHeading('banklog-planner', '02 / PLANNER', 'How long the bank lasts', 'See how long a bank lasts at your pace and how far each working culture sits from the syringe.')}
+    ${sectionHeading('banklog-planner', '02 / PLANNER', 'How long the bank lasts', 'See how long a bank lasts at your pace and how far each working culture sits from the mushroom you cloned.')}
     ${bankPlanner()}
   </section>
   <section class="lab-section">
     ${sectionHeading('banklog-codes', '03 / CODES', 'One code from vial to bucket', 'The same code goes on the vial, the jar, the grain bag and the batch in My grows, so every harvest traces back to its culture.')}
-    <p>Write <strong>strain · passage · container · date</strong>, for example <code>${R.bank.label}</code>: strain ${R.strain.bankCode}, two transfers from the syringe, water vial number 7, banked on that date. Each transfer adds one to the passage: a plate from a vial is P3, Jar A from that plate P4, Jar B P5, and the grain bag P6.</p>
+    <p>Write <strong>strain · passage · container · date</strong>, for example <code>${R.bank.label}</code>: strain ${R.parent.code} (${R.parent.name.toLowerCase()}, line 1), two transfers from the mushroom you cloned, water vial number 7, banked on that date. Each transfer adds one to the passage: a plate from a vial is P3, Jar A from that plate P4, Jar B P5, and the grain bag P6.</p>
     <p class="chips"><a class="chip" href="#grows">My grows</a><a class="chip" href="#plan/restart">Restart from the vault</a><a class="chip" href="#culture-bank/labels">Labels that last</a></p>
   </section>`);
 }

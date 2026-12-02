@@ -141,7 +141,7 @@ export const methods = [
     summary: 'A piece of clean inner tissue from a fresh mushroom grows on agar into the same strain as the block it came from. A free emergency restart.',
     body: facts([
       ['How to do it', 'Tear a young, firm mushroom open in a still-air box and lift a small piece from inside the stem base onto agar with a sterile scalpel. Do two or three plates.'],
-      ['The catch', 'The clone carries the passage history of the block it came from, so it sits further from the syringe than your bank. Paul Stamets reports that low-passage cultures outperformed high-passage copies of the same strains.'],
+      ['The catch', 'The clone carries the passage history of the block it came from, which you cannot see, so clone a young, healthy mushroom and bank the clone at once. Paul Stamets reports that low-passage cultures outperformed high-passage copies of the same strains.'],
       ['Its job', 'Insurance whenever a block is fruiting, and a way to select an unusually good performer.']
     ]),
     sources: ['stametsP', 'sporesVsSpawn']
@@ -164,21 +164,21 @@ const weeks = days => days % 7 === 0 ? `${days / 7} ${days === 7 ? 'week' : 'wee
 const plates = steps => agarUse.filter(row => steps.includes(row.step)).reduce((sum, row) => sum + (row.plates ?? 0), 0);
 
 // The honest answer for anyone who would rather skip agar. Counts come from route.js agarUse.
-export const agarCallout = () => `<div class="callout"><p><strong>Not sold on agar?</strong> Every well-documented long-term method starts from a clean agar culture: vault plugs are agar cubes, and slants are agar. The route needs it in two places. First, ${plates(['syringe', 'cleanup', 'prove'])} plates and ${R.bank.slants} slants to build and prove the bank, because a plate is the only way to see the culture is clean before you copy it ${R.bank.vials} times. Second, one plate per restart, which is how every published revival works. The one published archive that skips agar is colonized grain frozen at −80 °C, which needs a lab freezer. <a href="#starter-lab/agar-plan">Every plate the route uses, and the minimum-agar path</a></p></div>`;
+export const agarCallout = () => `<div class="callout"><p><strong>Not sold on agar?</strong> Every well-documented long-term method starts from a clean agar culture: vault plugs are agar cubes, and slants are agar. The route needs it in two places. First, ${plates(['clone', 'cleanup', 'prove'])} plates and ${R.bank.slants} slants to build and prove the bank, because a plate is the only way to see the culture is clean before you copy it ${R.bank.vials} times. Second, one plate per restart, which is how every published revival works. The one published archive that skips agar is colonized grain frozen at −80 °C, which needs a lab freezer. <a href="#starter-lab/agar-plan">Every plate the route uses, and the minimum-agar path</a></p></div>`;
 
 const [labelStrain, labelPassage, labelBox, labelDate] = R.bank.label.split(' · ');
 export const labels = () => `<p>Give every container the same four-part code, written before it leaves the still-air box:</p>
 <p><span class="label-sample">${R.bank.label}</span></p>
 <ul class="code-key">
-  <li><code>${labelStrain}</code> strain and line: blue oyster, line 1</li>
-  <li><code>${labelPassage}</code> passage: transfers since the syringe</li>
+  <li><code>${labelStrain}</code> strain and line: ${R.parent.name.toLowerCase()}, line 1</li>
+  <li><code>${labelPassage}</code> passage: transfers since the mushroom you cloned</li>
   <li><code>${labelBox}</code> container type and number</li>
   <li><code>${labelDate}</code> date made</li>
 </ul>
 <p>Container letters: <strong>W</strong> water vial, <strong>S</strong> slant, <strong>F</strong> frozen vial, <strong>PL</strong> plate, <strong>LC</strong> liquid culture, <strong>GR</strong> grain. Paul Stamets’ P value counts transfers the same way, starting from the first tissue culture; you don’t know how many came before your syringe, so count from the syringe as P0. The same code goes on the grain bag and the batch in <a href="#grows">My grows</a>.</p>
 <div class="lab-card-grid">
   <div class="callout"><p><strong>Labels that survive alcohol.</strong> Permanent marker can wipe off with 70% alcohol. Write in pencil on a paper label under clear tape, or use a cryo-rated marker.</p></div>
-  <div class="callout"><p><strong>Keep the lineage.</strong> Note the source in the <a href="#bank-log">bank log</a>, for example “${labelStrain} ${labelPassage} cut from plate PL2 on ${labelDate} ← North Spore syringe, lot number.”</p></div>
+  <div class="callout"><p><strong>Keep the lineage.</strong> Note the source in the <a href="#bank-log">bank log</a>, for example “${labelStrain} ${labelPassage} cut from plate PL2 on ${labelDate} ← ${R.parent.kitName}, bought ${R.parent.bought}.”</p></div>
 </div>
 ${sourcesLine('stametsP', 'seedLot')}`;
 

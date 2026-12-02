@@ -123,9 +123,9 @@ export function cultureBankPage() {
   ${docLayout(toc('culture-bank', 'Culture bank sections', sections), `
   <section class="lab-section">
     ${sectionHeading('bank-system', '01 / THE SYSTEM', 'How a culture bank works', 'Two tiers: a vault you rarely touch and working cultures you use up. Production never feeds back into the vault.')}
-    <ol class="bank-tiers" aria-label="Passages from syringe to fruiting bucket">
-      <li><span class="gen">P0</span><strong>Purchased syringe</strong><p>Used once, on syringe day, for plates, Jar A and the first grain bag.</p></li>
-      <li><span class="gen">P1–P2</span><strong>Clean-up plates</strong><p>Move the cleanest growing edge to a fresh plate.</p></li>
+    <ol class="bank-tiers" aria-label="Passages from the kit to fruiting bucket">
+      <li><span class="gen">P0</span><strong>The kit’s mushroom</strong><p>Cloned once, on clone day: pieces of its inside onto plates.</p></li>
+      <li><span class="gen">P1–P2</span><strong>Clone and clean-up plates</strong><p>Move the cleanest growing edge to a fresh plate.</p></li>
       <li class="is-bank"><span class="gen">P2 · VAULT</span><strong>The vault</strong><p>Cut from one clean plate in one session. Sealed and kept in two places.</p>
         <ul><li>${R.bank.vials} water vials</li><li>${R.bank.slants} backup slants</li><li>Optional frozen</li></ul></li>
       <li><span class="gen">P3–P5</span><strong>Working line</strong><p>One vault vial onto a plate (P3), then Jar A, the parent jar (P4), and Jar B, the working jar (P5).</p></li>
@@ -155,7 +155,7 @@ export function cultureBankPage() {
   <section class="lab-section">
     ${sectionHeading('bank-route', '03 / ON YOUR ROUTE', 'How the plan uses the bank', 'The steps live in the plan, on one clock with everything else. Here is the short version, and where each part is.')}
     <ol class="route-links">
-      <li><a href="#plan/bank"><strong>Build it once</strong><span>Syringe day, a clean-up plate, then ${R.bank.vials} vault vials and ${R.bank.slants} backup slants cut in one session, proved about ${proveWeeks} weeks later.</span></a></li>
+      <li><a href="#plan/bank"><strong>Build it once</strong><span>Clone day, a clean-up plate, then ${R.bank.vials} vault vials and ${R.bank.slants} backup slants cut in one session, proved about ${proveWeeks} weeks later.</span></a></li>
       <li><a href="#plan/restart"><strong>Restart from it</strong><span>Every ${R.working.jarAMonths} months, one vault vial goes onto a plate and the plate starts a new Jar A. Jar B comes from Jar A every ${R.working.jarBMonths} months.</span></a></li>
       <li><a href="#plan/year"><strong>Keep it fresh</strong><span>Once a year, a spot check of one extra vial and ${R.bank.slants} fresh slants. Every ${R.bank.renewYears} years, a new vault.</span></a></li>
       <li><a href="#bank-log"><strong>Log it</strong><span>What is left in the vault, and when each check or re-bank is due.</span></a></li>
@@ -164,7 +164,7 @@ export function cultureBankPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('bank-labels', '04 / RECORDS', 'Labels that still make sense in five years', 'Every container gets a code you can trace back to the syringe.')}
+    ${sectionHeading('bank-labels', '04 / RECORDS', 'Labels that still make sense in five years', 'Every container gets a code you can trace back to the mushroom you cloned.')}
     ${labels()}
   </section>
 

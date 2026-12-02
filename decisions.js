@@ -4,7 +4,7 @@ import { R } from './route.js';
 import { sourcesLine, sectionHeading } from './ui.js';
 
 // The guide's two headline decisions, shared by the home page and the grow methods page:
-// which strain to buy as the parent culture, and how to fruit it.
+// where the parent culture comes from (a clone of the kit, with named strains as the fallback), and how to fruit it.
 
 const catalog = new Map(purchaseCatalog.flatMap(([, items]) => items).map(item => [item[0], item]));
 const price = id => catalog.has(id) ? usd(catalog.get(id)[3] / 100) : '';
@@ -12,8 +12,10 @@ const listing = id => catalog.get(id)?.[5] ?? '#purchase';
 
 // Seller listings; each item's checked date is in purchase-catalog.js. Ranges are the sellers' own figures.
 const sellers = [
-  { id: 'harbor-lc', pick: true, seller: 'North Spore', strain: '‘Harbor Blue’ (NSPO1)', format: '10 mL liquid culture syringe, with needle and alcohol wipe',
-    range: 'Fruits best cool; also performs in warmer months', verdict: 'Your pick' },
+  { id: 'bttr-kit', pick: true, seller: 'Back to the Roots', strain: 'Pearl oyster kit; strain not named', format: 'Ready-to-fruit kit: fruit it, then clone a young mushroom onto agar',
+    range: 'Not listed; the kit asks for indirect light and misting twice a day', verdict: 'Your pick: already bought' },
+  { id: 'harbor-lc', seller: 'North Spore', strain: '‘Harbor Blue’ (NSPO1)', format: '10 mL liquid culture syringe, with needle and alcohol wipe',
+    range: 'Fruits best cool; also performs in warmer months', verdict: 'Named fallback if a clone fails' },
   { id: 'harbor-plate', seller: 'North Spore', strain: '‘Harbor Blue’ (NSPO1)', format: 'Agar plate culture, made to order',
     range: 'Same strain', verdict: 'Skips the syringe-to-plate step' },
   { id: 'blue-lc', seller: 'Midwest Grow Kits', strain: 'Myco Labs blue oyster, first-generation isolate', format: '10 mL liquid culture syringe',
@@ -63,15 +65,17 @@ const fit = verdict => `<span class="fit ${/pick/i.test(verdict) ? 'fit-best' : 
 
 export function strainSection(number) {
   return `<section class="lab-section">
-    ${sectionHeading('grow-strain', number + ' / WHERE TO BUY', 'Your parent culture: which strain, from whom', `Every blue oyster option worth considering, with each seller’s own fruiting range. Listings checked ${longDate(sellers.map(row => catalog.get(row.id) ? priceCheckedOn(catalog.get(row.id)) : '').filter(Boolean).sort().at(-1))}.`)}
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Blue oyster strains and sellers">
-      <table class="oyster-table oyster-table-wide stack-table strain-table"><caption>Parent culture options</caption>
+    ${sectionHeading('grow-strain', number + ' / WHERE IT COMES FROM', 'Your parent culture: a clone of your kit', `Your ${R.parent.name.toLowerCase()} kit first, then every blue oyster option worth having as a fallback, with each seller’s own fruiting range.`)}
+    <div class="callout pick-callout"><p><strong>Why a clone of the kit.</strong> A young, healthy mushroom cloned onto agar gives a culture for the price of the kit, and fruiting the kit first teaches the half of the route a syringe never shows you. Pearl and blue oyster are both <i>Pleurotus ostreatus</i>, so the vault, the jars and the bucket work the same. The catch: the kit doesn’t name its strain, so if the clone line ever fails you can’t buy the same one again. That is what the named strains below are for. <a href="#plan/clone">Clone day</a></p></div>
+    <p class="help">Listings checked ${longDate(sellers.map(row => catalog.get(row.id) ? priceCheckedOn(catalog.get(row.id)) : '').filter(Boolean).sort().at(-1))}.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Oyster strains and sellers">
+      <table class="oyster-table oyster-table-wide stack-table strain-table"><caption>Where the parent culture comes from</caption>
         <thead><tr><th scope="col">Seller and strain</th><th scope="col">What you get</th><th scope="col">Price</th><th scope="col">Listed fruiting range</th><th scope="col">Verdict</th></tr></thead>
         <tbody>${sellers.map(row => `<tr${row.pick ? ' class="is-pick"' : ''}><th scope="row"><a href="${listing(row.id)}">${row.seller}</a><small>${row.strain}</small></th><td data-label="What you get">${row.format}</td><td data-label="Price">${price(row.id)}</td><td data-label="Fruiting range">${row.range}</td><td data-label="Verdict">${fit(row.verdict)}</td></tr>`).join('')}</tbody>
       </table></div>
     <div class="lab-card-grid">
-      <div class="lab-recipe-overview"><p class="lab-eyebrow">WHY HARBOR BLUE</p><h3>A named strain that suits your room</h3><ul>
-        <li><strong>Traceable.</strong> NSPO1 is one of eleven blue oyster strains North Spore lists by code, and the syringe and the plate carry the same one. If your bank ever fails, you can buy it again.</li>
+      <div class="lab-recipe-overview"><p class="lab-eyebrow">THE FALLBACK: HARBOR BLUE</p><h3>A named strain that suits your room</h3><ul>
+        <li><strong>Traceable.</strong> NSPO1 is one of eleven blue oyster strains North Spore lists by code, and the syringe and the plate carry the same one. If your clone line ever fails, you can buy it again.</li>
         <li><strong>Room fit.</strong> North Spore calls it a very productive commercial strain from Pennsylvania that fruits best cool but performs in warmer months. Its figure: 1–2 lb from the first flush of a 5 lb supplemented block.</li>
         <li><strong>Bankable.</strong> Blue oyster cultures keep in the fridge, which the water-vial bank relies on.</li></ul></div>
       <div class="lab-recipe-overview"><p class="lab-eyebrow">WHY THE STRAIN MATTERS</p><h3>Strains differ more than colors do</h3><ul>
@@ -79,9 +83,9 @@ export function strainSection(number) {
         <li>Three oyster strains differed by a few degrees in the temperature they needed before fruiting, worth 10–15% of yield.</li>
         <li>The sellers’ ranges above are their own figures, not trials. A named strain with a stated range is still the cheapest way to cut the gamble.</li></ul></div>
     </div>
-    <div class="callout"><p><strong>Your second culture is ${R.second.name.toLowerCase()},</strong> a ${price(R.second.catalogId)} ${catalog.get(R.second.catalogId)[4]} syringe, and the shopping list ranks every seller of both cultures with shipping and guarantees. For a second oyster, the one to add is Field & Forest’s PoHu grain spawn (${price('pohu-grain')} for 4 lb): it lists fruiting at 55–85 °F, so it keeps producing when summer pushes your room past 70 °F. Spawn a bucket from the bag and plate two or three kernels in the still-air box to bank it.</p></div>
-    <p class="chips"><a class="chip" href="#culture-bank/build">Bank it in week one</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#purchase">Shopping list</a></p>
-    ${sourcesLine('harborBlue', 'harborPlate', 'mgkBlueLc', 'mgkBluePlate', 'ffBlueGrain', 'ffPohuGrain', 'oysterStorage', 'strainYield1997', 'preFruitTemp')}
+    <div class="callout"><p><strong>Your second culture is ${R.second.name.toLowerCase()},</strong> from a kit bought on sale (${price(R.second.kitId)} listed) and cloned the same way. A ${price(R.second.catalogId)} ${catalog.get(R.second.catalogId)[4]} syringe is its fallback, and the shopping list ranks every seller of both cultures with shipping and guarantees. For a second oyster, the one to add is Field & Forest’s PoHu grain spawn (${price('pohu-grain')} for 4 lb): it lists fruiting at 55–85 °F, so it keeps producing when summer pushes your room past 70 °F. Spawn a bucket from the bag and plate two or three kernels in the still-air box to bank it.</p></div>
+    <p class="chips"><a class="chip" href="#plan/clone">Clone day</a><a class="chip" href="#culture-bank/build">Bank it young</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#purchase">Shopping list</a></p>
+    ${sourcesLine('roots', 'harborBlue', 'harborPlate', 'mgkBlueLc', 'mgkBluePlate', 'ffBlueGrain', 'ffPohuGrain', 'oysterStorage', 'strainYield1997', 'preFruitTemp')}
   </section>`;
 }
 

@@ -25,11 +25,11 @@ const fail = (area, message) => problems.push(`${area}: ${message}`);
 // A state that exercises every page: a running clock, a bank, buckets with harvests and a trial.
 const state = withDefaults();
 applyPlanAction(state, { arrival: '2026-11-01' });
-applyPlanAction(state, { date: ['syringe', '2026-11-05'] });
-state.bank.push({ id: 'bank1', log: [], lastCheck: '', strain: 'Harbor Blue', code: 'BO1', type: 'water', count: 20, left: 17, generation: 2, banked: '2026-11-20', location: '', notes: '' });
+applyPlanAction(state, { date: ['clone', '2026-11-10'] });
+state.bank.push({ id: 'bank1', log: [], lastCheck: '', strain: 'Pearl oyster', code: 'PO1', type: 'water', count: 20, left: 17, generation: 2, banked: '2026-11-20', location: '', notes: '' });
 state.grows.push(
-  { id: 'g1', name: 'Bucket 1', species: 'Harbor Blue', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-11-05', packed: '2026-11-26', pins: '2026-11-28', expected: '', culture: 'BO1 · P0 · syringe', passage: 1, loss: '', cost: 25, dry: 4536, notes: '', vendor: '', harvests: [{ id: 'h1', date: '2026-11-30', weight: 450 }] },
-  { id: 'g2', name: 'Bucket 2', species: 'Harbor Blue', method: 'Oyster bucket', stage: 'Lost', started: '2026-11-20', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: 'Green mold', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
+  { id: 'g1', name: 'Bucket 1', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-11-05', packed: '2026-11-26', pins: '2026-11-28', expected: '', culture: 'PO1 · P2 · W01', passage: 5, loss: '', cost: 25, dry: 4536, notes: '', vendor: '', harvests: [{ id: 'h1', date: '2026-11-30', weight: 450 }] },
+  { id: 'g2', name: 'Bucket 2', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Lost', started: '2026-11-20', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: 'Green mold', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
 state.trials.push({ id: 't1', template: 'baseline', started: '2026-11-26', a: 'g1', b: '', result: '', finished: '2026-12-01' });
 
 // Count which sources each page reads.

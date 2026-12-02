@@ -48,7 +48,8 @@ test('every first-order item is in the catalog and the total adds up', () => {
   for (const [, tier, items] of firstOrder) for (const [id] of items) if (tier !== 'have') assert.ok(catalog.has(id), id);
   const now = firstOrder.filter(([, tier]) => tier === 'now').flatMap(([, , items]) => items);
   assert.equal(orderTotal(['now']).cents, now.reduce((sum, [id, qty]) => sum + catalog.get(id)[3] * qty, 0));
-  assert.ok(routeIds().has(R.strain.catalogId));
+  assert.ok(catalog.has(R.parent.kitId) && catalog.has(R.second.kitId), 'both kits are priced');
+  assert.ok(firstOrder.some(([, tier, items]) => tier === 'have' && items.some(([id]) => id === R.parent.kitId)), 'the bought kit is listed as owned');
 });
 
 test('cards, fix stages, rules and agar rows are consistent', () => {

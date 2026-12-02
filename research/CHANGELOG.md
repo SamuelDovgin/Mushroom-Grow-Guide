@@ -4,6 +4,10 @@ One line per change, newest first: the date, the archive records behind it, the 
 
 | Date | Source | Page | Old value | New value |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | — (your purchase) | Home, The plan, Today, Kits, Why this route | A ‘Harbor Blue’ liquid culture syringe as the first culture | Your Back to the Roots pearl oyster kit: fruit it, then clone a young mushroom onto agar and bank the clone. Pearl and blue oyster are both <i>P. ostreatus</i>; ‘Harbor Blue’ stays as the named fallback |
+| 2026-12-02 | [S24](source_docs/README.md#s24) | The plan, Bench cards, Fix a problem | Syringe day: a drop on three bought plates, 1–2 mL into Jar A, 3–5 mL into the first grain bag | Clone day: 2–3 pieces of a young mushroom’s inside on each of three bought plates; the first Jar A gets a square of the clean-up plate on banking day, and the first grain bag comes from Jar B |
+| 2026-12-02 | — (seller listings) | The plan, Shopping list, Choose a species | Lion’s mane bought as a Myco Labs syringe beside the first order | Lion’s mane from a kit bought on sale, fruited, cloned and banked the same way, then grown from sterile supplemented bags; the syringe is the fallback |
+| 2026-12-02 | — (kit listing) | Home, The plan | First mushrooms about 6–9 weeks after the syringe arrives | From the kit about 10 days after it arrives; the first bucket about 11–13 weeks after |
 | 2026-12-01 | [S106](source_docs/README.md#s106), [S107](source_docs/README.md#s107) | After the harvest | No vitamin D guidance | UV light raises vitamin D2 in mushrooms, but a 2026 trial found UV mushrooms did not stop the winter fall in total vitamin D; claims kept modest |
 | 2026-12-01 | [S101](source_docs/README.md#s101), [S102](source_docs/README.md#s102), [S21](source_docs/README.md#s21) | After the harvest, Trials | A spent bucket was composted | Compost it, or test 10–20% spent substrate in fresh pellets as a home trial |
 | 2026-12-01 | [S19](source_docs/README.md#s19) | After the harvest | Storage advice tied to kit instructions | Cold, breathable storage, eaten within about a week, from a retail storage study |

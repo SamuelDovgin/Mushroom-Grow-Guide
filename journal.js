@@ -81,7 +81,7 @@ function numberInput(name, value = '', extra = '') {
 }
 
 // Codes from the bank log, offered as suggestions in the culture field.
-const cultureCodes = state => [...new Set([`${R.strain.bankCode} · P0 · syringe`, ...state.bank.map(entry => [entry.code || entry.strain, 'P' + entry.generation, entry.type === 'water' ? 'W' : entry.type === 'slant' ? 'S' : entry.type.toUpperCase()].join(' · '))])];
+const cultureCodes = state => [...new Set([`${R.parent.code} · P0 · kit`, `${R.second.code} · P0 · kit`, ...state.bank.map(entry => [entry.code || entry.strain, 'P' + entry.generation, entry.type === 'water' ? 'W' : entry.type === 'slant' ? 'S' : entry.type.toUpperCase()].join(' · '))])];
 
 function growForm(state, grow) {
   const today = localDate();
@@ -89,23 +89,23 @@ function growForm(state, grow) {
   return `<form data-form="grow" ${grow ? 'data-id="' + grow.id + '"' : ''}>
     <div class="fields">
       <label>Batch name <input name="name" required maxlength="80" placeholder="Bucket 1" value="${escape(grow?.name)}"></label>
-      <label>Strain <input name="species" required maxlength="80" value="${escape(grow?.species ?? R.strain.short)}"></label>
+      <label>Strain <input name="species" required maxlength="80" value="${escape(grow?.species ?? R.parent.name)}"></label>
       <label>Method <select name="method">${options(methods, grow?.method ?? 'Oyster bucket')}</select></label>
       <label>Stage <select name="stage">${options(stages, grow?.stage ?? 'Grain bag')}</select></label>
-      <label>Grain bag injected <input name="started" type="date" required max="${today}" value="${grow?.started ?? today}"></label>
+      <label>Started (grain bag injected or kit opened) <input name="started" type="date" required max="${today}" value="${grow?.started ?? today}"></label>
       <label>Bucket packed <input name="packed" type="date" max="${today}" value="${grow?.packed ?? ''}"></label>
       <label>First pins <input name="pins" type="date" max="${today}" value="${grow?.pins ?? ''}"></label>
       <label>Culture it came from <input name="culture" maxlength="60" list="culture-codes-${id}" placeholder="${R.bank.label}" value="${escape(grow?.culture)}"><datalist id="culture-codes-${id}">${cultureCodes(state).map(code => `<option value="${escape(code)}">`).join('')}</datalist></label>
       <label>Jar A it came through <input name="jarA" maxlength="40" placeholder="Jar A · P4 · started date" value="${escape(grow?.jarA)}"></label>
       <label>Jar B it came through <input name="jarB" maxlength="40" placeholder="Jar B · P5 · started date" value="${escape(grow?.jarB)}"></label>
-      <label>Transfers from the syringe (P number of the grain bag) <input name="passage" type="number" min="0" max="99" step="1" value="${grow?.passage ?? ''}"></label>
+      <label>Transfers from the mushroom you cloned (P number of the grain bag) <input name="passage" type="number" min="0" max="99" step="1" value="${grow?.passage ?? ''}"></label>
       <label>Dry pellets (g) ${numberInput('dry', grow?.dry)}</label>
       <label>Total batch cost ($) ${numberInput('cost', grow?.cost)}</label>
       <label>Planned next harvest <input name="expected" type="date" value="${grow?.expected ?? ''}"></label>
       <label>If lost, the cause <select name="loss">${options(lossCauses, grow?.loss ?? '')}</select></label>
       <label>Notes <textarea name="notes" maxlength="1500" rows="2" placeholder="Water added, room temperature, anything unusual">${escape(grow?.notes)}</textarea></label>
     </div>
-    <p class="help">The P number counts transfers: syringe P0, a grain bag straight from the syringe P1; after a restart, vault vial P2, plate P3, Jar A P4, Jar B P5, grain bag P6.</p>
+    <p class="help">The P number counts transfers: the mushroom you cloned P0, the clone plates P1, the clean-up plate and the vault P2. The first Jar A, from the clean-up plate, is P3, Jar B P4 and its grain bag P5; after a restart, plate P3, Jar A P4, Jar B P5, grain bag P6. A kit you fruit is the P0 mushroom itself.</p>
     <div class="form-actions"><button class="button" type="submit">${grow ? 'Save changes' : 'Add batch'}</button></div>
   </form>`;
 }
@@ -168,7 +168,7 @@ export function renderGrows(state) {
   const next = active.map(windows).filter(window => window && window[1] >= today).sort((a, b) => a[0].localeCompare(b[0]))[0];
   return `<dl class="metrics metrics-4"><div><dt>Active batches</dt><dd>${active.length}</dd></div><div><dt>Total harvested</dt><dd>${grams(totals.grams)}</dd></div><div><dt>Cost per pound</dt><dd>${totals.perPound ? usd(totals.perPound) : '—'}</dd></div><div><dt>Next harvest window</dt><dd>${next ? windowLabel(next) : '—'}</dd></div></dl>
     <div class="two"><section class="panel"><h2>Add a batch</h2>${growForm(state)}<p class="help">Saved in this browser. <a href="#records/backup">Save a backup file</a> · <a href="#today">Today’s tasks</a></p></section>
-    <section class="stack" aria-label="Your batches">${state.grows.length ? state.grows.map(grow => growRecord(state, grow)).join('') : '<div class="panel"><h2>No batches yet</h2><p>Add the first grain bag on syringe day. Update it when you pack the bucket and each time you pick.</p></div>'}</section></div>
+    <section class="stack" aria-label="Your batches">${state.grows.length ? state.grows.map(grow => growRecord(state, grow)).join('') : '<div class="panel"><h2>No batches yet</h2><p>Add the kit the day you open it, and each grain bag the day you inoculate it. Update a batch when you pack the bucket and each time you pick.</p></div>'}</section></div>
     <section class="lab-section" aria-labelledby="passage-title"><h2 id="passage-title">Harvest by transfer count</h2>${passageChart(state.grows)}</section>`;
 }
 

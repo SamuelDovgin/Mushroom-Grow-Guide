@@ -13,9 +13,10 @@ import { modules } from './content.js';
 import { cardIds } from './pages.js';
 
 const stageNext = {
-  order: ['Place the first order', '#plan/order'],
+  kit: ['Fruit the kit', '#plan/kit'],
   bench: ['Set up the bench', '#plan/bench'],
-  bank: ['Bank the strain', '#plan/bank'],
+  clone: ['Clone a young mushroom', '#plan/clone'],
+  bank: ['Bank the clone', '#plan/bank'],
   grain: ['Grow the first grain bag', '#plan/grain'],
   bucket: ['Fruit, pick and keep it rolling', '#plan/harvest']
 };
@@ -24,8 +25,8 @@ const stageNext = {
 const topics = () => [
   ['mushrooms', 'Learn the basics', `${cardIds.length} short cards, from how mushrooms grow to why cultures wear out. Open any card, mark it read, come back later.`, ['#learn', 'All learning cards'],
     modules.map(([id, title]) => [title, `#learn/${id}`])],
-  ['syringe', 'The plan', 'Your route from one syringe to rolling buckets, as cards you can open in any order.', ['#plan', 'Open the plan'],
-    [['Eight rules before you start', '#plan/rules'], ['The first order', '#plan/order'], ['Syringe day', '#plan/syringe'], ['Fill the vault', '#plan/bank'], ['Fruit and pick', '#plan/harvest']]],
+  ['wedge', 'The plan', 'Your route from one kit to a vault in the fridge and rolling buckets, as cards you can open in any order.', ['#plan', 'Open the plan'],
+    [['Eight rules before you start', '#plan/rules'], ['Fruit the kit', '#plan/kit'], ['Clone day', '#plan/clone'], ['Fill the vault', '#plan/bank'], ['Fruit and pick', '#plan/harvest'], [`${R.second.name}, the second culture`, '#plan/lion']]],
   ['box', 'Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth and water vials, each explained.', ['#starter-lab', 'Bench and methods'],
     [['Build a still-air box', '#starter-lab/box'], ['The Instant Pot cycle', '#starter-lab/pot'], ['Jar lids', '#starter-lab/lids'], ['Make agar plates', '#starter-lab/agar'], ['Where agar is needed', '#starter-lab/agar-plan']]],
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
@@ -78,11 +79,11 @@ export function homePage(state) {
   return `<section class="home-now" aria-labelledby="now-title">
     <div class="shell home-now-inner">
       <div class="home-now-copy">
-        <p class="eyebrow">THE MUSHROOM LAB · ${R.strain.name.toUpperCase()}</p>
-        <h1 id="now-title" tabindex="-1">Grow oysters from one culture, for years.</h1>
+        <p class="eyebrow">THE MUSHROOM LAB · ${R.parent.name.toUpperCase()} · ${R.second.name.toUpperCase()}</p>
+        <h1 id="now-title" tabindex="-1">Fruit a kit, clone it, and grow from it for years.</h1>
         <p class="lede">Short cards to learn from, a plan to follow when you’re ready, and records that keep your culture going. Start anywhere.</p>
         <div class="actions"><a class="button light" href="#learn">Browse the learning cards</a><a class="button ghost" href="#plan">Open the plan</a></div>
-        <dl class="home-facts"><div><dt>First order</dt><dd>${money(orderTotal(['now']).cents)}</dd></div><div><dt>First harvest</dt><dd>About ${R.timing.harvestFromArrival} after the syringe arrives</dd></div><div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show</dd></div></dl>
+        <dl class="home-facts"><div><dt>First order</dt><dd>${money(orderTotal(['now']).cents)}</dd></div><div><dt>First harvest</dt><dd>From the kit, ${R.timing.kitHarvest} after it arrives</dd></div><div><dt>First bucket</dt><dd>About ${R.timing.bucketHarvest} after the kit arrives</dd></div><div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show</dd></div></dl>
       </div>
       <figure class="home-photo"><img src="./assets/oyster.jpg" alt="Overlapping fan-shaped oyster mushroom caps"><figcaption><i>Pleurotus ostreatus</i> · ${link('photo')}</figcaption></figure>
     </div>
@@ -97,7 +98,7 @@ export function homePage(state) {
         <p class="eyebrow">WHERE YOU ARE</p>
         <h3>Next: ${nextTitle.toLowerCase()}</h3>
         <ol class="route-strip" aria-label="Where you are on the route">${stages.map(([id, label], i) => `<li class="${i < index ? 'is-done' : i === index ? 'is-now' : ''}"${i === index ? ' aria-current="step"' : ''}><span>${i + 1}</span>${label}</li>`).join('')}</ol>
-        ${tasks ? `<ul class="home-tasks">${tasks}</ul>` : `<p class="help">Enter the day the syringe arrives on the <a href="#today">Today</a> page and every task gets a date.</p>`}
+        ${tasks ? `<ul class="home-tasks">${tasks}</ul>` : `<p class="help">Enter the day the kit arrives on the <a href="#today">Today</a> page and every task gets a date.</p>`}
         <p class="home-where-links"><a href="${nextHref}">This step in the plan</a> · <a href="#today">Full run sheet</a></p>
       </article>
       <article class="topic-card home-numbers-card">
@@ -110,9 +111,9 @@ export function homePage(state) {
     <section class="home-block home-decided" aria-labelledby="decided-title">
       <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your three decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
       <ul class="home-decisions">
-        <li><strong>Strain:</strong> ${R.strain.name} (${R.strain.code}) from ${R.strain.seller}, bought once as a liquid culture syringe. <a href="#grow-methods/strain">Why</a></li>
+        <li><strong>Strain:</strong> ${R.parent.name.toLowerCase()}, cloned from a young mushroom off your ${R.parent.kitName}. ${R.strain.name} from ${R.strain.seller} is the fallback if a clone fails. <a href="#plan/clone">How to clone it</a></li>
         <li><strong>Fruiting:</strong> a drilled ${R.bucket.gallons}-gallon bucket of plain hardwood pellets under a loose clear bag. <a href="#grow-methods/fruiting">Why</a></li>
-        <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, bought as a ${catalog.get(R.second.catalogId)[4]} syringe beside the first order. <a href="#purchase/cultures">Where to buy</a></li>
+        <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, from a kit bought on sale and cloned the same way, fruited from sterile supplemented bags. A ${catalog.get(R.second.catalogId)[4]} syringe is the fallback. <a href="#plan/lion">The plan for it</a></li>
       </ul>
     </section>
   </div>`;

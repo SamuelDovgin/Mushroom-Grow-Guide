@@ -21,12 +21,14 @@ const depot = id => 'https://www.homedepot.com/p/' + id;
 // then the ISO date the price was checked. Change a price and change its date beside it; every page reads dates from here.
 export const purchaseCatalog = [
   ['Kits, cultures, and spawn', [
+    ['bttr-kit', 'Back to the Roots organic oyster kit', '1 ready-to-fruit kit', 1162, 'Amazon', 'https://www.amazon.com/s?k=Back+to+the+Roots+Organic+Oyster+Mushroom+Grow+Kit', 'kit',
+      'Your pearl oyster kit: fruit it to learn fruiting, then clone a young mushroom onto agar. Bought December 1, 2026; the price is the Amazon listing on December 2.', 'Back to the Roots Organic Oyster Mushroom Grow Kit', '2026-12-02'],
     ['tabletop-kit', 'Oyster tabletop kit', '1 ready-to-fruit kit', 2000, 'Field & Forest', field('oyster-table-top-farm'), 'kit',
       'A lower-priced first grow. The supplier ships the oyster strain available at the time.', '', '2026-11-30'],
     ['blue-kit', 'Blue oyster countertop kit', '1 ready-to-fruit kit', 3499, 'North Spore', north('grow-your-own-oyster-mushrooms'), 'kit',
       'A first grow with a colonized block. Skip separate culture, grain, and substrate for this kit.', 'North Spore Blue Oyster Spray Grow kit', '2026-11-30'],
     ['lion-kit', 'Lion’s mane countertop kit', '1 ready-to-fruit kit', 3499, 'North Spore', north('turnip-vegan-lions-mane-mushroom-growing-kit'), 'kit',
-      'A different first or second kit if you want a seafood-like texture and can maintain humidity.', '', '2026-11-30'],
+      'Your second culture: fruit it, then clone a young head onto agar. Wait for a sale; the same kit has listed for $29.99 on Amazon.', 'North Spore Organic Lion\u2019s Mane Mushroom Grow Kit', '2026-12-02'],
     ['pohu-kit', 'PoHu oyster pellet block kit', 'Kit for 8 blocks', 6000, 'Field & Forest', field('pohu-oyster-hardwood-pellet-block-kit'), 'block',
       'A supplier-matched DIY kit. Check the included supplies before ordering loose pellets, spawn, or bags.', '', '2026-11-30'],
     ['pohu-grain', 'PoHu oyster grain spawn', '4 lb', 2500, 'Field & Forest', field('pohu-oyster-pleurotus-ostreatus-grain-spawn-4-lb-unit'), 'bucket block',
@@ -294,8 +296,8 @@ export const purchasePriceDate = priceDates().text;
 // Route items come from route.js firstOrder (cart.js routeIds); everything else is optional or skipped. [label, reason]
 export const purchaseAdvice = {
   'tabletop-kit': ['optional', 'A kit for a gift or a quick side grow; not part of the plan.'],
-  'blue-kit': ['optional', 'A ready-to-fruit block to try blue oyster while your own first bucket colonizes.'],
-  'lion-kit': ['optional', 'A ready-to-fruit block, to taste lion’s mane before your own culture fruits.'],
+  'blue-kit': ['optional', 'A second oyster kit to fruit, or to clone if the pearl oyster clone fails.'],
+  'lion-kit': ['optional', 'Your second culture: wait for a sale, fruit it, then clone a young head onto agar.'],
   'pohu-kit': ['skip', 'A block kit; PoHu grain spawn is the cheaper way to add the strain to a bucket.'],
   'pohu-grain': ['optional', 'The second strain for a summer room: spawn a bucket straight from the bag.'],
   'ff-blue-grain': ['optional', 'Ready-made spawn if a grain bag fails and you want the next bucket on schedule.'],
@@ -303,7 +305,7 @@ export const purchaseAdvice = {
   'wine-spawn': ['skip', 'An outdoor wood-chip bed, not part of the indoor plan.'],
   'shiitake-plugs': ['skip', 'An outdoor log project, not part of the indoor plan.'],
   'harbor-plate': ['optional', 'The same strain already on agar: a fallback if the syringe or the vault fails.'],
-  'blue-lc': ['optional', `A cheaper strain with no name; the plan buys ${R.strain.short} because it can be bought again.`],
+  'blue-lc': ['optional', `A cheaper strain with no name; the fallback is ${R.strain.short} because it can be bought again.`],
   'blue-plate': ['optional', 'An unnamed blue oyster already on agar, as a cheap backup start.'],
   'chestnut-plate': ['skip', 'Chestnut fruits from sterile blocks, not from the bucket.'],
   'still-air': ['optional', 'Buy instead of building the tote box.'],

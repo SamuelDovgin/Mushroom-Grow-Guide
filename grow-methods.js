@@ -5,35 +5,35 @@ import { link } from './tools.js';
 import { strainSection, fruitingSection } from './decisions.js';
 
 // Beginner growing methods compared, with a single recommendation for a grower starting
-// from one liquid culture syringe and an Instant Pot Pro.
+// from one ready-to-fruit kit, cloned onto agar, and an Instant Pot Pro.
 
 const sections = [
   ['answer', 'The short answer'], ['compare', 'Methods compared'], ['fruiting', 'Fruiting setup'], ['one-box', 'Your one-box idea'],
   ['species', 'Which mushroom fits'], ['substrate', 'Pellets, straw, soy or coir'], ['variety', 'Pick one variety'],
-  ['strain', 'Where to buy the culture'], ['more', 'More comparisons'], ['evidence', 'What research shows']
+  ['strain', 'Where the culture comes from'], ['more', 'More comparisons'], ['evidence', 'What research shows']
 ];
 
 
 const methods = [
   {
-    id: 'kit', name: 'Ready-to-fruit kit', verdict: 'Surest first harvest, but skips your syringe',
-    syringe: 'No', prep: 'None', sterile: 'Done by the supplier', care: 'Mist 1–3× a day', harvest: '1–3 weeks', mold: 'Very low', cost: '$20–35 a block',
+    id: 'kit', name: 'Ready-to-fruit kit', verdict: 'Your start: the first harvest, and the mushroom you clone',
+    culture: 'It is the culture: fruit it, then clone it', prep: 'None', sterile: 'Done by the supplier', care: 'Mist 1–3× a day', harvest: '1–3 weeks', mold: 'Very low', cost: '$20–35 a block',
     what: 'A block a supplier already colonized. Cut it where marked and keep the opening moist.',
-    pros: ['Highest chance of a first harvest', 'Teaches fruiting, the stage every method shares', 'Needs only a mister'],
-    cons: ['Doesn’t use your syringe or culture bank', 'Most expensive per pound', 'One block, usually a few flushes'],
+    pros: ['Highest chance of a first harvest', 'Teaches fruiting, the stage every method shares', 'A young mushroom from it clones onto agar'],
+    cons: ['The strain usually isn’t named, so it can’t be bought again', 'Most expensive per pound', 'One block, usually a few flushes'],
     sources: ['field', 'north', 'second']
   },
   {
-    id: 'sterile', name: 'Pre-sterilized supplemented bag', verdict: 'Easiest route from a syringe, at a price',
-    syringe: 'Yes, via a grain bag', prep: '10 minutes', sterile: 'Bought sterile', care: 'Mist and fan 2× a day', harvest: 'About 4–6 weeks', mold: 'Low if handled cleanly', cost: 'About $25 a bag',
+    id: 'sterile', name: 'Pre-sterilized supplemented bag', verdict: 'Easiest route from your own grain bag, at a price; the standard for lion’s mane',
+    culture: 'Yes, via a grain bag', prep: '10 minutes', sterile: 'Bought sterile', care: 'Mist and fan 2× a day', harvest: 'About 4–6 weeks', mold: 'Low if handled cleanly', cost: 'About $25 a bag',
     what: 'Buy a sterile hardwood and soy hull bag (Master’s Mix), add your colonized grain, seal it and wait.',
-    pros: ['Least prep of any syringe route', 'Supplemented blocks are the commercial standard', 'Also suits lion’s mane, king oyster, pioppino and shiitake'],
+    pros: ['Least prep of any route from your own culture', 'Supplemented blocks are the commercial standard', 'Also suits lion’s mane, king oyster, pioppino and shiitake'],
     cons: ['Costs far more per block than pellets or straw', 'Making it yourself needs a 15 psi canner; the Pro is unvalidated for dense bags', 'No published trial of the 50:50 recipe itself'],
     sources: ['premadest', 'masters', 'ipmanual']
   },
   {
     id: 'pellets', name: 'Hardwood pellet bucket', verdict: 'My pick for you: cheap, reusable and repeatable',
-    syringe: 'Yes, via a grain bag', prep: 'Drill once, then 15 minutes plus overnight cooling', sterile: 'No, boiling water heat-treats it', care: 'Mist under a loose bag 2× a day', harvest: 'About 5–8 weeks, then about 4 weeks of picking', mold: 'Low to moderate', cost: 'A $6 bucket once, then about $2 of pellets a fill plus spawn',
+    culture: 'Yes, via a grain bag', prep: 'Drill once, then 15 minutes plus overnight cooling', sterile: 'No, boiling water heat-treats it', care: 'Mist under a loose bag 2× a day', harvest: 'About 5–8 weeks, then about 4 weeks of picking', mold: 'Low to moderate', cost: 'A $6 bucket once, then about $2 of pellets a fill plus spawn',
     what: 'Pour boiling water over plain hardwood fuel pellets, let them cool, layer them with grain spawn in a food-grade bucket drilled with holes, and let the mushrooms fruit out of the holes.',
     pros: ['Cheapest per round: the bucket is reused and nothing is thrown away', 'Matched plastic bags for yield in a trial, with less contamination', 'Several flushes from one fill over about four weeks', 'Oak pellets alone fruited blue oyster in a farm trial'],
     cons: ['About 9 days slower to crop than bags in that trial', 'One big batch: a full bucket takes a whole 3 lb grain bag', 'The boiling-water step and pellets in a bucket haven’t been tested in a controlled study', 'Lower yield ceiling than supplemented blocks'],
@@ -41,7 +41,7 @@ const methods = [
   },
   {
     id: 'straw', name: 'Straw bag or bucket', verdict: 'Best documented for oysters, but messier',
-    syringe: 'Yes, via a grain bag', prep: 'Soak, treat and drain straw', sterile: 'No, pasteurized', care: 'Mist holes, plenty of fresh air', harvest: 'About 4–7 weeks', mold: 'Moderate', cost: 'About $1–2 a bag plus spawn',
+    culture: 'Yes, via a grain bag', prep: 'Soak, treat and drain straw', sterile: 'No, pasteurized', care: 'Mist holes, plenty of fresh air', harvest: 'About 4–7 weeks', mold: 'Moderate', cost: 'About $1–2 a bag plus spawn',
     what: 'Chopped straw treated in hot water or a hydrated-lime soak, drained, mixed with spawn and packed into a perforated bag or a bucket with holes.',
     pros: ['The oyster method with the most extension guides and studies', 'Lime treatment needs no heat and gave the best yield of four straw treatments on a farm', 'Soy hulls doubled yield on lime-treated straw at Cornell'],
     cons: ['Bulky and wet to handle', 'Soaking straw in hot water cut yield by at least 20% in one study', 'Lime is caustic: gloves, eye protection and pH strips', 'Straw quality varies by bale'],
@@ -49,7 +49,7 @@ const methods = [
   },
   {
     id: 'tub', name: 'One-box tub (monotub)', verdict: 'Great for top-fruiting species; needs changes for oysters',
-    syringe: 'Yes, via a grain bag', prep: 'Mix spawn and substrate in a tub', sterile: 'Depends on the substrate', care: 'Mist and fan 1–2× a day', harvest: 'About 4–7 weeks', mold: 'Moderate (large open surface)', cost: 'Tub $10–20 plus substrate',
+    culture: 'Yes, via a grain bag', prep: 'Mix spawn and substrate in a tub', sterile: 'Depends on the substrate', care: 'Mist and fan 1–2× a day', harvest: 'About 4–7 weeks', mold: 'Moderate (large open surface)', cost: 'Tub $10–20 plus substrate',
     what: 'Grain and substrate mixed in a tub; mushrooms fruit from the flat top while you mist and air it out daily.',
     pros: ['Holds humidity on its own', 'Very little daily work', 'Suits species that fruit from a flat surface, such as pioppino and wine cap'],
     cons: ['Oysters need much more fresh air than a closed tub gives; high CO₂ deforms them', 'Coir-heavy mixes are a weak food for oysters', 'A flat top offers fewer fruiting sites than bag slits'],
@@ -57,7 +57,7 @@ const methods = [
   },
   {
     id: 'outdoor', name: 'Outdoor bed or logs', verdict: 'Low effort per year, but slow and seasonal',
-    syringe: 'Indirectly (expand to sawdust or plug spawn)', prep: 'Build a bed or drill logs', sterile: 'No', care: 'Water in dry spells', harvest: 'Months to a year', mold: 'Low concern', cost: 'Low over several seasons',
+    culture: 'Indirectly (expand to sawdust or plug spawn)', prep: 'Build a bed or drill logs', sterile: 'No', care: 'Water in dry spells', harvest: 'Months to a year', mold: 'Low concern', cost: 'Low over several seasons',
     what: 'Wine cap in a wood-chip bed or shiitake on fresh hardwood logs.',
     pros: ['Harvests for several seasons', 'Almost no daily work', 'Uses yard space instead of shelves'],
     cons: ['Weather sets the schedule', 'First harvest can take a year', 'Needs shade and outdoor space'],
@@ -83,7 +83,7 @@ const speciesRows = [
 ];
 
 function methodTable() {
-  const rows = [['Starts from your syringe', 'syringe'], ['Prep', 'prep'], ['Sterilizing', 'sterile'], ['Daily care', 'care'], ['First harvest', 'harvest'], ['Mold risk', 'mold'], ['Cost', 'cost']];
+  const rows = [['Starts from your culture', 'culture'], ['Prep', 'prep'], ['Sterilizing', 'sterile'], ['Daily care', 'care'], ['First harvest', 'harvest'], ['Mold risk', 'mold'], ['Cost', 'cost']];
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Beginner methods compared">
     <table class="oyster-table method-table"><caption>Six beginner methods side by side</caption>
       <thead><tr><th scope="col"><span class="visually-hidden">Attribute</span></th>${methods.map(method => `<th scope="col"${method.id === 'pellets' ? ' class="is-pick"' : ''}><a href="#grow-methods/method-${method.id}">${method.name}</a></th>`).join('')}</tr></thead>
@@ -117,28 +117,28 @@ function speciesTable() {
 export function growMethodsPage() {
   return `<section class="panel decision">
     <p class="eyebrow">THE ROUTE, AND WHY</p>
-    <h2>‘Harbor Blue’ blue oyster on plain hardwood pellets, in a 5-gallon bucket with holes</h2>
+    <h2>${R.parent.name} cloned from a kit, on plain hardwood pellets, in a ${R.bucket.gallons}-gallon bucket with holes</h2>
     <dl class="decision-grid">
-      <div><dt>Strain</dt><dd>${R.strain.name} (<i>Pleurotus ostreatus</i>, ${R.strain.code}), from ${R.strain.seller}’s ${money(price(R.strain.catalogId))} liquid culture syringe, banked in a vault of ${R.bank.vials} water vials</dd></div>
-      <div><dt>Spawn</dt><dd>Inject the syringe into a pre-sterilized grain bag with an injection port</dd></div>
+      <div><dt>Strain</dt><dd>${R.parent.name} (<i>${R.parent.latin}</i>), cloned onto agar from a young mushroom off your ${money(price(R.parent.kitId))} kit and banked in a vault of ${R.bank.vials} water vials. ${R.strain.name} (${R.strain.code}) from ${R.strain.seller} is the named fallback.</dd></div>
+      <div><dt>Spawn</dt><dd>Inject Jar B, grown from the vault, into a pre-sterilized grain bag with an injection port</dd></div>
       <div><dt>Substrate</dt><dd>100% hardwood fuel pellets hydrated with boiling water, with nothing added</dd></div>
       <div><dt>Container</dt><dd>A food-grade ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, reused every round</dd></div>
       <div><dt>Fruiting</dt><dd>The mushrooms grow out of the holes, with a loose clear bag over the bucket to hold humidity</dd></div>
       <div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show, in indirect light</dd></div>
     </dl>
-    <p class="chips"><a class="chip" href="#plan">The plan, step by step</a><a class="chip" href="#grow-methods/strain">Where to buy the culture</a><a class="chip" href="#grow-methods/fruiting">Fruiting setups compared</a><a class="chip" href="#grow-methods/substrate">Why pellets</a></p>
+    <p class="chips"><a class="chip" href="#plan">The plan, step by step</a><a class="chip" href="#grow-methods/strain">Where the culture comes from</a><a class="chip" href="#grow-methods/fruiting">Fruiting setups compared</a><a class="chip" href="#grow-methods/substrate">Why pellets</a></p>
   </section>
   ${docLayout(toc('grow-methods', 'Beginner grow method sections', sections), `
   <section class="lab-section">
     ${sectionHeading('grow-answer', '01 / THE SHORT ANSWER', 'Why this combination', 'Each piece is the simplest option with evidence behind it, and none needs your Instant Pot to sterilize anything dense.')}
     <ol class="steps">
-      <li><h3>Blue oyster suits a home in winter</h3><p>It’s a strain of <i>P. ostreatus</i>, which fruits best at 20–25 °C (68–77 °F) in the research summarized by a 2019 review, and harvests across a much wider range, down to cool room temperatures. Oysters are also among the fastest, most forgiving gourmet mushrooms.</p></li>
+      <li><h3>Oysters suit a home in winter</h3><p>Pearl and blue oyster are both strains of <i>P. ostreatus</i>, which fruits best at 20–25 °C (68–77 °F) in the research summarized by a 2019 review, and harvests across a much wider range, down to cool room temperatures. Oysters are also among the fastest, most forgiving gourmet mushrooms.</p></li>
       <li><h3>Plain pellets need only a kettle</h3><p>No straw to chop or drain, no sterilizing and nothing poured away. When straw was soaked in hot water and drained, oyster yield fell by at least 20% in one study, which the authors traced to sugars and minerals leaving with the water. Pellets soak up all the water you measure in.</p></li>
       <li><h3>Plain wood is enough for oysters</h3><p>Oak pellets with nothing added fruited blue oyster at about 358 g per bag in the first flush of an Oregon farm trial, and adding 10% bran didn’t raise that. Unsupplemented wood also gives molds less to eat when it isn’t sterilized.</p></li>
       <li><h3>A bucket with holes is your one-box idea, done the oyster way</h3><p>Everything goes in one container, but the mushrooms fruit out of small side holes instead of off an open top. That suits oysters: in a closed tub, CO₂ builds up and they grow deformed. In a 2013 trial, buckets matched plastic bags for yield with less contamination, and UW–Madison Extension picks from one fill for about four weeks.</p></li>
-      <li><h3>Harbor Blue is a named strain that fits your room</h3><p>North Spore sells it by code (NSPO1) as both a syringe and a plate, says it fruits best cool and still performs in warmer months, and it banks in the fridge. Strains differ widely in yield, so a named one with a stated range cuts the gamble.</p></li>
+      <li><h3>A kit clone costs the price of the kit</h3><p>A young, healthy mushroom from a kit you have already fruited clones onto agar, and oyster cultures bank in the fridge. The kit doesn’t name its strain, so ${R.strain.name} (${R.strain.code}), which ${R.strain.seller} sells by code as a syringe and a plate, is the fallback you can always buy again. Strains differ widely in yield, so if the clone fruits poorly, switch.</p></li>
     </ol>
-    ${sourcesLine('pleurotusFactors', 'hotWaterStraw', 'pelletTrial', 'co2Shape', 'bucketBags', 'bucket', 'harborBlue', 'strainYield1997')}
+    ${sourcesLine('pleurotusFactors', 'hotWaterStraw', 'pelletTrial', 'co2Shape', 'bucketBags', 'bucket', 'roots', 'harborBlue', 'strainYield1997')}
   </section>
 
   <section class="lab-section">
@@ -196,19 +196,19 @@ export function growMethodsPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('grow-variety', '07 / ONE VARIETY', 'Pick blue oyster', 'Here is how the beginner oysters compare, and why blue wins for your room and setup. The next section picks the strain and the seller.')}
+    ${sectionHeading('grow-variety', '07 / ONE VARIETY', 'Pearl or blue oyster', 'Here is how the beginner oysters compare. Your kit is pearl oyster, the same species as blue, so either suits your room and setup. The next section covers where the culture comes from.')}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Oyster varieties compared">
       <table class="oyster-table oyster-table-wide"><caption>Oyster varieties at a glance</caption>
         <thead><tr><th scope="col">Oyster</th><th scope="col">Best fruiting (research)</th><th scope="col">Pick it if</th></tr></thead>
         <tbody>
-          <tr class="is-pick"><th scope="row">Blue (<i>P. ostreatus</i>)</th><td>20–25 °C; harvested from 5 to 25 °C</td><td><strong>Your room runs 55–75 °F. This is your pick.</strong></td></tr>
-          <tr><th scope="row">Grey or pearl (<i>P. ostreatus</i>)</th><td>Same species as blue</td><td>Blue isn’t available; handling is nearly identical</td></tr>
+          <tr class="is-pick"><th scope="row">Grey or pearl (<i>P. ostreatus</i>)</th><td>Same species as blue: 20–25 °C; harvested from 5 to 25 °C</td><td><strong>Your room runs 55–75 °F, and your kit is pearl. This is your pick: clone it.</strong></td></tr>
+          <tr><th scope="row">Blue (<i>P. ostreatus</i>)</th><td>20–25 °C; harvested from 5 to 25 °C</td><td>The clone fails, or you want a named strain; handling is identical</td></tr>
           <tr><th scope="row">Phoenix or Italian (<i>P. pulmonarius</i>)</th><td>20–25 °C; harvested at 13–20 °C</td><td>You want a second strain to compare; check the seller’s range for warm rooms</td></tr>
           <tr><th scope="row">Pink (<i>P. djamor</i>)</th><td>24–30 °C</td><td>Your room stays above about 75 °F; cook it the day you pick it</td></tr>
           <tr><th scope="row">Golden (<i>P. citrinopileatus</i>)</th><td>21–29 °C</td><td>Never: it is invasive in North America</td></tr>
         </tbody>
       </table></div>
-    <p><strong>Buy a named strain from a seller who lists its fruiting range.</strong> Strains differ widely: across 19 oyster strains grown on the same straw, biological efficiency ranged from about 17% to 76%, and in two studies the fastest-growing strains weren’t the most productive. ‘Harbor Blue’, below, is the strain this guide assumes.</p>
+    <p><strong>Buy a named strain from a seller who lists its fruiting range.</strong> Strains differ widely: across 19 oyster strains grown on the same straw, biological efficiency ranged from about 17% to 76%, and in two studies the fastest-growing strains weren’t the most productive. Your kit doesn’t name its strain, so your harvest log is how you judge it; ‘Harbor Blue’, below, is the named fallback.</p>
     ${sourcesLine('pleurotusFactors', 'strainYield1997', 'strainYield2011', 'basementStrains', 'tierGold')}
   </section>
 
@@ -242,6 +242,7 @@ export function growMethodsPage() {
     ], true)}
     ${table('Time to the first harvest, by starting material', ['Starting with', 'First harvest'], [
       ['A ready-to-fruit block', 'About 1–3 weeks after opening it'],
+      ['A clone of the kit, through the vault', `About ${R.timing.bucketHarvest} from the kit’s arrival to the first bucket`],
       ['Bought grain spawn', 'About 3–5 weeks: bucket colonizing, then pins'],
       ['A liquid culture syringe', `About ${R.timing.harvestFromSyringe} from injecting the grain`]
     ])}

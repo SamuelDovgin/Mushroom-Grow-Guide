@@ -3,13 +3,13 @@ import { catalog, money } from './cart.js';
 import { displayDate } from './journal.js';
 import { sectionHeading, sourcesLine } from './ui.js';
 import { link } from './tools.js';
-import { rules } from './route.js';
+import { R, rules } from './route.js';
 
-// Ready-to-fruit kits: not on the route, kept as one short reference page.
+// Ready-to-fruit kits: where the route starts. A kit is fruited, then cloned onto agar.
 // Suppliers come from content.js; prices, when the shopping list carries the kit, from the catalog.
 
 // Supplier rows that match a priced catalog kit.
-const catalogKit = { field: 'tabletop-kit', north: 'blue-kit' };
+const catalogKit = { roots: 'bttr-kit', field: 'tabletop-kit', north: 'blue-kit' };
 // Kits the shopping list prices that have no supplier row of their own. [catalog id, source key]
 const moreKits = [['lion-kit', ''], ['pohu-kit', 'pellet']];
 
@@ -45,14 +45,15 @@ function kitRows() {
 const spores = rules.find(([id]) => id === 'spores');
 
 export function kitsPage() {
-  return `<div class="callout kits-callout"><p><strong>Kits are not on your route.</strong> Your plan starts from one syringe, a vault of copies in the fridge and a drilled bucket, so you never need to buy a kit. A kit is a block someone else has already grown through; all you do is fruit it. <a href="#plan">Back to the plan</a></p></div>
+  return `<div class="callout kits-callout"><p><strong>Your route starts with a kit.</strong> A kit is a block someone else has already grown through; all you do is fruit it. You fruit your ${R.parent.kitName} to learn the fruiting half, then clone a young mushroom from it onto agar, and the clone becomes your vault. <a href="#plan/kit">The kit in the plan</a> · <a href="#plan/clone">Clone day</a></p></div>
 
   <section class="lab-section">
-    ${sectionHeading('kits-why', '01 / WHEN A KIT MAKES SENSE', 'Three good reasons to buy one anyway', 'None of them replace the bucket.')}
+    ${sectionHeading('kits-why', '01 / WHAT A KIT IS FOR', 'A first harvest and a culture', 'Fruit it first, then clone it. The bucket is where the clone pays off.')}
     <ul class="kits-reasons">
-      <li><strong>A gift.</strong> Someone who wants to watch mushrooms grow, with no bench, no culture and no waiting for grain.</li>
-      <li><strong>A quick side grow.</strong> Something to fruit on the counter in the weeks your first grain bag and bucket are colonizing.</li>
-      <li><strong>A taste of another species.</strong> A lion’s mane block lets you taste your second culture before your own syringe fruits; a pink oyster block suits a warm room. <a href="#mushroom-tiers">Choose a species</a></li>
+      <li><strong>Your first culture.</strong> A healthy kit mushroom, cloned young, gives you a strain for the price of the kit. Pearl oyster is the same species as blue oyster, so the vault, the working jars and the bucket work the same. <a href="#plan/clone">Clone day</a></li>
+      <li><strong>Learning to fruit.</strong> The kit teaches misting, fresh air and when to pick while your bench and first grain bag get going.</li>
+      <li><strong>Your second culture.</strong> A ${R.second.name.toLowerCase()} kit bought on sale is fruited and cloned the same way, then grown from sterile supplemented bags. <a href="#plan/lion">The plan for it</a></li>
+      <li><strong>A gift or a warm-room species.</strong> Someone who wants to watch mushrooms grow with no bench at all, or a pink oyster block for a warm room. <a href="#mushroom-tiers">Choose a species</a></li>
     </ul>
   </section>
 

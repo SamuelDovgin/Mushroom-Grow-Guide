@@ -177,7 +177,7 @@ const rowSlants = row => row.slants ?? 0;
 const restartRow = agarUse.find(row => row.step === 'restart');
 const optionalRow = agarUse.find(row => row.optional);
 const buildPlates = agarUse.filter(row => row.year === 'first').reduce((sum, row) => sum + rowPlates(row), 0);
-const yearOneRestarts = R.working.restartsPerYear - 1; // the first Jar A comes straight from the syringe
+const yearOneRestarts = R.working.restartsPerYear - 1; // the first Jar A comes from the clean-up plate on banking day
 const yearOne = {
   plates: buildPlates + restartRow.plates * yearOneRestarts,
   slants: agarUse.filter(row => row.year === 'first').reduce((sum, row) => sum + rowSlants(row), 0)
@@ -204,7 +204,7 @@ const agarTable = () => `<div class="table-wrap" tabindex="0" role="region" aria
 
 const agarPlan = () => `${agarTable()}
   <div class="compare-pair agar-totals">
-    <div><h3>Year one</h3><span class="big">${plural(yearOne.plates, 'plate')} · ${plural(yearOne.slants, 'slant')}</span><p>The first twelve months from syringe day: syringe day, the clean-up transfer, proving the vault and ${yearOneRestarts} restarts. The first Jar A comes straight from the syringe, and the first yearly check falls in year two.</p></div>
+    <div><h3>Year one</h3><span class="big">${plural(yearOne.plates, 'plate')} · ${plural(yearOne.slants, 'slant')}</span><p>The first twelve months from clone day: clone day, the clean-up transfer, proving the vault and ${yearOneRestarts} restarts. The first Jar A comes from the clean-up plate on banking day, and the first yearly check falls in year two.</p></div>
     <div class="good"><h3>Each year after</h3><span class="big">${plural(perYear.plates, 'plate')} · ${plural(perYear.slants, 'slant')}</span><p>${R.working.restartsPerYear} restarts, one yearly spot check and ${R.bank.slants} fresh slants. A re-bank every ${R.bank.renewYears} years adds two more plates. The optional Jar B drops add about ${optionalPlates} plates a year.</p></div>
   </div>
   <div class="agar-paths">
@@ -218,7 +218,7 @@ const agarPlan = () => `${agarTable()}
       <p>Agar powder (${money(price('agar-powder'))}, about 22 liters a pound) and empty dishes (${money(price('dishes'))} for 20), with malt you already have. Worth it once a few homemade batches come out clean. Each batch is a pot run, and ${R.agar.jars} pint jars pour about ${R.agar.plates} plates, more than one restart needs.</p>
       <p><a href="#starter-lab/agar">How to pour plates</a></p></article>
     <article class="lab-recipe-overview"><p class="lab-eyebrow">NO AGAR AT ALL</p><h3>What you give up</h3>
-      <p>Syringe to Jar A to Jar B to grain, with each new Jar A started from the last jar. You lose the purity check, because broth hides bacteria. You lose the bank, so there is nothing to restart from. Every new jar adds a transfer, about P${R.working.restartsPerYear * 5} after five years, and when the line fails you buy a new syringe (${money(price(R.strain.catalogId))}).</p>
+      <p>Tissue or a syringe straight into Jar A, then Jar B, then grain, with each new Jar A started from the last jar. You lose the purity check, because broth hides bacteria. You lose the bank, so there is nothing to restart from. Every new jar adds a transfer, about P${R.working.restartsPerYear * 5} after five years, and when the line fails you start again from a new kit or a ${money(price(R.strain.catalogId))} syringe.</p>
       <p>The one published archive that skips agar is colonized grain frozen at −80 °C, which needs a lab freezer.</p></article>
   </div>
   ${ruleNote('plate')}
@@ -238,7 +238,7 @@ const lcAgarTable = `<div class="table-wrap" tabindex="0" role="region" aria-lab
 
 /* ---------- Page ---------- */
 export function starterLabPage() {
-  const syringeDay = dayOf('syringe');
+  const cloneDay = dayOf('clone');
   return `<section class="panel guide-intro">
     <h2>A small lab on your kitchen table</h2>
     <p>Agar work and the vault need four things: a still box of air to work in, 70% alcohol to wipe things down, sterile disposable tools, and a way to sterilize broth, water and agar. Your 6-quart Instant Pot Pro does the last one with a long cycle, and every run carries its own control. No flow hood, no autoclave.</p>
@@ -362,7 +362,7 @@ export function starterLabPage() {
       <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Add any foil-wrapped tools and the rest of the load, then follow the Instant Pot steps above with a ${R.pot.release}.</p></li>
       <li><span class="when">Cool</span><h3>Swirl, then wait until you can hold it</h3><p>With an oven mitt, swirl each jar gently to mix the melted agar. Move the jars into the still-air box and wait until they are comfortable to hold, but don’t let them set.</p></li>
       <li><span class="when">Pour</span><h3>Bottom of the stack up</h3><p>Stack the plates, lift the stack above the bottom plate, pour about 20 mL into it and close it; work up the stack. Open each plate only as far as the jar needs.</p></li>
-      <li><span class="when">Set and check</span><h3>Lids on, then ${R.pot.controlDays} days on the counter</h3><p>Leave the plates until firm, flip them upside down and keep them closed at room temperature for ${R.pot.controlDays} days. Throw out any plate with growth; bag and store the clean ones upside down. Keep homemade plates for practice and later transfers until a few batches stay clean; syringe day uses bought plates.</p></li>
+      <li><span class="when">Set and check</span><h3>Lids on, then ${R.pot.controlDays} days on the counter</h3><p>Leave the plates until firm, flip them upside down and keep them closed at room temperature for ${R.pot.controlDays} days. Throw out any plate with growth; bag and store the clean ones upside down. Keep homemade plates for practice and later transfers until a few batches stay clean; clone day uses bought plates.</p></li>
     </ol>
     ${card('OPTIONAL', 'Make your own slants', 'After you have bought slants once, you can make more in screw-cap glass tubes.',
       `<ol><li>Heat the agar mix in short bursts, stirring, until the powder dissolves, then fill heat-safe screw-cap glass culture tubes about one-third full.</li><li>Stand them upright in a jar with the caps loose and run them with an agar load.</li><li>After the ${R.pot.release}, lean the rack against something so the agar sets at a long angle. North Spore lets slants set for at least four hours.</li><li>Leave the caps loose while condensation clears, then tighten them once the agar is firm.</li></ol><p>For the first bank, use bought slants so your long-term copies don’t depend on an untested batch.</p>`,
@@ -386,7 +386,7 @@ export function starterLabPage() {
       <li><span class="when">Cap</span><h3>Lid finger-tight, foil on top</h3><p>Screw the filtered lid on finger-tight, or as its maker directs for pressure cooking; the filter lets the jar breathe, and a jar must never be sealed airtight. Cover the lid with a square of foil to keep the filter dry and the port clean.</p></li>
       <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Stand the jars on the rack with the vials and follow the Instant Pot steps above: ${R.pot.waterMl} mL of water, ${R.pot.setting} for ${R.pot.minutes} minutes, a ${R.pot.release}. If everything doesn’t sit flat on the rack, run the rest in a second cycle.</p></li>
       <li><span class="when">${R.broth.clearCheckDays} days</span><h3>Cool, then watch for clouding</h3><p>Leave the jars at room temperature for ${R.broth.clearCheckDays} days before using them. Broth that stays clear passed; cloudy or filmy broth failed and goes in the trash unopened. In the 2018 study, media that wasn’t sterile turned cloudy within one to three days at 30 °C.</p></li>
-      <li><span class="when">Inoculate</span><h3>Through the port, in the still-air box</h3><p>Wipe the port with 70% alcohol and let it dry. On syringe day, Jar A gets ${R.syringeDay.jarAMl} mL from the syringe with a new sterile needle. Every later Jar A starts from a plate grown from a vault vial (<a href="#plan/restart">restart from the vault</a>). Jar B gets a few mL from Jar A once Jar A has grown. Label each jar with its <a href="#bank-log/codes">culture code</a>.</p></li>
+      <li><span class="when">Inoculate</span><h3>In the still-air box</h3><p>Wipe the lid and port with 70% alcohol and let them dry. The first Jar A gets one small square from the clean-up plate on banking day, dropped in with the lid lifted just long enough. Every later Jar A gets a square the same way, from a plate grown from a vault vial (<a href="#plan/restart">restart from the vault</a>). Jar B gets a few mL from Jar A once Jar A has grown. Label each jar with its <a href="#bank-log/codes">culture code</a>.</p></li>
       <li><span class="when">${R.broth.growDays} days</span><h3>Grow it out</h3><p>Keep the jars at ${R.grain.colonizeF} °F, the same as the grain, and swirl gently once a day without splashing the filter. North Spore’s kit develops visible mycelium in about ${R.broth.growDays} days.</p></li>
       <li><span class="when">Then</span><h3>Store it, and check Jar B before it feeds grain</h3><p>Refrigerate an established Jar A or Jar B of a cold-tolerant strain. North Spore rates colonized broth from its kit for up to ${R.broth.fridgeMonths} months and the syringes it sells for ${R.strain.syringeFridgeMonths}; the route starts a fresh Jar A from the vault every ${R.working.jarAMonths} months and a fresh Jar B every ${R.working.jarBMonths}. Broth can hide bacteria, so you can put one drop of each new Jar B on a plate and wait a few days before it feeds a grain bag; on the minimum-agar path, the grain bag itself is the test. Never refrigerate pink oyster culture.</p></li>
     </ol>
@@ -425,12 +425,13 @@ export function starterLabPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('starter-week', '11 / PUTTING IT TOGETHER', 'Your first lab week', 'From an empty table to the syringe on agar, on the same clock as the plan and your run sheet.')}
+    ${sectionHeading('starter-week', '11 / PUTTING IT TOGETHER', 'Your first lab weeks', 'From an empty table to a clone on agar, on the same clock as the plan and your run sheet.')}
     <ol class="steps">
-      <li><span class="when">Day ${dayOf('arrive')} · the order arrives</span><h3>Syringe into the fridge, then build the box</h3><p>The syringe keeps about ${R.strain.syringeFridgeMonths} months cold. Melt the box’s arm holes, smooth them, clean the box and let it air out: about 30 minutes of work.</p></li>
+      <li><span class="when">Day ${dayOf('arrive')} · the kit arrives</span><h3>Soak the kit, then build the box</h3><p>Soak the kit ${R.kit.soakHours} hours as its booklet says, set it in indirect light and mist it twice a day. Then melt the box’s arm holes, smooth them, clean the box and let it air out: about 30 minutes of work. <a href="#plan/kit">The kit in the plan</a></p></li>
       <li><span class="when">Day ${dayOf('pot')} · about ${R.pot.runHours} hours, mostly waiting</span><h3>One Instant Pot run</h3><p>The two broth jars, the pint jar of ${R.bank.vials} vault vials and any foil-wrapped tools: ${R.pot.waterMl} mL of water in the cooker, ${R.pot.setting} for ${R.pot.minutes} minutes, a ${R.pot.release}. Agar goes in only if you pour your own plates; a second run is fine.</p></li>
       <li><span class="when">Days ${dayOf('pot') + 1}–${dayOf('controls')}</span><h3>Wait and check</h3><p>Broth on the counter for ${R.broth.clearCheckDays} days, vials for ${R.pot.vialControlDays}. Throw out anything cloudy. The control tells you how the run went.</p></li>
-      <li><span class="when">Day ${syringeDay}</span><h3>Syringe day</h3><p>In one session in the box: a drop on each of ${R.syringeDay.plates} <em>bought</em> plates, ${R.syringeDay.jarAMl} mL into Jar A and ${R.syringeDay.grainMl} mL into the grain bag. The rest of the syringe goes back in the fridge. <a href="#cards/syringe">Print the syringe day card</a></p></li>
+      <li><span class="when">About day ${dayOf('pins')}</span><h3>Pins on the kit</h3><p>Tiny mushrooms appear ${R.kit.pinWeek} after the soak. Keep misting. Clone day comes while they are young and firm, before the caps flatten.</p></li>
+      <li><span class="when">Day ${cloneDay}</span><h3>Clone day</h3><p>In one session in the box: tear a young, firm mushroom open and put ${R.clone.pieces} pieces of its inside on each of ${R.clone.plates} <em>bought</em> plates. Pick the rest of the cluster the next day. <a href="#cards/clone">Print the clone day card</a></p></li>
       <li><span class="when">Then</span><h3>Clean-up and banking</h3><p>The clean-up transfer comes around day ${dayOf('cleanup')} and banking around day ${dayOf('bank')}. The plan and your run sheet carry on from here, and move if a step runs late.</p></li>
     </ol>
     ${ruleNote('suspect')}

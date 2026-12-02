@@ -95,7 +95,7 @@ const heatMarks = [
   [212, 212, 'Boiling water over pellets', 'pasteurizes, then cools overnight', 'sg-f-warn', 86],
   [165, 165, 'Hot-water bath for straw', '1–2 hours to pasteurize', 'sg-f-agar', 150],
   [65, 75, 'Grain and buckets colonize', `${R.bucket.colonizeF} °F`, 'sg-f-soft', 262],
-  [55, 65, 'Blue oyster fruits best', `${R.fruitF.seller} °F, a seller’s range`, 'sg-f-water', 300],
+  [55, 65, 'Oysters fruit best', `${R.fruitF.seller} °F, a seller’s range`, 'sg-f-water', 300],
   [41, 41, 'Fridge: the vault', 'water vials and slants', 'sg-f-water', 342]
 ];
 export const heat = figure(`<svg viewBox="0 0 420 380" role="img" aria-label="Every temperature in the process, from the fridge vault at about 41 degrees Fahrenheit, through growing at 55 to 75, a 165 degree hot-water bath for straw and boiling water over pellets, up to 239 to 244 degrees inside the Instant Pot.">

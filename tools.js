@@ -42,7 +42,7 @@ const staggerCalculator = state => `<section class="panel grow-calculator" id="c
   <h2>Space out the buckets</h2>
   <p>Dates to inject each grain bag, pack each bucket and refresh Jar B, so a new bucket is ready as the last one winds down.</p>
   <form data-tool="stagger"><div class="fields">
-    <label>First grain bag injected <input required type="date" name="start" value="${state?.plan?.done?.syringe || localDate()}"></label>
+    <label>First grain bag injected <input required type="date" name="start" value="${state?.plan?.done?.grain1 || localDate()}"></label>
     ${number('every', 'Weeks between buckets', R.timing.nextBucketWeeks, 1, 12, 1)}
     ${number('buckets', 'How many buckets to plan', 4, 1, 12, 1)}
   </div><div class="result" data-output role="status"></div></form>

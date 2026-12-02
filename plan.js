@@ -1,4 +1,4 @@
-// The plan: the whole route on one clock, counted from the day the syringe arrives.
+// The plan: the whole route on one clock, counted from the day the kit arrives.
 // Each step carries its numbers (from route.js), what done looks like, what to do if it isn't,
 // the rules that apply, and an evidence label with its limits.
 import { R, rules, schedule } from './route.js';
@@ -11,7 +11,7 @@ import { testedCounts, templateById } from './trials.js';
 import { fixRows } from './fix.js';
 
 // Which Fix stage each step's problems live in.
-const fixStageOf = { bench: 'plate', syringe: 'plate', cleanup: 'plate', bank: 'vault', prove: 'vault', working: 'jars', restart: 'vault', grain: 'grain', food: 'colonizing', bucket: 'colonizing', harvest: 'fruiting', next: 'fruiting', year: 'vault' };
+const fixStageOf = { kit: 'fruiting', clone: 'plate', lion: 'plate', bench: 'plate', syringe: 'plate', cleanup: 'plate', bank: 'vault', prove: 'vault', working: 'jars', restart: 'vault', grain: 'grain', food: 'colonizing', bucket: 'colonizing', harvest: 'fruiting', next: 'fruiting', year: 'vault' };
 
 // Day of each run-sheet task, counting the arrival as day 1.
 const day = {};
@@ -20,11 +20,10 @@ for (const task of schedule) day[task.id] = task.after ? day[task.after] + task.
 const pelletBagLb = 40; // the catalog's hardwood item is a 40 lb bag
 const pelletCost = () => money(price('hardwood') * R.bucket.pelletsLb / pelletBagLb);
 
-// The second culture is its own order; its seller and guarantee come from the shopping list's seller table.
+// The second culture comes from a kit too; the syringe sellers are the fallback.
 function secondCultureOrder() {
-  const seller = catalog.get(R.second.catalogId)[4];
-  const days = cultureSellers.find(row => row.seller === seller)?.guarantee[0];
-  return `Your second culture, ${R.second.name.toLowerCase()}, is a separate order: a ${money(price(R.second.catalogId))} syringe from ${seller}, plus its own grain bag (${money(price('sterile-grain'))}).${days ? ` Its guarantee lasts ${days} from delivery, so put a drop on a plate the day it arrives.` : ''} <a href="#purchase/cultures">Where to buy the cultures</a>`;
+  const kit = catalog.get(R.second.kitId);
+  return `Your second culture, ${R.second.name.toLowerCase()}, also comes from a kit: wait for a sale on a ${kit[4]} kit (${money(kit[3])} listed), fruit it, then clone it. A ${money(price(R.second.catalogId))} syringe is the fallback. <a href="#plan/lion">Lion’s mane in the plan</a> · <a href="#purchase/cultures">Where to buy the cultures</a>`;
 }
 
 const labels = {
@@ -38,7 +37,8 @@ const pill = key => `<span class="ev ev-${key}">${labels[key][0]}</span>`;
 const ruleById = Object.fromEntries(rules.map(rule => [rule[0], rule]));
 
 const terms = [
-  ['syringe', 'Liquid culture syringe', `Living mycelium in sugary broth. This is how you buy the strain: ${R.strain.name} from ${R.strain.seller}.`],
+  ['mushrooms', 'Tissue clone', `A piece of clean tissue from inside a young mushroom, grown out on agar. It is the same strain as the mushroom it came from: your ${R.parent.name.toLowerCase()} kit’s.`],
+  ['syringe', 'Liquid culture syringe', `Living mycelium in sugary broth: how sellers ship a named strain, such as ${R.strain.name}. Your fallback if a clone fails.`],
   ['plate', 'Agar plate', 'A dish of jelly food. The culture grows out as a white circle; mold or bacteria show up as a different color or texture, so a plate is how you check it’s clean.'],
   ['vial', 'The vault', `${R.bank.vials} screw-cap tubes of sterile distilled water, each holding a few tiny squares of agar with mycelium on them. In the fridge they nearly stop growing and keep for years.`],
   ['slant', 'Backup slants', 'Small tubes of agar set at an angle with the culture growing on them. A second kind of backup that lasts about 6–12 months in the fridge.'],
@@ -57,44 +57,57 @@ const pasteurizeOptions = [
 
 // The steps. when: the day label on the one clock.
 const steps = [
-  { id: 'order', icon: 'syringe', when: 'Before day 1', title: 'Place the first order',
-    what: 'One order covers the bench, the vault, the broth jars and the first bucket.',
+  { id: 'order', icon: 'box', when: 'Before day 1', title: 'Place the first order',
+    what: `Your ${R.parent.name.toLowerCase()} kit is already bought. One more order covers the bench, the vault, the broth jars and the first bucket.`,
     todo: () => [
-      `Order everything on the list in one go: ${money(orderTotal(['now']).cents)} for ${orderTotal(['now']).count} products before shipping and tax. Agar powder and empty dishes (${money(orderTotal(['later']).cents)}) wait until you pour your own plates.`,
-      `On syringe day the ${R.strain.syringeMl} mL syringe is split: a drop on each of ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, and about ${R.syringeDay.keepMl} mL kept cold until the vault is proven.`,
-      `A syringe is rated for about ${R.strain.syringeFridgeMonths} months in the fridge. If the vault proof fails after that, re-bank from a clean syringe plate kept in the fridge, or buy a new syringe (${money(price(R.strain.catalogId))}).`,
+      `Your ${R.parent.kitName} (${money(price(R.parent.kitId))}) was bought December 1 and arrives December 9. It is the start of everything else.`,
+      `Order everything on the list in one go: ${money(orderTotal(['now']).cents)} for ${orderTotal(['now']).count} products before shipping and tax. Have it before clone day, about day ${day.clone}. Agar powder and empty dishes (${money(orderTotal(['later']).cents)}) wait until you pour your own plates.`,
       secondCultureOrder(),
+      `If a clone fails or you want a named strain, a ${money(price(R.strain.catalogId))} syringe of ${R.strain.name} starts the same plan. <a href="#plan/syringe">Starting from a syringe</a>`,
       `After the first round, each bucket costs a grain bag (${money(price('sterile-grain'))}) plus about ${pelletCost()} of pellets.`],
     extra: () => `<details class="plan-order"><summary>The whole first order, ${money(orderTotal(['now']).cents)}</summary>${orderList({ id: 'plan-order-list' })}</details>`,
-    done: 'Everything on the list is in the house, and the syringe is in the fridge.', ifNot: ['#purchase', 'Shopping list'],
+    done: 'Everything on the list is in the house before clone day.', ifNot: ['#purchase', 'Shopping list'],
     ev: ['product', 'Prices come from the shopping list, each with the date it was checked.', 'Prices and stock change; check them again at checkout.', ['harborBlue', 'nsReplacement', 'mycoLabsFaq']] },
+  { id: 'kit', icon: 'mushrooms', when: `Days 1–${day.kitpick}`, title: 'Fruit the kit',
+    what: `The ${R.parent.kitName} teaches the fruiting half while the bench gets ready, and its first young mushroom becomes your culture.`,
+    todo: () => [
+      `Day 1: take off the box’s perforated panel, cut an X in the bag, lift the flaps and scratch the white surface lightly with a fork. Soak the bag face down for ${R.kit.soakHours} hours.`,
+      `Back in its box in indirect light, away from where you sleep. Mist under the flaps twice a day, ${R.kit.sprays} sprays each time.`,
+      `Pins appear ${R.kit.pinWeek} after the soak. Leave the firmest young cluster for clone day, about day ${day.clone}, before its caps flatten.`,
+      `Harvest the rest by twisting clusters off at the base when the caps are ${R.kit.capIn} inches across. Weigh them and log the kit in My grows.`,
+      'Then repeat the set-up on the other side of the bag for a bonus crop.',
+      'Cooler air gives darker, slower mushrooms and warmer air lighter, faster ones; a cabinet with no air gives long, thin stems.'],
+    done: 'Pins in about a week and a first crop in about ten days.', ifNot: ['#fix/fruiting', 'No pins, dry caps, long stems'],
+    ev: ['guidance', 'The kit’s booklet: soak, mist twice a day, pins in about a week, harvest at 1–2 inch caps. The effects of light, air and temperature match the oyster literature.', 'Kit timings vary with the room. Buyers report some kits arriving dry or already pinning inside the bag.', ['roots', 'pleurotusFactors', 'co2Shape', 'sporeAllergy']],
+    rules: ['spores', 'suspect'], more: ['#kits', 'Kits'] },
   { id: 'bench', icon: 'box', when: `Days 1–${day.controls}`, title: 'Set up the bench',
     what: 'A still-air box is a clear tote with two arm holes: still air means fewer floating spores land on your plates. The Instant Pot is the sterilizer.',
     todo: () => [
       'Day 1: build the box from the clear tote, wash it, and wipe it inside with 70% isopropyl alcohol.',
       `Day 2: one pot run. Put ${R.pot.waterMl} mL of water in the pot, then two pint jars of agar, the Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with filtered or loose lids. ${R.pot.setting} for ${R.pot.minutes} minutes, Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}.`,
       `Pour the agar into plates inside the box. Then leave everything closed: plates and broth ${R.pot.controlDays} days, vials ${R.pot.vialControlDays}. Anything that grows or clouds goes in the bin and the run is repeated.`,
-      'The bought plates are for syringe day. Your own plates are for later transfers once a batch stays clean.'],
+      'The bought plates are for clone day. Your own plates are for later transfers once a batch stays clean.'],
     done: 'Plates bare, broth clear and vials clear after the wait.', ifNot: ['#fix/plate', 'Growth on a blank plate'],
     ev: ['partly', `Two studies found ${R.pot.minutes} minutes killed heat-resistant spore indicators in an Instant Pot DUO80 (2018) and an Ultra 60 (2025). The box follows Fungi Academy and North Spore; what 70% alcohol does comes from the CDC.`, 'Nobody has tested the Pro, mushroom media or your jars, so every run carries its own control. No study compares a homemade box with a bought one.', ['ipstudy', 'ipagar', 'nchfpVent', 'sabBuild', 'sabUse', 'cdcAlcohol']],
     rules: ['pot', 'burns'], card: 'pot', trial: 'pot', more: ['#starter-lab', 'Bench and methods'] },
-  { id: 'syringe', icon: 'syringe', when: `Day ${day.syringe}`, title: 'Syringe day',
-    what: 'Agar shows whether the syringe is clean before you copy it twenty times.',
+  { id: 'clone', icon: 'plate', when: `About day ${day.clone}`, title: 'Clone day',
+    what: 'A piece of clean tissue from inside a young mushroom grows on agar into the same strain. The plate shows whether it came across clean before you copy it.',
     todo: () => [
-      `In the box, put a drop from the syringe on each of ${R.syringeDay.plates} bought plates.`,
-      `Inject ${R.syringeDay.jarAMl} mL into Jar A.`,
-      `Wipe the grain bag’s port with alcohol and inject ${R.syringeDay.grainMl} mL. The first bucket starts today.`,
-      `Label everything with the strain, P1 and the date. The syringe, with about ${R.syringeDay.keepMl} mL left, goes back in the fridge.`],
-    done: 'White growth spreading from each drop within about a week, with nothing else on the plate.', ifNot: ['#fix/plate', 'Growth that isn’t white'],
-    ev: ['guidance', 'Plating a culture before copying it is standard practice in North Spore’s lab guide. A plate shows contamination that broth hides.', 'Your first homemade plates are untested, so the syringe goes on bought ones.', ['labskills']],
-    rules: ['plate', 'suspect'], card: 'syringe' },
+      'Pick a young, firm mushroom from the kit, before its cap flattens and drops spores, and clone it the same day.',
+      'In the still-air box, wipe your gloves and the plate edges with alcohol. Wipe the mushroom’s outside too, then tear it open by hand so no blade touches the outside.',
+      `With a fresh sterile scalpel, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap. Put ${R.clone.pieces} pieces on each of ${R.clone.plates} bought plates.`,
+      `Tape the plates, label them ${R.parent.code} · P1 and the date, and keep them upside down at ${R.grain.colonizeF} °F.`,
+      'Some pieces will carry bacteria or mold from the kit. That is why there are several pieces on three plates: you need only one clean edge.'],
+    done: 'White, fuzzy growth leaving the tissue within a few days, with nothing shiny or colored around it.', ifNot: ['#fix/plate', 'Growth that isn’t white'],
+    ev: ['guidance', 'Cloning a fresh fruit body onto agar is a standard way to start or restart a culture, and it keeps the strain of the mushroom it came from. Plating before copying is standard in North Spore’s lab guide.', 'A kit clone carries the kit’s unknown passage history, and the strain is unnamed, so your vault is the only copy you will have.', ['stametsP', 'sporesVsSpawn', 'labskills']],
+    rules: ['plate', 'suspect'], card: 'clone' },
   { id: 'cleanup', icon: 'wedge', when: `About day ${day.cleanup}`, title: 'Clean-up transfer',
     what: 'Not every plate comes out perfect. You want even, white growth with nothing else on it.',
     todo: () => [
       'Choose the best plate.',
       `With a sterile scalpel, cut a small wedge from its outer edge, where growth is newest, and move one to each of ${R.bank.cleanupPlates} fresh plates.`,
       'Label them P2. This clean copy is the one you bank.',
-      'Keep the best syringe plate wrapped in the fridge until the vault is proven.'],
+      'Keep the best clone plate wrapped in the fridge until the vault is proven.'],
     done: 'Even white growth on the new plates within a week.', ifNot: ['#fix/plate', 'Something else on the plate'],
     ev: ['guidance', 'Moving the growing edge away from a contaminant is standard plate technique in North Spore’s lab guide.', 'A clean-looking plate is a visual check; it cannot confirm identity.', ['labskills']],
     rules: ['plate'], card: 'cleanup' },
@@ -105,8 +118,9 @@ const steps = [
       `Make ${R.bank.vials} vials, each with ${R.bank.vialFillMl} mL of sterile distilled water and ${R.bank.plugs} squares of ${R.bank.plugMm} mm from the growing edge, and ${R.bank.slants} backup slants from the same plate.`,
       `Label every tube with strain, passage, container and date, for example ${R.bank.label}.`,
       `Refrigerate them, with a few vials kept somewhere else. Hold ${R.bank.reserve} back for re-banking; the other ${R.bank.vials - R.bank.reserve} supply restarts.`,
-      'Log the vials and the slants as two entries in the bank log.'],
-    done: `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold and logged.`, ifNot: ['#fix/vault', 'Vials and slants'],
+      'Log the vials and the slants as two entries in the bank log.',
+      'In the same session, drop one more square into Jar A: your first working culture.'],
+    done: `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold and logged, and Jar A started.`, ifNot: ['#fix/vault', 'Vials and slants'],
     ev: ['supported', 'Cultures stored as agar plugs in sterile water at 5 °C: 57 of 69 revived after 20 years, and all three oyster isolates checked at 30 years were alive.', 'Those were lab collections at a steady 5 °C with three oyster isolates, and nobody tested fruiting afterward.', ['richter2008', 'richter2016', 'burdsall', 'kishWater']],
     rules: ['early', 'vault'], card: 'bank', trial: 'vault', more: ['#culture-bank', 'How a culture bank works'] },
   { id: 'prove', icon: 'plate', when: `About day ${day.prove}`, title: 'Prove the vault',
@@ -114,15 +128,15 @@ const steps = [
     todo: () => [
       'Put one vial plug and one slant scraping on two fresh plates.',
       `Give them up to ${R.bank.reviveWeeks} weeks; plugs from storage can be slow to start.`,
-      'When both grow normally, log “Check passed” in the bank log. The syringe and its plates can go.',
-      'If one fails, test a second vial. If both fail, re-bank from the syringe plate in the fridge.'],
+      'When both grow normally, log “Check passed” in the bank log. The clone plates can go.',
+      'If one fails, test a second vial. If both fail, re-bank from the clone plate kept in the fridge, or clone the kit again while it still fruits.'],
     done: 'Both plates growing normally and the check logged.', ifNot: ['#fix/vault', 'A vial that won’t revive'],
     ev: ['partly', 'The storage studies revive plugs on agar, the way these steps do.', 'Regrowth shows the culture is alive at that moment. Only a harvest shows it still fruits.', ['kishWater', 'richter2008']],
     rules: ['harvest'], trial: 'vault' },
-  { id: 'working', icon: 'jar', when: `Day ${day.syringe}, then every ${R.working.jarBMonths} months`, title: 'Jar A and Jar B',
+  { id: 'working', icon: 'jar', when: `About day ${day.bank}, then every ${R.working.jarBMonths} months`, title: 'Jar A and Jar B',
     what: 'Liquid culture moves the strain into grain with a needle. Jar A only ever starts Jar B; Jar B feeds the grain bags.',
     todo: () => [
-      `Jar A (${R.broth.jarA.waterMl} mL of broth) starts on syringe day. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
+      `Jar A (${R.broth.jarA.waterMl} mL of broth) starts at the banking session from a square of the clean plate. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
       `About day ${day.jarb}, move a few mL of Jar A into Jar B (${R.broth.jarB.waterMl} mL) with a sterile syringe. Jar B is what you inject into grain.`,
       `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`,
       'Optional: before a new Jar B feeds a grain bag, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain bag itself is the test.',
@@ -131,7 +145,7 @@ const steps = [
     ev: ['partly', `In 2018, 15 minutes sterilized 1.5 L of nutrient broth, so the ${R.pot.minutes}-minute cycle leaves a wide margin. The recipe and storage windows follow North Spore.`, 'Filtered-lid jars in the Pro are untested, and no study compares broth recipes.', ['ipstudy', 'labskills', 'liquidKit']],
     rules: ['vault', 'suspect'], trial: 'lcage', more: ['#starter-lab/broth', 'Broth recipe'] },
   { id: 'restart', icon: 'vault', when: `Every ${R.working.jarAMonths} months`, title: 'Restart Jar A from the vault', figure: ladder,
-    what: 'Each copy of a copy is another chance for contamination, and oyster lines can lose vigor after many transfers. Restarting from the vault keeps every grow the same few steps from the syringe.',
+    what: 'Each copy of a copy is another chance for contamination, and oyster lines can lose vigor after many transfers. Restarting from the vault keeps every grow the same few steps from the mushroom you cloned.',
     todo: () => [
       `Every ${R.working.jarAMonths} months, take one vault vial, lowest number first, and tap “Use one” in the bank log.`,
       'Put a plug on a fresh plate (P3). When it grows clean, drop a wedge from its edge into a new Jar A (P4).',
@@ -140,10 +154,10 @@ const steps = [
     done: 'A new Jar A growing from a clean plate, and one fewer vial in the bank log.', ifNot: ['#fix/vault', 'A vial that won’t revive'],
     ev: ['partly', 'Repeated transfers lowered yield across flushes in a tested oyster line, and degeneration is documented in Pleurotus. The storage studies revive plugs on agar.', 'Dropping a plug straight into broth is an untested shortcut.', ['degeneration', 'degenerationReview', 'kishWater']],
     rules: ['vault', 'harvest'], trial: 'vault' },
-  { id: 'grain', icon: 'grain', when: `Day ${day.syringe}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain bags',
+  { id: 'grain', icon: 'grain', when: `About day ${day.grain1}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain bags',
     what: 'The grain comes sterile in a bag with an injection port, so the Instant Pot never has to handle dense grain.',
     todo: () => [
-      `Wipe the port with alcohol and inject ${R.syringeDay.grainMl} mL: the syringe the first time, Jar B after that.`,
+      `Wipe the port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`,
       `Keep it at ${R.grain.colonizeF} °F. Heat stress makes green mold more likely.`,
       `When it is ${R.grain.massage}, massage the bag to spread it. It is ready when fully white, about ${R.grain.weeks} weeks after injecting.`,
       'Add it in My grows as a new batch with its culture code and transfer count.'],
@@ -178,7 +192,7 @@ const steps = [
       'Long stems and small caps mean they want more air: open the bag more. Crispy, cracked edges mean they want more moisture.',
       'Cut each cluster at the bucket wall as the cap edges start to flatten. Weigh it and log it.',
       `Keep misting for more flushes over about ${R.bucket.pickWeeks} weeks, then compost the contents and reuse the bucket.`,
-      `Fruit it where your room is, ${R.fruitF.room} °F. North Spore says this strain fruits best cool, Field & Forest lists its blue oyster at ${R.fruitF.seller} °F, and a 2019 review puts the species’ optimum at ${R.fruitF.review} °F. The plan follows the room and your log records what happens.`],
+      `Fruit it where your room is, ${R.fruitF.room} °F. North Spore says its blue oyster fruits best cool, Field & Forest lists its blue oyster at ${R.fruitF.seller} °F, and a 2019 review puts the species’ optimum at ${R.fruitF.review} °F. The plan follows the room and your log records what happens.`],
     done: 'Firm clusters with cupped caps, and every pick weighed.', ifNot: ['#fix/fruiting', 'Long stems, dry caps, green spots'],
     ev: ['partly', 'Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented. Oysters grown at 1% CO₂ or more formed deformed clusters.', 'No trial has tested this pellet-bucket route as a whole. Your harvest log is the test.', ['pleurotusFactors', 'co2Shape', 'harborBlue', 'ffBlueGrain', 'sporeAllergy']],
     rules: ['spores', 'harvest'], trial: 'light', more: ['#after-harvest', 'After the harvest'] },
@@ -200,7 +214,28 @@ const steps = [
       'Once a year, fruit one bucket straight from a vault vial beside one from the working line: the vault trial.'],
     done: 'The bank log shows checks passing and vials to spare.', ifNot: ['#fix/vault', 'Every copy failed'],
     ev: ['partly', 'Water-vial storage is supported for decades in lab collections. Slants last about 6–12 months by vendor windows.', 'Home fridges swing more than lab ones; the yearly check covers that.', ['richter2016', 'agarstorage', 'mgkSlants']],
-    rules: ['vault', 'early'], trial: 'vault', more: ['#bank-log/planner', 'How long the bank lasts'] }
+    rules: ['vault', 'early'], trial: 'vault', more: ['#bank-log/planner', 'How long the bank lasts'] },
+  { id: 'lion', icon: 'mushrooms', when: 'When a lion’s mane kit goes on sale', title: 'Lion’s mane, the second culture',
+    what: 'The same pattern as the oyster: fruit a kit, clone a young head, bank the clone. It fruits from sterile, supplemented bags rather than the pellet bucket.',
+    todo: () => [
+      `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet.`,
+      'Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on three plates. Give it its own session, never the same one as oyster plates.',
+      `Clean it up, bank it under its own code (${R.second.code} · P2 · W01 and the date) and prove it, exactly as for the oyster.`,
+      `Its Jar B goes into a sterile grain bag, and that grain into sterile supplemented bags in the still-air box, such as North Spore’s hardwood-and-soy bags (${money(price('masters-mix'))} each). An all-in-one bag that takes liquid culture through its port also works.`,
+      'Fruit the bag from one cut in its side, with high humidity and gentle air. The heads bruise when handled.'],
+    done: 'A lion’s mane vault of its own, proven, and its first bag colonizing.', ifNot: ['#fix/plate', 'Plate problems'],
+    ev: ['guidance', 'Field & Forest fruits lion’s mane from sterilized, supplemented blocks and lists its fruiting range; cloning a fresh fruit body restarts a strain.', 'Lion’s mane on plain pellets in a bucket is untested.', ['ffLionBlocks', 'ffLionGrain', 'stametsP']],
+    rules: ['plate', 'vault', 'suspect'], more: ['#mushroom-tiers/lions-mane', 'Lion’s mane profile'] },
+  { id: 'syringe', icon: 'syringe', when: 'Only if a clone fails, or for a named strain', title: 'Starting from a syringe instead',
+    what: `A liquid culture syringe, such as ${R.strain.name} from ${R.strain.seller}, replaces the kit and clone day. Everything from the clean-up on is the same.`,
+    todo: () => [
+      `In the still-air box, put a drop from the syringe on each of ${R.syringeDay.plates} bought plates, and inject ${R.syringeDay.jarAMl} mL into Jar A.`,
+      `If you want mushrooms sooner, also wipe a grain bag’s port and inject ${R.syringeDay.grainMl} mL.`,
+      `Keep the rest of the syringe cold until the vault is proven; sellers rate a syringe for about ${R.strain.syringeFridgeMonths} months in the fridge.`,
+      'Label everything P1 and carry on from the clean-up transfer.'],
+    done: 'White growth spreading from each drop within about a week, with nothing else on the plate.', ifNot: ['#fix/plate', 'Growth that isn’t white'],
+    ev: ['guidance', 'Plating a culture before copying it is standard practice in North Spore’s lab guide. A plate shows contamination that broth hides.', 'Your first homemade plates are untested, so the syringe goes on bought ones.', ['labskills', 'harborBlue', 'oysterStorage']],
+    rules: ['plate', 'suspect'], more: ['#purchase/cultures', 'Where to buy a culture'] }
 ];
 
 function evidence(step, tested) {
@@ -244,11 +279,13 @@ function stepHtml(step, n, tested) {
 }
 
 const parts = [
-  ['start', 'Before the syringe', 'Order once, then set up the bench in the first five days.', ['order', 'bench']],
-  ['bank-part', 'Build the vault', 'In the first month, while the culture is young: plate it, clean it up, bank it, prove it.', ['syringe', 'cleanup', 'bank', 'prove']],
+  ['start', 'Start with the kit', 'The kit fruits while the bench gets ready; one order covers the rest.', ['order', 'kit', 'bench']],
+  ['bank-part', 'Build the vault', 'In the first month, while the clone is young: plate it, clean it up, bank it, prove it.', ['clone', 'cleanup', 'bank', 'prove']],
   ['line', 'Keep a working line', 'You never grow from the vault directly. Jar A and Jar B are refreshed from it.', ['working', 'restart']],
   ['grow', 'Grow mushrooms', 'Jar B goes into grain, grain into a bucket of heat-treated wood, and the bucket fruits from its holes.', ['grain', 'food', 'bucket', 'harvest', 'next']],
-  ['long', 'For years', 'The vault, checked and renewed.', ['year']]
+  ['long', 'For years', 'The vault, checked and renewed.', ['year']],
+  ['second', 'The second culture', 'Lion’s mane, from a kit bought on sale, cloned and banked the same way.', ['lion']],
+  ['other', 'Another way to start', 'If a clone fails, or you want a strain you can buy again by name.', ['syringe']]
 ];
 
 export function planPage(state = { trials: [] }) {
@@ -261,14 +298,15 @@ export function planPage(state = { trials: [] }) {
   <section class="sg-lead" aria-label="The plan in one paragraph">
     <figure class="sg-photo"><img src="./assets/oyster.jpg" alt="A fan-shaped cluster of oyster mushrooms"><figcaption>Oyster mushrooms. ${link('photo')}</figcaption></figure>
     <div class="sg-lead-copy">
-      <p class="sg-lede">You buy one ${money(price(R.strain.catalogId))} syringe of ${R.strain.name}, once. From it you make a fridge vault of ${R.bank.vials} identical copies, keep a working culture going from the vault, and grow buckets of mushrooms from the working culture. The goal is years of harvests without buying the strain again.</p>
+      <p class="sg-lede">You start from one ${money(price(R.parent.kitId))} ${R.parent.name.toLowerCase()} kit. You fruit it, clone a young mushroom from it onto agar, and from the clone make a fridge vault of ${R.bank.vials} identical copies. A working culture comes from the vault, and buckets of mushrooms come from the working culture. The goal is years of harvests without buying the strain again.</p>
       <dl class="sg-facts">
-        <div><dt>First mushrooms</dt><dd>About ${R.timing.harvestFromArrival} after the syringe arrives</dd></div>
+        <div><dt>First mushrooms</dt><dd>From the kit, ${R.timing.kitHarvest} after it arrives</dd></div>
+        <div><dt>First bucket</dt><dd>About ${R.timing.bucketHarvest} after the kit arrives</dd></div>
         <div><dt>Vault vials used</dt><dd>About ${R.bank.vialsPerYear} a year</dd></div>
         <div><dt>First order</dt><dd>${money(total.cents)}</dd></div>
         <div><dt>Each later bucket</dt><dd>${money(price('sterile-grain') + price('hardwood') * R.bucket.pelletsLb / pelletBagLb)}</dd></div>
       </dl>
-      <nav class="sg-jump" aria-label="Plan sections"><a href="#plan/rules">Rules</a><a href="#plan/picture">Big picture</a><a href="#plan/order">Order</a><a href="#plan/bench">Bench</a><a href="#plan/bank">Vault</a><a href="#plan/working">Working line</a><a href="#plan/grain">Grow</a><a href="#plan/year">Years</a></nav>
+      <nav class="sg-jump" aria-label="Plan sections"><a href="#plan/rules">Rules</a><a href="#plan/picture">Big picture</a><a href="#plan/order">Order</a><a href="#plan/kit">Kit</a><a href="#plan/bench">Bench</a><a href="#plan/clone">Clone</a><a href="#plan/bank">Vault</a><a href="#plan/working">Working line</a><a href="#plan/grain">Grow</a><a href="#plan/year">Years</a><a href="#plan/lion">Lion’s mane</a></nav>
       <p class="plan-toggle">Each step is a card. Open the ones you want, or <button class="small-button" type="button" data-cards="open">open all</button> <button class="small-button" type="button" data-cards="close">close all</button></p>
     </div>
   </section>
@@ -285,7 +323,7 @@ export function planPage(state = { trials: [] }) {
     <h2>The big picture</h2>
     <p class="sg-intro">Three loops, from slowest to fastest. The vault is made once, the working line is refreshed from it every few months, and buckets go every few weeks.</p>
     <div class="sg-flow">
-      ${[['1', 'Build the vault', 'once', [['syringe', 'Syringe', 'bought once'], ['plate', 'Plates', 'check it’s clean'], ['wedge', 'Clean plate', 'the copy you bank'], ['vault', 'Vault', `${R.bank.vials} vials + ${R.bank.slants} slants`]]],
+      ${[['1', 'Build the vault', 'once', [['mushrooms', 'Kit', 'fruited, then cloned'], ['plate', 'Clone plates', 'a young mushroom on agar'], ['wedge', 'Clean plate', 'the copy you bank'], ['vault', 'Vault', `${R.bank.vials} vials + ${R.bank.slants} slants`]]],
         ['2', 'Working line', `every ${R.working.jarBMonths}–4 months`, [['vial', 'Vault vial', 'one per restart'], ['plate', 'Plate', 'proves it’s clean'], ['jar', 'Jar A', 'parent jar'], ['jar', 'Jar B', 'working jar']]],
         ['3', 'Grow', `about every ${R.timing.nextBucketWeeks} weeks`, [['grain', 'Grain bag', `${R.grain.weeks} weeks`], ['bucket', 'Bucket', `${R.bucket.colonizeWeeks} weeks`], ['mushrooms', 'Mushrooms', `about ${R.bucket.pickWeeks} weeks of picking`]]]]
         .map(([num, name, cadence, nodes]) => `<div class="sg-band"><p class="sg-band-title"><span>${num}</span>${name}<em>${cadence}</em></p><ol class="sg-chain">${nodes.map(([ic, label, note]) => `<li>${icons[ic]}<strong>${label}</strong><small>${note}</small></li>`).join('')}</ol></div>`).join('<p class="sg-link-note">feeds</p>')}

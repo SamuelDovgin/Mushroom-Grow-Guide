@@ -11,7 +11,7 @@ const rule = Object.fromEntries(rules.map(([id, text, why, keys], i) => [id, { n
 
 // Plan steps the rows link back to (#plan/<step>).
 const steps = {
-  rules: 'Before you start', order: 'The order', bench: 'Bench week', syringe: 'Syringe day', cleanup: 'Clean-up transfer',
+  rules: 'Before you start', order: 'The order', bench: 'Bench week', kit: 'The kit', clone: 'Clone day', lion: 'Lion’s mane', syringe: 'Starting from a syringe', cleanup: 'Clean-up transfer',
   bank: 'Bank the strain', prove: 'Prove the vault', working: 'Jar A and Jar B', restart: 'Restart from the vault',
   grain: 'Grain bag', food: 'Heat-treat the pellets', bucket: 'Pack the bucket', harvest: 'Fruit and pick', next: 'Keep it rolling', year: 'Once a year'
 };
@@ -36,20 +36,20 @@ const F = `${R.grain.colonizeF} °F`;
 // { id, see, cause, todo, verdict, note (optional verdict detail), kinds, keys, step, rules }
 const stages = {
   plate: {
-    intro: 'Syringe plates, clean-up plates and the plates you revive vials on. Healthy oyster growth is white and cottony and spreads evenly from where it started.',
+    intro: 'Clone plates, clean-up plates and the plates you revive vials on. Healthy oyster growth is white and cottony and spreads evenly from where it started.',
     rows: [
       { id: 'mold', see: 'Fuzzy green, blue-green, black or grey patches',
-        cause: 'Mold spores, carried in the syringe or landing while the plate was open.',
-        todo: 'Leave it closed. If white growth reaches well away from the mold, cut a wedge from that far edge onto a fresh plate; if not, tape the plate shut and throw it out. If every syringe plate grows the same mold, the syringe is the likely source: tell the seller and keep the syringe cold.',
+        cause: 'Mold spores, carried on the tissue or in a syringe, or landing while the plate was open.',
+        todo: 'Leave it closed. If white growth reaches well away from the mold, cut a wedge from that far edge onto a fresh plate; if not, tape the plate shut and throw it out. If every clone plate grows the same mold, the mushroom was carrying it: clone again from the inside of a younger, firmer one. If every syringe plate does, the syringe is the likely source: tell the seller.',
         verdict: 'rescue', kinds: ['guidance'], keys: ['labskills'], step: 'cleanup', rules: ['suspect'] },
       { id: 'wet', see: 'Shiny, wet or slimy spots, often cream, yellow or pink',
-        cause: 'Bacteria or yeast. Syringe broth often carries a little, and broth hides it.',
+        cause: 'Bacteria or yeast, carried on the tissue or in syringe broth. Broth hides it.',
         todo: 'Cut from the leading edge of the white growth, as far from the spots as you can, onto a fresh plate. Repeat until a plate is clean. Never bank from a plate that has any.',
         verdict: 'rescue', kinds: ['guidance'], keys: ['labskills'], step: 'cleanup', rules: ['plate'] },
-      { id: 'none', see: 'No white growth from a syringe drop after about a week',
-        cause: 'Too few living fragments in the drop, a cold room, or an old syringe.',
-        todo: `Shake the syringe hard and put a bigger drop on a fresh plate. Keep plates at ${F}. North Spore rates its syringes for about ${R.strain.syringeFridgeMonths} months in the fridge; if a second try also fails, contact the seller.`,
-        verdict: 'watch', note: 'Some drops start slowly', kinds: ['guidance'], keys: ['oysterStorage'], step: 'syringe' },
+      { id: 'none', see: 'No white growth from a clone piece or a syringe drop after about a week',
+        cause: 'A piece from the outside or from an old, dried mushroom, a cold room, or an old syringe.',
+        todo: `Clone again from the inside of a younger, firmer mushroom, and keep plates at ${F}. For a syringe, shake it hard and put a bigger drop on a fresh plate; North Spore rates its syringes for about ${R.strain.syringeFridgeMonths} months in the fridge.`,
+        verdict: 'watch', note: 'Some pieces start slowly', kinds: ['guidance'], keys: ['labskills', 'oysterStorage'], step: 'clone' },
       { id: 'uneven', see: 'Thin, patchy or sectored growth, or one colony unlike the others',
         cause: 'A different fungus, or a sector where the culture itself has changed.',
         todo: 'Do not bank from it. Choose the plate with the most even, typical growth and transfer from a typical stretch of its edge.',

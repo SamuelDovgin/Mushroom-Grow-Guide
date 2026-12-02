@@ -2,7 +2,7 @@
 
 Card titles and routes come from Mushroom Grow Guide. Each row identifies evidence that applies, the scope of the existing sources, or a study that could test the claim. Product records include the guide’s own listings. A linked study may support only one part of a card.
 
-**356 mapped entries** across learning, lab, culture bank, beginner methods, beginner lab setup, the one-syringe walkthrough, species, blue oyster, personal setup, shopping and planning. Shopping and supplier entries are inventory checks. Editorial rankings and calculators include explicit evidence limits. On 1 December 2026 the guide was rebuilt around one plan: 58 entries were added for the new pages, and 133 earlier entries were marked as moved or retired in the card data. No entry was removed; old links redirect on the site.
+**360 mapped entries** across learning, lab, culture bank, beginner methods, beginner lab setup, the one-syringe walkthrough, species, blue oyster, personal setup, shopping and planning. Shopping and supplier entries are inventory checks. Editorial rankings and calculators include explicit evidence limits. On 1 December 2026 the guide was rebuilt around one plan: 58 entries were added for the new pages, and 133 earlier entries were marked as moved or retired in the card data. No entry was removed; old links redirect on the site.
 
 ## Evidence labels
 
@@ -39,6 +39,7 @@ Card titles and routes come from Mushroom Grow Guide. Each row identifies eviden
 - [After the harvest (added 1 December 2026)](#after-the-harvest-added-1-december-2026)
 - [Reference pages (added 1 December 2026)](#reference-pages-added-1-december-2026)
 - [Learning cards (rebuilt) (added 1 December 2026)](#learning-cards-rebuilt-added-1-december-2026)
+- [The kit start (added 2 December 2026)](#the-kit-start-added-2-december-2026)
 - [Moved and retired entries](#moved-and-retired-entries)
 
 ## Learning cards
@@ -511,6 +512,17 @@ Card titles and routes come from Mushroom Grow Guide. Each row identifies eviden
 | [Does the strain really matter?](../../index.html#learn/cultures) | Guidance | Yes. Strains of the same oyster can differ several-fold in yield. [S70](../source_docs/README.md#s70) · [S92](../source_docs/README.md#s92) |
 | [Why do cultures wear out?](../../index.html#learn/cultures) | Guidance | Every transfer adds age, and some lines lose vigor after many of them. [PMC11766388](../source_docs/README.md) · [S09](../source_docs/README.md#s09) · [S10](../source_docs/README.md#s10) · [S98](../source_docs/README.md#s98) |
 | [What is a passage number?](../../index.html#learn/cultures) | Guidance | A count of transfers from the original culture, starting with the syringe at P0. [S81](../source_docs/README.md#s81) |
+
+## The kit start (added 2 December 2026)
+
+The route now starts from a ready-to-fruit kit: fruit it, clone a young mushroom onto agar, and bank the clone. The syringe step stays as the fallback, so its entry above is still current.
+
+| Guide entry | Assessment | Evidence and study to look for |
+| --- | --- | --- |
+| [Fruit the kit](../../index.html#plan/kit) | Guidance | The kit’s booklet: soak, mist twice a day, pins in about a week, harvest at 1–2 inch caps. The effects of light, air and temperature match the oyster literature. Limits: Kit timings vary with the room. Buyers report some kits arriving dry or already pinning inside the bag. [S65](../source_docs/README.md#s65) · [S68](../source_docs/README.md#s68) · [S96](../source_docs/README.md#s96) |
+| [Clone day](../../index.html#plan/clone) | Guidance | Cloning a fresh fruit body onto agar is a standard way to start or restart a culture, and it keeps the strain of the mushroom it came from. Plating before copying is standard in North Spore’s lab guide. Limits: A kit clone carries the kit’s unknown passage history, and the strain is unnamed, so your vault is the only copy you will have. [S24](../source_docs/README.md#s24) |
+| [Lion’s mane, the second culture](../../index.html#plan/lion) | Guidance | Field & Forest fruits lion’s mane from sterilized, supplemented blocks and lists its fruiting range; cloning a fresh fruit body restarts a strain. Limits: Lion’s mane on plain pellets in a bucket is untested. |
+| [How do I clone a mushroom from a kit?](../../index.html#learn/cultures) | Guidance | Tear a young, firm mushroom open in the still-air box and put small pieces of its inside on agar. [S24](../source_docs/README.md#s24) |
 
 ## Moved and retired entries
 

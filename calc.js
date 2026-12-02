@@ -72,11 +72,12 @@ export function runSheet(plan = {}, today, backupAt = '') {
 export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !row.done).slice(0, count);
 
 // Where the grower is on the route: the five-step strip on the home page.
-export const stages = [['order', 'Order'], ['bench', 'Bench'], ['bank', 'Bank'], ['grain', 'Grain'], ['bucket', 'Bucket']];
+export const stages = [['kit', 'Kit'], ['bench', 'Bench'], ['clone', 'Clone'], ['bank', 'Bank'], ['grain', 'Grain'], ['bucket', 'Bucket']];
 export function currentStage(plan = {}) {
   const done = plan.done ?? {};
-  if (!plan.arrival) return 'order';
-  if (!done.syringe) return 'bench';
+  if (!plan.arrival) return 'kit';
+  if (!done.controls) return 'bench';
+  if (!done.clone) return 'clone';
   if (!done.bank) return 'bank';
   if (!done.pack1) return 'grain';
   return 'bucket';

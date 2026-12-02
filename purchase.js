@@ -12,9 +12,10 @@ const normalize = text => text.toLowerCase().replace(/[’']/g, '');
 // id → { tier: 'now' | 'later', qty } for every catalog item on the route.
 const route = new Map(orderRows(['now', 'later']).filter(row => row.item).map(row => [row.id, row]));
 const routeNow = [...route.values()].filter(row => row.tier === 'now');
-// What the list shows before any filter: the route's items and the second culture.
+// What the list shows before any filter: the route's items, the two kits the cultures come from,
+// and the two syringes that are the fallbacks if a clone fails.
 const second = R.second.catalogId;
-const defaultView = new Set([...route.keys(), second]);
+const defaultView = new Set([...route.keys(), R.parent.kitId, R.second.kitId, R.strain.catalogId, second]);
 const advice = { optional: ['fit-ok', 'Optional'], skip: ['fit-skip', 'Skip for now'] };
 
 // What one more bucket costs after the first: a grain bag and one bucket's worth of pellets.
@@ -27,7 +28,10 @@ function label(id) {
   const onRoute = route.get(id);
   if (onRoute?.tier === 'now') return `<span class="fit fit-best">On your route</span><span class="purchase-why">${onRoute.qty > 1 ? `The plan uses ${onRoute.qty}.` : 'In the first order.'}</span>`;
   if (onRoute) return '<span class="fit fit-ok">On your route, later</span><span class="purchase-why">Only if you pour your own plates.</span>';
-  if (id === second) return `<span class="fit fit-best">Your second culture</span><span class="purchase-why">A separate order from the first. <a href="#purchase/cultures">Why this seller</a></span>`;
+  if (id === R.parent.kitId) return `<span class="fit fit-best">Bought</span><span class="purchase-why">Your ${R.parent.name.toLowerCase()} kit: fruit it, then clone it. <a href="#plan/clone">Clone day</a></span>`;
+  if (id === R.second.kitId) return `<span class="fit fit-best">Your second culture</span><span class="purchase-why">Wait for a sale, fruit it, then clone it. <a href="#plan/lion">Lion’s mane in the plan</a></span>`;
+  if (id === R.strain.catalogId) return `<span class="fit fit-ok">Fallback</span><span class="purchase-why">A named oyster strain you can buy again if the clone line fails. <a href="#plan/syringe">Starting from a syringe</a></span>`;
+  if (id === second) return `<span class="fit fit-ok">Fallback</span><span class="purchase-why">A syringe of the same species if a clone fails. <a href="#purchase/cultures">Why this seller</a></span>`;
   const [kind, why] = purchaseAdvice[id] ?? ['optional', ''];
   return `<span class="fit ${advice[kind][0]}">${advice[kind][1]}</span><span class="purchase-why">${escape(why)}</span>`;
 }
@@ -85,18 +89,20 @@ function sellerRow(seller, index) {
 
 function culturesSection() {
   const blue = catalog.get(R.strain.catalogId), lion = catalog.get(second), grain = catalog.get('sterile-grain');
+  const kit = catalog.get(R.parent.kitId), lionKit = catalog.get(R.second.kitId), bags = catalog.get('masters-mix');
   const parent = sellerById.get('north-spore'), lionSeller = sellerById.get('myco-labs');
   const checked = cultureSellers.map(seller => seller.checked).sort().at(-1);
   return `<section class="panel" id="purchase-cultures">
-      <h2>Where to buy the two cultures</h2>
-      <p>${R.strain.name} from ${escape(blue[4])}, and ${R.second.name.toLowerCase()} from ${escape(lion[4])}. ${cultureSellers.length} sellers carry both as syringes. They are ranked here for a culture you mean to bank and keep for years, where a strain name and time to check the culture matter more than a few dollars.</p>
+      <h2>Where the two cultures come from</h2>
+      <p>Both start from kits: your ${R.parent.name.toLowerCase()} kit, already bought, and a ${R.second.name.toLowerCase()} kit once one goes on sale. Each is fruited, then a young mushroom is cloned onto agar. The syringes below are the fallback if a clone fails, or if you want a strain you can buy again by name. ${cultureSellers.length} sellers carry both, ranked for a culture you mean to bank and keep for years, where a strain name and time to check the culture matter more than a few dollars.</p>
       <div class="tier-picks">
-        <p><strong>Blue oyster: ${escape(blue[4])}, ${money(blue[3])}</strong>Already in your first order. ‘${R.strain.short}’ is the strain the plan’s numbers come from, you can buy it again by name if the vault ever fails, and ${escape(blue[4])} replaces a bad culture within ${parent.guarantee[0]}, long enough to read your syringe-day plates.</p>
-        <p><strong>${R.second.name}: ${escape(lion[4])}, ${money(lion[3])}</strong>In stock and cheap to ship (${money(lionSeller.shipCents)} for two syringes), and liquid cultures were advertised as buy 2, get 1 free. The isolate has no strain name and the guarantee lasts ${lionSeller.guarantee[0]} from delivery, so put a drop on a plate the day it arrives.</p>
-        <p><strong>What lion’s mane adds</strong>Its own sterile grain bag (${money(grain[3])}), filled from the syringe like the blue’s, and room in the fridge vault. Field & Forest suggests 5–10% spawn for sterilized substrate and 20% for substrate that isn’t sterilized; a farm trial got about 271 g a bag, first flush only, on plain oak pellets. A drilled bucket is untested. ${link('ffLionGrain')} · ${link('pelletTrial')}</p>
+        <p><strong>Your two kits</strong>The ${escape(kit[1])}, ${money(kit[3])} from ${escape(kit[4])}, bought ${longDate(R.parent.bought)}; and a ${escape(lionKit[1].toLowerCase())}, ${money(lionKit[3])} listed at ${escape(lionKit[4])}, to buy on sale. <a href="#plan/kit">Fruit the kit</a> · <a href="#plan/lion">Lion’s mane in the plan</a></p>
+        <p><strong>Oyster fallback: ${escape(blue[4])}, ${money(blue[3])}</strong>‘${R.strain.short}’ is a named blue oyster you can buy again if the clone line ever fails, and ${escape(blue[4])} replaces a bad culture within ${parent.guarantee[0]}, long enough to read the first plates.</p>
+        <p><strong>${R.second.name} fallback: ${escape(lion[4])}, ${money(lion[3])}</strong>In stock and cheap to ship (${money(lionSeller.shipCents)} for two syringes), and liquid cultures were advertised as buy 2, get 1 free. The isolate has no strain name and the guarantee lasts ${lionSeller.guarantee[0]} from delivery, so put a drop on a plate the day it arrives.</p>
+        <p><strong>What lion’s mane adds</strong>Its own sterile grain bag (${money(grain[3])}), filled from its own Jar B like the oyster’s, sterile supplemented bags to fruit from (${money(bags[3])} each), and room in the fridge vault. Field & Forest suggests 5–10% spawn for sterilized substrate and 20% for substrate that isn’t sterilized; a farm trial got about 271 g a bag, first flush only, on plain oak pellets. A drilled bucket is untested. ${link('ffLionGrain')} · ${link('pelletTrial')}</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Culture sellers ranked">
-        <table class="oyster-table oyster-table-wide stack-table chooser-table"><caption>Blue oyster and lion’s mane syringes, ranked for this plan</caption>
+        <table class="oyster-table oyster-table-wide stack-table chooser-table"><caption>Blue oyster and lion’s mane syringes, the fallbacks, ranked for this plan</caption>
           <thead><tr><th scope="col">Seller</th><th scope="col">Blue oyster</th><th scope="col">Lion’s mane</th><th scope="col">Both, delivered</th><th scope="col">If one arrives bad</th><th scope="col">Verdict</th></tr></thead>
           <tbody>${cultureSellers.map(sellerRow).join('')}</tbody>
         </table>
@@ -113,7 +119,7 @@ export function purchasePage(quantities) {
   return `
     <section class="panel purchase-guide" id="purchase-route">
       <h2>Your route’s first order</h2>
-      <p>Everything for the still-air box, the vault, the broth jars and the first bucket of ${R.strain.name}.</p>
+      <p>Everything for the still-air box, the vault, the broth jars and the first bucket of ${R.parent.name.toLowerCase()}.</p>
       <dl class="metrics purchase-sums">
         <div><dt>First order</dt><dd>${money(now.cents)}</dd><dd class="purchase-sum-note">${now.count} products, before shipping and tax</dd></div>
         <div><dt>Later, only if you pour your own plates</dt><dd>${money(later.cents)}</dd><dd class="purchase-sum-note">${later.count} products</dd></div>
