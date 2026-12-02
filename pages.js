@@ -100,7 +100,7 @@ export function renderPage(route, state) {
     case 'setup': return setupPage(state);
     case 'grow-methods': return growMethodsPage();
     case 'starter-lab': return starterLabPage();
-    case 'culture-bank': return cultureBankPage();
+    case 'culture-bank': return cultureBankPage(state);
     case 'mushroom-tiers': return mushroomTierPage();
     case 'after-harvest': return afterHarvestPage();
     case 'learn': return learnPage(state);

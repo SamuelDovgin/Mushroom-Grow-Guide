@@ -3,6 +3,7 @@ import { initialState, saveState, localDate, submitJournal, displayDate } from '
 import { refreshTool } from './tools.js';
 import { filterMushroomTiers } from './mushroom-tiers.js';
 import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded } from './purchase.js';
+import { sortRankList, showPath } from './storage-paths.js';
 import { refreshBankPlan, submitBank, bankAction, bankTracker } from './bank-log.js';
 import { initLifeChart } from './culture-bank.js';
 import { addItems } from './cart.js';
@@ -230,6 +231,18 @@ view.addEventListener('change', event => {
   }
   if (dataset.trialResult) { applyTrialAction(state, { result: [dataset.trialResult, event.target.value] }); persist(); return; }
   if ('backupLoad' in dataset) return loadBackup(event.target);
+  if ('storeStart' in dataset) {
+    state.storeStart = event.target.value;
+    persist();
+    showPath(view, state.storeStart);
+    return;
+  }
+  if ('storeSort' in dataset) {
+    state.storeSort = event.target.value;
+    persist();
+    sortRankList(view, state.storeSort);
+    return;
+  }
   if ('listVariant' in dataset) {
     state.listVariant = event.target.value;
     persist();

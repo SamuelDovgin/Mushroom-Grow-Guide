@@ -2,12 +2,13 @@ import { escape } from './journal.js';
 import { sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
 import { methods, roles, labels, agarCallout } from './culture-methods.js';
 import { R, schedule } from './route.js';
+import { storagePathsSection } from './storage-paths.js';
 
 // How a culture bank works, and every storage method growers use. The bank steps themselves
 // live in the plan (#plan/bank, #plan/restart, #plan/year); the log lives in #bank-log.
 
 const sections = [
-  ['system', 'How a bank works'], ['methods', 'Storage methods'], ['route', 'On your route'],
+  ['start', 'Start from what you have'], ['system', 'How a bank works'], ['methods', 'Storage methods'], ['route', 'On your route'],
   ['labels', 'Labels and records'], ['problems', 'When something fails']
 ];
 
@@ -112,7 +113,7 @@ const rebanks = Math.floor((years - 0.01) / R.bank.renewYears);
 const lastJarA = firstJarA + 2 * rebanks;
 const proveWeeks = (schedule.find(task => task.id === 'prove')?.days ?? 14) / 7;
 
-export function cultureBankPage() {
+export function cultureBankPage(state = {}) {
   return `<section class="panel guide-intro bank-intro">
     <h2>One purchase, many years of grows</h2>
     <p>A culture bank is the same idea labs use to keep a production strain stable: make a batch of identical, sealed copies right after you get the culture, then start every <strong>working</strong> culture from one of those copies instead of from the last working culture. On this site the sealed copies are <strong>the vault</strong>. Your grain and buckets always sit a few transfers from the original, however many years you keep going.</p>
@@ -122,7 +123,12 @@ export function cultureBankPage() {
   </section>
   ${docLayout(toc('culture-bank', 'Culture bank sections', sections), `
   <section class="lab-section">
-    ${sectionHeading('bank-system', '01 / THE SYSTEM', 'How a culture bank works', 'Two tiers: a vault you rarely touch and working cultures you use up. Production never feeds back into the vault.')}
+    ${sectionHeading('bank-start', '01 / START FROM WHAT YOU HAVE', 'From your starting point to a vault', 'Pick what you are starting with. The diagram shows each step to long-term storage and what the technique is called.')}
+    ${storagePathsSection(state)}
+  </section>
+
+  <section class="lab-section">
+    ${sectionHeading('bank-system', '02 / THE SYSTEM', 'How a culture bank works', 'Two tiers: a vault you rarely touch and working cultures you use up. Production never feeds back into the vault.')}
     <ol class="bank-tiers" aria-label="Passages from the kit to fruiting bucket">
       <li><span class="gen">P0</span><strong>The kit’s mushroom</strong><p>Cloned once, on clone day: pieces of its inside onto plates.</p></li>
       <li><span class="gen">P1–P2</span><strong>Clone and clean-up plates</strong><p>Move the cleanest growing edge to a fresh plate.</p></li>
@@ -133,7 +139,7 @@ export function cultureBankPage() {
     </ol>
     <div class="compare-pair">
       <div><h3>Liquid-to-liquid chain</h3><span class="big">P${restarts * years}</span><p>${restarts} new jars a year for ${years} years, each started from the jar before it. Every transfer adds age and carries forward any hidden contaminant.</p></div>
-      <div class="good"><h3>Culture bank</h3><span class="big">P${firstJarA}–P${lastJarA}</span><p>${restarts} restarts a year for ${years} years, each Jar A from a sealed vault vial: P${firstJarA} until the year-${R.bank.renewYears} re-bank adds two transfers, P${lastJarA} after it. Every working jar between re-banks sits the same distance from the syringe.</p></div>
+      <div class="good"><h3>Culture bank</h3><span class="big">P${firstJarA}–P${lastJarA}</span><p>${restarts} restarts a year for ${years} years, each Jar A from a sealed vault vial: P${firstJarA} until the year-${R.bank.renewYears} re-bank adds two transfers, P${lastJarA} after it. Every working jar between re-banks sits the same distance from the mushroom you cloned.</p></div>
     </div>
     <p class="help compare-note">Why it matters: oyster subcultured from passage 1 to 15 showed rising DNA damage and falling yields, paddy straw mushroom stopped fruiting after a few generations of repeated subculturing, and a subcultured enoki line grew as fast as its parent on plates but fruited poorly. That last one is why the plan judges a culture by its harvest, not its plate.</p>
     <div class="rule-321" aria-label="The 3-2-1 backup rule for cultures">
@@ -146,14 +152,14 @@ export function cultureBankPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('bank-methods', '02 / STORAGE METHODS', 'Every way growers keep a culture', 'Compared by how long each lasts, what it needs and the job it does best. Open any method for the home procedure.')}
+    ${sectionHeading('bank-methods', '03 / STORAGE METHODS', 'Every way growers keep a culture', 'Compared by how long each lasts, what it needs and the job it does best. Open any method for the home procedure.')}
     ${lifeChart()}
     ${comparisonTable()}
     <div class="method-grid">${methods.map(methodCard).join('')}</div>
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('bank-route', '03 / ON YOUR ROUTE', 'How the plan uses the bank', 'The steps live in the plan, on one clock with everything else. Here is the short version, and where each part is.')}
+    ${sectionHeading('bank-route', '04 / ON YOUR ROUTE', 'How the plan uses the bank', 'The steps live in the plan, on one clock with everything else. Here is the short version, and where each part is.')}
     <ol class="route-links">
       <li><a href="#plan/bank"><strong>Build it once</strong><span>Clone day, a clean-up plate, then ${R.bank.vials} vault vials and ${R.bank.slants} backup slants cut in one session, proved about ${proveWeeks} weeks later.</span></a></li>
       <li><a href="#plan/restart"><strong>Restart from it</strong><span>Every ${R.working.jarAMonths} months, one vault vial goes onto a plate and the plate starts a new Jar A. Jar B comes from Jar A every ${R.working.jarBMonths} months.</span></a></li>
@@ -164,12 +170,12 @@ export function cultureBankPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('bank-labels', '04 / RECORDS', 'Labels that still make sense in five years', 'Every container gets a code you can trace back to the mushroom you cloned.')}
+    ${sectionHeading('bank-labels', '05 / RECORDS', 'Labels that still make sense in five years', 'Every container gets a code you can trace back to the mushroom you cloned.')}
     ${labels()}
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('bank-problems', '05 / TROUBLESHOOTING', 'When something fails', 'Most failures cost one container. Losing the strain takes several failures at once.')}
+    ${sectionHeading('bank-problems', '06 / TROUBLESHOOTING', 'When something fails', 'Most failures cost one container. Losing the strain takes several failures at once.')}
     <ul class="bank-fails">
       <li><strong>A cloudy vial, or a film or specks in it.</strong> Bin it closed. The other vials are separate containers and stay usable.</li>
       <li><strong>A plug that has not grown in ${R.bank.reviveWeeks} weeks.</strong> Try a second plug, then a second vial, then a backup slant.</li>

@@ -105,3 +105,26 @@ test('shopping list versions: every item is priced, and the make-it-yourself one
   const owned = variantRows(diy, withDefaults()).flatMap(([, , rows]) => rows).filter(row => row.owned).map(row => row.name);
   for (const name of ['6-quart Instant Pot Pro', 'A pillowcase']) assert.ok(owned.includes(name), `${name} starts as owned`);
 });
+
+test('storage paths: every start reaches the vault, and each ranking puts a sensible method first', async () => {
+  const { starts, criteria, storagePathsSection } = await import('../storage-paths.js');
+  const { icons } = await import('../plan-art.js');
+  const { methods } = await import('../culture-methods.js');
+  assert.ok(starts.length >= 5);
+  for (const [id, , , ease, , [hold], steps] of starts) {
+    assert.ok(ease >= 1 && ease <= 5, `${id} ease`);
+    assert.ok(hold.length > 20, `${id} hold tip`);
+    for (const [icon] of steps) assert.ok(icons[icon], `${id}: icon ${icon}`);
+    assert.equal(steps.at(-1)[1], 'Castellani water storage', `${id} ends at the vault`);
+  }
+  const html = storagePathsSection({});
+  const order = sort => [...storagePathsSection({ storeSort: sort }).matchAll(/href="#culture-bank\/method-([a-z]+)"/g)].map(m => m[1]);
+  for (const id of order('best')) assert.ok(methods.some(method => method.id === id), id);
+  assert.equal(order('best')[0], 'water', 'water vials rank first overall');
+  assert.equal(order('evidence')[0], 'water', 'water vials have the strongest evidence a home grower can use');
+  assert.equal(order('lasts')[0], 'water');
+  assert.ok(['grain', 'spores'].includes(order('easy')[0]), 'the easiest is a fridge or a print');
+  assert.equal(new Set(order('best')).size, order('best').length, 'each method appears once');
+  assert.equal(criteria.length, 5);
+  assert.match(html, /data-path="kit"(?![^>]*hidden)/, 'the kit path shows by default');
+});
