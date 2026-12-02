@@ -25,6 +25,7 @@ export const routeData = {
   learn: ['Learning cards', 'Short answers to the questions behind the plan, from how mushrooms grow to why a plate shows contamination broth hides.', 'Learning cards', '2026-12-02'],
   kits: ['Ready-to-fruit kits', 'Your route starts with a kit: fruit it, then clone a young mushroom from it. Here is what to expect from one, and where to buy the next.', 'Kits', '2026-12-02'],
   resources: ['Sources and evidence', 'Every source the guide cites, grouped by the step it supports and labeled by kind, with links into the research archive.', 'Sources', '2026-12-01'],
+  'paper-archive': ['Paper Archive', 'Search cultivation papers, read study findings and limitations, and open the original sources.', 'Paper Archive'],
   'decision-log': ['Decision log', 'Each choice behind the plan, when it was made, why, and which pages it touched.', 'Decision log', '2026-12-02']
 };
 
@@ -34,7 +35,7 @@ export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] 
 // two taps from home, and the first page in each group is that group's landing page.
 export const siteMap = [
   ['Start', ['start', 'plan', 'kits', 'finder', 'purchase']],
-  ['Learn', ['learn', 'mushroom-tiers', 'grow-methods', 'after-harvest', 'reference', 'resources']],
+  ['Learn', ['learn', 'mushroom-tiers', 'grow-methods', 'after-harvest', 'reference', 'resources', 'paper-archive']],
   ['Lab', ['lab', 'starter-lab', 'culture-bank', 'cards', 'recipes']],
   ['Grow', ['today', 'fix', 'setup', 'calculators', 'trials']],
   ['Records', ['records', 'grows', 'bank-log', 'decision-log']]
@@ -73,13 +74,13 @@ export const anchorPrefix = {
   plan: 'plan-', cards: 'card-', fix: 'fix-', today: 'today-', records: 'records-', grows: 'batch-', 'bank-log': 'banklog-',
   purchase: 'purchase-', trials: 'trial-', calculators: 'calc-', reference: 'ref-', learn: 'module-', 'grow-methods': 'grow-',
   'starter-lab': 'starter-', 'culture-bank': 'bank-', 'mushroom-tiers': 'mushroom-tiers/', 'after-harvest': 'harvest-',
-  kits: 'kits-', resources: 'src-', 'decision-log': 'decision-', start: 'start-', finder: 'finder-', lab: 'lab-',
+  kits: 'kits-', resources: 'src-', 'paper-archive': 'paper-', 'decision-log': 'decision-', start: 'start-', finder: 'finder-', lab: 'lab-',
   recipes: 'recipes-', setup: 'setup-'
 };
 
 // Pages where an in-page link scrolls instead of re-rendering.
 export const documentRoutes = new Set(['plan', 'cards', 'fix', 'today', 'records', 'trials', 'calculators', 'reference', 'learn', 'grow-methods',
-  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup']);
+  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'paper-archive', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup']);
 
 export function resolveHash(hash) {
   const full = legacy[hash];

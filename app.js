@@ -1,6 +1,7 @@
 // Puts pages on screen and wires their events. Page HTML comes from pages.js; routes from site.js.
 import { initialState, saveState, localDate, submitJournal, displayDate } from './journal.js';
 import { refreshTool } from './tools.js';
+import { filterPapers } from './paper-archive.js';
 import { filterMushroomTiers } from './mushroom-tiers.js';
 import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded } from './purchase.js';
 import { sortRankList, showPath } from './storage-paths.js';
@@ -218,6 +219,7 @@ function printCard(id) {
 view.addEventListener('input', event => {
   if (event.target.form?.dataset.tool) refreshAnyTool(event.target.form);
   if (event.target.form?.hasAttribute('data-tier-filters')) filterMushroomTiers(event.target.form);
+  if (event.target.form?.hasAttribute('data-paper-filters')) filterPapers(event.target.form);
   if (event.target.form?.hasAttribute('data-purchase-filters') || event.target.hasAttribute('data-purchase-only')) {
     refreshPurchasePage(view, state.purchaseQuantities);
   }
@@ -521,6 +523,11 @@ window.addEventListener('hashchange', event => {
   showReturn();
   if (documentRoutes.has(route) && route === previousRoute) {
     const target = anchorTarget(route, anchor);
+    if (route === 'paper-archive' && target?.hidden) {
+      const filters = view.querySelector('[data-paper-filters]');
+      filters.reset();
+      filterPapers(filters);
+    }
     if (target && !target.hidden) {
       if (target.matches('details')) target.open = true;
       focusTarget(target);

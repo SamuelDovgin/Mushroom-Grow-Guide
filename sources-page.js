@@ -106,6 +106,7 @@ export function sourcesPage() {
   const linked = keys.filter(key => archive[key]).length;
   const used = new Set(keys.map(key => kindOf(sources[key][1])[0]));
   return `<section class="panel src-intro">
+    <p><a class="chip" href="#paper-archive">Browse the Paper Archive</a></p>
     <p><strong>${keys.length} sources</strong>, grouped by the step of the route they support. <strong>${linked}</strong> link to a record in the <a href="${ARCHIVE_HOME}">research archive</a>, where appraised records give the finding and its limits and the rest wait in the reading queue.</p>
     <dl class="src-legend">${kinds.filter(([kind]) => used.has(kind)).map(([kind, label, text]) => `<div><dt><span class="src-kind" data-kind="${kind}">${label}</span></dt><dd>${text}</dd></div>`).join('')}</dl>
   </section>

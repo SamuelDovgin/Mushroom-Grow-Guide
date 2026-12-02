@@ -19,6 +19,7 @@ import { fixPage } from './fix.js';
 import { cardsPage } from './session-cards.js';
 import { kitsPage } from './kits.js';
 import { afterHarvestPage } from './after-harvest.js';
+import { paperArchivePage } from './paper-archive.js';
 import { sourcesPage } from './sources-page.js';
 import { startPage } from './start.js';
 import { labPage } from './lab.js';
@@ -69,7 +70,7 @@ function hubPage(routes, intro = '') {
   return `${intro}<ul class="hub-grid">${routes.map(route => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${routeData[route][1]}</span></a></li>`).join('')}</ul>`;
 }
 // The deeper pages behind the plan, from every menu group.
-const referenceRoutes = ['grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'decision-log'];
+const referenceRoutes = ['grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'paper-archive', 'decision-log'];
 
 function decisionLogPage() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Decision log">
@@ -106,6 +107,7 @@ export function renderPage(route, state) {
     case 'learn': return learnPage(state);
     case 'kits': return kitsPage();
     case 'resources': return sourcesPage();
+    case 'paper-archive': return paperArchivePage();
     case 'decision-log': return decisionLogPage();
     default: return '';
   }

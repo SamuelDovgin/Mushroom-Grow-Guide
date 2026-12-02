@@ -1,0 +1,14 @@
+---
+name: mycology-paper-summary
+description: Find and screen edible-mushroom cultivation papers for Mushroom Grow Guide, read authorized local or open-access sources, and write evidence summaries for the Paper Archive. Use for research discovery, study appraisal, or adding a paper to the guide's archive.
+---
+
+# Mycology paper summaries
+
+Work from the Mushroom Grow Guide checkout. Use [the paper library workflow](../../../research/paper-archive/README.md) for commands and the summary record format.
+
+1. Frame the grow question by species or strain, stage, treatment, comparator and outcome. Search the existing catalog and the local queue first. Run relevant discovery lanes or targeted literature searches when coverage is thin. Look for primary studies that measure the grow outcome directly. Keep indexing rank, relevance and evidence quality separate. Check DOI, PMID and PMCID for duplicates, and check the publisher record for corrections, retractions or a published version of a preprint.
+2. Read the methods, results and relevant tables or figures of the best matches. Use the saved JATS or PDF where available, or retrieve through an authorized source. Mark abstract access as `abstract`. An abstract-only number can be cited to the abstract when the comparator, denominator and unit are stated there. Put inaccessible studies in the private queue for later review.
+3. Record the study design and experimental unit, species or strain, comparator and sample size when available. For cultivation trials, capture material composition and mass basis, stage, equipment or setting, and endpoint window when they matter to interpretation. Record the outcome with units, denominators, uncertainty and effect size where available. Give each reported result a section, table, figure, page or abstract locator. Flag inconsistent values, missing failure counts, weak controls and results that may depend on strain or scale. For biological efficiency, specify fresh yield over dry substrate mass and the harvest window if known.
+4. Write an original finding, limitations and a home-growing implication. Use measured outcomes to support the finding, and identify ideas that only warrant a small trial. Preserve null and unfavorable comparisons. Use the catalog record ID if the paper is already indexed. Add the summary to `research/paper-archive/summaries.json` only when the user wants it saved to the archive. Follow the guide's existing decision process if the evidence calls for a separate route change.
+5. Keep source files, full-text extracts, raw abstracts, search snapshots and private notes in the local library. Public entries carry bibliographic metadata, original prose, factual measurements and links to the original source. A source license records provenance. Run `npm run check` after editing, and verify that the summary appears under its Paper Archive record. Treat saving locally and publishing to GitHub as separate actions.

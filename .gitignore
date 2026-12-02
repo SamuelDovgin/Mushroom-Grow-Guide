@@ -1,2 +1,6 @@
 __pycache__/
 .DS_Store
+/.paper-library/
+/private-library/
+/research/.paper-library/
+/research/private-library/

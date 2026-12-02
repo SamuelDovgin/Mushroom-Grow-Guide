@@ -29,6 +29,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Fix page and bench cards | `fix.js`, `session-cards.js` |
 | Prices and the first order | `purchase-catalog.js` (each price carries its checked date), `cart.js` |
 | Sources | `content.js` (`baseSources`), `sources-extra.js`, `sources-fix.js`; index in `sources-page.js` |
+| Paper Archive and local literature workflow | [Paper archive guide](research/paper-archive/README.md) and `$mycology-paper-summary` |
 | Research archive | `research/` — additive only; see `research/README.md` and `research/10_frontier_and_upkeep/README.md` |
 
 Records (journal, bank log, run sheet, trials) are saved in the browser. The Records page saves and restores a backup file.
