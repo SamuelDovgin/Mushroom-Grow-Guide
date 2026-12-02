@@ -40,7 +40,13 @@ export const siteMap = [
   ['Records', ['records', 'grows', 'bank-log', 'decision-log']]
 ];
 export const groupHome = Object.fromEntries(siteMap.map(([group, routes]) => [group, routes[0]]));
-export const primaryNav = siteMap.map(([group, [landing]]) => [landing, landing === 'today' ? navLabel(landing) : group]);
+export const primaryNav = [
+  ['start', 'Start here'],
+  ['learn', 'Learn'],
+  ['lab', 'Cultivation Lab'],
+  ['culture-bank', 'Culture bank'],
+  ['calculators', 'Tools']
+];
 export const groupOf = route => siteMap.find(([, routes]) => routes.includes(route))?.[0] ?? '';
 
 // Old links keep working. A full "route/anchor" match wins; otherwise the route alone is mapped
