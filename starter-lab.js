@@ -300,6 +300,7 @@ export function starterLabPage() {
 
   <section class="lab-section">
     ${sectionHeading('starter-pot', '05 / STERILIZING', 'Sterilize broth, vials, agar and tools in the Instant Pot Pro', `One ${R.pot.minutes}-minute cycle on High handles the broth jars, the vault vials, agar and foil-wrapped tools, with a control in every run.`)}
+    <p>For hydrated grain jars, see the <a href="#calculators/grain-pressure">grain spawn guide for the Instant Pot Pro</a>.</p>
     ${potTable()}
     <ol class="steps">
       <li><span class="when">Before you start</span><h3>Rack in, ${R.pot.waterMl} mL of water</h3><p>The 2025 Instant Pot study ran with 500 mL of water, and the route matches it. That is more than the Pro’s ${R.pot.minWaterMl} mL minimum, a sensible margin for a long cycle.</p></li>

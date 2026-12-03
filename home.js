@@ -16,6 +16,7 @@ const shortcuts = [
   ['box', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
+  ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar.', '#calculators/grain'],
   ['bucket', 'Grow oyster buckets', 'Pasteurize substrate, pack buckets, and fruit.', '#plan/food'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];

@@ -25,6 +25,7 @@ const methods = [
   ['culture-bank', 'How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years.'],
   ['bank-log', 'Bank log', 'The vault you made, what is left, and when each check or re-bank is due.'],
   ['recipes', 'Recipes', 'The route’s own recipes in one place, and the published ones it draws on.'],
+  ['calculators/grain', 'Grain spawn hydration', 'Plan jar portions, weigh drained grain, and record your own soak curve.'],
   ['fix/plate', 'Plate problems', 'Mold, wet spots, no growth, and what to do about each.']
 ];
 

@@ -3,9 +3,43 @@ import assert from 'node:assert/strict';
 import {
   addDays, addMonths, daysBetween, planDates, loopDates, runSheet, nextTasks, currentStage,
   bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, passageSeries, bankStatus,
-  substrateMix, spawnExpansion, scaleRecipe
+  substrateMix, spawnExpansion, scaleRecipe, grainHydration, grainWeightGain
 } from '../calc.js';
 import { R, schedule, loops } from '../route.js';
+
+test('grain hydration reproduces the weighed rye reference and accounts for starting moisture', () => {
+  const gain = grainWeightGain(2100, 3631);
+  const reference = grainHydration({ start: 2100, gain, moisture: 12, jars: 1 });
+  assert.equal(gain.toFixed(4), '72.9048');
+  assert.equal(reference.added.toFixed(1), '1531.0');
+  assert.equal(reference.target.toFixed(1), '3631.0');
+  assert.equal(reference.moisture.toFixed(1), '49.1');
+  assert.equal(reference.measured, null);
+
+  const sample = grainHydration({ start: 250, gain, moisture: 12, jars: 2, drained: 410, gypsum: true });
+  assert.equal(sample.target.toFixed(1), '432.3');
+  assert.equal(sample.dryPerJar, 125);
+  assert.equal(sample.targetPerJar * 2, sample.target);
+  assert.equal(sample.gypsum, 2.5);
+  assert.equal(sample.measured.gain, 64);
+  assert.equal(sample.measured.balance.toFixed(1), '22.3');
+  assert.equal(sample.measured.topUpPerJar.toFixed(1), '11.1');
+  assert.equal(sample.measured.drainedPerJar, 205);
+  assert.equal(sample.measured.moisture.toFixed(1), '46.3');
+});
+
+test('grain hydration never suggests a negative top-up or treats lost mass as hydration', () => {
+  const inputs = { start: 100, gain: 60, moisture: 12, jars: 2 };
+  const excess = grainHydration({ ...inputs, drained: 170 });
+  assert.equal(excess.measured.balance, -10);
+  assert.equal(excess.measured.topUpPerJar, 0);
+  assert.equal(grainHydration({ ...inputs, drained: 160 }).measured.balance, 0);
+  assert.equal(grainHydration({ ...inputs, drained: 159.99 }).measured.balance, 0);
+  assert.equal(grainHydration({ ...inputs, drained: 99 }).measured, null);
+  assert.equal(grainHydration({ ...inputs, gain: 0 }).moisture, 12);
+  assert.equal(grainWeightGain(100, 100), 0);
+  assert.equal(grainWeightGain(500, 755.5), 51.1);
+});
 
 test('date helpers', () => {
   assert.equal(addDays('2026-12-30', 3), '2027-01-02');

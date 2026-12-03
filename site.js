@@ -15,7 +15,7 @@ export const routeData = {
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
   purchase: ['Shopping list', 'Four versions of your list, from making nearly everything yourself to buying the hard parts. Tick what you have, and the total is what’s left to buy.', 'Shopping list', '2026-12-02'],
   trials: ['Trials', 'Small side-by-side tests that turn your buckets into evidence. Change one thing, keep the rest equal, weigh every flush.', 'Trials', '2026-12-01'],
-  calculators: ['Calculators', 'Size a bucket, space out the next ones, and see what your harvests cost per pound.', 'Calculators', '2026-12-02'],
+  calculators: ['Calculators', 'Size a bucket, plan grain hydration, space out the next grows, and see what your harvests cost per pound.', 'Calculators', '2026-12-02'],
   reference: ['Reference', 'The deeper pages behind the plan: the reasoning, the methods and the background, for when you want to know why.', 'Reference', '2026-12-02'],
   'grow-methods': ['Why this route', 'Kits, buckets, bags, tubs and beds compared with the research, and why the plan clones a kit, banks it and fruits it in a drilled bucket.', 'Why this route', '2026-12-02'],
   'starter-lab': ['Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth, jar lids and water vials in detail, with the evidence for each.', 'Bench and methods', '2026-12-02'],

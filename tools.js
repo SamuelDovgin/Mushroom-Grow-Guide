@@ -2,6 +2,7 @@ import { escape, grams, gramsPerPound, usd, localDate, displayDate } from './jou
 import { sources } from './content.js';
 import { R } from './route.js';
 import { bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, substrateMix, spawnExpansion, scaleRecipe } from './calc.js';
+import { grainTools, refreshGrainTool } from './grain-hydration.js';
 
 export const link = key => `<a href="${sources[key][1]}">${sources[key][0]}</a>`;
 
@@ -104,6 +105,7 @@ export const spawnCalculator = () => `<section class="panel grow-calculator">
 </section>`;
 
 export const calculatorsPage = state => `${bucketCalculator()}${staggerCalculator(state)}${costCalculator(state)}
+  ${grainTools()}
   <details class="panel calc-more" id="calc-other"><summary><strong>Other calculators, not on the route</strong> <span>Blends with coir or soy hulls, and grain-to-grain expansion</span></summary>
     <div class="two">${substrateCalculator()}${spawnCalculator()}</div></details>`;
 
@@ -137,6 +139,7 @@ function finderAnswer(values) {
 }
 
 export function refreshTool(form) {
+  if (['grain-hydration', 'grain-curve'].includes(form.dataset.tool)) return refreshGrainTool(form);
   const output = form.querySelector('[data-output]');
   if (!form.checkValidity()) {
     output.textContent = 'Enter values within the ranges shown.';

@@ -154,6 +154,27 @@ export function bankStatus(entry, checkMonths, renewMonths, today) {
 }
 
 /* ---------- Reference calculators ---------- */
+// Starting grain is weighed as sold and already contains water. Assume negligible loss of solids.
+export const grainWeightGain = (start, drained) => (drained - start) / start * 100;
+
+export function grainHydration({ start, gain, moisture, jars, drained = null, gypsum = false }) {
+  const added = start * gain / 100;
+  const target = start + added;
+  const estimate = water => 100 * (start * moisture / 100 + water) / (start + water);
+  const plan = {
+    added, target, moisture: estimate(added), dryPerJar: start / jars, targetPerJar: target / jars,
+    gypsum: gypsum ? start * 0.01 : 0, measured: null
+  };
+  if (drained === null || drained < start) return plan;
+
+  const difference = target - drained;
+  const balance = Math.abs(difference) < 0.05 ? 0 : difference;
+  return { ...plan, measured: {
+    gain: grainWeightGain(start, drained), moisture: estimate(drained - start),
+    drainedPerJar: drained / jars, balance, topUpPerJar: Math.max(0, balance) / jars
+  } };
+}
+
 // A substrate blend by dry or hydrated weight. hardwoodFraction is the hardwood share of the dry mix.
 export function substrateMix({ weight, basis = 'dry', moisturePercent = 60, hardwoodFraction = 1, spawnPercent = R.bucket.spawnPercent }) {
   const moisture = moisturePercent / 100;

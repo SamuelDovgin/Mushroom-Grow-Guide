@@ -1,6 +1,7 @@
 // Puts pages on screen and wires their events. Page HTML comes from pages.js; routes from site.js.
 import { initialState, saveState, localDate, submitJournal, displayDate } from './journal.js';
 import { refreshTool } from './tools.js';
+import { copyGrainTool } from './grain-hydration.js';
 import { filterPapers } from './paper-archive.js';
 import { filterMushroomTiers } from './mushroom-tiers.js';
 import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded } from './purchase.js';
@@ -332,6 +333,8 @@ home.addEventListener('click', event => {
 });
 
 view.addEventListener('click', event => {
+  const grainCopy = event.target.closest('[data-grain-copy]');
+  if (grainCopy) return copyGrainTool(grainCopy);
   const itemsButton = event.target.closest('[data-add-items]');
   if (itemsButton) {
     addItemsFrom(itemsButton);
