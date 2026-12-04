@@ -24,6 +24,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Routes, menus, redirects for old links | `site.js` |
 | Page bodies (DOM-free, rendered in Node by the check) | `pages.js` and one module per page |
 | The plan and its illustrations | `plan.js`, `plan-art.js` |
+| Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps and [route.js](route.js) (`R.bucketPlan`) for the recipe and dimensions |
 | Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
 | Pure calculations | `calc.js` (covered by `tests/`) |
 | Fix page and bench cards | `fix.js`, `session-cards.js` |

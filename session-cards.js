@@ -190,7 +190,7 @@ const cards = {
   },
   pack: {
     step: 'bucket', fix: 'colonizing', keys: ['bucket', 'bucketBags', 'ffOysterDiy'],
-    when: 'The evening before and the next day, once the grain bag is fully white · 15 minutes, overnight, then about 30 minutes',
+    when: '5-gallon oyster reference card. For this round, use the <a href="#bucket-plan/pack">current 2-gallon packing instructions</a>.',
     layout: [
       'The undrilled bucket for soaking, the drilled bucket and its lid',
       `${R.bucket.pelletsLb} lb of plain hardwood pellets`,

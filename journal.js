@@ -2,7 +2,9 @@ import { R } from './route.js';
 import { passageSeries, harvestTotals, addDays } from './calc.js';
 
 export const stages = ['Grain bag', 'Colonizing', 'Pinning', 'Fruiting', 'Resting', 'Finished', 'Lost'];
-export const methods = ['Oyster bucket', 'Grain bag', 'Small test bag', 'Ready-to-fruit kit', 'Outdoor bed or log'];
+const lionBucketMethod = 'Lion’s mane bucket';
+export const methods = ['Oyster bucket', lionBucketMethod, 'Grain bag', 'Small test bag', 'Ready-to-fruit kit', 'Outdoor bed or log'];
+export const isBucketGrow = grow => grow.method === 'Oyster bucket' || grow.method === lionBucketMethod;
 export const lossCauses = ['', 'Green mold', 'Bacteria or a sour smell', 'Never colonized', 'No pins', 'Dried out', 'Other'];
 export const gramsPerPound = 453.59237;
 export const usd = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
@@ -55,6 +57,12 @@ export const stageTasks = {
   Resting: ['Keep misting under the bag between flushes', 'Watch the holes for the next pins'],
   Lost: ['Bag the contents and bin them outdoors; wash the bucket before reuse']
 };
+const lionBucketTasks = {
+  ...stageTasks,
+  Colonizing: [`Keep the bucket around ${R.bucketPlan.colonizeF} °F with the clear cover loose. Check the side holes for growth`],
+  Pinning: ['Give the pins indirect light and fresh air, and mist the cover if it is drying'],
+  Fruiting: ['Check under the cover morning and evening', 'Harvest when teeth have developed and the head is still firm and pale, then weigh it']
+};
 
 export const yieldOf = grow => grow.harvests.reduce((total, flush) => total + flush.weight, 0);
 
@@ -62,6 +70,7 @@ export const yieldOf = grow => grow.harvests.reduce((total, flush) => total + fl
 function windows(grow) {
   if (grow.stage === 'Finished' || grow.stage === 'Lost') return null;
   if (grow.expected) return [grow.expected, grow.expected];
+  if (grow.method === lionBucketMethod) return null;
   if (grow.method === 'Ready-to-fruit kit' && !grow.harvests.length) return [addDays(grow.started, 7), addDays(grow.started, 21)];
   if (grow.packed) return [addDays(grow.packed, R.bucket.pinsWeeks * 7), addDays(grow.packed, (R.bucket.pinsWeeks + R.bucket.pickWeeks) * 7)];
   return null;
@@ -178,7 +187,10 @@ export function renderCare(state) {
   const active = state.grows.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost');
   if (!active.length) return '<div class="panel"><p>Add a batch in <a href="#grows">My grows</a> to see its daily care here.</p></div>';
   const checked = state.tasks[today] ?? {};
-  const tasks = grow => (stageTasks[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task]);
+  const tasks = grow => {
+    const byStage = grow.method === lionBucketMethod ? lionBucketTasks : stageTasks;
+    return (byStage[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task]);
+  };
   const all = active.flatMap(tasks);
   const completed = all.filter(([id]) => checked[id]).length;
   return `<section class="stack"><div class="panel"><h3>${displayDate(today)}</h3><p id="task-count">${completed} of ${all.length} tasks complete</p><progress id="task-progress" aria-label="Daily care progress" value="${completed}" max="${all.length}"></progress></div>

@@ -7,16 +7,17 @@
 // An item: [catalog id or '', quantity, note, label for an item that isn't in the catalog, owned by default]
 import { R, firstOrder } from './route.js';
 import { catalog, price, money } from './cart.js';
+import { grams, gramsPerPound } from './journal.js';
 
-const S = R.smallBucket, G = R.grainJar;
+const S = R.bucketPlan, G = R.grainJar;
 const perLb = id => price(id) / parseFloat(catalog.get(id)[2]);
 
-// What one more small bucket costs: about half a pound of dry grain per bucket (it roughly doubles as it soaks up
-// water) and the bucket's pellets. The bought-grain version spends one of a pair of sterile grain bags on two buckets instead.
-const pellets = Math.round(perLb('hardwood') * S.pelletsLb);
-const homeGrain = Math.round(perLb('rye-azure') * 0.5) + pellets;
-const boughtGrain = Math.round(price('rye-bags') / 4) + pellets;
-const planBucket = price('sterile-grain') + Math.round(perLb('hardwood') * R.bucket.pelletsLb);
+// Per-bucket estimates use the pearl oyster recipe. Home rye roughly doubles in weight when hydrated.
+const oysterSpawnLb = (S.pelletsG + S.waterG) * S.oyster.spawnPercent / 100 / gramsPerPound;
+const pellets = Math.round(perLb('hardwood') * S.pelletsG / gramsPerPound);
+const homeGrain = Math.round(perLb('rye-azure') * oysterSpawnLb / 2) + pellets;
+const boughtGrain = Math.round(price('rye-bags') * oysterSpawnLb / (2 * 2.25)) + pellets;
+const planBucket = Math.round(perLb('sterile-grain') * oysterSpawnLb) + pellets;
 
 // The rows every make-it-yourself version shares.
 const bench = ['Still-air box and tools', 'now', [
@@ -47,9 +48,9 @@ const lids = ['Broth jars, with lids you make', 'now', [
 const buckets = ['Buckets and fruiting', 'now', [
   ['bucket', 1, `Kept whole: hydrate pellets for two small buckets at a time, or pasteurize straw in your pillowcase.`],
   ['bucket-lid', 1, 'Three lids: one covers the hydrating bucket while it cools overnight.'],
-  ['bucket-2', 1, `Drill ¼-inch holes about ${R.bucket.holeSpacingIn} inches apart (${S.holes} a bucket) and ${S.drains} ⅛-inch drain holes. Each takes ${S.pelletsLb} lb of pellets, ${S.waterLb} lb (${S.waterGal} gallon) of boiling water and ${S.grainLb} lb of grain.`],
-  ['hardwood', 1, `Forty pounds fills about ten 2-gallon buckets at ${S.pelletsLb} lb each.`],
-  ['clear-bag', 1, 'Drape one loosely over each bucket once pins show.'],
+  ['bucket-2', 1, `Use ${S.gallons}-gallon pails, drilled to the pattern for each species in the current bucket plan.`],
+  ['hardwood', 1, `Weigh out ${grams(S.pelletsG)} plain pellets per bucket. A 40 lb bag makes about ${Math.floor(40 * gramsPerPound / S.pelletsG)} full batches.`],
+  ['clear-bag', 1, 'Drape one loosely over each lidded bucket from packing through fruiting. Wash it between batches.'],
   ['hygrometer', 1, 'Room temperature and humidity at the bucket.'],
   ['n95', 1, 'For harvest days: oyster spores are a known allergen.']
 ]];
@@ -64,7 +65,7 @@ const have = extra => ['You already have these', 'have', [
   ['', 1, 'Your 6-quart Instant Pot Pro sterilizes broth, vials, agar and dishes.', '6-quart Instant Pot Pro', true],
   ['', 1, 'Holds straw in the hot-water bath, if you try straw.', 'A pillowcase', true],
   ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', false],
-  ['', 1, 'A drill with ¼-inch and ⅛-inch bits, for lids and buckets.', 'Drill and bits', false],
+  ['', 1, 'A drill, ¼-inch bit for lids, ½-inch bit for oyster holes, 1–1½-inch hole saw for lion’s mane, and ⅛-inch bit for drains.', 'Drill and bits', false],
   ['', 1, 'Aluminum foil, a stockpot for simmering grain, a colander to drain it, an oven mitt, paper towels, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
   ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the still-air box’s flaps.', 'Flap supplies', false],
   ...extra
@@ -78,7 +79,7 @@ export const listVariants = [
     perBucket: [homeGrain, `${S.gallons}-gallon bucket, your own grain`],
     groups: [bench, agar, lids,
       ['Grain jars, made in the Instant Pot', 'now', [
-        ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill pint jars to ${G.headroomIn} inches below the rim. Two pints spawn one 2-gallon bucket.`],
+        ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill pint jars to ${G.headroomIn} inches below the rim. Weigh out finished spawn by species.`],
         ['integrator-strips', 1, 'One in the middle of a grain jar on each of your first loads. If it doesn’t change, the center didn’t get enough heat.']
       ]],
       buckets, later, have([])]
@@ -92,27 +93,27 @@ export const listVariants = [
       ['Grain jars, made in a pressure canner', 'now', [
         ['canner', 1, `Holds 15 psi, so quart jars of grain get ${G.cannerMinutes} minutes, as GroCycle’s method does. Seven quarts a load.`],
         ['mason-jars', 1, 'Quart jars for grain, with lids you drill the same way.'],
-        ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill to ${G.headroomIn} inches below the rim. One quart spawns one 2-gallon bucket.`],
+        ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill to ${G.headroomIn} inches below the rim. Weigh out finished spawn by species.`],
         ['integrator-strips', 1, 'Optional for a canner: one in the first load confirms the middle of a full jar gets there.']
       ]],
       buckets, later, have([])]
   },
   {
     id: 'buy-grain', name: 'Make the rest, buy the grain', short: 'Homemade plates, broth and lids; grain bought sterile.',
-    summary: `You make plates, broth and lids, and buy grain sterile, since grain is the hardest thing to sterilize at home. A pair of 2¼–2½ lb grain bags spawns four 2-gallon buckets, so after the first order a bucket costs about ${money(boughtGrain)}.`,
+    summary: `You make plates, broth and lids, and buy grain sterile. Once it’s colonized, weigh it by species for each bucket. The estimated pearl oyster ingredient cost is ${money(boughtGrain)} per bucket.`,
     caveat: 'A good way to start while you test the Pro with grain jars on the side. Switch to making grain once the integrator strips and control jars pass.',
     perBucket: [boughtGrain, `${S.gallons}-gallon bucket, bought grain`],
     groups: [bench, agar, lids,
       ['Grain, bought sterile', 'now', [
-        ['rye-bags', 1, `Two sterile grain bags with rye in the mix and injection ports. Each bag spawns two 2-gallon buckets, about ${S.grainLb} lb apiece.`]
+        ['rye-bags', 1, 'Two sterile grain bags with rye in the mix and injection ports. Weigh out the colonized grain for each bucket.']
       ]],
       buckets, later, have([])]
   },
   {
-    id: 'plan', name: 'The plan as written', short: 'Bought plates, slants, lids and grain, and 5-gallon buckets.',
-    summary: `The plan’s own first order: bought plates and slants, ready-made broth lids, a sterile grain bag and a ${R.bucket.gallons}-gallon bucket. The least to make, and the most to buy again.`,
-    caveat: 'The numbers on the plan, the run sheet and the bench cards follow this version.',
-    perBucket: [planBucket, `${R.bucket.gallons}-gallon bucket, bought grain`],
+    id: 'plan', name: 'The plan as written', short: 'Bought plates, slants, lids and grain, with reusable buckets.',
+    summary: `The plan’s first order includes bought plates and slants, ready-made broth lids, a sterile grain bag and ${S.gallons}-gallon buckets.`,
+    caveat: 'The per-bucket estimate is for pearl oyster ingredients, using a share of the grain bag.',
+    perBucket: [planBucket, `${S.gallons}-gallon pearl oyster bucket, bought grain`],
     groups: firstOrder.map(([title, tier, items]) => [title, tier, items.map(([id, qty, note, label]) => [id, qty, note, label ?? '', tier === 'have'])])
   }
 ];

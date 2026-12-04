@@ -7,12 +7,12 @@ globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
 const home = plan => homePage(withDefaults({ plan }));
 
-test('home page: quick links include best buys, the still-air box and the grain calculator, before the guide and topics', () => {
+test('home page: the current bucket plan leads the quick links before the guide and topics', () => {
   const page = home({});
   const shortcuts = page.match(/<nav class="home-block home-shortcuts sg-tokens"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(shortcuts);
   assert.deepEqual([...shortcuts[1].matchAll(/href="(#[^"]+)"/g)].map(([, href]) => href), [
-    '#setup/current', '#purchase/best', '#still-air-box', '#culture-bank/start', '#plan/grain', '#calculators/grain', '#plan/food', '#paper-archive'
+    '#bucket-plan', '#setup/current', '#purchase/best', '#still-air-box', '#culture-bank/start', '#plan/grain', '#calculators/grain', '#paper-archive'
   ]);
   assert.ok(shortcuts.index < page.indexOf('id="guide-title"'));
   assert.ok(page.indexOf('id="guide-title"') < page.indexOf('id="explore-title"'));

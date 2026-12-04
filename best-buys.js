@@ -229,7 +229,7 @@ const grainSpawn = ['Grain spawn', [
     ['Out-Grow sterilized rye berry bag', '3 lb, injection port', 1488, 'Out-Grow', 'https://www.out-grow.com/products/rye-berry-grow-bag', D, 'The cheapest bag that really weighs 3 lb, but its filter patch is 5 µm, much coarser than 0.2 µm.'],
     ['North Spore sterilized grain bags', '8 × 3 lb', 13999, 'North Spore', 'https://northspore.com/products/8-pack-organic-sterilized-grain-bag-with-injection-port', D, 'About $17.50 a bag, for a grower starting a bucket every few weeks.']
   ] },
-  { need: 'Sterile grain for 2-gallon buckets', pick: 'rye-bags', per: [2, 'a bag'], why: `Two sterile bags of mixed grain with rye, about 2¼–2½ lb each, with injection ports. Each bag spawns two 2-gallon buckets at ${R.smallBucket.grainLb} lb apiece.`, alts: [
+  { need: 'Sterile grain for 2-gallon buckets', pick: 'rye-bags', per: [2, 'a bag'], why: 'Two sterile bags of mixed grain with rye, about 2¼–2½ lb each, with injection ports. Once colonized, weigh the amount for each species.', alts: [
     ['Midwest Grow Kits Original Rye Spawn Bags', '2 × 2¼–2½ lb', 2000, 'Midwest Grow Kits', 'https://www.midwestgrowkits.com/products/the-original-rye-spawn-bags', D, 'Rye only, about $8 less before shipping.'],
     ['Myco Labs rye grain spawn bags', '2 × 2¼–2½ lb, with injection ports', 1899, 'Myco Labs', 'https://www.mycolabs.com/mycolabs-orginal-rye-grain-spawn-bags-2-pack.aspx', D, 'An earlier pick: organic rye, $9 less before shipping.'],
     ['Myco Labs 5-grain spawn bags', '2 × 2¼–2½ lb: rye, milo and millet', 2499, 'Myco Labs', 'https://www.mycolabs.com/sterilized-5-grain-spawn-bags-2-pack', D, 'Myco Labs’ five-grain bags direct, $3 less before shipping.']

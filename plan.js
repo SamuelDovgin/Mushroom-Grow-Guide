@@ -165,8 +165,9 @@ const steps = [
     ev: ['guidance', 'Bought sterile grain avoids sterilizing dense grain in the Pro. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.', 'Colonization time varies with strain and temperature.', ['greenMoldHeat']],
     rules: ['suspect'], card: 'grain', trial: 'lcage' },
   { id: 'food', icon: 'pot', when: 'The night before packing', title: 'Heat-treat the pellets', figure: heat, options: true,
-    what: 'This is pasteurizing, not sterilizing. It knocks back the molds already in the wood, and the oyster grows fast enough to take over before they recover.',
+    what: 'Hydrate plain hardwood pellets with boiling water, then let them cool completely.',
     todo: () => [
+      `Use the <a href="#bucket-plan/recipe">current ${R.bucketPlan.gallons}-gallon recipe</a> for pearl oyster and lion’s mane. The amounts below are for the earlier ${R.bucket.gallons}-gallon oyster setup.`,
       `Stand the undrilled bucket on the floor and slowly pour about ${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water over about ${R.bucket.pelletsLb} lb of plain hardwood pellets.`,
       'Wear oven mitts, keep children and pets away, and never carry a bucket of boiling water.',
       'Cover it and leave it overnight. The pellets fall apart into damp sawdust and soak up all the water.',
@@ -175,8 +176,9 @@ const steps = [
     ev: ['partly', 'Plain oak pellets fruited blue oyster in a 20-bag farm trial. Wageningen compared pasteurization and sterilization methods for oyster substrate; Field & Forest’s own boiling-water recipe adds supplements.', 'The boiling-water step itself has not been tested in a controlled study.', ['pelletTrial', 'pasteurizationTrial', 'cornellMethods', 'ffOysterDiy']],
     rules: ['burns'], trial: 'coir' },
   { id: 'bucket', icon: 'bucket', when: `About day ${day.pack1}`, title: 'Pack the bucket', figure: bucket,
-    what: 'The bucket is the one box. Everything goes inside, and the mushrooms come out through small holes in the side.',
+    what: 'Pack cooled hardwood and spawn in a drilled bucket, then put the lid and loose cover on.',
     todo: () => [
+      `Use the <a href="#bucket-plan/equipment">current ${R.bucketPlan.gallons}-gallon hole patterns and packing instructions</a>. The example below shows the earlier ${R.bucket.gallons}-gallon oyster setup.`,
       `Drill it once: ${R.bucket.holeIn}-inch holes about ${R.bucket.holeSpacingIn} inches apart all around, ${R.bucket.holes} in all, starting about 3 inches from the top and bottom, plus ${R.bucket.drains} ${R.bucket.drainIn}-inch drain holes in the bottom. Wash the bucket and lid.`,
       `With washed hands, layer double handfuls of the cooled sawdust with scatters of grain, pressing each layer down, until it is full. Use the whole grain bag, about ${R.bucket.spawnPercent}% of the hydrated weight.`,
       'Finish with a thin plain layer so it fruits from the holes, not under the lid. Snap the lid on.',
@@ -216,16 +218,16 @@ const steps = [
     ev: ['partly', 'Water-vial storage is supported for decades in lab collections. Slants last about 6–12 months by vendor windows.', 'Home fridges swing more than lab ones; the yearly check covers that.', ['richter2016', 'agarstorage', 'mgkSlants']],
     rules: ['vault', 'early'], trial: 'vault', more: ['#bank-log/planner', 'How long the bank lasts'] },
   { id: 'lion', icon: 'mushrooms', when: 'When a lion’s mane kit goes on sale', title: 'Lion’s mane, the second culture',
-    what: 'The same pattern as the oyster: fruit a kit, clone a young head, bank the clone. It fruits from sterile, supplemented bags rather than the pellet bucket.',
+    what: 'Fruit a kit, clone a young head and bank the clone. Start the first bulk grow with a reusable bucket trial.',
     todo: () => [
       `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet.`,
       'Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on three plates. Give it its own session, never the same one as oyster plates.',
       `Clean it up, bank it under its own code (${R.second.code} · P2 · W01 and the date) and prove it, exactly as for the oyster.`,
-      `Its Jar B goes into a sterile grain bag, and that grain into sterile supplemented bags in the still-air box, such as North Spore’s hardwood-and-soy bags (${money(price('masters-mix'))} each). An all-in-one bag that takes liquid culture through its port also works.`,
-      'Fruit the bag from one cut in its side, with high humidity and gentle air. The heads bruise when handled.'],
-    done: 'A lion’s mane vault of its own, proven, and its first bag colonizing.', ifNot: ['#fix/plate', 'Plate problems'],
-    ev: ['guidance', 'Field & Forest fruits lion’s mane from sterilized, supplemented blocks and lists its fruiting range; cloning a fresh fruit body restarts a strain.', 'Lion’s mane on plain pellets in a bucket is untested.', ['ffLionBlocks', 'ffLionGrain', 'stametsP']],
-    rules: ['plate', 'vault', 'suspect'], more: ['#mushroom-tiers/lions-mane', 'Lion’s mane profile'] },
+      'Use its own Jar B to inoculate sterile grain. Take the colonized spawn through the <a href="#bucket-plan">current bucket plan</a> and log the results.',
+      'A commercially prepared sterile supplemented bag is the bulk-fruiting fallback. Follow the bag supplier’s directions.'],
+    done: 'A proven lion’s mane vault and a labeled first bucket colonizing.', ifNot: ['#fix/plate', 'Plate problems'],
+    ev: ['partly', 'Field & Forest grows lion’s mane on supplemented blocks. A SARE farm fruited it in reusable buckets using vinegar-treated pellets.', 'The current hot-water recipe, hole pattern and cover are home trial settings.', ['ffLionBlocks', 'ffLionGrain', 'reusableBucketTrial']],
+    rules: ['plate', 'vault', 'suspect'], more: ['#bucket-plan/recipe', 'Current bucket recipe'] },
   { id: 'syringe', icon: 'syringe', when: 'Only if a clone fails, or for a named strain', title: 'Starting from a syringe instead',
     what: `A liquid culture syringe, such as ${R.strain.name} from ${R.strain.seller}, replaces the kit and clone day. Everything from the clean-up on is the same.`,
     todo: () => [
@@ -304,7 +306,7 @@ export function planPage(state = { trials: [] }) {
         <div><dt>First bucket</dt><dd>About ${R.timing.bucketHarvest} after the kit arrives</dd></div>
         <div><dt>Vault vials used</dt><dd>About ${R.bank.vialsPerYear} a year</dd></div>
         <div><dt>First order</dt><dd>${money(total.cents)}</dd></div>
-        <div><dt>Each later bucket</dt><dd>${money(price('sterile-grain') + price('hardwood') * R.bucket.pelletsLb / pelletBagLb)}</dd></div>
+        <div><dt>Current bucket plan</dt><dd><a href="#bucket-plan">Recipe and steps for both species</a></dd></div>
       </dl>
       <nav class="sg-jump" aria-label="Plan sections"><a href="#plan/rules">Rules</a><a href="#plan/picture">Big picture</a><a href="#plan/order">Order</a><a href="#plan/kit">Kit</a><a href="#plan/bench">Bench</a><a href="#plan/clone">Clone</a><a href="#plan/bank">Vault</a><a href="#plan/working">Working line</a><a href="#plan/grain">Grow</a><a href="#plan/year">Years</a><a href="#plan/lion">Lion’s mane</a></nav>
       <p class="plan-toggle">Each step is a card. Open the ones you want, or <button class="small-button" type="button" data-cards="open">open all</button> <button class="small-button" type="button" data-cards="close">close all</button></p>

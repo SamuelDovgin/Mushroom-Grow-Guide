@@ -46,9 +46,12 @@ export const R = {
     pelletsLb: 10, waterLb: 15, waterGal: '1¾', spawnPercent: 12, colonizeF: '65–75',
     colonizeWeeks: '2–3', pinsWeeks: 2, pickWeeks: 4, humidity: '85–95%', mist: 'at least twice a day'
   },
-  // The 2-gallon bucket the make-it-yourself shopping lists use: the 5-gallon numbers scaled by volume, with the
-  // same 12% grain share. UW–Madison's bucket method is 5 gallons; no trial has compared bucket sizes.
-  smallBucket: { gallons: 2, pelletsLb: 4, waterLb: 6, waterGal: '¾', grainLb: '1–1¼', grainJars: 2, holes: '15–20', drains: 'about five', spawnPercent: 12 },
+  // First-run recipe from the December 4 conversation. Spawn is a share of the hydrated bulk before spawn.
+  bucketPlan: {
+    gallons: 2, pelletsG: 1000, waterG: 1500, colonizeF: '68–74', fruitF: '62–66',
+    oyster: { holes: '6–8', holeIn: '½', spawnPercent: 15 },
+    lion: { holes: '2', holeIn: '1–1½', spawnPercent: 20 }
+  },
   // Grain jars made at home (UF/IFAS SS663 soaks millet about 12 hours; GroCycle simmers 10–20 minutes and leaves
   // 1–2 inches of headroom). A 15 psi canner runs quart jars 90 minutes; UC cooks jars twice, 24 hours apart.
   grainJar: { soakHours: 12, simmerMin: '10–20', headroomIn: '1–2', cannerMinutes: 90, cannerQuarts: 7, potPints: 4, potRuns: 2, gapHours: 24 },
@@ -156,9 +159,8 @@ export const firstOrder = [
   ]],
   ['The first bucket', 'now', [
     ['sterile-grain', 1, 'A sterile 3 lb bag with an injection port, so the Pro never handles dense grain.'],
-    ['hardwood', 1, 'A 40 lb bag of plain hardwood pellets fills about four buckets.'],
-    ['bucket', 2, 'One to drill, one kept whole for hydrating pellets.'],
-    ['bucket-lid', 1, 'Three lids: the drilled bucket, the soaking bucket and a spare.'],
+    ['hardwood', 1, 'Plain hardwood pellets for both species. The current bucket recipe gives the amount to weigh out.'],
+    ['bucket-2', 1, 'Food-grade 2-gallon pails with lids. Drill pearl oyster and lion’s mane pails with the pattern for each species.'],
     ['clear-bag', 1, 'A pack of large clear bags to drape over the bucket.'],
     ['mister', 1, 'For misting under the bag.'],
     ['hygrometer', 1, 'Shows room temperature and humidity at the bucket.'],
@@ -175,7 +177,7 @@ export const firstOrder = [
     ['', 1, 'Aluminum foil, an oven mitt, paper towels, a spray bottle, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends'],
     ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the box’s flaps.', 'Flap supplies'],
     ['', 1, 'Your 6-quart Instant Pot Pro, the sterilizer.', '6-quart Instant Pot Pro'],
-    ['', 1, 'A drill with ¼-inch and ⅛-inch bits, and a tray for the bucket.', 'Drill and tray']
+    ['', 1, 'A drill, a ½-inch bit, a 1–1½-inch hole saw, a ⅛-inch bit for drains, a tray, and a heat-safe container for hydrating pellets.', 'Bucket tools']
   ]]
 ];
 
@@ -193,11 +195,12 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-04', `Start pearl oyster and lion’s mane in reusable ${R.bucketPlan.gallons}-gallon buckets, with plain hardwood pellets and a loose, washable clear bag. Leave the side holes untaped.`, 'Use one wood-and-water recipe and the same reusable equipment for both. Give lion’s mane its own hole pattern and more spawn. Its bucket is a first-run trial, with a sterile supplemented bag available as a fallback.', ['bucket-plan', 'plan', 'recipes']],
   ['2026-12-04', 'Buy from Amazon unless something else costs less once shipping and fees are counted, and show Amazon’s best value and cheapest listing for every item.', 'One preferred shop keeps orders simple. A nearby store still wins at its shelf price, and a few other shops win when one parcel of their picks comes out ahead.', ['purchase']],
   ['2026-12-04', 'Home grain jars start with whole organic rye from Azure Standard; switch to dehulled millet if control jars keep failing.', 'The rye costs much less per pound, even with Azure’s fee and pickup shipping, but it isn’t sold as low in endospores, so the control jar decides.', ['purchase']],
   ['2026-12-04', 'Build the still-air box from a rigid clear tote with an elastic cuff and a weighted outer flap on each arm hole. Buy a box only if it must fold flat, and add the same flaps to it.', 'The one controlled test of still-air box designs (Kosel and Ropret, 2021) found that cuffs plus weighted flaps, with the inside sprayed with 70% ethanol, held airborne microbes as low as a sealed glovebox, while cuffs alone measured no better than open holes. No bought box or tent has been tested.', ['still-air-box', 'starter-lab', 'purchase', 'cards']],
   ['2026-12-02', `Start from a ${'Back to the Roots'} oyster kit: fruit it, clone a young pearl oyster onto agar, and bank the clone. Do the same with ${'lion’s mane'} from a kit bought on sale.`, 'Fruiting a kit teaches the fruiting half first, and a clone of a healthy mushroom gives a culture for the price of the kit. Pearl oyster is the same species as blue oyster, so the vault, the working line and the bucket stay as they were. The Harbor Blue syringe stays the fallback if a clone fails or a named strain is wanted.', ['plan', 'today', 'kits', 'cards']],
-  ['2026-12-02', 'Lion’s mane fruits from sterile, supplemented bags, not the pellet bucket.', 'Its sellers fruit it from supplemented sawdust; on plain oak pellets it is untested. The Instant Pot does not sterilize dense blocks, so the bags are bought sterile.', ['plan', 'mushroom-tiers']],
+  ['2026-12-02', 'Start lion’s mane on a sterile, supplemented bag.', 'Suppliers use sterilized, supplemented sawdust. A bought sterile bag remains the fallback for dense supplemented blocks.', ['plan', 'mushroom-tiers'], '2026-12-04'],
   ['2026-12-01', `Add ${R.second.name.toLowerCase()} as a second culture, bought as a Myco Labs syringe beside the first order. Blue oyster stays ‘${R.strain.short}’ from ${R.strain.seller}.`, 'Lion’s mane is a different family with a different texture, banks in the fridge, and fruits in the same cool room. Myco Labs had it in stock at $12.50 with about $6 shipping, while North Spore’s named lion’s mane strain was out of stock. Harbor Blue stays the parent: it is a named strain you can buy again, and North Spore replaces a bad culture within 30 days, long enough to read the first plates.', ['purchase', 'mushroom-tiers'], '2026-12-02'],
   ['2026-12-01', 'Every new Jar A starts from a vault vial: vial, then a plate, then Jar A.', 'Keeps every working culture the same distance from the original culture. Slants are a second kind of backup, refreshed yearly, not the restart route.', ['plan', 'bank-log', 'culture-bank']],
   ['2026-12-01', `Bank ${R.bank.vials} water vials and ${R.bank.slants} slants, ${R.bank.reserve} vials held back for re-banking.`, `About ${R.bank.vialsPerYear} vials a year (four restarts and a spot check) lasts past the ${R.bank.renewYears}-year re-bank, and the cryovial pack holds 100.`, ['plan', 'bank-log', 'starter-lab']],
@@ -206,6 +209,6 @@ export const decisions = [
   ['2026-12-01', `Syringe day splits the syringe: a drop on ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, the rest kept cold.`, 'Plates check purity, the grain bag starts the first harvest, and the reserve covers a failed vault proof.', ['plan', 'cards'], '2026-12-02'],
   ['2026-12-01', 'Names: the vault is the water vials, backup slants are the slants, Jar A is the parent jar and Jar B the working jar.', '“Master” had meant three different things on different pages.', ['plan', 'culture-bank', 'starter-lab', 'learn']],
   ['2026-12-01', `Fruit at room temperature (${R.fruitF.room} °F); cooler is better for this strain.`, `The seller says Harbor Blue fruits best cool. Field & Forest lists its blue oyster at ${R.fruitF.seller} °F; a 2019 review puts the species optimum at ${R.fruitF.review} °F.`, ['plan', 'grow-methods']],
-  ['2026-12-01', 'Fruit in a drilled 5-gallon bucket under a loose clear bag.', 'Buckets matched bags for yield with less contamination in one trial, and there are no bags to throw away.', ['plan', 'grow-methods']],
+  ['2026-12-01', 'Fruit in a drilled 5-gallon bucket under a loose clear bag.', 'Buckets matched bags for yield with less contamination in one trial, and there are no bags to throw away.', ['plan', 'grow-methods'], '2026-12-04'],
   ['2026-12-01', 'Buy North Spore ‘Harbor Blue’ (NSPO1) as a liquid culture syringe.', 'A named strain sold as a syringe and a plate, so it can be bought again, and it banks in the fridge.', ['plan', 'grow-methods'], '2026-12-02']
 ];

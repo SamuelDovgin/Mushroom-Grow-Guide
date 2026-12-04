@@ -92,7 +92,7 @@ export function strainSection(number) {
 export function fruitingSection(number) {
   return `<section class="lab-section">
     ${sectionHeading('grow-fruiting', number + ' / FRUITING SETUP', 'Box, bag, bucket or hanging? A bucket with holes', 'Where the colonized substrate sits while it fruits. Oysters need moist air, plenty of fresh air and some light, and they fruit from the sides.')}
-    <div class="callout pick-callout"><p><strong>The answer for blue oyster:</strong> a food-grade 5-gallon bucket drilled with ¼-inch holes all around, packed with spawned pellets, with a large clear bag draped loosely over it. The mushrooms grow out of the holes; mist under the bag twice a day once pins show, and keep picking for about four weeks.</p></div>
+    <div class="callout pick-callout"><p><strong>Current setup:</strong> see the <a href="#bucket-plan/equipment">2-gallon bucket designs for pearl oyster and lion’s mane</a>. The steps below describe the 5-gallon oyster reference setup with a loose clear bag.</p></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Fruiting setups compared">
       <table class="oyster-table oyster-table-wide stack-table setup-table"><caption>Six ways to fruit oysters</caption>
         <thead><tr><th scope="col">Setup</th><th scope="col">How it works</th><th scope="col">Humidity and air</th><th scope="col">Daily work</th><th scope="col">Evidence</th><th scope="col">Verdict</th></tr></thead>

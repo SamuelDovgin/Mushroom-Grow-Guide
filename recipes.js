@@ -11,7 +11,7 @@ const routeRecipes = () => [
   ['Jar A broth', 'The parent jar', [`${R.broth.jarA.waterMl} mL distilled water`, `${R.broth.jarA.maltG} g light dry malt extract`, `${R.broth.maltPercent}% malt, under half the jar`], 'starter-lab/broth', 'Make the broth'],
   ['Jar B broth', 'The working jar', [`${R.broth.jarB.waterMl} mL distilled water`, `${R.broth.jarB.maltG} g light dry malt extract`, `${R.broth.maltPercent}% malt, under half the jar`], 'starter-lab/broth', 'Make the broth'],
   ['The pot run', 'Sterile broth, vials and agar', [`${R.pot.waterMl} mL water in the inner pot`, `${R.pot.setting}, ${R.pot.minutes} min`, `Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}`], 'starter-lab/pot', 'The Instant Pot cycle'],
-  ['One bucket', 'Substrate for one drilled bucket', [`${R.bucket.pelletsLb} lb plain hardwood fuel pellets`, `${R.bucket.waterLb} lb (${R.bucket.waterGal} gal) boiling water, covered overnight`, `One ${R.grain.bagLb} lb grain bag of spawn`], 'calculators/bucket', 'Size a bucket']
+  ['Oyster reference recipe', `One ${R.bucket.gallons}-gallon bucket`, [`${R.bucket.pelletsLb} lb plain hardwood fuel pellets`, `${R.bucket.waterLb} lb (${R.bucket.waterGal} gal) boiling water, covered overnight`, `One ${R.grain.bagLb} lb grain bag of spawn`], 'calculators/bucket', 'Size a bucket']
 ];
 
 // [title, what it is, source key]
@@ -25,6 +25,7 @@ const published = [
 export function recipesPage(diyCards) {
   return `<section class="block" id="recipes-route">
     ${sectionHeading('recipes-yours', '01 / YOUR ROUTE', 'The recipes the plan uses', 'Every number here is printed from the same file as the plan and the bench cards, so they always agree.')}
+    <p><a href="#bucket-plan/recipe">Current ${R.bucketPlan.gallons}-gallon recipe for pearl oyster and lion’s mane</a></p>
     <div class="recipe-grid">${routeRecipes().map(([title, makes, items, href, label]) => `<article class="panel recipe-card"><p class="eyebrow">${makes}</p><h3>${title}</h3><ul>${items.map(item => `<li>${item}</li>`).join('')}</ul><a class="text-link" href="#${href}">${label}</a></article>`).join('')}</div>
   </section>
 

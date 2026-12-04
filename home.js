@@ -2,7 +2,7 @@
 // where you are on the route and what your records say.
 import { R, fixStages } from './route.js';
 import { currentStage, harvestTotals } from './calc.js';
-import { displayDate, grams, localDate } from './journal.js';
+import { displayDate, grams, isBucketGrow, localDate } from './journal.js';
 import { homeTasks } from './today.js';
 import { backupNotice } from './records.js';
 import { checkDue, nextBankCheck } from './bank-log.js';
@@ -13,13 +13,13 @@ import { modules } from './content.js';
 import { cardIds } from './pages.js';
 
 const shortcuts = [
+  ['bucket', 'Current bucket plan', `Pearl oyster and lion’s mane in reusable ${R.bucketPlan.gallons}-gallon buckets. Get the recipe and steps.`, '#bucket-plan'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
   ['syringe', 'Best buys &amp; prices', 'Amazon’s best value and cheapest for every item, plus better deals elsewhere.', '#purchase/best'],
   ['box', 'Still-air box guide', 'Build the tested box from a clear tote, or pick one to buy.', '#still-air-box'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
   ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar.', '#calculators/grain'],
-  ['bucket', 'Grow oyster buckets', 'Pasteurize substrate, pack buckets, and fruit.', '#plan/food'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];
 
@@ -39,7 +39,7 @@ const stageNext = {
   clone: ['Clone a young mushroom', '#plan/clone'],
   bank: ['Bank the clone', '#plan/bank'],
   grain: ['Grow the first grain bag', '#plan/grain'],
-  bucket: ['Fruit, pick and keep it rolling', '#plan/harvest']
+  bucket: ['Fruit, pick and keep it rolling', '#bucket-plan/fruit']
 };
 const stages = [['kit', 'Kit'], ['bench', 'Bench'], ['clone', 'Clone'], ['bank', 'Bank'], ['grain', 'Grain'], ['bucket', 'Bucket']];
 
@@ -59,7 +59,7 @@ const topics = () => [
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
-    [['Pack the bucket', '#plan/bucket'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket']]],
+    [['Current bucket plan', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket']]],
   ['jar', 'Your records', 'Every batch traced to its culture, the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
     [['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];
@@ -96,7 +96,7 @@ function guideCard(stage) {
 }
 
 function numbers(state) {
-  const buckets = state.grows.filter(grow => grow.method === 'Oyster bucket');
+  const buckets = state.grows.filter(isBucketGrow);
   const running = buckets.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost').length;
   const harvests = state.grows.flatMap(grow => grow.harvests.map(flush => [flush.date, flush.weight]));
   const last = harvests.sort((a, b) => b[0].localeCompare(a[0]))[0];
@@ -167,8 +167,8 @@ export function homePage(state) {
       <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your three decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
       <ul class="home-decisions">
         <li><strong>Strain:</strong> ${R.parent.name.toLowerCase()}, cloned from a young mushroom off your ${R.parent.kitName}. ${R.strain.name} from ${R.strain.seller} is the fallback if a clone fails. <a href="#plan/clone">How to clone it</a></li>
-        <li><strong>Fruiting:</strong> a drilled ${R.bucket.gallons}-gallon bucket of plain hardwood pellets under a loose clear bag. <a href="#grow-methods/fruiting">Why</a></li>
-        <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, from a kit bought on sale and cloned the same way, fruited from sterile supplemented bags. A ${catalog.get(R.second.catalogId)[4]} syringe is the fallback. <a href="#plan/lion">The plan for it</a></li>
+        <li><strong>Fruiting:</strong> reusable ${R.bucketPlan.gallons}-gallon buckets of plain hardwood pellets under loose, clear washable bags, with the side holes left open. <a href="#bucket-plan">Current bucket plan</a></li>
+        <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, from a kit bought on sale and cloned the same way. The first bulk grow is a pellet-bucket trial. A ${catalog.get(R.second.catalogId)[4]} syringe is the culture fallback. <a href="#plan/lion">The plan for it</a></li>
       </ul>
     </section>
   </div>`;
