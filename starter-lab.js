@@ -28,14 +28,13 @@ const extras = [
   ['Optional', 'optional', [
     ['still-air', 'NocBox still-air box', 'Untested. Buy instead of building only if the box must fold flat, and add weighted flaps.'],
     ['scalpel-handle', 'Reusable scalpel handle and blades', 'Cheaper over time, but each blade needs a foil-wrapped pressure cycle.'],
-    ['parafilm', 'Plate sealing film', 'Seals plate and slant seams; one roll lasts years. Screw-cap vials don’t need it.'],
     ['agar-mix', 'Malt extract agar premix', 'One powder instead of agar plus malt, if you pour your own plates.'],
     ['broth-kit', 'Sterile liquid culture broth kit', 'If you would rather not cook your own broth.']
   ]],
   ['Skip for now', 'skip', [
     ['hood', 'HEPA flow hood', 'A still-air box handles plates, vials and small jars.'],
     ['canner', '15 psi pressure canner', 'Only for sterilizing your own grain or supplemented blocks. The route buys sterile grain instead.'],
-    ['', 'Stir plate, glass Petri dishes, alcohol lamp or torch', 'Disposable scalpels replace flame sterilizing, and a flame never goes near alcohol.']
+    ['', 'Glass Petri dishes, alcohol lamp or torch', 'Disposable scalpels replace flame sterilizing, and a flame never goes near alcohol.']
   ]]
 ];
 
@@ -181,7 +180,7 @@ const agarPlan = () => `${agarTable()}
         <tr><td>Each year after</td><td>${plural(yearAfterPacks, 'pack')} of plates and ${plural(slantPacks(perYear.slants), 'pack')} of slants: ${money(yearAfterPacks * price('poured-mea') + slantPacks(perYear.slants) * price('slants'))} a year</td></tr>
       </table></article>
     <article class="lab-recipe-overview"><p class="lab-eyebrow">OPTIONAL · POUR YOUR OWN</p><h3>Make plates in the pot</h3>
-      <p>Agar powder (${money(price('agar-powder'))}, about 22 liters a pound) and empty dishes (${money(price('dishes'))} for 20), with malt you already have. Worth it once a few homemade batches come out clean. Each batch is a pot run, and ${R.agar.jars} pint jars pour about ${R.agar.plates} plates, more than one restart needs.</p>
+      <p>Agar powder (${money(price('agar-powder'))} for 8 oz, about 11 liters of agar) and empty dishes (${money(price('dishes'))} for 25), with malt you already have. Worth it once a few homemade batches come out clean. Each batch is a pot run, and ${R.agar.jars} pint jars pour about ${R.agar.plates} plates, more than one restart needs.</p>
       <p><a href="#starter-lab/agar">How to pour plates</a></p></article>
     <article class="lab-recipe-overview"><p class="lab-eyebrow">NO AGAR AT ALL</p><h3>What you give up</h3>
       <p>Tissue or a syringe straight into Jar A, then Jar B, then grain, with each new Jar A started from the last jar. You lose the purity check, because broth hides bacteria. You lose the bank, so there is nothing to restart from. Every new jar adds a transfer, about P${R.working.restartsPerYear * 5} after five years, and when the line fails you start again from a new kit or a ${money(price(R.strain.catalogId))} syringe.</p>
@@ -288,7 +287,7 @@ export function starterLabPage() {
     ${lidTable()}
     <div class="lab-card-grid">
       <div class="callout warn"><p><strong>A filter is not a pressure relief.</strong> The filtered lid lets the jar breathe while it grows, but it is not a valve. In the pot it goes on finger-tight, as its maker directs, and a jar is never pressure-cooked sealed tight.</p></div>
-      <div class="callout"><p><strong>Keep the filter dry.</strong> A wet filter stops working and can wick contamination in. Swirl gently, draw from below the surface, and don’t tip the jar onto its lid. No stir plate is needed; a gentle swirl once a day is enough.</p></div>
+      <div class="callout"><p><strong>Keep the filter dry.</strong> A wet filter stops working and can wick contamination in. Swirl gently, draw from below the surface, and don’t tip the jar onto its lid. A <a href="#purchase/best-4">stir plate</a> is optional: put the bar in before sterilizing and run it slowly, with no heat. A gentle swirl once a day does the job too.</p></div>
     </div>
     ${sourcesLine('jarSupplies', 'liquidKit', 'lcReddit', 'noPourReddit', 'labskills')}
   </section>
@@ -357,9 +356,10 @@ export function starterLabPage() {
         <li><strong>Silicone or elastomer seal</strong> in the cap for a tight, leak-free closure.</li>
         <li><strong>Self-standing</strong> base so they stand in a jar during the cycle.</li>
         <li><strong>Autoclavable</strong> or rated to 121 °C, if you plan to pressure-cook them.</li></ul></article>
-      <article class="lab-recipe-overview"><p class="lab-eyebrow">WHERE TO GET THEM</p><h3>Two listings checked December 1, 2026</h3>
-        <p><strong>Boekel Scientific, 100 for ${money(price('cryovials'))}.</strong> Polypropylene, external thread, silicone washer, self-standing. The listing gives no autoclave rating, so run one test vial first: it should come out unwarped and seal when tightened.</p>
-        <p><strong>NEST 607401, 500 for $154.19.</strong> Sold sterile and rated from −196 °C to 121 °C, but only by the case.</p></article>
+      <article class="lab-recipe-overview"><p class="lab-eyebrow">WHERE TO GET THEM</p><h3>Three places to look</h3>
+        <p><strong><a href="${catalog.get('cryovials')[5]}">Kashi Scientific on Amazon</a>, 100 for ${money(price('cryovials'))}.</strong> Polypropylene, external thread, silicone O-ring, self-standing, 1.8 mL: fill them as you would ${R.bank.vialMl} mL vials. The listing gives no autoclave rating, so run one test vial first: it should come out unwarped and seal when tightened.</p>
+        <p><strong>Boekel Scientific, in 100s.</strong> External thread, silicone washer and self-standing, plus shipping. No autoclave rating either.</p>
+        <p><strong>NEST 607401, 500 for $154.19</strong> when checked December 1. Sold sterile and rated from −196 °C to 121 °C, but only by the case.</p></article>
     </div>
     <ol class="steps">
       <li><span class="when">Fill</span><h3>Two-thirds full of distilled water</h3><p>About ${R.bank.vialFillMl} mL in a ${R.bank.vialMl} mL vial, leaving room for ${R.bank.plugs} plugs. One grower’s method used about 3 mL in a 1-dram glass vial instead.</p></li>

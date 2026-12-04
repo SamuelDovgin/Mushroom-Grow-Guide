@@ -3,7 +3,6 @@
 // a home test and upkeep. Parts and prices come from purchase-catalog.js; the study's numbers are typed here once.
 import { catalog, money } from './cart.js';
 import { sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
-import { localDate } from './journal.js';
 
 export const sabTitle = 'Build a covered still-air box';
 
@@ -17,20 +16,15 @@ const sections = [
 // [catalog id, on the list by default, what it is for]. Unticked rows are things most homes already have.
 const parts = [
   ['sab-covers', true, 'Two become the cuffs. Keep the rest as spares.'],
-  ['hole-saw', true, 'Its 4 in saw cuts both arm holes, and the 5 in is there for big hands. Skip it if you own a 4 or 5 in hole saw and arbor.'],
+  ['hole-saw', true, 'A 4 in saw with its arbor cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.'],
   ['sab-bags', false, 'Two become the hanging flaps. Most kitchens have them.'],
   ['sab-tape', false, 'Holds the cuff skirts and the top edge of each flap.']
 ];
 export const sabPartIds = parts.map(([id]) => id);
 const gather = 'A drill, two clamps, scrap wood, safety glasses, a tape measure, a marker, scissors, a utility knife or sandpaper for the cut edges, cardboard and printer paper for templates, and two smooth metal weights about 6 in long, such as old butter knives.';
 
-// A dated store coupon on the hole saw, if one is running: shown until it ends, then the regular price.
-const sawCoupon = { through: '2026-12-13', code: '25360916', cents: 1199, url: 'https://go.harborfreight.com/sku/57524' };
-const sawCents = today => (sawCoupon && today <= sawCoupon.through ? sawCoupon.cents : catalog.get('hole-saw')[3]);
-const partCents = (id, today) => (id === 'hole-saw' ? sawCents(today) : catalog.get(id)[3]);
-
 // What the parts on the list by default cost: the cuffs and the saw.
-export const sabKitCents = (today = localDate()) => parts.filter(([, on]) => on).reduce((sum, [id]) => sum + partCents(id, today), 0);
+export const sabKitCents = () => parts.filter(([, on]) => on).reduce((sum, [id]) => sum + catalog.get(id)[3], 0);
 
 export function refreshSabTotal(form) {
   const cents = [...form.querySelectorAll('input:checked')].reduce((total, item) => total + Number(item.value), 0);
@@ -38,28 +32,25 @@ export function refreshSabTotal(form) {
 }
 
 // The interactive parts list, used on the guide and on the printable card. idPrefix keeps ids unique per page.
-function partsForm(idPrefix, today) {
+function partsForm(idPrefix) {
   const rows = parts.map(([id, on, why]) => {
-    const [, name, pack, , retailer, url] = catalog.get(id);
-    const cents = partCents(id, today);
+    const [, name, pack, cents, retailer, url] = catalog.get(id);
     return `<li><label><input type="checkbox" value="${cents}"${on ? ' checked' : ''}> <strong>${name}</strong><b>${money(cents)}</b></label>
       <small>${pack} · ${retailer} · <a href="${url}" aria-label="Shop ${name} at ${retailer}">Shop</a>. ${why}</small></li>`;
   }).join('');
-  const total = parts.filter(([, on]) => on).reduce((sum, [id]) => sum + partCents(id, today), 0);
-  const coupon = sawCoupon && today <= sawCoupon.through
-    ? `<p class="sab-note">The saw price uses Harbor Freight <a href="${sawCoupon.url}">coupon ${sawCoupon.code}</a> through December 13, 2026; the shelf price is ${money(catalog.get('hole-saw')[3])}.</p>` : '';
+  const total = sabKitCents();
   return `<form data-sab-shopping aria-labelledby="${idPrefix}-parts-title">
       <p id="${idPrefix}-parts-title" class="sab-form-title">Tick what you still need to buy</p>
       <ul class="sab-buy-list">${rows}</ul>
       <p class="sab-total">To buy <output aria-live="polite" aria-atomic="true">${money(total)}</output></p>
-    </form>${coupon}
+    </form>
     <p class="sab-note"><strong>From around the house.</strong> ${gather}</p>`;
 }
 
 /* ---------- Sizes ---------- */
 // [part, size]. One list for the guide and the card.
 const specs = [
-  ['Holes', '4 in (10.2 cm) across, the saw in the set closest to the study’s 11 cm ports. Use the 5 in (12.7 cm) saw if your gloved hand won’t pass through a 4 in test hole in cardboard.'],
+  ['Holes', '4 in (10.2 cm) across, a common saw size close to the study’s 11 cm ports. If your gloved hand won’t pass through a 4 in test hole in cardboard, cut 5 in (12.7 cm) holes with a 5 in saw.'],
   ['Spacing', 'Centers 12–14 in apart, where your forearms fall when you sit at the box. Too wide is kinder to your shoulders than too narrow.'],
   ['Height', 'Centers about 4½ in above the lid you stand the box on (5 in for 5 in holes), so each hole clears the tote’s rim.'],
   ['Wall space', 'A flat stretch of front wall about 20 in wide and 7 in tall, just above the rim, fits two 4 in holes 13 in apart with their flaps. Allow 21 × 8 in for 5 in holes.'],
@@ -112,8 +103,8 @@ const sprayTable = () => `<div class="table-wrap" tabindex="0" role="region" ari
 /* ---------- Build or buy ---------- */
 const item = id => catalog.get(id);
 // [option, cost, walls, arm ports, evidence, verdict, fit class, fit words]
-function options(today) {
-  const kit = sabKitCents(today);
+function options() {
+  const kit = sabKitCents();
   const tent = item('sab-tent'), box = item('still-air'), hood = item('hood'), tote = item('clear-tote');
   return [
     ['Covered tote, built from yours', `${money(kit)} in parts`, 'Rigid, clear', 'Elastic cuff and a weighted outer flap on each hole', 'The tested design: as clean as a sealed glovebox in the study, with free arms.', 'Build this.', 'fit-best', 'Best'],
@@ -126,10 +117,10 @@ function options(today) {
   ];
 }
 
-const optionsTable = today => `<div class="table-wrap" tabindex="0" role="region" aria-label="Every still-air box option compared">
+const optionsTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-label="Every still-air box option compared">
   <table class="oyster-table oyster-table-wide stack-table chooser-table"><caption>Every option, ranked for this plan</caption>
     <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Walls</th><th scope="col">Arm ports</th><th scope="col">Evidence</th><th scope="col">Verdict</th></tr></thead>
-    <tbody>${options(today).map(([name, cost, walls, ports, evidence, verdict, kind, words]) => `<tr${kind === 'fit-best' ? ' class="is-pick"' : ''}>
+    <tbody>${options().map(([name, cost, walls, ports, evidence, verdict, kind, words]) => `<tr${kind === 'fit-best' ? ' class="is-pick"' : ''}>
       <th scope="row">${name} <span class="fit ${kind}">${words}</span></th><td data-label="Cost"><div>${cost}</div></td><td data-label="Walls"><div>${walls}</div></td>
       <td data-label="Arm ports"><div>${ports}</div></td><td data-label="Evidence"><div>${evidence}</div></td><td data-label="Verdict"><div>${verdict}</div></td></tr>`).join('')}</tbody>
   </table></div>`;
@@ -217,8 +208,8 @@ const totes = [
 ];
 
 /* ---------- The page ---------- */
-export function stillAirBoxPage(today = localDate()) {
-  const kit = sabKitCents(today);
+export function stillAirBoxPage() {
+  const kit = sabKitCents();
   return `<section class="panel guide-intro" id="sab-answer">
     <h2>The short answer: build the covered box</h2>
     <p>Turn the rigid clear tote you already own into the one still-air box design with a controlled test behind it: an elastic cuff and a weighted outer flap on each arm hole. Sprayed inside with 70% alcohol, it held airborne microbes as low as a sealed glovebox in a 2021 study, and your arms stay free. The parts cost about ${money(kit)}, most of it a hole saw you keep.</p>
@@ -254,7 +245,7 @@ export function stillAirBoxPage(today = localDate()) {
 
   <section class="lab-section">
     ${sectionHeading('sab-options', '02 / BUILD OR BUY', 'Every option, compared', 'Ranked for this plan: plates, vials and small jars a few times a month, at a kitchen table.')}
-    ${optionsTable(today)}
+    ${optionsTable()}
     <p class="help">Prices are from the shopping list, each with the date it was checked. The flow hood is there for scale: it needs no box, but costs more than the rest of the first order put together.</p>
   </section>
 
@@ -272,8 +263,8 @@ export function stillAirBoxPage(today = localDate()) {
 
   <section class="lab-section">
     ${sectionHeading('sab-buy', '04 / WHAT TO BUY', 'What to buy for a tub you own', 'Two things to buy, two you probably have. Prices come from the shopping list.')}
-    ${partsForm('sab-page', today)}
-    <p class="help">These parts are also on the <a href="#purchase">shopping list</a> with the rest of the bench, and on the <a href="#purchase/best">best value and best table</a>, with the alternatives checked for each.</p>
+    ${partsForm('sab-page')}
+    <p class="help">These parts are also on the <a href="#purchase">shopping list</a> with the rest of the bench, and on the <a href="#purchase/best">best buys table</a>, with Amazon’s listings and the alternatives checked for each.</p>
   </section>
 
   <section class="lab-section">
@@ -324,7 +315,7 @@ export function stillAirBoxPage(today = localDate()) {
 }
 
 /* ---------- The printable build card ---------- */
-export function sabCard(today = localDate()) {
+export function sabCard() {
   return `<article class="session-card sab-card" id="card-sab" data-card="sab" aria-labelledby="card-sab-title">
     <header class="sc-head">
       <h2 id="card-sab-title">${sabTitle}</h2>
@@ -333,7 +324,7 @@ export function sabCard(today = localDate()) {
     <div class="sc-cols">
       <section class="sc-block">
         <h3>What to buy</h3>
-        ${partsForm('sab-card', today)}
+        ${partsForm('sab-card')}
       </section>
       <section class="sc-block sc-numbers">
         <h3>Sizes</h3>

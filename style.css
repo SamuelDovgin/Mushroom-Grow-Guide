@@ -1002,16 +1002,21 @@ body.has-return .footer{padding-bottom:5rem}
 .chooser-table td{vertical-align:top}
 .chooser-table .fit{white-space:normal}
 .chooser-why{display:block;margin-top:.25rem;font-size:.78rem;line-height:1.35;color:var(--muted)}
-/* Best buys (#purchase/best): the best-value pick with its price, the best one where it differs, and the alternatives */
-.best-table{min-width:52rem}
-.best-table th[scope=row]{width:8rem}
-.best-table td:nth-child(2){width:33%}
-.best-table td:nth-child(3){width:27%}
+/* Best buys (#purchase/best): Amazon’s best value and cheapest, then elsewhere and upgrades; the pick is shaded */
+.best-table{min-width:54rem}
+.best-table th[scope=row]{width:7.5rem}
+.best-table td:nth-child(2){width:29%}
+.best-table td:nth-child(3){width:26%}
+.best-chosen{padding:.55rem .65rem;background:var(--sage);border-radius:var(--radius-sm)}
+.best-chosen .fit{vertical-align:middle}
+.best-upgrade,.best-more{margin-top:.75rem}
+.best-tag{display:block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.best-more summary{cursor:pointer;font-size:.84rem;font-weight:700;color:var(--forest)}
+.best-more[open] summary{margin-bottom:.45rem}
 .best-price{display:block;margin-top:.35rem}
 .best-price small{margin-left:.45rem;font-size:.78rem;color:var(--muted)}
 .best-same{color:var(--muted);font-size:.84rem}
 .best-note{display:block;margin-top:.35rem;font-size:.84rem;line-height:1.4}
-.best-amazon{margin-top:.55rem}
 .best-alts{margin:0;padding-left:1rem;font-size:.84rem;line-height:1.4}
 .best-alts li+li{margin-top:.35rem}
 .best-alts span{color:var(--muted)}
@@ -1037,6 +1042,7 @@ body.has-return .footer{padding-bottom:5rem}
   .chooser-table td{grid-template-columns:7.5rem minmax(0,1fr)}
   .best-table{min-width:0}
   .best-table th[scope=row],.best-table td:nth-child(2),.best-table td:nth-child(3){width:auto}
+  .best-table td{grid-template-columns:minmax(0,1fr);gap:.2rem;padding:.45rem 0}
 }
 
 /* 13. Learning cards, kits, after the harvest, sources ------------------------------------------------ */
