@@ -357,8 +357,8 @@ export function starterLabPage() {
         <li><strong>Self-standing</strong> base so they stand in a jar during the cycle.</li>
         <li><strong>Autoclavable</strong> or rated to 121 °C, if you plan to pressure-cook them.</li></ul></article>
       <article class="lab-recipe-overview"><p class="lab-eyebrow">WHERE TO GET THEM</p><h3>Three places to look</h3>
-        <p><strong><a href="${catalog.get('cryovials')[5]}">Kashi Scientific on Amazon</a>, 100 for ${money(price('cryovials'))}.</strong> Polypropylene, external thread, silicone O-ring, self-standing, 1.8 mL: fill them as you would ${R.bank.vialMl} mL vials. The listing gives no autoclave rating, so run one test vial first: it should come out unwarped and seal when tightened.</p>
-        <p><strong>Boekel Scientific, in 100s.</strong> External thread, silicone washer and self-standing, plus shipping. No autoclave rating either.</p>
+        <p><strong><a href="${catalog.get('cryovials')[5]}">CryoKing on Amazon</a>, 100 for ${money(price('cryovials'))}.</strong> 2 mL polypropylene, self-standing, with a silicone gasket, listed as pre-sterilized and autoclavable at 121 °C. The listing says only “universal screw threads”; its photos show them on the outside. With 16 ratings, still run one test vial first: it should come out unwarped and seal when tightened.</p>
+        <p><strong>Boekel Scientific, in 100s.</strong> External thread, silicone washer and self-standing, plus shipping. No autoclave rating.</p>
         <p><strong>NEST 607401, 500 for $154.19</strong> when checked December 1. Sold sterile and rated from −196 °C to 121 °C, but only by the case.</p></article>
     </div>
     <ol class="steps">

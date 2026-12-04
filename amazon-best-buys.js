@@ -93,7 +93,7 @@ export const amazonBestBuys = {
     cheap: ['B07J59QVGQ', 'ANZESER compact magnetic stirrer', '1 plate with a PTFE stir bar', 1999, 4.5, 2073]
   },
   cryovials: {
-    value: ['pick', 4.6, 5, { units: 100 }],
+    value: ['pick', 4.1, 16, { units: 100 }],
     cheap: ['B0D6GNT31L', 'Screw-cap 2 mL vials', '100 vials with silicone-sealed caps, plus droppers', 1499, 4.5, 59, { units: 100, note: 'No sterile or autoclave claim.' }]
   },
   slants: { value: ['B0BH575HF9', 'North Spore sterile agar slants', '5 pre-poured slants', 2399, 4.6, 23, { units: 5, note: 'Potato dextrose agar rather than malt.' }], cheap: 'same' },
@@ -106,7 +106,7 @@ export const amazonBestBuys = {
     cheap: ['pick', 4.7, 1778, { units: 11 }]
   },
   'integrator-strips': { value: ['B0C41PBHNW', 'McKesson Class 5 steam integrators', '100 strips', 2125, 4.7, 24, { units: 100 }], cheap: 'same' },
-  canner: { value: ['pick', 4.7, 4233], cheap: 'same' },
+  canner: { value: ['pick', 4.7, 4233, { note: 'A 30-day high when checked; the month’s low was $151.63.' }], cheap: 'same' },
   'mason-jars': {
     value: ['B07D9DXFQJ', 'Ball wide-mouth quart jars', '12 × 32 oz', 3339, 4.5, 402, { units: 12 }],
     cheap: ['B0DZ27GQR4', 'Mcupper wide-mouth quart jars', '12 × 32 oz', 3199, 4.7, 509, { units: 12, note: 'Split lids with a silicone gasket and no pressure-canning claim.' }]

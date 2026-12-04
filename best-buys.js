@@ -180,9 +180,10 @@ const liquidCulture = ['Liquid culture', [
 ], 'Jar A, Jar B, their lids, and what keeps the broth moving. The lists buy either ready-made filter lids or the ports and patches to make them.'];
 
 const vault = ['The vault', [
-  { need: 'Vault vials', pick: 'cryovials', per: [100, 'a vial'], why: 'Self-standing polypropylene vials with external threads and a silicone O-ring, at 30¢ each. The listing gives no autoclave rating, so cook one test vial first: it should come out unwarped and seal when tightened.',
-    top: ['Cryovials with lip seal', '100 × 2 mL, external thread', 5900, 'IVF Store', 'https://us.ivfstore.com/products/cryovial-external-thread-design-with-lip-seal', D, 'The only listing found that says polypropylene and autoclavable at 121 °C, at about twice the price.'], alts: [
-    ['LUERFLEX cryogenic vials', '100 × 2 mL, internal thread, silicone washer, sterile', 1800, 'Amazon', 'https://www.amazon.com/dp/B0B9KYV5KR', D, 'Cheaper and sterile, but threaded inside, with no autoclave rating.'],
+  { need: 'Vault vials', pick: 'cryovials', per: [100, 'a vial'], why: 'Self-standing 2 mL polypropylene vials with a silicone gasket, listed as pre-sterilized and autoclavable at 121 °C, at 18¢ each. The listing says only “universal screw threads”; its photos show them on the outside of the tube. With 16 ratings, cook one test vial first: it should come out unwarped and seal when tightened.', alts: [
+    ['Kashi Scientific cryovials', '100 × 1.8 mL, external thread, silicone O-ring', 2999, 'Amazon', 'https://www.amazon.com/dp/B0BFBTCQRN', D, 'An earlier pick: it states external threads but no autoclave rating, for $12 more.'],
+    ['Cryovials with lip seal', '100 × 2 mL, external thread', 5900, 'IVF Store', 'https://us.ivfstore.com/products/cryovial-external-thread-design-with-lip-seal', D, 'States both external threads and autoclaving at 121 °C, with a lip seal, at over three times the price before shipping.'],
+    ['LUERFLEX cryogenic vials', '100 × 2 mL, internal thread, silicone washer, sterile', 1800, 'Amazon', 'https://www.amazon.com/dp/B0B9KYV5KR', D, 'Sterile at about the same price, but threaded inside, with no autoclave rating.'],
     ['Boekel 2.0 mL cryovials', '100, external thread', 3000, 'Boekel Scientific', 'https://www.boekelsci.com/2-0-ml-external-thread-cryovials-120043.html', D, 'An earlier pick, plus shipping; 500 were $118, about 24¢ a vial.']
   ] },
   { need: 'Backup slants', pick: 'slants', per: [5, 'a slant'], why: 'Malt agar in 15 mL polypropylene tubes, the same medium as the plates, at half the price of Amazon’s. Myco Labs says unused slants keep about 90 days in the fridge and colonized ones up to a year.', alts: [
