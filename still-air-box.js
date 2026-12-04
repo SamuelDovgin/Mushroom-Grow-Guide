@@ -118,8 +118,8 @@ function options(today) {
   return [
     ['Covered tote, built from yours', `${money(kit)} in parts`, 'Rigid, clear', 'Elastic cuff and a weighted outer flap on each hole', 'The tested design: as clean as a sealed glovebox in the study, with free arms.', 'Build this.', 'fit-best', 'Best'],
     ['Open-hole tote', `${money(0)} if you own the tote`, 'Rigid, clear', 'Two open holes', 'Tested, and no better than the cuffs-only box: close to room air on the sampler.', 'Add the cuffs and flaps. It is the same box plus the parts above.', 'fit-skip', 'Upgrade it'],
-    [`Pop-up tent (${tent[2].split(',')[0]})`, `${money(tent[3])} at ${tent[4]}`, 'Flexible clear PVC on a frame', 'Elastic cuffs', 'Untested. Cuffs alone did nothing measurable in the study.', 'Only if it must fold flat. Add the same weighted flaps.', 'fit-ok', 'If it must fold'],
-    [`NocBox (${box[4]})`, money(box[3]), 'Collapsible', 'Fabric sleeves with drawstrings', 'Untested.', 'A roomier tent for about twice the price, with the same open question.', 'fit-ok', 'If it must fold'],
+    [`Pop-up tent (${tent[2].split(',')[0]})`, `${money(tent[3])} at ${tent[4]}`, 'Flexible clear plastic', 'Elastic cuffs', 'Untested. Cuffs alone did nothing measurable in the study.', 'Only if it must fold flat. Add the same weighted flaps.', 'fit-ok', 'If it must fold'],
+    [`NocBox (${box[4]})`, money(box[3]), 'Collapsible', 'Fabric sleeves with drawstrings', 'Untested.', 'Fabric sleeves instead of elastic, at about twice the price, with the same open question.', 'fit-ok', 'If it must fold'],
     ['Sealed glovebox', 'None sold by the mycology shops checked', 'Rigid', 'Gloves sealed into the ports', 'A sealed glovebox matched the covered tote in the study.', 'No cleaner than the covered tote for this plan, and gloves slow fine work.', 'fit-skip', 'Skip'],
     [`HEPA flow hood (${hood[4]})`, money(hood[3]), 'Open front', 'None: filtered air blows across the work', 'A different tool, for frequent large batches.', 'Skip at this scale.', 'fit-skip', 'Skip'],
     ['No tub yet?', `${money(tote[3])} for the ${tote[2]}`, 'Rigid, clear', 'Build the covered box', 'Close to the study’s 67 L tote.', `Buy the tote and build. <a href="#still-air-box/no-tub">Tote choices</a>`, 'fit-best', 'Best']
@@ -225,7 +225,7 @@ export function stillAirBoxPage(today = localDate()) {
     <p>Buy a box only if you can’t cut plastic or need one that folds flat. No bought box has been tested, and their elastic cuffs alone did nothing measurable in the study, so add the same weighted flaps to one.</p>
     <dl class="metrics sab-metrics">
       <div><dt>Parts for a tote you own</dt><dd>${money(kit)}</dd></div>
-      <div><dt>Cheapest bought box in stock</dt><dd>${money(catalog.get('sab-tent')[3])}</dd></div>
+      <div><dt>A bought box, best value</dt><dd>${money(catalog.get('sab-tent')[3])}</dd></div>
       <div><dt>Matters as much as the box</dt><dd>The alcohol spray</dd></div>
     </dl>
     <p class="chips"><a class="chip" href="#still-air-box/buy">What to buy</a><a class="chip" href="#still-air-box/build">Build it</a><a class="chip" href="#still-air-box/use">The routine</a><a class="chip" href="#cards/sab">Print the build card</a></p>
@@ -273,7 +273,7 @@ export function stillAirBoxPage(today = localDate()) {
   <section class="lab-section">
     ${sectionHeading('sab-buy', '04 / WHAT TO BUY', 'What to buy for a tub you own', 'Two things to buy, two you probably have. Prices come from the shopping list.')}
     ${partsForm('sab-page', today)}
-    <p class="help">These parts are also on the <a href="#purchase">shopping list</a> with the rest of the bench, and on the <a href="#purchase/best">best-buys table</a> beside the alternatives checked for each.</p>
+    <p class="help">These parts are also on the <a href="#purchase">shopping list</a> with the rest of the bench, and on the <a href="#purchase/best">best value and best table</a>, with the alternatives checked for each.</p>
   </section>
 
   <section class="lab-section">

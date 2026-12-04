@@ -222,7 +222,7 @@ export function starterLabPage() {
     ${sectionHeading('starter-box', '02 / WORKSPACE', 'The still-air box', 'A clear tote that keeps the air still while plates and vials are open. It has its own guide, with the study behind it.')}
     <div class="compare-pair">
       <div class="good"><h3>Build the covered box</h3><span class="big">${money(sabKitCents())}</span><p>A rigid clear tote upside down on its lid, with an elastic cuff and a weighted flap on each arm hole. It is the one design a study has tested: sprayed with 70% alcohol, it was as clean inside as a sealed glovebox.</p><p><a class="button" href="#still-air-box">Open the still-air box guide</a></p></div>
-      <div><h3>Or buy one</h3><span class="big">from ${money(price('sab-tent'))}</span><p>Pop-up tents and the NocBox fold flat but are untested, and elastic cuffs alone did nothing measurable in the study, so add weighted flaps. <a href="#still-air-box/options">Every option compared</a></p></div>
+      <div><h3>Or buy one</h3><span class="big">about ${money(price('sab-tent'))}</span><p>Pop-up tents and the NocBox fold flat but are untested, and elastic cuffs alone did nothing measurable in the study, so add weighted flaps. <a href="#still-air-box/options">Every option compared</a></p></div>
     </div>
     <p>Every session: a still room, the inside sprayed with 70% alcohol, everything loaded, 10–15 minutes to settle, then slow, small moves with sprayed gloves. <a href="#still-air-box/use">The routine, with the evidence for each habit</a></p>
     ${ruleNote('burns')}
@@ -249,7 +249,7 @@ export function starterLabPage() {
   <section class="lab-section">
     ${sectionHeading('starter-tools', '04 / TOOLS', 'Do I need a scalpel?', 'Yes. Buy sterile disposable scalpels; they make every agar and vial step simpler and remove the need for a flame.')}
     <div class="lab-recipe-grid">
-      <article class="lab-recipe-overview"><p class="lab-eyebrow">RECOMMENDED</p><h3>Sterile disposable scalpels</h3><p>Individually wrapped and ready to use, about ${money(Math.round(price('scalpels') / 5))} each in a five-pack. Either a curved #10 or a pointed #11 blade cuts agar wedges and ${R.bank.plugMm} mm vial plugs. Use one per session; the same blade can cut many plugs from one clean plate, but take a fresh one when you switch cultures.</p></article>
+      <article class="lab-recipe-overview"><p class="lab-eyebrow">RECOMMENDED</p><h3>Sterile disposable scalpels</h3><p>Individually wrapped and ready to use, about ${money(Math.round(price('scalpels') / 10))} each in a ten-pack. Either a curved #10 or a pointed #11 blade cuts agar wedges and ${R.bank.plugMm} mm vial plugs. Use one per session; the same blade can cut many plugs from one clean plate, but take a fresh one when you switch cultures.</p></article>
       <article class="lab-recipe-overview"><p class="lab-eyebrow">LATER</p><h3>Reusable handle and blades</h3><p>Cheaper over time. Wrap the handle and blades in two layers of foil, run them with a pot load, and unwrap them inside the still-air box. Many growers flame blades instead, but a flame doesn’t belong in or near a box you just wiped with alcohol.</p></article>
     </div>
     ${toolTable}

@@ -1002,11 +1002,15 @@ body.has-return .footer{padding-bottom:5rem}
 .chooser-table td{vertical-align:top}
 .chooser-table .fit{white-space:normal}
 .chooser-why{display:block;margin-top:.25rem;font-size:.78rem;line-height:1.35;color:var(--muted)}
-/* Best buys (#purchase/best): the pick, its price and per-use cost, and the alternatives checked beside it */
-.best-table{min-width:62rem}
-.best-table th[scope=row]{width:9rem}
-.best-table td:nth-child(3){white-space:nowrap}
-.best-table td:nth-child(5){width:34%}
+/* Best buys (#purchase/best): the best-value pick with its price, the best one where it differs, and the alternatives */
+.best-table{min-width:52rem}
+.best-table th[scope=row]{width:8rem}
+.best-table td:nth-child(2){width:33%}
+.best-table td:nth-child(3){width:27%}
+.best-price{display:block;margin-top:.35rem}
+.best-price small{margin-left:.45rem;font-size:.78rem;color:var(--muted)}
+.best-same{color:var(--muted);font-size:.84rem}
+.best-note{display:block;margin-top:.35rem;font-size:.84rem;line-height:1.4}
 .best-amazon{margin-top:.55rem}
 .best-alts{margin:0;padding-left:1rem;font-size:.84rem;line-height:1.4}
 .best-alts li+li{margin-top:.35rem}
@@ -1031,8 +1035,8 @@ body.has-return .footer{padding-bottom:5rem}
   .chooser-fields,.purchase-sums,.tier-guide-list{grid-template-columns:1fr}
   .chooser-table{min-width:0}
   .chooser-table td{grid-template-columns:7.5rem minmax(0,1fr)}
-  .best-table th[scope=row],.best-table td:nth-child(5){width:auto}
-  .best-table td:nth-child(3){white-space:normal}
+  .best-table{min-width:0}
+  .best-table th[scope=row],.best-table td:nth-child(2),.best-table td:nth-child(3){width:auto}
 }
 
 /* 13. Learning cards, kits, after the harvest, sources ------------------------------------------------ */

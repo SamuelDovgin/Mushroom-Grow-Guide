@@ -60,35 +60,35 @@ export const purchaseCatalog = [
   ['Clean workspace and tissue transfers', [
     ['clear-tote', 'Clear lidded tote', '17 gal SAMLA with lid', 1799, 'IKEA', 'https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s99440774/', 'culture',
       'The still-air box shell: 22½ × 15¼ × 16½ in and 65 L, with a clear polypropylene box and lid, close to the 67 L tote the 2021 study tested. Reuse a rigid clear tote if you have one.', 'IKEA SAMLA 17 gallon box with lid clear', '2026-12-04'],
-    ['sab-covers', 'Waterproof disposable shoe covers', '100 covers, plastic film, elastic opening (SAFEKO)', 799, 'Amazon', 'https://www.amazon.com/SAFEKO-Waterproof-Shoe-Covers-Disposable/dp/B0GJTK4H56', 'culture',
-      'Two become the still-air box’s cuffs, the rest are spares at about 8¢ each. Film wipes clean with alcohol; fabric covers don’t.', 'waterproof disposable shoe covers elastic 100', '2026-12-04'],
+    ['sab-covers', 'Waterproof disposable shoe covers', '100 covers, plastic film, elastic opening (MAQIHAN)', 699, 'Amazon', 'https://www.amazon.com/dp/B0C3HJ4SW3', 'culture',
+      'Two become the still-air box’s cuffs, the rest are spares at about 7¢ each. Film wipes clean with alcohol; fabric covers don’t.', 'waterproof disposable shoe covers elastic 100', '2026-12-04'],
     ['hole-saw', 'Hole saw set with mandrels', '18 pieces: 13 saws from ¾ to 5 in, WARRIOR #57524', 1499, 'Harbor Freight', 'https://www.harborfreight.com/34-in-to-5-in-carbon-steel-hole-saw-set-18-piece-57524.html', 'culture',
       'Cuts the arm holes with its 4 in or 5 in saw. Rated for wood, plastic and drywall, with both mandrels and the pilot drill included.', 'hole saw set 4 inch 5 inch with mandrel', '2026-12-04'],
     ['sab-bags', 'Gallon freezer bags', '60 bags, Great Value double zipper', 394, 'Walmart', walmart('44676670'), 'culture',
       'Two become the still-air box’s hanging flaps. Freezer bags are thicker than storage bags and hang flatter.', 'gallon freezer bags double zipper', '2026-12-04'],
     ['sab-tape', 'Clear packing tape', '1.88 in × 25 yd, Duck EZ Start', 286, 'Walmart', 'https://www.walmart.com/c/kp/duck-ez-start-packing-tape', 'culture',
       'Holds the cuff skirts and the top edge of each flap. Wipe the plastic with alcohol and let it dry first; tape grips polypropylene poorly when it is dusty.', 'Duck EZ Start clear packing tape', '2026-12-04'],
-    ['sab-tent', 'Pop-up still-air box tent', 'Bella Bora V1, 36 × 18 × 18 in, folding', 4179, 'Hydrobuilder', 'https://hydrobuilder.com/products/bella-bora-still-air-box-v1', 'culture',
-      'Clear walls on a folding frame with double-layered elastic arm ports. Untested; add weighted flaps over the ports.', 'still air box tent mycology', '2026-12-04'],
+    ['sab-tent', 'Pop-up still-air box tent', 'Salcod, 38 × 20 × 25 in, folding', 3479, 'Amazon', 'https://www.amazon.com/dp/B0D8SWYYKH', 'culture',
+      'A folding clear-plastic box with zippers and elastic arm holes, sold with a thermometer and two spray bottles. Untested; add weighted flaps over the ports.', 'still air box tent mycology', '2026-12-04'],
     ['tote-big', 'Clear latching tote', '106 qt Sterilite #1499, 33⅞ × 18¾ × 13 in', 1599, 'Kroger', 'https://www.kroger.com/p/sterilite-latching-storage-box-clear-white/0007314914998', 'culture',
       'A longer, roomier still-air box shell with a clear base and a white lid, which becomes the floor. Only 13 in tall, so check the front wall is flat where the holes go.', 'Sterilite 106 quart latching box clear', '2026-12-04'],
     ['still-air', 'Still-air box', '1 portable NocBox', 7499, 'North Spore', north('nocbox-portable-still-air-box'), 'culture block',
       'A folding still-air box about 2 × 3 × 2 ft with fabric arm sleeves that close with drawstrings. Untested in any study.', '', '2026-12-04'],
     ['hood', 'HEPA fan filter unit', '23 × 23 in, 120 V', 34999, 'Midwest Grow Kits', midwest('myco-labs-23-x-23-99-99-hepa-flowhood-fan-filter-unit-ffu-120v'), 'culture block',
       'An upgrade for frequent sterile work. A home grower can start with a still-air box for much less.', '', '2026-11-30'],
-    ['gloves', 'Powder-free nitrile gloves', '100, BodyMed, sizes XS–XL', 999, 'Target', 'https://www.target.com/p/bodymed-nitrile-gloves-for-exam-and-home-use-100-count-latex-powder-free-disposable-gloves-for-medical/-/A-1010261605', 'culture block',
-      'For handling culture supplies and clean equipment. Choose your size on the listing.', 'nitrile gloves powder free 100 count', '2026-12-04'],
+    ['gloves', 'Powder-free nitrile gloves', '100, MED+ 4 mil exam gloves', 798, 'Amazon', 'https://www.amazon.com/dp/B0GGX7HFRC', 'culture block',
+      'For handling culture supplies and clean equipment. Choose your size on the listing, and check that size’s price.', 'nitrile gloves powder free 100 count', '2026-12-04'],
     ['alcohol', '70% isopropyl alcohol', '32 fl oz, up&up', 299, 'Target', 'https://www.target.com/p/isopropyl-70-alcohol-antiseptic-32oz-up-38-up-8482/-/A-11454824', 'culture block tent',
       'For the still-air box, gloves, tools and jar tops. The 32 oz bottle is the cheapest size per ounce. Keep alcohol away from heat and open flames.', '70% isopropyl alcohol 32 oz', '2026-12-04'],
-    ['scalpels', 'Sterile disposable scalpels', '10 × #10, each in a sterile pouch, Dynarex 4110', 1131, 'Target', 'https://www.target.com/p/dynarex-4110-medicut-scalpels-disposable-sterile-box-of-10/-/A-1000998877', 'culture',
-      'One per session, straight from its pouch, with nothing to sterilize. The price is a sale; the box is regularly $14.65.', 'sterile disposable scalpels #10 individually wrapped', '2026-12-04'],
+    ['scalpels', 'Sterile disposable scalpels', '10 × #10 with handles, sterile, MedPride', 699, 'Amazon', 'https://www.amazon.com/dp/B07M9WJ38R', 'culture',
+      'One per session, straight from its pouch, with nothing to sterilize.', 'sterile disposable scalpels #10 individually wrapped', '2026-12-04'],
     ['scalpel-handle', 'Reusable scalpel handle', 'No. 3 handle and sample blades', 700, 'Microppose', micro('stainless-steel-scalpel-handle-3-with-blades'), 'culture',
       'An alternative to disposable scalpels. Match replacement blades to the handle.', '', '2026-11-30'],
-    ['syringes', 'Sterile Luer-lock syringes', '100 × 10 mL, individually wrapped, no needles', 1979, 'Amazon', 'https://www.amazon.com/BH-Supplies-10ml-Syringes-Needle/dp/B0CWK19MP5', 'culture',
+    ['syringes', 'Sterile Luer-lock syringes', '100 × 10 mL, individually wrapped, no needles', 1979, 'Amazon', 'https://www.amazon.com/dp/B07KW4KLG2', 'culture',
       'For moving liquid culture: a fresh one for every transfer, at about 20¢ each. Check the listing says Luer lock, not Luer slip.', '10 mL Luer lock syringe sterile individually wrapped', '2026-12-04'],
     ['needles', 'Sterile 16G Luer-lock needles', '20 per pack', 499, 'Microppose', micro('sterile-16g-1-5-inch-luer-lock-syringe-needles?variant=44938332635286'), 'culture',
       'Match to a Luer-lock syringe. Plan for safe disposal of used needles and blades.', '', '2026-12-04'],
-    ['sharps', 'Sharps disposal container', '1 qt, Ever Ready First Aid, locking lid', 695, 'Walmart', walmart('2522653341'), 'culture',
+    ['sharps', 'Sharps disposal container', '1 qt, Alcedo, locking lid', 695, 'Amazon', 'https://www.amazon.com/dp/B0BFJW6X41', 'culture',
       'For used needles and scalpel blades. Close it when it is about three-quarters full and follow your community’s disposal rules.', 'sharps container 1 quart', '2026-12-04'],
     ['parafilm', 'Plate sealing film', '1.25 in × 280 ft, Microppose lab poly film', 1250, 'Myco Labs', 'https://www.mycolabs.com/microppose-laboratory-poly-film-1-25-x-280-ft.aspx', 'culture',
       'Stretch film for wrapping the seam of plates and slants, sold to do Parafilm’s job for less than half its price.', 'laboratory sealing film petri dish', '2026-12-04']
@@ -103,7 +103,7 @@ export const purchaseCatalog = [
     ['agar-mix', 'Malt extract agar premix', '200 g', 1499, 'Midwest Grow Kits', midwest('myco-labs-light-malt-extract-lme-agar-powder-blend-makes-200-agar-plates-200g-7oz'), 'culture',
       'A prepared dry blend. Choose it instead of separately buying agar powder and nutrients for that batch.', '', '2026-11-30'],
     ['agar-powder', 'Plain agar powder', '1 lb', 2399, 'Midwest Grow Kits', midwest('myco-labs-agar-agar-powder-100-pure-high-strength-powder-1-lb'), 'culture',
-      'A gelling ingredient for mixing your own media. A pound is a large supply for a home lab.', '', '2026-11-30'],
+      'A gelling ingredient for mixing your own media. A pound is a large supply for a home lab.', '', '2026-12-04'],
     ['malt', 'Light dry malt extract', '1 lb, Briess Golden Light', 599, 'Beer Meister', 'https://www.beermeister.com/products/briess-cbw-golden-light-dry-malt-extract-1-lb', 'culture',
       'A nutrient ingredient for a recipe that calls for malt extract. A ready-mixed malt extract agar blend already includes nutrients.', '', '2026-12-04'],
     ['dextrose', 'Dextrose / corn sugar', '1 lb', 299, 'Spokane Brewing Supply', 'https://www.spokanebrewingsupply.com/product-page/corn-sugar-dextrose', 'culture',
@@ -123,7 +123,7 @@ export const purchaseCatalog = [
     ['lc-lid', 'Wide-mouth jar lids with filter and port', '6 lids, 0.22 µm filter, self-healing injection port', 750, 'Myco Labs', 'https://www.mycolabs.com/wide-mouth-jar-cultivation-lids-with-injection-port-6-pack.aspx', 'culture',
       'Ready-made lids for Jar A and Jar B, with spares: inject and draw through the port without opening the jar. Replace any lid that rusts.', 'wide mouth mason jar lid filter injection port', '2026-12-04'],
     ['lid-filters', 'Stick-on jar lid filter patches', '50 per pack', 400, 'Microppose', micro('adherable-lid-filters-for-plant-mushroom-tissue-culture-22-micron-fits-1-4-hole?variant=41296091283606'), 'culture block',
-      'Gas-exchange filters for compatible DIY jar lids. Use the manufacturer’s mounting directions.', '', '2026-11-30'],
+      'Gas-exchange filters for compatible DIY jar lids. Use the manufacturer’s mounting directions.', '', '2026-12-04'],
     ['injection-ports', 'Self-healing injection ports', '50, silicone with 3M adhesive', 999, 'Myco Labs', 'https://www.mycolabs.com/reusable-self-healing-injection-ports-50-pack', 'culture block',
       'For compatible DIY lids when you want a syringe access port. Rated for pressure-cooker temperatures. Prepared jars and injection bags already have ports.', '', '2026-12-04']
   ]],
@@ -131,7 +131,7 @@ export const purchaseCatalog = [
     ['rye', 'Whole untreated rye grain', '1 lb', 784, 'True Leaf Market', 'https://trueleafmarket.com/products/rye-grain-seed-organic?variant=38639488968', 'culture block',
       'An example grain for preparing spawn. Buy plain, untreated whole grain and compare local feed or bulk prices.', '', '2026-11-30'],
     ['millet', 'Bulk white millet', '40 lb, dehulled and triple-cleaned', 4799, 'Midwest Grow Kits', midwest('bulk-white-millet-grain-40-lbs'), 'culture block',
-      'Grain for your own spawn jars. UF/IFAS calls millet an excellent oyster spawn grain; its small kernels give many starting points. Forty pounds covers years of jars.', 'white millet for mushroom spawn', '2026-12-02'],
+      'Grain for your own spawn jars. UF/IFAS calls millet an excellent oyster spawn grain; its small kernels give many starting points. Forty pounds covers years of jars.', 'white millet for mushroom spawn', '2026-12-04'],
     ['rye-bulk', 'Bulk organic rye berries', '40 lb', 4499, 'Midwest Grow Kits', midwest('bulk-organic-rye-berries-40-lbs'), 'culture block',
       'The other common spawn grain: larger kernels that hold more water. Either grain works; buy one.', 'rye berries for mushroom spawn', '2026-12-02'],
     ['sterile-grain', 'Pre-sterilized grain bag', '3 lb with injection port', 2299, 'North Spore', north('sterilized-grain-bags-with-injection-ports-3lbs?variant=43067821162598'), 'culture block',
@@ -162,24 +162,24 @@ export const purchaseCatalog = [
       'An example calcium sulfate amendment for recipes that specify gypsum. Check the formulation and ingredient requirements.', '', '2026-12-04']
   ]],
   ['Preparation, containers, and monitoring', [
-    ['canner', 'Presto 16-quart pressure canner', 'Model 01755, dial gauge', 16599, 'Target',
-      'https://www.target.com/p/-/A-1001945125', 'culture block',
+    ['canner', 'Presto 16-quart pressure canner', 'Model 01755, dial gauge', 15999, 'Amazon',
+      'https://www.amazon.com/dp/B000QJJ9NY', 'culture block',
       'For recipes requiring pressure processing. Holds seven quart jars, the same as the 23-quart model. Verify stove compatibility, the correct rack, and the protocol’s operating requirements. Vent a steady stream of steam for 10 minutes before adding the weight, as USDA directs.', '', '2026-12-04'],
     ['integrator-strips', '3M steam integrator strips', '10 Type 5 chemical integrators', 999, 'Midwest Grow Kits', midwest('3m-sterilization-indicator-test-strips-for-autoclaves-and-pressure-cookers-10-pack'), 'culture block',
-      'Bury one in the middle of a grain jar. It changes color only after enough time at sterilizing heat, so it shows whether the center of the jar got there. It is a chemical check, not a spore test.', '', '2026-12-02'],
-    ['bucket', 'Food-safe 5-gallon bucket', '1 Leaktite 70 mil, lid separate', 698, 'Home Depot', depot('300197644'), 'bucket',
+      'Bury one in the middle of a grain jar. It changes color only after enough time at sterilizing heat, so it shows whether the center of the jar got there. It is a chemical check, not a spore test.', '', '2026-12-04'],
+    ['bucket', 'Food-safe 5-gallon bucket', '1 Leaktite 70 mil, lid separate', 598, 'Home Depot', depot('300197644'), 'bucket',
       'Buy two: drill one with ¼-inch holes for fruiting and keep one whole for soaking pellets. Online orders take two or more.', '', '2026-12-04'],
-    ['bucket-lid', 'Lids for the 5-gallon buckets', '3 Leaktite white Easy-Off lids', 762, 'Home Depot', 'https://www.homedepot.com/p/Leaktite-White-Reusable-Easy-Off-Lid-for-5-Gal-Pail-Pack-of-3-209325/203925466', 'bucket',
+    ['bucket-lid', 'Lids for the 5-gallon buckets', '3 Leaktite black lids, $2.98 each', 894, 'Home Depot', 'https://www.homedepot.com/p/Leaktite-5-gal-Black-Paint-Bucket-Lid-6GLDBLK30/202264045', 'bucket',
       'One for the drilled bucket, one for the soaking bucket and a spare. Screw-top lids don’t fit this bucket.', '', '2026-12-04'],
-    ['bucket-2', 'Food-grade 2-gallon buckets with lids', '5 House Naturals pails, screw-on lids', 6375, 'Walmart', walmart('18415024441'), 'bucket',
-      'Opaque and food-grade. Drill two or three for fruiting and keep the rest for later rounds. A plain 2-gallon paint pail costs about $4 but isn’t rated food-grade.', '', '2026-12-02'],
+    ['bucket-2', 'Food-grade 2-gallon buckets with lids', '5 MKS Plastics pails, gasketed lids', 2599, 'Amazon', 'https://www.amazon.com/dp/B0FQFYMLHV', 'bucket',
+      'White, food-grade HDPE. Drill two or three for fruiting and keep the rest for later rounds. The seller can add a delivery charge, so compare checkout totals.', '', '2026-12-04'],
     ['log-bit', 'Brad-point bit for plug spawn', '5/16 in, one bit', 750, 'Field & Forest', field('5-16-brad-point-drill-bit'), 'logs',
       'Common size for plug projects. Match drill diameter and depth to your spawn supplier’s instructions.', '', '2026-11-30'],
     ['log-wax', 'Log inoculation sealing wax', 'Small plug wax tub', 300, 'Field & Forest', field('plug-wax'), 'logs',
       'Seals plugged holes after inoculating logs. A small tub is for a small project.', '', '2026-11-30'],
     ['filter-bags', 'Unicorn 10T filter-patch bags', '50 bags, 0.2 µm', 3499, 'Midwest Grow Kits', midwest('unicorn-medium-spawn-bags-50-pack-10t-0-2-micron-filter'), 'culture block',
       'Choose the bag dimensions and filter suited to your grain or block method. A prepared substrate bag comes in its own container.', '', '2026-12-04'],
-    ['injection-bags', 'Unicorn 10T bags with injection ports', '10 bags, 0.2 µm', 2299, 'North Spore', north('unicorn-10t-inj-mushroom-grow-bags'), 'culture block',
+    ['injection-bags', 'Unicorn 10T bags with injection ports', '10 bags, 0.2 µm', 2699, 'North Spore', north('unicorn-10t-inj-mushroom-grow-bags'), 'culture block',
       'An alternative when your process calls for an injection port on the bag.', '', '2026-12-04'],
     ['sealer', 'Impulse heat sealer', '12 in, PFS-300', 7499, 'Midwest Grow Kits', midwest('bonsai-12-pfs-300-professional-impulse-heat-sealer-with-6mm-8mm-seal-wires'), 'block culture',
       'Useful for repeat runs of compatible filter bags. Match the seal width and film to the bag.', '', '2026-11-30'],
@@ -197,7 +197,7 @@ export const purchaseCatalog = [
   ['Fruiting room and harvest', [
     ['fruit-tote', 'Clear tote for a fruiting chamber', '17 gal SAMLA with lid', 1799, 'IKEA', 'https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s99440774/', 'block bucket',
       'A second tote, separate from your still-air box: drill ¼-inch holes on a 2-inch grid on every side and add a few inches of wet coarse perlite from a garden center.', '', '2026-12-01'],
-    ['clear-bag', 'Large clear plastic bags', '50 HDX 33–39 gal clear bags', 1697, 'Home Depot', depot('326854374'), 'bucket',
+    ['clear-bag', 'Large clear plastic bags', '50 Reli. 33 gal clear bags', 1549, 'Amazon', 'https://www.amazon.com/dp/B0B7QSHG3H', 'bucket',
       'Drape one loosely over the bucket, with a few slits, to hold humidity; reuse it every round. Any large clear bag works.', '', '2026-12-04'],
     ['mister', 'Hand pump fine mister', '12 oz', 499, 'Midwest Grow Kits', midwest('12oz-ultra-fine-atomizing-continuous-spray-pump-mister'), 'kit bucket block',
       'Useful for kits that call for hand misting. Check whether the kit already includes one.', '', '2026-12-04'],
@@ -221,7 +221,7 @@ export const purchaseCatalog = [
       'Useful for a compatible light or fan when simple timed operation fits the setup.', '', '2026-11-30'],
     ['tent-kit', 'Automated fruiting tent bundle', 'BoomRoom II system', 47900, 'North Spore', north('boomroom-ii-automated-martha-tent-mushroom-grow-system'), 'tent',
       'An alternative to assembling the equipment one item at a time. Compare the included cabinet, humidity, and airflow parts.', '', '2026-11-30'],
-    ['scale', 'Digital kitchen scale', 'Etekcity EK6015, 11 lb capacity, 1 g steps', 1399, 'Walmart', 'https://www.walmart.com/c/brand/etekcity-kitchen-tools-gadgets', 'kit bucket bed logs block culture tent',
+    ['scale', 'Digital kitchen scale', 'Etekcity EK6015, 11 lb capacity, 1 g steps', 999, 'Amazon', 'https://www.amazon.com/dp/B0113UZJE2', 'kit bucket bed logs block culture tent',
       'Weigh fresh harvests and larger substrate ingredients in grams. Use a finer scale if your recipe calls for very small amounts.', 'Etekcity EK6015 kitchen scale', '2026-12-04'],
     ['dehydrator', 'Electric food dehydrator', 'Presto Dehydro, model 06300', 5899, 'Presto', 'https://www.gopresto.com/product/presto-dehydro-electric-food-dehydrator-06300', 'kit bucket bed logs block tent',
       'Optional if you want to dry surplus mushrooms. Check tray capacity and follow the appliance instructions.', '', '2026-11-30'],
@@ -310,12 +310,13 @@ function datesText(dates) {
 }
 
 // { earliest, latest, dates, text: 'November 30 and December 1, 2026', stale: [ids older than PRICE_MAX_DAYS] }
-// The check also covers culture sellers, separately priced best-buy alternatives, Amazon, and local pickup.
+// The check also covers culture sellers, separately priced best-buy alternatives and best picks, Amazon, and local pickup.
 export function priceDates(today = isoToday()) {
   const checked = purchaseCatalog.flatMap(([, list]) => list).map(item => [item[0], priceCheckedOn(item)])
     .concat(cultureSellers.map(seller => ['seller:' + seller.id, seller.checked]))
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => row.alts.flatMap((alt, i) => (alt.length === 7 ? [[`best:${row.pick}:${i + 1}`, alt[5]]] : [])))))
-    .concat(Object.keys(amazonBestBuys).map(id => ['amazon-best:' + id, amazonBestChecked]))
+    .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => (row.top?.length === 7 ? [['best-top:' + row.pick, row.top[5]]] : []))))
+    .concat(Object.entries(amazonBestBuys).flatMap(([id, listing]) => (listing[0] === 'pick' ? [] : [['amazon-best:' + id, amazonBestChecked]])))
     .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]));
   const dates = [...new Set(checked.map(([, date]) => date))].sort();
   return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: checked.filter(([, date]) => isStale(date, today)).map(([id]) => id) };
@@ -343,7 +344,7 @@ export const purchaseAdvice = {
   'still-air': ['optional', 'Untested. Buy instead of building only if the box must fold flat, and add weighted flaps to it.'],
   'sab-bags': ['optional', 'The still-air box’s flaps; most kitchens already have gallon zipper bags.'],
   'sab-tape': ['optional', 'Holds the still-air box’s cuffs and flaps, if you have no clear packing tape.'],
-  'sab-tent': ['optional', 'Untested. The cheapest folding box in stock; buy it only if the box must fold flat, and add weighted flaps.'],
+  'sab-tent': ['optional', 'Untested. The folding box with the most ratings of those checked; buy it only if it must fold flat, and add weighted flaps.'],
   'tote-big': ['optional', 'A roomier shell for the still-air box, if you have no suitable tote.'],
   hood: ['skip', 'A still-air box handles plates, vials and jars at this scale.'],
   'scalpel-handle': ['optional', 'Cheaper over time, but each blade needs a foil-wrapped pot cycle.'],
