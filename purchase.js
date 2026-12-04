@@ -5,6 +5,7 @@ import { link } from './tools.js';
 import { R } from './route.js';
 import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
 import { bestBuys } from './best-buys.js';
+import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
 
 // The shopping list opens on the route's first order and the second culture. Everything else the guide
 // has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
@@ -117,13 +118,18 @@ function altLine(alt) {
   return `<li><a href="${escape(url)}">${escape(name)}</a>, ${escape(pack)}: <strong>${altPrice(cents)}</strong> at ${escape(retailer)}.${note ? ` <span>${note}</span>` : ''}</li>`;
 }
 
+function amazonBestLine(pick) {
+  const [asin, label, pack, cents, note] = amazonBestBuys[pick];
+  return `<small class="chooser-why best-amazon"><a href="https://www.amazon.com/dp/${escape(asin)}">Amazon · ${escape(label)}</a><br>${escape(pack)} · <strong>${money(cents)}</strong>${note ? ` · ${escape(note)}` : ''}</small>`;
+}
+
 function bestRow({ need, pick, per, why, alts }, onList) {
   const [, name, pack, cents, retailer, url] = catalog.get(pick);
   const each = per ? `<small class="chooser-why">${money(cents / per[0])} ${per[1]}</small>` : '';
   const listed = onList.has(pick) ? '<span class="fit fit-best">On your list</span>' : '';
   return `<tr id="best-${pick}">
     <th scope="row">${need}</th>
-    <td data-label="Best buy"><div><a href="${escape(url)}">${escape(name)}</a> ${listed}<small class="chooser-why">${escape(pack)} · ${escape(retailer)}</small></div></td>
+    <td data-label="Best buy"><div><a href="${escape(url)}">${escape(name)}</a> ${listed}<small class="chooser-why">${escape(pack)} · ${escape(retailer)}</small>${amazonBestLine(pick)}</div></td>
     <td data-label="Price"><div><strong>${money(cents)}</strong>${each}</div></td>
     <td data-label="Why this one"><div>${why}</div></td>
     <td data-label="Also checked"><div>${alts.length ? `<ul class="best-alts">${alts.map(altLine).join('')}</ul>` : '—'}</div></td>
@@ -139,6 +145,7 @@ function bestSection(state) {
   return `<section class="panel" id="purchase-best">
       <h2>Best buy for every item</h2>
       <p>Everything the route can use, checked against the alternatives: the model to buy, its price, what that works out to per use, and what else was looked at and why it lost. The lists above buy these picks, so their totals already use these prices; “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
+      <p class="help">Amazon links sit beneath each guide pick. Prices reflect the pack shown on <time datetime="${amazonBestChecked}">${longDate(amazonBestChecked)}</time>, before shipping and tax. Compare pack sizes and checkout totals, especially for groceries and bulky items.</p>
       <p class="chips">${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
       ${bestBuys.map(([stage, items, intro], i) => `<h3 class="steps-title" id="purchase-best-${i + 1}">${stage}</h3>${intro ? `<p class="help">${intro}</p>` : ''}
       <div class="table-wrap" tabindex="0" role="region" aria-label="Best buys: ${escape(stage)}">

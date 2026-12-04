@@ -1007,6 +1007,7 @@ body.has-return .footer{padding-bottom:5rem}
 .best-table th[scope=row]{width:9rem}
 .best-table td:nth-child(3){white-space:nowrap}
 .best-table td:nth-child(5){width:34%}
+.best-amazon{margin-top:.55rem}
 .best-alts{margin:0;padding-left:1rem;font-size:.84rem;line-height:1.4}
 .best-alts li+li{margin-top:.35rem}
 .best-alts span{color:var(--muted)}
