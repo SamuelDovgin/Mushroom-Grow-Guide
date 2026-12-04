@@ -13,7 +13,9 @@ import { modules } from './content.js';
 import { cardIds } from './pages.js';
 
 const shortcuts = [
-  ['box', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
+  ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
+  ['syringe', 'Best buys &amp; prices', 'The model to buy for every item, priced per use.', '#purchase/best'],
+  ['box', 'Still-air box guide', 'Build the tested box from a clear tote, or pick one to buy.', '#still-air-box'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
   ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar.', '#calculators/grain'],
@@ -53,7 +55,7 @@ const topics = () => [
   ['grain', 'Species and more', `41 mushrooms compared, your second culture (${R.second.name.toLowerCase()}), why this route, and every source behind the guide.`, ['#mushroom-tiers', 'Choose a species'],
     [[`${R.second.name}, your second culture`, '#mushroom-tiers/lions-mane'], ['Six common mushrooms', '#mushroom-tiers/guide'], ['A strain for summer', '#mushroom-tiers/summer'], ['Why this route', '#grow-methods'], ['After the harvest', '#after-harvest'], ['Sources and evidence', '#resources']]],
   ['box', 'The lab', 'Every sitting at the bench in order, from the pot run to packing a bucket, and how each method works.', ['#lab', 'Cultivation Lab'],
-    [['Your lab sessions', '#lab/order'], ['Clone day card', '#cards/clone'], ['Build a still-air box', '#starter-lab/box'], ['The Instant Pot cycle', '#starter-lab/pot'], ['Where agar is needed', '#starter-lab/agar-plan'], ['Recipes', '#recipes']]],
+    [['Your lab sessions', '#lab/order'], ['Clone day card', '#cards/clone'], ['Build a still-air box', '#still-air-box'], ['The Instant Pot cycle', '#starter-lab/pot'], ['Where agar is needed', '#starter-lab/agar-plan'], ['Recipes', '#recipes']]],
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],

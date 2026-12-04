@@ -4,6 +4,7 @@ import { orderRows, catalog, money } from './cart.js';
 import { link } from './tools.js';
 import { R } from './route.js';
 import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
+import { bestBuys } from './best-buys.js';
 
 // The shopping list opens on the route's first order and the second culture. Everything else the guide
 // has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
@@ -106,6 +107,49 @@ function culturesSection() {
     </section>`;
 }
 
+/* ---------- Best buy for every item ---------- */
+// One table per stage: the pick (its price comes from the catalog), what it costs per use, and the alternatives
+// checked beside it with their own prices and dates.
+// An alternative is its own [name, pack, cents, retailer, url, date, note], or [catalog id, note] for one the catalog prices.
+const altPrice = cents => (cents === null ? 'price not shown' : cents === 0 ? 'free' : money(cents));
+function altLine(alt) {
+  const [name, pack, cents, retailer, url, , note] = alt.length === 2 ? [...catalog.get(alt[0]).slice(1, 6), , alt[1]] : alt;
+  return `<li><a href="${escape(url)}">${escape(name)}</a>, ${escape(pack)}: <strong>${altPrice(cents)}</strong> at ${escape(retailer)}.${note ? ` <span>${note}</span>` : ''}</li>`;
+}
+
+function bestRow({ need, pick, per, why, alts }, onList) {
+  const [, name, pack, cents, retailer, url] = catalog.get(pick);
+  const each = per ? `<small class="chooser-why">${money(cents / per[0])} ${per[1]}</small>` : '';
+  const listed = onList.has(pick) ? '<span class="fit fit-best">On your list</span>' : '';
+  return `<tr id="best-${pick}">
+    <th scope="row">${need}</th>
+    <td data-label="Best buy"><div><a href="${escape(url)}">${escape(name)}</a> ${listed}<small class="chooser-why">${escape(pack)} · ${escape(retailer)}</small></div></td>
+    <td data-label="Price"><div><strong>${money(cents)}</strong>${each}</div></td>
+    <td data-label="Why this one"><div>${why}</div></td>
+    <td data-label="Also checked"><div>${alts.length ? `<ul class="best-alts">${alts.map(altLine).join('')}</ul>` : '—'}</div></td>
+  </tr>`;
+}
+
+function bestSection(state) {
+  const rows = bestBuys.flatMap(([, items]) => items);
+  const variant = chosenVariant(state);
+  const onList = new Set(variantRows(variant, state).flatMap(([, , items]) => items).map(row => row.id).filter(Boolean));
+  const checked = [...new Set(rows.flatMap(row => [row.pick, ...row.alts.filter(alt => alt.length === 2).map(([id]) => id)].map(id => priceCheckedOn(catalog.get(id)))
+    .concat(row.alts.filter(alt => alt.length === 7).map(alt => alt[5]))))].sort();
+  return `<section class="panel" id="purchase-best">
+      <h2>Best buy for every item</h2>
+      <p>Everything the route can use, checked against the alternatives: the model to buy, its price, what that works out to per use, and what else was looked at and why it lost. The lists above buy these picks, so their totals already use these prices; “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
+      <p class="chips">${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
+      ${bestBuys.map(([stage, items, intro], i) => `<h3 class="steps-title" id="purchase-best-${i + 1}">${stage}</h3>${intro ? `<p class="help">${intro}</p>` : ''}
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Best buys: ${escape(stage)}">
+        <table class="oyster-table oyster-table-wide stack-table chooser-table best-table"><caption class="sr-only">Best buys: ${stage}</caption>
+          <thead><tr><th scope="col">For</th><th scope="col">Best buy</th><th scope="col">Price</th><th scope="col">Why this one</th><th scope="col">Also checked</th></tr></thead>
+          <tbody>${items.map(row => bestRow(row, onList)).join('')}</tbody>
+        </table></div>`).join('')}
+      ${checked.length ? `<p class="help">${rows.length} items, checked ${longDate(checked[0])}${checked.length > 1 ? ` to ${longDate(checked.at(-1))}` : ''}. Prices exclude tax and shipping and move with sales; Amazon and third-party Walmart listings change fastest, so check the price before you buy.</p>` : ''}
+    </section>`;
+}
+
 /* ---------- Your list: four versions, with a have-it check on every row ---------- */
 const chosenVariant = state => variantById.get(state.listVariant) ?? variantById.get(defaultVariant);
 
@@ -134,6 +178,7 @@ function listsSection(state) {
   return `<section class="panel shop-lists${state.listHideHave ? ' hide-have' : ''}" id="purchase-lists" data-list-variant-id="${variant.id}">
       <h2>Your list</h2>
       <p>Four versions of the same route, from making nearly everything yourself to buying the hard parts. Pick one, tick what you already have, and the total is what’s left to buy.</p>
+      <p>Every item below is the best-value pick from the <a href="#purchase/best">best-buys table</a>, and the still-air box parts follow the <a href="#still-air-box">still-air box guide</a>.</p>
       <fieldset class="list-toggle"><legend class="sr-only">Which version of the list</legend>
         ${listVariants.map(option => `<label class="list-option${option === variant ? ' is-on' : ''}"><input type="radio" name="list-variant" value="${option.id}" data-list-variant ${option === variant ? 'checked' : ''}><strong>${option.name}</strong><span>${option.short}</span><em data-variant-cost="${option.id}">${variantCost(option, state)}</em></label>`).join('')}
       </fieldset>
@@ -180,10 +225,11 @@ export function purchasePage(state) {
   const counts = { optional: 0, skip: 0 };
   for (const [id] of products) if (!defaultView.has(id)) counts[purchaseAdvice[id]?.[0] ?? 'optional'] += 1;
   return `${listsSection(state)}
+    ${bestSection(state)}
     <section class="panel purchase-guide" id="purchase-route">
       <h2>Everything the guide has priced</h2>
       <p>The catalog behind every version above, with a reason for each item and a link to buy it.</p>
-      <p class="chips"><a class="chip" href="#plan/order">The order in the plan</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#starter-lab/buy">Why each bench item</a><a class="chip" href="#mushroom-tiers">A second species</a><a class="chip" href="#kits">Ready-to-fruit kits</a></p>
+      <p class="chips"><a class="chip" href="#purchase/best">Best buy for every item</a><a class="chip" href="#plan/order">The order in the plan</a><a class="chip" href="#purchase/cultures">Where to buy the cultures</a><a class="chip" href="#starter-lab/buy">Why each bench item</a><a class="chip" href="#mushroom-tiers">A second species</a><a class="chip" href="#kits">Ready-to-fruit kits</a></p>
       <p class="help">The list below opens on the ${route.size} items your route uses and your second culture. The switch shows all ${products.length}: ${counts.optional} optional and ${counts.skip} the plan skips for now, each with a reason. Prices are in USD, checked ${dates.text}; ${dates.stale.length ? `${dates.stale.length} are more than ${PRICE_MAX_DAYS} days old and flagged` : `none is more than ${PRICE_MAX_DAYS} days old`}. Totals use the linked pack sizes and exclude shipping and tax. Amazon links open searches for comparing current offers.</p>
     </section>
     ${culturesSection()}

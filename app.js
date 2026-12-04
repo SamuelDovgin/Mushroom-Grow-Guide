@@ -5,6 +5,7 @@ import { copyGrainTool } from './grain-hydration.js';
 import { filterPapers } from './paper-archive.js';
 import { filterMushroomTiers } from './mushroom-tiers.js';
 import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded } from './purchase.js';
+import { refreshSabTotal } from './still-air-box.js';
 import { sortRankList, showPath } from './storage-paths.js';
 import { refreshBankPlan, submitBank, bankAction, bankTracker } from './bank-log.js';
 import { initLifeChart } from './culture-bank.js';
@@ -218,6 +219,7 @@ function printCard(id) {
 
 /* ---------- Events ---------- */
 view.addEventListener('input', event => {
+  if (event.target.form?.hasAttribute('data-sab-shopping')) refreshSabTotal(event.target.form);
   if (event.target.form?.dataset.tool) refreshAnyTool(event.target.form);
   if (event.target.form?.hasAttribute('data-tier-filters')) filterMushroomTiers(event.target.form);
   if (event.target.form?.hasAttribute('data-paper-filters')) filterPapers(event.target.form);

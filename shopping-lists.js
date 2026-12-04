@@ -12,16 +12,18 @@ const S = R.smallBucket, G = R.grainJar;
 const perLb = id => price(id) / parseFloat(catalog.get(id)[2]);
 
 // What one more small bucket costs: about half a pound of dry grain per bucket (it roughly doubles as it soaks up
-// water) and the bucket's pellets. The bought-grain version spends part of a 3 lb sterile bag instead.
+// water) and the bucket's pellets. The bought-grain version spends one of a pair of sterile rye bags on two buckets instead.
 const pellets = Math.round(perLb('hardwood') * S.pelletsLb);
 const homeGrain = Math.round(perLb('millet') * 0.5) + pellets;
-const boughtGrain = Math.round(price('sterile-grain') * 1.2 / R.grain.bagLb) + pellets;
+const boughtGrain = Math.round(price('rye-bags') / 4) + pellets;
 const planBucket = price('sterile-grain') + Math.round(perLb('hardwood') * R.bucket.pelletsLb);
 
 // The rows every make-it-yourself version shares.
 const bench = ['Still-air box and tools', 'now', [
-  ['clear-tote', 1, 'Becomes the still-air box once you melt two arm holes in it.'],
-  ['alcohol', 2, 'For the box, gloves, jar tops and ports. 70% works better than 91% or 99%.'],
+  ['clear-tote', 1, 'Becomes the shell of the still-air box. Reuse a suitable tote if you have one.'],
+  ['sab-covers', 1, 'Two become the elastic cuffs on the arm holes.'],
+  ['hole-saw', 1, 'Its 4 in saw cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.'],
+  ['alcohol', 1, 'A 32 oz bottle for the box, gloves, jar tops and ports. 70% works better than 91% or 99%.'],
   ['gloves', 1, 'Easier to keep clean than skin.'],
   ['scalpels', 1, 'One per session, straight from the wrapper.'],
   ['syringes', 1, 'Move broth from Jar A to Jar B, and from Jar B into grain jars.'],
@@ -38,11 +40,11 @@ const agar = ['Agar plates and the vault, made at home', 'now', [
 const lids = ['Broth jars, with lids you make', 'now', [
   ['pint-jars', 1, 'Two broth jars, two agar jars, one to stand the vials in, and grain jars.'],
   ['injection-ports', 1, 'Drill a small hole in a canning lid and stick a port over it: a needle goes through and it reseals.'],
-  ['lid-filters', 1, 'Drill a ¼-inch hole and stick a 0.3 µm filter over it, so the jar breathes but keeps spores out.']
+  ['lid-filters', 1, 'Drill a ¼-inch hole and stick a 0.22 µm filter over it, so the jar breathes but keeps spores out.']
 ]];
 const buckets = ['Buckets and fruiting', 'now', [
   ['bucket', 1, `Kept whole: hydrate pellets for two small buckets at a time, or pasteurize straw in your pillowcase.`],
-  ['bucket-lid', 1, 'Covers the hydrating bucket while it cools overnight.'],
+  ['bucket-lid', 1, 'Three lids: one covers the hydrating bucket while it cools overnight.'],
   ['bucket-2', 1, `Drill ¼-inch holes about ${R.bucket.holeSpacingIn} inches apart (${S.holes} a bucket) and ${S.drains} ⅛-inch drain holes. Each takes ${S.pelletsLb} lb of pellets, ${S.waterLb} lb (${S.waterGal} gallon) of boiling water and ${S.grainLb} lb of grain.`],
   ['hardwood', 1, `Forty pounds fills about ten 2-gallon buckets at ${S.pelletsLb} lb each.`],
   ['clear-bag', 1, 'Drape one loosely over each bucket once pins show.'],
@@ -60,6 +62,7 @@ const have = extra => ['You already have these', 'have', [
   ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', false],
   ['', 1, 'A drill with ¼-inch and ⅛-inch bits, for lids and buckets.', 'Drill and bits', false],
   ['', 1, 'Aluminum foil, a stockpot for simmering grain, an oven mitt, paper towels, labels and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
+  ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the still-air box’s flaps.', 'Flap supplies', false],
   ...extra
 ]];
 
@@ -92,12 +95,12 @@ export const listVariants = [
   },
   {
     id: 'buy-grain', name: 'Make the rest, buy the grain', short: 'Homemade plates, broth and lids; grain bought sterile.',
-    summary: `You make plates, broth and lids, and buy grain sterile, since grain is the hardest thing to sterilize at home. A 3 lb bag spawns two or three 2-gallon buckets, so after the first order a bucket costs about ${money(boughtGrain)}.`,
+    summary: `You make plates, broth and lids, and buy grain sterile, since grain is the hardest thing to sterilize at home. A pair of 2¼–2½ lb rye bags spawns four 2-gallon buckets, so after the first order a bucket costs about ${money(boughtGrain)}.`,
     caveat: 'A good way to start while you test the Pro with grain jars on the side. Switch to making grain once the integrator strips and control jars pass.',
     perBucket: [boughtGrain, `${S.gallons}-gallon bucket, bought grain`],
     groups: [bench, agar, lids,
       ['Grain, bought sterile', 'now', [
-        ['sterile-grain', 1, `A sterile 3 lb bag with an injection port: about ${S.grainLb} lb into each 2-gallon bucket.`]
+        ['rye-bags', 1, `Two sterile rye bags with injection ports. Each bag spawns two 2-gallon buckets, about ${S.grainLb} lb apiece.`]
       ]],
       buckets, later, have([])]
   },

@@ -1,5 +1,6 @@
 import { R, rules, sessions, schedule } from './route.js';
 import { sourcesLine, toc, docLayout } from './ui.js';
+import { sabCard, sabTitle } from './still-air-box.js';
 
 // Six printable bench cards, one per sitting at the bench. Every number comes from route.js, so a
 // reprint always matches the plan. "Print" buttons carry data-print-card="<id>" or "all": app.js sets
@@ -253,12 +254,14 @@ function sessionCard([id, title], index) {
 }
 
 export function cardsPage() {
-  return docLayout(toc('cards', 'Bench cards', sessions), `
+  const entries = [['sab', sabTitle], ...sessions];
+  return docLayout(toc('cards', 'Bench cards', entries), `
   <section class="panel cards-intro">
-    <h2>One card per sitting</h2>
-    <p>Each card holds one session at the bench: what to lay out, the moves in order, the numbers, what to label and what to check afterwards. Print the one you need, prop it beside the still-air box, and work down it with gloved hands.</p>
-    <div class="form-actions"><button class="button" type="button" data-print-card="all">Print all ${numberWords[sessions.length] ?? sessions.length}</button><a class="button secondary" href="#plan">Open the plan</a></div>
-    <p class="help">Every number on a card comes from the plan, so a reprint always matches it. Black and white is fine; each card fits one sheet.</p>
+    <h2>One card to build the box, one per sitting</h2>
+    <p>The first card is for the workshop: what to buy, the sizes and the build. Each session card holds one sitting at the bench: what to lay out, the moves in order, the numbers, what to label and what to check afterwards. Print the one you need, prop it beside the still-air box, and work down it with gloved hands.</p>
+    <div class="form-actions"><button class="button" type="button" data-print-card="all">Print all ${numberWords[entries.length] ?? entries.length}</button><a class="button secondary" href="#still-air-box">The still-air box guide</a><a class="chip" href="#plan">Open the plan</a></div>
+    <p class="help">Every number on a session card comes from the plan, so a reprint always matches it. Black and white is fine; each card fits one sheet.</p>
   </section>
+  ${sabCard()}
   ${sessions.map(sessionCard).join('')}`);
 }

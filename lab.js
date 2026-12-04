@@ -17,7 +17,7 @@ const sessionLine = {
 
 // [route#anchor, title, what it covers]
 const methods = [
-  ['starter-lab/box', 'Build a still-air box', 'The clear tote that keeps air still while a plate or jar is open.'],
+  ['still-air-box', 'Build a covered still-air box', 'Build or buy, the study behind the design, the parts, the sizes and the routine.'],
   ['starter-lab/pot', 'The Instant Pot cycle', 'Water, setting, time and release for the Pro, and why every run carries a control.'],
   ['starter-lab/agar-plan', 'Where agar is needed', 'Every plate and slant the route uses, step by step and year by year.'],
   ['starter-lab/broth', 'Liquid culture broth', 'Jar A and Jar B: the recipe, the lids and how long each keeps.'],

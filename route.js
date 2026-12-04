@@ -132,8 +132,10 @@ export const agarUse = [
 // Tier 'now' is bought before clone day; 'later' only if you pour your own plates; 'have' you probably own.
 export const firstOrder = [
   ['Still-air box and tools', 'now', [
-    ['clear-tote', 1, 'Becomes the still-air box once you melt two arm holes in it.'],
-    ['alcohol', 2, 'For the box, gloves, jar and vial tops, and ports. 70% works better than 91% or 99%.'],
+    ['clear-tote', 1, 'Becomes the shell of the still-air box. Reuse a suitable tote if you have one.'],
+    ['sab-covers', 1, 'Two become the elastic cuffs on the arm holes.'],
+    ['hole-saw', 1, 'Its 4 in saw cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.'],
+    ['alcohol', 1, 'A 32 oz bottle for the box, gloves, jar and vial tops, and ports. 70% works better than 91% or 99%.'],
     ['gloves', 1, 'Easier to keep clean than skin.'],
     ['scalpels', 1, 'One per session, straight from the wrapper, with no flame.'],
     ['syringes', 1, 'Move culture from Jar A to Jar B and from Jar B to grain.'],
@@ -147,14 +149,14 @@ export const firstOrder = [
     ['distilled-water', 1, 'For vials, broth and agar. Never bacteriostatic water.']
   ]],
   ['Broth for Jar A and Jar B', 'now', [
-    ['lc-lid', 2, 'A filtered injection-port lid for each 16 oz jar, so you can inject and draw without opening it.'],
+    ['lc-lid', 1, 'Six filtered injection-port lids: one for each 16 oz jar and spares, so you can inject and draw without opening a jar.'],
     ['malt', 1, 'Light dry malt extract: 6 g for Jar A, 7 g for Jar B, and the agar if you pour your own.']
   ]],
   ['The first bucket', 'now', [
     ['sterile-grain', 1, 'A sterile 3 lb bag with an injection port, so the Pro never handles dense grain.'],
     ['hardwood', 1, 'A 40 lb bag of plain hardwood pellets fills about four buckets.'],
     ['bucket', 2, 'One to drill, one kept whole for hydrating pellets.'],
-    ['bucket-lid', 1, 'For the drilled bucket.'],
+    ['bucket-lid', 1, 'Three lids: the drilled bucket, the soaking bucket and a spare.'],
     ['clear-bag', 1, 'A pack of large clear bags to drape over the bucket.'],
     ['mister', 1, 'For misting under the bag.'],
     ['hygrometer', 1, 'Shows room temperature and humidity at the bucket.']
@@ -168,6 +170,7 @@ export const firstOrder = [
     ['', 5, 'Wide-mouth pint (16 oz) Mason jars: two for broth, two for agar, one to hold the vials in the pot.', 'Pint wide-mouth Mason jars'],
     ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale'],
     ['', 1, 'Aluminum foil, an oven mitt, paper towels, a spray bottle, labels and a small lidded box for the fridge.', 'Kitchen odds and ends'],
+    ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the box’s flaps.', 'Flap supplies'],
     ['', 1, 'Your 6-quart Instant Pot Pro, the sterilizer.', '6-quart Instant Pot Pro'],
     ['', 1, 'A drill with ¼-inch and ⅛-inch bits, and a tray for the bucket.', 'Drill and tray']
   ]]
@@ -187,6 +190,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-04', 'Build the still-air box from a rigid clear tote with an elastic cuff and a weighted outer flap on each arm hole. Buy a box only if it must fold flat, and add the same flaps to it.', 'The one controlled test of still-air box designs (Kosel and Ropret, 2021) found that cuffs plus weighted flaps, with the inside sprayed with 70% ethanol, held airborne microbes as low as a sealed glovebox, while cuffs alone measured no better than open holes. No bought box or tent has been tested.', ['still-air-box', 'starter-lab', 'purchase', 'cards']],
   ['2026-12-02', `Start from a ${'Back to the Roots'} oyster kit: fruit it, clone a young pearl oyster onto agar, and bank the clone. Do the same with ${'lion’s mane'} from a kit bought on sale.`, 'Fruiting a kit teaches the fruiting half first, and a clone of a healthy mushroom gives a culture for the price of the kit. Pearl oyster is the same species as blue oyster, so the vault, the working line and the bucket stay as they were. The Harbor Blue syringe stays the fallback if a clone fails or a named strain is wanted.', ['plan', 'today', 'kits', 'cards']],
   ['2026-12-02', 'Lion’s mane fruits from sterile, supplemented bags, not the pellet bucket.', 'Its sellers fruit it from supplemented sawdust; on plain oak pellets it is untested. The Instant Pot does not sterilize dense blocks, so the bags are bought sterile.', ['plan', 'mushroom-tiers']],
   ['2026-12-01', `Add ${R.second.name.toLowerCase()} as a second culture, bought as a Myco Labs syringe beside the first order. Blue oyster stays ‘${R.strain.short}’ from ${R.strain.seller}.`, 'Lion’s mane is a different family with a different texture, banks in the fridge, and fruits in the same cool room. Myco Labs had it in stock at $12.50 with about $6 shipping, while North Spore’s named lion’s mane strain was out of stock. Harbor Blue stays the parent: it is a named strain you can buy again, and North Spore replaces a bad culture within 30 days, long enough to read the first plates.', ['purchase', 'mushroom-tiers'], '2026-12-02'],

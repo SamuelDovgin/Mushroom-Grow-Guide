@@ -25,6 +25,7 @@ import { startPage } from './start.js';
 import { labPage } from './lab.js';
 import { recipesPage } from './recipes.js';
 import { setupPage } from './setup.js';
+import { stillAirBoxPage } from './still-air-box.js';
 import { displayDate } from './journal.js';
 
 // A card's id is its module and position, unless it carries its own as a sixth element (the restored cards do).
@@ -70,7 +71,7 @@ function hubPage(routes, intro = '') {
   return `${intro}<ul class="hub-grid">${routes.map(route => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${routeData[route][1]}</span></a></li>`).join('')}</ul>`;
 }
 // The deeper pages behind the plan, from every menu group.
-const referenceRoutes = ['grow-methods', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'paper-archive', 'decision-log'];
+const referenceRoutes = ['grow-methods', 'still-air-box', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'paper-archive', 'decision-log'];
 
 function decisionLogPage() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Decision log">
@@ -97,6 +98,7 @@ export function renderPage(route, state) {
     case 'start': return startPage(state, moduleCards(state, 'start'));
     case 'finder': return finderPage();
     case 'lab': return labPage();
+    case 'still-air-box': return stillAirBoxPage();
     case 'recipes': return recipesPage(moduleCards(state, 'recipes'));
     case 'setup': return setupPage(state);
     case 'grow-methods': return growMethodsPage();

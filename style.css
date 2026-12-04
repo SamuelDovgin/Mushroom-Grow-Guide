@@ -1002,6 +1002,14 @@ body.has-return .footer{padding-bottom:5rem}
 .chooser-table td{vertical-align:top}
 .chooser-table .fit{white-space:normal}
 .chooser-why{display:block;margin-top:.25rem;font-size:.78rem;line-height:1.35;color:var(--muted)}
+/* Best buys (#purchase/best): the pick, its price and per-use cost, and the alternatives checked beside it */
+.best-table{min-width:62rem}
+.best-table th[scope=row]{width:9rem}
+.best-table td:nth-child(3){white-space:nowrap}
+.best-table td:nth-child(5){width:34%}
+.best-alts{margin:0;padding-left:1rem;font-size:.84rem;line-height:1.4}
+.best-alts li+li{margin-top:.35rem}
+.best-alts span{color:var(--muted)}
 .tier-summer{margin-top:1.1rem}
 .tier-summer p{margin:0}
 .tier-summer p + p{margin-top:.45rem}
@@ -1022,6 +1030,8 @@ body.has-return .footer{padding-bottom:5rem}
   .chooser-fields,.purchase-sums,.tier-guide-list{grid-template-columns:1fr}
   .chooser-table{min-width:0}
   .chooser-table td{grid-template-columns:7.5rem minmax(0,1fr)}
+  .best-table th[scope=row],.best-table td:nth-child(5){width:auto}
+  .best-table td:nth-child(3){white-space:normal}
 }
 
 /* 13. Learning cards, kits, after the harvest, sources ------------------------------------------------ */
@@ -1128,6 +1138,27 @@ Merged into style.css at the end of the rebuild. */
 .sc-rules ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem}
 .sc-rules li{color:var(--amber-ink);font-size:.95rem}
 .card-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:1.1rem}
+.sab-buy-list{list-style:none;margin:.4rem 0 0;padding:0;border-top:1px solid var(--line)}
+.sab-buy-list li{border-bottom:1px solid var(--line);padding:.4rem 0}
+.sab-buy-list label{display:grid;grid-template-columns:1rem minmax(0,1fr) auto;align-items:baseline;gap:.5rem;cursor:pointer}
+.sab-buy-list input{accent-color:var(--green);margin:0}
+.sab-buy-list small{display:block;margin-left:1.5rem;color:var(--muted)}
+.sab-buy-list label:has(input:not(:checked)){color:var(--muted)}
+.sab-total{display:flex;justify-content:space-between;gap:.5rem;margin-top:.5rem;font-weight:750}
+.sab-note{margin-top:.5rem;font-size:.88rem;color:var(--muted)}
+.sab-card .sc-numbers dd{font-weight:500}
+/* Still-air box guide */
+.sab-form-title{font-weight:700}
+.sab-specs{margin:1rem 0;border-top:1px solid var(--line)}
+.sab-specs div{display:grid;grid-template-columns:minmax(6.5rem,20%) minmax(0,1fr);gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.sab-specs dt{font-weight:750;color:var(--forest)}
+.sab-specs dd{margin:0;max-width:80ch}
+.sab-card .sab-specs div{grid-template-columns:minmax(5.5rem,30%) minmax(0,1fr)}
+.sab-card .sab-specs dt{font-size:.9rem;font-weight:600;color:var(--muted)}
+.sab-findings,.sab-checks{margin:1rem 0;padding-left:1.2rem;display:grid;gap:.5rem;max-width:85ch}
+.sab-why{color:var(--muted)!important;font-size:.93rem}
+.sab-routine .lab-sources{margin-top:.6rem!important}
+.sab-metrics dd{font-size:clamp(1.05rem,2.4vw,1.7rem)}
 @media (min-width:760px){
   .sc-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
@@ -1147,6 +1178,7 @@ Merged into style.css at the end of the rebuild. */
   body[data-print] #view,body[data-print] .doc-layout,body[data-print] .doc-body{display:block!important;width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important}
   body[data-print] .session-card{display:none!important}
   body[data-print="all"] .session-card,
+  body[data-print="sab"] .session-card[data-card="sab"],
   body[data-print="pot"] .session-card[data-card="pot"],
   body[data-print="syringe"] .session-card[data-card="syringe"],
   body[data-print="cleanup"] .session-card[data-card="cleanup"],
@@ -1180,6 +1212,9 @@ Merged into style.css at the end of the rebuild. */
   .sc-rules{padding:5pt 8pt;border:1pt solid #000;border-left:3pt solid #000;border-radius:0}
   .sc-rules ul{gap:2pt}
   .sc-rules li{font-size:10.5pt;line-height:1.25}
+  .sab-card .sc-numbers dt,.sab-card .sc-numbers dd,.sab-card .sc-block p,.sab-card .sc-moves li{font-size:10pt}
+  .sab-card .sab-note,.sab-buy-list small{font-size:9pt}
+  .sab-buy-list li{padding:2pt 0;font-size:10pt}
 }
 .metrics-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .metrics-4 dd{font-size:clamp(1rem,2vw,1.5rem)}
@@ -1263,7 +1298,7 @@ Merged into style.css at the end of the rebuild. */
 @media (max-width:560px){.lab-sessions>li{grid-template-columns:minmax(0,1fr);gap:.3rem}}
 
 /* ---------- Home: quick links and the whole guide ---------- */
-.home-shortcut-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem;list-style:none;margin:.8rem 0 0;padding:0}
+.home-shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;list-style:none;margin:.8rem 0 0;padding:0}
 .home-shortcut{grid-template-rows:auto auto 1fr;align-content:start;padding:.8rem .9rem}
 .home-shortcut-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .home-shortcut-top .sg-icon{width:34px;height:34px}
@@ -1271,8 +1306,7 @@ Merged into style.css at the end of the rebuild. */
 .home-shortcut strong{font-size:1.12rem;line-height:1.2}
 .home-shortcut>span:last-child{line-height:1.35}
 .home-shortcut:hover strong{text-decoration:underline}
-@media (max-width:999px){.home-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:680px){.home-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.home-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:360px){.home-shortcut-grid{grid-template-columns:minmax(0,1fr)}}
 .home-guide{padding:clamp(1.2rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);box-shadow:0 10px 30px rgba(23,48,38,.07)}
 .home-guide-head{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap}

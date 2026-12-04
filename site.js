@@ -4,10 +4,11 @@ export const routeData = {
   start: ['Start here', 'Your kit, a first-kit checklist, the first weeks on one clock, and the questions every first grow raises.', 'Start here', '2026-12-02'],
   finder: ['Find your method', 'Three questions about your goal, budget and room, and one suggestion for where to start.', 'Find your method', '2026-12-02'],
   lab: ['Cultivation Lab', 'Every sitting at the bench in order, with its day, its printable card and the method behind it.', 'Cultivation Lab', '2026-12-02'],
+  'still-air-box': ['Still-air box guide', 'Build or buy, what the one controlled study found, the covered box built from a clear tote you own, and the routine that keeps the air still.', 'Still-air box', '2026-12-04'],
   recipes: ['Cultivation recipes', 'The route’s agar, broth, pot run and bucket in one place, and the published protocols the guide draws on.', 'Recipes', '2026-12-02'],
   setup: ['My setup', 'Your two cultures, your bench and room, and the routine you are building toward, read from your records.', 'My setup', '2026-12-02'],
   plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-02'],
-  cards: ['Bench cards', 'Six one-page cards for the six sessions at the bench. Print one, prop it beside the still-air box, and work down it with gloved hands.', 'Bench cards', '2026-12-02'],
+  cards: ['Bench cards', 'One printable card for building the still-air box, then one for each session at the bench. Print one, prop it beside the box, and work down it with gloved hands.', 'Bench cards', '2026-12-04'],
   fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
   today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-02'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
@@ -36,7 +37,7 @@ export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] 
 export const siteMap = [
   ['Start', ['start', 'plan', 'kits', 'finder', 'purchase']],
   ['Learn', ['learn', 'mushroom-tiers', 'grow-methods', 'after-harvest', 'reference', 'resources', 'paper-archive']],
-  ['Lab', ['lab', 'starter-lab', 'culture-bank', 'cards', 'recipes']],
+  ['Lab', ['lab', 'still-air-box', 'starter-lab', 'culture-bank', 'cards', 'recipes']],
   ['Grow', ['today', 'fix', 'setup', 'calculators', 'trials']],
   ['Records', ['records', 'grows', 'bank-log', 'decision-log']]
 ];
@@ -69,12 +70,12 @@ export const anchorPrefix = {
   purchase: 'purchase-', trials: 'trial-', calculators: 'calc-', reference: 'ref-', learn: 'module-', 'grow-methods': 'grow-',
   'starter-lab': 'starter-', 'culture-bank': 'bank-', 'mushroom-tiers': 'mushroom-tiers/', 'after-harvest': 'harvest-',
   kits: 'kits-', resources: 'src-', 'paper-archive': 'paper-', 'decision-log': 'decision-', start: 'start-', finder: 'finder-', lab: 'lab-',
-  recipes: 'recipes-', setup: 'setup-'
+  recipes: 'recipes-', setup: 'setup-', 'still-air-box': 'sab-'
 };
 
 // Pages where an in-page link scrolls instead of re-rendering.
 export const documentRoutes = new Set(['plan', 'cards', 'fix', 'today', 'records', 'trials', 'calculators', 'reference', 'learn', 'grow-methods',
-  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'paper-archive', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup']);
+  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'paper-archive', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup', 'still-air-box']);
 
 export function resolveHash(hash) {
   const full = legacy[hash];

@@ -1,6 +1,7 @@
 import { card, sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
 import { R, agarUse, rules } from './route.js';
 import { catalog, price, money, orderList, orderTotal, orderSpec, addItems } from './cart.js';
+import { sabKitCents } from './still-air-box.js';
 
 // Bench and methods: the detail behind the bench steps in the plan. Still-air box, 70% alcohol,
 // disposable tools, the Instant Pot Pro as the sterilizer, jars and lids, agar, broth and vials.
@@ -25,9 +26,9 @@ const ruleNote = id => {
 // [catalog id or '', label, why]
 const extras = [
   ['Optional', 'optional', [
-    ['still-air', 'NocBox still-air box', 'Buy instead of building if you want a collapsible box with adjustable arm ports.'],
+    ['still-air', 'NocBox still-air box', 'Untested. Buy instead of building only if the box must fold flat, and add weighted flaps.'],
     ['scalpel-handle', 'Reusable scalpel handle and blades', 'Cheaper over time, but each blade needs a foil-wrapped pressure cycle.'],
-    ['parafilm', 'Parafilm sealing film', 'Seals plate and slant seams; one roll lasts years. Screw-cap vials don’t need it.'],
+    ['parafilm', 'Plate sealing film', 'Seals plate and slant seams; one roll lasts years. Screw-cap vials don’t need it.'],
     ['agar-mix', 'Malt extract agar premix', 'One powder instead of agar plus malt, if you pour your own plates.'],
     ['broth-kit', 'Sterile liquid culture broth kit', 'If you would rather not cook your own broth.']
   ]],
@@ -50,34 +51,6 @@ const extrasPanel = () => `<section class="panel kit extras-panel" aria-labelled
   <div class="kit-head"><div><h3 id="extras-title">Optional, or skip for now</h3><p>Nothing here is needed for the route. Prices are from the same shopping list.</p></div></div>
   <div class="kit-groups">${extras.map(([group, tier, items]) => `<section class="kit-group"><h4>${group}</h4><ul class="kit-list">${items.map(item => extraRow(tier, item)).join('')}</ul></section>`).join('')}</div>
 </section>`;
-
-/* ---------- Still-air box ---------- */
-const boxDiagram = `<figure class="box-figure">
-  <svg viewBox="0 0 520 290" role="img" aria-labelledby="box-svg-title">
-    <title id="box-svg-title">A clear tote turned upside down on its own lid, with two round arm holes low on the front wall and plates in the middle of the floor</title>
-    <rect x="34" y="246" width="452" height="18" rx="5" fill="var(--sage)" stroke="var(--green)" stroke-width="1.5"/>
-    <path d="M58 246 L84 54 Q86 44 96 44 L424 44 Q434 44 436 54 L462 246 Z" fill="rgb(255 253 247 / .7)" stroke="var(--forest)" stroke-width="2"/>
-    <path d="M98 62 L420 62" stroke="var(--line-strong)" stroke-width="1.5"/>
-    <circle cx="178" cy="198" r="34" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
-    <circle cx="342" cy="198" r="34" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
-    <ellipse cx="236" cy="238" rx="30" ry="6" fill="#e9e1c8" stroke="var(--green)" stroke-width="1.2"/>
-    <ellipse cx="286" cy="238" rx="30" ry="6" fill="#e9e1c8" stroke="var(--green)" stroke-width="1.2"/>
-    <ellipse cx="261" cy="231" rx="30" ry="6" fill="#efe8d2" stroke="var(--green)" stroke-width="1.2"/>
-    <g font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
-      <circle cx="260" cy="24" r="13" fill="var(--forest)"/><text x="260" y="29">1</text>
-      <circle cx="497" cy="255" r="13" fill="var(--forest)"/><text x="497" y="260">2</text>
-      <circle cx="178" cy="198" r="13" fill="var(--forest)"/><text x="178" y="203">3</text>
-      <circle cx="261" cy="206" r="13" fill="var(--forest)"/><text x="261" y="211">4</text>
-    </g>
-    <path d="M260 37 L260 44" stroke="var(--forest)" stroke-width="2"/>
-  </svg>
-  <figcaption><ol class="box-key">
-    <li><strong>Clear tub, upside down.</strong> The base of the tote becomes the roof, so you can see straight in.</li>
-    <li><strong>Locking lid is the floor.</strong> Clip the tub onto it so the box sits snug.</li>
-    <li><strong>Two arm holes about 4 inches across,</strong> set at your natural elbow width. Err on the wide side.</li>
-    <li><strong>Work low and in the middle,</strong> with plates and vials laid out before you start.</li>
-  </ol></figcaption>
-</figure>`;
 
 /* ---------- Instant Pot ---------- */
 const potTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-label="What goes in the Instant Pot and for how long">
@@ -155,7 +128,7 @@ const lidTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-
   <table class="oyster-table oyster-table-wide stack-table lid-table"><caption>Pick the lid by what is inside</caption>
     <thead><tr><th scope="col">What’s inside</th><th scope="col">Container</th><th scope="col">Lid</th><th scope="col">In the pot and after</th></tr></thead>
     <tbody>
-      <tr class="is-pick"><th scope="row">Broth: Jar A and Jar B</th><td data-label="Container">${R.broth.jarOz} oz wide-mouth jar, less than ${R.broth.maxMl} mL of broth</td><td data-label="Lid"><strong>Filtered injection-port lid</strong>: a 0.22 µm gas-exchange filter plus a self-healing port, ${money(price('lc-lid'))} each</td><td data-label="In the pot and after">Finger-tight with foil over it. Inject and draw through the port without opening the jar. Keep the filter dry.</td></tr>
+      <tr class="is-pick"><th scope="row">Broth: Jar A and Jar B</th><td data-label="Container">${R.broth.jarOz} oz wide-mouth jar, less than ${R.broth.maxMl} mL of broth</td><td data-label="Lid"><strong>Filtered injection-port lid</strong>: a 0.22 µm gas-exchange filter plus a self-healing port, ${money(price('lc-lid'))} for six</td><td data-label="In the pot and after">Finger-tight with foil over it. Inject and draw through the port without opening the jar. Keep the filter dry.</td></tr>
       <tr><th scope="row">Agar to pour</th><td data-label="Container">Wide-mouth pint jar, half full at most</td><td data-label="Lid">Foil, or the band backed off a little</td><td data-label="In the pot and after">Pour into plates in the still-air box once you can hold the jar.</td></tr>
       <tr><th scope="row">Vault vials</th><td data-label="Container">${R.bank.vialMl} mL screw-cap cryovials, standing in a pint jar</td><td data-label="Lid">Their own caps, loosened a quarter turn</td><td data-label="In the pot and after">Tighten every cap inside the box once cool.</td></tr>
       <tr><th scope="row">Backup slants</th><td data-label="Container">Bought pre-poured screw-cap tubes</td><td data-label="Lid">Their own caps</td><td data-label="In the pot and after">Never in the pot: they arrive sterile.</td></tr>
@@ -242,32 +215,18 @@ export function starterLabPage() {
     ${sectionHeading('starter-buy', '01 / SHOPPING', 'What to buy', 'The whole first order in one list: the bench, the vault, the broth jars and the first bucket, with one total.')}
     ${orderList({ id: 'starter-order' })}
     ${extrasPanel()}
-    <p class="help">Choose one route for the still-air box: build it from the tote in the first order, or buy the NocBox and leave the tote off.</p>
+    <p class="help">The still-air box parts are in the order above. How to build it, and every bought alternative, are in the <a href="#still-air-box">still-air box guide</a>.</p>
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('starter-box', '02 / WORKSPACE', 'Build a still-air box (or buy one)', 'A clear box that keeps air still while you open plates and vials. Build one from a tote in about ten minutes.')}
+    ${sectionHeading('starter-box', '02 / WORKSPACE', 'The still-air box', 'A clear tote that keeps the air still while plates and vials are open. It has its own guide, with the study behind it.')}
     <div class="compare-pair">
-      <div class="good"><h3>Build it</h3><span class="big">${money(price('clear-tote'))}</span><p>Clear tote with a locking lid plus an empty can. Rigid, easy to see through, and you choose the hole spacing. The recommended pick.</p></div>
-      <div><h3>Buy a NocBox</h3><span class="big">${money(price('still-air'))}</span><p>Collapsible, with adjustable arm ports, a side port for cords and zippered doors for loading and cleaning.</p></div>
+      <div class="good"><h3>Build the covered box</h3><span class="big">${money(sabKitCents())}</span><p>A rigid clear tote upside down on its lid, with an elastic cuff and a weighted flap on each arm hole. It is the one design a study has tested: sprayed with 70% alcohol, it was as clean inside as a sealed glovebox.</p><p><a class="button" href="#still-air-box">Open the still-air box guide</a></p></div>
+      <div><h3>Or buy one</h3><span class="big">from ${money(price('sab-tent'))}</span><p>Pop-up tents and the NocBox fold flat but are untested, and elastic cuffs alone did nothing measurable in the study, so add weighted flaps. <a href="#still-air-box/options">Every option compared</a></p></div>
     </div>
-    ${boxDiagram}
-    <h3 class="steps-title">Build it</h3>
-    <ol class="steps">
-      <li><h3>Pick the tote</h3><p>Clear, with a locking lid. Fungi Academy suggests 80–110 quarts for elbow room; a smaller tote such as the 17-gallon (68-quart) IKEA SAMLA in the shopping list is enough for plates, vials and pint jars.</p></li>
-      <li><h3>Flip it and mark the holes</h3><p>Set the tub upside down on its lid. Sit as if you were working, slide your forearms under the front edge, and mark where they fall naturally. Draw two circles about 4 inches across at that width. Too wide is more comfortable than too narrow.</p></li>
-      <li><h3>Melt the holes</h3><p>Heat the bottom of a metal can at least 4 inches across on the stove or with a torch, then press it through the plastic at each mark. Hold the can with pliers or a thick mitt and open a window; melting plastic smells and the can gets very hot.</p></li>
-      <li><h3>Smooth the edges</h3><p>Once cool, sand or scrape the rims so nothing snags your sleeves or gloves.</p></li>
-    </ol>
-    <h3 class="steps-title">Use it</h3>
-    <ol class="steps">
-      <li><h3>Clean, then wait</h3><p>Wipe the inside with a damp cloth and mild cleanser, then spray with 70% isopropyl alcohol inside and out and wipe dry. Give it time to dry completely and let the vapor clear.</p></li>
-      <li><h3>Load everything first</h3><p>Wipe each plate sleeve, jar, vial rack and scalpel wrapper with alcohol and set it inside before you start, so your arms go in once and stay in.</p></li>
-      <li><h3>Gloves, alcohol, slow hands</h3><p>Put on gloves, spray them and your forearms, and slide your arms in slowly. Keep movements small, work low and in the middle, and open each plate only as far and as long as you need, holding the lid over it like a shield.</p></li>
-      <li><h3>Light, not flame</h3><p>A phone flashlight on the roof lights the work. Never use a flame or a hot tool inside the box: alcohol vapor can ignite.</p></li>
-    </ol>
+    <p>Every session: a still room, the inside sprayed with 70% alcohol, everything loaded, 10–15 minutes to settle, then slow, small moves with sprayed gloves. <a href="#still-air-box/use">The routine, with the evidence for each habit</a></p>
     ${ruleNote('burns')}
-    ${sourcesLine('sabBuild', 'sabUse', 'cdcAlcohol')}
+    ${sourcesLine('sabStudy', 'sabBuild', 'sabUse', 'cdcAlcohol')}
   </section>
 
   <section class="lab-section">
@@ -370,7 +329,7 @@ export function starterLabPage() {
         <table class="lab-table"><tr><td>Jar A, the parent jar</td><td>${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract</td></tr><tr><td>Jar B, the working jar</td><td>${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g light dry malt extract</td></tr><tr><td>Agar</td><td><strong>None</strong>: it must stay liquid</td></tr></table>
         <p>North Spore’s broth uses 2% malt plus 0.2% yeast instead (4 g malt and 0.4 g yeast per 200 mL). Both are working recipes; no study ranks them. The route uses the ${R.broth.maltPercent}% recipe everywhere, so keep it the same between batches.</p></div>
       <div class="lab-recipe-overview"><p class="lab-eyebrow">WHAT YOU NEED</p><h3>Jars and lids</h3>
-        <p>Two ${R.broth.jarOz} oz wide-mouth jars, each with a <strong>filtered injection-port lid</strong> (${money(price('lc-lid'))} each, in the first order): a 0.22 µm gas-exchange filter plus a self-healing port, so you can inject and draw culture without opening the jar.</p>
+        <p>Two ${R.broth.jarOz} oz wide-mouth jars, each with a <strong>filtered injection-port lid</strong> (${money(price('lc-lid'))} for a pack of six, in the first order): a 0.22 µm gas-exchange filter plus a self-healing port, so you can inject and draw culture without opening the jar.</p>
         <p>Rather skip cooking broth? A sterile broth kit (${money(price('broth-kit'))}) replaces steps 1–5.</p></div>
     </div>
     <ol class="steps">
