@@ -1,6 +1,7 @@
 import { R } from './route.js';
 import { bestBuys } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
+import { localPickup, localPickupChecked } from './local-pickup.js';
 
 export const purchaseMethods = [
   ['kit', 'Ready-to-fruit kit'],
@@ -309,12 +310,13 @@ function datesText(dates) {
 }
 
 // { earliest, latest, dates, text: 'November 30 and December 1, 2026', stale: [ids older than PRICE_MAX_DAYS] }
-// The check also covers culture sellers, separately priced best-buy alternatives, and Amazon options.
+// The check also covers culture sellers, separately priced best-buy alternatives, Amazon, and local pickup.
 export function priceDates(today = isoToday()) {
   const checked = purchaseCatalog.flatMap(([, list]) => list).map(item => [item[0], priceCheckedOn(item)])
     .concat(cultureSellers.map(seller => ['seller:' + seller.id, seller.checked]))
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => row.alts.flatMap((alt, i) => (alt.length === 7 ? [[`best:${row.pick}:${i + 1}`, alt[5]]] : [])))))
-    .concat(Object.keys(amazonBestBuys).map(id => ['amazon-best:' + id, amazonBestChecked]));
+    .concat(Object.keys(amazonBestBuys).map(id => ['amazon-best:' + id, amazonBestChecked]))
+    .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]));
   const dates = [...new Set(checked.map(([, date]) => date))].sort();
   return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: checked.filter(([, date]) => isStale(date, today)).map(([id]) => id) };
 }

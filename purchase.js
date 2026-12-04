@@ -6,6 +6,7 @@ import { R } from './route.js';
 import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
 import { bestBuys } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
+import { azureDrop, localPickup, localPickupChecked } from './local-pickup.js';
 
 // The shopping list opens on the route's first order and the second culture. Everything else the guide
 // has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
@@ -146,7 +147,7 @@ function bestSection(state) {
       <h2>Best buy for every item</h2>
       <p>Everything the route can use, checked against the alternatives: the model to buy, its price, what that works out to per use, and what else was looked at and why it lost. The lists above buy these picks, so their totals already use these prices; “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
       <p class="help">Amazon links sit beneath each guide pick. Prices reflect the pack shown on <time datetime="${amazonBestChecked}">${longDate(amazonBestChecked)}</time>, before shipping and tax. Compare pack sizes and checkout totals, especially for groceries and bulky items.</p>
-      <p class="chips">${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
+      <p class="chips"><a class="chip" href="#purchase/local">Local pickup near Tinley Park</a>${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
       ${bestBuys.map(([stage, items, intro], i) => `<h3 class="steps-title" id="purchase-best-${i + 1}">${stage}</h3>${intro ? `<p class="help">${intro}</p>` : ''}
       <div class="table-wrap" tabindex="0" role="region" aria-label="Best buys: ${escape(stage)}">
         <table class="oyster-table oyster-table-wide stack-table chooser-table best-table"><caption class="sr-only">Best buys: ${stage}</caption>
@@ -154,6 +155,32 @@ function bestSection(state) {
           <tbody>${items.map(row => bestRow(row, onList)).join('')}</tbody>
         </table></div>`).join('')}
       ${checked.length ? `<p class="help">${rows.length} items, checked ${longDate(checked[0])}${checked.length > 1 ? ` to ${longDate(checked.at(-1))}` : ''}. Prices exclude tax and shipping and move with sales; Amazon and third-party Walmart listings change fastest, so check the price before you buy.</p>` : ''}
+    </section>`;
+}
+
+function localPickupSection() {
+  const dropPercent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 }).format(azureDrop.rate);
+  return `<section class="panel" id="purchase-local">
+      <h2>Local pickup near Tinley Park, Illinois</h2>
+      <p>Compare local prices for whole grain, straw, pellets and bulky supplies. For a straw run, choose plain wheat or barley straw. For grain jars, look for whole, untreated rye or wheat berries.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Local pickup price comparison">
+        <table class="oyster-table oyster-table-wide stack-table"><caption class="sr-only">Local pickup options near Tinley Park</caption>
+          <thead><tr><th scope="col">Product</th><th scope="col">Where to pick up</th><th scope="col">Listed price</th><th scope="col">Pickup details</th></tr></thead>
+          <tbody>${localPickup.map(([, name, pack, cents, url, store, note, pounds]) => {
+            const withFee = Math.round(cents * (1 + (store.rate ?? 0)));
+            const unitPrice = pounds ? `<small class="chooser-why">${money(withFee / pounds)}/lb${store.rate ? ' with drop shipping' : ''}</small>` : '';
+            return `<tr>
+              <th scope="row"><a href="${escape(url)}">${escape(name)}</a><small class="chooser-why">${escape(pack)}</small></th>
+              <td data-label="Pickup"><div><a href="${escape(store.url)}">${escape(store.name)}</a></div></td>
+              <td data-label="Listed price"><div><strong>${money(cents)}</strong>${store.rate ? ` · ${money(withFee)} with drop shipping` : ''}${unitPrice}</div></td>
+              <td data-label="Details"><div>${escape(note)}</div></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+      <p class="help">Azure’s <a href="${azureDrop.url}">Tinley Park drop</a> lists ${dropPercent} shipping. Search for Tinley Park in the locator, then check the next pickup date and any small-order fee at checkout. Prices exclude tax.</p>
+      <p class="help">For a walk-in grain lead, <a href="https://mostfeed.com/locations/">Most Feed &amp; Garden in Crete</a> lists livestock feed. Ask about whole rye or wheat and the bag price before driving. <a href="https://www.janiesmill.com/pages/where-to-buy">Janie’s Mill in Ashkum</a> offers mill pickup and lists <a href="https://www.janiesmill.com/products/whole-rye-berries">whole rye</a> and <a href="https://www.janiesmill.com/products/soft-red-winter-wheat-berries">whole wheat</a>.</p>
+      <p class="help">Listings checked <time datetime="${localPickupChecked}">${longDate(localPickupChecked)}</time>. Compare the branch price and stock before traveling.</p>
     </section>`;
 }
 
@@ -233,6 +260,7 @@ export function purchasePage(state) {
   for (const [id] of products) if (!defaultView.has(id)) counts[purchaseAdvice[id]?.[0] ?? 'optional'] += 1;
   return `${listsSection(state)}
     ${bestSection(state)}
+    ${localPickupSection()}
     <section class="panel purchase-guide" id="purchase-route">
       <h2>Everything the guide has priced</h2>
       <p>The catalog behind every version above, with a reason for each item and a link to buy it.</p>
