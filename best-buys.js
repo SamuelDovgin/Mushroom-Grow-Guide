@@ -15,8 +15,8 @@
 // alternative repeats a listing the row’s Amazon columns already show.
 // Checked 2026-12-04. Walmart and Target showed human checks in the latest pass, which were left alone, so their
 // prices come from earlier checks. Notes say where a price came from a search result. On 2026-12-05 Lowe’s buckets
-// and lids and some vials without a cryo label were added; Claude in Chrome refused Amazon that day, so no new Amazon
-// listing was opened.
+// and lids and more vault vials were added. Claude in Chrome refused Amazon that day, so the Amazon vials added then
+// come from pages the user opened and pasted in.
 import { R } from './route.js';
 import { usd } from './journal.js';
 
@@ -196,9 +196,13 @@ const liquidCulture = ['Liquid culture', [
 ], 'Jar A, Jar B, their lids, and what keeps the broth moving. The lists buy either ready-made filter lids or the ports and patches to make them.'];
 
 const vault = ['The vault', [
-  { need: 'Vault vials', pick: 'cryovials', per: [100, 'a vial'], why: 'Self-standing 2 mL polypropylene vials with a silicone gasket, listed as pre-sterilized and autoclavable at 121 °C, at 18¢ each. The listing says only “universal screw threads”; its photos show them on the outside of the tube. With 16 ratings, cook one test vial first: it should come out unwarped and seal when tightened.', alts: [
-    ['Heathrow Scientific screw-top tubes', '500 × 2 mL, O-ring caps, rated −45 to 121 °C', 10300, 'Heathrow Scientific', 'https://www.heathrowscientific.com/screw-top-microcentrifuge-tubes/', D5, 'A plain lab tube with no cryo label, made for the same pot temperature, at about 21¢ a tube: no saving, and 500 is far more than a home vault uses. The price came from search results.'],
+  { need: 'Vault vials', pick: 'cryovials', per: [100, 'a vial'], why: 'Self-standing 2 mL polypropylene vials with a silicone gasket, listed as pre-sterilized and autoclavable at 121 °C, at 18¢ each. The listing says only “universal screw threads”; its photos show them on the outside of the tube. With 17 ratings, cook one test vial first: it should come out unwarped and seal when tightened.', alts: [
+    ['Biologix 2.0 mL cryovials with O-ring caps', '50, external thread, silicone gasket, listed autoclavable to 121 °C', 1299, 'Amazon', 'https://www.amazon.com/dp/B0BCFTH1HT', D5, 'Meets every need and states external threads, but costs $3 more than the pick’s own vials in a bag of 50. Marked for laboratory research use only.'],
+    ['HAPY SHOP 2 mL vials', '120, screw caps with black gaskets', 1299, 'Amazon', 'https://www.amazon.com/dp/B0DZWPPZZD', D5, 'About 11¢ a vial, but the listing gives no heat rating, and two reviewers say the gaskets fall off and the vials leak.'],
+    ['BKMAMLAB 2 mL microcentrifuge tubes', '100, EO sterilized, snap caps', 999, 'Amazon', 'https://www.amazon.com/dp/B0BBV2LMW6', D5, 'Listed autoclavable at 121 °C, but the caps snap shut instead of screwing down on a gasket, and one reviewer says the odd tube leaks.'],
+    ['Heathrow Scientific HS10060 screw-top tubes', '500 × 2 mL, O-ring caps, rated −45 to 121 °C', 9395, 'Amazon', 'https://www.amazon.com/dp/B00845TKOU', D5, 'A plain lab tube with no cryo label, rated by Heathrow for the same pot temperature, at about 19¢ a tube: no saving, 500 is far more than a home vault uses, and it’s rated 3.6★ from 10 on Amazon.'],
     ['Karter Scientific 15 mL conical tubes', '50, sterile polypropylene, screw caps', 2089, 'Walmart', 'https://www.walmart.com/ip/331973268', D5, 'Roomier, so a plug is easier to fish out, but each takes more water and fridge space and needs a jar to stand in. About 42¢ a tube; the autoclave rating wasn’t confirmed, and the price came from search results.'],
+    ['Screw-cap 2 mL vials with droppers', '100 vials with silicone-sealed caps, plus droppers', 1499, 'Amazon', 'https://www.amazon.com/dp/B0D6GNT31L', D, 'Rated 4.5★ from 59, but it makes no sterile or autoclave claim, so there’s no telling how it takes the canner.'],
     ['Kashi Scientific cryovials', '100 × 1.8 mL, external thread, silicone O-ring', 2999, 'Amazon', 'https://www.amazon.com/dp/B0BFBTCQRN', D, 'An earlier pick: it states external threads but no autoclave rating, for $12 more.'],
     ['Cryovials with lip seal', '100 × 2 mL, external thread', 5900, 'IVF Store', 'https://us.ivfstore.com/products/cryovial-external-thread-design-with-lip-seal', D, 'States both external threads and autoclaving at 121 °C, with a lip seal, at over three times the price before shipping.'],
     ['LUERFLEX cryogenic vials', '100 × 2 mL, internal thread, silicone washer, sterile', 1800, 'Amazon', 'https://www.amazon.com/dp/B0B9KYV5KR', D, 'Sterile at about the same price, but threaded inside, with no autoclave rating.'],

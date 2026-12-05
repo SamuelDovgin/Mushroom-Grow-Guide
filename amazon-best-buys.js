@@ -4,6 +4,7 @@
 // where the listing is the row's catalog pick, which already holds its name, price and link.
 // extra, all optional: { units: how many of the row's unit the pack holds, ship: delivery in cents, note }.
 // Checked in the user's browser and with Amazon's shopping assistant; prices can change with an account and by day.
+// The vault vials were rechecked on 2026-12-05 from Amazon pages the user opened and pasted in.
 export const amazonBestChecked = '2026-12-04';
 
 export const amazonBestBuys = {
@@ -93,8 +94,8 @@ export const amazonBestBuys = {
     cheap: ['B07J59QVGQ', 'ANZESER compact magnetic stirrer', '1 plate with a PTFE stir bar', 1999, 4.5, 2073]
   },
   cryovials: {
-    value: ['pick', 4.1, 16, { units: 100 }],
-    cheap: ['B0D6GNT31L', 'Screw-cap 2 mL vials', '100 vials with silicone-sealed caps, plus droppers', 1499, 4.5, 59, { units: 100, note: 'No sterile or autoclave claim.' }]
+    value: ['pick', 4.2, 17, { units: 100 }],
+    cheap: ['B0BCFVTBNK', 'Biologix 2.0 mL cryovials, bag of 50', '50 vials, silicone gasket, listed autoclavable to 121 °C', 999, 4.2, 17, { units: 50, note: 'The pick’s own vials in a smaller bag, checked December 5: enough for both cultures’ first banks. Its free delivery was quoted two days later than the case of 100.' }]
   },
   slants: { value: ['B0BH575HF9', 'North Spore sterile agar slants', '5 pre-poured slants', 2399, 4.6, 23, { units: 5, note: 'Potato dextrose agar rather than malt.' }], cheap: 'same' },
   'rye-azure': {

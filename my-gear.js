@@ -7,6 +7,7 @@
 import { price, money } from './cart.js';
 import { bestBuys, lowesPair, lowesSmallEach } from './best-buys.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
+import { R } from './route.js';
 
 export const gearChecked = '2026-12-05';
 export const gearWords = { need: 'Still need', maybe: 'Maybe', have: 'Have', skip: 'Not buying' };
@@ -14,6 +15,8 @@ export const gearWords = { need: 'Still need', maybe: 'Maybe', have: 'Have', ski
 // The 2-gallon six-pack with its delivery, against single buckets and lids from Lowe’s.
 const sixPack = price('bucket-2') + (amazonBestBuys['bucket-2'].value[3]?.ship ?? 0);
 const lowesCheaperUpTo = Math.floor(sixPack / lowesSmallEach);
+// The same vault vials in a smaller bag, from the row's Amazon cheapest column.
+const vialBag = { cents: amazonBestBuys.cryovials.cheap[3], units: amazonBestBuys.cryovials.cheap[6].units };
 // One of a pick sold as several, priced by the row's unit (the lid pick is three lids sold singly).
 const onePrice = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
 
@@ -48,7 +51,7 @@ export const gear = {
   'broth-kit': ['skip', 'You’re making your own broth.'],
   'stir-plate': ['need', ''],
   // The vault
-  cryovials: ['need', 'The fridge needs no cryo rating. What matters is a gasketed cap that survives the canner, and the two plain screw-cap tubes checked, first under “more checked”, cost more a tube than this pick.'],
+  cryovials: ['need', `The fridge needs no cryo rating, but no plain tube checked beats this vial: the cheaper ones on Amazon have snap caps or no heat rating. A ${R.bank.vialMl} mL vial holds the method’s ${R.bank.vialFillMl} mL of water and ${R.bank.plugs} plugs. The same vials come ${vialBag.units} for ${money(vialBag.cents)} in the cheapest column, enough for both cultures’ first banks; 100 also covers the re-bank.`, [], `Or the same vials, ${vialBag.units} for ${money(vialBag.cents)}, enough for both first banks`],
   slants: ['skip', 'Passing on the second backup for now.'],
   // Grain spawn
   'rye-azure': ['need', ''],

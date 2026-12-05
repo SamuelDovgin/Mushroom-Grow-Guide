@@ -5,6 +5,7 @@ import { amazonBestBuys } from '../amazon-best-buys.js';
 import { catalog, money } from '../cart.js';
 import { listVariants, variantById, variantRows, variantTotals, defaultVariant } from '../shopping-lists.js';
 import { gear, gearStatus } from '../my-gear.js';
+import { R } from '../route.js';
 import { sources } from '../content.js';
 import { escape, withDefaults } from '../journal.js';
 
@@ -146,4 +147,11 @@ test('my gear: every best-buys row has a status, and the lists agree on what is 
   const summary = html.match(/<div class="gear-summary"[\s\S]*?<\/ol>/)?.[0] ?? '';
   assert.equal([...summary.matchAll(/<li>/g)].length, need.length, 'the summary lists every item still needed');
   assert.match(html, new RegExp(`${need.length} items: ${money(need.reduce((sum, id) => sum + catalog.get(id)[3], 0)).replace('$', '\\$')} for the picks`));
+});
+
+test('the vault vials: the bag of 50 holds both cultures’ first banks, and the case of 100 the re-bank too', () => {
+  const { value, cheap } = amazonBestBuys.cryovials, firstBanks = 2 * R.bank.vials;
+  assert.ok(cheap[6].units >= firstBanks, `${cheap[6].units} vials hold ${firstBanks}`);
+  assert.ok(value[3].units >= 2 * firstBanks, `${value[3].units} vials hold two rounds of ${firstBanks}`);
+  assert.ok(R.bank.vialMl >= Number(R.bank.vialFillMl.split('–')[1]), 'the vial holds the water fill');
 });
