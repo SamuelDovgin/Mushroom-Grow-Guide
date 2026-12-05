@@ -89,7 +89,7 @@ export function renderPage(route, state) {
     case 'cards': return cardsPage();
     case 'fix': return fixPage();
     case 'today': return todayPage(state);
-    case 'bucket-plan': return bucketPlanPage();
+    case 'bucket-plan': return bucketPlanPage(state);
     case 'records': return recordsPage(state);
     case 'grows': return renderGrows(state);
     case 'bank-log': return bankLogPage(state);

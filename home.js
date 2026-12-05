@@ -2,7 +2,7 @@
 // where you are on the route and what your records say.
 import { R, fixStages } from './route.js';
 import { currentStage, harvestTotals } from './calc.js';
-import { displayDate, grams, isBucketGrow, localDate } from './journal.js';
+import { displayDate, grams, isBucketGrow, localDate, yieldOf } from './journal.js';
 import { homeTasks } from './today.js';
 import { backupNotice } from './records.js';
 import { checkDue, nextBankCheck } from './bank-log.js';
@@ -11,9 +11,10 @@ import { link } from './tools.js';
 import { icons } from './plan-art.js';
 import { modules } from './content.js';
 import { cardIds } from './pages.js';
+import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 
 const shortcuts = [
-  ['bucket', 'Current bucket plan', `Pearl oyster and lion’s mane in reusable ${R.bucketPlan.gallons}-gallon buckets. Get the recipe and steps.`, '#bucket-plan'],
+  ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
   ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with Amazon’s best value and cheapest for every item.', '#purchase/best'],
   ['box', 'Still-air box guide', 'Build the tested box from a clear tote, or pick one to buy.', '#still-air-box'],
@@ -59,7 +60,7 @@ const topics = () => [
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
-    [['Current bucket plan', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket']]],
+    [['Bucket handbook', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket']]],
   ['jar', 'Your records', 'Every batch traced to its culture, the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
     [['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];
@@ -113,6 +114,29 @@ function numbers(state) {
   ];
 }
 
+// The bucket handbook, first in the topic grid and across its full width: what it covers, when it was last
+// revised, how many of the four buckets are in My grows, and a link to every part.
+function handbookCard(state) {
+  const plan = R.bucketPlan;
+  const entries = bucketEntries(state);
+  const logged = entries.filter(entry => entry.grow).length;
+  const picked = entries.reduce((sum, entry) => sum + (entry.grow ? yieldOf(entry.grow) : 0), 0);
+  const links = [
+    ['Your setup and buckets', 'setup'], ['Equipment and drilling', 'equipment'], ['Recipe by weight', 'recipe'],
+    ['Heat-treat the pellets', 'prep'], ['From culture to bucket', 'pack'], ['Colonize and fruit', 'fruit'],
+    ['Harvest and soaks', 'harvest'], ['What to expect', 'yield'], ['Cleaning and bleach', 'clean'],
+    ['Troubleshooting', 'fix'], ['First four buckets', 'trial'], ['Revisions', 'log']
+  ];
+  return `<article class="topic-card topic-feature">
+    <p class="eyebrow">YOUR LIVING DOCUMENT</p>
+    <div class="topic-head">${icons.bucket}<h3><a href="#bucket-plan">Your bucket handbook</a></h3></div>
+    <p>${R.parent.name} and ${R.second.name.toLowerCase()} in ${inWords(plan.buckets.length)} reusable ${plan.gallons}-gallon buckets (${plan.buckets.join(', ')}): your exact setup, the recipe by weight, every step from pellets to the last flush, cleaning, and the records that revise it.</p>
+    <p class="topic-feature-meta">Revised ${displayDate(handbookRevisions[0][0])} · ${logged} of ${plan.buckets.length} buckets in My grows${picked ? ` · ${grams(picked)} picked` : ''}</p>
+    <ul class="topic-links">${links.map(([name, anchor]) => `<li><a href="#bucket-plan/${anchor}">${name}</a></li>`).join('')}</ul>
+    <a class="topic-more" href="#bucket-plan">Open the handbook</a>
+  </article>`;
+}
+
 function topicCard([icon, title, text, [href, label], links]) {
   return `<article class="topic-card">
     <div class="topic-head">${icons[icon]}<h3><a href="${href}">${title}</a></h3></div>
@@ -146,7 +170,7 @@ export function homePage(state) {
     ${guideCard(stage)}
     <section class="home-block" aria-labelledby="explore-title">
       <div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2 id="explore-title">Pick a topic</h2></div><a class="text-link" href="#learn">${read} of ${cardIds.length} learning cards read</a></div>
-      <div class="topic-grid sg-tokens">${topics().map(topicCard).join('')}</div>
+      <div class="topic-grid sg-tokens">${handbookCard(state)}${topics().map(topicCard).join('')}</div>
     </section>
     <section class="home-block home-cards" aria-label="Where you are and your numbers">
       <article class="topic-card home-where">
@@ -167,7 +191,7 @@ export function homePage(state) {
       <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your three decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
       <ul class="home-decisions">
         <li><strong>Strain:</strong> ${R.parent.name.toLowerCase()}, cloned from a young mushroom off your ${R.parent.kitName}. ${R.strain.name} from ${R.strain.seller} is the fallback if a clone fails. <a href="#plan/clone">How to clone it</a></li>
-        <li><strong>Fruiting:</strong> reusable ${R.bucketPlan.gallons}-gallon buckets of plain hardwood pellets under loose, clear washable bags, with the side holes left open. <a href="#bucket-plan">Current bucket plan</a></li>
+        <li><strong>Fruiting:</strong> ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets, two per species, of plain hardwood pellets under loose, clear washable bags, with the side holes left open. <a href="#bucket-plan">Your bucket handbook</a></li>
         <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, from a kit bought on sale and cloned the same way. The first bulk grow is a pellet-bucket trial. A ${catalog.get(R.second.catalogId)[4]} syringe is the culture fallback. <a href="#plan/lion">The plan for it</a></li>
       </ul>
     </section>

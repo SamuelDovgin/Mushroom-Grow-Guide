@@ -112,6 +112,7 @@ const baseSources = {
   bacteriostatic: ['DailyMed · Bacteriostatic Water for Injection label (benzyl alcohol preservative)', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87d6e9dc-fe3b-4593-ac9a-d7493d1959c7'],
   cdcAlcohol: ['CDC · Chemical disinfectants: alcohol', 'https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html'],
   cdcSteam: ['CDC · Steam sterilization', 'https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html'],
+  cdcBleach: ['CDC · Cleaning and disinfecting with bleach', 'https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html'],
   sabBuild: ['Fungi Academy · How to build a still-air box', 'https://fungiacademy.com/the-complete-still-air-box-guide/'],
   sabStudy: ['J. Microbiol. Methods (2021) · Kosel and Ropret, a glovebox and covered still-air boxes compared', 'https://doi.org/10.1016/j.mimet.2021.106325'],
   sabStudyText: ['Zenodo · Kosel and Ropret’s open manuscript, with the box photos and Tables 1–2', 'https://zenodo.org/records/5530399'],

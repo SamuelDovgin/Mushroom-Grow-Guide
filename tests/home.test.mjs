@@ -7,7 +7,7 @@ globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
 const home = plan => homePage(withDefaults({ plan }));
 
-test('home page: the current bucket plan leads the quick links before the guide and topics', () => {
+test('home page: the bucket handbook leads the quick links before the guide and topics', () => {
   const page = home({});
   const shortcuts = page.match(/<nav class="home-block home-shortcuts sg-tokens"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(shortcuts);
@@ -42,4 +42,22 @@ test('home page: eight illustrated topic lists with a shortcut to the Culture Ba
   }
   const bank = cards.find(([, card]) => card.includes('>Culture bank</a>'));
   assert.match(bank?.[1] ?? '', /href="#culture-bank\/start">Start from what you have/);
+});
+
+test('home page: the bucket handbook card opens the topic grid and counts your four buckets', () => {
+  const grid = home({}).match(/<div class="topic-grid sg-tokens">([\s\S]*)/)?.[1] ?? '';
+  const card = grid.match(/^<article class="topic-card topic-feature">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card, 'the handbook card comes first in the grid');
+  assert.match(card, /<svg class="sg-icon"/);
+  assert.match(card, /<h3><a href="#bucket-plan">Your bucket handbook<\/a><\/h3>/);
+  assert.match(card, /0 of 4 buckets in My grows/);
+  const links = [...card.matchAll(/href="#bucket-plan\/([^"]+)"/g)].map(([, anchor]) => anchor);
+  assert.ok(links.includes('setup') && links.includes('recipe') && links.includes('clean'));
+
+  const grows = [
+    { id: 'a', name: 'O1 first oyster', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-12-01', harvests: [{ id: 'h', date: '2026-12-20', weight: 410 }] },
+    { id: 'b', name: 'Bucket 9', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Colonizing', started: '2026-12-01', harvests: [] }
+  ];
+  const logged = homePage(withDefaults({ grows }));
+  assert.match(logged, /1 of 4 buckets in My grows · 410 g picked/);
 });

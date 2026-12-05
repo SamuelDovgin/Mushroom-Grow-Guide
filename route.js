@@ -46,11 +46,22 @@ export const R = {
     pelletsLb: 10, waterLb: 15, waterGal: '1¾', spawnPercent: 12, colonizeF: '65–75',
     colonizeWeeks: '2–3', pinsWeeks: 2, pickWeeks: 4, humidity: '85–95%', mist: 'at least twice a day'
   },
-  // First-run recipe from the December 4 conversation. Spawn is a share of the hydrated bulk before spawn.
+  // The bucket handbook (#bucket-plan), first recorded December 4 and adopted in full December 5: four buckets,
+  // two per species, and an undrilled 5-gallon bucket for mixing and soaks. Spawn is a share of the hydrated bulk
+  // before spawn. The per-bucket grams are planning targets for a successful bucket, not results.
   bucketPlan: {
-    gallons: 2, pelletsG: 1000, waterG: 1500, colonizeF: '68–74', fruitF: '62–66',
-    oyster: { holes: '6–8', holeIn: '½', spawnPercent: 15 },
-    lion: { holes: '2', holeIn: '1–1½', spawnPercent: 20 }
+    gallons: 2, buckets: ['O1', 'O2', 'L1', 'L2'], prepGallons: 5, pelletsG: 1000, waterG: 1500, drainIn: '⅛',
+    holdF: '140–160', holdC: '60–71', holdHours: 2, colonizeF: '68–74', colonizeC: '20–23', colonizeWeeks: '1–3',
+    fruitF: '62–66', fruitC: '17–19', humidity: '85–95%', humidityNear: '90–95%', staggerWeeks: '2–3', sanitizerPpm: '100–200',
+    oyster: {
+      holes: '6–8', holeIn: '½', holeMm: '12.7', spawnPercent: 15, toleratesF: '60–75', soakMin: '20–30', flushes: '2–3',
+      firstG: [350, 600], secondG: [150, 300], totalG: [500, 900]
+    },
+    lion: {
+      holes: '2', holeIn: '1–1½', holeMm: '25–38', spawnPercent: 20, toleratesF: '60–70', soakMin: '5–10', flushes: '1–2',
+      firstG: [200, 350], secondG: [50, 150], totalG: [250, 500]
+    },
+    straw: { chopIn: '2–4', spawnPercent: '10–15' }
   },
   // Grain jars made at home (UF/IFAS SS663 soaks millet about 12 hours; GroCycle simmers 10–20 minutes and leaves
   // 1–2 inches of headroom). A 15 psi canner runs quart jars 90 minutes; UC cooks jars twice, 24 hours apart.
@@ -195,6 +206,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-05', `Run the buckets from your handbook: four ${R.bucketPlan.gallons}-gallon buckets (${R.bucketPlan.buckets.join(', ')}), two per species, with an undrilled ${R.bucketPlan.prepGallons}-gallon bucket for mixing and soaks. Heat-treat the pellets in a heat-rated pot and hold the core at ${R.bucketPlan.holdF} °F for about ${R.bucketPlan.holdHours} hours, measured. Start the second pair ${R.bucketPlan.staggerWeeks} weeks after the first.`, 'Two buckets of each species repeat every result and spread the harvests for meals. A measured hold can be repeated and compared. Boiling water poured into a plastic bucket can’t, and the bucket may not be rated for it. The large holes, heat-treated pellets and tape-free cover still haven’t been tested together, especially for lion’s mane.', ['bucket-plan']],
   ['2026-12-05', 'Mark what you already have and what you aren’t buying on the shopping list, brighten what you still need, and open Your list on the 15 psi canner version.', 'You have a pressure canner, quart jars, ready-poured plates and much of the bench, and you’re making the lids, broth and grain jars yourself, so the totals count only what is left to buy.', ['purchase']],
   ['2026-12-04', `Start pearl oyster and lion’s mane in reusable ${R.bucketPlan.gallons}-gallon buckets, with plain hardwood pellets and a loose, washable clear bag. Leave the side holes untaped.`, 'Use one wood-and-water recipe and the same reusable equipment for both. Give lion’s mane its own hole pattern and more spawn. Its bucket is a first-run trial, with a sterile supplemented bag available as a fallback.', ['bucket-plan', 'plan', 'recipes']],
   ['2026-12-04', 'Buy from Amazon unless something else costs less once shipping and fees are counted, and show Amazon’s best value and cheapest listing for every item.', 'One preferred shop keeps orders simple. A nearby store still wins at its shelf price, and a few other shops win when one parcel of their picks comes out ahead.', ['purchase']],

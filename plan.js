@@ -223,7 +223,7 @@ const steps = [
       `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet.`,
       'Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on three plates. Give it its own session, never the same one as oyster plates.',
       `Clean it up, bank it under its own code (${R.second.code} · P2 · W01 and the date) and prove it, exactly as for the oyster.`,
-      'Use its own Jar B to inoculate sterile grain. Take the colonized spawn through the <a href="#bucket-plan">current bucket plan</a> and log the results.',
+      'Use its own Jar B to inoculate sterile grain. Take the colonized spawn through the <a href="#bucket-plan">bucket handbook</a> and log the results.',
       'A commercially prepared sterile supplemented bag is the bulk-fruiting fallback. Follow the bag supplier’s directions.'],
     done: 'A proven lion’s mane vault and a labeled first bucket colonizing.', ifNot: ['#fix/plate', 'Plate problems'],
     ev: ['partly', 'Field & Forest grows lion’s mane on supplemented blocks. A SARE farm fruited it in reusable buckets using vinegar-treated pellets.', 'The current hot-water recipe, hole pattern and cover are home trial settings.', ['ffLionBlocks', 'ffLionGrain', 'reusableBucketTrial']],
@@ -306,7 +306,7 @@ export function planPage(state = { trials: [] }) {
         <div><dt>First bucket</dt><dd>About ${R.timing.bucketHarvest} after the kit arrives</dd></div>
         <div><dt>Vault vials used</dt><dd>About ${R.bank.vialsPerYear} a year</dd></div>
         <div><dt>First order</dt><dd>${money(total.cents)}</dd></div>
-        <div><dt>Current bucket plan</dt><dd><a href="#bucket-plan">Recipe and steps for both species</a></dd></div>
+        <div><dt>Bucket handbook</dt><dd><a href="#bucket-plan">Your setup, recipe and steps for both species</a></dd></div>
       </dl>
       <nav class="sg-jump" aria-label="Plan sections"><a href="#plan/rules">Rules</a><a href="#plan/picture">Big picture</a><a href="#plan/order">Order</a><a href="#plan/kit">Kit</a><a href="#plan/bench">Bench</a><a href="#plan/clone">Clone</a><a href="#plan/bank">Vault</a><a href="#plan/working">Working line</a><a href="#plan/grain">Grow</a><a href="#plan/year">Years</a><a href="#plan/lion">Lion’s mane</a></nav>
       <p class="plan-toggle">Each step is a card. Open the ones you want, or <button class="small-button" type="button" data-cards="open">open all</button> <button class="small-button" type="button" data-cards="close">close all</button></p>

@@ -11,7 +11,7 @@ export const routeData = {
   cards: ['Bench cards', 'One printable card for building the still-air box, then one for each session at the bench. Print one, prop it beside the box, and work down it with gloved hands.', 'Bench cards', '2026-12-04'],
   fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
   today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-02'],
-  'bucket-plan': ['Current bucket plan', 'The living grow guide for pearl oyster and lion’s mane, from grain spawn to harvest in reusable buckets.', 'Current bucket plan', '2026-12-04'],
+  'bucket-plan': ['Bucket handbook', 'Your living document for pearl oyster and lion’s mane in reusable buckets: your setup, the recipe, every step from pellets to the last flush, cleaning, and the records that revise it.', 'Bucket handbook', '2026-12-05'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
   grows: ['My grows', 'Each grain bag and bucket, traced to the culture it came from, with every pick weighed.', 'My grows', '2026-12-02'],
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
