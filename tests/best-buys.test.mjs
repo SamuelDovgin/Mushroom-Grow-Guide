@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { bestBuys } from '../best-buys.js';
 import { amazonBestBuys } from '../amazon-best-buys.js';
 import { catalog, money } from '../cart.js';
-import { listVariants } from '../shopping-lists.js';
+import { listVariants, variantById, variantRows, variantTotals, defaultVariant } from '../shopping-lists.js';
+import { gear, gearStatus } from '../my-gear.js';
+import { sources } from '../content.js';
 import { escape, withDefaults } from '../journal.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
@@ -98,7 +100,7 @@ test('best buys: the shopping page renders a row for every pick, marks it once a
   assert.match(html, /<th scope="col">Amazon best value<\/th><th scope="col">Amazon cheapest<\/th>/);
   assert.match(html, /<span class="fit fit-best">On your list<\/span>/);
   for (const { pick, top, alts } of rows) {
-    const row = html.match(new RegExp(`<tr id="best-${pick}">([\\s\\S]*?)</tr>`))?.[1];
+    const row = html.match(new RegExp(`<tr id="purchase-best-${pick}"[^>]*>([\\s\\S]*?)</tr>`))?.[1];
     assert.ok(row, pick);
     assert.equal(row.split('class="best-chosen"').length - 1, 1, `${pick}: the pick is marked once`);
     const { value, cheap } = amazonBestBuys[pick];
@@ -114,4 +116,34 @@ test('best buys: the shopping page renders a row for every pick, marks it once a
       if (ship) assert.ok(row.includes(`+ ${money(ship)} delivery`), `${pick} shows the delivery charge`);
     }
   }
+});
+
+test('my gear: every best-buys row has a status, and the lists agree on what is still to buy', async () => {
+  const picks = rows.map(row => row.pick);
+  assert.deepEqual(Object.keys(gear).sort(), [...picks].sort(), 'one status per best-buys row');
+  for (const [id, [status, note, refs = [], also = '']] of Object.entries(gear)) {
+    assert.ok(['need', 'maybe', 'have', 'skip'].includes(status), `${id} status`);
+    assert.equal(typeof note, 'string', `${id} note`);
+    for (const key of refs) assert.ok(sources[key], `${id} cites ${key}`);
+    assert.equal(typeof also, 'string', `${id} summary line`);
+  }
+  // With nothing ticked, the default version's total is exactly the picks still needed.
+  const state = withDefaults();
+  const need = picks.filter(id => gearStatus(state, id) === 'need');
+  const variant = variantById.get(defaultVariant);
+  const toBuy = variantRows(variant, state).flatMap(([, , items]) => items).filter(row => row.tier === 'now' && !row.owned && !row.skip);
+  assert.deepEqual(toBuy.map(row => row.id).sort(), [...need].sort());
+  assert.equal(variantTotals(variant, state).toBuyCents, need.reduce((sum, id) => sum + catalog.get(id)[3], 0));
+  // A tick wins: something bought turns grey, and unticking something you had makes it needed.
+  const ticked = withDefaults({ have: { alcohol: true, gloves: false, 'hole-saw': false } });
+  assert.equal(gearStatus(ticked, 'alcohol'), 'have');
+  assert.equal(gearStatus(ticked, 'gloves'), 'need');
+  assert.equal(gearStatus(ticked, 'hole-saw'), 'skip');
+  // The page brightens what you need, greys the rest, and sums the picks still needed.
+  const { purchasePage } = await import('../purchase.js');
+  const html = purchasePage(state);
+  for (const id of picks) assert.match(html, new RegExp(`<tr id="purchase-best-${id}" class="gear-row gear-${gearStatus(state, id)}"`), id);
+  const summary = html.match(/<div class="gear-summary"[\s\S]*?<\/ol>/)?.[0] ?? '';
+  assert.equal([...summary.matchAll(/<li>/g)].length, need.length, 'the summary lists every item still needed');
+  assert.match(html, new RegExp(`${need.length} items: ${money(need.reduce((sum, id) => sum + catalog.get(id)[3], 0)).replace('$', '\\$')} for the picks`));
 });

@@ -7,6 +7,7 @@ import { loopText } from './today.js';
 import { displayDate, escape } from './journal.js';
 import { catalog, money } from './cart.js';
 import { sectionHeading } from './ui.js';
+import { gearChecked } from './my-gear.js';
 
 const vialsLeft = (state, code) => state.bank.filter(entry => entry.type === 'water' && (entry.code || '').toUpperCase() === code)
   .reduce((sum, entry) => sum + Math.max(0, entry.left), 0);
@@ -44,14 +45,14 @@ export function setupPage(state) {
       </table></div>
     <p class="help">Fallbacks if a clone fails: ${escape(blue[1])} (${money(blue[3])}, ${escape(blue[4])}) and ${escape(lion[1].toLowerCase())} (${money(lion[3])}, ${escape(lion[4])}). <a href="#purchase/cultures">Where to buy them</a></p>
     <dl class="metrics setup-metrics">
-      <div><dt>Sterilizer</dt><dd>Instant Pot Pro, 6 qt</dd></div>
+      <div><dt>Sterilizers</dt><dd>Instant Pot Pro, 6 qt, and a pressure canner</dd></div>
       <div><dt>Pot pressure</dt><dd>${R.pot.psi}</dd></div>
       <div><dt>Room</dt><dd>${R.fruitF.room} °F</dd></div>
       <div><dt>Kit arrived</dt><dd>${state.plan?.arrival ? displayDate(state.plan.arrival) : 'Not entered yet'}</dd></div>
       <div><dt>Batches running</dt><dd>${active}</dd></div>
       <div><dt>Last backup</dt><dd>${state.backupAt ? displayDate(state.backupAt) : 'Never'}</dd></div>
     </dl>
-    <p class="callout"><strong>Supply inventory</strong> Choose a make-or-buy method and check what you already own. <a href="#purchase/lists">Open your shopping checklist</a></p>
+    <p class="callout"><strong>Supply inventory</strong> What you have and what you still need are marked on the shopping list, from your walk through it on ${displayDate(gearChecked)}. <a href="#purchase/mine">What you still need</a> · <a href="#purchase/lists">Your shopping checklist</a></p>
   </section>
 
   <section class="block" id="setup-target">

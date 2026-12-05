@@ -1,0 +1,87 @@
+// Where you stand on every best-buys row, from your walk through the list on 2026-12-05. Keyed by the row's pick:
+// [status, note, source keys, a short "or" line for the summary of what you still need].
+// A status is 'need' (still to get), 'maybe' (not decided), 'have' (you own it, or something that does its job) or
+// 'skip' (not buying it for your route). The shopping page brightens what you need, greys out what you have or skip,
+// and leaves skipped items out of every list total. A "Have it" tick on the page wins over this in that browser.
+// Change a status here when your plans change.
+import { price, money } from './cart.js';
+import { bestBuys, lowesPair, lowesSmallEach } from './best-buys.js';
+import { amazonBestBuys } from './amazon-best-buys.js';
+
+export const gearChecked = '2026-12-05';
+export const gearWords = { need: 'Still need', maybe: 'Maybe', have: 'Have', skip: 'Not buying' };
+
+// The 2-gallon six-pack with its delivery, against single buckets and lids from Lowe’s.
+const sixPack = price('bucket-2') + (amazonBestBuys['bucket-2'].value[3]?.ship ?? 0);
+const lowesCheaperUpTo = Math.floor(sixPack / lowesSmallEach);
+// One of a pick sold as several, priced by the row's unit (the lid pick is three lids sold singly).
+const onePrice = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
+
+export const gear = {
+  // Still-air box
+  'clear-tote': ['have', 'You have a box shell.'],
+  'sab-covers': ['need', ''],
+  'hole-saw': ['skip', 'You’re making the arm holes another way.'],
+  'sab-bags': ['have', 'Your own gallon bags.'],
+  'sab-tape': ['have', 'Your clear packing tape.'],
+  'sab-tent': ['skip', 'You’re building your own box.'],
+  // Clean hands and tools
+  alcohol: ['need', ''],
+  gloves: ['have', ''],
+  scalpels: ['have', 'Your metal scalpel can go in the canner: wrap it in foil, give it at least 30 minutes at 121 °C (15 psi), the CDC’s minimum for wrapped instruments, and let it dry before opening. Stainless blades take this; carbon-steel ones can rust.', ['cdcSteam']],
+  syringes: ['need', ''],
+  needles: ['need', ''],
+  sharps: ['need', 'Or the free detergent jug in this row, if your local rules accept one.', [], 'Or a free empty detergent jug, if local rules accept one'],
+  // Agar and plates
+  'agar-powder': ['need', ''],
+  malt: ['need', 'Not on your list, but your own broth and agar both need it.'],
+  'reusable-dishes': ['skip', 'Not for now: you have ready-poured plates.'],
+  dishes: ['skip', 'Not for now: you have ready-poured plates.'],
+  'poured-mea': ['have', 'Your sterile ready-poured plates.'],
+  parafilm: ['have', 'Your cling wrap does this: stretch an inch-wide strip twice round the seam. The pick is the same kind of film, sold for plates.'],
+  'distilled-water': ['have', ''],
+  // Liquid culture
+  'pint-jars': ['have', 'Your quart jars do this job.'],
+  'lc-lid': ['skip', 'You’re making your own from autoclavable plastic lids.'],
+  'injection-ports': ['have', 'Ordered.'],
+  'lid-filters': ['have', 'Your filter stickers.'],
+  'broth-kit': ['skip', 'You’re making your own broth.'],
+  'stir-plate': ['need', ''],
+  // The vault
+  cryovials: ['need', 'The fridge needs no cryo rating, but plain screw-cap tubes cost the same or more. What matters is a gasketed cap that survives the canner; tubes without a cryo label are first under “more checked”.'],
+  slants: ['skip', 'Passing on the second backup for now.'],
+  // Grain spawn
+  'rye-azure': ['need', ''],
+  gypsum: ['maybe', 'Not needed to start.'],
+  'integrator-strips': ['skip', 'Optional with a 15 psi canner.'],
+  canner: ['have', 'Your pressure canner, so grain gets the standard 15 psi run.'],
+  'mason-jars': ['have', 'Your quart jars.'],
+  'sterile-grain': ['skip', 'You’re making grain in jars.'],
+  'rye-bags': ['skip', 'You’re making grain in jars.'],
+  'filter-bags': ['skip', 'No bags: grain goes in jars.'],
+  // Bucket and fruiting
+  bucket: ['need', `One, to hydrate pellets in. Boiling water pasteurizes rather than sterilizes, which is all the bucket plan asks. At Lowe’s, the United Solutions bucket and its lid: ${lowesPair}.`, [], `Or at Lowe’s: ${lowesPair} with the lid it fits`],
+  'bucket-lid': ['need', 'One, for that bucket.', [], `You need one: ${money(onePrice('bucket-lid'))}, or the Lowe’s lid with the Lowe’s bucket`],
+  'bucket-2': ['need', `At Lowe’s, ${money(lowesSmallEach)} each with a lid: up to ${lowesCheaperUpTo} cost less there than this six-pack delivered (${money(sixPack)}).`, [], `Or ${money(lowesSmallEach)} each with a lid at Lowe’s`],
+  hardwood: ['need', ''],
+  'clear-bag': ['have', 'A trash or grocery bag you own, if you can see through it: pins need light, and mushrooms kept dark grow long stems and pale caps.', ['blueLight2026']],
+  mister: ['maybe', 'Your spray bottles do for alcohol; a continuous mister lays an even fog instead of a jet. Keep one bottle for alcohol and another for water.'],
+  'chopped-straw': ['maybe', 'Left on the list; you’re starting with pellets.'],
+  n95: ['skip', ''],
+  // Measuring
+  hygrometer: ['skip', ''],
+  scale: ['have', ''],
+  probe: ['skip', '']
+};
+
+// A row's status: your own "Have it" tick wins, and unticking something you had makes it needed again.
+export function gearStatus(state, id) {
+  const [status = ''] = gear[id] ?? [];
+  const saved = state.have?.[id];
+  if (saved === true) return 'have';
+  if (saved === false && status === 'have') return 'need';
+  return status;
+}
+
+// Rows you aren't buying are left out of the list totals, unless you have since ticked them.
+export const isSkipped = (state, id) => Boolean(id) && gearStatus(state, id) === 'skip';

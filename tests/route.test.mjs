@@ -98,7 +98,7 @@ test('shopping list versions: every item is priced, and the make-it-yourself one
   const state = withDefaults();
   const diy = listVariants.find(v => v.id === 'diy-pot');
   const before = variantTotals(diy, state);
-  const firstBuy = variantRows(diy, state)[0][2][0];
+  const firstBuy = variantRows(diy, state).flatMap(([, , rows]) => rows).find(row => row.tier === 'now' && !row.owned && !row.skip);
   state.have[firstBuy.key] = true;
   const after = variantTotals(diy, state);
   assert.equal(before.toBuyCents - after.toBuyCents, firstBuy.cents, 'ticking “have it” takes the item off the total');

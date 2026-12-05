@@ -4,7 +4,7 @@ import { refreshTool } from './tools.js';
 import { copyGrainTool } from './grain-hydration.js';
 import { filterPapers } from './paper-archive.js';
 import { filterMushroomTiers } from './mushroom-tiers.js';
-import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded } from './purchase.js';
+import { refreshPurchasePage, updatePurchaseQuantity, refreshListSums, stillNeeded, refreshGear } from './purchase.js';
 import { refreshSabTotal } from './still-air-box.js';
 import { sortRankList, showPath } from './storage-paths.js';
 import { refreshBankPlan, submitBank, bankAction, bankTracker } from './bank-log.js';
@@ -259,7 +259,10 @@ view.addEventListener('change', event => {
   if (dataset.have) {
     state.have[dataset.have] = checked;
     persist();
+    // The same item can be ticked in Your list and in Best buys, so keep every copy in step.
+    for (const box of view.querySelectorAll('[data-have]')) if (box.dataset.have === dataset.have) box.checked = checked;
     refreshListSums(view, state);
+    refreshGear(view, state);
     return;
   }
   if ('listHideHave' in dataset) {

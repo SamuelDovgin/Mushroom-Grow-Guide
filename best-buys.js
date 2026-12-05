@@ -14,12 +14,28 @@
 // or [catalog id, note] for one the catalog already prices, so no price is typed twice. Neither a top nor an
 // alternative repeats a listing the row’s Amazon columns already show.
 // Checked 2026-12-04. Walmart and Target showed human checks in the latest pass, which were left alone, so their
-// prices come from earlier checks. Notes say where a price came from a search result.
+// prices come from earlier checks. Notes say where a price came from a search result. On 2026-12-05 Lowe’s buckets
+// and lids and some vials without a cryo label were added; Claude in Chrome refused Amazon that day, so no new Amazon
+// listing was opened.
 import { R } from './route.js';
+import { usd } from './journal.js';
 
 const D = '2026-12-04';
+const D5 = '2026-12-05';
 // A listing kept from an earlier pass, at the price and date of its last check.
 const EARLIER = '2026-11-30';
+const money = cents => usd(cents / 100);
+
+// Lowe’s, checked 2026-12-05 in store-pickup listings: a 5-gallon bucket and the lid Lowe’s lists as its fit, and the
+// same for 2 gallons. Other files read these to price the pairs, so each price is typed once.
+export const lowes = {
+  bucket: ['United Solutions 5-gallon food-grade bucket', '1 white bucket, Item #954435', 748, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-5-Gallon-General-Bucket/1000421377', D5],
+  lid: ['United Solutions 5-gallon lid', '1 white lid with a food-grade gasket, Item #954436', 348, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-12-41-in-White-Plastic-Bucket-Lid/1000458801', D5],
+  bucket2: ['United Solutions 2-gallon food-grade bucket', '1 white bucket, Item #954439', 528, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-2-Gallon-General-Bucket/1000462837', D5],
+  lid2: ['United Solutions 2-gallon lid', '1 white easy-off lid, Item #970568', 198, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-9-63-in-White-Plastic-Bucket-Lid/5001381499', D5]
+};
+export const lowesPair = money(lowes.bucket[2] + lowes.lid[2]);
+export const lowesSmallEach = lowes.bucket2[2] + lowes.lid2[2];
 
 const stillAirBox = ['Still-air box', [
   { need: 'Box shell, if you have no tote', pick: 'clear-tote', why: 'Clear base, clear lid, 65 L and 16½ in tall: the closest match to the study’s 67 L tote of any checked, and about 2½ in taller than either Amazon tote. The box alone is $14.99 if you already own its lid.', alts: [
@@ -181,6 +197,8 @@ const liquidCulture = ['Liquid culture', [
 
 const vault = ['The vault', [
   { need: 'Vault vials', pick: 'cryovials', per: [100, 'a vial'], why: 'Self-standing 2 mL polypropylene vials with a silicone gasket, listed as pre-sterilized and autoclavable at 121 °C, at 18¢ each. The listing says only “universal screw threads”; its photos show them on the outside of the tube. With 16 ratings, cook one test vial first: it should come out unwarped and seal when tightened.', alts: [
+    ['Heathrow Scientific screw-top tubes', '500 × 2 mL, O-ring caps, rated −45 to 121 °C', 10300, 'Heathrow Scientific', 'https://www.heathrowscientific.com/screw-top-microcentrifuge-tubes/', D5, 'A plain lab tube with no cryo label, made for the same pot temperature, at about 21¢ a tube: no saving, and 500 is far more than a home vault uses. The price came from search results.'],
+    ['Karter Scientific 15 mL conical tubes', '50, sterile polypropylene, screw caps', 2089, 'Walmart', 'https://www.walmart.com/ip/331973268', D5, 'Roomier, so a plug is easier to fish out, but each takes more water and fridge space and needs a jar to stand in. About 42¢ a tube; the autoclave rating wasn’t confirmed, and the price came from search results.'],
     ['Kashi Scientific cryovials', '100 × 1.8 mL, external thread, silicone O-ring', 2999, 'Amazon', 'https://www.amazon.com/dp/B0BFBTCQRN', D, 'An earlier pick: it states external threads but no autoclave rating, for $12 more.'],
     ['Cryovials with lip seal', '100 × 2 mL, external thread', 5900, 'IVF Store', 'https://us.ivfstore.com/products/cryovial-external-thread-design-with-lip-seal', D, 'States both external threads and autoclaving at 121 °C, with a lip seal, at over three times the price before shipping.'],
     ['LUERFLEX cryogenic vials', '100 × 2 mL, internal thread, silicone washer, sterile', 1800, 'Amazon', 'https://www.amazon.com/dp/B0B9KYV5KR', D, 'Sterile at about the same price, but threaded inside, with no autoclave rating.'],
@@ -243,16 +261,21 @@ const grainSpawn = ['Grain spawn', [
 
 const bucketFruiting = ['Bucket and fruiting', [
   { need: '5-gallon buckets', pick: 'bucket', per: [1, 'a bucket'], why: 'A 70 mil food-grade Leaktite pail made from FDA-approved material, at the same price as the maker’s other white pail. With a lid it comes to about $9, against about $12 or more a bucket on Amazon. Online orders take two or more.', alts: [
+    [...lowes.bucket, `The Lowe’s choice: Lowe’s lists the gasketed lid in the lids row as its fit, so the pair is ${lowesPair}.`],
+    ['Leaktite 5-gallon food-grade bucket', '1 white 70 mil bucket, Item #1038817', 748, 'Lowe’s', 'https://www.lowes.com/pd/Leaktite-5-gal-70mil-Food-Safe-White-Bucket/5013212247', D5, 'The pick’s 70 mil pail at Lowe’s, rated 4.8★ from 209, but the Leaktite lid Lowe’s sells for it is the screw-top in the lids row.'],
     ['Leaktite 5 gal white pail', '1 bucket, now titled “Food Safe”', 598, 'Home Depot', 'https://www.homedepot.com/p/202264041', D, 'The same price, if the 70 mil pail is out of stock.'],
     ['Leaktite food-safe 5 gal bucket', '1 bucket', 680, 'DK Hardware', 'https://www.dkhardware.com/leaktite-1018662-food-safe-bucket-white-5-gal-white-product-5515848.html', D, '82¢ more, plus shipping.'],
     ['EconoHome food-grade bucket with lid', '1 × 5 gal, about 90 mil', 1499, 'Amazon', 'https://www.amazon.com/dp/B0H5M5F2N9', D, '$19.98 delivery on top when checked, about $35 for one bucket.']
   ] },
   { need: 'Bucket lids', pick: 'bucket-lid', per: [3, 'a lid'], why: 'Home Depot has discontinued the white three-pack, so buy three of Leaktite’s black 5-gallon lids: one for the drilled bucket, one for the soaking bucket and a spare. Amazon’s lids cost about twice as much or more. The listing makes no food-safe claim.', alts: [
+    [...lowes.lid, 'Lowe’s lists it as the fit for the United Solutions bucket in the row above.'],
+    ['Leaktite 5-gallon screw-top lid', '1 white food-safe lid, Item #960949', 948, 'Lowe’s', 'https://www.lowes.com/pd/Leaktite-12-in-White-Plastic-Bucket-lid/5001056283', D5, 'The lid Lowe’s sells for its Leaktite pail. It screws on and off, at about three times a plain lid.'],
     ['Home Depot 5 gal orange lid', '1 lid, sold for the orange Homer pail', 198, 'Home Depot', 'https://www.homedepot.com/p/202264044', D, 'Cheapest, but whether it fits the food-safe pail wasn’t checked.'],
     ['Argee Easy-Off white lids', '10 lids for 3½ and 5 gal pails', 1791, 'Home Depot', 'https://www.homedepot.com/p/3-5-Gal-and-5-Gal-White-Easy-Off-Lid-10-Pack-RG5502-10/207004930', D, 'About $1.79 a lid, if you’ll use ten.'],
     ['United Solutions white 5-gallon lid', '1 lid', 244, 'Walmart', 'https://www.walmart.com/ip/seort/928870811', D, 'Cheaper for one lid, but whether it fits a Leaktite bucket wasn’t checked; from search results.']
   ] },
   { need: '2-gallon buckets', pick: 'bucket-2', per: [6, 'a bucket with lid'], why: 'Six white food-grade pails, 70 mil, with airtight lids: about $6.50 a bucket once the $13.99 delivery is added, the cheapest food-grade 2-gallon bucket found. Drill two or three for fruiting and keep the rest.', alts: [
+    [...lowes.bucket2, `With the ${money(lowes.lid2[2])} easy-off lid Lowe’s lists as its fit (Item #970568), ${money(lowesSmallEach)} a bucket, with no delivery and only as many as you drill.`],
     ['MKS Plastics 2-gallon buckets', '5 pails with gasketed lids', 2599, 'Amazon', 'https://www.amazon.com/dp/B0FQFYMLHV', D, 'An earlier pick: with $13.99 delivery, about $8 a bucket.'],
     ['FastRack 2-gallon fermenting bucket', '1 food-grade bucket with lid', 1721, 'Amazon', 'https://www.amazon.com/dp/B0064O8WWE', D, 'One bucket delivered free, rated 4.2★ from 1,258, at more than twice the price each.'],
     ['House Naturals food-grade pails', '5 × 2 gal with screw-on lids', 4477, 'Amazon', 'https://www.amazon.com/dp/B0D7KLMD8R', D, 'Screw-on lids; with delivery about twice as much a bucket, with only 16 ratings (4.2★).'],

@@ -8,6 +8,7 @@
 import { R, firstOrder } from './route.js';
 import { catalog, price, money } from './cart.js';
 import { grams, gramsPerPound } from './journal.js';
+import { gear, isSkipped } from './my-gear.js';
 
 const S = R.bucketPlan, G = R.grainJar;
 const perLb = id => price(id) / parseFloat(catalog.get(id)[2]);
@@ -64,7 +65,7 @@ const have = extra => ['You already have these', 'have', [
   ['mister', 1, 'Your spray bottles do this job.', '', true],
   ['', 1, 'Your 6-quart Instant Pot Pro sterilizes broth, vials, agar and dishes.', '6-quart Instant Pot Pro', true],
   ['', 1, 'Holds straw in the hot-water bath, if you try straw.', 'A pillowcase', true],
-  ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', false],
+  ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', true],
   ['', 1, 'A drill, ¼-inch bit for lids, ½-inch bit for oyster holes, 1–1½-inch hole saw for lion’s mane, and ⅛-inch bit for drains.', 'Drill and bits', false],
   ['', 1, 'Aluminum foil, a stockpot for simmering grain, a colander to drain it, an oven mitt, paper towels, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
   ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the still-air box’s flaps.', 'Flap supplies', false],
@@ -119,38 +120,44 @@ export const listVariants = [
 ];
 
 export const variantById = new Map(listVariants.map(variant => [variant.id, variant]));
-export const defaultVariant = 'diy-pot';
+// You have a 15 psi canner and quart jars, so the list opens on the version that uses them.
+export const defaultVariant = 'diy-canner';
 
 // The key a "have it" check is saved under: the catalog id, or the label for things that aren't in the catalog.
 export const haveKey = (id, label) => id || 'x-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Whether a row counts as owned: your own check if you made one, otherwise the row's default.
+// Whether a row counts as owned: your own check if you made one, otherwise the row's default or what my-gear.js
+// says you have.
 export const isOwned = (state, [id, , , label, owned]) => {
   const saved = state.have?.[haveKey(id, label)];
-  return saved === undefined ? Boolean(owned) : saved;
+  return saved === undefined ? Boolean(owned) || gear[id]?.[0] === 'have' : saved;
 };
 
-// One version's rows with prices: [group title, tier, [{ key, id, qty, note, name, pack, retailer, url, cents, owned }]].
+// One version's rows with prices: [group title, tier, [{ key, id, qty, note, name, pack, retailer, url, cents, owned, skip, skippable }]].
+// skip marks a row you aren't buying (my-gear.js); it stays on the list, greyed out, and out of the totals.
+// skippable says it goes back to skipped if you untick "Have it".
 export function variantRows(variant, state) {
   return variant.groups.map(([title, tier, items]) => [title, tier, items.map(item => {
     const [id, qty, note, label] = item;
     const product = id ? catalog.get(id) : null;
+    const owned = isOwned(state, item);
     return {
       key: haveKey(id, label ?? ''), id, qty, note, tier,
       name: product ? product[1] : label, pack: product?.[2] ?? '', retailer: product?.[4] ?? '', url: product?.[5] ?? '',
-      cents: product && tier !== 'have' ? product[3] * qty : 0, owned: isOwned(state, item)
+      cents: product && tier !== 'have' ? product[3] * qty : 0, owned, skip: !owned && tier !== 'have' && isSkipped(state, id),
+      skippable: tier !== 'have' && gear[id]?.[0] === 'skip'
     };
   })]);
 }
 
-// Totals for the "to buy now" box: what's left to buy now, what's owned, and what waits for later.
+// Totals for the "to buy now" box: what's left to buy now, what's owned, what you aren't buying and what waits for later.
 export function variantTotals(variant, state) {
   const rows = variantRows(variant, state).flatMap(([, , items]) => items);
   const now = rows.filter(row => row.tier === 'now');
-  const toBuy = now.filter(row => !row.owned);
+  const toBuy = now.filter(row => !row.owned && !row.skip);
   return {
     toBuyCents: toBuy.reduce((sum, row) => sum + row.cents, 0), toBuyCount: toBuy.length,
-    haveCount: rows.filter(row => row.owned).length, rowCount: rows.length,
-    laterCents: rows.filter(row => row.tier === 'later' && !row.owned).reduce((sum, row) => sum + row.cents, 0)
+    haveCount: rows.filter(row => row.owned).length, skipCount: rows.filter(row => row.skip).length, rowCount: rows.length,
+    laterCents: rows.filter(row => row.tier === 'later' && !row.owned && !row.skip).reduce((sum, row) => sum + row.cents, 0)
   };
 }

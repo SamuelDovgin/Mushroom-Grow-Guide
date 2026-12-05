@@ -7,6 +7,7 @@ import { listVariants, variantById, defaultVariant, variantRows, variantTotals }
 import { bestBuys } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
 import { azureDrop, localPickup, localPickupChecked } from './local-pickup.js';
+import { gear, gearWords, gearStatus, gearChecked } from './my-gear.js';
 
 // The shopping list opens on the route's first order and the second culture. Everything else the guide
 // has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
@@ -142,8 +143,18 @@ function product({ name, url, pack, retailer, cents, ship = 0, units, rating, no
   return `<a href="${escape(url)}">${escape(name)}</a> ${badge}<small class="chooser-why">${escape(pack)}${retailer ? ` · ${escape(retailer)}` : ''}</small><span class="best-price"><strong>${altPrice(cents)}</strong>${ship ? ` + ${money(ship)} delivery` : ''}${each}</span>${facts ? `<small class="chooser-why">${facts}</small>` : ''}${why ? `<small class="best-note">${why}</small>` : ''}`;
 }
 
-function bestRow({ need, pick, per, why, top, alts }, onList) {
+// Your status on a row (my-gear.js): a tag, your note with its sources, and a "Have it" tick shared with Your list.
+const gearTag = status => `<span class="gear-tag gear-tag-${status || 'none'}" data-gear-tag>${gearWords[status] ?? ''}</span>`;
+function gearCell(pick, need, status) {
+  const [, note = '', refs = []] = gear[pick] ?? [];
+  const sources = refs.length ? ` <span class="gear-refs">${refs.map(link).join(' · ')}</span>` : '';
+  return `${gearTag(status)}${need}${note ? `<small class="gear-note">${note}${sources}</small>` : ''}
+      <label class="inline gear-tick"><input type="checkbox" data-have="${pick}" ${status === 'have' ? 'checked' : ''} aria-label="I already have: ${escape(need)}"> <span>Have it</span></label>`;
+}
+
+function bestRow({ need, pick, per, why, top, alts }, onList, state) {
   const [, name, pack, cents, retailer, url] = catalog.get(pick);
+  const status = gearStatus(state, pick);
   const { value, cheap } = amazonBestBuys[pick];
   const badge = onList.has(pick) ? '<span class="fit fit-best">On your list</span>' : '<span class="fit fit-ok">Our pick</span>';
   const chosen = html => `<div class="best-chosen">${html}</div>`;
@@ -160,23 +171,63 @@ function bestRow({ need, pick, per, why, top, alts }, onList) {
     elsewhere.push(`<div class="best-upgrade"><span class="best-tag">Upgrade</span>${product({ name: topName, url: topUrl, pack: topPack, retailer: topRetailer, cents: topCents }, { why: topWhy })}</div>`);
   }
   if (alts.length) elsewhere.push(`<details class="best-more"><summary>${alts.length} more checked</summary><ul class="best-alts">${alts.map(altLine).join('')}</ul></details>`);
-  return `<tr id="best-${pick}">
-    <th scope="row">${need}</th>
+  return `<tr id="purchase-best-${pick}" class="gear-row gear-${status || 'none'}" data-gear-row="${pick}">
+    <th scope="row">${gearCell(pick, need, status)}</th>
     <td data-label="Amazon best value"><div>${amazonCell(value)}</div></td>
     <td data-label="Amazon cheapest"><div>${amazonCell(cheap)}</div></td>
     <td data-label="Elsewhere &amp; upgrades"><div>${elsewhere.join('') || '—'}</div></td>
   </tr>`;
 }
 
+// Where you stand: what you still need, with each pick and its price, then the rest by status.
+function gearSummary(state) {
+  const by = { need: [], maybe: [], have: [], skip: [] };
+  for (const row of bestBuys.flatMap(([, items]) => items)) by[gearStatus(state, row.pick)]?.push(row);
+  const cents = by.need.reduce((sum, row) => sum + catalog.get(row.pick)[3], 0);
+  const to = row => `<a href="#purchase/best-${row.pick}">${row.need}</a>`;
+  const needItem = row => {
+    const [, name, , price, retailer] = catalog.get(row.pick);
+    const also = gear[row.pick]?.[3];
+    return `<li>${to(row)}<small>${escape(name)} · <strong>${money(price)}</strong> · ${escape(retailer)}</small>${also ? `<small class="gear-also">${also}</small>` : ''}</li>`;
+  };
+  return `<div class="gear-summary" id="purchase-mine" data-gear-summary>
+        <h3>Where you stand</h3>
+        <p class="gear-counts">${Object.entries(by).map(([status, rows]) => `<span class="gear-tag gear-tag-${status}">${rows.length} ${gearWords[status].toLowerCase()}</span>`).join(' ')}</p>
+        <p>From your walk through this list on <time datetime="${gearChecked}">${longDate(gearChecked)}</time>. Bright rows below are what you still need; grey rows you have or aren’t buying. Tick “Have it” on a row when something arrives.</p>
+        <ol class="gear-list">${by.need.map(needItem).join('')}</ol>
+        <p class="help">${by.need.length} ${by.need.length === 1 ? 'item' : 'items'}: ${money(cents)} for the picks at their pack prices, before delivery and tax.</p>
+        ${by.maybe.length ? `<p class="gear-rest"><strong>Maybe:</strong> ${by.maybe.map(to).join(', ')}</p>` : ''}
+        <details class="best-more"><summary>${by.have.length} you have and ${by.skip.length} you aren’t buying</summary>
+          <p class="gear-rest"><strong>Have:</strong> ${by.have.map(to).join(', ') || 'nothing yet'}</p>
+          <p class="gear-rest"><strong>Not buying:</strong> ${by.skip.map(to).join(', ') || 'nothing'}</p>
+        </details>
+      </div>`;
+}
+
+// Refresh the best-buys rows and the summary after a "Have it" tick, without redrawing the page.
+export function refreshGear(view, state) {
+  const section = view.querySelector('#purchase-best');
+  if (!section) return;
+  for (const row of section.querySelectorAll('[data-gear-row]')) {
+    const status = gearStatus(state, row.dataset.gearRow);
+    row.className = `gear-row gear-${status || 'none'}`;
+    const tag = row.querySelector('[data-gear-tag]');
+    tag.className = `gear-tag gear-tag-${status || 'none'}`;
+    tag.textContent = gearWords[status] ?? '';
+  }
+  section.querySelector('[data-gear-summary]').outerHTML = gearSummary(state);
+}
+
 function bestSection(state) {
   const rows = bestBuys.flatMap(([, items]) => items);
   const variant = chosenVariant(state);
-  const onList = new Set(variantRows(variant, state).flatMap(([, , items]) => items).map(row => row.id).filter(Boolean));
+  const onList = new Set(variantRows(variant, state).flatMap(([, , items]) => items).filter(row => !row.skip).map(row => row.id).filter(Boolean));
   const others = rows.flatMap(row => [...row.alts, ...(row.top ? [row.top] : [])]);
   const fromCatalog = [...rows.map(row => row.pick), ...others.filter(entry => entry.length === 2).map(([id]) => id)];
   const checked = [...new Set(fromCatalog.map(id => priceCheckedOn(catalog.get(id))).concat(others.filter(entry => entry.length === 7).map(entry => entry[5]), amazonBestChecked))].sort();
   return `<section class="panel" id="purchase-best">
       <h2>Best buys for every item</h2>
+      ${gearSummary(state)}
       <p>For each item: Amazon’s <strong>best value</strong>, Amazon’s <strong>cheapest</strong> listing that does the job, and what is better or cheaper elsewhere. The marked pick is what the lists above buy, with the reason under it; “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
       <p>The pick is on Amazon unless something else costs less once shipping and fees are counted. A nearby store counts at its shelf price. Another online shop wins only if it saves clearly more than about $10 when its shipping isn’t known, or if one parcel of its picks comes out ahead.</p>
       <p class="help">Amazon listings and star ratings are from <time datetime="${amazonBestChecked}">${longDate(amazonBestChecked)}</time>. Delivery is shown where a listing charged it; free delivery can depend on Prime or an order minimum. Prices exclude tax. Walmart and Target asked for a human test during the latest round of checks, so their prices are from earlier ones.</p>
@@ -185,7 +236,7 @@ function bestSection(state) {
       <div class="table-wrap" tabindex="0" role="region" aria-label="Best buys: ${escape(stage)}">
         <table class="oyster-table oyster-table-wide stack-table chooser-table best-table"><caption class="sr-only">Best buys: ${stage}</caption>
           <thead><tr><th scope="col">For</th><th scope="col">Amazon best value</th><th scope="col">Amazon cheapest</th><th scope="col">Elsewhere &amp; upgrades</th></tr></thead>
-          <tbody>${items.map(row => bestRow(row, onList)).join('')}</tbody>
+          <tbody>${items.map(row => bestRow(row, onList, state)).join('')}</tbody>
         </table></div>`).join('')}
       <p class="help">${rows.length} items, checked ${longDate(checked[0])}${checked.length > 1 ? ` to ${longDate(checked.at(-1))}` : ''}. Prices move with sales, and Amazon and third-party Walmart listings change fastest, so check the price before you buy.</p>
     </section>`;
@@ -222,7 +273,8 @@ const chosenVariant = state => variantById.get(state.listVariant) ?? variantById
 
 function listRow(row) {
   const name = row.url ? `<a href="${escape(row.url)}">${escape(row.name)}</a>` : escape(row.name);
-  return `<tr data-list-row="${row.key}" data-tier="${row.tier}" data-cents="${row.cents}"${row.owned ? ' class="is-have"' : ''}>
+  const look = row.owned ? ' class="is-have"' : row.skip ? ' class="is-skip"' : '';
+  return `<tr data-list-row="${row.key}" data-tier="${row.tier}" data-cents="${row.cents}"${row.skippable ? ' data-skippable' : ''}${look}>
     <td class="list-have"><label class="inline"><input type="checkbox" data-have="${row.key}" ${row.owned ? 'checked' : ''} aria-label="I already have ${escape(row.name)}"> <span>Have it</span></label></td>
     <th scope="row">${name}${row.pack ? `<small>${escape(row.pack)}${row.retailer ? ` · ${escape(row.retailer)}` : ''}</small>` : ''}</th>
     <td data-label="Qty">${row.qty}</td>
@@ -235,8 +287,9 @@ function listRow(row) {
 const variantCost = (variant, state) => `${money(variantTotals(variant, state).toBuyCents)} to buy · ${money(variant.perBucket[0])} a bucket`;
 
 // The sums box, filled on the server and refreshed in place when a check changes.
+const skipNote = totals => (totals.skipCount ? `and ${totals.skipCount} you aren’t buying` : 'Tick “Have it” on anything you own');
 const sums = totals => `<div><dt>Still to buy now</dt><dd data-list-buy>${money(totals.toBuyCents)}</dd><dd class="purchase-sum-note" data-list-buy-note>${totals.toBuyCount} ${totals.toBuyCount === 1 ? 'item' : 'items'}, before shipping and tax</dd></div>
-  <div><dt>Already have</dt><dd data-list-have>${totals.haveCount} of ${totals.rowCount}</dd><dd class="purchase-sum-note">Tick “Have it” on anything you own</dd></div>`;
+  <div><dt>Already have</dt><dd data-list-have>${totals.haveCount} of ${totals.rowCount}</dd><dd class="purchase-sum-note" data-list-skip>${skipNote(totals)}</dd></div>`;
 
 function listsSection(state) {
   const variant = chosenVariant(state);
@@ -244,7 +297,7 @@ function listsSection(state) {
   const tierWord = { now: 'Buy now', later: 'Later, optional', have: 'Owned' };
   return `<section class="panel shop-lists${state.listHideHave ? ' hide-have' : ''}" id="purchase-lists" data-list-variant-id="${variant.id}">
       <h2>Your list</h2>
-      <p>Four versions of the same route, from making nearly everything yourself to buying the hard parts. Pick one, tick what you already have, and the total is what’s left to buy.</p>
+      <p>Four versions of the same route, from making nearly everything yourself to buying the hard parts. Pick one, tick what you already have, and the total is what’s left to buy. Rows you aren’t buying are greyed out and left out of the total.</p>
       <p>Every item below is the marked pick in the <a href="#purchase/best">best buys table</a>: Amazon unless something else costs less delivered. The still-air box parts follow the <a href="#still-air-box">still-air box guide</a>.</p>
       <fieldset class="list-toggle"><legend class="sr-only">Which version of the list</legend>
         ${listVariants.map(option => `<label class="list-option${option === variant ? ' is-on' : ''}"><input type="radio" name="list-variant" value="${option.id}" data-list-variant ${option === variant ? 'checked' : ''}><strong>${option.name}</strong><span>${option.short}</span><em data-variant-cost="${option.id}">${variantCost(option, state)}</em></label>`).join('')}
@@ -254,7 +307,7 @@ function listsSection(state) {
       <dl class="metrics purchase-sums" data-list-sums>${sums(totals)}
         <div><dt>Each bucket after the first</dt><dd>${money(variant.perBucket[0])}</dd><dd class="purchase-sum-note">${variant.perBucket[1]}, with the pellets</dd></div>
       </dl>
-      <div class="list-bar"><label class="inline"><input type="checkbox" data-list-hide-have ${state.listHideHave ? 'checked' : ''}> Hide what I already have</label>
+      <div class="list-bar"><label class="inline"><input type="checkbox" data-list-hide-have ${state.listHideHave ? 'checked' : ''}> Hide what I have or aren’t buying</label>
         <button class="small-button" type="button" data-list-add>Put what I still need on my list</button></div>
       <p class="status" data-list-status role="status"></p>
       ${variantRows(variant, state).map(([title, tier, rows]) => `<div class="table-wrap" tabindex="0" role="region" aria-label="${escape(title)}">
@@ -274,7 +327,12 @@ export function refreshListSums(view, state) {
   section.querySelector('[data-list-buy]').textContent = money(totals.toBuyCents);
   section.querySelector('[data-list-buy-note]').textContent = `${totals.toBuyCount} ${totals.toBuyCount === 1 ? 'item' : 'items'}, before shipping and tax`;
   section.querySelector('[data-list-have]').textContent = `${totals.haveCount} of ${totals.rowCount}`;
-  for (const row of section.querySelectorAll('[data-list-row]')) row.classList.toggle('is-have', Boolean(row.querySelector('[data-have]')?.checked));
+  section.querySelector('[data-list-skip]').textContent = skipNote(totals);
+  for (const row of section.querySelectorAll('[data-list-row]')) {
+    const have = Boolean(row.querySelector('[data-have]')?.checked);
+    row.classList.toggle('is-have', have);
+    row.classList.toggle('is-skip', !have && row.hasAttribute('data-skippable'));
+  }
   for (const option of listVariants) {
     const cost = section.querySelector(`[data-variant-cost="${option.id}"]`);
     if (cost) cost.textContent = variantCost(option, state);
@@ -283,7 +341,7 @@ export function refreshListSums(view, state) {
 
 // Every catalog row the chosen version still needs, as quantities for "My list".
 export function stillNeeded(state) {
-  return variantRows(chosenVariant(state), state).flatMap(([, tier, rows]) => rows).filter(row => row.id && row.tier === 'now' && !row.owned);
+  return variantRows(chosenVariant(state), state).flatMap(([, tier, rows]) => rows).filter(row => row.id && row.tier === 'now' && !row.owned && !row.skip);
 }
 
 export function purchasePage(state) {

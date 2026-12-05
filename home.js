@@ -15,7 +15,7 @@ import { cardIds } from './pages.js';
 const shortcuts = [
   ['bucket', 'Current bucket plan', `Pearl oyster and lion’s mane in reusable ${R.bucketPlan.gallons}-gallon buckets. Get the recipe and steps.`, '#bucket-plan'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
-  ['syringe', 'Best buys &amp; prices', 'Amazon’s best value and cheapest for every item, plus better deals elsewhere.', '#purchase/best'],
+  ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with Amazon’s best value and cheapest for every item.', '#purchase/best'],
   ['box', 'Still-air box guide', 'Build the tested box from a clear tote, or pick one to buy.', '#still-air-box'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
