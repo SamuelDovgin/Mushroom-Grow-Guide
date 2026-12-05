@@ -48,7 +48,7 @@ export const gear = {
   'broth-kit': ['skip', 'You’re making your own broth.'],
   'stir-plate': ['need', ''],
   // The vault
-  cryovials: ['need', 'The fridge needs no cryo rating, but plain screw-cap tubes cost the same or more. What matters is a gasketed cap that survives the canner; tubes without a cryo label are first under “more checked”.'],
+  cryovials: ['need', 'The fridge needs no cryo rating. What matters is a gasketed cap that survives the canner, and the two plain screw-cap tubes checked, first under “more checked”, cost more a tube than this pick.'],
   slants: ['skip', 'Passing on the second backup for now.'],
   // Grain spawn
   'rye-azure': ['need', ''],
