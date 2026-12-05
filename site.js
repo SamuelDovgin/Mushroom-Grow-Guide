@@ -3,14 +3,14 @@
 export const routeData = {
   start: ['Start here', 'Your kit, a first-kit checklist, the first weeks on one clock, and the questions every first grow raises.', 'Start here', '2026-12-02'],
   finder: ['Find your method', 'Three questions about your goal, budget and room, and one suggestion for where to start.', 'Find your method', '2026-12-02'],
-  lab: ['Cultivation Lab', 'Every sitting at the bench in order, with its day, its printable card and the method behind it.', 'Cultivation Lab', '2026-12-02'],
+  lab: ['Cultivation Lab', 'Every sitting at the bench in order, with its day, its printable card and the method behind it.', 'Cultivation Lab', '2026-12-05'],
   'still-air-box': ['Still-air box guide', 'Build or buy, what the one controlled study found, the covered box built from a clear tote you own, and the routine that keeps the air still.', 'Still-air box', '2026-12-04'],
   recipes: ['Cultivation recipes', 'The route’s agar, broth, pot run and bucket in one place, and the published protocols the guide draws on.', 'Recipes', '2026-12-02'],
   setup: ['My setup', 'Your two cultures, your bench and room, and the routine you are building toward, read from your records.', 'My setup', '2026-12-02'],
-  plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-02'],
-  cards: ['Bench cards', 'One printable card for building the still-air box, then one for each session at the bench. Print one, prop it beside the box, and work down it with gloved hands.', 'Bench cards', '2026-12-04'],
+  plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-05'],
+  cards: ['Bench cards', 'One printable card for building the still-air box, then one for each session at the bench. Print one, prop it beside the box, and work down it with gloved hands.', 'Bench cards', '2026-12-05'],
   fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
-  today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-02'],
+  today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-05'],
   'bucket-plan': ['Bucket handbook', 'Your living document for pearl oyster and lion’s mane in reusable buckets: your setup, the recipe, every step from pellets to the last flush, cleaning, and the records that revise it.', 'Bucket handbook', '2026-12-05'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
   grows: ['My grows', 'Each grain bag and bucket, traced to the culture it came from, with every pick weighed.', 'My grows', '2026-12-02'],
@@ -28,7 +28,7 @@ export const routeData = {
   kits: ['Ready-to-fruit kits', 'Your route starts with a kit: fruit it, then clone a young mushroom from it. Here is what to expect from one, and where to buy the next.', 'Kits', '2026-12-02'],
   resources: ['Sources and evidence', 'Every source the guide cites, grouped by the step it supports and labeled by kind, with links into the research archive.', 'Sources', '2026-12-01'],
   'paper-archive': ['Paper Archive', 'Search cultivation papers, read study findings and limitations, and open the original sources.', 'Paper Archive'],
-  'decision-log': ['Decision log', 'Each choice behind the plan, when it was made, why, and which pages it touched.', 'Decision log', '2026-12-02']
+  'decision-log': ['Decision log', 'Each choice behind the plan, when it was made, why, and which pages it touched.', 'Decision log', '2026-12-05']
 };
 
 export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] ?? route;

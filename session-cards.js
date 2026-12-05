@@ -1,6 +1,7 @@
 import { R, rules, sessions, schedule } from './route.js';
 import { sourcesLine, toc, docLayout } from './ui.js';
 import { sabCard, sabTitle } from './still-air-box.js';
+import { grams } from './journal.js';
 
 // Six printable bench cards, one per sitting at the bench. Every number comes from route.js, so a
 // reprint always matches the plan. "Print" buttons carry data-print-card="<id>" or "all": app.js sets
@@ -22,6 +23,11 @@ const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seve
 const pad = n => String(n).padStart(2, '0');
 const F = `${R.grain.colonizeF} °F`;
 const code = R.parent.code;
+// The grain and pack cards follow your bucket handbook (R.bucketPlan) and the canner's grain jars (R.grainJar).
+// Spawn is a share of the hydrated wood before spawn, as the handbook defines it.
+const S = R.bucketPlan, G = R.grainJar;
+const spawn = species => grams((S.pelletsG + S.waterG) * species.spawnPercent / 100);
+const oysterName = R.parent.name.toLowerCase(), lionName = R.second.name.toLowerCase();
 
 // step: the plan step (#plan/<step>); fix: the Fix page section or row (#fix/<fix>).
 const cards = {
@@ -158,66 +164,70 @@ const cards = {
     rules: ['early', 'plate', 'suspect']
   },
   grain: {
-    step: 'grain', fix: 'grain', keys: ['greenMoldHeat', 'labskills'],
-    when: `About every ${R.timing.nextBucketWeeks} weeks, ${span(gap('grain2'))} after packing the last bucket · about 15 minutes. The first bag comes from the first Jar B.`,
+    step: 'grain', fix: 'grain', keys: ['ufSpawn', 'grocycleGrain', 'nchfpVent', 'greenMoldHeat', 'labskills'],
+    when: `About every ${R.timing.nextBucketWeeks} weeks, ${span(gap('grain2'))} after packing the last bucket. Soak the rye the night before, cook the jars in the morning, and inoculate them once they are cool. The first jars come from the first Jar B.`,
     layout: [
-      'Gloves, 70% alcohol and paper towels',
-      'Jar B',
-      'A new sterile 10 mL syringe and 16G needle',
-      `A ${R.grain.bagLb} lb sterile grain bag`,
-      'The sharps container, a pencil and a label'
+      `Whole rye, soaked about ${G.soakHours} hours, a stockpot and a colander`,
+      'Quart jars with filtered, ported lids, including one jar for the control',
+      'Your 15 psi canner and its rack, with water as its manual says',
+      'Gloves, 70% alcohol, paper towels and Jar B',
+      'A new sterile 10 mL syringe and 16G needle, the sharps container, a pencil and labels'
     ],
     moves: [
-      'Swirl Jar B gently to break up the mycelium. Keep the filter dry.',
-      'Wipe both injection ports with alcohol and let them dry.',
-      `With the new syringe and needle, draw ${R.syringeDay.grainMl} mL from Jar B.`,
-      'Inject it through the bag’s port. Needle and syringe go into the sharps container.',
-      `Keep the bag at ${F}, away from heat.`,
-      `Massage it when it is ${R.grain.massage}. It is ready when fully white, in about ${R.grain.weeks} weeks.`
+      `Simmer the soaked rye ${G.simmerMin} minutes, drain it, and spread it out until the surface is dry.`,
+      `Fill the jars to ${G.headroomIn} inches below the rim, wipe the rims and fit the lids.`,
+      `Vent the canner as its manual says, bring it to 15 psi and hold ${G.cannerMinutes} minutes. Let the pressure fall on its own before you open it.`,
+      'Let the jars cool to room temperature. Label the control jar and leave it uninoculated.',
+      'In the still-air box, swirl Jar B gently, wipe the ports with alcohol and let them dry.',
+      `With the new syringe and needle, draw from Jar B and put ${R.syringeDay.grainMl} mL into each jar through its port. Needle and syringe go into the sharps container.`,
+      `Keep the jars at ${F}, away from heat. Shake each one when it is ${R.grain.massage}. They are ready when fully white, in about ${R.grain.weeks} weeks.`
     ],
     numbers: [
-      ['Culture', `${R.syringeDay.grainMl} mL of Jar B`],
-      ['Bag', `${R.grain.bagLb} lb`],
+      ['Culture', `${R.syringeDay.grainMl} mL of Jar B a jar`],
+      ['Canner', `15 psi, ${G.cannerMinutes} minutes`],
+      ['A load', `Up to ${G.cannerQuarts} quarts`],
       ['Room', F],
       ['Ready in', `${R.grain.weeks} weeks`]
     ],
-    label: `<b>${code} · P</b> (one more than Jar B) <b>· GR</b> and the date. After a vault restart that is P6.`,
+    label: `<b>${code} · P</b> (one more than Jar B) <b>· GR</b> and the date on each jar. After a vault restart that is P6. The control jar gets <b>Control</b> and the date.`,
     check: [
       'Within a week: white spreading from the port.',
+      'The control jar stays clean. If it grows anything, the whole load failed.',
       'Green, wet, slimy or sour grain: see Fix.'
     ],
-    rules: ['vault', 'suspect']
+    rules: ['vault', 'burns', 'suspect']
   },
   pack: {
-    step: 'bucket', fix: 'colonizing', keys: ['bucket', 'bucketBags', 'ffOysterDiy'],
-    when: '5-gallon oyster reference card. For this round, use the <a href="#bucket-plan/pack">current 2-gallon packing instructions</a>.',
+    step: 'bucket', fix: 'colonizing', keys: ['cornellMethods', 'ffOysterDiy', 'bucket', 'reusableBucketTrial'],
+    when: `The evening before, heat-treat the pellets; next day, once they are cool, pack. Amounts are for one ${S.gallons}-gallon bucket from your <a href="#bucket-plan/pack">bucket handbook</a>.`,
     layout: [
-      'The undrilled bucket for soaking, the drilled bucket and its lid',
-      `${R.bucket.pelletsLb} lb of plain hardwood pellets`,
-      `A kettle or pot for ${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water, and oven mitts`,
-      'The colonized grain bag, clean scissors and 70% alcohol',
-      'A tray, a large clear bag and the kitchen scale'
+      'A heat-rated pot with a lid, a probe thermometer, towels and oven mitts',
+      `${grams(S.pelletsG)} of plain hardwood pellets and ${grams(S.waterG)} of drinking water`,
+      'The drilled bucket, its lid, a tray and a clean clear bag',
+      'Fully white grain jars, 70% alcohol and the gram scale',
+      'A label and a pencil'
     ],
     moves: [
-      'Evening: undrilled bucket on the floor, pellets in. Pour the boiling water over them slowly, mitts on.',
-      'Cover it overnight. The pellets fall apart into damp sawdust.',
-      'Next day: check it has cooled to room temperature all the way through.',
-      'Wash your hands; wipe the grain bag and scissors with alcohol; break up the grain in its bag.',
-      'Layer two double handfuls of sawdust and a scatter of grain, pressing each layer down, until full.',
-      `Use the whole ${R.grain.bagLb} lb bag, finish with a thin plain layer, and snap the lid on.`,
-      `Tray under it, ${R.bucket.colonizeF} °F, out of the sun, the clear bag draped loosely with a few slits.`
+      'Evening: pellets into the pot. Pour the water in just off the boil, stir, cover, and push the probe into the middle.',
+      `Hold the core at ${S.holdF} °F for about ${S.holdHours} hours, wrapped in towels. Write down the temperature at the start, every half hour and at the end.`,
+      'No probe yet? Pour on water at a full boil, cover the pot, and log the batch as unmeasured.',
+      'Leave it covered to cool overnight. Next day it should be cool all the way through and evenly damp, with no standing water.',
+      `Wash your hands, wipe the worktop and the jar lids, break up the grain and weigh it: ${spawn(S.oyster)} for ${oysterName}, ${spawn(S.lion)} for ${lionName}.`,
+      'Mix the spawn through the substrate, or layer it with spawn near the holes. Pack gently; don’t ram it in.',
+      `Snap the lid on, label it with its ID, set it on its tray and drape the bag loosely, with no tape. Keep it near ${S.colonizeF} °F, out of the sun.`
     ],
     numbers: [
-      ['Pellets', `${R.bucket.pelletsLb} lb`],
-      ['Boiling water', `${R.bucket.waterLb} lb (${R.bucket.waterGal} gal)`],
-      ['Grain', `${R.grain.bagLb} lb, about ${R.bucket.spawnPercent}% of the wet weight`],
-      ['Holes', `${R.bucket.holeIn}-inch, about ${R.bucket.holeSpacingIn} in apart, ${R.bucket.holes}, plus ${R.bucket.drains} ${R.bucket.drainIn}-inch drains`],
-      ['Pins', `About ${R.bucket.pinsWeeks} weeks after packing`]
+      ['Pellets', grams(S.pelletsG)],
+      ['Water', `${grams(S.waterG)}, just off the boil`],
+      ['Heat hold', `${S.holdF} °F, about ${S.holdHours} hours`],
+      ['Spawn', `${spawn(S.oyster)} ${oysterName} (${S.oyster.spawnPercent}%), ${spawn(S.lion)} ${lionName} (${S.lion.spawnPercent}%)`],
+      ['Holes', `${R.parent.name} ${S.oyster.holes} × ${S.oyster.holeIn} in; ${lionName} ${S.lion.holes} × ${S.lion.holeIn} in`],
+      ['Colonize', `${S.colonizeF} °F, ${S.colonizeWeeks} weeks`]
     ],
-    label: 'Bucket number, date packed and the grain bag’s code. Log it in My grows with the pellets it actually took.',
+    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. Start its entry in My grows with a name that begins with that ID.`,
     check: [
-      `White growth spreading out to the holes over ${R.bucket.colonizeWeeks} weeks.`,
-      `Pins about ${R.bucket.pinsWeeks} weeks after packing; then mist under the bag ${R.bucket.mist}.`,
+      `White growth spreading to the holes over ${S.colonizeWeeks} weeks. Look through the holes; don’t open the lid.`,
+      `When it is colonized or pins show, open the bag for more air and fruit it at ${S.fruitF} °F.`,
       'Green, orange, black or sour: see Fix.'
     ],
     rules: ['burns', 'spores', 'suspect']

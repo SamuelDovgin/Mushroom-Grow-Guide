@@ -63,7 +63,7 @@ export const gear = {
   'rye-bags': ['skip', 'You’re making grain in jars.'],
   'filter-bags': ['skip', 'No bags: grain goes in jars.'],
   // Bucket and fruiting
-  bucket: ['need', `One, to hydrate pellets in. Boiling water pasteurizes rather than sterilizes, which is all the bucket plan asks. At Lowe’s, the United Solutions bucket and its lid: ${lowesPair}.`, [], `Or at Lowe’s: ${lowesPair} with the lid it fits`],
+  bucket: ['need', `One, kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in this bucket. At Lowe’s, the United Solutions bucket and its lid: ${lowesPair}.`, [], `Or at Lowe’s: ${lowesPair} with the lid it fits`],
   'bucket-lid': ['need', 'One, for that bucket.', [], `You need one: ${money(onePrice('bucket-lid'))}, or the Lowe’s lid with the Lowe’s bucket`],
   'bucket-2': ['need', `At Lowe’s, ${money(lowesSmallEach)} each with a lid: up to ${lowesCheaperUpTo} cost less there than this six-pack delivered (${money(sixPack)}).`, [], `Or ${money(lowesSmallEach)} each with a lid at Lowe’s`],
   hardwood: ['need', ''],

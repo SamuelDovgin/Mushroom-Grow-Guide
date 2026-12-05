@@ -11,8 +11,8 @@ const sessionLine = {
   clone: `${R.clone.pieces} pieces from inside a young mushroom on each of ${R.clone.plates} bought plates.`,
   cleanup: 'The cleanest growing edge moved to a fresh plate, away from anything that came in on the tissue.',
   bank: `The clean-up plate cut into ${R.bank.vials} vault vials and ${R.bank.slants} backup slants in one sitting, plus a square for Jar A.`,
-  grain: `${R.syringeDay.grainMl} mL of Jar B into a sterile grain bag, through its port.`,
-  pack: `A grain bag that is white all the way through, layered with heat-treated pellets in the drilled ${R.bucket.gallons}-gallon bucket.`
+  grain: `Rye in quart jars, sterilized at 15 psi in your canner, then ${R.syringeDay.grainMl} mL of Jar B into each jar through its port.`,
+  pack: `Fully white grain spawn mixed into pellets held hot and then cooled, in a drilled ${R.bucketPlan.gallons}-gallon bucket.`
 };
 
 // [route#anchor, title, what it covers]

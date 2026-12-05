@@ -39,7 +39,7 @@ const stageNext = {
   bench: ['Set up the bench', '#plan/bench'],
   clone: ['Clone a young mushroom', '#plan/clone'],
   bank: ['Bank the clone', '#plan/bank'],
-  grain: ['Grow the first grain bag', '#plan/grain'],
+  grain: ['Make the first grain jars', '#plan/grain'],
   bucket: ['Fruit, pick and keep it rolling', '#bucket-plan/fruit']
 };
 const stages = [['kit', 'Kit'], ['bench', 'Bench'], ['clone', 'Clone'], ['bank', 'Bank'], ['grain', 'Grain'], ['bucket', 'Bucket']];
@@ -76,7 +76,7 @@ const guideStops = () => [
   ['records', 'jar', 'Keep records', 'Every batch traced to its culture, the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
 ];
 // The stop each stage of the route belongs to: the kit is getting ready, the bench work runs through
-// the first grain bag, and the bucket is growing.
+// the first grain jars, and the bucket is growing.
 const stopOfStage = { kit: 'start', bench: 'lab', clone: 'lab', bank: 'lab', grain: 'lab', bucket: 'grow' };
 
 function guideCard(stage) {

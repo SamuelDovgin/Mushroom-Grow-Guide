@@ -1,4 +1,5 @@
 import { R } from './route.js';
+const S = R.bucketPlan, G = R.grainJar;
 
 // Illustrations for the plan page: 64 × 64 icons and phone-width diagrams. Colors come from
 // the --sg-* tokens in style.css. Numbers in the diagrams are printed from route.js.
@@ -14,7 +15,7 @@ export const icons = {
   vial: icon('Water vial with agar plugs in sterile water', `<path class="sg-f-water" d="M25 27h14v25a7 7 0 0 1-14 0z" stroke="none"/>${tube}<rect class="sg-f-myc" x="28" y="36" width="5" height="5" stroke-width="1.5"/><rect class="sg-f-myc" x="31" y="45" width="5" height="5" stroke-width="1.5"/>`),
   slant: icon('Agar slant tube', `<path class="sg-f-agar" d="M25 44l14-14v22a7 7 0 0 1-14 0z" stroke="none"/><path class="sg-myc-line" d="M28 43l9-9"/>${tube}`),
   jar: icon('Liquid culture jar with an injection port', '<rect class="sg-f-water" x="19" y="30" width="26" height="23" rx="3" stroke="none"/><circle class="sg-f-myc" cx="28" cy="42" r="4" stroke="none"/><circle class="sg-f-myc" cx="37" cy="46" r="3" stroke="none"/><path d="M18 20h28v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><rect class="sg-f-accent" x="16" y="12" width="32" height="8" rx="2"/><circle class="sg-f-surface" cx="32" cy="16" r="2" stroke-width="1.5"/>'),
-  grain: icon('Grain bag fully grown through with white mycelium', '<path class="sg-f-myc" d="M16 24h32l-2 30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><path d="M17 24l4-15h22l4 15"/><rect class="sg-f-surface" x="27" y="13" width="10" height="7" stroke-width="1.5"/><g class="sg-dots"><circle cx="25" cy="33" r="1.8"/><circle cx="33" cy="31" r="1.8"/><circle cx="40" cy="36" r="1.8"/><circle cx="27" cy="43" r="1.8"/><circle cx="36" cy="46" r="1.8"/><circle cx="30" cy="52" r="1.8"/></g>'),
+  grain: icon('Grain jar fully grown through with white mycelium', '<path class="sg-f-myc" d="M19 27h26v25a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3z" stroke="none"/><g class="sg-dots"><circle cx="24" cy="33" r="1.8"/><circle cx="32" cy="31" r="1.8"/><circle cx="40" cy="34" r="1.8"/><circle cx="27" cy="41" r="1.8"/><circle cx="36" cy="43" r="1.8"/><circle cx="24" cy="49" r="1.8"/><circle cx="32" cy="50" r="1.8"/><circle cx="40" cy="49" r="1.8"/></g><path d="M18 20h28v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><rect class="sg-f-accent" x="16" y="12" width="32" height="8" rx="2"/><circle class="sg-f-surface" cx="32" cy="16" r="2" stroke-width="1.5"/>'),
   bucket: icon('Bucket with holes and mushrooms growing out', '<path class="sg-f-surface" d="M14 19h34l-4 37H18z"/><rect class="sg-f-accent" x="12" y="14" width="38" height="5" rx="1.5"/><circle cx="22" cy="29" r="1.6"/><circle cx="31" cy="29" r="1.6"/><circle cx="22" cy="42" r="1.6"/><circle cx="31" cy="42" r="1.6"/><path class="sg-f-myc" d="M40 35c6-6 14-6 18-1-6-1-11 1-14 5z" stroke-width="1.8"/><path class="sg-f-myc" d="M40 38c7-1 13 2 15 7-5-3-10-4-14-3z" stroke-width="1.8"/>'),
   mushrooms: icon('A cluster of oyster mushrooms', '<path class="sg-f-myc" d="M10 38c6-14 22-19 34-14-9 3-16 9-20 17z"/><path class="sg-f-myc" d="M20 46c8-12 24-15 34-8-9 1-16 6-19 13z"/><path d="M21 42l7 13M33 50l3 7"/>'),
   vault: icon('Fridge holding the vault of vials', '<rect class="sg-f-surface" x="16" y="5" width="32" height="54" rx="4"/><path d="M16 24h32M42 11v7M42 30v9"/><rect class="sg-f-water" x="21" y="36" width="5" height="14" rx="2" stroke-width="1.5"/><rect class="sg-f-water" x="29" y="36" width="5" height="14" rx="2" stroke-width="1.5"/>')
@@ -54,10 +55,10 @@ const ladderRows = [
   ['Plate', 'Proves the vial is clean', 'sg-f-agar'],
   ['Jar A · parent jar', `New every ${R.working.jarAMonths} months`, 'sg-f-soft'],
   ['Jar B · working jar', `New every ${R.working.jarBMonths} months`, 'sg-f-soft'],
-  ['Grain bag → bucket', `About every ${R.timing.nextBucketWeeks} weeks`, 'sg-f-surface']
+  ['Grain jars → bucket', `About every ${R.timing.nextBucketWeeks} weeks`, 'sg-f-surface']
 ];
 const ladderSteps = ['a plug', 'a wedge', 'a few mL', `${R.syringeDay.grainMl} mL`];
-export const ladder = figure(`<svg viewBox="0 0 420 330" role="img" aria-label="The refresh ladder: one vault vial goes onto a plate, the plate starts Jar A every ${R.working.jarAMonths} months, Jar A starts Jar B every ${R.working.jarBMonths} months, and Jar B inoculates a grain bag about every ${R.timing.nextBucketWeeks} weeks. Arrows only point down.">
+export const ladder = figure(`<svg viewBox="0 0 420 330" role="img" aria-label="The refresh ladder: one vault vial goes onto a plate, the plate starts Jar A every ${R.working.jarAMonths} months, Jar A starts Jar B every ${R.working.jarBMonths} months, and Jar B inoculates grain jars about every ${R.timing.nextBucketWeeks} weeks. Arrows only point down.">
   ${arrowDefs('sgd-a2')}
   ${ladderRows.map(([name, when, fill], i) => {
     const y = 10 + i * 66;
@@ -73,12 +74,12 @@ export const ladder = figure(`<svg viewBox="0 0 420 330" role="img" aria-label="
 
 const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const yearRows = [
-  ['Grain bag + bucket', 'about monthly', months.map((_, i) => i), 'sg-f-accent'],
+  ['Grain + bucket', 'about monthly', months.map((_, i) => i), 'sg-f-accent'],
   ['New Jar B', `every ${R.working.jarBMonths} months`, [1, 3, 5, 7, 9, 11], 'sg-f-soft'],
   ['New Jar A', 'from a vault vial', [2, 5, 8, 11], 'sg-f-agar'],
   ['Spot check', 'one vial + new slants', [11], 'sg-f-warn']
 ];
-export const year = figure(`<svg viewBox="0 0 420 196" role="img" aria-label="An example year: a grain bag and bucket about every month, a new Jar B every two months, a new Jar A from a vault vial four times, and one extra vial checked with fresh slants once.">
+export const year = figure(`<svg viewBox="0 0 420 196" role="img" aria-label="An example year: grain jars and a bucket about every month, a new Jar B every two months, a new Jar A from a vault vial four times, and one extra vial checked with fresh slants once.">
   ${months.map((m, i) => `<text class="sg-t sg-t-m" x="${161 + i * 21.5}" y="18" text-anchor="middle">${m}</text>`).join('')}
   ${months.map((_, i) => `<line class="sg-grid" x1="${150.5 + i * 21.5}" y1="28" x2="${150.5 + i * 21.5}" y2="186"/>`).join('')}
   <line class="sg-grid" x1="408.5" y1="28" x2="408.5" y2="186"/>
@@ -91,14 +92,15 @@ export const year = figure(`<svg viewBox="0 0 420 196" role="img" aria-label="An
 
 const yT = t => (350 - (t - 30) * (320 / 220)).toFixed(1);
 const heatMarks = [
-  [239, 244, `Instant Pot on High, ${R.pot.minutes} min`, 'sterilizes agar, broth and vials', 'sg-f-warn', 34],
-  [212, 212, 'Boiling water over pellets', 'pasteurizes, then cools overnight', 'sg-f-warn', 86],
-  [165, 165, 'Hot-water bath for straw', '1–2 hours to pasteurize', 'sg-f-agar', 150],
-  [65, 75, 'Grain and buckets colonize', `${R.bucket.colonizeF} °F`, 'sg-f-soft', 262],
-  [55, 65, 'Oysters fruit best', `${R.fruitF.seller} °F, a seller’s range`, 'sg-f-water', 300],
+  [250, 250, `Canner at 15 psi, ${G.cannerMinutes} min`, 'sterilizes the grain jars', 'sg-f-warn', 34],
+  [239, 244, `Instant Pot on High, ${R.pot.minutes} min`, 'sterilizes agar, broth and vials', 'sg-f-warn', 76],
+  [212, 212, 'Water just off the boil', 'poured over the pellets in a pot', 'sg-f-warn', 116],
+  [140, 160, 'Heat hold: pellets or straw', `${S.holdF} °F for about ${S.holdHours} hours`, 'sg-f-agar', 170],
+  [65, 75, 'Grain and buckets colonize', `grain ${R.grain.colonizeF} °F, buckets ${S.colonizeF} °F`, 'sg-f-soft', 262],
+  [62, 66, 'Both species fruit', `${S.fruitF} °F to start`, 'sg-f-water', 300],
   [41, 41, 'Fridge: the vault', 'water vials and slants', 'sg-f-water', 342]
 ];
-export const heat = figure(`<svg viewBox="0 0 420 380" role="img" aria-label="Every temperature in the process, from the fridge vault at about 41 degrees Fahrenheit, through growing at 55 to 75, a 165 degree hot-water bath for straw and boiling water over pellets, up to 239 to 244 degrees inside the Instant Pot.">
+export const heat = figure(`<svg viewBox="0 0 420 380" role="img" aria-label="Every temperature in the process, from the fridge vault at about 41 degrees Fahrenheit, through fruiting at ${S.fruitF} and colonizing at 65 to 75, a ${S.holdF} degree heat hold for pellets or straw and water just off the boil, up to 239 to 244 degrees inside the Instant Pot and 250 in the canner at 15 psi.">
   ${[50, 100, 150, 200, 250].map(t => `<line class="sg-grid" x1="44" y1="${yT(t)}" x2="58" y2="${yT(t)}"/><text class="sg-t sg-t-m" x="40" y="${(+yT(t) + 4).toFixed(1)}" text-anchor="end">${t}°F</text>`).join('')}
   <rect class="sg-ink sg-f-surface" x="58" y="24" width="20" height="330" rx="10"/>
   ${heatMarks.map(([lo, hi, , , fill]) => lo === hi
@@ -110,42 +112,42 @@ export const heat = figure(`<svg viewBox="0 0 420 380" role="img" aria-label="Ev
     return `<path class="sg-ink sg-thin" d="M80 ${mid}H92L100 ${labelY - 4}H106"/>
     <text class="sg-t sg-t-b" x="110" y="${labelY}">${title}</text><text class="sg-t sg-t-m" x="110" y="${labelY + 15}">${note}</text>`;
   }).join('')}
-</svg>`, 'Every temperature in the process. Sterilizing needs pressure-cooker heat; pasteurizing the mushrooms’ food only needs hot or boiling water.');
+</svg>`, 'Every temperature in the process. Sterilizing agar and grain needs pressure; pasteurizing the mushrooms’ food needs only a measured hot hold.');
 
 const fan = (x, y, s = 1) => `<g class="sg-ink sg-thin" transform="translate(${x} ${y}) scale(${s})"><path class="sg-f-myc" d="M0 0C8-14 28-15 34-3 22-7 12-3 0 0Z"/><path class="sg-f-myc" d="M0 2C10-6 30-2 36 8 24 4 12 6 0 2Z"/><path class="sg-f-myc" d="M0 4C8 4 24 11 28 22 18 14 8 10 0 4Z"/></g>`;
 const bucketBody = 'M70 82H230L218 286H82Z';
-export const bucket = figure(`<svg viewBox="0 0 420 330" role="img" aria-label="Cutaway of the fruiting bucket: a lidded 5-gallon bucket packed with layers of sawdust and grain under a plain top layer, quarter-inch holes in the side with oyster clusters growing out, a loose clear bag draped over it, drain holes and a tray underneath.">
+export const bucket = figure(`<svg viewBox="0 0 420 330" role="img" aria-label="Cutaway of a fruiting bucket: a lidded ${S.gallons}-gallon bucket packed with hardwood and grain spawn, ${R.parent.name.toLowerCase()}’s ${S.oyster.holeIn}-inch side holes in two staggered rows with clusters growing out, a loose clear bag draped over it, and optional drain holes over a tray. ${R.second.name} buckets get ${S.lion.holes} larger holes instead.">
   <defs><clipPath id="sgd-clip"><path d="${bucketBody}"/></clipPath></defs>
   <path class="sg-dash" d="M58 300C52 220 50 120 60 64C80 30 220 30 240 64C252 120 250 220 244 300"/>
   <path class="sg-ink sg-f-surface" d="${bucketBody}"/>
   <g clip-path="url(#sgd-clip)">
     <rect class="sg-f-agar" x="70" y="82" width="80" height="204"/>
-    <rect class="sg-f-soft" x="70" y="82" width="80" height="20"/>
-    ${[124, 160, 196, 232, 266].map(y => [78, 88, 98, 108, 118, 128, 138].map(x => `<circle class="sg-f-myc" cx="${x}" cy="${y}" r="2.6"/>`).join('')).join('')}
+    ${[100, 136, 172, 208, 244, 276].map(y => [78, 88, 98, 108, 118, 128, 138].map(x => `<circle class="sg-f-myc" cx="${x}" cy="${y}" r="2.6"/>`).join('')).join('')}
   </g>
   <line class="sg-dash" x1="150" y1="82" x2="150" y2="286"/>
   <path class="sg-ink" d="${bucketBody}"/>
   <rect class="sg-ink sg-f-accent" x="64" y="70" width="172" height="12" rx="3"/>
-  ${[[166, 110], [186, 110], [204, 110], [166, 146], [186, 146], [204, 146], [166, 182], [186, 182], [204, 182], [166, 218], [186, 218], [202, 218], [166, 254], [186, 254]].map(([x, y]) => `<circle class="sg-ink sg-thin sg-f-bg" cx="${x}" cy="${y}" r="3.2"/>`).join('')}
-  ${fan(204, 146)}${fan(186, 218, 0.8)}${fan(166, 110, 0.7)}
+  ${[[172, 150], [208, 150], [190, 214]].map(([x, y]) => `<circle class="sg-ink sg-thin sg-f-bg" cx="${x}" cy="${y}" r="5"/>`).join('')}
+  ${fan(208, 150)}${fan(190, 214, 0.85)}
   <rect class="sg-ink sg-f-soft" x="60" y="296" width="180" height="10" rx="3"/>
   <path class="sg-ink sg-thin" d="M120 288v4M150 288v5M180 288v4"/>
   <g class="sg-ink sg-thin">
-    <path d="M240 54L262 49"/><path d="M236 76L262 84"/><path d="M208 110L262 118"/><path d="M240 142L262 166"/><path d="M196 300L262 292"/>
+    <path d="M240 54L262 49"/><path d="M236 76L262 84"/><path d="M176 146L262 114"/><path d="M244 150L262 166"/><path d="M196 300L262 292"/>
   </g>
-  <text class="sg-t sg-t-b" x="266" y="48">Loose clear bag</text><text class="sg-t sg-t-m" x="266" y="63">a few slits for air</text>
+  <text class="sg-t sg-t-b" x="266" y="48">Loose clear bag</text><text class="sg-t sg-t-m" x="266" y="63">a few slits, no tape</text>
   <text class="sg-t sg-t-b" x="266" y="88">Lid on</text>
-  <text class="sg-t sg-t-b" x="266" y="122">${R.bucket.holeIn}-inch holes</text><text class="sg-t sg-t-m" x="266" y="137">about ${R.bucket.holeSpacingIn} inches apart</text>
+  <text class="sg-t sg-t-b" x="266" y="118">${R.parent.name}: ${S.oyster.holes} holes</text><text class="sg-t sg-t-m" x="266" y="133">${S.oyster.holeIn} inch, staggered rows</text>
   <text class="sg-t sg-t-b" x="266" y="170">Mushrooms grow</text><text class="sg-t sg-t-b" x="266" y="185">out of the holes</text>
-  <text class="sg-t sg-t-b" x="266" y="296">Drain holes</text><text class="sg-t sg-t-m" x="266" y="311">and a tray</text>
-  <text class="sg-t sg-t-m" x="110" y="326" text-anchor="middle">Sawdust and grain, layered</text>
-</svg>`, 'The fruiting bucket. Everything lives inside one container, and the mushrooms come out through small holes where they get plenty of air.');
+  <text class="sg-t sg-t-b" x="266" y="222">${R.second.name}: ${S.lion.holes} holes</text><text class="sg-t sg-t-m" x="266" y="237">${S.lion.holeIn} inches, halfway up</text>
+  <text class="sg-t sg-t-b" x="266" y="296">Optional drains</text><text class="sg-t sg-t-m" x="266" y="311">and a tray</text>
+  <text class="sg-t sg-t-m" x="110" y="326" text-anchor="middle">Hardwood and grain spawn, mixed</text>
+</svg>`, `The fruiting bucket, ${S.gallons} gallons. Everything lives inside one closed bucket, and the mushrooms come out through a few large holes where they get plenty of air.`);
 
 const weekX = w => (96 + w * (312 / 14)).toFixed(1);
 const ganttRows = [['Bucket 1', 0], ['Bucket 2', 4], ['Bucket 3', 8]];
 const bar = (from, to, y, fill) => `<rect class="sg-ink sg-thin ${fill}" x="${weekX(from)}" y="${y}" width="${(+weekX(Math.min(to, 14)) - +weekX(from)).toFixed(1)}" height="22" rx="4"/>`;
-export const gantt = figure(`<svg viewBox="0 0 420 206" role="img" aria-label="Rolling harvests: each bucket takes about 3 weeks of grain, 2 and a half weeks of colonizing and 4 weeks of picking. Starting a new grain bag every 4 weeks makes the picking windows run back to back.">
-  <rect class="sg-ink sg-thin sg-f-soft" x="96" y="6" width="14" height="12" rx="3"/><text class="sg-t" x="114" y="16">Grain bag</text>
+export const gantt = figure(`<svg viewBox="0 0 420 206" role="img" aria-label="Rolling harvests: each bucket takes about 3 weeks of grain, 2 and a half weeks of colonizing and 4 weeks of picking. Starting new grain jars every 4 weeks makes the picking windows run back to back.">
+  <rect class="sg-ink sg-thin sg-f-soft" x="96" y="6" width="14" height="12" rx="3"/><text class="sg-t" x="114" y="16">Grain jars</text>
   <rect class="sg-ink sg-thin sg-f-agar" x="196" y="6" width="14" height="12" rx="3"/><text class="sg-t" x="214" y="16">Colonizing</text>
   <rect class="sg-ink sg-thin sg-f-accent" x="300" y="6" width="14" height="12" rx="3"/><text class="sg-t" x="318" y="16">Picking</text>
   ${[0, 2, 4, 6, 8, 10, 12, 14].map(w => `<line class="sg-grid" x1="${weekX(w)}" y1="34" x2="${weekX(w)}" y2="176"/><text class="sg-t sg-t-m" x="${weekX(w)}" y="194" text-anchor="middle">${w}</text>`).join('')}
@@ -154,4 +156,4 @@ export const gantt = figure(`<svg viewBox="0 0 420 206" role="img" aria-label="R
     const y = 44 + i * 44;
     return `<text class="sg-t sg-t-b" x="4" y="${y + 16}">${name}</text>${bar(start, start + 3, y, 'sg-f-soft')}${bar(start + 3, start + 5.5, y, 'sg-f-agar')}${start + 5.5 < 14 ? bar(start + 5.5, start + 9.5, y, 'sg-f-accent') : ''}`;
   }).join('')}
-</svg>`, 'Rolling harvests. A new grain bag about every four weeks means one bucket starts producing as the last one winds down.');
+</svg>`, 'Rolling harvests. New grain jars about every four weeks mean one bucket starts producing as the last one winds down.');

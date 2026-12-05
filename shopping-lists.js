@@ -47,9 +47,9 @@ const lids = ['Broth jars, with lids you make', 'now', [
   ['stir-plate', 1, 'Optional: stirs the broth so it stays even and draws cleanly. A daily swirl works too.']
 ]];
 const buckets = ['Buckets and fruiting', 'now', [
-  ['bucket', 1, `Kept whole: hydrate pellets for two small buckets at a time, or pasteurize straw in your pillowcase.`],
-  ['bucket-lid', 1, 'Three lids: one covers the hydrating bucket while it cools overnight.'],
-  ['bucket-2', 1, `Use ${S.gallons}-gallon pails, drilled to the pattern for each species in the current bucket plan.`],
+  ['bucket', 1, 'Kept undrilled, for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in here: no boiling water unless the bucket is rated for it.'],
+  ['bucket-lid', 1, 'Three lids: one keeps the undrilled bucket covered between uses, and two are spares.'],
+  ['bucket-2', 1, `Four ${S.gallons}-gallon pails with lids, two per species. Pearl oyster gets ${S.oyster.holes} side holes of ${S.oyster.holeIn} inch, lion’s mane ${S.lion.holes} of ${S.lion.holeIn} inches, as your bucket handbook shows.`],
   ['hardwood', 1, `Weigh out ${grams(S.pelletsG)} plain pellets per bucket. A 40 lb bag makes about ${Math.floor(40 * gramsPerPound / S.pelletsG)} full batches.`],
   ['clear-bag', 1, 'Drape one loosely over each lidded bucket from packing through fruiting. Wash it between batches.'],
   ['hygrometer', 1, 'Room temperature and humidity at the bucket.'],
@@ -57,8 +57,8 @@ const buckets = ['Buckets and fruiting', 'now', [
 ]];
 const later = ['Only if you want them', 'later', [
   ['gypsum', 1, 'A teaspoon per jar keeps grain from clumping. Optional.'],
-  ['probe', 1, 'Checks that hot water and pellets have cooled before spawning, and holds a straw bath near 160 °F.'],
-  ['chopped-straw', 1, 'Only to try straw: hold it in your pillowcase in the 5-gallon bucket of water at about 160 °F for 1–2 hours.']
+  ['probe', 1, `Measures the heat hold, ${S.holdF} °F for about ${S.holdHours} hours for pellets or straw, and checks the mix has cooled before spawning. Without one, the hold goes in your log as unmeasured.`],
+  ['chopped-straw', 1, `Only to try straw: chop it to ${S.straw.chopIn} inches, hold it in a heat-rated pot at ${S.holdF} °F for at least ${S.holdHours} hours, then lift it out in your pillowcase to drain.`]
 ]];
 const have = extra => ['You already have these', 'have', [
   ['bttr-kit', 1, 'Your pearl oyster kit: fruit it, then clone a young mushroom from it.', '', true],
@@ -67,7 +67,7 @@ const have = extra => ['You already have these', 'have', [
   ['', 1, 'Holds straw in the hot-water bath, if you try straw.', 'A pillowcase', true],
   ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', true],
   ['', 1, 'A drill, ¼-inch bit for lids, ½-inch bit for oyster holes, 1–1½-inch hole saw for lion’s mane, and ⅛-inch bit for drains.', 'Drill and bits', false],
-  ['', 1, 'Aluminum foil, a stockpot for simmering grain, a colander to drain it, an oven mitt, paper towels, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
+  ['', 1, 'Aluminum foil, a stockpot for simmering grain, a heat-rated pot with a lid for the pellets’ heat hold (the stockpot works), a colander, oven mitts, towels to wrap the pot, paper towels, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
   ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the still-air box’s flaps.', 'Flap supplies', false],
   ...extra
 ]];

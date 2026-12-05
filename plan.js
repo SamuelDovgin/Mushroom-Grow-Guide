@@ -9,6 +9,8 @@ import { sourcesLine } from './ui.js';
 import { link } from './tools.js';
 import { testedCounts, templateById } from './trials.js';
 import { fixRows } from './fix.js';
+import { grams } from './journal.js';
+import { variantById, defaultVariant } from './shopping-lists.js';
 
 // Which Fix stage each step's problems live in.
 const fixStageOf = { kit: 'fruiting', clone: 'plate', lion: 'plate', bench: 'plate', syringe: 'plate', cleanup: 'plate', bank: 'vault', prove: 'vault', working: 'jars', restart: 'vault', grain: 'grain', food: 'colonizing', bucket: 'colonizing', harvest: 'fruiting', next: 'fruiting', year: 'vault' };
@@ -17,8 +19,15 @@ const fixStageOf = { kit: 'fruiting', clone: 'plate', lion: 'plate', bench: 'pla
 const day = {};
 for (const task of schedule) day[task.id] = task.after ? day[task.after] + task.days : 1;
 
-const pelletBagLb = 40; // the catalog's hardwood item is a 40 lb bag
-const pelletCost = () => money(price('hardwood') * R.bucket.pelletsLb / pelletBagLb);
+// The buckets, grain jars and spawn come from your bucket handbook (R.bucketPlan) and R.grainJar.
+// Spawn is a share of the hydrated wood before spawn, as the handbook defines it.
+const S = R.bucketPlan, G = R.grainJar;
+const { oyster, lion } = S;
+const spawnG = species => (S.pelletsG + S.waterG) * species.spawnPercent / 100;
+const oysterIds = S.buckets.filter(id => id.startsWith('O')), lionIds = S.buckets.filter(id => id.startsWith('L'));
+const oysterName = R.parent.name.toLowerCase(), lionName = R.second.name.toLowerCase();
+// What a bucket costs after the first order, from the shopping list's version you use.
+const [bucketCents, bucketWords] = variantById.get(defaultVariant).perBucket;
 
 // The second culture comes from a kit too; the syringe sellers are the fallback.
 function secondCultureOrder() {
@@ -42,14 +51,14 @@ const terms = [
   ['plate', 'Agar plate', 'A dish of jelly food. The culture grows out as a white circle; mold or bacteria show up as a different color or texture, so a plate is how you check it’s clean.'],
   ['vial', 'The vault', `${R.bank.vials} screw-cap tubes of sterile distilled water, each holding a few tiny squares of agar with mycelium on them. In the fridge they nearly stop growing and keep for years.`],
   ['slant', 'Backup slants', 'Small tubes of agar set at an angle with the culture growing on them. A second kind of backup that lasts about 6–12 months in the fridge.'],
-  ['jar', 'Jar A and Jar B', 'Mycelium growing in malt broth, in jars with a needle port. Jar A, the parent jar, only starts Jar B. Jar B, the working jar, feeds the grain bags.'],
+  ['jar', 'Jar A and Jar B', 'Mycelium growing in malt broth, in jars with a needle port. Jar A, the parent jar, only starts Jar B. Jar B, the working jar, feeds the grain jars.'],
   ['grain', 'Grain spawn', 'Sterile grain the mycelium has grown all the way through: the starter you mix into the bulk food.'],
   ['bucket', 'Substrate', 'The bulk food the mushrooms fruit from: plain hardwood fuel pellets, packed into a bucket with holes.'],
   ['pot', 'Sterilize or pasteurize', 'Sterilizing kills everything and needs the pressure cooker. Pasteurizing only knocks the competition down, which is enough for fast-growing oysters.']
 ];
 
 const pasteurizeOptions = [
-  ['Pellets + boiling water', 'The plan', `Boiling water over plain pellets, ${R.bucket.waterLb} lb to ${R.bucket.pelletsLb} lb, covered overnight.`, 'Nothing to drain, no thermometer, easy to weigh.', 'Not yet tested in a controlled study.', ['ffOysterDiy']],
+  ['Pellets held hot', 'Your handbook', `Water just off the boil over plain pellets in a heat-rated pot, ${grams(S.waterG)} to ${grams(S.pelletsG)}, the core held at ${S.holdF} °F for about ${S.holdHours} hours, then cooled covered overnight.`, 'Nothing to drain, easy to weigh, and a measured hold you can repeat and compare.', 'Needs a probe thermometer. It adapts a straw benchmark; no controlled study has tested it on pellets.', ['cornellMethods', 'ffOysterDiy']],
   ['Straw in a hot-water bath', 'UF/IFAS', 'Soak chopped straw, drain, hold at 165 °F for 1–2 hours, drain again.', 'The classic, documented home method.', 'Needs a big pot and a thermometer. Hot-water soaking cut yield by at least 20% in one study.', ['strawhtml', 'hotWaterStraw']],
   ['Straw in a lime soak', 'Cornell, SARE', 'Soak straw overnight in hydrated-lime water at pH 10–11, then drain.', 'No heat, and the best yield of four straw treatments on one farm.', 'Lime is caustic: gloves, eye protection, pH strips.', ['limeStraw', 'substrate']],
   ['Wood chips, hot soak', 'UW–Madison', 'Hot tap water plus 2 gallons of boiling water over 5–6 lb of chips, 12–24 hours, then drained.', 'The extension’s own bucket recipe.', 'More to soak and drain than pellets.', ['bucket']]
@@ -64,7 +73,7 @@ const steps = [
       `Order everything on the list in one go: ${money(orderTotal(['now']).cents)} for ${orderTotal(['now']).count} products before shipping and tax. Have it before clone day, about day ${day.clone}. Agar powder and empty dishes (${money(orderTotal(['later']).cents)}) wait until you pour your own plates.`,
       secondCultureOrder(),
       `If a clone fails or you want a named strain, a ${money(price(R.strain.catalogId))} syringe of ${R.strain.name} starts the same plan. <a href="#plan/syringe">Starting from a syringe</a>`,
-      `After the first round, each bucket costs a grain bag (${money(price('sterile-grain'))}) plus about ${pelletCost()} of pellets.`],
+      `You’re making grain in quart jars in your canner, so leave out the sterile grain bag. <a href="#purchase">Your shopping list</a> counts only what you still need. After the first order, each bucket costs about ${money(bucketCents)} (${bucketWords}, with the pellets).`],
     extra: () => `<details class="plan-order"><summary>The whole first order, ${money(orderTotal(['now']).cents)}</summary>${orderList({ id: 'plan-order-list' })}</details>`,
     done: 'Everything on the list is in the house before clone day.', ifNot: ['#purchase', 'Shopping list'],
     ev: ['product', 'Prices come from the shopping list, each with the date it was checked.', 'Prices and stock change; check them again at checkout.', ['harborBlue', 'nsReplacement', 'mycoLabsFaq']] },
@@ -134,12 +143,12 @@ const steps = [
     ev: ['partly', 'The storage studies revive plugs on agar, the way these steps do.', 'Regrowth shows the culture is alive at that moment. Only a harvest shows it still fruits.', ['kishWater', 'richter2008']],
     rules: ['harvest'], trial: 'vault' },
   { id: 'working', icon: 'jar', when: `About day ${day.bank}, then every ${R.working.jarBMonths} months`, title: 'Jar A and Jar B',
-    what: 'Liquid culture moves the strain into grain with a needle. Jar A only ever starts Jar B; Jar B feeds the grain bags.',
+    what: 'Liquid culture moves the strain into grain with a needle. Jar A only ever starts Jar B; Jar B feeds the grain jars.',
     todo: () => [
       `Jar A (${R.broth.jarA.waterMl} mL of broth) starts at the banking session from a square of the clean plate. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
       `About day ${day.jarb}, move a few mL of Jar A into Jar B (${R.broth.jarB.waterMl} mL) with a sterile syringe. Jar B is what you inject into grain.`,
       `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`,
-      'Optional: before a new Jar B feeds a grain bag, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain bag itself is the test.',
+      'Optional: before a new Jar B feeds grain jars, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain jars themselves are the test.',
       'Never refill Jar A from Jar B.'],
     done: 'Fluffy white clumps in clear broth.', ifNot: ['#fix/jars', 'Cloudy or sour broth'],
     ev: ['partly', `In 2018, 15 minutes sterilized 1.5 L of nutrient broth, so the ${R.pot.minutes}-minute cycle leaves a wide margin. The recipe and storage windows follow North Spore.`, 'Filtered-lid jars in the Pro are untested, and no study compares broth recipes.', ['ipstudy', 'labskills', 'liquidKit']],
@@ -154,58 +163,64 @@ const steps = [
     done: 'A new Jar A growing from a clean plate, and one fewer vial in the bank log.', ifNot: ['#fix/vault', 'A vial that won’t revive'],
     ev: ['partly', 'Repeated transfers lowered yield across flushes in a tested oyster line, and degeneration is documented in Pleurotus. The storage studies revive plugs on agar.', 'Dropping a plug straight into broth is an untested shortcut.', ['degeneration', 'degenerationReview', 'kishWater']],
     rules: ['vault', 'harvest'], trial: 'vault' },
-  { id: 'grain', icon: 'grain', when: `About day ${day.grain1}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain bags',
-    what: 'The grain comes sterile in a bag with an injection port, so the Instant Pot never has to handle dense grain.',
+  { id: 'grain', icon: 'grain', when: `About day ${day.grain1}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain jars',
+    what: 'You make the grain spawn yourself: rye in quart jars, sterilized in your 15 psi canner, because the Instant Pot Pro doesn’t reach 15 psi.',
     todo: () => [
-      `Wipe the port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`,
-      `Keep it at ${R.grain.colonizeF} °F. Heat stress makes green mold more likely.`,
-      `When it is ${R.grain.massage}, massage the bag to spread it. It is ready when fully white, about ${R.grain.weeks} weeks after injecting.`,
-      'Add it in My grows as a new batch with its culture code and transfer count.'],
-    done: 'Fully white grain with no green.', ifNot: ['#fix/grain', 'A bag that stalls or turns green'],
-    ev: ['guidance', 'Bought sterile grain avoids sterilizing dense grain in the Pro. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.', 'Colonization time varies with strain and temperature.', ['greenMoldHeat']],
-    rules: ['suspect'], card: 'grain', trial: 'lcage' },
+      `Soak whole rye about ${G.soakHours} hours, simmer it ${G.simmerMin} minutes, then drain it and let the surface dry. Fill quart jars to ${G.headroomIn} inches below the rim and fit filtered lids with an injection port. <a href="#calculators/grain">Grain jar hydration</a>`,
+      `Vent the canner as its manual says, then hold 15 psi for ${G.cannerMinutes} minutes, up to ${G.cannerQuarts} quarts a load. Let the pressure fall on its own before you open it.`,
+      'Let the jars cool to room temperature. Leave one uninoculated as the control: if it grows anything, the whole load failed.',
+      `In the still-air box, wipe each port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`,
+      `Keep the jars at ${R.grain.colonizeF} °F; heat stress makes green mold more likely. When they are ${R.grain.massage}, shake each jar to spread it. They are ready when fully white, about ${R.grain.weeks} weeks after inoculating.`,
+      'Add the batch in My grows with its culture code and transfer count.'],
+    done: 'Fully white grain with no green, and a control jar that stayed clean.', ifNot: ['#fix/grain', 'A jar that stalls or turns green'],
+    ev: ['guidance', `The soak, simmer and headroom follow UF/IFAS and GroCycle, and GroCycle runs quart jars ${G.cannerMinutes} minutes at 15 psi. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.`, 'Your canner and this rye haven’t been tested together, which is what the control jar checks. Colonization time varies with strain and temperature.', ['ufSpawn', 'grocycleGrain', 'nchfpVent', 'greenMoldHeat']],
+    rules: ['burns', 'suspect'], card: 'grain', trial: 'lcage' },
   { id: 'food', icon: 'pot', when: 'The night before packing', title: 'Heat-treat the pellets', figure: heat, options: true,
-    what: 'Hydrate plain hardwood pellets with boiling water, then let them cool completely.',
+    what: `Hydrate plain hardwood pellets in a heat-rated pot, hold them hot for about ${S.holdHours} hours, then let them cool completely.`,
     todo: () => [
-      `Use the <a href="#bucket-plan/recipe">current ${R.bucketPlan.gallons}-gallon recipe</a> for pearl oyster and lion’s mane. The amounts below are for the earlier ${R.bucket.gallons}-gallon oyster setup.`,
-      `Stand the undrilled bucket on the floor and slowly pour about ${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water over about ${R.bucket.pelletsLb} lb of plain hardwood pellets.`,
-      'Wear oven mitts, keep children and pets away, and never carry a bucket of boiling water.',
-      'Cover it and leave it overnight. The pellets fall apart into damp sawdust and soak up all the water.',
-      `The ${R.bucket.pelletsLb} lb is an estimate of what fills the bucket. Write down what yours actually takes.`],
-    done: 'Cool, damp sawdust with no standing water.', ifNot: ['#fix/colonizing', 'Too wet or too dry'],
-    ev: ['partly', 'Plain oak pellets fruited blue oyster in a 20-bag farm trial. Wageningen compared pasteurization and sterilization methods for oyster substrate; Field & Forest’s own boiling-water recipe adds supplements.', 'The boiling-water step itself has not been tested in a controlled study.', ['pelletTrial', 'pasteurizationTrial', 'cornellMethods', 'ffOysterDiy']],
+      `For each ${S.gallons}-gallon bucket, weigh ${grams(S.pelletsG)} of plain hardwood pellets into a heat-rated pot with a lid, not a plastic bucket, and weigh out ${grams(S.waterG)} of drinking water.`,
+      `Pour the water in just off the boil, stir, cover, and push a probe thermometer into the middle. Hold the core at ${S.holdF} °F (${S.holdC} °C) for about ${S.holdHours} hours: wrap the pot in towels, and warm it gently, stirring, if it drops out of range early.`,
+      'Write down the core temperature at the start, every half hour and at the end.',
+      'Wear oven mitts, keep children and pets away, and never carry a pot of boiling water.',
+      'Let it cool with the lid on, usually overnight. It is ready when it is cool, evenly damp and holds together lightly when squeezed. Drain off any water that pools.',
+      'No probe yet? Pour on water at a full boil, cover the pot and let it cool overnight, as the first plan did, and log the batch as unmeasured. <a href="#bucket-plan/prep">The heat step in your handbook</a>'],
+    done: 'Cool, damp sawdust with no standing water, and the hold’s temperatures written down.', ifNot: ['#fix/colonizing', 'Too wet or too dry'],
+    ev: ['partly', 'Plain oak pellets fruited blue oyster in a 20-bag farm trial. Cornell holds straw hot for about two hours the same way, Field & Forest’s low-tech oyster blocks pour boiling water on fuel pellets, and Wageningen compared pasteurization and sterilization methods for oyster substrate.', 'The hold adapts a straw benchmark; no controlled study has tested it on pellets.', ['pelletTrial', 'cornellMethods', 'ffOysterDiy', 'pasteurizationTrial']],
     rules: ['burns'], trial: 'coir' },
   { id: 'bucket', icon: 'bucket', when: `About day ${day.pack1}`, title: 'Pack the bucket', figure: bucket,
-    what: 'Pack cooled hardwood and spawn in a drilled bucket, then put the lid and loose cover on.',
+    what: `Mix the cooled hardwood and grain spawn into a drilled ${S.gallons}-gallon bucket, then put the lid on and drape a loose cover over it.`,
     todo: () => [
-      `Use the <a href="#bucket-plan/equipment">current ${R.bucketPlan.gallons}-gallon hole patterns and packing instructions</a>. The example below shows the earlier ${R.bucket.gallons}-gallon oyster setup.`,
-      `Drill it once: ${R.bucket.holeIn}-inch holes about ${R.bucket.holeSpacingIn} inches apart all around, ${R.bucket.holes} in all, starting about 3 inches from the top and bottom, plus ${R.bucket.drains} ${R.bucket.drainIn}-inch drain holes in the bottom. Wash the bucket and lid.`,
-      `With washed hands, layer double handfuls of the cooled sawdust with scatters of grain, pressing each layer down, until it is full. Use the whole grain bag, about ${R.bucket.spawnPercent}% of the hydrated weight.`,
-      'Finish with a thin plain layer so it fruits from the holes, not under the lid. Snap the lid on.',
-      `Stand it on a tray at ${R.bucket.colonizeF} °F, out of the sun and out of the bedroom, with a loose clear bag draped over it.`,
-      'Update the batch in My grows with the packing date and the dry pellet weight.'],
-    done: 'White growth showing in the holes within a week or two.', ifNot: ['#fix/colonizing', 'Green at a hole, or no growth'],
-    ev: ['partly', 'Perforated buckets matched plastic bags for yield with less contamination, 9% against 13%, and UW–Madison Extension documents the bucket method. More spawn shortens the time molds have.', 'Pellets in a bucket have not been tested as a whole route. Your log is the test.', ['bucket', 'bucketBags', 'pelletTrial', 'spawnRate']],
-    rules: ['spores'], card: 'pack', trial: 'baseline' },
+      `Drill each bucket once, each species its own way. ${R.parent.name} (${oysterIds.join(', ')}): ${oyster.holes} side holes of ${oyster.holeIn} inch in two staggered rows. ${R.second.name} (${lionIds.join(', ')}): ${lion.holes} holes of ${lion.holeIn} inches, opposite each other about halfway up. Deburr them, add a few ${S.drainIn}-inch drains if you like, then wash and sanitize the bucket and lid. <a href="#bucket-plan/holes">Hole patterns</a>`,
+      `Clean your hands, the worktop and the tools. Weigh the spawn: ${grams(spawnG(oyster))} for a ${oysterName} bucket (${oyster.spawnPercent}%), ${grams(spawnG(lion))} for ${lionName} (${lion.spawnPercent}%).`,
+      'Mix it evenly through the cooled, drained substrate, or layer it with spawn near the holes. Pack it gently to close big air pockets without crushing it. Never add hot substrate to live spawn.',
+      'Snap the lid on, label the bucket with its ID, set it on its tray and drape a clean clear bag loosely over it. No tape.',
+      `Keep it near ${S.colonizeF} °F, out of the sun, away from heaters and out of the bedroom. Don’t mist it while it colonizes, and look through the holes rather than opening the lid.`,
+      'Start its entry in My grows with a name that begins with its ID, and note the packing date, the weights, the spawn and the heat step. <a href="#bucket-plan/records">What to record</a>'],
+    done: `White growth showing in the holes within about ${S.colonizeWeeks} weeks.`, ifNot: ['#fix/colonizing', 'Green at a hole, or no growth'],
+    ev: ['partly', 'Perforated buckets matched plastic bags for yield with less contamination, 9% against 13%, and UW–Madison Extension documents the bucket method. A SARE farm fruited both species in reusable buckets. More spawn shortens the time molds have.', `No study has tested these ${S.gallons}-gallon hole patterns, the heat hold and a tape-free cover together, especially for lion’s mane. Your log is the test.`, ['bucket', 'bucketBags', 'reusableBucketTrial', 'spawnRate']],
+    rules: ['spores'], card: 'pack', trial: 'baseline', more: ['#bucket-plan/pack', 'Your bucket handbook'] },
   { id: 'harvest', icon: 'mushrooms', when: `About day ${day.pins1} on`, title: 'Fruit and pick',
-    what: `Pins are the first tiny mushrooms. They show up in the holes about ${R.bucket.pinsWeeks} weeks after packing.`,
+    what: `Pins are the first tiny mushrooms. They form at the holes once the bucket has colonized, usually ${S.colonizeWeeks} weeks after packing.`,
     todo: () => [
-      `Once pins show, lift the bag and mist the outside of the bucket ${R.bucket.mist}, in indirect light. Aim for ${R.bucket.humidity} humidity.`,
-      'Long stems and small caps mean they want more air: open the bag more. Crispy, cracked edges mean they want more moisture.',
-      'Cut each cluster at the bucket wall as the cap edges start to flatten. Weigh it and log it.',
-      `Keep misting for more flushes over about ${R.bucket.pickWeeks} weeks, then compost the contents and reuse the bucket.`,
-      `Fruit it where your room is, ${R.fruitF.room} °F. North Spore says its blue oyster fruits best cool, Field & Forest lists its blue oyster at ${R.fruitF.seller} °F, and a 2019 review puts the species’ optimum at ${R.fruitF.review} °F. The plan follows the room and your log records what happens.`],
-    done: 'Firm clusters with cupped caps, and every pick weighed.', ifNot: ['#fix/fruiting', 'Long stems, dry caps, green spots'],
-    ev: ['partly', 'Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented. Oysters grown at 1% CO₂ or more formed deformed clusters.', 'No trial has tested this pellet-bucket route as a whole. Your harvest log is the test.', ['pleurotusFactors', 'co2Shape', 'harborBlue', 'ffBlueGrain', 'sporeAllergy']],
+      'When it is well colonized or healthy pins show, open the cover for more air and move it to fruiting conditions. The lid stays on.',
+      `Fruit both species at ${S.fruitF} °F (${S.fruitC} °C) to start, and follow your strain’s guidance: ${oysterName} may tolerate ${oyster.toleratesF} °F and ${lionName} ${lion.toleratesF} °F. Field & Forest lists its blue oyster at ${R.fruitF.seller} °F, and a 2019 review puts the species’ optimum at ${R.fruitF.review} °F.`,
+      `Aim for about ${S.humidity} humidity, and ${S.humidityNear} near the holes at first. Mist the bag walls or the air around the bucket with drinking water, in diffuse light, and keep the bag off the clusters.`,
+      'Long stems and small caps, or lion’s mane branching without teeth, mean they want more air: open the cover more. Dry, cracked caps or a dry, yellowing mane mean they want more moisture.',
+      `Pick ${oysterName} when the caps have opened but before the edges turn up hard. Pick ${lionName} once the teeth are well formed and the head is still fresh. Weigh each flush and log it.`,
+      `Expect ${oyster.flushes} flushes of ${oysterName} and ${lion.flushes} of ${lionName}. Soak a bucket only if it is visibly dry or much lighter: ${oyster.soakMin} minutes for ${oysterName}, ${lion.soakMin} for ${lionName}, then drain it well. <a href="#bucket-plan/reuse">Soaks</a>`,
+      'When a bucket stops producing, empty it, scrub and sanitize it, and start it again. <a href="#bucket-plan/routine">After every bucket</a>'],
+    done: 'Firm clusters picked on time, and every flush weighed.', ifNot: ['#fix/fruiting', 'Long stems, dry caps, green spots'],
+    ev: ['partly', 'Oyster fruiting temperatures, 85–97% humidity, light and low CO₂ are documented. Oysters grown at 1% CO₂ or more formed deformed clusters. Field & Forest lists cool, humid conditions for its lion’s mane blocks.', `No trial has tested these ${S.gallons}-gallon buckets as a whole. Your harvest log is the test.`, ['pleurotusFactors', 'co2Shape', 'ffBlueGrain', 'ffLionBlocks', 'sporeAllergy']],
     rules: ['spores', 'harvest'], trial: 'light', more: ['#after-harvest', 'After the harvest'] },
   { id: 'next', icon: 'grain', when: `About every ${R.timing.nextBucketWeeks} weeks`, title: 'Keep it rolling', figure: gantt,
     what: 'Staggering buckets gives you mushrooms most weeks instead of all at once.',
     todo: () => [
-      'Inject a new grain bag from Jar B about a week after packing each bucket, so the next bucket is ready as the last one winds down.',
-      'The stagger calculator dates each grain bag, packing day and Jar B refresh.',
+      `Start one bucket of each species together (${oysterIds[0]} and ${lionIds[0]}), then the second pair about ${S.staggerWeeks} weeks later.`,
+      `Grain takes about ${R.grain.weeks} weeks, so start the next jars from Jar B early enough that they are fully white when a clean bucket is free.`,
+      'The stagger calculator dates each round of grain, packing day and Jar B refresh.',
       'Log each bucket with its culture code and transfer count. A falling harvest line is the cue to restart from the vault.'],
     done: 'One bucket fruiting while the next colonizes.', ifNot: ['#calculators/stagger', 'Stagger calculator'],
-    ev: ['practical', 'A schedule built from the steps above.', 'Your own dates set the real rhythm.', []],
+    ev: ['practical', 'A schedule built from the steps above and your handbook’s stagger.', 'Your own dates set the real rhythm.', []],
     rules: ['harvest'], card: 'grain', trial: 'spent' },
   { id: 'year', icon: 'vault', when: `Each year, and every ${R.bank.renewYears} years`, title: 'The year and beyond', figure: year,
     what: `The vault gives up about ${R.bank.vialsPerYear} vials a year: ${R.working.restartsPerYear} restarts and one spot check.`,
@@ -223,7 +238,7 @@ const steps = [
       `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet.`,
       'Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on three plates. Give it its own session, never the same one as oyster plates.',
       `Clean it up, bank it under its own code (${R.second.code} · P2 · W01 and the date) and prove it, exactly as for the oyster.`,
-      'Use its own Jar B to inoculate sterile grain. Take the colonized spawn through the <a href="#bucket-plan">bucket handbook</a> and log the results.',
+      'Use its own Jar B to inoculate grain jars. Take the colonized spawn through the <a href="#bucket-plan">bucket handbook</a> and log the results.',
       'A commercially prepared sterile supplemented bag is the bulk-fruiting fallback. Follow the bag supplier’s directions.'],
     done: 'A proven lion’s mane vault and a labeled first bucket colonizing.', ifNot: ['#fix/plate', 'Plate problems'],
     ev: ['partly', 'Field & Forest grows lion’s mane on supplemented blocks. A SARE farm fruited it in reusable buckets using vinegar-treated pellets.', 'The current hot-water recipe, hole pattern and cover are home trial settings.', ['ffLionBlocks', 'ffLionGrain', 'reusableBucketTrial']],
@@ -232,7 +247,7 @@ const steps = [
     what: `A liquid culture syringe, such as ${R.strain.name} from ${R.strain.seller}, replaces the kit and clone day. Everything from the clean-up on is the same.`,
     todo: () => [
       `In the still-air box, put a drop from the syringe on each of ${R.syringeDay.plates} bought plates, and inject ${R.syringeDay.jarAMl} mL into Jar A.`,
-      `If you want mushrooms sooner, also wipe a grain bag’s port and inject ${R.syringeDay.grainMl} mL.`,
+      `If you want mushrooms sooner, also wipe the port of a cooled grain jar and inject ${R.syringeDay.grainMl} mL.`,
       `Keep the rest of the syringe cold until the vault is proven; sellers rate a syringe for about ${R.strain.syringeFridgeMonths} months in the fridge.`,
       'Label everything P1 and carry on from the clean-up transfer.'],
     done: 'White growth spreading from each drop within about a week, with nothing else on the plate.', ifNot: ['#fix/plate', 'Growth that isn’t white'],
@@ -327,7 +342,7 @@ export function planPage(state = { trials: [] }) {
     <div class="sg-flow">
       ${[['1', 'Build the vault', 'once', [['mushrooms', 'Kit', 'fruited, then cloned'], ['plate', 'Clone plates', 'a young mushroom on agar'], ['wedge', 'Clean plate', 'the copy you bank'], ['vault', 'Vault', `${R.bank.vials} vials + ${R.bank.slants} slants`]]],
         ['2', 'Working line', `every ${R.working.jarBMonths}–4 months`, [['vial', 'Vault vial', 'one per restart'], ['plate', 'Plate', 'proves it’s clean'], ['jar', 'Jar A', 'parent jar'], ['jar', 'Jar B', 'working jar']]],
-        ['3', 'Grow', `about every ${R.timing.nextBucketWeeks} weeks`, [['grain', 'Grain bag', `${R.grain.weeks} weeks`], ['bucket', 'Bucket', `${R.bucket.colonizeWeeks} weeks`], ['mushrooms', 'Mushrooms', `about ${R.bucket.pickWeeks} weeks of picking`]]]]
+        ['3', 'Grow', `about every ${R.timing.nextBucketWeeks} weeks`, [['grain', 'Grain jars', `${R.grain.weeks} weeks`], ['bucket', 'Bucket', `${S.colonizeWeeks} weeks`], ['mushrooms', 'Mushrooms', `${oyster.flushes} flushes of ${oysterName}`]]]]
         .map(([num, name, cadence, nodes]) => `<div class="sg-band"><p class="sg-band-title"><span>${num}</span>${name}<em>${cadence}</em></p><ol class="sg-chain">${nodes.map(([ic, label, note]) => `<li>${icons[ic]}<strong>${label}</strong><small>${note}</small></li>`).join('')}</ol></div>`).join('<p class="sg-link-note">feeds</p>')}
     </div>
   </section>
@@ -352,7 +367,7 @@ export function planPage(state = { trials: [] }) {
   <section class="sg-section" id="plan-records">
     <h2>Record and back up</h2>
     <p class="sg-intro">Your records are the only direct evidence this route will ever have.</p>
-    <ul class="sg-todo"><li>Log every grain bag and bucket in <a href="#grows">My grows</a> with its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: tap “Use one” for every vial you open.</li><li>Save a <a href="#records/backup">backup file</a> at least once a month. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
+    <ul class="sg-todo"><li>Log every load of grain jars and every bucket in <a href="#grows">My grows</a> with its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: tap “Use one” for every vial you open.</li><li>Save a <a href="#records/backup">backup file</a> at least once a month. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
   </section>
 
   <section class="sg-section sg-sources" id="plan-sources">

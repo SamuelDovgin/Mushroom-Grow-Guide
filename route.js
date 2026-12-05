@@ -82,7 +82,7 @@ export const rules = [
   ['vault', 'Start every Jar A from the vault, never from the last jar', 'Repeated transfers lowered yield in a tested oyster line. Restarting from the vault keeps every grow the same few steps from the mushroom you cloned.', ['degeneration', 'degenerationReview']],
   ['harvest', 'Judge a culture by its harvest, not its plate', 'A culture can grow normally on a plate and still fruit poorly. Grams per bucket, read against transfer count, is the test you can run at home.', ['degenerationWang']],
   ['pot', 'Respect the pot', `Filtered or loose lids only, never a jar sealed tight. ${R.pot.minutes} minutes and a ${R.pot.release}. An aborted cycle does not count. Nothing living goes in.`, ['ipmanual', 'ipstudy']],
-  ['burns', 'Treat boiling water and alcohol as the burn risks', `Pour the ${R.bucket.waterGal} gallons of boiling water slowly, bucket on the floor, mitts on. No flame or hot tool near alcohol or the still-air box.`, ['cdcAlcohol']],
+  ['burns', 'Treat hot water, steam and alcohol as the burn risks', 'Heat the pellets in a heat-rated pot, never a plastic bucket that isn’t rated for boiling water. Pour slowly with mitts on, never carry a full pot of hot water, and let the canner’s pressure fall on its own before you open it. No flame or hot tool near alcohol or the still-air box.', ['cdcAlcohol', 'nchfpVent']],
   ['spores', 'Keep spores out of your lungs and your bedroom', 'Oyster spores are a documented allergen for growers. Keep the bag on, pick before the caps flatten, and never fruit a bucket where you sleep.', ['sporeAllergy']],
   ['suspect', 'If it looks or smells wrong, close it and bin it', 'A suspect plate, jar or bag stays shut. Do not open it indoors or sniff it; bag it and throw it out.', ['labskills']]
 ];
@@ -90,7 +90,7 @@ export const rules = [
 // The six bench sessions with printable cards (#cards/<id>), and the Fix page's stages (#fix/<id>).
 export const sessions = [
   ['pot', 'Pot run'], ['clone', 'Clone day'], ['cleanup', 'Clean-up transfer'],
-  ['bank', 'Banking session'], ['grain', 'Grain bag'], ['pack', 'Pack the bucket']
+  ['bank', 'Banking session'], ['grain', 'Grain jars'], ['pack', 'Pack the bucket']
 ];
 export const fixStages = [
   ['plate', 'Plates'], ['jars', 'Jar A and Jar B'], ['vault', 'Vials and slants'],
@@ -139,7 +139,7 @@ export const agarUse = [
   { step: 'prove', what: 'Prove the vault', plates: R.bank.proofPlates, bought: 'Bought or your own', why: 'One vial plug and one slant scraping, to show the copies revive.', year: 'first' },
   { step: 'restart', what: 'Each Jar A restart', plates: 1, perYear: R.working.restartsPerYear, bought: 'Bought or your own', why: 'Every published revival goes through a plate, and broth hides contamination.', year: 'every' },
   { step: 'year', what: 'Yearly spot check and fresh slants', plates: 1, slants: R.bank.slants, bought: 'Bought slants', why: 'An extra vial checked once a year, and slants renewed before they dry out.', year: 'every' },
-  { step: 'working', what: 'Optional: a drop of each new Jar B', plates: 1, perYear: 6, optional: true, bought: 'Bought or your own', why: 'Catches a contaminated Jar B before it costs a grain bag. Skip it on the minimum-agar path.', year: 'every' }
+  { step: 'working', what: 'Optional: a drop of each new Jar B', plates: 1, perYear: 6, optional: true, bought: 'Bought or your own', why: 'Catches a contaminated Jar B before it costs a load of grain jars. Skip it on the minimum-agar path.', year: 'every' }
 ];
 
 // The whole first order: bench, bank, broth jars and the first bucket. [catalog id, quantity, note]
@@ -206,6 +206,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-05', `Make grain in quart jars in your 15 psi canner, ${R.grainJar.cannerMinutes} minutes a load with one jar left uninoculated as a control, instead of buying a sterile grain bag. The Plan page, its bench cards and the run sheet now follow your bucket handbook: the pellets held hot in a pot, each species’ holes and spawn, and fruiting at ${R.bucketPlan.fruitF} °F to start.`, 'You have the canner and quart jars, and the Instant Pot Pro doesn’t reach 15 psi, so grain gets the standard cook. The grain bag, the drilled 5-gallon bucket and the boiling water poured into it were left over from the first plan.', ['plan', 'cards', 'today']],
   ['2026-12-05', `Run the buckets from your handbook: four ${R.bucketPlan.gallons}-gallon buckets (${R.bucketPlan.buckets.join(', ')}), two per species, with an undrilled ${R.bucketPlan.prepGallons}-gallon bucket for mixing and soaks. Heat-treat the pellets in a heat-rated pot and hold the core at ${R.bucketPlan.holdF} °F for about ${R.bucketPlan.holdHours} hours, measured. Start the second pair ${R.bucketPlan.staggerWeeks} weeks after the first.`, 'Two buckets of each species repeat every result and spread the harvests for meals. A measured hold can be repeated and compared. Boiling water poured into a plastic bucket can’t, and the bucket may not be rated for it. The large holes, heat-treated pellets and tape-free cover still haven’t been tested together, especially for lion’s mane.', ['bucket-plan']],
   ['2026-12-05', 'Mark what you already have and what you aren’t buying on the shopping list, brighten what you still need, and open Your list on the 15 psi canner version.', 'You have a pressure canner, quart jars, ready-poured plates and much of the bench, and you’re making the lids, broth and grain jars yourself, so the totals count only what is left to buy.', ['purchase']],
   ['2026-12-04', `Start pearl oyster and lion’s mane in reusable ${R.bucketPlan.gallons}-gallon buckets, with plain hardwood pellets and a loose, washable clear bag. Leave the side holes untaped.`, 'Use one wood-and-water recipe and the same reusable equipment for both. Give lion’s mane its own hole pattern and more spawn. Its bucket is a first-run trial, with a sterile supplemented bag available as a fallback.', ['bucket-plan', 'plan', 'recipes']],
