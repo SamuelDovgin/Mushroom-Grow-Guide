@@ -6,7 +6,7 @@ import { R } from './route.js';
 import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
 import { bestBuys, lowes, lowesSmallEach } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
-import { azureDrop, localPickup, localPickupChecked, azureFee, withDropShipping, azureCents, azureOrder, azureElsewhere, azureOrderChecked } from './local-pickup.js';
+import { azureDrop, localPickup, localPickupChecked, azureFee, withDropShipping, azureCents, azureWith, azureOrder, azureElsewhere, azureOrderChecked, azureGroceries, azureGroceriesChecked, wheatLbPerGallon } from './local-pickup.js';
 import { gear, gearWords, gearStatus, gearChecked } from './my-gear.js';
 import { inWords } from './bucket-plan.js';
 
@@ -276,12 +276,14 @@ function localPickupSection() {
 
 const capital = text => text[0].toUpperCase() + text.slice(1);
 
+// One of a pick sold as several, in cents: the lid pick is three lids sold singly.
+const each = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
+
 // Everything else checked on Azure, grouped as you would buy it, each against the best buy that costs less.
 // Exported for the test that keeps the Azure order to the things Azure sells for least.
 export function azureVersus() {
   const find = id => azureElsewhere.find(([key]) => key === id);
   const withShipping = ids => withDropShipping(azureCents(azureElsewhere, ids));
-  const each = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
   // A pack's weight in ounces, read from its text: '2 lb, the smallest bag' is 32.
   const ounces = pack => {
     const [, count, unit] = pack.match(/^([\d.]+) (lb|oz)\b/);
@@ -330,6 +332,47 @@ export function azureVersus() {
   ];
 }
 
+// The groceries that clear Azure's fee line, as the options in local-pickup.js: each one's lines against the same thing at
+// its maker's own shop, what the order comes to with it, and what it adds to the rye alone once the fee it drops is gone.
+function azureGroceryOptions({ whole, percent }) {
+  const rye = azureWith();
+  const pounds = pack => parseFloat(pack);
+  const aPound = (cents, pack) => `${money(cents / pounds(pack))} a pound`;
+  const bucketWithLid = price('bucket') + each('bucket-lid');
+  const row = ([, product, pack, cents, qty, url, note], [store, thing, size, theirCents, theirUrl]) => `<tr>
+              <th scope="row"><a href="${escape(url)}">${escape(product)}</a><small class="chooser-why">${escape(pack)}</small></th>
+              <td data-label="At Azure"><div><strong>${money(cents * qty)}</strong><small class="chooser-why">${aPound(cents, pack)}</small></div></td>
+              <td data-label="At the maker’s shop"><div><strong>${money(theirCents)}</strong><small class="chooser-why">${aPound(theirCents, size)}</small><small class="chooser-why"><a href="${escape(theirUrl)}">${escape(store)}: ${escape(thing)}, ${escape(size)}</a></small></div></td>
+              <td data-label="Good for"><div>${escape(note)}</div></td>
+            </tr>`;
+  const options = azureGroceries.map(({ name, pitch, lines, elsewhere, bucket, amazon }, n) => {
+    const order = azureWith(lines);
+    const added = order.total - rye.total;
+    const over = order.subtotal - azureFee.under;
+    const lb = lines.reduce((sum, [, , pack, , qty]) => sum + pounds(pack) * qty, 0);
+    const theirs = elsewhere.reduce((sum, [, , , cents]) => sum + cents, 0);
+    const stores = new Intl.ListFormat('en-US').format([...new Set(elsewhere.map(([store]) => store))]);
+    return `<h3 class="steps-title">Option ${n + 1}: ${escape(name)}</h3>
+      <p>${escape(pitch)}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Option ${n + 1}: ${escape(name)}">
+        <table class="oyster-table oyster-table-wide stack-table"><caption class="sr-only">Option ${n + 1}, ${escape(name)}, at Azure and at the makers’ own shops</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">At Azure</th><th scope="col">At the maker’s shop</th><th scope="col">Good for</th></tr></thead>
+          <tbody>${lines.map((azureLine, i) => row(azureLine, elsewhere[i])).join('')}</tbody>
+        </table>
+      </div>
+      <dl class="metrics purchase-sums">
+        <div><dt>The order</dt><dd>${money(order.subtotal)}</dd><dd class="purchase-sum-note">${money(azureCents(azureOrder))} of rye and ${money(azureCents(lines))} of groceries: ${money(over)} past ${whole(azureFee.under)}, so no fee</dd></div>
+        <div><dt>With ${percent} shipping</dt><dd>${money(order.total)}</dd><dd class="purchase-sum-note">${money(added)} more than the rye alone (${money(rye.total)}), ${money(added / lb)} a pound</dd></div>
+        <div><dt>At ${escape(stores)}</dt><dd>${money(theirs)}</dd><dd class="purchase-sum-note">The same ${lines.length === 1 ? 'bag' : `${inWords(lines.length)} bags`}, before shipping</dd></div>
+      </dl>
+      ${over < 100 ? `<p class="help"><strong>Only ${money(over)} over the line.</strong> If a price moves or a bag sells out, the fee comes back, so look at the cart’s subtotal before you pay.</p>` : ''}
+      ${bucket ? `<p><strong>This one needs a fourth bucket.</strong> Keep the bag in its own lidded 5-gallon bucket, as with the rye: Azure’s label weighs a quarter cup at 45 g, about ${wheatLbPerGallon.toFixed(1)} lb a gallon, so ${lb} lb fills about ${(lb / wheatLbPerGallon).toFixed(1)} of its 5 gallons. The <a href="#purchase/best-bucket">bucket pick</a> and its <a href="#purchase/best-bucket-lid">lid</a> come to ${money(bucketWithLid)}, which makes this first bag ${money(added + bucketWithLid)} more than the rye alone, ${money((added + bucketWithLid) / lb)} a pound. Your list still buys three buckets; the fourth is yours to add if you take this option.</p>` : ''}
+      ${amazon ? `<p class="help">Amazon lists ${escape(elsewhere[0][0])}’s ${escape(elsewhere[0][2])} bag too, but no price showed in search results, so <a href="${escape(amazon)}">open its listing</a> for today’s price before you buy.</p>` : ''}`;
+  });
+  return `${options.join('')}
+      <p class="help">The groceries’ prices and stock are from Azure’s product pages, and the other prices from the makers’ own shops, all read <time datetime="${azureGroceriesChecked}">${longDate(azureGroceriesChecked)}</time>. Those shops charge shipping on top; Azure’s ${percent} is already in the totals above. Prices exclude tax.</p>`;
+}
+
 // Your Azure order (#purchase/azure): only what costs less at Azure than anywhere else on your list, with the fee and the
 // drop's shipping, then everything else checked there against the buy that beats it.
 function azureSection() {
@@ -351,8 +394,7 @@ function azureSection() {
               <td data-label="Why"><div>${escape(row.why)}</div></td>
             </tr>`;
   };
-  const subtotal = azureCents(azureOrder), fee = subtotal < azureFee.under ? azureFee.cents : 0;
-  const total = withDropShipping(subtotal + fee);
+  const { subtotal, fee, total } = azureWith();
   const rye = azureOrder.find(([id]) => id === 'rye');
   const amazonRye = amazonBestBuys['rye-azure'].value;
   const versus = azureVersus();
@@ -369,7 +411,7 @@ function azureSection() {
     : '';
   return `<section class="panel" id="purchase-azure">
       <h2>Your Azure order: the rye alone</h2>
-      <p>Of everything on your list, only the rye costs less at Azure, even with the ${whole(azureFee.cents)} Azure adds to orders under ${whole(azureFee.under)}. Everything else Azure sells costs less on Amazon or in a store, so the order is the rye and the fee.</p>
+      <p>Of everything on your list, only the rye costs less at Azure, even with the ${whole(azureFee.cents)} Azure adds to orders under ${whole(azureFee.under)}. Everything else on your list that Azure sells costs less on Amazon or in a store, so the order is the rye and the fee. Groceries you would cook with anyway can take the fee off instead: two ways are below.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Your Azure order">
         <table class="oyster-table oyster-table-wide stack-table"><caption class="sr-only">Your Azure order for the Tinley Park drop</caption>
           <thead><tr><th scope="col">Item</th><th scope="col">How many</th><th scope="col">Price</th><th scope="col">Why</th></tr></thead>
@@ -389,7 +431,7 @@ function azureSection() {
         </table>
       </div>
       <p>Azure doesn’t sell isopropyl alcohol, hardwood pellets or a plain spray bottle.</p>
-      ${fee ? `<p><strong>Skipping the fee:</strong> padding the order costs more than the fee. Clearing ${whole(azureFee.under)} with the malt and the ${inWords(R.bucketPlan.buckets.length)} pails with lids comes to ${money(padded)} with shipping, ${money(padded - apart)} more than paying the fee and buying those two where they cost least. Groceries you would buy anyway are different: ${money(azureFee.under - subtotal)} more of them clears ${whole(azureFee.under)} and drops the fee.</p>` : ''}
+      ${fee ? `<p><strong>Skipping the fee:</strong> padding the order costs more than the fee. Clearing ${whole(azureFee.under)} with the malt and the ${inWords(R.bucketPlan.buckets.length)} pails with lids comes to ${money(padded)} with shipping, ${money(padded - apart)} more than paying the fee and buying those two where they cost least. Groceries you would cook with anyway are different: ${money(azureFee.under - subtotal)} more of them clears ${whole(azureFee.under)} and drops the fee, which is ${money(total - withDropShipping(subtotal))} with shipping. Two ways to do it, neither chosen yet:</p>${azureGroceryOptions({ whole, percent })}` : ''}
       <p class="help">Order on Azure’s site and choose the Tinley Park drop at checkout, where its next pickup date shows; <a href="#purchase/local">local pickup</a> links the drop locator. Prices and stock from Azure’s product pages, checked <time datetime="${azureOrderChecked}">${longDate(azureOrderChecked)}</time>. The fee and the ${percent} are from <a href="https://www.azurestandard.com/frequently-asked-questions">Azure’s FAQ</a>. Prices exclude tax.</p>
     </section>`;
 }

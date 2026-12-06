@@ -1,7 +1,7 @@
 import { R } from './route.js';
 import { bestBuys, menardsAisle } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
-import { localPickup, localPickupChecked, azureOrder, azureElsewhere, azureOrderChecked } from './local-pickup.js';
+import { localPickup, localPickupChecked, azureOrder, azureElsewhere, azureOrderChecked, azureGroceries, azureGroceriesChecked } from './local-pickup.js';
 
 export const purchaseMethods = [
   ['kit', 'Ready-to-fruit kit'],
@@ -316,7 +316,7 @@ function datesText(dates) {
 
 // { earliest, latest, dates, text: 'November 30 and December 1, 2026', stale: [ids older than PRICE_MAX_DAYS] }
 // The check also covers culture sellers, separately priced best-buy alternatives and best picks, Amazon, local pickup
-// and the Azure order.
+// and the Azure order with its grocery options.
 export function priceDates(today = isoToday()) {
   const checked = purchaseCatalog.flatMap(([, list]) => list).map(item => [item[0], priceCheckedOn(item)])
     .concat(cultureSellers.map(seller => ['seller:' + seller.id, seller.checked]))
@@ -324,7 +324,8 @@ export function priceDates(today = isoToday()) {
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => (row.top?.length === 7 ? [['best-top:' + row.pick, row.top[5]]] : []))))
     .concat(Object.entries(amazonBestBuys).flatMap(([id, { value, cheap }]) => ([value, cheap].some(entry => entry !== 'same' && entry[0] !== 'pick') ? [['amazon-best:' + id, amazonBestChecked]] : [])))
     .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]))
-    .concat([...azureOrder, ...azureElsewhere].map(([id]) => ['azure:' + id, azureOrderChecked]));
+    .concat([...azureOrder, ...azureElsewhere].map(([id]) => ['azure:' + id, azureOrderChecked]))
+    .concat(azureGroceries.flatMap(({ lines, elsewhere }) => [...lines.map(([id]) => ['azure-groceries:' + id, azureGroceriesChecked]), ...elsewhere.map(([store, thing]) => [`azure-groceries:${store}:${thing}`, azureGroceriesChecked])]));
   const dates = [...new Set(checked.map(([, date]) => date))].sort();
   return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: checked.filter(([, date]) => isStale(date, today)).map(([id]) => id) };
 }

@@ -109,3 +109,55 @@ export const azureElsewhere = [
     azure('outdoor-garden/gardening-supplies/fertilizers-soil-care/gypsum/gypsum-lawn-and-garden/8396?package=GP256'),
     'The only gypsum Azure sells.']
 ];
+
+// The order plus some more lines: its subtotal, the fee if it is still under the line, and the total at the drop.
+// azureWith() is the rye alone.
+export const azureWith = (lines = []) => {
+  const subtotal = azureCents(azureOrder) + azureCents(lines);
+  const fee = subtotal < azureFee.under ? azureFee.cents : 0;
+  return { subtotal, fee, total: withDropShipping(subtotal + fee) };
+};
+
+// Groceries to cook with, not for the mushrooms. The rye alone is $22.30 short of Azure's $50 line, and food you would eat
+// anyway costs less than the fee it drops. Two ways to clear it, both suggested and neither chosen. Each option's lines are
+// shaped like the order's, [id, product, pack, USD cents each, how many, product URL, note], checked on Azure's product pages,
+// all in stock; the 25 lb bag is the wheat row above, so its price is typed once. "elsewhere" has one entry per line: the
+// same thing at its maker's own shop, read the same day before shipping, [store, product, pack, USD cents, URL]. The flours
+// are set against King Arthur's organic flours and the berries against Great River's hard red spring wheat. "amazon" is
+// Amazon's listing for the bigger bag, whose price didn't show in search results.
+export const azureGroceriesChecked = '2026-12-06';
+// Azure's label weighs a quarter cup of this wheat at 45 g, so a US gallon (64 quarter cups) holds about 6.3 lb.
+export const wheatLbPerGallon = 45 * 64 / 453.59237;
+const [, wheatName, wheatPack, wheatCents, wheatUrl] = localPickup.find(([id]) => id === 'wheat');
+const wheatBerries = 'food/grains/wheat/hard-red-wheat-berries/hard-red-wheat-organic/11656';
+const cookWheat = 'Whole berries to cook: Azure says to simmer 1 cup in 3 cups of boiling water for about 2 hours, or 50–60 minutes if presoaked.';
+const greatRiver = 'https://greatrivermilling.com/products/organic-hard-red-spring-wheat-berries';
+const kingArthur = slug => `https://shop.kingarthurbaking.com/items/${slug}`;
+export const azureGroceries = [
+  {
+    id: 'small-bags',
+    name: 'three 5 lb bags',
+    pitch: 'A flour for everyday baking, a whole-grain flour for bread, and berries to cook whole, in bags small enough that none needs a new bucket.',
+    lines: [
+      ['flour', 'Organic unbleached all-purpose flour', '5 lb, Azure Market Organics', 762, 1,
+        azure('food/flour/unbleached-flour/all-purpose-flour-unbleached-organic/11444?package=FL125'), 'Unbleached, for everyday baking.'],
+      ['wheat-flour', 'Organic 100% whole red wheat bread flour', '5 lb, Unifine, Azure Market Organics', 810, 1,
+        azure('food/flour/whole-wheat/hard-red/bread-flour-100-whole-red-wheat-unifine-organic/8428?package=FL123'), 'Whole-grain flour from red wheat, sold as bread flour.'],
+      ['wheat-5', wheatName, '5 lb, Azure Market Organics', 673, 1, azure(`${wheatBerries}?package=GR062`), cookWheat]
+    ],
+    elsewhere: [
+      ['King Arthur', 'Organic all-purpose flour', '5 lb', 1095, kingArthur('organic-all-purpose-flour')],
+      ['King Arthur', '100% organic whole wheat flour', '5 lb', 1095, kingArthur('100-organic-whole-wheat-flour')],
+      ['Great River', 'Organic hard red spring wheat berries', '5 lb', 2999, greatRiver]
+    ]
+  },
+  {
+    id: 'one-bag',
+    name: 'one 25 lb bag of wheat berries',
+    pitch: 'One staple in bulk: at Azure the 25 lb bag costs the least a pound of anything here.',
+    lines: [['wheat', wheatName, `${wheatPack}, Azure Market Organics`, wheatCents, 1, wheatUrl, cookWheat]],
+    elsewhere: [['Great River', 'Organic hard red spring wheat berries', '25 lb', 6499, greatRiver]],
+    bucket: true,
+    amazon: 'https://www.amazon.com/Great-River-Organic-Milling-25-pounds/dp/B0049YK20Q'
+  }
+];

@@ -197,3 +197,51 @@ test('the Azure order holds only what costs least there, and everything else che
     assert.ok(row.why.includes(`${money(row.azure - row.cents)} less`), `${row.label} says what the Amazon pick saves`);
   }
 });
+
+test('each Azure grocery option clears the fee line with the rye, costs less than its makers’ shops, and the 25 lb bag counts its bucket', async () => {
+  const { azureGroceries, azureGroceriesChecked, azureWith, azureFee, withDropShipping, wheatLbPerGallon } = await import('../local-pickup.js');
+  const { purchasePage } = await import('../purchase.js');
+  const { priceDates } = await import('../purchase-catalog.js');
+  const rye = azureWith();
+  assert.ok(rye.fee > 0, 'the rye alone is under the line, so it pays the fee');
+  assert.ok(azureGroceries.length >= 2, 'both ways are offered');
+  const perLb = (cents, pack) => cents / parseFloat(pack);
+  const cheapestLb = Math.min(...azureGroceries.flatMap(({ lines }) => lines.map(([, , pack, cents]) => perLb(cents, pack))));
+  for (const { id, lines, elsewhere } of azureGroceries) {
+    assert.equal(elsewhere.length, lines.length, `${id} sets each line against one maker’s price`);
+    const order = azureWith(lines);
+    assert.ok(order.subtotal >= azureFee.under, `${id} clears the line with the rye`);
+    assert.equal(order.fee, 0, `${id} pays no fee`);
+    assert.ok(order.total - rye.total < elsewhere.reduce((sum, [, , , cents]) => sum + cents, 0), `${id} adds less than the same food costs at its makers’ shops`);
+    lines.forEach(([lineId, , pack, cents], i) => {
+      const [, , size, theirCents] = elsewhere[i];
+      assert.ok(perLb(withDropShipping(cents), pack) < perLb(theirCents, size), `${lineId} costs less a pound at Azure with shipping than at its maker’s shop without`);
+    });
+  }
+  // The 25 lb bag is the bulk option: the cheapest a pound, it fits one 5-gallon bucket, and the page counts a fourth one.
+  const big = azureGroceries.find(({ bucket }) => bucket);
+  const [bigLine] = big.lines;
+  assert.equal(perLb(bigLine[3], bigLine[2]), cheapestLb, 'the bulk bag costs the least a pound of anything offered');
+  assert.ok(parseFloat(bigLine[2]) / wheatLbPerGallon <= 5, 'the bag fits one 5-gallon bucket');
+  const lidRow = bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === 'bucket-lid');
+  const bucketWithLid = catalog.get('bucket')[3] + Math.round(catalog.get('bucket-lid')[3] / lidRow.per[0]);
+  const html = purchasePage(withDefaults());
+  const start = html.indexOf('id="purchase-azure"');
+  const section = html.slice(start, html.indexOf('</section>', start));
+  for (const { lines, elsewhere } of azureGroceries) {
+    for (const url of [...lines.map(line => line[5]), ...elsewhere.map(entry => entry[4])]) assert.ok(section.includes(`href="${url}"`), `${url} is linked`);
+    assert.ok(section.includes(money(azureWith(lines).total)), 'each option shows its total with shipping');
+  }
+  assert.match(section, /needs a fourth bucket/);
+  assert.ok(section.includes(`come to ${money(bucketWithLid)}`), 'the fourth bucket and its lid are priced from the bucket and lid picks');
+  assert.ok(section.includes(`href="${big.amazon}"`), 'the bigger bag links its Amazon listing');
+  // A margin under a dollar over the line gets a warning, so a price that moves doesn't bring the fee back unseen.
+  assert.equal(section.includes('over the line.</strong>'), azureGroceries.some(({ lines }) => azureWith(lines).subtotal - azureFee.under < 100));
+  // Prices go stale like the rest.
+  const stale = priceDates('2099-01-01').stale;
+  for (const { lines, elsewhere } of azureGroceries) {
+    assert.ok(lines.every(([id]) => stale.includes(`azure-groceries:${id}`)), 'the Azure lines are dated');
+    assert.ok(elsewhere.every(([store, thing]) => stale.includes(`azure-groceries:${store}:${thing}`)), 'the makers’ prices are dated');
+  }
+  assert.match(azureGroceriesChecked, /^\d{4}-\d{2}-\d{2}$/);
+});
