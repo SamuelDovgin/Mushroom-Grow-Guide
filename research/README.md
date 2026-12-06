@@ -41,6 +41,7 @@ Topic 11 keeps a separate set of **47 locally indexed records** and **7 local fu
 - [Card evidence data](card-evidence.json)
 - [Search and appraisal method](source_docs/search_method.md)
 - [Research changelog](CHANGELOG.md): what the research changed on the site, one line per change
+- [Price snapshots](price_snapshots/README.md): dated copies of cart and store prices, kept so a later rise is easy to spot
 - [Frontier scan, triage and upkeep routine](10_frontier_and_upkeep/README.md)
 - [Wider mycology archive, source log and research-question register](11_myco_frontiers_and_field_notes/README.md)
 
