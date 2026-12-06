@@ -5,7 +5,7 @@
 // extra, all optional: { units: how many of the row's unit the pack holds, ship: delivery in cents, note }.
 // Checked in the user's browser and with Amazon's shopping assistant; prices can change with an account and by day.
 // The vault vials were rechecked on 2026-12-05 from Amazon pages the user opened and pasted in, and the 5-gallon
-// buckets on 2026-12-06 the same way.
+// buckets and the syringe pick on 2026-12-06 the same way.
 export const amazonBestChecked = '2026-12-04';
 
 export const amazonBestBuys = {
@@ -40,7 +40,7 @@ export const amazonBestBuys = {
     cheap: ['B0FB8QV1LM', 'JMU disposable scalpels', '10 × #10, sterile, individually packed', 599, 4.5, 171, { units: 10, note: 'Titled “blades”, but the listing describes plastic handles.' }]
   },
   syringes: {
-    value: ['pick', 4.8, 326, { units: 100 }],
+    value: ['pick', 4.7, 328, { units: 100 }],
     cheap: ['B0DNXH781L', 'Luer-lock syringes, sterile', '100 × 10 mL, individually sealed', 1499, 4.8, 19, { units: 100 }]
   },
   needles: { value: ['pick', 4.8, 1864, { units: 100 }], cheap: 'same' },

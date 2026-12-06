@@ -85,7 +85,7 @@ export const purchaseCatalog = [
     ['scalpel-handle', 'Reusable scalpel handle', 'No. 3 handle and sample blades', 700, 'Microppose', micro('stainless-steel-scalpel-handle-3-with-blades'), 'culture',
       'An alternative to disposable scalpels. Match replacement blades to the handle.', '', '2026-11-30'],
     ['syringes', 'Sterile Luer-lock syringes', '100 × 10 mL, individually wrapped, no needles (Yalomi)', 1749, 'Amazon', 'https://www.amazon.com/dp/B0DXMYP29M', 'culture',
-      'For moving liquid culture: a fresh one for every transfer, at about 17¢ each. Check the listing says Luer lock, not Luer slip.', '10 mL Luer lock syringe sterile individually wrapped', '2026-12-04'],
+      'For moving liquid culture: a fresh one for every transfer, at about 17¢ each. Check the listing says Luer lock, not Luer slip, and when the box arrives, check each wrapper is marked sterile.', '10 mL Luer lock syringe sterile individually wrapped', '2026-12-06'],
     ['needles', 'Sterile 16G Luer-lock needles', '100 × 16G × 1½ in, individually wrapped (GODCREAT)', 799, 'Amazon', 'https://www.amazon.com/dp/B0CSKQ86K6', 'culture',
       'Sharp needles for Luer-lock syringes: the wide bore passes broth with strands of mycelium. The listing says laboratory and industrial use only. Used ones go in the sharps container.', '16 gauge 1.5 inch Luer lock needles sterile 100', '2026-12-04'],
     ['sharps', 'Sharps disposal container', '1 qt, Alcedo, locking lid', 695, 'Amazon', 'https://www.amazon.com/dp/B0BFJW6X41', 'culture',
