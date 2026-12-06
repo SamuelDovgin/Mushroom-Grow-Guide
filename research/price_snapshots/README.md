@@ -6,4 +6,4 @@ Account names, addresses and recommendations drawn from shopping history are lef
 
 | Date | Store | What | Total |
 | --- | --- | --- | ---: |
-| 2026-12-06 | Amazon | [Cart of six culture supplies](2026-12-06_amazon_cart.md), with 19 other supply listings from the same page | $56.96 |
+| 2026-12-06 | Amazon | [Cart of six culture supplies](2026-12-06_amazon_cart.md), with the afternoon's needle swap and 28 other supply listings from the same pages | $56.96 |
