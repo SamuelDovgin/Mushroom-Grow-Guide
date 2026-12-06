@@ -155,3 +155,25 @@ test('the vault vials: the bag of 50 holds both cultures’ first banks, and the
   assert.ok(value[3].units >= 2 * firstBanks, `${value[3].units} vials hold two rounds of ${firstBanks}`);
   assert.ok(R.bank.vialMl >= Number(R.bank.vialFillMl.split('–')[1]), 'the vial holds the water fill');
 });
+
+test('the Azure order holds only what costs least there, and everything else checked there loses to a best buy', async () => {
+  const { azureOrder, azureElsewhere, azureCents, azureFee, withDropShipping } = await import('../local-pickup.js');
+  const { azureVersus, purchasePage } = await import('../purchase.js');
+  const subtotal = azureCents(azureOrder), fee = subtotal < azureFee.under ? azureFee.cents : 0;
+  const rye = azureOrder.find(([id]) => id === 'rye'), amazonRye = amazonBestBuys['rye-azure'].value;
+  assert.ok(withDropShipping(rye[3] + fee) / parseFloat(rye[2]) < amazonRye[3] / amazonRye[6].units, 'the rye, with the fee and shipping, beats Amazon a pound');
+  const versus = azureVersus();
+  assert.deepEqual(versus.flatMap(row => row.ids).sort(), azureElsewhere.map(([id]) => id).sort(), 'every other Azure listing is compared once');
+  for (const row of versus) {
+    assert.ok(catalog.has(row.best), `${row.label} compares with a list row`);
+    assert.ok(row.cents < row.azure, `${row.label}: ${row.instead} costs less than Azure with shipping`);
+  }
+  // Padding the order past the fee line with the malt and pails costs more than paying the fee.
+  const [malt, pails] = ['malt', 'pails'].map(id => versus.find(row => row.ids.includes(id)));
+  const padded = subtotal + azureCents(azureElsewhere, [...malt.ids, ...pails.ids]);
+  assert.ok(padded >= azureFee.under, 'the malt and pails clear the line');
+  assert.ok(withDropShipping(padded) > withDropShipping(subtotal + fee) + malt.cents + pails.cents, 'paying the fee costs less than padding');
+  const html = purchasePage(withDefaults());
+  assert.match(html, /<section class="panel" id="purchase-azure">/);
+  for (const row of versus) assert.ok(html.includes(`href="#purchase/best-${row.best}"`), `${row.label} links its best buy`);
+});

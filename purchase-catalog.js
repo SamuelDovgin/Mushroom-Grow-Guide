@@ -1,7 +1,7 @@
 import { R } from './route.js';
 import { bestBuys } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
-import { localPickup, localPickupChecked, azureOrder, azureAddOns, azureLeaveOff, azureOrderChecked } from './local-pickup.js';
+import { localPickup, localPickupChecked, azureOrder, azureElsewhere, azureOrderChecked } from './local-pickup.js';
 
 export const purchaseMethods = [
   ['kit', 'Ready-to-fruit kit'],
@@ -325,7 +325,7 @@ export function priceDates(today = isoToday()) {
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => (row.top?.length === 7 ? [['best-top:' + row.pick, row.top[5]]] : []))))
     .concat(Object.entries(amazonBestBuys).flatMap(([id, { value, cheap }]) => ([value, cheap].some(entry => entry !== 'same' && entry[0] !== 'pick') ? [['amazon-best:' + id, amazonBestChecked]] : [])))
     .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]))
-    .concat([...azureOrder, ...azureAddOns, ...azureLeaveOff].map(([id]) => ['azure:' + id, azureOrderChecked]));
+    .concat([...azureOrder, ...azureElsewhere].map(([id]) => ['azure:' + id, azureOrderChecked]));
   const dates = [...new Set(checked.map(([, date]) => date))].sort();
   return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: checked.filter(([, date]) => isStale(date, today)).map(([id]) => id) };
 }
