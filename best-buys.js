@@ -215,7 +215,7 @@ const vault = ['The vault', [
 ], 'Sterile water vials hold the culture for years; slants are the second, separate backup.'];
 
 const grainSpawn = ['Grain spawn', [
-  { need: 'Grain to make your own jars', pick: 'rye-azure', per: [25, 'a pound'], why: 'Organic whole rye at about 59¢ a pound. Picking it up at the Tinley Park drop adds 8.5% shipping, plus $5 on orders under $50: still about 86¢ a pound alone, under half Amazon’s price. It isn’t dehulled or sold as low in endospores, so soak it overnight.',
+  { need: 'Grain to make your own jars', pick: 'rye-azure', per: [25, 'a pound'], why: 'Organic whole rye at about 59¢ a pound. Picking it up at the Tinley Park drop adds 8.5% shipping, plus $5 on orders under $50: still about 86¢ a pound alone, under half Amazon’s price. <a href="#purchase/azure">Your Azure order</a> adds the malt and your 2-gallon pails to clear $50, with no fee. It isn’t dehulled or sold as low in endospores, so soak it overnight.',
     top: ['millet', 'Dehulled, triple-cleaned millet sold as low in endospores, the bacterial spores that survive cooking, which matters most in the cooler-running Pro. Switch to it if control jars keep failing.'], alts: [
     ['rye-bulk', 'Organic rye in 40 lb, dearer per pound than Azure’s, before shipping.'],
     ['Azure Standard organic rye grain', '50 lb', 2770, 'Azure Standard', 'https://www.azurestandard.com/shop/product/food/grains/rye/whole-berries/rye-grain-organic/10540', D, 'About 71¢ a pound with the fee and shipping, even ordered alone; 50 lb is a lot of jars.'],

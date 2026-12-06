@@ -50,3 +50,44 @@ export const localPickup = [
     { name: 'Home Depot · Orland Park', url: 'https://www.homedepot.com/l/Orland-Park/IL/Orland-Park/60462/1906' },
     'Lid sold separately. Check the branch inventory and any online minimum quantity.']
 ];
+
+// Azure adds $5 to orders under $50, and its 8.5% applies to the whole invoice, fee included (its FAQ, 2026-12-05).
+export const azureFee = { cents: 500, under: 5000 };
+export const withDropShipping = cents => Math.round(cents * (1 + azureDrop.rate));
+// What a set of order lines costs, before shipping: every line, or only the ids given.
+export const azureCents = (rows, ids) => rows.filter(([id]) => !ids || ids.includes(id)).reduce((sum, [, , , cents, qty]) => sum + cents * qty, 0);
+
+// Your Azure order for the Tinley Park drop: things on your list that take it past $50, so the fee doesn't apply.
+// [id, product, pack, USD cents each, how many, product URL, note]. Checked on Azure's product pages, all in stock.
+// The rye is the rye row above, so its price is typed once.
+export const azureOrderChecked = '2026-12-05';
+const azure = path => `https://www.azurestandard.com/shop/product/${path}`;
+const pail2 = 'household-family/storage/buckets-pails-lids/buckets-pails/empty-2-gallon-plastic-pailbucket-without-lid/12390';
+const [, ryeName, ryePack, ryeCents, ryeUrl] = localPickup.find(([id]) => id === 'rye');
+export const azureOrder = [
+  ['rye', ryeName, `${ryePack}, Azure Market Organics`, ryeCents, 1, ryeUrl,
+    'Your grain pick, the reason for the order. Azure says to sort and rinse it before cooking.'],
+  ['malt', 'Organic dry barley malt', '2 lb, Azure Market Organics', 1076, 1,
+    azure('food/sweeteners/barley-malt/extract-dry/barley-malt-dry-organic/9038?package=SW014'),
+    'Azure calls it dry malt extract and says it’s non-diastatic, the kind the agar and broth recipes use. It isn’t labeled light, as the Briess pick is.'],
+  ['pails', 'Food-grade 2-gallon pails', '3 pails, 70 mil, metal handles, no lids', 1731, 1, azure(`${pail2}?package=PS823`),
+    'HDPE from FDA-approved resin: three of your four handbook buckets.'],
+  ['pail', 'Food-grade 2-gallon pail', '1 pail, 70 mil, no lid', 644, 1, azure(`${pail2}?package=PS087`), 'The fourth bucket.'],
+  ['pail-lids', 'Clamp-on lid with a gasket', 'for the 2-gallon pail', 257, 4,
+    azure('household-family/storage/buckets-pails-lids/lids/clamp-on-lid-for-2-gallon-plastic-pail/12558?package=PS009'),
+    'Made for that pail, one per bucket. Cut open its tear slots before the first use, so it comes off by hand.']
+];
+// Worth adding: the undrilled 5-gallon bucket and its lid, in place of a store trip for them.
+export const azureAddOns = [
+  ['pail-5', 'Food-grade 5-gallon pail', '1 pail, 90 mil, no lid', 722, 1,
+    azure('household-family/storage/buckets-pails-lids/buckets-pails/5-gal-white-pail-metal-handle-90mil-azure-logo/33946?package=PS205'),
+    'FDA-approved resin, thicker than the Leaktite pick, with Azure’s logo.'],
+  ['pail-5-lid', 'Clamp-on lid with a gasket', 'for the 5-gallon pail', 364, 1,
+    azure('household-family/storage/buckets-pails-lids/lids/clamp-on-lid-for-5-gallon-plastic-pail/7247?package=PS093'), 'The lid Azure lists for that pail.']
+];
+// Checked and left off: Azure's smallest agar, at several times the Amazon pick's price an ounce.
+export const azureLeaveOff = [
+  ['agar', 'Foods Alive organic agar powder', '2 oz', 1168, 1,
+    azure('food/spices-seasonings/seasonings/sea-vegetables/agar-agar/agar-powder-plant-based-gelatin-organic/29748?package=BP716'),
+    'Sold for cooking; its bigger sizes still cost $4.78 an ounce or more.']
+];

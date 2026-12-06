@@ -1,13 +1,14 @@
 import { escape } from './journal.js';
 import { purchaseCatalog, purchaseMethods, purchaseAdvice, priceDates, priceCheckedOn, isStale, shortDate, longDate, PRICE_MAX_DAYS, cultureSellers } from './purchase-catalog.js';
-import { orderRows, catalog, money } from './cart.js';
+import { orderRows, catalog, money, price } from './cart.js';
 import { link } from './tools.js';
 import { R } from './route.js';
 import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
-import { bestBuys } from './best-buys.js';
+import { bestBuys, lowesSmallEach } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
-import { azureDrop, localPickup, localPickupChecked } from './local-pickup.js';
+import { azureDrop, localPickup, localPickupChecked, azureFee, withDropShipping, azureCents, azureOrder, azureAddOns, azureLeaveOff, azureOrderChecked } from './local-pickup.js';
 import { gear, gearWords, gearStatus, gearChecked } from './my-gear.js';
+import { inWords } from './bucket-plan.js';
 
 // The shopping list opens on the route's first order and the second culture. Everything else the guide
 // has priced is one switch away, labeled optional or skip-for-now with a reason. Prices carry the date they were checked.
@@ -231,7 +232,7 @@ function bestSection(state) {
       <p>For each item: Amazon’s <strong>best value</strong>, Amazon’s <strong>cheapest</strong> listing that does the job, and what is better or cheaper elsewhere. The marked pick is what the lists above buy, with the reason under it; “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
       <p>The pick is on Amazon unless something else costs less once shipping and fees are counted. A nearby store counts at its shelf price. Another online shop wins only if it saves clearly more than about $10 when its shipping isn’t known, or if one parcel of its picks comes out ahead.</p>
       <p class="help">Amazon listings and star ratings are from <time datetime="${amazonBestChecked}">${longDate(amazonBestChecked)}</time>. Delivery is shown where a listing charged it; free delivery can depend on Prime or an order minimum. Prices exclude tax. Walmart and Target asked for a human test during the latest round of checks, so their prices are from earlier ones.</p>
-      <p class="chips"><a class="chip" href="#purchase/local">Local pickup near Tinley Park</a>${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
+      <p class="chips"><a class="chip" href="#purchase/local">Local pickup near Tinley Park</a><a class="chip" href="#purchase/azure">Your Azure order</a>${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
       ${bestBuys.map(([stage, items, intro], i) => `<h3 class="steps-title" id="purchase-best-${i + 1}">${stage}</h3>${intro ? `<p class="help">${intro}</p>` : ''}
       <div class="table-wrap" tabindex="0" role="region" aria-label="Best buys: ${escape(stage)}">
         <table class="oyster-table oyster-table-wide stack-table chooser-table best-table"><caption class="sr-only">Best buys: ${stage}</caption>
@@ -262,9 +263,58 @@ function localPickupSection() {
           }).join('')}</tbody>
         </table>
       </div>
-      <p class="help">Azure’s <a href="${azureDrop.url}">Tinley Park drop</a> lists ${dropPercent} shipping, and Azure <a href="https://www.azurestandard.com/frequently-asked-questions">adds $5 to orders under $50</a>. Search for Tinley Park in the locator, then check the next pickup date at checkout. Prices exclude tax.</p>
+      <p class="help">Azure’s <a href="${azureDrop.url}">Tinley Park drop</a> lists ${dropPercent} shipping, and Azure <a href="https://www.azurestandard.com/frequently-asked-questions">adds $5 to orders under $50</a>. <a href="#purchase/azure">Your Azure order</a> clears that with things on your list. Search for Tinley Park in the locator, then check the next pickup date at checkout. Prices exclude tax.</p>
       <p class="help">For a walk-in grain lead, <a href="https://mostfeed.com/locations/">Most Feed &amp; Garden in Crete</a> lists livestock feed. Ask about whole rye or wheat and the bag price before driving. <a href="https://www.janiesmill.com/pages/where-to-buy">Janie’s Mill in Ashkum</a> offers mill pickup and lists <a href="https://www.janiesmill.com/products/whole-rye-berries">whole rye</a> and <a href="https://www.janiesmill.com/products/soft-red-winter-wheat-berries">whole wheat</a>.</p>
       <p class="help">Listings checked <time datetime="${localPickupChecked}">${longDate(localPickupChecked)}</time>. Compare the branch price and stock before traveling.</p>
+    </section>`;
+}
+
+// Your Azure order (#purchase/azure): things on your list that clear Azure's $50 line, what they cost with the drop's
+// shipping, and what the same things cost bought apart with the fee paid.
+function azureSection() {
+  const find = (rows, id) => rows.find(([key]) => key === id);
+  // Round amounts without cents: $50, not $50.00.
+  const whole = cents => (cents % 100 ? money(cents) : `$${cents / 100}`);
+  const amount = row => parseFloat(row[2]);
+  const each = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
+  const linkTo = (row, text) => `<a href="${escape(row[5])}">${text}</a>`;
+  const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 }).format(azureDrop.rate);
+  const line = ([, name, pack, cents, qty, url, note]) => `<tr>
+              <th scope="row"><a href="${escape(url)}">${escape(name)}</a><small class="chooser-why">${escape(pack)}</small></th>
+              <td data-label="How many">${qty}</td>
+              <td data-label="Price"><div><strong>${money(cents * qty)}</strong>${qty > 1 ? `<small class="chooser-why">${money(cents)} each</small>` : ''}</div></td>
+              <td data-label="Why"><div>${escape(note)}</div></td>
+            </tr>`;
+  const subtotal = azureCents(azureOrder), spare = subtotal - azureFee.under, total = withDropShipping(subtotal);
+  const [rye, malt, pail, lid] = ['rye', 'malt', 'pail', 'pail-lids'].map(id => find(azureOrder, id));
+  const buckets = R.bucketPlan.buckets.length;
+  const perBucket = withDropShipping(azureCents(azureOrder, ['pails', 'pail', 'pail-lids'])) / buckets;
+  const amazonRye = amazonBestBuys['rye-azure'].value;
+  const pickMaltLb = amount(catalog.get('malt'));
+  // The same grain, malt and buckets bought apart: the rye alone with the fee, the malt pick and Lowe's buckets with lids.
+  const apart = withDropShipping(rye[3] + azureFee.cents) + price('malt') + buckets * lowesSmallEach;
+  const gap = total - apart;
+  const withAddOns = subtotal + azureCents(azureAddOns);
+  const [pail5, pail5Lid] = azureAddOns;
+  const agar = find(azureLeaveOff, 'agar');
+  return `<section class="panel" id="purchase-azure">
+      <h2>Your Azure order, past ${whole(azureFee.under)}</h2>
+      <p>Azure adds ${whole(azureFee.cents)} to orders under ${whole(azureFee.under)}. This order for the Tinley Park drop clears that with things already on your list: your grain, the malt for agar and broth, and the ${inWords(buckets)} ${R.bucketPlan.gallons}-gallon pails your <a href="#bucket-plan">bucket handbook</a> runs, each with a lid.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Your Azure order">
+        <table class="oyster-table oyster-table-wide stack-table"><caption class="sr-only">Your Azure order for the Tinley Park drop</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">How many</th><th scope="col">Price</th><th scope="col">Why</th></tr></thead>
+          <tbody>${azureOrder.map(line).join('')}</tbody>
+        </table>
+      </div>
+      <dl class="metrics purchase-sums">
+        <div><dt>The order</dt><dd>${money(subtotal)}</dd><dd class="purchase-sum-note">${money(spare)} over the line, so no ${whole(azureFee.cents)} fee</dd></div>
+        <div><dt>With ${percent} shipping</dt><dd>${money(total)}</dd><dd class="purchase-sum-note">Azure’s estimate: the total × ${Number((1 + azureDrop.rate).toFixed(3))}, before tax</dd></div>
+        <div><dt>Bought apart</dt><dd>${money(apart)}</dd><dd class="purchase-sum-note">The rye alone with the fee, the ${pickMaltLb} lb malt pick and ${inWords(buckets)} Lowe’s buckets with lids: ${money(Math.abs(gap))} ${gap > 0 ? 'less' : 'more'}, for ${pickMaltLb * 2 === amount(malt) ? 'half the malt' : 'a different amount of malt'}</dd></div>
+      </dl>
+      <p>The rye comes to ${money(withDropShipping(rye[3]) / amount(rye))} a pound with shipping, against ${money(amazonRye[3] / amazonRye[6].units)} on Amazon, and the malt to ${money(withDropShipping(malt[3]) / amount(malt))} a pound, against ${money(price('malt'))} for the ${pickMaltLb} lb pick. The pails cost more here: ${money(perBucket)} a bucket with its lid and shipping, against ${money(lowesSmallEach)} at Lowe’s plus the trip. They are what carries the order past ${whole(azureFee.under)}${spare >= pail[3] && spare >= lid[3] ? `, and the ${money(spare)} to spare keeps it there if a lid or the single pail is out of stock` : ''}.</p>
+      <p><strong>Worth adding:</strong> the undrilled ${R.bucketPlan.prepGallons}-gallon bucket. Azure’s ${linkTo(pail5, '90 mil pail')} (${money(pail5[3])}) and ${linkTo(pail5Lid, 'its gasketed lid')} (${money(pail5Lid[3])}) bring the order to ${money(withAddOns)}, ${money(withDropShipping(withAddOns))} with shipping, and save a store trip. The Home Depot pick and a lid cost ${money(price('bucket') + each('bucket-lid'))} in store.</p>
+      <p><strong>Left off:</strong> ${linkTo(agar, 'Azure’s agar')} is ${money(agar[3])} for ${escape(agar[2])}, ${money(agar[3] / amount(agar))} an ounce, against the Amazon pick’s ${money(each('agar-powder'))}. ${escape(agar[6])} Azure lists no isopropyl alcohol.</p>
+      <p class="help">Order on Azure’s site and choose the Tinley Park drop at checkout, where its next pickup date shows; <a href="#purchase/local">local pickup</a> links the drop locator. Prices and stock from Azure’s product pages, checked <time datetime="${azureOrderChecked}">${longDate(azureOrderChecked)}</time>. The fee and the ${percent} are from <a href="https://www.azurestandard.com/frequently-asked-questions">Azure’s FAQ</a>. Prices exclude tax.</p>
     </section>`;
 }
 
@@ -352,6 +402,7 @@ export function purchasePage(state) {
   return `${listsSection(state)}
     ${bestSection(state)}
     ${localPickupSection()}
+    ${azureSection()}
     <section class="panel purchase-guide" id="purchase-route">
       <h2>Everything the guide has priced</h2>
       <p>The catalog behind every version above, with a reason for each item and a link to buy it.</p>

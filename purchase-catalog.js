@@ -1,7 +1,7 @@
 import { R } from './route.js';
 import { bestBuys } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
-import { localPickup, localPickupChecked } from './local-pickup.js';
+import { localPickup, localPickupChecked, azureOrder, azureAddOns, azureLeaveOff, azureOrderChecked } from './local-pickup.js';
 
 export const purchaseMethods = [
   ['kit', 'Ready-to-fruit kit'],
@@ -316,14 +316,16 @@ function datesText(dates) {
 }
 
 // { earliest, latest, dates, text: 'November 30 and December 1, 2026', stale: [ids older than PRICE_MAX_DAYS] }
-// The check also covers culture sellers, separately priced best-buy alternatives and best picks, Amazon, and local pickup.
+// The check also covers culture sellers, separately priced best-buy alternatives and best picks, Amazon, local pickup
+// and the Azure order.
 export function priceDates(today = isoToday()) {
   const checked = purchaseCatalog.flatMap(([, list]) => list).map(item => [item[0], priceCheckedOn(item)])
     .concat(cultureSellers.map(seller => ['seller:' + seller.id, seller.checked]))
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => row.alts.flatMap((alt, i) => (alt.length === 7 ? [[`best:${row.pick}:${i + 1}`, alt[5]]] : [])))))
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => (row.top?.length === 7 ? [['best-top:' + row.pick, row.top[5]]] : []))))
     .concat(Object.entries(amazonBestBuys).flatMap(([id, { value, cheap }]) => ([value, cheap].some(entry => entry !== 'same' && entry[0] !== 'pick') ? [['amazon-best:' + id, amazonBestChecked]] : [])))
-    .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]));
+    .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]))
+    .concat([...azureOrder, ...azureAddOns, ...azureLeaveOff].map(([id]) => ['azure:' + id, azureOrderChecked]));
   const dates = [...new Set(checked.map(([, date]) => date))].sort();
   return { earliest: dates[0], latest: dates.at(-1), dates, text: datesText(dates), stale: checked.filter(([, date]) => isStale(date, today)).map(([id]) => id) };
 }
