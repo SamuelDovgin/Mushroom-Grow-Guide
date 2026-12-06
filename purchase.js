@@ -184,19 +184,24 @@ function bestRow({ need, pick, per, why, top, alts }, onList, state) {
 function gearSummary(state) {
   const by = { need: [], maybe: [], have: [], skip: [] };
   for (const row of bestBuys.flatMap(([, items]) => items)) by[gearStatus(state, row.pick)]?.push(row);
-  const cents = by.need.reduce((sum, row) => sum + catalog.get(row.pick)[3], 0);
+  // How many of each pick Your list buys in the version you chose (three 5-gallon buckets with your own grain), so
+  // this total matches the list's. A pick the list doesn't carry counts once.
+  const qty = new Map(variantRows(chosenVariant(state), state).flatMap(([, , items]) => items).filter(item => item.id).map(item => [item.id, item.qty]));
+  const count = row => qty.get(row.pick) ?? 1;
+  const cents = by.need.reduce((sum, row) => sum + catalog.get(row.pick)[3] * count(row), 0);
   const to = row => `<a href="#purchase/best-${row.pick}">${row.need}</a>`;
   const needItem = row => {
     const [, name, , price, retailer] = catalog.get(row.pick);
     const also = gear[row.pick]?.[3];
-    return `<li>${to(row)}<small>${escape(name)} · <strong>${money(price)}</strong> · ${escape(retailer)}</small>${also ? `<small class="gear-also">${also}</small>` : ''}</li>`;
+    const n = count(row);
+    return `<li>${to(row)}<small>${escape(name)} · <strong>${money(price * n)}</strong>${n > 1 ? ` for ${n} at ${money(price)}` : ''} · ${escape(retailer)}</small>${also ? `<small class="gear-also">${also}</small>` : ''}</li>`;
   };
   return `<div class="gear-summary" id="purchase-mine" data-gear-summary>
         <h3>Where you stand</h3>
         <p class="gear-counts">${Object.entries(by).map(([status, rows]) => `<span class="gear-tag gear-tag-${status}">${rows.length} ${gearWords[status].toLowerCase()}</span>`).join(' ')}</p>
         <p>From your walk through this list on <time datetime="${gearChecked}">${longDate(gearChecked)}</time>. Bright rows below are what you still need; grey rows you have or aren’t buying. Tick “Have it” on a row when something arrives.</p>
         <ol class="gear-list">${by.need.map(needItem).join('')}</ol>
-        <p class="help">${by.need.length} ${by.need.length === 1 ? 'item' : 'items'}: ${money(cents)} for the picks at their pack prices, before delivery and tax.</p>
+        <p class="help">${by.need.length} ${by.need.length === 1 ? 'item' : 'items'}: ${money(cents)} for the picks at their pack prices, times how many Your list buys, before delivery and tax.</p>
         ${by.maybe.length ? `<p class="gear-rest"><strong>Maybe:</strong> ${by.maybe.map(to).join(', ')}</p>` : ''}
         <details class="best-more"><summary>${by.have.length} you have and ${by.skip.length} you aren’t buying</summary>
           <p class="gear-rest"><strong>Have:</strong> ${by.have.map(to).join(', ') || 'nothing yet'}</p>

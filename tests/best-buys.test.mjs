@@ -134,19 +134,24 @@ test('my gear: every best-buys row has a status, and the lists agree on what is 
   const variant = variantById.get(defaultVariant);
   const toBuy = variantRows(variant, state).flatMap(([, , items]) => items).filter(row => row.tier === 'now' && !row.owned && !row.skip);
   assert.deepEqual(toBuy.map(row => row.id).sort(), [...need].sort());
-  assert.equal(variantTotals(variant, state).toBuyCents, need.reduce((sum, id) => sum + catalog.get(id)[3], 0));
+  // With your own grain the list buys a 5-gallon bucket for mixing and one for each share of the rye, each with a lid.
+  const { ryeBuckets } = await import('../local-pickup.js');
+  const listed = id => toBuy.find(row => row.id === id);
+  assert.equal(listed('bucket').qty, 1 + ryeBuckets, 'buckets for mixing and the rye');
+  assert.equal(listed('bucket-lid').qty * rows.find(row => row.pick === 'bucket-lid').per[0], listed('bucket').qty, 'a lid for every bucket');
   // A tick wins: something bought turns grey, and unticking something you had makes it needed.
   const ticked = withDefaults({ have: { alcohol: true, gloves: false, 'hole-saw': false } });
   assert.equal(gearStatus(ticked, 'alcohol'), 'have');
   assert.equal(gearStatus(ticked, 'gloves'), 'need');
   assert.equal(gearStatus(ticked, 'hole-saw'), 'skip');
-  // The page brightens what you need, greys the rest, and sums the picks still needed.
+  // The page brightens what you need, greys the rest, and sums the picks still needed, as many of each as the list buys,
+  // so it agrees with the list's total.
   const { purchasePage } = await import('../purchase.js');
   const html = purchasePage(state);
   for (const id of picks) assert.match(html, new RegExp(`<tr id="purchase-best-${id}" class="gear-row gear-${gearStatus(state, id)}"`), id);
   const summary = html.match(/<div class="gear-summary"[\s\S]*?<\/ol>/)?.[0] ?? '';
   assert.equal([...summary.matchAll(/<li>/g)].length, need.length, 'the summary lists every item still needed');
-  assert.match(html, new RegExp(`${need.length} items: ${money(need.reduce((sum, id) => sum + catalog.get(id)[3], 0)).replace('$', '\\$')} for the picks`));
+  assert.match(html, new RegExp(`${need.length} items: ${money(variantTotals(variant, state).toBuyCents).replace('$', '\\$')} for the picks`));
 });
 
 test('the vault vials: the bag of 50 holds both cultures’ first banks, and the case of 100 the re-bank too', () => {

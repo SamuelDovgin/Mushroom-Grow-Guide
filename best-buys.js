@@ -16,12 +16,14 @@
 // Checked 2026-12-04. Walmart and Target showed human checks in the latest pass, which were left alone, so their
 // prices come from earlier checks. Notes say where a price came from a search result. On 2026-12-05 Lowe’s buckets
 // and lids and more vault vials were added. Claude in Chrome refused Amazon that day, so the Amazon vials added then
-// come from pages the user opened and pasted in.
+// come from pages the user opened and pasted in. On 2026-12-06 the Home Depot bucket lids were rechecked in the
+// built-in browser, and the rye pick became Azure’s 50 lb bag, which two of the 5-gallon buckets hold.
 import { R } from './route.js';
 import { usd } from './journal.js';
 
 const D = '2026-12-04';
 const D5 = '2026-12-05';
+const D6 = '2026-12-06';
 // A listing kept from an earlier pass, at the price and date of its last check.
 const EARLIER = '2026-11-30';
 const money = cents => usd(cents / 100);
@@ -215,10 +217,10 @@ const vault = ['The vault', [
 ], 'Sterile water vials hold the culture for years; slants are the second, separate backup.'];
 
 const grainSpawn = ['Grain spawn', [
-  { need: 'Grain to make your own jars', pick: 'rye-azure', per: [25, 'a pound'], why: 'Organic whole rye at about 59¢ a pound. Picking it up at the Tinley Park drop adds 8.5% shipping, plus $5 on orders under $50: still about 86¢ a pound alone, under half Amazon’s price. Nothing else on your list costs less at Azure, so <a href="#purchase/azure">your Azure order</a> is the rye alone. It isn’t dehulled or sold as low in endospores, so soak it overnight.',
+  { need: 'Grain to make your own jars', pick: 'rye-azure', per: [50, 'a pound'], why: 'Organic whole rye at about 55¢ a pound in the 50 lb bag. Picking it up at the Tinley Park drop adds 8.5% shipping, plus $5 on orders under $50: still about 71¢ a pound alone, under half Amazon’s price. Two of the 5-gallon buckets below hold it, 25 lb each. Nothing else on your list costs less at Azure, so <a href="#purchase/azure">your Azure order</a> is the rye alone. It isn’t dehulled or sold as low in endospores, so soak it overnight.',
     top: ['millet', 'Dehulled, triple-cleaned millet sold as low in endospores, the bacterial spores that survive cooking, which matters most in the cooler-running Pro. Switch to it if control jars keep failing.'], alts: [
     ['rye-bulk', 'Organic rye in 40 lb, dearer per pound than Azure’s, before shipping.'],
-    ['Azure Standard organic rye grain', '50 lb', 2770, 'Azure Standard', 'https://www.azurestandard.com/shop/product/food/grains/rye/whole-berries/rye-grain-organic/10540', D, 'About 71¢ a pound with the fee and shipping, even ordered alone; 50 lb is a lot of jars.'],
+    ['Azure Standard organic rye grain', '25 lb', 1476, 'Azure Standard', 'https://www.azurestandard.com/shop/product/food/grains/rye/whole-berries/rye-grain-organic/10540?package=GR057', D6, 'About 86¢ a pound with the fee and shipping, ordered alone: half the rye for $14.04 less, and one bucket to keep it in.'],
     ['Producer’s Pride whole oats', '50 lb horse feed, #5050123', 2299, 'Tractor Supply', 'https://www.tractorsupply.com/tsc/product/producers-pride-oats-50-lb-5050123', D, 'About 46¢ a pound in store. Check the tag says whole oats only, with no molasses; the hulls stay on, so rinse well. Store prices vary; from search results.'],
     ['White proso millet', '50 lb', 2299, 'Russell Feed & Supply', 'https://www.russellfeed.com/products/millet-white-50', D, 'Feed-store millet at about 46¢ a pound, from a regional store, but not sold as cleaned.'],
     ['Pure Original Ingredients hulled millet', '10 lb', 2663, 'Amazon', 'https://www.amazon.com/dp/B08T6F2WL1', D, 'Sold as food, rated 4.5★ from 280, at about $2.65 a pound.'],
@@ -264,19 +266,20 @@ const grainSpawn = ['Grain spawn', [
 ], 'Make grain in jars, in the Instant Pot or a canner, or buy it sterile in bags. Each list picks one way; these rows price both.'];
 
 const bucketFruiting = ['Bucket and fruiting', [
-  { need: '5-gallon buckets', pick: 'bucket', per: [1, 'a bucket'], why: 'A 70 mil food-grade Leaktite pail made from FDA-approved material, at the same price as the maker’s other white pail. With a lid it comes to about $9, against about $12 or more a bucket on Amazon. Online orders take two or more.', alts: [
+  { need: '5-gallon buckets', pick: 'bucket', per: [1, 'a bucket'], why: 'A 70 mil food-grade Leaktite pail made from FDA-approved material, rated 4.7★ from 1,742, at the same price as the maker’s other white pail. With the lid in the next row it comes to about $8 a bucket, against about $11.66 for Amazon’s cheapest three-pack once its $15.99 delivery is added. Online orders take two or more.', alts: [
     [...lowes.bucket, `The Lowe’s choice: Lowe’s lists the gasketed lid in the lids row as its fit, so the pair is ${lowesPair}.`],
     ['Leaktite 5-gallon food-grade bucket', '1 white 70 mil bucket, Item #1038817', 748, 'Lowe’s', 'https://www.lowes.com/pd/Leaktite-5-gal-70mil-Food-Safe-White-Bucket/5013212247', D5, 'The pick’s 70 mil pail at Lowe’s, rated 4.8★ from 209, but the Leaktite lid Lowe’s sells for it is the screw-top in the lids row.'],
     ['Leaktite 5 gal white pail', '1 bucket, now titled “Food Safe”', 598, 'Home Depot', 'https://www.homedepot.com/p/202264041', D, 'The same price, if the 70 mil pail is out of stock.'],
     ['Leaktite food-safe 5 gal bucket', '1 bucket', 680, 'DK Hardware', 'https://www.dkhardware.com/leaktite-1018662-food-safe-bucket-white-5-gal-white-product-5515848.html', D, '82¢ more, plus shipping.'],
     ['EconoHome food-grade bucket with lid', '1 × 5 gal, about 90 mil', 1499, 'Amazon', 'https://www.amazon.com/dp/B0H5M5F2N9', D, '$19.98 delivery on top when checked, about $35 for one bucket.']
   ] },
-  { need: 'Bucket lids', pick: 'bucket-lid', per: [3, 'a lid'], why: 'Home Depot has discontinued the white three-pack, so buy three of Leaktite’s black 5-gallon lids: one for the drilled bucket, one for the soaking bucket and a spare. Amazon’s lids cost about twice as much or more. The listing makes no food-safe claim.', alts: [
+  { need: 'Bucket lids', pick: 'bucket-lid', per: [3, 'a lid'], why: 'Three of Home Depot’s orange 5-gallon lids, one per bucket: a snap-on lid with a gasket, sold for its orange Homer pail, rated 4.5★ from 3,319 and sold singly online. Leaktite answers on the bucket’s page that any 5-gallon lid fits its buckets. Amazon’s lids cost about three times as much or more. Like Leaktite’s black lid, it makes no food-safe claim; the upgrade does.',
+    top: ['Leaktite screw-top lid', '1 black food-safe lid with two gaskets, #303808738', 598, 'Home Depot', 'https://www.homedepot.com/p/Bucket-Companion-5-gal-Black-Paint-Bucket-Lid-LD5GRLBK006/303808738', D6, 'For the rye buckets you open for every batch of jars: tap the ring onto the rim once with a mallet, then the center screws on and off by hand. Leaktite says it fits the food-grade bucket above and is the only food-safe lid of its own at Home Depot. Rated 4.4★ from 1,657; online orders take two or more. A buyer reports that Gamma Seal screw-tops don’t fit this bucket.'], alts: [
+    ['Leaktite 5 gal black lid', '1 lid, #202264045', 298, 'Home Depot', 'https://www.homedepot.com/p/Leaktite-5-gal-Black-Paint-Bucket-Lid-6GLDBLK30/202264045', D6, 'The earlier pick: Leaktite’s own, rated 4.6★ from 764, but a dollar more, and online orders now take five or more.'],
     [...lowes.lid, 'Lowe’s lists it as the fit for the United Solutions bucket in the row above.'],
-    ['Leaktite 5-gallon screw-top lid', '1 white food-safe lid, Item #960949', 948, 'Lowe’s', 'https://www.lowes.com/pd/Leaktite-12-in-White-Plastic-Bucket-lid/5001056283', D5, 'The lid Lowe’s sells for its Leaktite pail. It screws on and off, at about three times a plain lid.'],
-    ['Home Depot 5 gal orange lid', '1 lid, sold for the orange Homer pail', 198, 'Home Depot', 'https://www.homedepot.com/p/202264044', D, 'Cheapest, but whether it fits the food-safe pail wasn’t checked.'],
+    ['Leaktite 5-gallon screw-top lid', '1 white food-safe lid, Item #960949', 948, 'Lowe’s', 'https://www.lowes.com/pd/Leaktite-12-in-White-Plastic-Bucket-lid/5001056283', D5, 'Leaktite’s white screw-top at Lowe’s, $3.50 more than the black one in the upgrade.'],
     ['Argee Easy-Off white lids', '10 lids for 3½ and 5 gal pails', 1791, 'Home Depot', 'https://www.homedepot.com/p/3-5-Gal-and-5-Gal-White-Easy-Off-Lid-10-Pack-RG5502-10/207004930', D, 'About $1.79 a lid, if you’ll use ten.'],
-    ['United Solutions white 5-gallon lid', '1 lid', 244, 'Walmart', 'https://www.walmart.com/ip/seort/928870811', D, 'Cheaper for one lid, but whether it fits a Leaktite bucket wasn’t checked; from search results.']
+    ['United Solutions white 5-gallon lid', '1 lid', 244, 'Walmart', 'https://www.walmart.com/ip/seort/928870811', D, '46¢ more than the pick for one lid; from search results.']
   ] },
   { need: '2-gallon buckets', pick: 'bucket-2', per: [6, 'a bucket with lid'], why: 'Six white food-grade pails, 70 mil, with airtight lids: about $6.50 a bucket once the $13.99 delivery is added, the cheapest food-grade 2-gallon bucket found. Drill two or three for fruiting and keep the rest.', alts: [
     [...lowes.bucket2, `With the ${money(lowes.lid2[2])} easy-off lid Lowe’s lists as its fit (Item #970568), ${money(lowesSmallEach)} a bucket, with no delivery and only as many as you drill.`],

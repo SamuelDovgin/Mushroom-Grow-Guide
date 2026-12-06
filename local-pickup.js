@@ -17,9 +17,9 @@ const walmart = {
 
 // [id, product, amount, USD cents, product URL, pickup location, note, optional weight in pounds]
 export const localPickup = [
-  ['rye', 'Organic whole rye berries', '25 lb', 1476,
-    'https://www.azurestandard.com/shop/product/food/grains/rye/whole-berries/rye-grain-organic/10540?package=GR057',
-    azureDrop, 'Scheduled community pickup. Azure also lists 5 lb and 50 lb bags.', 25],
+  ['rye', 'Organic whole rye berries', '50 lb', 2770,
+    'https://www.azurestandard.com/shop/product/food/grains/rye/whole-berries/rye-grain-organic/10540?package=GR059',
+    azureDrop, 'Scheduled community pickup, priced December 6. Azure also lists 5 lb and 25 lb bags.', 50],
   ['wheat', 'Organic hard red wheat berries', '25 lb', 2457,
     'https://www.azurestandard.com/shop/product/food/grains/wheat/hard-red-wheat-berries/hard-red-wheat-organic/11656?package=GR061',
     azureDrop, 'Scheduled community pickup. Azure also lists 5 lb and 50 lb bags.', 25],
@@ -63,10 +63,16 @@ export const azureCents = (rows, ids) => rows.filter(([id]) => !ids || ids.inclu
 export const azureOrderChecked = '2026-12-05';
 const azure = path => `https://www.azurestandard.com/shop/product/${path}`;
 const pail2 = 'household-family/storage/buckets-pails-lids/buckets-pails/empty-2-gallon-plastic-pailbucket-without-lid/12390';
-const [, ryeName, ryePack, ryeCents, ryeUrl] = localPickup.find(([id]) => id === 'rye');
+const [, ryeName, ryePack, ryeCents, ryeUrl, , , ryeLb] = localPickup.find(([id]) => id === 'rye');
+// Azure's label for this rye weighs a quarter cup at 42 g, so a US gallon (64 quarter cups) holds about 5.9 lb.
+export const ryeLbPerGallon = 42 * 64 / 453.59237;
+// How many lidded 5-gallon buckets the bag needs, none filled past 5 gallons, and what goes in each.
+export const ryeBuckets = Math.ceil(ryeLb / (5 * ryeLbPerGallon));
+export const ryeLbPerBucket = ryeLb / ryeBuckets;
+const ryeKeep = ryeBuckets === 1 ? 'a lidded 5-gallon bucket' : `${['', '', 'two', 'three', 'four'][ryeBuckets] || ryeBuckets} lidded 5-gallon buckets, ${ryeLbPerBucket} lb each`;
 export const azureOrder = [
   ['rye', ryeName, `${ryePack}, Azure Market Organics`, ryeCents, 1, ryeUrl,
-    'Your grain pick, and the one thing on your list that costs less here. Azure says to sort and rinse it before cooking.']
+    `Your grain pick, and the one thing on your list that costs less here. Azure says to sort and rinse it before cooking. Keep it in ${ryeKeep}: Azure’s label weighs a quarter cup at 42 g, about ${ryeLbPerGallon.toFixed(1)} lb a gallon, so ${ryeLbPerBucket} lb fills about ${(ryeLbPerBucket / ryeLbPerGallon).toFixed(1)} of a bucket’s 5 gallons.`]
 ];
 // Checked on Azure the same day and left out of the order, because each costs less elsewhere. Same shape as the order;
 // the shopping page sets each against the best buy that beats it. Searched and not sold there at all: isopropyl

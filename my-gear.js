@@ -7,6 +7,7 @@
 import { price, money } from './cart.js';
 import { bestBuys, lowesPair, lowesSmallEach } from './best-buys.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
+import { ryeBuckets, ryeLbPerBucket } from './local-pickup.js';
 import { R } from './route.js';
 
 export const gearChecked = '2026-12-05';
@@ -18,7 +19,12 @@ const lowesCheaperUpTo = Math.floor(sixPack / lowesSmallEach);
 // The same vault vials in a smaller bag, from the row's Amazon cheapest column.
 const vialBag = { cents: amazonBestBuys.cryovials.cheap[3], units: amazonBestBuys.cryovials.cheap[6].units };
 // One of a pick sold as several, priced by the row's unit (the lid pick is three lids sold singly).
-const onePrice = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
+const bestRow = id => bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id);
+const onePrice = id => Math.round(price(id) / (bestRow(id)?.per?.[0] ?? 1));
+// The 5-gallon buckets: one undrilled for mixing, and the ones that hold the bulk rye, each with a lid.
+const words = ['no', 'one', 'two', 'three', 'four', 'five'];
+const bigBuckets = 1 + ryeBuckets;
+const screwTop = bestRow('bucket-lid').top[2];
 
 export const gear = {
   // Still-air box
@@ -63,8 +69,8 @@ export const gear = {
   'rye-bags': ['skip', 'You’re making grain in jars.'],
   'filter-bags': ['skip', 'No bags: grain goes in jars.'],
   // Bucket and fruiting
-  bucket: ['need', `One, kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in this bucket. At Lowe’s, the United Solutions bucket and its lid: ${lowesPair}.`, [], `Or at Lowe’s: ${lowesPair} with the lid it fits`],
-  'bucket-lid': ['need', 'One, for that bucket.', [], `You need one: ${money(onePrice('bucket-lid'))}, or the Lowe’s lid with the Lowe’s bucket`],
+  bucket: ['need', `${words[bigBuckets][0].toUpperCase() + words[bigBuckets].slice(1)}: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, and one kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in a bucket. At Lowe’s, the United Solutions bucket and its lid: ${lowesPair}.`, [], `Or at Lowe’s: ${lowesPair} a bucket with the lid it fits`],
+  'bucket-lid': ['need', `One per bucket. You’ll open the rye buckets for every batch of jars, and the screw-top upgrade on this row opens by hand and seals with two gaskets, for ${money(screwTop - onePrice('bucket-lid')).replace(/\.00$/, '')} more a lid.`, [], `Or screw-tops on the rye buckets: ${money(ryeBuckets * screwTop + onePrice('bucket-lid'))} for all ${words[bigBuckets]} lids`],
   'bucket-2': ['need', `At Lowe’s, ${money(lowesSmallEach)} each with a lid: up to ${lowesCheaperUpTo} cost less there than this six-pack delivered (${money(sixPack)}).`, [], `Or ${money(lowesSmallEach)} each with a lid at Lowe’s`],
   hardwood: ['need', ''],
   'clear-bag': ['have', 'A trash or grocery bag you own, if you can see through it: pins need light, and mushrooms kept dark grow long stems and pale caps.', ['blueLight2026']],

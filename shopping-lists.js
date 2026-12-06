@@ -9,6 +9,7 @@ import { R, firstOrder } from './route.js';
 import { catalog, price, money } from './cart.js';
 import { grams, gramsPerPound } from './journal.js';
 import { gear, isSkipped } from './my-gear.js';
+import { ryeBuckets, ryeLbPerBucket } from './local-pickup.js';
 
 const S = R.bucketPlan, G = R.grainJar;
 const perLb = id => price(id) / parseFloat(catalog.get(id)[2]);
@@ -46,9 +47,12 @@ const lids = ['Broth jars, with lids you make', 'now', [
   ['lid-filters', 1, 'Drill a ¼-inch hole and stick a 0.22 µm filter over it, so the jar breathes but keeps spores out.'],
   ['stir-plate', 1, 'Optional: stirs the broth so it stays even and draws cleanly. A daily swirl works too.']
 ]];
-const buckets = ['Buckets and fruiting', 'now', [
-  ['bucket', 1, 'Kept undrilled, for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in here: no boiling water unless the bucket is rated for it.'],
-  ['bucket-lid', 1, 'Three lids: one keeps the undrilled bucket covered between uses, and two are spares.'],
+// Making your own grain adds the lidded buckets that hold the bulk rye.
+const buckets = ownGrain => ['Buckets and fruiting', 'now', [
+  ownGrain
+    ? ['bucket', 1 + ryeBuckets, `One kept undrilled, for mixing and for soaking a bucket between flushes, and ${ryeBuckets === 2 ? 'two' : ryeBuckets} that keep the ${ryeBuckets * ryeLbPerBucket} lb of rye dry and sealed, ${ryeLbPerBucket} lb each. The pellets heat in a pot, not in a bucket: no boiling water unless the bucket is rated for it.`]
+    : ['bucket', 1, 'Kept undrilled, for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in here: no boiling water unless the bucket is rated for it.'],
+  ['bucket-lid', 1, ownGrain ? 'One lid for each bucket.' : 'Three lids: one keeps the undrilled bucket covered between uses, and two are spares.'],
   ['bucket-2', 1, `Four ${S.gallons}-gallon pails with lids, two per species. Pearl oyster gets ${S.oyster.holes} side holes of ${S.oyster.holeIn} inch, lion’s mane ${S.lion.holes} of ${S.lion.holeIn} inches, as your bucket handbook shows.`],
   ['hardwood', 1, `Weigh out ${grams(S.pelletsG)} plain pellets per bucket. A 40 lb bag makes about ${Math.floor(40 * gramsPerPound / S.pelletsG)} full batches.`],
   ['clear-bag', 1, 'Drape one loosely over each lidded bucket from packing through fruiting. Wash it between batches.'],
@@ -83,7 +87,7 @@ export const listVariants = [
         ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill pint jars to ${G.headroomIn} inches below the rim. Weigh out finished spawn by species.`],
         ['integrator-strips', 1, 'One in the middle of a grain jar on each of your first loads. If it doesn’t change, the center didn’t get enough heat.']
       ]],
-      buckets, later, have([])]
+      buckets(true), later, have([])]
   },
   {
     id: 'diy-canner', name: 'Make it all, with a 15 psi canner', short: 'Costs more up front, but grain gets the standard cook.',
@@ -97,7 +101,7 @@ export const listVariants = [
         ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill to ${G.headroomIn} inches below the rim. Weigh out finished spawn by species.`],
         ['integrator-strips', 1, 'Optional for a canner: one in the first load confirms the middle of a full jar gets there.']
       ]],
-      buckets, later, have([])]
+      buckets(true), later, have([])]
   },
   {
     id: 'buy-grain', name: 'Make the rest, buy the grain', short: 'Homemade plates, broth and lids; grain bought sterile.',
@@ -108,7 +112,7 @@ export const listVariants = [
       ['Grain, bought sterile', 'now', [
         ['rye-bags', 1, 'Two sterile grain bags with rye in the mix and injection ports. Weigh out the colonized grain for each bucket.']
       ]],
-      buckets, later, have([])]
+      buckets(false), later, have([])]
   },
   {
     id: 'plan', name: 'The plan as written', short: 'Bought plates, slants, lids and grain, with reusable buckets.',
