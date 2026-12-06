@@ -5,7 +5,7 @@
 // and leaves skipped items out of every list total. A "Have it" tick on the page wins over this in that browser.
 // Change a status here when your plans change.
 import { price, money } from './cart.js';
-import { bestBuys, lowesPair, lowesSmallEach } from './best-buys.js';
+import { bestBuys, depotPair, lowesPair, lowesSmallEach } from './best-buys.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
 import { ryeBuckets, ryeLbPerBucket } from './local-pickup.js';
 import { R } from './route.js';
@@ -69,7 +69,7 @@ export const gear = {
   'rye-bags': ['skip', 'You’re making grain in jars.'],
   'filter-bags': ['skip', 'No bags: grain goes in jars.'],
   // Bucket and fruiting
-  bucket: ['need', `${words[bigBuckets][0].toUpperCase() + words[bigBuckets].slice(1)}: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, and one kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in a bucket. At Lowe’s, the United Solutions bucket and its lid: ${lowesPair}.`, [], `Or at Lowe’s: ${lowesPair} a bucket with the lid it fits`],
+  bucket: ['need', `${words[bigBuckets][0].toUpperCase() + words[bigBuckets].slice(1)}: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, and one kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in a bucket. Pick them up at Menards with the pellets: ${money(onePrice('bucket') + onePrice('bucket-lid'))} a bucket with its lid.`, [], `Or ${depotPair} a bucket with its lid at Home Depot, or ${lowesPair} at Lowe’s`],
   'bucket-lid': ['need', `One per bucket. You’ll open the rye buckets for every batch of jars, and the screw-top upgrade on this row opens by hand and seals with two gaskets, for ${money(screwTop - onePrice('bucket-lid')).replace(/\.00$/, '')} more a lid.`, [], `Or screw-tops on the rye buckets: ${money(ryeBuckets * screwTop + onePrice('bucket-lid'))} for all ${words[bigBuckets]} lids`],
   'bucket-2': ['need', `At Lowe’s, ${money(lowesSmallEach)} each with a lid: up to ${lowesCheaperUpTo} cost less there than this six-pack delivered (${money(sixPack)}).`, [], `Or ${money(lowesSmallEach)} each with a lid at Lowe’s`],
   hardwood: ['need', ''],

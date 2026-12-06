@@ -5,7 +5,7 @@
 // extra, all optional: { units: how many of the row's unit the pack holds, ship: delivery in cents, note }.
 // Checked in the user's browser and with Amazon's shopping assistant; prices can change with an account and by day.
 // The vault vials were rechecked on 2026-12-05 from Amazon pages the user opened and pasted in, and the 5-gallon
-// buckets and the syringe pick on 2026-12-06 the same way.
+// buckets and the syringe pick on 2026-12-06 the same way. Later that day the user found neither bucket listing is Prime.
 export const amazonBestChecked = '2026-12-04';
 
 export const amazonBestBuys = {
@@ -126,8 +126,8 @@ export const amazonBestBuys = {
     cheap: ['B085JPLRNV', 'Reinforced filter-patch grow bags', '10 bags, 3 mil, 0.2 µm', 799, 4.4, 426, { units: 10 }]
   },
   bucket: {
-    value: ['B0CHKX1NT9', 'MKS Plastics 5-gallon buckets with lids', '3 white 90 mil pails', 3999, 4.4, 904, { units: 3 }],
-    cheap: ['B0CHL3ZFD8', 'Blue food-grade 5-gallon buckets with lids', '3 pails', 1899, 4.4, 256, { units: 3, ship: 1599, note: 'Reviewers often find the lids very hard to get on and off.' }]
+    value: ['B0CHKX1NT9', 'MKS Plastics 5-gallon buckets with lids', '3 white 90 mil pails', 3999, 4.4, 904, { units: 3, note: 'Not Prime: delivery is added at checkout, on top of this price.' }],
+    cheap: ['B0CHL3ZFD8', 'Blue food-grade 5-gallon buckets with lids', '3 pails', 1899, 4.4, 256, { units: 3, ship: 1599, note: 'Not Prime. Reviewers often find the lids very hard to get on and off.' }]
   },
   'bucket-lid': {
     value: ['B08PY9LWKT', 'Meranti food-grade easy-peel lids', '3 white lids for 3½–5 gal pails', 2195, 4.6, 965, { units: 3 }],

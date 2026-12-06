@@ -317,7 +317,7 @@ export function azureVersus() {
       why: `Amazon’s ${inWords(fourUnits)}-pack with lids is ${money(fourCents + fourShip)} delivered. ${lid[6]}` },
     { label: `The undrilled ${R.bucketPlan.prepGallons}-gallon pail and lid`, url: pail5[5], detail: `90 mil, ${money(pail5[3])}, and a ${money(lid5[3])} lid`,
       ids: ['pail-5', 'pail-5-lid'], azure: big,
-      best: 'bucket', instead: 'The Home Depot pick and one of its lids', cents: price('bucket') + each('bucket-lid'),
+      best: 'bucket', instead: `The ${catalog.get('bucket')[4]} pick and one of its lids`, cents: price('bucket') + each('bucket-lid'),
       why: `The Lowe’s bucket and lid come to ${money(lowesBig)}${lowesBig < big ? ', also less' : ''}.` },
     weighed({ label: 'Organic agar powder', url: azureAgar[5], detail: azureAgar[2], ids: ['agar'], azure: withShipping(['agar']),
       best: 'agar-powder', instead: `${agar[1]}, ${agar[2]}, on ${agar[4]}`, cents: price('agar-powder'),

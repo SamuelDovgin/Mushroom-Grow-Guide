@@ -1,3 +1,5 @@
+import { menardsAisle } from './best-buys.js';
+
 export const localPickupChecked = '2026-12-04';
 
 export const azureDrop = {
@@ -13,6 +15,10 @@ const tractorSupply = {
 const walmart = {
   name: 'Walmart · Orland Hills',
   url: 'https://www.walmart.com/store/1556-orland-hills-il'
+};
+const menards = {
+  name: 'Menards · Tinley Park',
+  url: 'https://www2.menards.com/store-details/store.html?store=3086'
 };
 
 // [id, product, amount, USD cents, product URL, pickup location, note, optional weight in pounds]
@@ -35,7 +41,7 @@ export const localPickup = [
     'Wheat straw. The listing showed pickup at the Frankfort store.'],
   ['pellets', 'Premium hardwood fuel pellets', '40 lb', 599,
     'https://www.menards.com/main/heating-cooling/fireplaces-stoves/firewood-fire-starters-lighters/premium-hard-wood-fuel-pellets-40-lb/6408282/p-7720120059160453-c-6855.htm',
-    { name: 'Menards · Tinley Park', url: 'https://www2.menards.com/store-details/store.html?store=3086' },
+    menards,
     'Your pellet pick, at its December 6 price. Sold as hardwood and tested to PFI premium standards, but the brand varies, so check the bag for plain hardwood with no additives.', 40],
   ['walmart-alcohol', 'Equate 70% isopropyl alcohol', '32 fl oz', 298,
     'https://www.walmart.com/ip/192925013', walmart, 'Check the store’s pickup availability.'],
@@ -45,10 +51,14 @@ export const localPickup = [
     'Check the store’s pickup availability.'],
   ['distilled-water', 'Great Value distilled water', '1 gal', 147,
     'https://www.walmart.com/ip/10315382', walmart, 'The listing showed pickup in Orland Hills.'],
-  ['bucket', 'Leaktite food-grade bucket', '5 gal', 598,
+  ['bucket', 'Century Container food-safe bucket', '5 gal, 90 mil', 384, menardsAisle('century-container-5-gallon-food-safe-bucket/0-307-05/p-1444426310665-c-7113.htm'),
+    menards, 'Your bucket pick, on the same trip as the pellets: 42 in stock on December 6. Lid sold separately.'],
+  ['bucket-lid', 'Encore Plastics snap-on lid', 'for 3½ and 5 gal pails', 248, menardsAisle('encore-plastics-snap-on-bucket-lid/1130903/p-1444429978382-c-7113.htm'),
+    menards, 'The lid Menards lists for that bucket: 119 in stock on December 6.'],
+  ['bucket-depot', 'Leaktite food-grade bucket', '5 gal, 70 mil', 598,
     'https://www.homedepot.com/p/300197644',
     { name: 'Home Depot · Orland Park', url: 'https://www.homedepot.com/l/Orland-Park/IL/Orland-Park/60462/1906' },
-    'Lid sold separately. Check the branch inventory and any online minimum quantity.']
+    'The earlier bucket pick, still $5.98 on December 6. Lid sold separately. Check the branch inventory and any online minimum quantity.']
 ];
 
 // Azure adds $5 to orders under $50, and its 8.5% applies to the whole invoice, fee included (its FAQ, 2026-12-05).

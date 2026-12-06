@@ -1,5 +1,5 @@
 import { R } from './route.js';
-import { bestBuys } from './best-buys.js';
+import { bestBuys, menardsAisle } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
 import { localPickup, localPickupChecked, azureOrder, azureElsewhere, azureOrderChecked } from './local-pickup.js';
 
@@ -18,7 +18,6 @@ const midwest = slug => 'https://www.midwestgrowkits.com/products/' + slug;
 const micro = slug => 'https://microppose.com/products/' + slug;
 const field = slug => 'https://fieldforest.net/' + slug + '/';
 const walmart = id => 'https://www.walmart.com/ip/' + id;
-const depot = id => 'https://www.homedepot.com/p/' + id;
 
 // ID, product, priced pack size, USD cents, retailer, listing, compatible methods, buying note, Amazon search ('' = use the name),
 // then the ISO date the price was checked. Change a price and change its date beside it; every page reads dates from here.
@@ -171,10 +170,10 @@ export const purchaseCatalog = [
       'For recipes requiring pressure processing. Holds seven quart jars, the same as the 23-quart model. Verify stove compatibility, the correct rack, and the protocol’s operating requirements. Vent a steady stream of steam for 10 minutes before adding the weight, as USDA directs.', '', '2026-12-04'],
     ['integrator-strips', '3M steam integrator strips', '10 Type 5 chemical integrators', 999, 'Midwest Grow Kits', midwest('3m-sterilization-indicator-test-strips-for-autoclaves-and-pressure-cookers-10-pack'), 'culture block',
       'Bury one in the middle of a grain jar. It changes color only after enough time at sterilizing heat, so it shows whether the center of the jar got there. It is a chemical check, not a spore test.', '', '2026-12-04'],
-    ['bucket', 'Food-safe 5-gallon bucket', '1 Leaktite 70 mil, lid separate', 598, 'Home Depot', depot('300197644'), 'bucket',
-      'Buy three: two hold the 50 lb bag of rye, 25 lb each, and one stays undrilled for mixing and soaks. Online orders take two or more.', '', '2026-12-06'],
-    ['bucket-lid', 'Lids for the 5-gallon buckets', '3 orange Home Depot lids, $1.98 each', 594, 'Home Depot', 'https://www.homedepot.com/p/The-Home-Depot-5-gal-Orange-Paint-Bucket-Lid-5GLD-ORANGE-LID-for-5GL-HOMER-PAIL/202264044', 'bucket',
-      'One for each bucket: two on the rye and one on the mixing bucket. Snap-on, with a gasket; Leaktite says any 5-gallon lid fits its buckets. Leaktite’s own screw-top fits too, but a buyer reports Gamma Seal lids don’t.', '', '2026-12-06'],
+    ['bucket', 'Food-safe 5-gallon bucket', '1 Century Container 90 mil, lid separate', 384, 'Menards', menardsAisle('century-container-5-gallon-food-safe-bucket/0-307-05/p-1444426310665-c-7113.htm'), 'bucket',
+      'Buy three: two hold the 50 lb bag of rye, 25 lb each, and one stays undrilled for mixing and soaks. Sold as FDA certified, food safe and BPA-free, and made in the USA. Pick them up with the pellets.', '', '2026-12-06'],
+    ['bucket-lid', 'Lids for the 5-gallon buckets', '3 white Encore Plastics snap-on lids, $2.48 each', 744, 'Menards', menardsAisle('encore-plastics-snap-on-bucket-lid/1130903/p-1444429978382-c-7113.htm'), 'bucket',
+      'One for each bucket: two on the rye and one on the mixing bucket. Menards lists this lid with the Century bucket; it fits 3½ and 5-gallon pails and makes no food-safe claim. The Gamma Seal screw-top fits too.', '', '2026-12-06'],
     ['bucket-2', 'Food-grade 2-gallon buckets with lids', '6 MKS Plastics pails, 70 mil, airtight lids', 2499, 'Amazon', 'https://www.amazon.com/dp/B0G63PHK69', 'bucket',
       'White, food-grade, BPA-free pails. Drill two or three for fruiting and keep the rest for later rounds. The listing added $13.99 delivery when checked, which still made it the cheapest food-grade pail found: about $6.50 each delivered.', '2 gallon food grade bucket with lid 6 pack', '2026-12-04'],
     ['log-bit', 'Brad-point bit for plug spawn', '5/16 in, one bit', 750, 'Field & Forest', field('5-16-brad-point-drill-bit'), 'logs',
