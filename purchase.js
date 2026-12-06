@@ -124,7 +124,9 @@ function altLine(alt) {
   return `<li><a href="${escape(url)}">${escape(name)}</a>, ${escape(pack)}: <strong>${altPrice(cents)}</strong> at ${escape(retailer)}.${note ? ` <span>${note}</span>` : ''}</li>`;
 }
 
-const stars = (rating, count) => (rating ? `${rating.toFixed(1)}★ from ${count.toLocaleString('en-US')} ratings` : 'no ratings yet');
+// A listing whose stars weren't seen (null) shows how many ratings it has.
+const ratingCount = count => `${count.toLocaleString('en-US')} ${count === 1 ? 'rating' : 'ratings'}`;
+const stars = (rating, count) => (rating ? `${rating.toFixed(1)}★ from ${ratingCount(count)}` : count ? ratingCount(count) : 'no ratings yet');
 
 // One of a row’s Amazon listings. 'pick' means it is the catalog pick, which holds its name, pack, price and link.
 function amazonListing(pick, entry) {

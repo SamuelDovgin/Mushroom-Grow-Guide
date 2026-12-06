@@ -61,7 +61,8 @@ test('best buys: each row has an Amazon best value and cheapest, and no other li
     for (const entry of entries) {
       const picked = entry[0] === 'pick';
       const [rating, count] = picked ? entry.slice(1, 3) : entry.slice(4, 6);
-      assert.ok(Number.isInteger(count) && count >= 0 && rating >= 0 && rating <= 5 && (rating === 0) === (count === 0), `${pick} rating`);
+      const starsOK = rating === null ? count > 0 : rating >= 0 && rating <= 5 && (rating === 0) === (count === 0);
+      assert.ok(Number.isInteger(count) && count >= 0 && starsOK, `${pick} rating`);
       const extra = (picked ? entry[3] : entry[6]) ?? {};
       assert.ok(Object.keys(extra).every(key => ['units', 'ship', 'note'].includes(key)), `${pick} extra fields`);
       if ('units' in extra) assert.ok(extra.units > 0, `${pick} units`);
@@ -111,7 +112,8 @@ test('best buys: the shopping page renders a row for every pick, marks it once a
     if (cheap === 'same') assert.ok(row.includes('Same as best value'), `${pick} says the cheapest is the best value`);
     for (const entry of entries) {
       const [rating, count] = entry[0] === 'pick' ? entry.slice(1, 3) : entry.slice(4, 6);
-      assert.ok(row.includes(rating ? `${rating.toFixed(1)}★ from ${count.toLocaleString('en-US')} ratings` : 'no ratings yet'), `${pick} shows its rating`);
+      const ratings = `${count.toLocaleString('en-US')} ${count === 1 ? 'rating' : 'ratings'}`;
+      assert.ok(row.includes(rating ? `${rating.toFixed(1)}★ from ${ratings}` : count ? ratings : 'no ratings yet'), `${pick} shows its rating`);
       assert.ok(row.includes(`<strong>${money(entry[0] === 'pick' ? catalog.get(pick)[3] : entry[3])}</strong>`), `${pick} shows its price`);
       const ship = (entry[0] === 'pick' ? entry[3] : entry[6])?.ship;
       if (ship) assert.ok(row.includes(`+ ${money(ship)} delivery`), `${pick} shows the delivery charge`);

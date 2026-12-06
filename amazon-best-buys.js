@@ -1,11 +1,14 @@
 // Two Amazon listings for each Best Buys row, keyed by the row's catalog pick, with their Amazon star ratings.
 // value: the Amazon listing to buy. cheap: the cheapest suitable one found, or 'same' where that is the value one.
-// A listing: [ASIN, name, pack, USD cents, stars (0 if unrated), ratings, extra], or ['pick', stars, ratings, extra]
+// A listing: [ASIN, name, pack, USD cents, stars, ratings, extra], or ['pick', stars, ratings, extra]. Stars are 0
+// if unrated, and null where the page showed only how many ratings there were.
 // where the listing is the row's catalog pick, which already holds its name, price and link.
 // extra, all optional: { units: how many of the row's unit the pack holds, ship: delivery in cents, note }.
 // Checked in the user's browser and with Amazon's shopping assistant; prices can change with an account and by day.
 // The vault vials were rechecked on 2026-12-05 from Amazon pages the user opened and pasted in, and the 5-gallon
-// buckets and the syringe pick on 2026-12-06 the same way. Later that day the user found neither bucket listing is Prime.
+// buckets and the syringe pick on 2026-12-06 the same way. Later that day the user found neither bucket listing is Prime,
+// and from the pages they pasted next, a three-pack with free delivery became the bucket best value. Those pages
+// named it only in a carousel, without its ASIN or stars, so its link is the six-pack size of the same listing.
 export const amazonBestChecked = '2026-12-04';
 
 export const amazonBestBuys = {
@@ -126,7 +129,7 @@ export const amazonBestBuys = {
     cheap: ['B085JPLRNV', 'Reinforced filter-patch grow bags', '10 bags, 3 mil, 0.2 µm', 799, 4.4, 426, { units: 10 }]
   },
   bucket: {
-    value: ['B0CHKX1NT9', 'MKS Plastics 5-gallon buckets with lids', '3 white 90 mil pails', 3999, 4.4, 904, { units: 3, note: 'Not Prime: delivery is added at checkout, on top of this price.' }],
+    value: ['B06XHFTH7N', 'ePackageSupply food-grade 5-gallon buckets', '3 white pails with gasketed tear-strip lids', 4499, null, 10029, { units: 3, note: 'Free delivery, due December 10–14 when checked. The link opens the six-pack, $62.99 or $10.50 a bucket: choose 3 Pack.' }],
     cheap: ['B0CHL3ZFD8', 'Blue food-grade 5-gallon buckets with lids', '3 pails', 1899, 4.4, 256, { units: 3, ship: 1599, note: 'Not Prime. Reviewers often find the lids very hard to get on and off.' }]
   },
   'bucket-lid': {
