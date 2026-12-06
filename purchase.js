@@ -277,7 +277,16 @@ export function azureVersus() {
   const find = id => azureElsewhere.find(([key]) => key === id);
   const withShipping = ids => withDropShipping(azureCents(azureElsewhere, ids));
   const each = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
-  const amount = text => parseFloat(text);
+  // A pack's weight in ounces, read from its text: '2 lb, the smallest bag' is 32.
+  const ounces = pack => {
+    const [, count, unit] = pack.match(/^([\d.]+) (lb|oz)\b/);
+    return Number(count) * (unit === 'lb' ? 16 : 1);
+  };
+  // A row sold by weight also gets both prices a pound, or an ounce; Azure's with its shipping, as in its column.
+  const weighed = (row, noun, unit, azurePack, pack) => {
+    const [per, oz] = unit === 'lb' ? ['a pound', 16] : ['an ounce', 1];
+    return { ...row, weight: { noun, per, azure: Math.round(row.azure * oz / ounces(azurePack)), instead: Math.round(row.cents * oz / ounces(pack)) } };
+  };
   const buckets = R.bucketPlan.buckets.length;
   const [, , , fourCents, , , { units: fourUnits, ship: fourShip = 0 }] = amazonBestBuys['bucket-2'].cheap;
   const lowesBig = lowes.bucket[2] + lowes.lid[2];
@@ -288,9 +297,10 @@ export function azureVersus() {
   const [azureMalt, pails, pail, lid, pail5, lid5, azureAgar, azureGypsum] = ['malt', 'pails', 'pail', 'pail-lids', 'pail-5', 'pail-5-lid', 'agar', 'gypsum'].map(find);
   const big = withShipping(['pail-5', 'pail-5-lid']);
   return [
-    { label: 'Organic dry barley malt', url: azureMalt[5], detail: `${azureMalt[2]}, not labeled light`, ids: ['malt'], azure: withShipping(['malt']),
+    weighed({ label: 'Organic dry barley malt', url: azureMalt[5], detail: `${azureMalt[2]}, not labeled light`, ids: ['malt'], azure: withShipping(['malt']),
       best: 'malt', instead: `${malt[1]}, ${malt[2]}, on ${malt[4]}`, cents: price('malt'),
       why: `Light, as the recipes ask, and a pound lasts years: your broth takes about ${brothG[0]}–${brothG[1]} g a year, and a batch of agar ${R.agar.maltG} g.` },
+    'malt', 'lb', azureMalt[2], malt[2]),
     { label: `${capital(inWords(buckets))} ${R.bucketPlan.gallons}-gallon pails with lids`, url: pails[5], detail: `${money(pails[3] + pail[3])} for the pails and ${money(lid[3])} a lid`,
       ids: ['pails', 'pail', 'pail-lids'], azure: withShipping(['pails', 'pail', 'pail-lids']),
       best: 'bucket-2', instead: `${capital(inWords(buckets))} at Lowe’s, each with a lid`, cents: buckets * lowesSmallEach,
@@ -299,12 +309,14 @@ export function azureVersus() {
       ids: ['pail-5', 'pail-5-lid'], azure: big,
       best: 'bucket', instead: 'The Home Depot pick and one of its lids', cents: price('bucket') + each('bucket-lid'),
       why: `The Lowe’s bucket and lid come to ${money(lowesBig)}${lowesBig < big ? ', also less' : ''}.` },
-    { label: 'Organic agar powder', url: azureAgar[5], detail: `${azureAgar[2]}, ${money(azureAgar[3] / amount(azureAgar[2]))} an ounce`, ids: ['agar'], azure: withShipping(['agar']),
+    weighed({ label: 'Organic agar powder', url: azureAgar[5], detail: azureAgar[2], ids: ['agar'], azure: withShipping(['agar']),
       best: 'agar-powder', instead: `${agar[1]}, ${agar[2]}, on ${agar[4]}`, cents: price('agar-powder'),
-      why: `${money(each('agar-powder'))} an ounce: ${inWords(Math.round(amount(agar[2]) / amount(azureAgar[2])))} times the agar for less. ${azureAgar[6]}` },
-    { label: 'Gypsum, lawn and garden', url: azureGypsum[5], detail: `${azureGypsum[2]}. ${azureGypsum[6]}`, ids: ['gypsum'], azure: withShipping(['gypsum']),
+      why: `${capital(inWords(Math.round(ounces(agar[2]) / ounces(azureAgar[2]))))} times the agar for less. ${azureAgar[6]}` },
+    'agar', 'oz', azureAgar[2], agar[2]),
+    weighed({ label: 'Gypsum, lawn and garden', url: azureGypsum[5], detail: `${azureGypsum[2]}. ${azureGypsum[6]}`, ids: ['gypsum'], azure: withShipping(['gypsum']),
       best: 'gypsum', instead: `${gypsum[1]}, ${gypsum[2]}, on ${gypsum[4]}`, cents: price('gypsum'),
-      why: `Not needed to start. At 1% of the dry grain, the pick’s ${amount(gypsum[2])} oz treats about ${Math.round(amount(gypsum[2]) / 16 / 0.01)} lb of grain; ${amount(azureGypsum[2])} lb would last a lifetime.` }
+      why: `Not needed to start. At 1% of the dry grain, the pick’s ${ounces(gypsum[2])} oz treats about ${Math.round(ounces(gypsum[2]) / 16 / 0.01)} lb of grain; ${ounces(azureGypsum[2]) / 16} lb would last a lifetime.` },
+    'gypsum', 'lb', azureGypsum[2], gypsum[2])
   ];
 }
 
@@ -320,12 +332,15 @@ function azureSection() {
               <td data-label="Price"><div><strong>${money(cents * qty)}</strong>${qty > 1 ? `<small class="chooser-why">${money(cents)} each</small>` : ''}</div></td>
               <td data-label="Why"><div>${escape(note)}</div></td>
             </tr>`;
-  const versusLine = row => `<tr>
+  const versusLine = row => {
+    const byWeight = cents => (row.weight ? `<small class="chooser-why">${money(cents)} ${row.weight.per}</small>` : '');
+    return `<tr>
               <th scope="row"><a href="${escape(row.url)}">${escape(row.label)}</a><small class="chooser-why">${escape(row.detail)}</small></th>
-              <td data-label="Azure, with shipping"><div><strong>${money(row.azure)}</strong></div></td>
-              <td data-label="Buy instead"><div><strong>${money(row.cents)}</strong><small class="chooser-why"><a href="#purchase/best-${row.best}">${escape(row.instead)}</a></small></div></td>
+              <td data-label="Azure, with shipping"><div><strong>${money(row.azure)}</strong>${byWeight(row.weight?.azure)}</div></td>
+              <td data-label="Buy instead"><div><strong>${money(row.cents)}</strong>${byWeight(row.weight?.instead)}<small class="chooser-why"><a href="#purchase/best-${row.best}">${escape(row.instead)}</a></small></div></td>
               <td data-label="Why"><div>${escape(row.why)}</div></td>
             </tr>`;
+  };
   const subtotal = azureCents(azureOrder), fee = subtotal < azureFee.under ? azureFee.cents : 0;
   const total = withDropShipping(subtotal + fee);
   const rye = azureOrder.find(([id]) => id === 'rye');
@@ -336,6 +351,12 @@ function azureSection() {
   const paddedSub = subtotal + azureCents(azureElsewhere, [...maltRow.ids, ...pailRow.ids]);
   const padded = withDropShipping(paddedSub + (paddedSub < azureFee.under ? azureFee.cents : 0));
   const apart = total + maltRow.cents + pailRow.cents;
+  // The bags that cost less by weight at Azure, named above the table so their lower price a pound doesn't read as a better buy.
+  const cheaperByWeight = versus.filter(row => row.weight && row.weight.azure < row.weight.instead);
+  const one = cheaperByWeight.length === 1;
+  const byWeightNote = cheaperByWeight.length
+    ? ` ${capital(new Intl.ListFormat('en-US').format(cheaperByWeight.map(row => `the ${row.weight.noun}`)))} ${one ? 'costs' : 'cost'} less by weight at Azure, but only in ${one ? 'a bag' : 'bags'} bigger than you need.`
+    : '';
   return `<section class="panel" id="purchase-azure">
       <h2>Your Azure order: the rye alone</h2>
       <p>Of everything on your list, only the rye costs less at Azure, even with the ${whole(azureFee.cents)} Azure adds to orders under ${whole(azureFee.under)}. Everything else Azure sells costs less on Amazon or in a store, so the order is the rye and the fee.</p>
@@ -350,7 +371,7 @@ function azureSection() {
         <div><dt>With ${percent} shipping</dt><dd>${money(total)}</dd><dd class="purchase-sum-note">Azure’s estimate: ${fee ? 'the order and fee' : 'the order'} × ${Number((1 + azureDrop.rate).toFixed(3))}, before tax</dd></div>
         <div><dt>The rye a pound</dt><dd>${money(total / parseFloat(rye[2]))}</dd><dd class="purchase-sum-note">Against ${money(amazonRye[3] / amazonRye[6].units)} for Amazon’s best value</dd></div>
       </dl>
-      <p><strong>Checked at Azure and left out.</strong> Each of these costs less where the third column says.</p>
+      <p><strong>Checked at Azure and left out.</strong> Each of these costs less in total where the third column says.${byWeightNote}</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Checked at Azure and left out">
         <table class="oyster-table oyster-table-wide stack-table"><caption class="sr-only">Azure prices against the best buys that beat them</caption>
           <thead><tr><th scope="col">At Azure</th><th scope="col">Azure, with shipping</th><th scope="col">Buy instead</th><th scope="col">Why</th></tr></thead>

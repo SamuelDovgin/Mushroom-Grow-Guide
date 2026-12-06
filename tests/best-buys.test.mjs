@@ -176,4 +176,15 @@ test('the Azure order holds only what costs least there, and everything else che
   const html = purchasePage(withDefaults());
   assert.match(html, /<section class="panel" id="purchase-azure">/);
   for (const row of versus) assert.ok(html.includes(`href="#purchase/best-${row.best}"`), `${row.label} links its best buy`);
+  // Bags sold by weight show both prices a pound or an ounce, and the line above the table names the ones that cost less by
+  // weight at Azure, so a lower price a pound isn't read as the better buy.
+  const section = html.slice(html.indexOf('id="purchase-azure"'), html.indexOf('</section>', html.indexOf('id="purchase-azure"')));
+  const weighed = versus.filter(row => row.weight);
+  assert.deepEqual(weighed.flatMap(row => row.ids).sort(), ['agar', 'gypsum', 'malt'], 'the malt, agar and gypsum are priced by weight');
+  for (const { label, weight } of weighed) {
+    assert.ok(section.includes(`${money(weight.azure)} ${weight.per}`), `${label} shows Azure’s price ${weight.per}`);
+    assert.ok(section.includes(`${money(weight.instead)} ${weight.per}`), `${label} shows the best buy’s price ${weight.per}`);
+    const named = new RegExp(`the ${weight.noun}[^<.]* less by weight at Azure`, 'i').test(section);
+    assert.equal(named, weight.azure < weight.instead, `${label} is named above the table only if it costs less by weight at Azure`);
+  }
 });
