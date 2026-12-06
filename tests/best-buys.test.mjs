@@ -187,4 +187,8 @@ test('the Azure order holds only what costs least there, and everything else che
     const named = new RegExp(`the ${weight.noun}[^<.]* less by weight at Azure`, 'i').test(section);
     assert.equal(named, weight.azure < weight.instead, `${label} is named above the table only if it costs less by weight at Azure`);
   }
+  // Each row whose better buy is on Amazon says what it saves there.
+  for (const row of versus.filter(({ instead }) => instead.endsWith('on Amazon'))) {
+    assert.ok(row.why.includes(`${money(row.azure - row.cents)} less`), `${row.label} says what the Amazon pick saves`);
+  }
 });

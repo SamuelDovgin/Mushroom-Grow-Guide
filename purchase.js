@@ -296,10 +296,15 @@ export function azureVersus() {
   const brothG = jarBs.map(count => R.working.restartsPerYear * R.broth.jarA.maltG + count * R.broth.jarB.maltG);
   const [azureMalt, pails, pail, lid, pail5, lid5, azureAgar, azureGypsum] = ['malt', 'pails', 'pail', 'pail-lids', 'pail-5', 'pail-5-lid', 'agar', 'gypsum'].map(find);
   const big = withShipping(['pail-5', 'pail-5-lid']);
+  // What the best buy saves against Azure with shipping.
+  const saves = (ids, id) => money(withShipping(ids) - price(id));
+  // The whole years a bag of malt covers at the broth's busiest and slowest pace: [fewest, most].
+  const maltYears = pack => brothG.map(grams => Math.floor(ounces(pack) * 28.35 / grams)).reverse();
+  const [pickYears, azureYears] = [malt[2], azureMalt[2]].map(maltYears);
   return [
     weighed({ label: 'Organic dry barley malt', url: azureMalt[5], detail: `${azureMalt[2]}, not labeled light`, ids: ['malt'], azure: withShipping(['malt']),
       best: 'malt', instead: `${malt[1]}, ${malt[2]}, on ${malt[4]}`, cents: price('malt'),
-      why: `Light, as the recipes ask, and a pound lasts years: your broth takes about ${brothG[0]}–${brothG[1]} g a year, and a batch of agar ${R.agar.maltG} g.` },
+      why: `${saves(['malt'], 'malt')} less, and light, as the recipes ask. Your broth takes about ${brothG[0]}–${brothG[1]} g a year and a batch of agar ${R.agar.maltG} g, so a pound kept sealed and dry covers ${inWords(pickYears[0])} to ${inWords(pickYears[1])} years, and Azure’s ${ounces(azureMalt[2]) / 16} lb ${inWords(azureYears[0])} or more.` },
     'malt', 'lb', azureMalt[2], malt[2]),
     { label: `${capital(inWords(buckets))} ${R.bucketPlan.gallons}-gallon pails with lids`, url: pails[5], detail: `${money(pails[3] + pail[3])} for the pails and ${money(lid[3])} a lid`,
       ids: ['pails', 'pail', 'pail-lids'], azure: withShipping(['pails', 'pail', 'pail-lids']),
@@ -311,11 +316,11 @@ export function azureVersus() {
       why: `The Lowe’s bucket and lid come to ${money(lowesBig)}${lowesBig < big ? ', also less' : ''}.` },
     weighed({ label: 'Organic agar powder', url: azureAgar[5], detail: azureAgar[2], ids: ['agar'], azure: withShipping(['agar']),
       best: 'agar-powder', instead: `${agar[1]}, ${agar[2]}, on ${agar[4]}`, cents: price('agar-powder'),
-      why: `${capital(inWords(Math.round(ounces(agar[2]) / ounces(azureAgar[2]))))} times the agar for less. ${azureAgar[6]}` },
+      why: `${capital(inWords(Math.round(ounces(agar[2]) / ounces(azureAgar[2]))))} times the agar for ${saves(['agar'], 'agar-powder')} less. ${azureAgar[6]}` },
     'agar', 'oz', azureAgar[2], agar[2]),
     weighed({ label: 'Gypsum, lawn and garden', url: azureGypsum[5], detail: `${azureGypsum[2]}. ${azureGypsum[6]}`, ids: ['gypsum'], azure: withShipping(['gypsum']),
       best: 'gypsum', instead: `${gypsum[1]}, ${gypsum[2]}, on ${gypsum[4]}`, cents: price('gypsum'),
-      why: `Not needed to start. At 1% of the dry grain, the pick’s ${ounces(gypsum[2])} oz treats about ${Math.round(ounces(gypsum[2]) / 16 / 0.01)} lb of grain; ${ounces(azureGypsum[2]) / 16} lb would last a lifetime.` },
+      why: `${saves(['gypsum'], 'gypsum')} less, and a powder that coats the kernels; Azure’s comes as lawn pellets. Not needed to start: at 1% of the dry grain, the pick’s ${ounces(gypsum[2])} oz treats about ${Math.round(ounces(gypsum[2]) / 16 / 0.01)} lb of grain, and ${ounces(azureGypsum[2]) / 16} lb would last a lifetime.` },
     'gypsum', 'lb', azureGypsum[2], gypsum[2])
   ];
 }
