@@ -22,12 +22,15 @@
 // Menards and Home Depot in the built-in browser, with their local stock, and Tractor Supply at the out-of-state store
 // its site defaults to. Lowe’s answered Access Denied, so its prices are still December 5’s. The user then pasted
 // Tractor Supply’s page at their own store and Amazon’s bucket pages, which gave the Amazon listings and the lid here.
+// On 2026-12-07 every item still to buy or marked maybe was searched on eBay in Claude in Chrome (Buy It Now, new,
+// US sellers, sorted by price with shipping). eBay listings are added only where they cost less than the pick or near it.
 import { R } from './route.js';
 import { usd } from './journal.js';
 
 const D = '2026-12-04';
 const D5 = '2026-12-05';
 const D6 = '2026-12-06';
+const D7 = '2026-12-07';
 // A listing kept from an earlier pass, at the price and date of its last check.
 const EARLIER = '2026-11-30';
 const money = cents => usd(cents / 100);
@@ -65,7 +68,8 @@ const stillAirBox = ['Still-air box', [
     ['SAFEKO waterproof shoe covers', '100, plastic film, elastic opening', 799, 'Amazon', 'https://www.amazon.com/SAFEKO-Waterproof-Shoe-Covers-Disposable/dp/B0GJTK4H56', D, 'An earlier pick: $1 more, with a lower rating (3.8★ from 205).'],
     ['HDX shoe covers', '3 pairs, polypropylene fabric, #04627HDX', 498, 'Home Depot', 'https://www.homedepot.com/p/HDX-Shoe-Covers-3-Pack-04627HDX/321015557', D, 'In stores, but about 83¢ a cover, and fabric doesn’t wipe clean.'],
     ['PE disposable shoe covers', '100, plastic film', 493, 'Walmart Business', 'https://business.walmart.com/ip/100-Pack-Clear-Plastic-Disposable-Shoe-Covers-Outdoor-Use-Waterproof-Dirt-Resistant-Overshoes-Home-Carpet-Cleaning-Rainy-Weather-Blue/19634123348', D, 'Cheaper, but the listing doesn’t say the opening is elastic.'],
-    ['Choice polypropylene shoe covers', '1,000, fabric', 5949, 'WebstaurantStore', 'https://www.webstaurantstore.com/shoe-cover-polypropylene-blu-lg-10pk-cs/167BLPPSCLG.html', D, 'A case for a business, at about 6¢ a cover.']
+    ['Choice polypropylene shoe covers', '1,000, fabric', 5949, 'WebstaurantStore', 'https://www.webstaurantstore.com/shoe-cover-polypropylene-blu-lg-10pk-cs/167BLPPSCLG.html', D, 'A case for a business, at about 6¢ a cover.'],
+    ['TECHTONGDA high-elastic shoe covers', '100, PE plastic film', 537, 'eBay', 'https://www.ebay.com/itm/364581858184', D7, '$1.62 less than the pick with free delivery, but with no product ratings, and the listing had sold only 12. An eBay pack with the same part number is $4.19, but it doesn’t say the opening is elastic.']
   ] },
   { need: 'Arm holes', pick: 'hole-saw', why: 'A 4 in saw with its arbor is all the two arm holes need, and it costs less than any set checked. If a gloved hand won’t pass through 4 in, get a 5 in saw instead.',
     top: ['Milwaukee 4¼ in Hole Dozer', 'Saw, arbor and pilot bit, 49-56-9687', 4197, 'Home Depot', 'https://www.homedepot.com/p/Milwaukee-4-1-4-in-HOLE-DOZER-Bi-Metal-Hole-Saw-with-3-8-in-Arbor-and-Pilot-Bit-49-56-9687/313427614', D, 'Bi-metal, ready to use with its arbor and pilot bit, and a size near the study’s 11 cm holes; about four times the price.'], alts: [
@@ -96,7 +100,8 @@ const cleanBench = ['Clean hands and tools', [
   { need: 'Alcohol for the box, gloves and ports', pick: 'alcohol', per: [32, 'a fl oz'], why: 'The 32 oz store bottle is the cheapest size per ounce: 16 oz bottles cost about a third more, gallons more again, and Amazon’s listings about twice as much. 70% is the strength the guide uses.', alts: [
     ['Equate 70% isopropyl alcohol', '32 fl oz', 298, 'Walmart', 'https://www.walmart.com/ip/Equate-70-Isopropyl-Alcohol-Antiseptic-32-fl-oz/192925013', D, 'The same price, from search results.'],
     ['Equate 70% isopropyl alcohol', '16 fl oz', 198, 'Walmart', 'https://www.walmart.com/ip/Equate-70-Isopropyl-Alcohol-16-fl-oz/808000689', D, 'About a third more per ounce.'],
-    ['Uline 70% isopropyl alcohol', '4 × 1 gal, S-17474', 10100, 'Uline', 'https://www.uline.com/Product/Detail/S-17474/First-Aid/70-Isopropyl-Alcohol-1-Gallon-Bottle', D, 'Twice the price per ounce of the 32 oz bottle, sold only by the carton, plus shipping.']
+    ['Uline 70% isopropyl alcohol', '4 × 1 gal, S-17474', 10100, 'Uline', 'https://www.uline.com/Product/Detail/S-17474/First-Aid/70-Isopropyl-Alcohol-1-Gallon-Bottle', D, 'Twice the price per ounce of the 32 oz bottle, sold only by the carton, plus shipping.'],
+    ['Equate 70% isopropyl alcohol', '3 × 32 fl oz', 799, 'eBay', 'https://www.ebay.com/itm/377119133405', D7, '$2.66 a bottle with free delivery, 33¢ less a bottle than the pick if you’ll use three, from a reseller that had sold 602. Only one was left when checked.']
   ] },
   { need: 'Gloves', pick: 'gloves', per: [100, 'a glove'], why: 'Powder-free 4 mil nitrile exam gloves at about 8¢ each. Choose your size on the listing and check that size’s price; for this work any exam glove does once it is sprayed with alcohol.',
     top: ['Medical Soft Max nitrile exam gloves', '100, powder-free, 3.5 mil', 898, 'Amazon', 'https://www.amazon.com/dp/B0C9SBFGZR', D, 'Rated 4.8★ from 32,583, far more than any other box checked, for $1 more; a little thinner.'], alts: [
@@ -289,6 +294,7 @@ const bucketFruiting = ['Bucket and fruiting', [
     ['Tractor Supply 5 gal. utility bucket', '1 white bucket, Item #2224579', 689, 'Tractor Supply', 'https://www.tractorsupply.com/tsc/product/tractor-supply-co-pail-5-gal-2224579', D6, `Rated 4.7★ from 747, and food grade and 70 mil by Tractor Supply’s answers. At your local store it was two for $8 at checkout, with a <a href="${tractorLid}">$2.99 lid</a>: ${tractorPair} a bucket in pairs, and $23.86 for three with lids, $4.90 more than Menards.`],
     ['Leaktite 5 gal white pail', '1 bucket, now titled “Food Safe”', 598, 'Home Depot', 'https://www.homedepot.com/p/202264041', D, 'The same price as Home Depot’s 70 mil pail, if that one is out of stock.'],
     ['Leaktite food-safe 5 gal bucket', '1 bucket', 680, 'DK Hardware', 'https://www.dkhardware.com/leaktite-1018662-food-safe-bucket-white-5-gal-white-product-5515848.html', D, '$2.96 more than the pick, plus shipping.'],
+    ['United Solutions 5-gallon utility buckets', '4 white buckets, no lids', 1374, 'eBay', 'https://www.ebay.com/itm/398158455946', D7, '$3.44 a bucket with free delivery, 40¢ less than the pick, but you buy four, the listing makes no food-grade claim, and it had two left. An eight-pack was $24.00, or $3.00 a bucket. For three buckets the pick still costs less.'],
     ['MKS Plastics 5-gallon buckets with lids', '3 white 90 mil pails', 3999, 'Amazon', 'https://www.amazon.com/dp/B0CHKX1NT9', D6, 'The earlier Amazon best value, rated 4.4★ from 904, but it isn’t Prime and its delivery is added at checkout.'],
     ['EconoHome food-grade bucket with lid', '1 × 5 gal, about 90 mil', 1499, 'Amazon', 'https://www.amazon.com/dp/B0H5M5F2N9', D6, '$19.98 delivery on top, about $35 for one bucket. EconoHome’s two-pack was $29.99 with the same $19.98 delivery from a third-party seller, rated 4.4★ from 845: about $25 a bucket.']
   ] },
@@ -328,7 +334,8 @@ const bucketFruiting = ['Bucket and fruiting', [
   ] },
   { need: 'A fine mister', pick: 'mister', why: 'A continuous fine-mist bottle with far more ratings than any other mister checked. Skip it if you own a fine spray bottle.', alts: [
     ['Hand pump fine mister', '12 oz', 499, 'Midwest Grow Kits', 'https://www.midwestgrowkits.com/products/12oz-ultra-fine-atomizing-continuous-spray-pump-mister', D, 'An earlier pick: $3.50 less, plus shipping, so add it only to a Midwest Grow Kits order.'],
-    ['Myco Labs continuous spray mister', '12 oz', 699, 'Myco Labs', 'https://www.mycolabs.com/12oz-ultra-fine-atomizing-continuous-spray-pump-mister.aspx', D, 'The same kind of mister, $1.50 less; add it only to a Myco Labs order.']
+    ['Myco Labs continuous spray mister', '12 oz', 699, 'Myco Labs', 'https://www.mycolabs.com/12oz-ultra-fine-atomizing-continuous-spray-pump-mister.aspx', D, 'The same kind of mister, $1.50 less; add it only to a Myco Labs order.'],
+    ['Continuous fine-mist spray bottle', '1 × 300 mL', 399, 'eBay', 'https://www.ebay.com/itm/820386453445', D7, 'About the same size for $4.50 less than the pick, delivered free, but from a seller with 32 ratings who takes no returns.']
   ] },
   { need: 'Straw for a straw run', pick: 'chopped-straw', why: 'Chopped, certified weed-free wheat or barley straw, so there’s no cutting before you treat it. Amazon’s costs more than twice as much.', alts: [
     ['Standlee certified straw, compressed bale', 'about 3.6 cu ft', 1499, 'Tractor Supply', 'https://www.tractorsupply.com/tsc/product/standlee-premium-western-forage-certified-straw-grab-go-compressed-bale-1026190', D, 'Nearly twice the straw for less, but long, so you chop it yourself.']
