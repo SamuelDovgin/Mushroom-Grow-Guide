@@ -29,6 +29,8 @@
 // the user's own carts: Walmart's United Solutions 5-gallon four-pack and 2-gallon two-packs, read on Walmart's pages,
 // with Lowe's lids at the prices in the user's pasted Lowe's cart. Walmart's listing makes no food-grade claim for the
 // 2-gallon pail, but a buyer's review photo shows its own Food Grade label.
+// A second pass on 2026-12-07 compared the 14 items still to buy against eBay and other sources. The eBay shoe-cover
+// seller and the tempting low-price Walmart alternative were opened to check shipping, seller feedback and item sales.
 import { R } from './route.js';
 import { usd } from './journal.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
@@ -105,7 +107,7 @@ const stillAirBox = ['Still-air box', [
     ['HDX shoe covers', '3 pairs, polypropylene fabric, #04627HDX', 498, 'Home Depot', 'https://www.homedepot.com/p/HDX-Shoe-Covers-3-Pack-04627HDX/321015557', D, 'In stores, but about 83¢ a cover, and fabric doesn’t wipe clean.'],
     ['PE disposable shoe covers', '100, plastic film', 493, 'Walmart Business', 'https://business.walmart.com/ip/100-Pack-Clear-Plastic-Disposable-Shoe-Covers-Outdoor-Use-Waterproof-Dirt-Resistant-Overshoes-Home-Carpet-Cleaning-Rainy-Weather-Blue/19634123348', D, 'Cheaper, but the listing doesn’t say the opening is elastic.'],
     ['Choice polypropylene shoe covers', '1,000, fabric', 5949, 'WebstaurantStore', 'https://www.webstaurantstore.com/shoe-cover-polypropylene-blu-lg-10pk-cs/167BLPPSCLG.html', D, 'A case for a business, at about 6¢ a cover.'],
-    ['TECHTONGDA high-elastic shoe covers', '100, PE plastic film', 537, 'eBay', 'https://www.ebay.com/itm/364581858184', D7, '$1.62 less than the pick with free delivery, but with no product ratings, and the listing had sold only 12. An eBay pack with the same part number is $4.19, but it doesn’t say the opening is elastic.']
+    ['TECHTONGDA high-elastic shoe covers', '100, PE plastic film', 537, 'eBay', 'https://www.ebay.com/itm/364581858184', D7, '$1.62 less delivered; seller bizboom25 has 99.4% positive feedback (about 3,000 ratings), but this item has sold only 12. New with 30-day returns; buyer pays return shipping. Walmart’s $3.43 listing adds $5.50 shipping and its seller is rated 3.1/5.']
   ] },
   { need: 'Arm holes', pick: 'hole-saw', why: 'A 4 in saw with its arbor is all the two arm holes need, and it costs less than any set checked. If a gloved hand won’t pass through 4 in, get a 5 in saw instead.',
     top: ['Milwaukee 4¼ in Hole Dozer', 'Saw, arbor and pilot bit, 49-56-9687', 4197, 'Home Depot', 'https://www.homedepot.com/p/Milwaukee-4-1-4-in-HOLE-DOZER-Bi-Metal-Hole-Saw-with-3-8-in-Arbor-and-Pilot-Bit-49-56-9687/313427614', D, 'Bi-metal, ready to use with its arbor and pilot bit, and a size near the study’s 11 cm holes; about four times the price.'], alts: [
