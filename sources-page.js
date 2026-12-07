@@ -44,7 +44,7 @@ const stages = [
   ['bank', 'The vault', 'Keeping a culture for years: water vials, slants, freezing, and the bank system itself.',
     'pennStateCultures laMycosphereLc liquidFungiFaq fpGrainSpawn volvaTissue2023 volvaSubculture2019 cordycepsYin2017 cordycepsSung2006 agaricusDegen2026 castellani1963 richter2008 richter2016 richter2010 burdsall cdcWater croan1999 nakasone homolkaReview homolkaPerlite homolkaOil perlite10 freezeRate oysterCryo grainFrozen grainNitrogen homeFreezer grainCryo2025 kishWater mgkSlants castellaniGuide filterPaper bacteriostatic cryovialBoekel cryovialNest agarstorage storage oysterStorage cellBank seedLot stametsP'],
   ['working', 'The working line', 'Jar A and Jar B, liquid culture, and why cultures wear out.',
-    'labskills liquidKit lcReddit spawnmaster psu degeneration degenerationReview degenerationStraw degenerationWang lcAge2026'],
+    'labskills liquidKit lcReddit grocycleLc spawnmaster psu degeneration degenerationReview degenerationStraw degenerationWang lcAge2026'],
   ['grain', 'Grain spawn', 'Spawn, the stages of cultivation, and keeping grain clean.',
     'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy'],
   ['bucket', 'The bucket', 'Substrate, heat treatment, containers, air, light and fruiting, and the spore warning.',
