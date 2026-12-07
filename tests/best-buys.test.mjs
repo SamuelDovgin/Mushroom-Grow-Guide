@@ -64,9 +64,10 @@ test('best buys: each row has an Amazon best value and cheapest, and no other li
       const starsOK = rating === null ? count > 0 : rating >= 0 && rating <= 5 && (rating === 0) === (count === 0);
       assert.ok(Number.isInteger(count) && count >= 0 && starsOK, `${pick} rating`);
       const extra = (picked ? entry[3] : entry[6]) ?? {};
-      assert.ok(Object.keys(extra).every(key => ['units', 'ship', 'note'].includes(key)), `${pick} extra fields`);
+      assert.ok(Object.keys(extra).every(key => ['units', 'ship', 'note', 'priceChecked'].includes(key)), `${pick} extra fields`);
       if ('units' in extra) assert.ok(extra.units > 0, `${pick} units`);
       if ('ship' in extra) assert.ok(Number.isInteger(extra.ship) && extra.ship >= 0, `${pick} delivery`);
+      if ('priceChecked' in extra) assert.match(extra.priceChecked, /^\d{4}-\d{2}-\d{2}$/, `${pick} price date`);
       if (picked) {
         assert.match(catalog.get(pick)[5], /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}$/, `${pick} is itself the Amazon listing`);
       } else {
@@ -83,6 +84,11 @@ test('best buys: each row has an Amazon best value and cheapest, and no other li
     const taken = new Set([catalog.get(pick)[5], ...entries.map(entry => amazonURL(pick, entry))]);
     for (const other of [...alts, ...(top ? [top] : [])]) assert.ok(!taken.has(url(other)), `${pick}: ${url(other)} is already shown`);
   }
+});
+
+test('best buys: Amazon alternatives can carry an individual price-check date', async () => {
+  const { priceDates } = await import('../purchase-catalog.js');
+  assert.ok(!priceDates('2027-03-06').stale.includes('amazon-best:stir-plate:cheap'));
 });
 
 test('best buys: every catalog item a shopping list buys has a best-buy row', () => {

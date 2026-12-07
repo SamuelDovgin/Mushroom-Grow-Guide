@@ -3,7 +3,8 @@
 // A listing: [ASIN, name, pack, USD cents, stars, ratings, extra], or ['pick', stars, ratings, extra]. Stars are 0
 // if unrated, and null where the page showed only how many ratings there were.
 // where the listing is the row's catalog pick, which already holds its name, price and link.
-// extra, all optional: { units: how many of the row's unit the pack holds, ship: delivery in cents, note }.
+// extra, all optional: { units: how many of the row's unit the pack holds, ship: delivery in cents, note,
+// priceChecked: an item-specific price date when it differs from the general Amazon check date }.
 // Checked in the user's browser and with Amazon's shopping assistant; prices can change with an account and by day.
 // The vault vials were rechecked on 2026-12-05 from Amazon pages the user opened and pasted in, and the 5-gallon
 // buckets and the syringe pick on 2026-12-06 the same way. Later that day the user found neither bucket listing is Prime,
@@ -96,7 +97,7 @@ export const amazonBestBuys = {
   },
   'stir-plate': {
     value: ['pick', 4.5, 883],
-    cheap: ['B07J59QVGQ', 'ANZESER compact magnetic stirrer', '1 plate with a PTFE stir bar', 1999, 4.5, 2073]
+    cheap: ['B07J59QVGQ', 'ANZESER compact magnetic stirrer', '1 plate with a PTFE stir bar', 1899, 4.5, 2073, { priceChecked: '2026-12-07' }]
   },
   cryovials: {
     value: ['pick', 4.2, 17, { units: 100 }],

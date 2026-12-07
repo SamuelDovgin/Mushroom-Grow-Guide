@@ -60,7 +60,7 @@ export const purchaseCatalog = [
     ['clear-tote', 'Clear lidded tote', '17 gal SAMLA with lid', 1799, 'IKEA', 'https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s99440774/', 'culture',
       'The still-air box shell: 22½ × 15¼ × 16½ in and 65 L, with a clear polypropylene box and lid, close to the 67 L tote the 2021 study tested. Reuse a rigid clear tote if you have one.', 'IKEA SAMLA 17 gallon box with lid clear', '2026-12-04'],
     ['sab-covers', 'Waterproof disposable shoe covers', '100 covers, plastic film, elastic opening (MAQIHAN)', 699, 'Amazon', 'https://www.amazon.com/dp/B0C3HJ4SW3', 'culture',
-      'Two become the still-air box’s cuffs, the rest are spares at about 7¢ each. Film wipes clean with alcohol; fabric covers don’t.', 'waterproof disposable shoe covers elastic 100', '2026-12-04'],
+      'Two become the still-air box’s cuffs, the rest are spares at about 7¢ each. Film wipes clean with alcohol; fabric covers don’t.', 'waterproof disposable shoe covers elastic 100', '2026-12-07'],
     ['hole-saw', 'Hole saw, 4 in, with arbor', '1 VIKITON saw with arbor', 999, 'Amazon', 'https://www.amazon.com/dp/B0BVMQC899', 'culture',
       'Cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.', '4 inch hole saw with arbor', '2026-12-04'],
     ['sab-bags', 'Gallon freezer bags', '20 bags, Hefty press-to-close', 393, 'Amazon', 'https://www.amazon.com/dp/B0FH183WKY', 'culture',
@@ -83,12 +83,12 @@ export const purchaseCatalog = [
       'One per session, straight from its pouch, with nothing to sterilize.', 'sterile disposable scalpels #10 individually wrapped', '2026-12-04'],
     ['scalpel-handle', 'Reusable scalpel handle', 'No. 3 handle and sample blades', 700, 'Microppose', micro('stainless-steel-scalpel-handle-3-with-blades'), 'culture',
       'An alternative to disposable scalpels. Match replacement blades to the handle.', '', '2026-11-30'],
-    ['syringes', 'Sterile Luer-lock syringes', '100 × 10 mL, individually wrapped, no needles (Yalomi)', 1749, 'Amazon', 'https://www.amazon.com/dp/B0DXMYP29M', 'culture',
-      'For moving liquid culture: a fresh one for every transfer, at about 17¢ each. Check the listing says Luer lock, not Luer slip, and when the box arrives, check each wrapper is marked sterile.', '10 mL Luer lock syringe sterile individually wrapped', '2026-12-06'],
+    ['syringes', 'Sterile Luer-lock syringes', '100 × 10 mL, individually wrapped, no needles (Yalomi)', 1649, 'Amazon', 'https://www.amazon.com/dp/B0DXMYP29M', 'culture',
+      'For moving liquid culture: a fresh one for every transfer, at about 16¢ each. Check the listing says Luer lock, not Luer slip, and when the box arrives, check each wrapper is marked sterile.', '10 mL Luer lock syringe sterile individually wrapped', '2026-12-07'],
     ['needles', 'Sterile 16G Luer-lock needles', '100 × 16G × 1½ in, individually wrapped (GODCREAT)', 799, 'Amazon', 'https://www.amazon.com/dp/B0CSKQ86K6', 'culture',
-      'Sharp needles for Luer-lock syringes: the wide bore passes broth with strands of mycelium. The listing says laboratory and industrial use only. Used ones go in the sharps container.', '16 gauge 1.5 inch Luer lock needles sterile 100', '2026-12-04'],
-    ['sharps', 'Sharps disposal container', '1 qt, Alcedo, locking lid', 695, 'Amazon', 'https://www.amazon.com/dp/B0BFJW6X41', 'culture',
-      'For used needles and scalpel blades. Close it when it is about three-quarters full and follow your community’s disposal rules.', 'sharps container 1 quart', '2026-12-04'],
+      'Sharp needles for Luer-lock syringes: the wide bore passes broth with strands of mycelium. The listing says laboratory and industrial use only. Used ones go in the sharps container.', '16 gauge 1.5 inch Luer lock needles sterile 100', '2026-12-07'],
+    ['sharps', 'Sharps disposal container', '1 qt, Alcedo, locking lid', 675, 'Amazon', 'https://www.amazon.com/dp/B0BFJW6X41', 'culture',
+      'For used needles and scalpel blades. Close it when it is about three-quarters full and follow your community’s disposal rules.', 'sharps container 1 quart', '2026-12-07'],
     ['parafilm', 'Plate sealing film', '1.25 in × 280 ft, Microppose lab poly film', 1299, 'Amazon', 'https://www.amazon.com/dp/B0D8Q9F857', 'culture',
       'Stretch film for wrapping the seam of plates and slants, sold to do Parafilm’s job for less than half its price.', 'laboratory sealing film petri dish', '2026-12-04']
   ]],
@@ -102,9 +102,9 @@ export const purchaseCatalog = [
     ['agar-mix', 'Malt extract agar premix', '200 g', 1499, 'Midwest Grow Kits', midwest('myco-labs-light-malt-extract-lme-agar-powder-blend-makes-200-agar-plates-200g-7oz'), 'culture',
       'A prepared dry blend. Choose it instead of separately buying agar powder and nutrients for that batch.', '', '2026-11-30'],
     ['agar-powder', 'Plain agar powder', '8 oz (Fangkic)', 999, 'Amazon', 'https://www.amazon.com/dp/B0G13BC14G', 'culture',
-      'The gelling ingredient for homemade plates, and the cheapest per ounce found at a home size. Eight ounces pours about 11 liters.', 'agar agar powder 8 oz', '2026-12-04'],
+      'The gelling ingredient for homemade plates, and the cheapest per ounce found at a home size. Eight ounces pours about 11 liters.', 'agar agar powder 8 oz', '2026-12-07'],
     ['malt', 'Light dry malt extract', '1 lb, Briess Golden Light', 925, 'Amazon', 'https://www.amazon.com/dp/B0038O8LUQ', 'culture',
-      'A nutrient ingredient for a recipe that calls for malt extract. A ready-mixed malt extract agar blend already includes nutrients.', 'Briess Golden Light dry malt extract 1 lb', '2026-12-04'],
+      'A nutrient ingredient for a recipe that calls for malt extract. A ready-mixed malt extract agar blend already includes nutrients.', 'Briess Golden Light dry malt extract 1 lb', '2026-12-07'],
     ['dextrose', 'Dextrose / corn sugar', '1 lb', 299, 'Spokane Brewing Supply', 'https://www.spokanebrewingsupply.com/product-page/corn-sugar-dextrose', 'culture',
       'An ingredient for a documented dextrose medium. Match the ingredients to the selected recipe.', '', '2026-11-30'],
     ['distilled-water', 'Distilled water', '1 gal', 137, 'Walmart', walmart('10315382'), 'culture tent',
@@ -114,7 +114,7 @@ export const purchaseCatalog = [
     ['slants', 'Pre-poured malt extract agar slants', '5 tubes, 15 mL polypropylene', 1200, 'Myco Labs', 'https://www.mycolabs.com/sterilized-malt-extract-agar-slants-5-pack.aspx', 'culture',
       'For storing backup cultures, on the same malt agar as the plates. Label with species, strain, and date; unused slants keep about 90 days in the fridge.', 'pre poured agar slants culture storage', '2026-12-04'],
     ['cryovials', 'Screw-cap cryovials, 2 mL', '100 self-standing vials, silicone gasket, listed autoclavable (CryoKing)', 1799, 'Amazon', 'https://www.amazon.com/dp/B0CT89FQ5Z', 'culture',
-      'Polypropylene vials with a silicone gasket for sterile water storage, listed as pre-sterilized and autoclavable at 121 °C. The listing says only “universal screw threads”; its photos show them outside the tube. Run one test vial through a pressure cycle first.', '2 mL external thread cryovials autoclavable', '2026-12-04'],
+      'Polypropylene vials with a silicone gasket for sterile water storage, listed as pre-sterilized and autoclavable at 121 °C. The listing says only “universal screw threads”; its photos show them outside the tube. Run one test vial through a pressure cycle first.', '2 mL external thread cryovials autoclavable', '2026-12-07'],
     ['broth-kit', 'Sterile liquid culture broth kit', '28 oz broth in a filtered jar, with a syringe and needles', 1850, 'Myco Labs', 'https://www.mycolabs.com/premium-xl-liquid-culture-kit-28oz-easy-spore-germinating-mushroom-cloning.aspx', 'culture',
       'Prepared broth under a 0.22 µm filter lid, with a stir bar, a 60 mL syringe and two needles. Check the included accessories before adding separate syringes.', '', '2026-12-04'],
     ['mason-jars', 'Wide-mouth quart Mason jars', '12 × 32 oz', 1473, 'Walmart', walmart('14288512158'), 'culture block',
@@ -125,8 +125,8 @@ export const purchaseCatalog = [
       'Gas-exchange filters for compatible DIY jar lids. Use the manufacturer’s mounting directions.', '', '2026-12-04'],
     ['injection-ports', 'Self-healing injection ports', '50, silicone with 3M adhesive (Microppose)', 999, 'Amazon', 'https://www.amazon.com/dp/B0D673W2K3', 'culture block',
       'For compatible DIY lids when you want a syringe access port. The listing says the high-temperature adhesive stays on through sterilization. Prepared jars and injection bags already have ports.', 'self healing injection ports adhesive 50', '2026-12-04'],
-    ['stir-plate', 'Magnetic stir plate with stir bars', 'ANZESER set: plate, 4 PTFE bars and a bar retriever', 2199, 'Amazon', 'https://www.amazon.com/dp/B0F144GHYH', 'culture',
-      'Optional for liquid culture: a bar goes into each broth jar before sterilizing, then a short run on low turns the broth over without splashing the filter. Swirling by hand works too.', 'magnetic stirrer stir plate with stir bars', '2026-12-04']
+    ['stir-plate', 'Magnetic stir plate with stir bars', 'ANZESER set: plate, 4 PTFE bars and a bar retriever', 2089, 'Amazon', 'https://www.amazon.com/dp/B0F144GHYH', 'culture',
+      'Optional for liquid culture: a bar goes into each broth jar before sterilizing, then a short run on low turns the broth over without splashing the filter. Swirling by hand works too.', 'magnetic stirrer stir plate with stir bars', '2026-12-07']
   ]],
   ['Grain, substrates, casing, and outdoor beds', [
     ['rye', 'Whole untreated rye grain', '1 lb', 784, 'True Leaf Market', 'https://trueleafmarket.com/products/rye-grain-seed-organic?variant=38639488968', 'culture block',
@@ -322,7 +322,9 @@ export function priceDates(today = isoToday()) {
     .concat(cultureSellers.map(seller => ['seller:' + seller.id, seller.checked]))
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => row.alts.flatMap((alt, i) => (alt.length === 7 ? [[`best:${row.pick}:${i + 1}`, alt[5]]] : [])))))
     .concat(bestBuys.flatMap(([, rows]) => rows.flatMap(row => (row.top?.length === 7 ? [['best-top:' + row.pick, row.top[5]]] : []))))
-    .concat(Object.entries(amazonBestBuys).flatMap(([id, { value, cheap }]) => ([value, cheap].some(entry => entry !== 'same' && entry[0] !== 'pick') ? [['amazon-best:' + id, amazonBestChecked]] : [])))
+    .concat(Object.entries(amazonBestBuys).flatMap(([id, { value, cheap }]) => [['value', value], ['cheap', cheap]]
+      .filter(([, entry]) => entry !== 'same' && entry[0] !== 'pick')
+      .map(([kind, entry]) => [`amazon-best:${id}:${kind}`, entry[6]?.priceChecked ?? amazonBestChecked])))
     .concat(localPickup.map(([id]) => ['local:' + id, localPickupChecked]))
     .concat([...azureOrder, ...azureElsewhere].map(([id]) => ['azure:' + id, azureOrderChecked]))
     .concat(azureGroceries.flatMap(({ lines, elsewhere }) => [...lines.map(([id]) => ['azure-groceries:' + id, azureGroceriesChecked]), ...elsewhere.map(([store, thing]) => [`azure-groceries:${store}:${thing}`, azureGroceriesChecked])]));
