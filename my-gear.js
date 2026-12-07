@@ -5,25 +5,23 @@
 // and leaves skipped items out of every list total. A "Have it" tick on the page wins over this in that browser.
 // Change a status here when your plans change.
 import { price, money } from './cart.js';
-import { bestBuys, depotPair, lowesPair, lowesSmallEach, tractorPair } from './best-buys.js';
+import { amazonSixPack, bestBuys, depotPair, lowesPair, lowesSmallEach, tractorPair } from './best-buys.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
-import { ryeBuckets, ryeLbPerBucket } from './local-pickup.js';
+import { ryeBuckets, ryeLbPerBucket, wheatBuckets, wheatLb } from './local-pickup.js';
 import { R } from './route.js';
 
 export const gearChecked = '2026-12-05';
 export const gearWords = { need: 'Still need', maybe: 'Maybe', have: 'Have', skip: 'Not buying' };
 
-// The 2-gallon six-pack with its delivery, against single buckets and lids from Lowe’s.
-const sixPack = price('bucket-2') + (amazonBestBuys['bucket-2'].value[3]?.ship ?? 0);
-const lowesCheaperUpTo = Math.floor(sixPack / lowesSmallEach);
 // The same vault vials in a smaller bag, from the row's Amazon cheapest column.
 const vialBag = { cents: amazonBestBuys.cryovials.cheap[3], units: amazonBestBuys.cryovials.cheap[6].units };
-// One of a pick sold as several, priced by the row's unit (the lid pick is three lids sold singly).
+// One of a pick sold as several, priced by the row's unit.
 const bestRow = id => bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id);
 const onePrice = id => Math.round(price(id) / (bestRow(id)?.per?.[0] ?? 1));
-// The 5-gallon buckets: one undrilled for mixing, and the ones that hold the bulk rye, each with a lid.
+// The 5-gallon buckets: one undrilled for mixing, and the ones that hold the bulk rye and wheat, each with a lid.
 const words = ['no', 'one', 'two', 'three', 'four', 'five'];
-const bigBuckets = 1 + ryeBuckets;
+const grainBuckets = ryeBuckets + wheatBuckets;
+const bigBuckets = 1 + grainBuckets;
 const screwTop = bestRow('bucket-lid').top[2];
 
 export const gear = {
@@ -69,9 +67,9 @@ export const gear = {
   'rye-bags': ['skip', 'You’re making grain in jars.'],
   'filter-bags': ['skip', 'No bags: grain goes in jars.'],
   // Bucket and fruiting
-  bucket: ['need', `${words[bigBuckets][0].toUpperCase() + words[bigBuckets].slice(1)}: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, and one kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in a bucket. Pick them up at Menards with the pellets: ${money(onePrice('bucket') + onePrice('bucket-lid'))} a bucket with its lid.`, [], `Or ${tractorPair} a bucket with its lid at Tractor Supply in pairs, ${depotPair} at Home Depot or ${lowesPair} at Lowe’s`],
-  'bucket-lid': ['need', `One per bucket. You’ll open the rye buckets for every batch of jars, and the screw-top upgrade on this row opens by hand and seals with two gaskets, for ${money(screwTop - onePrice('bucket-lid')).replace(/\.00$/, '')} more a lid.`, [], `Or screw-tops on the rye buckets: ${money(ryeBuckets * screwTop + onePrice('bucket-lid'))} for all ${words[bigBuckets]} lids`],
-  'bucket-2': ['need', `At Lowe’s, ${money(lowesSmallEach)} each with a lid: up to ${lowesCheaperUpTo} cost less there than this six-pack delivered (${money(sixPack)}).`, [], `Or ${money(lowesSmallEach)} each with a lid at Lowe’s`],
+  bucket: ['need', `${words[bigBuckets][0].toUpperCase() + words[bigBuckets].slice(1)}: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, ${words[wheatBuckets]} for the ${wheatLb} lb bag of wheat berries, and one kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in a bucket. Pick them up at Menards with the pellets: ${money(onePrice('bucket') + onePrice('bucket-lid'))} a bucket with its lid, ${money(bigBuckets * (onePrice('bucket') + onePrice('bucket-lid')))} for all ${words[bigBuckets]}. Menards sells them as food safe.`, [], `Or ${tractorPair} a bucket with its lid at Tractor Supply in pairs, ${depotPair} at Home Depot or ${lowesPair} at Lowe’s`],
+  'bucket-lid': ['need', `One per bucket. You’ll open the rye buckets for every batch of jars and the wheat whenever you use it, and the screw-top upgrade on this row opens by hand and seals with two gaskets, for ${money(screwTop - onePrice('bucket-lid')).replace(/\.00$/, '')} more a lid.`, [], `Or screw-tops on the grain buckets: ${money(grainBuckets * screwTop + onePrice('bucket-lid'))} for all ${words[bigBuckets]} lids`],
+  'bucket-2': ['need', `Four at Lowe’s with lids: ${money(R.bucketPlan.buckets.length * lowesSmallEach)}, against ${money(amazonSixPack.cents)} for Amazon’s food-grade six-pack delivered. Menards’ own 2-gallon bucket costs less but isn’t sold as food safe.`, [], `Or Amazon’s six food-grade pails with lids, ${money(amazonSixPack.cents)} delivered`],
   hardwood: ['need', ''],
   'clear-bag': ['have', 'A trash or grocery bag you own, if you can see through it: pins need light, and mushrooms kept dark grow long stems and pale caps.', ['blueLight2026']],
   mister: ['maybe', 'Your spray bottles do for alcohol; a continuous mister lays an even fog instead of a jet. Keep one bottle for alcohol and another for water.'],

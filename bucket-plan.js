@@ -6,8 +6,7 @@ import { R } from './route.js';
 import { displayDate, escape, grams, gramsPerPound, isBucketGrow, methods, yieldOf } from './journal.js';
 import { substrateMix } from './calc.js';
 import { catalog, money, price } from './cart.js';
-import { lowesSmallEach } from './best-buys.js';
-import { amazonBestBuys } from './amazon-best-buys.js';
+import { amazonSixPack, lowesSmallEach } from './best-buys.js';
 import { azureCents, azureElsewhere, withDropShipping } from './local-pickup.js';
 import { gearStatus, gearWords } from './my-gear.js';
 import { link } from './tools.js';
@@ -38,9 +37,6 @@ const lb = value => (value / gramsPerPound).toFixed(1);
 // The hardwood pick, priced per kilogram and per bucket.
 const pelletBagLb = parseFloat(catalog.get('hardwood')?.[2] ?? '') || 0;
 const pelletBagKg = pelletBagLb * gramsPerPound / 1000;
-
-// Four Lowe's buckets with lids against the six-pack delivered.
-const sixPack = price('bucket-2') + (amazonBestBuys['bucket-2']?.value?.[3]?.ship ?? 0);
 
 const sections = [
   ['setup', 'Your setup'], ['species', 'Species and bucket size'], ['equipment', 'Equipment and drilling'],
@@ -159,7 +155,7 @@ function equipmentSection(state) {
   return `<section class="lab-section">
     ${heading('equipment', 'What the four buckets need, what your shopping list says you have, and how to drill each species.')}
     ${stackTable('Equipment', ['Item', 'What you need', 'On your list'], [
-      ['Food-grade buckets with lids', `4 × ${plan.gallons} US gallons (${liters} L each), HDPE, new or with a food-only history`, `${onList(state, ['bucket-2'])}<br>${capital(inWords(plan.buckets.length))} from Lowe’s with lids: ${money(plan.buckets.length * lowesSmallEach)}. The six-pack delivered: ${money(sixPack)}. Azure’s, with lids and shipping: ${money(withDropShipping(azureCents(azureElsewhere, ['pails', 'pail', 'pail-lids'])))}, so they’re <a href="#purchase/azure">left out of your Azure order</a>.`],
+      ['Food-grade buckets with lids', `4 × ${plan.gallons} US gallons (${liters} L each), HDPE, new or with a food-only history`, `${onList(state, ['bucket-2'])}<br>${capital(inWords(plan.buckets.length))} from Lowe’s with lids: ${money(plan.buckets.length * lowesSmallEach)}. Amazon’s six-pack delivered: ${money(amazonSixPack.cents)}. Azure’s, with lids and shipping: ${money(withDropShipping(azureCents(azureElsewhere, ['pails', 'pail', 'pail-lids'])))}, so they’re <a href="#purchase/azure">left out of your Azure order</a>.`],
       ['Undrilled bucket', `1 × ${plan.prepGallons} US gallons with a lid, food-grade if it touches substrate. For mixing, soaks and the bath between flushes. Boiling water only if it’s rated for it.`, `${onList(state, ['bucket', 'bucket-lid'])}<br>Azure’s 90 mil pail and lid come to ${money(withDropShipping(azureCents(azureElsewhere, ['pail-5', 'pail-5-lid'])))} with shipping, so they’re <a href="#purchase/azure">left out of your Azure order</a> too.`],
       ['Heat-rated pot with a lid', `For the heat hold: a stock pot big enough for a batch (it fills most of a ${plan.gallons}-gallon bucket), or your canner’s pot used as a plain pot`, 'Your own'],
       ['Drill and bits', `A ${oyster.holeIn}-inch bit, a ${lion.holeIn}-inch hole saw, and an optional ${plan.drainIn}-inch bit for drains`, 'Your own'],

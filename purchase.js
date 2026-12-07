@@ -4,7 +4,7 @@ import { orderRows, catalog, money, price } from './cart.js';
 import { link } from './tools.js';
 import { R } from './route.js';
 import { listVariants, variantById, defaultVariant, variantRows, variantTotals } from './shopping-lists.js';
-import { bestBuys, lowes, lowesSmallEach } from './best-buys.js';
+import { bestBuys, lowes } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
 import { azureDrop, localPickup, localPickupChecked, azureFee, withDropShipping, azureCents, azureWith, azureOrder, azureElsewhere, azureOrderChecked, azureGroceries, azureGroceriesChecked, wheatLbPerGallon } from './local-pickup.js';
 import { gear, gearWords, gearStatus, gearChecked } from './my-gear.js';
@@ -190,7 +190,7 @@ function bestRow({ need, pick, per, why, top, alts }, onList, state) {
 function gearSummary(state) {
   const by = { need: [], maybe: [], have: [], skip: [] };
   for (const row of bestBuys.flatMap(([, items]) => items)) by[gearStatus(state, row.pick)]?.push(row);
-  // How many of each pick Your list buys in the version you chose (three 5-gallon buckets with your own grain), so
+  // How many of each pick Your list buys in the version you chose (four 5-gallon buckets with your own grain), so
   // this total matches the list's. A pick the list doesn't carry counts once.
   const qty = new Map(variantRows(chosenVariant(state), state).flatMap(([, , items]) => items).filter(item => item.id).map(item => [item.id, item.qty]));
   const count = row => qty.get(row.pick) ?? 1;
@@ -282,7 +282,7 @@ function localPickupSection() {
 
 const capital = text => text[0].toUpperCase() + text.slice(1);
 
-// One of a pick sold as several, in cents: the lid pick is three lids sold singly.
+// One of a pick sold as several, in cents, priced by its row's unit.
 const each = id => Math.round(price(id) / (bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id)?.per?.[0] ?? 1));
 
 // Everything else checked on Azure, grouped as you would buy it, each against the best buy that costs less.
@@ -321,7 +321,7 @@ export function azureVersus() {
     'malt', 'lb', azureMalt[2], malt[2]),
     { label: `${capital(inWords(buckets))} ${R.bucketPlan.gallons}-gallon pails with lids`, url: pails[5], detail: `${money(pails[3] + pail[3])} for the pails and ${money(lid[3])} a lid`,
       ids: ['pails', 'pail', 'pail-lids'], azure: withShipping(['pails', 'pail', 'pail-lids']),
-      best: 'bucket-2', instead: `${capital(inWords(buckets))} at Lowe’s, each with a lid`, cents: buckets * lowesSmallEach,
+      best: 'bucket-2', instead: `The ${catalog.get('bucket-2')[4]} pick, ${inWords(buckets)} with lids`, cents: buckets * each('bucket-2'),
       why: `Amazon’s ${inWords(fourUnits)}-pack with lids is ${money(fourCents + fourShip)} delivered. ${lid[6]}` },
     { label: `The undrilled ${R.bucketPlan.prepGallons}-gallon pail and lid`, url: pail5[5], detail: `90 mil, ${money(pail5[3])}, and a ${money(lid5[3])} lid`,
       ids: ['pail-5', 'pail-5-lid'], azure: big,
@@ -372,7 +372,7 @@ function azureGroceryOptions({ whole, percent }) {
         <div><dt>At ${escape(stores)}</dt><dd>${money(theirs)}</dd><dd class="purchase-sum-note">The same ${lines.length === 1 ? 'bag' : `${inWords(lines.length)} bags`}, before shipping</dd></div>
       </dl>
       ${over < 100 ? `<p class="help"><strong>Only ${money(over)} over the line.</strong> If a price moves or a bag sells out, the fee comes back, so look at the cart’s subtotal before you pay.</p>` : ''}
-      ${bucket ? `<p><strong>This one needs a fourth bucket.</strong> Keep the bag in its own lidded 5-gallon bucket, as with the rye: Azure’s label weighs a quarter cup at 45 g, about ${wheatLbPerGallon.toFixed(1)} lb a gallon, so ${lb} lb fills about ${(lb / wheatLbPerGallon).toFixed(1)} of its 5 gallons. The <a href="#purchase/best-bucket">bucket pick</a> and its <a href="#purchase/best-bucket-lid">lid</a> come to ${money(bucketWithLid)}, which makes this first bag ${money(added + bucketWithLid)} more than the rye alone, ${money((added + bucketWithLid) / lb)} a pound. Your list still buys three buckets; the fourth is yours to add if you take this option.</p>` : ''}
+      ${bucket ? `<p><strong>This one needs a fourth bucket.</strong> Keep the bag in its own lidded 5-gallon bucket, as with the rye: Azure’s label weighs a quarter cup at 45 g, about ${wheatLbPerGallon.toFixed(1)} lb a gallon, so ${lb} lb fills about ${(lb / wheatLbPerGallon).toFixed(1)} of its 5 gallons. The <a href="#purchase/best-bucket">bucket pick</a> and its <a href="#purchase/best-bucket-lid">lid</a> come to ${money(bucketWithLid)}, which makes this first bag ${money(added + bucketWithLid)} more than the rye alone, ${money((added + bucketWithLid) / lb)} a pound. You plan to store this bag, so Your list already buys the fourth bucket.</p>` : ''}
       ${amazon ? `<p class="help">Amazon lists ${escape(elsewhere[0][0])}’s ${escape(elsewhere[0][2])} bag too, but no price showed in search results, so <a href="${escape(amazon)}">open its listing</a> for today’s price before you buy.</p>` : ''}`;
   });
   return `${options.join('')}

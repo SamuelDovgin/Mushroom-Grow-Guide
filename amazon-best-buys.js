@@ -8,7 +8,8 @@
 // The vault vials were rechecked on 2026-12-05 from Amazon pages the user opened and pasted in, and the 5-gallon
 // buckets and the syringe pick on 2026-12-06 the same way. Later that day the user found neither bucket listing is Prime,
 // and from the pages they pasted next, a three-pack with free delivery became the bucket best value. Those pages
-// named it only in a carousel, without its ASIN or stars, so its link is the six-pack size of the same listing.
+// named it only in a carousel, without its ASIN or stars, so its link is the six-pack size of the same listing. On 2026-12-07
+// the 2-gallon pick moved to Lowe’s, so the six-pack that had been the pick became that row’s Amazon best value.
 export const amazonBestChecked = '2026-12-04';
 
 export const amazonBestBuys = {
@@ -137,7 +138,7 @@ export const amazonBestBuys = {
     cheap: ['B07GX2GFB9', 'Plain blue bucket lids', '3 lids for 3–6 gal pails', 1688, 5.0, 1, { units: 3 }]
   },
   'bucket-2': {
-    value: ['pick', 4.4, 900, { units: 6, ship: 1399 }],
+    value: ['B0G63PHK69', 'MKS Plastics food-grade 2-gallon buckets', '6 white pails, 70 mil, airtight lids', 2499, 4.4, 900, { units: 6, ship: 1399, note: 'The pick until December 7, when four from Lowe’s with lids came to less.' }],
     cheap: ['B0FQFB9P65', 'MKS Plastics 2-gallon food-grade buckets', '4 pails with lids', 2199, 4.3, 564, { units: 4, ship: 999 }]
   },
   hardwood: { value: ['B0FMSCTH96', 'Kingsford Craftsmoke wood pellets', '20 lb hickory and oak, no added oils', 1357, 4.7, 277, { units: 20 }], cheap: 'same' },

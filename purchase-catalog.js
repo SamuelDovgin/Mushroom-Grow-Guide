@@ -1,5 +1,5 @@
 import { R } from './route.js';
-import { bestBuys, menardsAisle } from './best-buys.js';
+import { bestBuys, lowes, menardsAisle } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
 import { localPickup, localPickupChecked, azureOrder, azureElsewhere, azureOrderChecked, azureGroceries, azureGroceriesChecked } from './local-pickup.js';
 
@@ -171,11 +171,11 @@ export const purchaseCatalog = [
     ['integrator-strips', '3M steam integrator strips', '10 Type 5 chemical integrators', 999, 'Midwest Grow Kits', midwest('3m-sterilization-indicator-test-strips-for-autoclaves-and-pressure-cookers-10-pack'), 'culture block',
       'Bury one in the middle of a grain jar. It changes color only after enough time at sterilizing heat, so it shows whether the center of the jar got there. It is a chemical check, not a spore test.', '', '2026-12-04'],
     ['bucket', 'Food-safe 5-gallon bucket', '1 Century Container 90 mil, lid separate', 384, 'Menards', menardsAisle('century-container-5-gallon-food-safe-bucket/0-307-05/p-1444426310665-c-7113.htm'), 'bucket',
-      'Buy three: two hold the 50 lb bag of rye, 25 lb each, and one stays undrilled for mixing and soaks. Sold as FDA certified, food safe and BPA-free, and made in the USA. Pick them up with the pellets.', '', '2026-12-06'],
-    ['bucket-lid', 'Lids for the 5-gallon buckets', '3 white Encore Plastics snap-on lids, $2.48 each', 744, 'Menards', menardsAisle('encore-plastics-snap-on-bucket-lid/1130903/p-1444429978382-c-7113.htm'), 'bucket',
-      'One for each bucket: two on the rye and one on the mixing bucket. Menards lists this lid with the Century bucket; it fits 3½ and 5-gallon pails and makes no food-safe claim. The Gamma Seal screw-top fits too.', '', '2026-12-06'],
-    ['bucket-2', 'Food-grade 2-gallon buckets with lids', '6 MKS Plastics pails, 70 mil, airtight lids', 2499, 'Amazon', 'https://www.amazon.com/dp/B0G63PHK69', 'bucket',
-      'White, food-grade, BPA-free pails. Drill two or three for fruiting and keep the rest for later rounds. The listing added $13.99 delivery when checked, which still made it the cheapest food-grade pail found: about $6.50 each delivered.', '2 gallon food grade bucket with lid 6 pack', '2026-12-04'],
+      'Buy four: two hold the 50 lb bag of rye, 25 lb each, one holds the 25 lb bag of wheat berries, and one stays undrilled for mixing and soaks. Sold as FDA certified, food safe and BPA-free, and made in the USA. Pick them up with the pellets.', '', '2026-12-07'],
+    ['bucket-lid', 'Lid for a 5-gallon bucket', '1 white Encore Plastics snap-on lid', 248, 'Menards', menardsAisle('encore-plastics-snap-on-bucket-lid/1130903/p-1444429978382-c-7113.htm'), 'bucket',
+      'One for each bucket: two on the rye, one on the wheat and one on the mixing bucket. Menards lists this lid with the Century bucket; it fits 3½ and 5-gallon pails and makes no food-safe claim, but it sits above the grain, since each bucket is filled to about 4 of its 5 gallons. The Gamma Seal screw-top fits too.', '', '2026-12-07'],
+    ['bucket-2', 'Food-grade 2-gallon bucket with lid', '1 United Solutions pail, Item #954439, and its lid, Item #970568', lowes.bucket2[2] + lowes.lid2[2], 'Lowe’s', lowes.bucket2[4], 'bucket',
+      'Buy four, two per species, and pick them up at Lowe’s. BPA-free food-grade HDPE, and Lowe’s lists the snap-on lid as its fit. Four cost less this way than any food-grade multipack delivered.', '2 gallon food grade bucket with lid', '2026-12-07'],
     ['log-bit', 'Brad-point bit for plug spawn', '5/16 in, one bit', 750, 'Field & Forest', field('5-16-brad-point-drill-bit'), 'logs',
       'Common size for plug projects. Match drill diameter and depth to your spawn supplier’s instructions.', '', '2026-11-30'],
     ['log-wax', 'Log inoculation sealing wax', 'Small plug wax tub', 300, 'Field & Forest', field('plug-wax'), 'logs',

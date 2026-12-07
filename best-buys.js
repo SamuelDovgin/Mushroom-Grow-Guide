@@ -26,6 +26,7 @@
 // US sellers, sorted by price with shipping). eBay listings are added only where they cost less than the pick or near it.
 import { R } from './route.js';
 import { usd } from './journal.js';
+import { amazonBestBuys } from './amazon-best-buys.js';
 
 const D = '2026-12-04';
 const D5 = '2026-12-05';
@@ -36,15 +37,21 @@ const EARLIER = '2026-11-30';
 const money = cents => usd(cents / 100);
 
 // Lowe’s, checked 2026-12-05 in store-pickup listings: a 5-gallon bucket and the lid Lowe’s lists as its fit, and the
-// same for 2 gallons. Other files read these to price the pairs, so each price is typed once.
+// same for 2 gallons. Other files read these to price the pairs, so each price is typed once. The 2-gallon pair, now the
+// pick, was read again on 2026-12-07 in Claude in Chrome: the same prices, with 64 buckets and 4 lids in stock for pickup.
 export const lowes = {
   bucket: ['United Solutions 5-gallon food-grade bucket', '1 white bucket, Item #954435', 748, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-5-Gallon-General-Bucket/1000421377', D5],
   lid: ['United Solutions 5-gallon lid', '1 white lid with a food-grade gasket, Item #954436', 348, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-12-41-in-White-Plastic-Bucket-Lid/1000458801', D5],
-  bucket2: ['United Solutions 2-gallon food-grade bucket', '1 white bucket, Item #954439', 528, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-2-Gallon-General-Bucket/1000462837', D5],
-  lid2: ['United Solutions 2-gallon lid', '1 white easy-off lid, Item #970568', 198, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-9-63-in-White-Plastic-Bucket-Lid/5001381499', D5]
+  bucket2: ['United Solutions 2-gallon food-grade bucket', '1 white bucket, Item #954439', 528, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-2-Gallon-General-Bucket/1000462837', D7],
+  lid2: ['United Solutions 2-gallon lid', '1 white easy-off lid, Item #970568', 198, 'Lowe’s', 'https://www.lowes.com/pd/United-Solutions-9-63-in-White-Plastic-Bucket-Lid/5001381499', D7]
 };
 export const lowesPair = money(lowes.bucket[2] + lowes.lid[2]);
 export const lowesSmallEach = lowes.bucket2[2] + lowes.lid2[2];
+// Amazon’s food-grade 2-gallon six-pack with its delivery, the pick until 2026-12-07, against the Lowe’s pair.
+const [, , , sixCents, , , { units: sixUnits, ship: sixShip = 0 }] = amazonBestBuys['bucket-2'].value;
+export const amazonSixPack = { cents: sixCents + sixShip, units: sixUnits };
+const smallFour = R.bucketPlan.buckets.length * lowesSmallEach;
+const sixGap = Math.round(lowesSmallEach - amazonSixPack.cents / amazonSixPack.units);
 // Home Depot’s food-grade pail and orange lid, the earlier picks, checked 2026-12-06, priced as a pair the same way.
 const depot = {
   bucket: ['Leaktite 5 gal. 70 mil food-grade bucket', '1 white bucket, #300197644', 598, 'Home Depot', 'https://www.homedepot.com/p/Leaktite-5-gal-70-mil-Food-Grade-Bucket-White-005GFSWH020/300197644', D6],
@@ -286,7 +293,7 @@ const grainSpawn = ['Grain spawn', [
 ], 'Make grain in jars, in the Instant Pot or a canner, or buy it sterile in bags. Each list picks one way; these rows price both.'];
 
 const bucketFruiting = ['Bucket and fruiting', [
-  { need: '5-gallon buckets', pick: 'bucket', per: [1, 'a bucket'], why: `A 90 mil Century Container pail from Menards, where the pellets come from, sold as FDA certified, food safe and BPA-free, and made in the USA; Tinley Park had 42 in stock when checked. With the snap-on lid in the next row it comes to $6.32 a bucket, against ${tractorPair} at Tractor Supply when bought in pairs, ${depotPair} at Home Depot and ${lowesPair} at Lowe’s, each with its lid. On Amazon a three-pack with lids comes to $11.66 to $15.00 a bucket delivered.`, alts: [
+  { need: '5-gallon buckets', pick: 'bucket', per: [1, 'a bucket'], why: `A 90 mil Century Container pail from Menards, where the pellets come from, sold as FDA certified, food safe and BPA-free, and made in the USA; Tinley Park had 42 in stock when checked. With the snap-on lid in the next row it comes to $6.32 a bucket, against ${tractorPair} at Tractor Supply when bought in pairs, ${depotPair} at Home Depot and ${lowesPair} at Lowe’s, each with its lid. On Amazon a three-pack with lids comes to $11.66 to $15.00 a bucket delivered. Your four with lids come to $25.28. An eBay four-pack with these lids would cost $1.62 less, but it isn’t sold as food grade.`, alts: [
     [...depot.bucket, `The earlier pick, rated 4.7★ from 1,742 and made from FDA-approved material: with Home Depot’s orange lid in the lids row, ${depotPair} a bucket. Online orders take two or more.`],
     [...lowes.bucket, `The Lowe’s choice: Lowe’s lists the gasketed lid in the lids row as its fit, so the pair is ${lowesPair}.`],
     ['Leaktite 5-gallon food-grade bucket', '1 white 70 mil bucket, Item #1038817', 748, 'Lowe’s', 'https://www.lowes.com/pd/Leaktite-5-gal-70mil-Food-Safe-White-Bucket/5013212247', D5, 'Home Depot’s 70 mil pail at Lowe’s, rated 4.8★ from 209, but the Leaktite lid Lowe’s sells for it is the screw-top in the lids row.'],
@@ -294,11 +301,11 @@ const bucketFruiting = ['Bucket and fruiting', [
     ['Tractor Supply 5 gal. utility bucket', '1 white bucket, Item #2224579', 689, 'Tractor Supply', 'https://www.tractorsupply.com/tsc/product/tractor-supply-co-pail-5-gal-2224579', D6, `Rated 4.7★ from 747, and food grade and 70 mil by Tractor Supply’s answers. At your local store it was two for $8 at checkout, with a <a href="${tractorLid}">$2.99 lid</a>: ${tractorPair} a bucket in pairs, and $23.86 for three with lids, $4.90 more than Menards.`],
     ['Leaktite 5 gal white pail', '1 bucket, now titled “Food Safe”', 598, 'Home Depot', 'https://www.homedepot.com/p/202264041', D, 'The same price as Home Depot’s 70 mil pail, if that one is out of stock.'],
     ['Leaktite food-safe 5 gal bucket', '1 bucket', 680, 'DK Hardware', 'https://www.dkhardware.com/leaktite-1018662-food-safe-bucket-white-5-gal-white-product-5515848.html', D, '$2.96 more than the pick, plus shipping.'],
-    ['United Solutions 5-gallon utility buckets', '4 white buckets, no lids', 1374, 'eBay', 'https://www.ebay.com/itm/398158455946', D7, '$3.44 a bucket with free delivery, 40¢ less than the pick, from a seller with 99.7% positive feedback and 30-day returns at your cost. But it comes without lids, you buy four, the listing makes no food-grade claim, and two were left. With three Menards lids, if they fit, three buckets cost $21.18 this way, $2.22 more than the pick’s three, and you get a spare bucket. Only if you’d use all four with lids does it come out ahead: $23.66 against $25.28. An eight-pack was $24.00, or $3.00 a bucket.'],
+    ['United Solutions 5-gallon utility buckets', '4 white buckets, no lids', 1374, 'eBay', 'https://www.ebay.com/itm/398158455946', D7, '$3.44 a bucket with free delivery, 40¢ less than the pick, from a seller with 99.7% positive feedback and 30-day returns at your cost. With four Menards lids, if they fit, your four come to $23.66, $1.62 less than four from Menards, but the listing makes no food-grade claim, it comes without lids, and two were left. An eight-pack was $24.00, or $3.00 a bucket.'],
     ['MKS Plastics 5-gallon buckets with lids', '3 white 90 mil pails', 3999, 'Amazon', 'https://www.amazon.com/dp/B0CHKX1NT9', D6, 'The earlier Amazon best value, rated 4.4★ from 904, but it isn’t Prime and its delivery is added at checkout.'],
     ['EconoHome food-grade bucket with lid', '1 × 5 gal, about 90 mil', 1499, 'Amazon', 'https://www.amazon.com/dp/B0H5M5F2N9', D6, '$19.98 delivery on top, about $35 for one bucket. EconoHome’s two-pack was $29.99 with the same $19.98 delivery from a third-party seller, rated 4.4★ from 845: about $25 a bucket.']
   ] },
-  { need: 'Bucket lids', pick: 'bucket-lid', per: [3, 'a lid'], why: 'Three white snap-on lids from Menards, one per bucket: Menards lists this lid with the Century bucket, and it fits 3½ and 5-gallon pails. Tinley Park had 119 in stock when checked. Amazon’s lids cost at least twice as much. Like Home Depot’s orange lid, it makes no food-safe claim.',
+  { need: 'Bucket lids', pick: 'bucket-lid', per: [1, 'a lid'], why: 'A white snap-on lid from Menards for each of the four buckets: Menards lists it with the Century bucket, and it fits 3½ and 5-gallon pails. Tinley Park had 119 in stock when checked. Amazon’s lids cost at least twice as much. Like Home Depot’s orange lid, it makes no food-safe claim, but it sits above the grain: each bucket is filled to about 4 of its 5 gallons.',
     top: ['Gamma Seal lid', '1 screw-top lid with two gaskets, #4122P', 899, 'Menards', menardsAisle('the-gamma-seal-reg-lid/4122p/p-1527143413204-c-7113.htm'), D6, 'For the rye buckets you open for every batch of jars: snap its ring onto the rim once, then the lid spins on and off by hand. Menards lists it with the Century bucket, and Gamma Seal says it fits virtually any 3½–7 gallon bucket. Tinley Park had only four in stock when checked. Menards doesn’t call it food safe, though Tractor Supply sells Gamma Seal lids as food-safe.'], alts: [
     [...depot.lid, 'The earlier pick, rated 4.5★ from 3,319 and sold for Home Depot’s orange Homer pail: 50¢ less a lid, but at a second store, and whether it fits the Century bucket wasn’t checked.'],
     ['Leaktite screw-top lid', '1 black food-safe lid with two gaskets, #303808738', 598, 'Home Depot', 'https://www.homedepot.com/p/Bucket-Companion-5-gal-Black-Paint-Bucket-Lid-LD5GRLBK006/303808738', D6, 'The earlier upgrade, rated 4.4★ from 1,657: Leaktite’s food-safe screw-top for its own buckets, $3.01 less than the Gamma Seal. Whether it fits the Century bucket wasn’t checked, and a buyer reports Gamma Seal lids don’t fit Leaktite’s bucket.'],
@@ -309,14 +316,15 @@ const bucketFruiting = ['Bucket and fruiting', [
     ['United Solutions white 5-gallon lid', '1 lid', 244, 'Walmart', 'https://www.walmart.com/ip/seort/928870811', D, '4¢ less than the pick for one lid, at another store; from search results.'],
     ['Rocky Mountain Goods food-grade lid', '1 white snap-on lid for 3½–7 gal pails', 895, 'Amazon', 'https://www.amazon.com/dp/B0DW1Y6Y8P', D6, 'Sold as food grade and FDA compliant, rated 4.4★ from 87, with free delivery: one lid at a time on Amazon, $6.47 more than the pick.']
   ] },
-  { need: '2-gallon buckets', pick: 'bucket-2', per: [6, 'a bucket with lid'], why: 'Six white food-grade pails, 70 mil, with airtight lids: about $6.50 a bucket once the $13.99 delivery is added, the cheapest food-grade 2-gallon bucket found. Drill two or three for fruiting and keep the rest.', alts: [
-    [...lowes.bucket2, `With the ${money(lowes.lid2[2])} easy-off lid Lowe’s lists as its fit (Item #970568), ${money(lowesSmallEach)} a bucket, with no delivery and only as many as you drill.`],
+  { need: '2-gallon buckets', pick: 'bucket-2', per: [1, 'a bucket with lid'], why: `United Solutions’ BPA-free food-grade pail and the ${money(lowes.lid2[2])} snap-on lid Lowe’s lists as its fit: ${money(lowesSmallEach)} a bucket, so the four in your handbook come to ${money(smallFour)}, ${money(amazonSixPack.cents - smallFour)} less than Amazon’s food-grade six-pack delivered.${sixGap > 0 ? ` The six-pack works out ${sixGap < 100 ? `${sixGap}¢` : money(sixGap)} less a bucket, but only if you’d use all six.` : ''} Lowe’s had 64 buckets and 4 lids in stock for pickup when checked, and the pail is rated 4.6★ from 906 across its sizes. Menards’ own 2-gallon bucket costs less but isn’t sold as food safe.`, alts: [
+    ['Menards 2-gallon bucket', '1 green bucket, 70 mil HDPE, SKU 6482915', 249, 'Menards', 'https://www.menards.com/main/grocery-home/menards-collectibles/menards-at-work/menards-reg-2-gallon-bucket/20-2104-p1/p-1495089023150-c-13322.htm', D7, `The cheapest found: with the <a href="${menardsAisle('century-container-2-gallon-bucket-white-lid-with-gasket/20-255401/p-1495089023208-c-7113.htm')}">$1.49 Century Container gasket lid</a> Menards says fits it, four come to $17.41. But neither is sold as food safe, Tinley Park had one bucket in stock, and the lids come in fives, shipped to the store by about December 15.`],
+    ['The Home Depot 2 gal. white holiday bucket', '1 bucket, no lid, PN0287', 188, 'Home Depot', 'https://www.homedepot.com/p/The-Home-Depot-2-Gal-White-Holiday-Bucket-PN0287/342600745', D7, 'On sale from $2.88 and rated 4.8★ from 489, but sold with no food-safe claim, and Home Depot’s 2-gallon lid is orange, $2.86, with little stock nearby.'],
     ['MKS Plastics 2-gallon buckets', '5 pails with gasketed lids', 2599, 'Amazon', 'https://www.amazon.com/dp/B0FQFYMLHV', D, 'An earlier pick: with $13.99 delivery, about $8 a bucket.'],
     ['FastRack 2-gallon fermenting bucket', '1 food-grade bucket with lid', 1721, 'Amazon', 'https://www.amazon.com/dp/B0064O8WWE', D, 'One bucket delivered free, rated 4.2★ from 1,258, at more than twice the price each.'],
     ['House Naturals food-grade pails', '5 × 2 gal with screw-on lids', 4477, 'Amazon', 'https://www.amazon.com/dp/B0D7KLMD8R', D, 'Screw-on lids; with delivery about twice as much a bucket, with only 16 ratings (4.2★).'],
     ['House Naturals food-grade pails', '5 × 2 gal with screw-on lids', 6375, 'Walmart', 'https://www.walmart.com/ip/18415024441', '2026-12-02', 'About twice as much a bucket.'],
     ['U.S. Plastic 2-gallon bucket and lid', 'white HDPE bucket #18103 and lid #18105', 802, 'U.S. Plastic', 'https://www.usplastic.com/catalog/item.aspx?itemid=149532', D, 'FDA-compliant resin, at $8.02 a set before shipping.'],
-    ['Leaktite 2 gal white paint bucket', '1 bucket, no lid', 498, 'Home Depot', 'https://homedepot.com/p/Leaktite-2-Gallon-White-Paint-Bucket-2GL-WHITE-PAIL/202264039', D, 'In stores, but sold for paint, with no food-safe claim.'],
+    ['Leaktite 2 gal white paint bucket', '1 bucket, no lid', 398, 'Home Depot', 'https://homedepot.com/p/Leaktite-2-Gallon-White-Paint-Bucket-2GL-WHITE-PAIL/202264039', D7, 'Rated 4.6★ from 614 and in stock nearby, but sold for paint, with no food-safe claim.'],
     ['ePackageSupply white 2 gallon bucket', '1 BPA-free HDPE bucket, no lid', 495, 'ePackageSupply', 'https://epackagesupply.com/products/white-2-gallon-bucket-1-count', D, 'Lids and shipping extra; from search results.']
   ] },
   { need: 'Hardwood pellets', pick: 'hardwood', per: [40, 'a pound'], why: `The cheapest 40 lb bag found, in stock at the Tinley Park store and tested to PFI premium standards: enough for ${40 / R.bucket.pelletsLb} five-gallon buckets. Amazon’s pellets cost about four times as much a pound or more. The brand varies, so check the bag says hardwood with no additives.`, alts: [

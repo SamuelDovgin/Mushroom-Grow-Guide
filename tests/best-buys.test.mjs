@@ -139,10 +139,12 @@ test('my gear: every best-buys row has a status, and the lists agree on what is 
   const variant = variantById.get(defaultVariant);
   const toBuy = variantRows(variant, state).flatMap(([, , items]) => items).filter(row => row.tier === 'now' && !row.owned && !row.skip);
   assert.deepEqual(toBuy.map(row => row.id).sort(), [...need].sort());
-  // With your own grain the list buys a 5-gallon bucket for mixing and one for each share of the rye, each with a lid.
-  const { ryeBuckets } = await import('../local-pickup.js');
+  // With your own grain the list buys a 5-gallon bucket for mixing, one for each share of the rye and one for the wheat,
+  // each with a lid, and a 2-gallon bucket with its lid for each bucket in the handbook.
+  const { ryeBuckets, wheatBuckets } = await import('../local-pickup.js');
   const listed = id => toBuy.find(row => row.id === id);
-  assert.equal(listed('bucket').qty, 1 + ryeBuckets, 'buckets for mixing and the rye');
+  assert.equal(listed('bucket').qty, 1 + ryeBuckets + wheatBuckets, 'buckets for mixing, the rye and the wheat');
+  assert.equal(listed('bucket-2').qty * rows.find(row => row.pick === 'bucket-2').per[0], R.bucketPlan.buckets.length, 'a 2-gallon bucket for each in the handbook');
   assert.equal(listed('bucket-lid').qty * rows.find(row => row.pick === 'bucket-lid').per[0], listed('bucket').qty, 'a lid for every bucket');
   // A tick wins: something bought turns grey, and unticking something you had makes it needed.
   const ticked = withDefaults({ have: { alcohol: true, gloves: false, 'hole-saw': false } });

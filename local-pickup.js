@@ -119,7 +119,7 @@ export const azureWith = (lines = []) => {
 };
 
 // Groceries to cook with, not for the mushrooms. The rye alone is $22.30 short of Azure's $50 line, and food you would eat
-// anyway costs less than the fee it drops. Two ways to clear it, both suggested and neither chosen. Each option's lines are
+// anyway costs less than the fee it drops. Two ways to clear it. On 2026-12-07 you said you’ll store a 25 lb bag of wheat berries, so Your list buys its bucket. Each option's lines are
 // shaped like the order's, [id, product, pack, USD cents each, how many, product URL, note], checked on Azure's product pages,
 // all in stock; the 25 lb bag is the wheat row above, so its price is typed once. "elsewhere" has one entry per line: the
 // same thing at its maker's own shop, read the same day before shipping, [store, product, pack, USD cents, URL]. The flours
@@ -128,7 +128,10 @@ export const azureWith = (lines = []) => {
 export const azureGroceriesChecked = '2026-12-06';
 // Azure's label weighs a quarter cup of this wheat at 45 g, so a US gallon (64 quarter cups) holds about 6.3 lb.
 export const wheatLbPerGallon = 45 * 64 / 453.59237;
-const [, wheatName, wheatPack, wheatCents, wheatUrl] = localPickup.find(([id]) => id === 'wheat');
+const [, wheatName, wheatPack, wheatCents, wheatUrl, , , wheatPounds] = localPickup.find(([id]) => id === 'wheat');
+// The 25 lb bag of wheat berries you’ll store (2026-12-07) gets lidded 5-gallon buckets of its own, as the rye does.
+export const wheatLb = wheatPounds;
+export const wheatBuckets = Math.ceil(wheatLb / (5 * wheatLbPerGallon));
 const wheatBerries = 'food/grains/wheat/hard-red-wheat-berries/hard-red-wheat-organic/11656';
 const cookWheat = 'Whole berries to cook: Azure says to simmer 1 cup in 3 cups of boiling water for about 2 hours, or 50–60 minutes if presoaked.';
 const greatRiver = 'https://greatrivermilling.com/products/organic-hard-red-spring-wheat-berries';

@@ -9,7 +9,7 @@ import { R, firstOrder } from './route.js';
 import { catalog, price, money } from './cart.js';
 import { grams, gramsPerPound } from './journal.js';
 import { gear, isSkipped } from './my-gear.js';
-import { ryeBuckets, ryeLbPerBucket } from './local-pickup.js';
+import { ryeBuckets, ryeLbPerBucket, wheatBuckets, wheatLb } from './local-pickup.js';
 
 const S = R.bucketPlan, G = R.grainJar;
 const perLb = id => price(id) / parseFloat(catalog.get(id)[2]);
@@ -50,10 +50,10 @@ const lids = ['Broth jars, with lids you make', 'now', [
 // Making your own grain adds the lidded buckets that hold the bulk rye.
 const buckets = ownGrain => ['Buckets and fruiting', 'now', [
   ownGrain
-    ? ['bucket', 1 + ryeBuckets, `One kept undrilled, for mixing and for soaking a bucket between flushes, and ${ryeBuckets === 2 ? 'two' : ryeBuckets} that keep the ${ryeBuckets * ryeLbPerBucket} lb of rye dry and sealed, ${ryeLbPerBucket} lb each. The pellets heat in a pot, not in a bucket: no boiling water unless the bucket is rated for it.`]
+    ? ['bucket', 1 + ryeBuckets + wheatBuckets, `One kept undrilled, for mixing and for soaking a bucket between flushes, ${ryeBuckets === 2 ? 'two' : ryeBuckets} that keep the ${ryeBuckets * ryeLbPerBucket} lb of rye dry and sealed, ${ryeLbPerBucket} lb each, and ${wheatBuckets === 1 ? 'one' : wheatBuckets} for the ${wheatLb} lb bag of wheat berries. The pellets heat in a pot, not in a bucket: no boiling water unless the bucket is rated for it.`]
     : ['bucket', 1, 'Kept undrilled, for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in here: no boiling water unless the bucket is rated for it.'],
-  ['bucket-lid', 1, ownGrain ? 'One lid for each bucket.' : 'Three lids: one keeps the undrilled bucket covered between uses, and two are spares.'],
-  ['bucket-2', 1, `Four ${S.gallons}-gallon pails with lids, two per species. Pearl oyster gets ${S.oyster.holes} side holes of ${S.oyster.holeIn} inch, lion’s mane ${S.lion.holes} of ${S.lion.holeIn} inches, as your bucket handbook shows.`],
+  ['bucket-lid', ownGrain ? 1 + ryeBuckets + wheatBuckets : 1, ownGrain ? 'One lid for each bucket.' : 'Keeps the undrilled bucket covered between uses.'],
+  ['bucket-2', S.buckets.length, `Four ${S.gallons}-gallon pails with lids, two per species. Pearl oyster gets ${S.oyster.holes} side holes of ${S.oyster.holeIn} inch, lion’s mane ${S.lion.holes} of ${S.lion.holeIn} inches, as your bucket handbook shows.`],
   ['hardwood', 1, `Weigh out ${grams(S.pelletsG)} plain pellets per bucket. A 40 lb bag makes about ${Math.floor(40 * gramsPerPound / S.pelletsG)} full batches.`],
   ['clear-bag', 1, 'Drape one loosely over each lidded bucket from packing through fruiting. Wash it between batches.'],
   ['hygrometer', 1, 'Room temperature and humidity at the bucket.'],
