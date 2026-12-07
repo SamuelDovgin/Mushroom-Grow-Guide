@@ -97,7 +97,7 @@ export const amazonBestBuys = {
   },
   'stir-plate': {
     value: ['pick', 4.5, 883],
-    cheap: ['B07J59QVGQ', 'ANZESER compact magnetic stirrer', '1 plate with a PTFE stir bar', 1899, 4.5, 2073, { priceChecked: '2026-12-07' }]
+    cheap: ['B07J59QVGQ', 'ANZESER compact magnetic stirrer', '1 plate with a PTFE stir bar', 1899, 4.5, 2073, { priceChecked: '2026-12-07', note: 'One bar, so a second jar needs more. With a $5.67 ten-pack of bars it comes to $24.66, more than the four-bar set.' }]
   },
   cryovials: {
     value: ['pick', 4.2, 17, { units: 100 }],
