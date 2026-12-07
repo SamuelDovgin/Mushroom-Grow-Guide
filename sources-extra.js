@@ -1,5 +1,7 @@
 // Sources added for the plan, the run sheet, records and trials. [label, url]
 export const extraSources = {
+  caryPail: ['The Cary Company · A 90 mil HDPE 5-gallon pail, rated to withstand up to 180 °F', 'https://www.thecarycompany.com/5-gallon-pink-plastic-pails-bulk'],
+  caryPail2: ['The Cary Company · A 65 mil HDPE 2-gallon pail, rated for hot fills up to 130 °F', 'https://www.thecarycompany.com/2-gallon-natural-plastic-pail-65-mil-metal-handle'],
   pennStateCultures: ['Penn State · Care and handling of cultures of the cultivated mushroom (Royse and Wilkinson)', 'https://plantpath.psu.edu/about/facilities/mushroom/cultures-spawn/care-handling.pdf'],
   laMycosphereLc: ['La Mycosphère · Liquid culture: recipes, method and the mistakes to avoid', 'https://lamycosphere.com/en/blogs/the-futur-is-fungi/culture-liquide-de-mycelium-recette-methode-pro-erreurs-a-eviter'],
   liquidFungiFaq: ['Liquid Fungi · FAQ: G2 cultures and mother cultures rotated every three months', 'https://liquidfungi.com/apps/frequently-asked-questions'],

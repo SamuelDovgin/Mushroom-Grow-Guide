@@ -6,7 +6,7 @@ import { R } from './route.js';
 import { displayDate, escape, grams, gramsPerPound, isBucketGrow, methods, yieldOf } from './journal.js';
 import { substrateMix } from './calc.js';
 import { catalog, money, price } from './cart.js';
-import { amazonSixPack, lowesSmallEach } from './best-buys.js';
+import { amazonSixPack, lowesSmallEach, pailCount } from './best-buys.js';
 import { azureCents, azureElsewhere, withDropShipping } from './local-pickup.js';
 import { gearStatus, gearWords } from './my-gear.js';
 import { link } from './tools.js';
@@ -54,6 +54,7 @@ const steps = items => `<ol class="steps">${items.map(([title, text]) => `<li><h
 
 // Newest first: [date, what changed]. Home shows the first date as the handbook's last revision.
 export const handbookRevisions = [
+  ['2026-12-07', `Six ${plan.gallons}-gallon pails now, ${inWords(plan.buckets.length)} in use and ${inWords(plan.spares)} spares. The pellets can take their boiling water in the undrilled ${plan.prepGallons}-gallon bucket instead of the pot, probed and logged the same way.`],
   ['2026-12-05', `Handbook adopted. Four buckets (${plan.buckets.join(', ')}), the undrilled ${plan.prepGallons}-gallon bucket, the measured heat hold, cover options, fruiting settings, flush and soak steps, planning targets, cleaning and bleach, troubleshooting and records all come from your handbook. First harvest data is pending.`],
   ['2026-12-04', `First plan recorded. The ${plan.gallons}-gallon buckets and the washable, untaped cover became the setup for both species, with starting fill weights, holes, spawn rates and temperatures.`]
 ];
@@ -101,7 +102,7 @@ function onList(state, ids, skipNote = '') {
 function setupSection(state) {
   const system = [
     ['Species', `${R.parent.name} (<i>${R.parent.latin}</i>), your kit clone ${R.parent.code}, and ${lionName} (<i>${R.second.latin}</i>), ${R.second.code}.`],
-    ['Containers', `Four identical ${plan.gallons}-gallon food-grade HDPE buckets with lids, two per species: ${plan.buckets.join(', ')}. One undrilled ${plan.prepGallons}-gallon bucket for mixing and soaks.`],
+    ['Containers', `${capital(inWords(plan.buckets.length + plan.spares))} identical ${plan.gallons}-gallon food-grade HDPE buckets with lids: ${inWords(plan.buckets.length)} in use, two per species (${plan.buckets.join(', ')}), and ${inWords(plan.spares)} spares. One undrilled ${plan.prepGallons}-gallon bucket for mixing and soaks, and for the pellets’ boiling water if you skip the pot.`],
     ['Substrate', 'Plain, untreated hardwood pellets for both. Chopped wheat straw is an optional oyster trial.'],
     ['Cover', 'A reusable, clear, loosely vented cover over each closed bucket. No tape.'],
     ['Inoculum', 'Clean, fully colonized rye or millet grain spawn, from your own culture bank in time. Bought spawn works too.'],
@@ -155,9 +156,9 @@ function equipmentSection(state) {
   return `<section class="lab-section">
     ${heading('equipment', 'What the four buckets need, what your shopping list says you have, and how to drill each species.')}
     ${stackTable('Equipment', ['Item', 'What you need', 'On your list'], [
-      ['Food-grade buckets with lids', `4 × ${plan.gallons} US gallons (${liters} L each), HDPE, new or with a food-only history`, `${onList(state, ['bucket-2'])}<br>${capital(inWords(plan.buckets.length))} from Lowe’s with lids: ${money(plan.buckets.length * lowesSmallEach)}. Amazon’s six-pack delivered: ${money(amazonSixPack.cents)}. Azure’s, with lids and shipping: ${money(withDropShipping(azureCents(azureElsewhere, ['pails', 'pail', 'pail-lids'])))}, so they’re <a href="#purchase/azure">left out of your Azure order</a>.`],
-      ['Undrilled bucket', `1 × ${plan.prepGallons} US gallons with a lid, food-grade if it touches substrate. For mixing, soaks and the bath between flushes. Boiling water only if it’s rated for it.`, `${onList(state, ['bucket', 'bucket-lid'])}<br>Azure’s 90 mil pail and lid come to ${money(withDropShipping(azureCents(azureElsewhere, ['pail-5', 'pail-5-lid'])))} with shipping, so they’re <a href="#purchase/azure">left out of your Azure order</a> too.`],
-      ['Heat-rated pot with a lid', `For the heat hold: a stock pot big enough for a batch (it fills most of a ${plan.gallons}-gallon bucket), or your canner’s pot used as a plain pot`, 'Your own'],
+      ['Food-grade buckets with lids', `${pailCount} × ${plan.gallons} US gallons (${liters} L each), HDPE, new or with a food-only history: ${inWords(plan.buckets.length)} in use and ${inWords(plan.spares)} spares`, `${onList(state, ['bucket-2'])}<br>${capital(inWords(pailCount))} from Walmart with Lowe’s lids: ${money(pailCount * price('bucket-2'))}. Lowe’s own food-grade pails with the same lids: ${money(pailCount * lowesSmallEach)}. Amazon’s six-pack delivered: ${money(amazonSixPack.cents)}. Azure’s four, with lids and shipping: ${money(withDropShipping(azureCents(azureElsewhere, ['pails', 'pail', 'pail-lids'])))}, so they’re <a href="#purchase/azure">left out of your Azure order</a>.`],
+      ['Undrilled bucket', `1 × ${plan.prepGallons} US gallons with a lid, food-grade if it touches substrate. For mixing, soaks and the bath between flushes, and for the pellets’ boiling water if you skip the pot: plastic pails are rated well below boiling, so stand it where it will stay before you pour and leave it until it cools.`, `${onList(state, ['bucket', 'bucket-lid'])}<br>Azure’s 90 mil pail and lid come to ${money(withDropShipping(azureCents(azureElsewhere, ['pail-5', 'pail-5-lid'])))} with shipping, so they’re <a href="#purchase/azure">left out of your Azure order</a> too.`],
+      ['Heat-rated pot with a lid', `For the heat hold: a stock pot big enough for a batch (it fills most of a ${plan.gallons}-gallon bucket), or your canner’s pot used as a plain pot. Or skip it and <a href="#bucket-plan/prep">pour into the undrilled bucket</a>.`, 'Your own'],
       ['Drill and bits', `A ${oyster.holeIn}-inch bit, a ${lion.holeIn}-inch hole saw, and an optional ${plan.drainIn}-inch bit for drains`, 'Your own'],
       ['Reusable clear covers', '4 thick, washable clear bags, or clear vented totes', onList(state, ['clear-bag'])],
       ['Plain hardwood pellets', 'Untreated, with nothing added', onList(state, ['hardwood'])],
@@ -177,8 +178,8 @@ function equipmentSection(state) {
       ['Drains, if you want them', `A few ${plan.drainIn}-inch holes in the base and a washable drip tray help if you plan to soak. If you leave the base whole, tip the bucket and drain it through the side holes after a soak.`],
       ['Wash, sanitize and label', 'Wash and sanitize the bucket and lid, then drain and dry them as the product label says. Label each bucket with its species and ID.']
     ])}
-    <p>Never pressure-cook an ordinary HDPE bucket, or fill one with boiling water, unless it’s rated for that temperature. Keep each species to its own hole pattern; lids and covers can swap after cleaning. Skip any bucket that once held paint, chemicals or anything unknown.</p>
-    ${sourcesLine('bucket', 'reusableBucketTrial')}
+    <p>Never pressure-cook an ordinary HDPE bucket. Boiling water goes only into the undrilled bucket, for the pellets, <a href="#bucket-plan/prep">stood where it will stay and left until it cools</a>. Keep each species to its own hole pattern; lids and covers can swap after cleaning. Skip any bucket that once held paint, chemicals or anything unknown.</p>
+    ${sourcesLine('bucket', 'reusableBucketTrial', 'caryPail', 'caryPail2')}
   </section>`;
 }
 
@@ -209,14 +210,15 @@ function recipeSection() {
     <p>Don’t ram dense sawdust into a bucket. Dry-fit the cooled mix before spawning, and if it crowds the lid, weigh what fits and use the matching row.</p>
     ${sub('prep', 'Heat-treat the pellets: a measured trial')}
     ${steps([
-      ['Weigh and set up', 'Use plain hardwood pellets with nothing added or treated. Weigh them into a heat-rated pot with a lid, not a plastic bucket, and weigh out the drinking water.'],
+      ['Weigh and set up', 'Use plain hardwood pellets with nothing added or treated. Weigh them into a heat-rated pot with a lid, or into the undrilled bucket for the pour below, and weigh out the drinking water.'],
       ['Hydrate and hold', `Pour the water in just off the boil, stir, cover, and push the probe into the middle. Hold the core at <strong>${plan.holdF} °F (${plan.holdC} °C) for about ${plan.holdHours} hours</strong>. Wrap the pot in towels to slow the cooling, and warm it gently, stirring, if it drops out of range early. Note the core temperature at the start, every half hour and at the end. Cornell’s most efficient straw method works the same way: bring the bath to 180 °F, turn off the heat and cover it, and it stays in range for about two hours.`],
+      ['Or pour it in the bucket', `Stand the undrilled ${plan.prepGallons}-gallon bucket, pellets in, where it will stay, on the floor or in the tub. Pour the water in just off the boil, stir, push the probe into the middle, and rest the lid on top without snapping it down: a sealed lid sucks down hard as it cools. Wrap the bucket in towels or stand it in a cooler, and log the core as above. Plastic pails are rated well below boiling, so don’t lift or carry the bucket until it’s cool. It can’t be rewarmed, so if the core drops below ${plan.holdF.split('–')[0]} °F early, log the shorter hold. Once it’s cool, mix in the spawn in the same bucket.`],
       ['No probe yet?', 'The first plan’s way still treats the pellets: boiling water, covered, cooled overnight. Log it as unmeasured, since you won’t know the temperature or time it reached.'],
       ['Cool, then check', 'Let it cool to room temperature with the lid on, typically overnight. Spawn only once it’s cool and no water is standing; drain and record anything that pools. It should feel evenly damp and hold together lightly when squeezed.'],
       ['Keep it plain', 'No bran, soy hulls or coffee grounds in this low-tech trial: richer mixes contaminate more easily and normally go in sterilizable, filtered containers. If the heat step fails again and again, switch to a documented sterilized-hardwood method. Field &amp; Forest recommends sterilized sawdust or pellets for lion’s mane.']
     ])}
     <p>This hold adapts a straw pasteurization benchmark; it is not a tested pellet protocol. Field &amp; Forest’s low-tech oyster blocks use boiling water on fuel pellets the same way.</p>
-    ${sourcesLine('cornellMethods', 'ffOysterDiy', 'ffLionGrain')}
+    ${sourcesLine('cornellMethods', 'ffOysterDiy', 'ffLionGrain', 'caryPail', 'caryPail2')}
   </section>`;
 }
 

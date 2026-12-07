@@ -178,10 +178,11 @@ const steps = [
   { id: 'food', icon: 'pot', when: 'The night before packing', title: 'Heat-treat the pellets', figure: heat, options: true,
     what: `Hydrate plain hardwood pellets in a heat-rated pot, hold them hot for about ${S.holdHours} hours, then let them cool completely.`,
     todo: () => [
-      `For each ${S.gallons}-gallon bucket, weigh ${grams(S.pelletsG)} of plain hardwood pellets into a heat-rated pot with a lid, not a plastic bucket, and weigh out ${grams(S.waterG)} of drinking water.`,
+      `For each ${S.gallons}-gallon bucket, weigh ${grams(S.pelletsG)} of plain hardwood pellets into a heat-rated pot with a lid, or into the undrilled bucket if you pour there, and weigh out ${grams(S.waterG)} of drinking water.`,
       `Pour the water in just off the boil, stir, cover, and push a probe thermometer into the middle. Hold the core at ${S.holdF} °F (${S.holdC} °C) for about ${S.holdHours} hours: wrap the pot in towels, and warm it gently, stirring, if it drops out of range early.`,
       'Write down the core temperature at the start, every half hour and at the end.',
       'Wear oven mitts, keep children and pets away, and never carry a pot of boiling water.',
+      'Pouring in the bucket? Stand it where it will stay first, rest the lid on without snapping it down, and leave it until it’s cool. It can’t be rewarmed, so log a hold that drops early as short. <a href="#bucket-plan/prep">The bucket pour in your handbook</a>',
       'Let it cool with the lid on, usually overnight. It is ready when it is cool, evenly damp and holds together lightly when squeezed. Drain off any water that pools.',
       'No probe yet? Pour on water at a full boil, cover the pot and let it cool overnight, as the first plan did, and log the batch as unmeasured. <a href="#bucket-plan/prep">The heat step in your handbook</a>'],
     done: 'Cool, damp sawdust with no standing water, and the hold’s temperatures written down.', ifNot: ['#fix/colonizing', 'Too wet or too dry'],

@@ -5,7 +5,7 @@
 // and leaves skipped items out of every list total. A "Have it" tick on the page wins over this in that browser.
 // Change a status here when your plans change.
 import { price, money } from './cart.js';
-import { amazonSixPack, bestBuys, depotPair, lowesPair, lowesSmallEach, tractorPair, walmartPair } from './best-buys.js';
+import { amazonSixPack, bestBuys, depotPair, lowesPair, lowesSmallEach, menardsPair, pailCount, tractorPair, walmartPair } from './best-buys.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
 import { ryeBuckets, ryeLbPerBucket, wheatBuckets, wheatLb } from './local-pickup.js';
 import { R } from './route.js';
@@ -19,7 +19,8 @@ const vialBag = { cents: amazonBestBuys.cryovials.cheap[3], units: amazonBestBuy
 const bestRow = id => bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id);
 const onePrice = id => Math.round(price(id) / (bestRow(id)?.per?.[0] ?? 1));
 // The 5-gallon buckets: one undrilled for mixing, and the ones that hold the bulk rye and wheat, each with a lid.
-const words = ['no', 'one', 'two', 'three', 'four', 'five'];
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const capital = text => text[0].toUpperCase() + text.slice(1);
 const grainBuckets = ryeBuckets + wheatBuckets;
 const bigBuckets = 1 + grainBuckets;
 const screwTop = bestRow('bucket-lid').top[2];
@@ -67,9 +68,9 @@ export const gear = {
   'rye-bags': ['skip', 'You’re making grain in jars.'],
   'filter-bags': ['skip', 'No bags: grain goes in jars.'],
   // Bucket and fruiting
-  bucket: ['need', `${words[bigBuckets][0].toUpperCase() + words[bigBuckets].slice(1)}: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, ${words[wheatBuckets]} for the ${wheatLb} lb bag of wheat berries, and one kept undrilled for mixing and for soaking a bucket between flushes. The pellets heat in a pot, not in a bucket. Pick them up at Menards with the pellets: ${money(onePrice('bucket') + onePrice('bucket-lid'))} a bucket with its lid, ${money(bigBuckets * (onePrice('bucket') + onePrice('bucket-lid')))} for all ${words[bigBuckets]}. Menards sells them as food safe.`, [], `Or ${walmartPair} a bucket with its lid at Walmart (60 mil), ${tractorPair} at Tractor Supply in pairs, ${depotPair} at Home Depot or ${lowesPair} at Lowe’s`],
-  'bucket-lid': ['need', `One per bucket. You’ll open the rye buckets for every batch of jars and the wheat whenever you use it, and the screw-top upgrade on this row opens by hand and seals with two gaskets, for ${money(screwTop - onePrice('bucket-lid')).replace(/\.00$/, '')} more a lid.`, [], `Or screw-tops on the grain buckets: ${money(grainBuckets * screwTop + onePrice('bucket-lid'))} for all ${words[bigBuckets]} lids`],
-  'bucket-2': ['need', `Four at Lowe’s with lids: ${money(R.bucketPlan.buckets.length * lowesSmallEach)}, against ${money(amazonSixPack.cents)} for Amazon’s food-grade six-pack delivered. The cheaper 2-gallon buckets at Menards and Walmart aren’t sold as food safe.`, [], `Or Amazon’s six food-grade pails with lids, ${money(amazonSixPack.cents)} delivered`],
+  bucket: ['need', `Walmart’s four-pack: ${words[ryeBuckets]} to hold the ${ryeBuckets * ryeLbPerBucket} lb bag of rye, ${ryeLbPerBucket} lb each, ${words[wheatBuckets]} for the ${wheatLb} lb bag of wheat berries, and one kept undrilled for the pellets, mixing and soaking a bucket between flushes. ${money(onePrice('bucket'))} a bucket, sold as food grade; with the gasketed lids, ${money(onePrice('bucket') + onePrice('bucket-lid'))} a bucket, ${money(bigBuckets * (onePrice('bucket') + onePrice('bucket-lid')))} for all ${words[bigBuckets]}. Put them in the Walmart order with the 2-gallon pails, so it ships free.`, [], `Or ${menardsPair} a bucket with a lid with no gasket at Menards (90 mil), ${walmartPair} at Walmart (60 mil), ${tractorPair} at Tractor Supply in pairs, ${depotPair} at Home Depot or ${lowesPair} at Lowe’s`],
+  'bucket-lid': ['need', `One per bucket, with a food-grade gasket that keeps bugs and damp out of the grain. Lowe’s lists it for its own United Solutions buckets, so press one onto a Walmart bucket before you open the rest. Gasketed lids grip hard: the bucket opener in this row pries them off, and the screw-top upgrade opens by hand, for ${money(screwTop - onePrice('bucket-lid')).replace(/\.00$/, '')} more a lid. While the pellets are hot in the mixing bucket, rest its lid on without snapping it down.`, [], `Or screw-tops on the grain buckets: ${money(grainBuckets * screwTop + onePrice('bucket-lid'))} for all ${words[bigBuckets]} lids`],
+  'bucket-2': ['need', `${capital(words[pailCount])} from Walmart with Lowe’s lids, ${words[R.bucketPlan.buckets.length]} for the handbook and ${words[R.bucketPlan.spares]} spares: ${money(pailCount * onePrice('bucket-2'))}, against ${money(pailCount * lowesSmallEach)} for Lowe’s own food-grade pails with the same lids and ${money(amazonSixPack.cents)} for Amazon’s food-grade six-pack delivered. A buyer’s photo shows the Walmart pail’s own Food Grade, BPA Free label.`, [], `Or Lowe’s food-grade pails with the same lids, ${money(pailCount * lowesSmallEach)} for ${words[pailCount]}`],
   hardwood: ['need', ''],
   'clear-bag': ['have', 'A trash or grocery bag you own, if you can see through it: pins need light, and mushrooms kept dark grow long stems and pale caps.', ['blueLight2026']],
   mister: ['maybe', 'Your spray bottles do for alcohol; a continuous mister lays an even fog instead of a jet. Keep one bottle for alcohol and another for water.'],

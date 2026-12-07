@@ -1,5 +1,5 @@
 import { R } from './route.js';
-import { bestBuys, lowes, menardsAisle } from './best-buys.js';
+import { bestBuys, lowes, walmart as walmartListings } from './best-buys.js';
 import { amazonBestBuys, amazonBestChecked } from './amazon-best-buys.js';
 import { localPickup, localPickupChecked, azureOrder, azureElsewhere, azureOrderChecked, azureGroceries, azureGroceriesChecked } from './local-pickup.js';
 
@@ -170,12 +170,12 @@ export const purchaseCatalog = [
       'For recipes requiring pressure processing. Holds seven quart jars, the same as the 23-quart model. Verify stove compatibility, the correct rack, and the protocol’s operating requirements. Vent a steady stream of steam for 10 minutes before adding the weight, as USDA directs.', '', '2026-12-04'],
     ['integrator-strips', '3M steam integrator strips', '10 Type 5 chemical integrators', 999, 'Midwest Grow Kits', midwest('3m-sterilization-indicator-test-strips-for-autoclaves-and-pressure-cookers-10-pack'), 'culture block',
       'Bury one in the middle of a grain jar. It changes color only after enough time at sterilizing heat, so it shows whether the center of the jar got there. It is a chemical check, not a spore test.', '', '2026-12-04'],
-    ['bucket', 'Food-safe 5-gallon bucket', '1 Century Container 90 mil, lid separate', 384, 'Menards', menardsAisle('century-container-5-gallon-food-safe-bucket/0-307-05/p-1444426310665-c-7113.htm'), 'bucket',
-      'Buy four: two hold the 50 lb bag of rye, 25 lb each, one holds the 25 lb bag of wheat berries, and one stays undrilled for mixing and soaks. Sold as FDA certified, food safe and BPA-free, and made in the USA. Pick them up with the pellets.', '', '2026-12-07'],
-    ['bucket-lid', 'Lid for a 5-gallon bucket', '1 white Encore Plastics snap-on lid', 248, 'Menards', menardsAisle('encore-plastics-snap-on-bucket-lid/1130903/p-1444429978382-c-7113.htm'), 'bucket',
-      'One for each bucket: two on the rye, one on the wheat and one on the mixing bucket. Menards lists this lid with the Century bucket; it fits 3½ and 5-gallon pails and makes no food-safe claim, but it sits above the grain, since each bucket is filled to about 4 of its 5 gallons. The Gamma Seal screw-top fits too.', '', '2026-12-07'],
-    ['bucket-2', 'Food-grade 2-gallon bucket with lid', '1 United Solutions pail, Item #954439, and its lid, Item #970568', lowes.bucket2[2] + lowes.lid2[2], 'Lowe’s', lowes.bucket2[4], 'bucket',
-      'Buy four, two per species, and pick them up at Lowe’s. BPA-free food-grade HDPE, and Lowe’s lists the snap-on lid as its fit. Four cost less this way than any food-grade multipack delivered.', '2 gallon food grade bucket with lid', '2026-12-07'],
+    ['bucket', 'Food-grade 5-gallon buckets', '4 United Solutions buckets, PN0149, lids separate', walmartListings.four[2], 'Walmart', walmartListings.four[4], 'bucket',
+      'Buy the four-pack: two hold the 50 lb bag of rye, 25 lb each, one holds the 25 lb bag of wheat berries, and one stays undrilled for the pellets, mixing and soaks. Walmart sells them as food grade, and with the 2-gallon pails in the same order they ship free.', '5 gallon food grade bucket', '2026-12-07'],
+    ['bucket-lid', 'Gasketed lid for a 5-gallon bucket', '1 United Solutions white lid with a food-grade gasket, Item #954436', lowes.lid[2], 'Lowe’s', lowes.lid[4], 'bucket',
+      'One for each bucket: two on the rye, one on the wheat and one on the mixing bucket. The gasket keeps bugs and damp out of the stored grain. Lowe’s lists it for its own United Solutions buckets, so press one onto a Walmart bucket before you open the rest. It grips hard, so a bucket opener helps; on the mixing bucket, rest it on without snapping it down while the pellets are hot.', '5 gallon bucket lid with gasket', '2026-12-07'],
+    ['bucket-2', 'Food-grade 2-gallon pail with lid', '1 United Solutions pail, PN0171, from a Walmart two-pack, and its Lowe’s lid, Item #970568', walmartListings.pails[2] / 2 + lowes.lid2[2], 'Walmart + Lowe’s', walmartListings.pails[4], 'bucket',
+      'Buy six: three Walmart two-packs and six lids from Lowe’s, four for the handbook, two per species, and two spares. A buyer’s photo shows the pail’s own Food Grade, BPA Free label, and Lowe’s sells the same-size United Solutions pail with this lid as its fit, so press one lid on before you open the rest.', '2 gallon food grade bucket with lid', '2026-12-07'],
     ['log-bit', 'Brad-point bit for plug spawn', '5/16 in, one bit', 750, 'Field & Forest', field('5-16-brad-point-drill-bit'), 'logs',
       'Common size for plug projects. Match drill diameter and depth to your spawn supplier’s instructions.', '', '2026-11-30'],
     ['log-wax', 'Log inoculation sealing wax', 'Small plug wax tub', 300, 'Field & Forest', field('plug-wax'), 'logs',

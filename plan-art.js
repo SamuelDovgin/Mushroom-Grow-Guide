@@ -94,7 +94,7 @@ const yT = t => (350 - (t - 30) * (320 / 220)).toFixed(1);
 const heatMarks = [
   [250, 250, `Canner at 15 psi, ${G.cannerMinutes} min`, 'sterilizes the grain jars', 'sg-f-warn', 34],
   [239, 244, `Instant Pot on High, ${R.pot.minutes} min`, 'sterilizes agar, broth and vials', 'sg-f-warn', 76],
-  [212, 212, 'Water just off the boil', 'poured over the pellets in a pot', 'sg-f-warn', 116],
+  [212, 212, 'Water just off the boil', 'poured over the pellets', 'sg-f-warn', 116],
   [140, 160, 'Heat hold: pellets or straw', `${S.holdF} °F for about ${S.holdHours} hours`, 'sg-f-agar', 170],
   [65, 75, 'Grain and buckets colonize', `grain ${R.grain.colonizeF} °F, buckets ${S.colonizeF} °F`, 'sg-f-soft', 262],
   [62, 66, 'Both species fruit', `${S.fruitF} °F to start`, 'sg-f-water', 300],
