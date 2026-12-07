@@ -16,7 +16,7 @@ import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 const shortcuts = [
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
-  ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with Amazon’s best value and cheapest for every item.', '#purchase/best'],
+  ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with the best value overall from any store and Amazon’s best value and cheapest for every item.', '#purchase/best'],
   ['box', 'Still-air box guide', 'Build the tested box from a clear tote, or pick one to buy.', '#still-air-box'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],

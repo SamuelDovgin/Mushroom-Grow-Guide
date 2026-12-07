@@ -99,17 +99,20 @@ test('best buys: the shopping page renders a row for every pick, marks it once a
   const { purchasePage } = await import('../purchase.js');
   const html = purchasePage(withDefaults());
   assert.match(html, /id="purchase-best"/);
-  assert.match(html, /<th scope="col">Amazon best value<\/th><th scope="col">Amazon cheapest<\/th>/);
+  assert.match(html, /<th scope="col">For<\/th><th scope="col">Best value overall<\/th><th scope="col">Amazon best value<\/th><th scope="col">Amazon cheapest<\/th>/);
   assert.match(html, /<span class="fit fit-best">On your list<\/span>/);
   for (const { pick, top, alts } of rows) {
     const row = html.match(new RegExp(`<tr id="purchase-best-${pick}"[^>]*>([\\s\\S]*?)</tr>`))?.[1];
     assert.ok(row, pick);
     assert.equal(row.split('class="best-chosen"').length - 1, 1, `${pick}: the pick is marked once`);
+    const best = row.match(/<td data-label="Best value overall">([\s\S]*?)<\/td>/)?.[1] ?? '';
+    assert.ok(best.includes('class="best-chosen"') && best.includes(`href="${escape(catalog.get(pick)[5])}"`), `${pick}: the best value overall is the pick`);
     const { value, cheap } = amazonBestBuys[pick];
+    if ([value, cheap].some(entry => entry[0] === 'pick')) assert.ok(row.includes('Same as best value overall'), `${pick}: its Amazon column points to the best value overall`);
     const entries = [value, ...(cheap === 'same' ? [] : [cheap])];
     const links = [catalog.get(pick)[5], ...entries.map(entry => amazonURL(pick, entry)), ...alts.map(url), ...(top ? [url(top)] : [])];
     for (const link of links) assert.ok(row.includes(`href="${escape(link)}"`), `${pick} keeps ${link}`);
-    if (cheap === 'same') assert.ok(row.includes('Same as best value'), `${pick} says the cheapest is the best value`);
+    if (cheap === 'same') assert.ok(row.includes(value[0] === 'pick' ? 'Same as best value overall' : 'Same as Amazon best value'), `${pick} says the cheapest is the best value`);
     for (const entry of entries) {
       const [rating, count] = entry[0] === 'pick' ? entry.slice(1, 3) : entry.slice(4, 6);
       const ratings = `${count.toLocaleString('en-US')} ${count === 1 ? 'rating' : 'ratings'}`;

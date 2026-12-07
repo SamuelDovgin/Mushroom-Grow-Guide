@@ -141,7 +141,8 @@ function amazonListing(pick, entry) {
 
 // One product in a cell: what it is, its price with any delivery and the price per unit, then its rating and note.
 function product({ name, url, pack, retailer, cents, ship = 0, units, rating, note }, { per, badge = '', why = '' } = {}) {
-  const each = per && units && cents ? `<small>${money((cents + ship) / units)} ${per[1]}</small>` : '';
+  // One unit with no delivery would only repeat the price.
+  const each = per && units && cents && (units > 1 || ship) ? `<small>${money((cents + ship) / units)} ${per[1]}</small>` : '';
   const facts = [rating, note && escape(note)].filter(Boolean).join(' · ');
   return `<a href="${escape(url)}">${escape(name)}</a> ${badge}<small class="chooser-why">${escape(pack)}${retailer ? ` · ${escape(retailer)}` : ''}</small><span class="best-price"><strong>${altPrice(cents)}</strong>${ship ? ` + ${money(ship)} delivery` : ''}${each}</span>${facts ? `<small class="chooser-why">${facts}</small>` : ''}${why ? `<small class="best-note">${why}</small>` : ''}`;
 }
@@ -159,16 +160,18 @@ function bestRow({ need, pick, per, why, top, alts }, onList, state) {
   const [, name, pack, cents, retailer, url] = catalog.get(pick);
   const status = gearStatus(state, pick);
   const { value, cheap } = amazonBestBuys[pick];
-  const badge = onList.has(pick) ? '<span class="fit fit-best">On your list</span>' : '<span class="fit fit-ok">Our pick</span>';
-  const chosen = html => `<div class="best-chosen">${html}</div>`;
+  const badge = onList.has(pick) ? '<span class="fit fit-best">On your list</span>' : '';
+  // The pick is the best value overall, wherever it is sold. When it is one of the row’s Amazon listings, it brings
+  // that listing’s rating, delivery and note, and the Amazon column points to it instead of repeating it.
+  const amazonPick = [value, cheap].find(entry => entry[0] === 'pick');
+  const best = { name, url, pack, retailer, cents, units: per?.[0], ...(amazonPick ? amazonListing(pick, amazonPick) : {}) };
+  const same = text => `<span class="best-same">${text}</span>`;
   const amazonCell = entry => {
-    if (entry === 'same') return '<span class="best-same">Same as best value</span>';
-    const listing = amazonListing(pick, entry);
-    if (!listing.picked) return product(listing, { per });
-    return chosen(product({ units: per?.[0], ...listing }, { per, badge, why }));
+    if (entry === 'same') return same(value[0] === 'pick' ? 'Same as best value overall' : 'Same as Amazon best value');
+    if (entry[0] === 'pick') return same('Same as best value overall');
+    return product(amazonListing(pick, entry), { per });
   };
   const elsewhere = [];
-  if (![value, cheap].some(entry => entry[0] === 'pick')) elsewhere.push(chosen(product({ name, url, pack, retailer, cents, units: per?.[0] }, { per, badge, why })));
   if (top) {
     const [topName, topPack, topCents, topRetailer, topUrl, , topWhy] = listed7(top);
     elsewhere.push(`<div class="best-upgrade"><span class="best-tag">Upgrade</span>${product({ name: topName, url: topUrl, pack: topPack, retailer: topRetailer, cents: topCents }, { why: topWhy })}</div>`);
@@ -176,6 +179,7 @@ function bestRow({ need, pick, per, why, top, alts }, onList, state) {
   if (alts.length) elsewhere.push(`<details class="best-more"><summary>${alts.length} more checked</summary><ul class="best-alts">${alts.map(altLine).join('')}</ul></details>`);
   return `<tr id="purchase-best-${pick}" class="gear-row gear-${status || 'none'}" data-gear-row="${pick}">
     <th scope="row">${gearCell(pick, need, status)}</th>
+    <td data-label="Best value overall"><div class="best-chosen">${product(best, { per, badge, why })}</div></td>
     <td data-label="Amazon best value"><div>${amazonCell(value)}</div></td>
     <td data-label="Amazon cheapest"><div>${amazonCell(cheap)}</div></td>
     <td data-label="Elsewhere &amp; upgrades"><div>${elsewhere.join('') || '—'}</div></td>
@@ -236,14 +240,14 @@ function bestSection(state) {
   return `<section class="panel" id="purchase-best">
       <h2>Best buys for every item</h2>
       ${gearSummary(state)}
-      <p>For each item: Amazon’s <strong>best value</strong>, Amazon’s <strong>cheapest</strong> listing that does the job, and what is better or cheaper elsewhere. The marked pick is what the lists above buy, with the reason under it; “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
-      <p>The pick is on Amazon unless something else costs less once shipping and fees are counted. A nearby store counts at its shelf price. Another online shop wins only if it saves clearly more than about $10 when its shipping isn’t known, or if one parcel of its picks comes out ahead.</p>
+      <p>For each item: the <strong>best value overall</strong>, from Amazon or any other store, which is what the lists above buy, with the reason under it; then Amazon’s <strong>best value</strong> and <strong>cheapest</strong> listings that do the job, and the upgrades and other listings checked. “On your list” marks the ones in the version you picked, <strong>${variant.name}</strong>.</p>
+      <p>The best value overall is on Amazon unless something else costs less once shipping and fees are counted. A nearby store counts at its shelf price. Another online shop wins only if it saves clearly more than about $10 when its shipping isn’t known, or if one parcel of its picks comes out ahead. A listing that costs less a unit can still lose, by coming in a bigger pack than you need, with few ratings or with no returns; its note says why.</p>
       <p class="help">Amazon listings and star ratings are from <time datetime="${amazonBestChecked}">${longDate(amazonBestChecked)}</time>. Delivery is shown where a listing charged it; free delivery can depend on Prime or an order minimum. Prices exclude tax. Walmart and Target asked for a human test during the latest round of checks, so their prices are from earlier ones.</p>
       <p class="chips"><a class="chip" href="#purchase/local">Local pickup near Tinley Park</a><a class="chip" href="#purchase/azure">Your Azure order</a>${bestBuys.map(([stage], i) => `<a class="chip" href="#purchase/best-${i + 1}">${stage}</a>`).join('')}</p>
       ${bestBuys.map(([stage, items, intro], i) => `<h3 class="steps-title" id="purchase-best-${i + 1}">${stage}</h3>${intro ? `<p class="help">${intro}</p>` : ''}
       <div class="table-wrap" tabindex="0" role="region" aria-label="Best buys: ${escape(stage)}">
         <table class="oyster-table oyster-table-wide stack-table chooser-table best-table"><caption class="sr-only">Best buys: ${stage}</caption>
-          <thead><tr><th scope="col">For</th><th scope="col">Amazon best value</th><th scope="col">Amazon cheapest</th><th scope="col">Elsewhere &amp; upgrades</th></tr></thead>
+          <thead><tr><th scope="col">For</th><th scope="col">Best value overall</th><th scope="col">Amazon best value</th><th scope="col">Amazon cheapest</th><th scope="col">Elsewhere &amp; upgrades</th></tr></thead>
           <tbody>${items.map(row => bestRow(row, onList, state)).join('')}</tbody>
         </table></div>`).join('')}
       <p class="help">${rows.length} items, checked ${longDate(checked[0])}${checked.length > 1 ? ` to ${longDate(checked.at(-1))}` : ''}. Prices move with sales, and Amazon and third-party Walmart listings change fastest, so check the price before you buy.</p>

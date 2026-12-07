@@ -8,7 +8,7 @@
 // $10, or if its parcel with the other picks from that shop comes out ahead.
 //
 // A stage: [title, rows, intro]. A row: { need, pick, per: [units in the pack, 'a unit'], why, top, alts }.
-// pick is what the lists buy. top is an upgrade worth a look, left out where none is: [catalog id, why] or
+// pick is what the lists buy, shown as the best value overall. top is an upgrade worth a look, left out where none is: [catalog id, why] or
 // [name, pack, USD cents, retailer, listing, ISO date checked, why].
 // An alternative: [name, pack, USD cents (0 = free, null = no price shown), retailer, listing, ISO date checked, note],
 // or [catalog id, note] for one the catalog already prices, so no price is typed twice. Neither a top nor an
@@ -294,7 +294,7 @@ const bucketFruiting = ['Bucket and fruiting', [
     ['Tractor Supply 5 gal. utility bucket', '1 white bucket, Item #2224579', 689, 'Tractor Supply', 'https://www.tractorsupply.com/tsc/product/tractor-supply-co-pail-5-gal-2224579', D6, `Rated 4.7★ from 747, and food grade and 70 mil by Tractor Supply’s answers. At your local store it was two for $8 at checkout, with a <a href="${tractorLid}">$2.99 lid</a>: ${tractorPair} a bucket in pairs, and $23.86 for three with lids, $4.90 more than Menards.`],
     ['Leaktite 5 gal white pail', '1 bucket, now titled “Food Safe”', 598, 'Home Depot', 'https://www.homedepot.com/p/202264041', D, 'The same price as Home Depot’s 70 mil pail, if that one is out of stock.'],
     ['Leaktite food-safe 5 gal bucket', '1 bucket', 680, 'DK Hardware', 'https://www.dkhardware.com/leaktite-1018662-food-safe-bucket-white-5-gal-white-product-5515848.html', D, '$2.96 more than the pick, plus shipping.'],
-    ['United Solutions 5-gallon utility buckets', '4 white buckets, no lids', 1374, 'eBay', 'https://www.ebay.com/itm/398158455946', D7, '$3.44 a bucket with free delivery, 40¢ less than the pick, but you buy four, the listing makes no food-grade claim, and it had two left. An eight-pack was $24.00, or $3.00 a bucket. For three buckets the pick still costs less.'],
+    ['United Solutions 5-gallon utility buckets', '4 white buckets, no lids', 1374, 'eBay', 'https://www.ebay.com/itm/398158455946', D7, '$3.44 a bucket with free delivery, 40¢ less than the pick, from a seller with 99.7% positive feedback and 30-day returns at your cost. But it comes without lids, you buy four, the listing makes no food-grade claim, and two were left. With three Menards lids, if they fit, three buckets cost $21.18 this way, $2.22 more than the pick’s three, and you get a spare bucket. Only if you’d use all four with lids does it come out ahead: $23.66 against $25.28. An eight-pack was $24.00, or $3.00 a bucket.'],
     ['MKS Plastics 5-gallon buckets with lids', '3 white 90 mil pails', 3999, 'Amazon', 'https://www.amazon.com/dp/B0CHKX1NT9', D6, 'The earlier Amazon best value, rated 4.4★ from 904, but it isn’t Prime and its delivery is added at checkout.'],
     ['EconoHome food-grade bucket with lid', '1 × 5 gal, about 90 mil', 1499, 'Amazon', 'https://www.amazon.com/dp/B0H5M5F2N9', D6, '$19.98 delivery on top, about $35 for one bucket. EconoHome’s two-pack was $29.99 with the same $19.98 delivery from a third-party seller, rated 4.4★ from 845: about $25 a bucket.']
   ] },

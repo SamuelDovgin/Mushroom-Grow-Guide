@@ -1003,10 +1003,12 @@ body.has-return .footer{padding-bottom:5rem}
 .chooser-table .fit{white-space:normal}
 .chooser-why{display:block;margin-top:.25rem;font-size:.78rem;line-height:1.35;color:var(--muted)}
 /* Best buys (#purchase/best): Amazon’s best value and cheapest, then elsewhere and upgrades; the pick is shaded */
-.best-table{min-width:54rem}
+.best-table{min-width:64rem}
 .best-table th[scope=row]{width:10rem}
-.best-table td:nth-child(2){width:29%}
-.best-table td:nth-child(3){width:26%}
+.best-table td:nth-child(2){width:24%}
+.best-table td:nth-child(3){width:21%}
+.best-table td:nth-child(4){width:19%}
+.best-table td>div>:first-child{margin-top:0}
 .best-chosen{padding:.55rem .65rem;background:var(--sage);border-radius:var(--radius-sm)}
 .best-chosen .fit{vertical-align:middle}
 .best-upgrade,.best-more{margin-top:.75rem}
@@ -1071,7 +1073,7 @@ body.has-return .footer{padding-bottom:5rem}
   .chooser-table{min-width:0}
   .chooser-table td{grid-template-columns:7.5rem minmax(0,1fr)}
   .best-table{min-width:0}
-  .best-table th[scope=row],.best-table td:nth-child(2),.best-table td:nth-child(3){width:auto}
+  .best-table th[scope=row],.best-table td:nth-child(2),.best-table td:nth-child(3),.best-table td:nth-child(4){width:auto}
   .best-table td{grid-template-columns:minmax(0,1fr);gap:.2rem;padding:.45rem 0}
   .best-table tr.gear-need{padding-inline:.75rem;background:#fff3c4;box-shadow:inset 5px 0 0 #f2b600}
   .best-table tr.gear-need>th{box-shadow:none}
