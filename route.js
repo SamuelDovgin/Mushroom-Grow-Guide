@@ -34,9 +34,10 @@ export const R = {
   // Starting from a syringe instead of a clone: what the 10 mL syringe is split into, in one still-air-box session.
   // grainMl is also the dose of Jar B for every grain bag.
   syringeDay: { plates: 3, jarAMl: '1–2', grainMl: '3–5', keepMl: '3–5' },
+  // The vault. A vial's water and its plugs, cut from agar about 4 mm deep, fill about three-quarters of it.
   bank: {
     vials: 20, reserve: 3, slants: 3, slantsBought: 5, cleanupPlates: 2, proofPlates: 2,
-    plugs: '3–4', plugMm: '5–6', vialMl: 2, vialFillMl: '1.2–1.5', reviveWeeks: 3,
+    plugs: '3', plugMm: '5–6', vialMl: 2, vialFillMl: '1.2', reviveWeeks: 3,
     renewYears: 3, slantRefreshMonths: 12, vialsPerYear: 5, label: 'PO1 · P2 · W07 · 2027-01-02'
   },
   working: { jarBMonths: '1–2', jarAMonths: '2–4', restartsPerYear: 4 },

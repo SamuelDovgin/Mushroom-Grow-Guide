@@ -362,18 +362,18 @@ export function starterLabPage() {
         <p><strong>NEST 607401, 500 for $154.19</strong> when checked December 1. Sold sterile and rated from −196 °C to 121 °C, but only by the case.</p></article>
     </div>
     <ol class="steps">
-      <li><span class="when">Fill</span><h3>Two-thirds full of distilled water</h3><p>About ${R.bank.vialFillMl} mL in a ${R.bank.vialMl} mL vial, leaving room for ${R.bank.plugs} plugs. One grower’s method used about 3 mL in a 1-dram glass vial instead.</p></li>
+      <li><span class="when">Fill</span><h3>A little over half full of distilled water</h3><p>About ${R.bank.vialFillMl} mL in a ${R.bank.vialMl} mL vial. With the ${R.bank.plugs} plugs in on banking day it comes to about three-quarters: the plugs under water, with room below the cap. Much fuller, and the water wets the seal and can spill when you open the vial.</p></li>
       <li><span class="when">Cook</span><h3>Caps loose, standing in a jar</h3><p>Loosen each cap a quarter turn, stand the vials upright in a pint jar, cover the jar with foil and run it with the broth for the full ${R.pot.minutes} minutes.</p></li>
       <li><span class="when">Seal</span><h3>Tighten in the still-air box</h3><p>Once cool, tighten every cap inside the box and wipe the outsides with alcohol. Screw-cap cryovials need no sealing film.</p></li>
       <li><span class="when">Check</span><h3>${R.pot.vialControlDays} days on the counter</h3><p>Leave the sealed vials at room temperature for ${R.pot.vialControlDays} days and discard any that turn cloudy before you put culture in the rest. They wait, sealed, until banking day.</p></li>
     </ol>
     <div class="lab-card-grid">
       <div class="callout warn"><p><strong>Plain distilled water only.</strong> Bacteriostatic water contains a benzyl alcohol preservative made to stop microbes from growing. Tap and mineral water add minerals and microbes.</p></div>
-      <div class="callout"><p><strong>Other containers that work.</strong> The USDA collection used cryovials, the International Mycological Institute method uses small McCartney bottles, and one grower used 1-dram glass vials. One published method keeps the mycelium on small squares of filter paper in sterile water instead of agar plugs. Avoid snap-cap tubes, which can pop open and dry out.</p></div>
+      <div class="callout"><p><strong>Bigger containers work too.</strong> Hobby write-ups tend to use more water: about 3 mL in a 1-dram glass vial, a small McCartney bottle in the International Mycological Institute method, or a 50 mL tube half full. Labs use small vials: the USDA collection kept its fungi in cryovials, and the CDC’s lab procedure, whose supply list names 2 mL cryovials, puts about 1.5 mL of mold spores in water into each. None of these sources ties survival to the amount of water; what they share is culture kept under sterile water behind a tight cap. A ${R.bank.vialMl} mL vial just has less water to spare. One published method keeps the mycelium on small squares of filter paper in sterile water instead of agar plugs. Avoid snap-cap tubes, which can pop open and dry out.</p></div>
     </div>
     ${ruleNote('early')}
     <p class="chips"><a class="chip" href="#plan/bank">Next: bank the strain</a><a class="chip" href="#culture-bank/method-water">How water storage works</a></p>
-    ${sourcesLine('cryovialBoekel', 'cryovialNest', 'burdsall', 'kishWater', 'filterPaper', 'bacteriostatic')}
+    ${sourcesLine('cryovialBoekel', 'cryovialNest', 'burdsall', 'cdcWater', 'kishWater', 'castellaniGuide', 'filterPaper', 'bacteriostatic')}
   </section>
 
   <section class="lab-section">

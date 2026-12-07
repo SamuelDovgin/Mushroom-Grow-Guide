@@ -160,7 +160,13 @@ test('the vault vials: the bag of 50 holds both cultures’ first banks, and the
   const { value, cheap } = amazonBestBuys.cryovials, firstBanks = 2 * R.bank.vials;
   assert.ok(cheap[6].units >= firstBanks, `${cheap[6].units} vials hold ${firstBanks}`);
   assert.ok(value[3].units >= 2 * firstBanks, `${value[3].units} vials hold two rounds of ${firstBanks}`);
-  assert.ok(R.bank.vialMl >= Number(R.bank.vialFillMl.split('–')[1]), 'the vial holds the water fill');
+});
+
+test('a vault vial holds its water and plugs with room below the cap', () => {
+  // Each plug is a square of plugMm cut from agar about 4 mm deep; take the top of every range.
+  const most = range => Number(String(range).split('–').pop());
+  const filledMl = most(R.bank.vialFillMl) + most(R.bank.plugs) * most(R.bank.plugMm) ** 2 * 4 / 1000;
+  assert.ok(filledMl <= 0.85 * R.bank.vialMl, `water and plugs come to ${filledMl.toFixed(2)} of ${R.bank.vialMl} mL`);
 });
 
 test('the Azure order holds only what costs least there, and everything else checked there loses to a best buy', async () => {

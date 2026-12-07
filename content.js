@@ -111,6 +111,7 @@ const baseSources = {
   filterPaper: ['MethodsX · Mushroom mycelium on filter paper in sterile water (García-García et al. 2014)', 'https://doi.org/10.1016/j.mex.2014.04.002'],
   bacteriostatic: ['DailyMed · Bacteriostatic Water for Injection label (benzyl alcohol preservative)', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87d6e9dc-fe3b-4593-ac9a-d7493d1959c7'],
   cdcAlcohol: ['CDC · Chemical disinfectants: alcohol', 'https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html'],
+  cdcWater: ['CDC · Preserving yeast and mold isolates, with molds kept in water', 'https://www.cdc.gov/fungal/hcp/laboratories/preserving-yeast-and-mold-isolates-1.html'],
   cdcSteam: ['CDC · Steam sterilization', 'https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html'],
   cdcBleach: ['CDC · Cleaning and disinfecting with bleach', 'https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html'],
   sabBuild: ['Fungi Academy · How to build a still-air box', 'https://fungiacademy.com/the-complete-still-air-box-guide/'],
