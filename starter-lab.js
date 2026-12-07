@@ -287,7 +287,7 @@ export function starterLabPage() {
     ${lidTable()}
     <div class="lab-card-grid">
       <div class="callout warn"><p><strong>A filter is not a pressure relief.</strong> The filtered lid lets the jar breathe while it grows, but it is not a valve. In the pot it goes on finger-tight, as its maker directs, and a jar is never pressure-cooked sealed tight.</p></div>
-      <div class="callout"><p><strong>Keep the filter dry.</strong> A wet filter stops working and can wick contamination in. Swirl gently, draw from below the surface, and don’t tip the jar onto its lid. A <a href="#purchase/best-4">stir plate</a> is optional: put the bar in before sterilizing and run it slowly, with no heat. A gentle swirl once a day does the job too.</p></div>
+      <div class="callout"><p><strong>Keep the filter dry.</strong> A wet filter stops working and can wick contamination in. Swirl gently, draw from below the surface, and don’t tip the jar onto its lid. A <a href="#purchase/stir-plate">stir plate</a> is optional: put the bar in before sterilizing and run it slowly, with no heat. A gentle swirl once a day does the job too.</p></div>
     </div>
     ${sourcesLine('jarSupplies', 'liquidKit', 'lcReddit', 'noPourReddit', 'labskills')}
   </section>

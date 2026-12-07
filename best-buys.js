@@ -7,7 +7,7 @@
 // counts at its shelf price. An online shop whose shipping isn’t known stays only if it saves clearly more than about
 // $10, or if its parcel with the other picks from that shop comes out ahead.
 //
-// A stage: [title, rows, intro]. A row: { need, pick, per: [units in the pack, 'a unit'], why, top, alts }.
+// A stage: [title, rows, intro, optional callout HTML]. A row: { need, pick, per: [units in the pack, 'a unit'], why, top, alts }.
 // pick is what the lists buy, shown as the best value overall. top is an upgrade worth a look, left out where none is: [catalog id, why] or
 // [name, pack, USD cents, retailer, listing, ISO date checked, why].
 // An alternative: [name, pack, USD cents (0 = free, null = no price shown), retailer, listing, ISO date checked, note],
@@ -246,12 +246,18 @@ const liquidCulture = ['Liquid culture', [
     ['Myco Labs liquid culture kit', '10 oz of broth', 2000, 'Myco Labs', 'https://www.mycolabs.com/Premium-Liquid-Culture-Kit', D, 'Costs more than the 28 oz kit for about a third of the broth.']
   ] },
   { need: 'Stirring the broth jars (optional)', pick: 'stir-plate', why: 'Stirs without heat, with four bars and a retriever. The bar goes in the jar before it is sterilized; stirring then breaks up clumps, adds air and makes broth easier to draw. Swirling by hand once a day does the same for free.',
-    top: ['INTLLAB magnetic stirrer', 'stainless 316 top, 1 stir bar, up to 3,000 mL', 2299, 'Amazon', 'https://www.amazon.com/dp/B072K24X5P', D, 'A stainless top that wipes clean, rated 4.5★ from 4,763, for $1 more, with one bar.'], alts: [
-    ['INTLLAB magnetic stirrer set', '7 stir bars and a retriever', 3199, 'Amazon', 'https://www.amazon.com/dp/B088SF2CZP', D, 'More bars for several jars at once, rated 4.6★ from about 1,300.'],
+    top: ['INTLLAB MS-500 magnetic stirrer', '316 stainless steel top, 1 stir bar, rated up to 3,000 mL', 2299, 'Amazon', 'https://www.amazon.com/dp/B072K24X5P', D, 'The Reddit pick, rated 4.5★ from 4,763 on Amazon.'], alts: [
+    ['INTLLAB MS-500 stirrer kit', '7 stir bars and a retriever', 3199, 'Amazon', 'https://www.amazon.com/dp/B088SF2CZP', D, 'The same plate with more bars for several jars, rated 4.6★ from about 1,300.'],
     ['PTFE magnetic stir bars', '4 × 25 mm', 799, 'Amazon', 'https://www.amazon.com/dp/B08433BR2B', D, 'Spare bars, rated 4.7★ from 1,205, so every jar can carry its own.'],
     ['Swirl each jar by hand', 'no purchase', 0, 'home', 'https://grocycle.com/how-to-make-liquid-culture/', D, 'Once clumps of mycelium appear, swirl the sealed jar gently about once a day; a marble put in before sterilizing helps break them up. GroCycle warns that hard shaking can crack the jar.']
   ] }
-], 'Jar A, Jar B, their lids, and what keeps the broth moving. The lists buy either ready-made filter lids or the ports and patches to make them.'];
+], 'Jar A, Jar B, their lids, and what keeps the broth moving. The lists buy either ready-made filter lids or the ports and patches to make them.', `
+  <div class="callout" id="purchase-stir-plate">
+    <h4>Stir plates Reddit growers recommend</h4>
+    <p><strong>INTLLAB MS-500 is the Reddit pick.</strong> Growers named INTLLAB in two threads, and one specified the unheated 3,000 mL model. It has a variable-speed dial and comes with one stir bar. These are firsthand reports from a few growers. <a href="https://www.reddit.com/r/MushroomGrowers/comments/wwyubp/">2022 gourmet grower thread</a> · <a href="https://www.reddit.com/r/BioMycologyLabs/comments/1d6ffmu/">2024 model recommendation</a> · <a href="https://intllab.net/collections/magnetic-stirrers">INTLLAB specs</a></p>
+    <p><strong>Buying for several jars?</strong> The ANZESER kit in <a href="#purchase/best-stir-plate">the price comparison</a> includes four bars and a retriever. INTLLAB also sells an MS-500 kit with seven bars and a retriever.</p>
+    <p>In a 2026 thread, growers recommended basic plates around $20–$25. Their setup tip was to center the jar while the plate is off and start the dial low. If the bar jumps, try a flatter-bottomed jar and check the fit with plain water. <a href="https://www.reddit.com/r/MushroomGrowers/comments/1q23uly/">2026 stir plate troubleshooting thread</a></p>
+  </div>`];
 
 const vault = ['The vault', [
   { need: 'Vault vials', pick: 'cryovials', per: [100, 'a vial'], why: 'Self-standing 2 mL polypropylene vials with a silicone gasket, listed as pre-sterilized and autoclavable at 121 °C, at 18¢ each. The listing says only “universal screw threads”; its photos show them on the outside of the tube. With 17 ratings, cook one test vial first: it should come out unwarped and seal when tightened.', alts: [
