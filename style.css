@@ -225,6 +225,11 @@ details.card summary h3{color:var(--forest)}
 input:not([type=checkbox]),select,textarea{width:100%;max-width:100%;min-width:0;padding:.55rem .7rem;color:var(--ink);background:var(--surface);border:1px solid #a3b0a2;border-radius:var(--radius-sm);font-weight:400}
 input:not([type=checkbox]):focus,select:focus,textarea:focus{border-color:var(--green);outline:3px solid rgb(99 131 79 / .3);outline-offset:0}
 select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--forest) 50%),linear-gradient(135deg,var(--forest) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+/* iOS zooms the page into a field whose text is under 16px, so on phones and touch screens every field is 16px.
+   The three :not()s also outweigh .run-edit input further down. */
+@media (max-width:760px),(pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
+}
 .form-actions{margin-top:.85rem}
 .result{padding:.85rem 1rem;background:var(--sage);border-radius:var(--radius-sm);color:var(--forest);margin-top:1rem}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
@@ -855,7 +860,7 @@ body.has-return .footer{padding-bottom:5rem}
 .run-row{display:grid;grid-template-columns:9rem minmax(0,1fr) auto;gap:1rem;align-items:start;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm)}
 .run-row.is-late{border-left:4px solid #b54a3a}
 .run-row.is-today,.run-row.is-soon{border-left:4px solid #b9862c}
-.run-row.is-done{opacity:.82}
+.run-row.is-done,.run-row.is-skipped{opacity:.82}
 .run-date{display:grid;gap:.3rem;justify-items:start}
 .run-date b{font-family:var(--serif);font-weight:500;font-size:1.05rem;color:var(--forest)}
 .run-date small{font-size:.75rem;color:var(--muted)}

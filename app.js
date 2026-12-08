@@ -365,11 +365,12 @@ view.addEventListener('click', event => {
     view.querySelectorAll('details.plan-card, details.learn-card').forEach(card => { card.open = open; });
     return;
   }
-  const action = event.target.closest('[data-plan-done], [data-plan-undo], [data-loop-done], [data-trial-start], [data-trial-finish], [data-trial-reopen], [data-trial-delete], [data-backup-save], [data-print-card]');
+  const action = event.target.closest('[data-plan-done], [data-plan-undo], [data-plan-skip], [data-loop-done], [data-trial-start], [data-trial-finish], [data-trial-reopen], [data-trial-delete], [data-backup-save], [data-print-card]');
   if (action) {
     const d = action.dataset;
     if (d.planDone) return planAction({ done: d.planDone });
     if (d.planUndo) return planAction({ undo: d.planUndo });
+    if (d.planSkip) return planAction({ skip: d.planSkip });
     if (d.loopDone) return planAction({ loop: d.loopDone });
     if (d.trialStart) return trialAction({ start: d.trialStart });
     if (d.trialFinish) return trialAction({ finish: d.trialFinish });

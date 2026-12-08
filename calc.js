@@ -24,7 +24,7 @@ export function addMonths(day, months) {
 }
 
 /* ---------- Run sheet ---------- */
-// plan = { arrival, done: { taskId: date }, loops: { loopId: [dates] } }
+// plan = { arrival, done: { taskId: date }, skipped: { taskId: date }, loops: { loopId: [dates] } }
 // Returns { taskId: { date, estimate, done } }. A recorded date replaces the estimate and every
 // task that follows it moves with it.
 export function planDates(plan = {}) {
@@ -51,18 +51,20 @@ export function loopDates(plan = {}, backupAt = '') {
   return out;
 }
 
-// Every dated item on the run sheet, sorted, with a status against today.
+// Every dated item on the run sheet, sorted, with a status against today. An optional task past its
+// date is 'optional', not late. A skipped task is 'skipped' and closed, unless it was done after all.
 export function runSheet(plan = {}, today, backupAt = '') {
   if (!plan.arrival) return [];
   const tasks = planDates(plan);
-  const rows = schedule.map(task => ({ id: task.id, kind: 'task', step: task.step, card: task.card, ...tasks[task.id] }));
+  const rows = schedule.map(task => ({ id: task.id, kind: 'task', step: task.step, card: task.card, ...tasks[task.id],
+    optional: Boolean(task.optional), skipped: !tasks[task.id].done && Boolean(plan.skipped?.[task.id]) }));
   const loopsDue = loopDates(plan, backupAt);
   for (const loop of loops) {
     if (!loopsDue[loop.id].next) continue;
-    rows.push({ id: loop.id, kind: 'loop', step: loop.step, date: loopsDue[loop.id].next, estimate: loopsDue[loop.id].next, done: false, count: loopsDue[loop.id].count });
+    rows.push({ id: loop.id, kind: 'loop', step: loop.step, date: loopsDue[loop.id].next, estimate: loopsDue[loop.id].next, done: false, optional: false, skipped: false, count: loopsDue[loop.id].count });
   }
   for (const row of rows) {
-    row.status = row.done ? 'done' : row.date < today ? 'late' : row.date === today ? 'today' : daysBetween(today, row.date) <= 7 ? 'soon' : 'later';
+    row.status = row.done ? 'done' : row.skipped ? 'skipped' : row.date < today ? (row.optional ? 'optional' : 'late') : row.date === today ? 'today' : daysBetween(today, row.date) <= 7 ? 'soon' : 'later';
   }
   rows.forEach((row, index) => { row.order = index; });
   return rows.sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
@@ -75,8 +77,9 @@ export function dayNumber(id) {
   return day;
 }
 
-// The next few open items, for the home page.
-export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !row.done).slice(0, count);
+// The next few open items, for the Next line on Today and the home page. Skipped tasks, and optional
+// ones past their date, never lead it.
+export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !['done', 'skipped', 'optional'].includes(row.status)).slice(0, count);
 
 // The current milestone on the home page.
 export function currentStage(plan = {}, today = '') {

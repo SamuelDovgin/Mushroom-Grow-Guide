@@ -23,9 +23,10 @@ export const displayDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString
 // Everything the site saves lives in one object. Older saves gain the newer fields with defaults.
 export function withDefaults(saved = {}) {
   const state = { version: 1, grows: [], read: {}, shopping: {}, tasks: {}, purchaseQuantities: {}, bank: [], trials: [], backupAt: '', have: {}, listVariant: '', listHideHave: false, storeStart: '', storeSort: '', ...saved };
-  state.plan = { arrival: '', done: {}, loops: {}, ...(saved.plan ?? {}) };
+  state.plan = { arrival: '', done: {}, loops: {}, skipped: {}, ...(saved.plan ?? {}) };
   state.plan.done ??= {};
   state.plan.loops ??= {};
+  state.plan.skipped ??= {};
   return state;
 }
 
@@ -50,7 +51,7 @@ export function saveState(state) {
 
 // Daily care by stage, written for the drilled bucket.
 export const stageTasks = {
-  'Grain bag': [`Check the bag at ${R.grain.colonizeF} °F for white growth spreading from the injection points`, `Massage the bag once it is ${R.grain.massage}`],
+  'Grain bag': [`Check the jars at ${R.grain.colonizeF} °F for white growth spreading from the injection points`, `Shake each jar once it is ${R.grain.massage}`],
   Colonizing: [`Check the bucket sits at ${R.bucket.colonizeF} °F under its loose clear bag, out of the sun`, 'Look into a few holes for white growth, and for any green'],
   Pinning: [`Mist under the bag ${R.bucket.mist} once pins show`, 'Give fresh air: if stems look long and caps small, open the bag more'],
   Fruiting: [`Mist ${R.bucket.mist}; aim for ${R.bucket.humidity} humidity`, 'Cut clusters at the bucket wall as cap edges start to flatten, then weigh them'],
@@ -101,20 +102,20 @@ function growForm(state, grow) {
       <label>Strain <input name="species" required maxlength="80" value="${escape(grow?.species ?? R.parent.name)}"></label>
       <label>Method <select name="method">${options(methods, grow?.method ?? 'Oyster bucket')}</select></label>
       <label>Stage <select name="stage">${options(stages, grow?.stage ?? 'Grain bag')}</select></label>
-      <label>Started (grain bag injected or kit opened) <input name="started" type="date" required max="${today}" value="${grow?.started ?? today}"></label>
+      <label>Started (grain injected or kit opened) <input name="started" type="date" required max="${today}" value="${grow?.started ?? today}"></label>
       <label>Bucket packed <input name="packed" type="date" max="${today}" value="${grow?.packed ?? ''}"></label>
       <label>First pins <input name="pins" type="date" max="${today}" value="${grow?.pins ?? ''}"></label>
       <label>Culture it came from <input name="culture" maxlength="60" list="culture-codes-${id}" placeholder="${R.bank.label}" value="${escape(grow?.culture)}"><datalist id="culture-codes-${id}">${cultureCodes(state).map(code => `<option value="${escape(code)}">`).join('')}</datalist></label>
       <label>Jar A it came through <input name="jarA" maxlength="40" placeholder="Jar A · P4 · started date" value="${escape(grow?.jarA)}"></label>
       <label>Jar B it came through <input name="jarB" maxlength="40" placeholder="Jar B · P5 · started date" value="${escape(grow?.jarB)}"></label>
-      <label>Transfers from the mushroom you cloned (P number of the grain bag) <input name="passage" type="number" min="0" max="99" step="1" value="${grow?.passage ?? ''}"></label>
+      <label>Transfers from the mushroom you cloned (P number of the grain) <input name="passage" type="number" min="0" max="99" step="1" value="${grow?.passage ?? ''}"></label>
       <label>Dry pellets (g) ${numberInput('dry', grow?.dry)}</label>
       <label>Total batch cost ($) ${numberInput('cost', grow?.cost)}</label>
       <label>Planned next harvest <input name="expected" type="date" value="${grow?.expected ?? ''}"></label>
       <label>If lost, the cause <select name="loss">${options(lossCauses, grow?.loss ?? '')}</select></label>
       <label>Notes <textarea name="notes" maxlength="1500" rows="2" placeholder="Water added, room temperature, anything unusual">${escape(grow?.notes)}</textarea></label>
     </div>
-    <p class="help">The P number counts transfers: the mushroom you cloned P0, the clone plates P1, the clean-up plate and the vault P2. The first Jar A, from the clean-up plate, is P3, Jar B P4 and its grain bag P5; after a restart, plate P3, Jar A P4, Jar B P5, grain bag P6. A kit you fruit is the P0 mushroom itself.</p>
+    <p class="help">The P number counts transfers: the mushroom you cloned P0, the clone plates P1, the clean-up plate and the vault P2. The first Jar A, from the clean-up plate, is P3, Jar B P4 and its grain P5; after a restart, plate P3, Jar A P4, Jar B P5, grain P6. A kit you fruit is the P0 mushroom itself.</p>
     <div class="form-actions"><button class="button" type="submit">${grow ? 'Save changes' : 'Add batch'}</button></div>
   </form>`;
 }
@@ -122,13 +123,15 @@ function growForm(state, grow) {
 function growRecord(state, grow) {
   const weight = yieldOf(grow);
   const window = windows(grow);
+  // A kit or an outdoor bed is started, not injected, and its P number isn't a grain's.
+  const injected = grow.method !== 'Ready-to-fruit kit' && grow.method !== 'Outdoor bed or log';
   const metrics = [
     grams(weight),
     weight > 0 && grow.cost !== null && grow.cost !== undefined ? usd(grow.cost * gramsPerPound / weight) + '/lb' : '',
     grow.dry > 0 && weight > 0 ? (100 * weight / grow.dry).toFixed(1) + '% biological efficiency' : ''
   ].filter(Boolean).join(' · ');
-  const dates = [['Injected', grow.started], ['Packed', grow.packed], ['First pins', grow.pins]].filter(([, date]) => date).map(([label, date]) => `${label} ${displayDate(date)}`).join(' · ');
-  const lineage = [grow.culture ? 'From ' + escape(grow.culture) : '', grow.jarA ? 'via ' + escape(grow.jarA) : '', grow.jarB ? escape(grow.jarB) : '', grow.passage !== null && grow.passage !== undefined && grow.passage !== '' ? 'grain at P' + grow.passage : ''].filter(Boolean).join(', ');
+  const dates = [[injected ? 'Injected' : 'Started', grow.started], ['Packed', grow.packed], ['First pins', grow.pins]].filter(([, date]) => date).map(([label, date]) => `${label} ${displayDate(date)}`).join(' · ');
+  const lineage = [grow.culture ? 'From ' + escape(grow.culture) : '', grow.jarA ? 'via ' + escape(grow.jarA) : '', grow.jarB ? escape(grow.jarB) : '', grow.passage !== null && grow.passage !== undefined && grow.passage !== '' ? (injected ? 'grain at P' : 'P') + grow.passage : ''].filter(Boolean).join(', ');
   return `<article class="record${grow.stage === 'Lost' ? ' is-lost' : ''}" id="batch-${grow.id}">
     <h3>${escape(grow.name)}${grow.stage === 'Lost' ? ' <span class="status-pill late">Lost</span>' : ''}</h3>
     <p>${escape(grow.species)} · ${escape(grow.method)} · ${escape(grow.stage)}</p>
@@ -165,7 +168,7 @@ export function passageChart(grows) {
       <text x="${(x(i) + barW / 2).toFixed(1)}" y="${(y(value(point)) - 6).toFixed(1)}" text-anchor="middle" class="pc-value">${Math.round(value(point))}</text>
       <text x="${(x(i) + barW / 2).toFixed(1)}" y="${bottom + 16}" text-anchor="middle" class="pc-label">${point.passage !== null && point.passage !== '' ? 'P' + point.passage : '—'}</text>
       <text x="${(x(i) + barW / 2).toFixed(1)}" y="${bottom + 31}" text-anchor="middle" class="pc-name">${escape(point.name).slice(0, 12)}</text></g>`).join('')}
-  </svg><figcaption>Harvest per bucket in ${unit}, oldest first, with each grain bag’s transfer count underneath.</figcaption></figure>
+  </svg><figcaption>Harvest per bucket in ${unit}, oldest first, with the transfer count of each bucket’s grain underneath.</figcaption></figure>
   <div class="table-wrap"><table class="oyster-table"><caption>The same numbers as a table</caption><thead><tr><th scope="col">Batch</th><th scope="col">Started</th><th scope="col">Transfers</th><th scope="col">Harvest</th><th scope="col">g per kg dry</th></tr></thead>
   <tbody>${points.map(point => `<tr><th scope="row">${escape(point.name)}</th><td>${displayDate(point.started)}</td><td>${point.passage !== null && point.passage !== '' ? 'P' + point.passage : '—'}</td><td>${grams(point.grams)}</td><td>${point.perKg !== null ? Math.round(point.perKg) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -177,7 +180,7 @@ export function renderGrows(state) {
   const next = active.map(windows).filter(window => window && window[1] >= today).sort((a, b) => a[0].localeCompare(b[0]))[0];
   return `<dl class="metrics metrics-4"><div><dt>Active batches</dt><dd>${active.length}</dd></div><div><dt>Total harvested</dt><dd>${grams(totals.grams)}</dd></div><div><dt>Cost per pound</dt><dd>${totals.perPound ? usd(totals.perPound) : '—'}</dd></div><div><dt>Next harvest window</dt><dd>${next ? windowLabel(next) : '—'}</dd></div></dl>
     <div class="two"><section class="panel"><h2>Add a batch</h2>${growForm(state)}<p class="help">Saved in this browser. <a href="#records/backup">Save a backup file</a> · <a href="#today">Today’s tasks</a></p></section>
-    <section class="stack" aria-label="Your batches">${state.grows.length ? state.grows.map(grow => growRecord(state, grow)).join('') : '<div class="panel"><h2>No batches yet</h2><p>Add the kit the day you open it, and each grain bag the day you inoculate it. Update a batch when you pack the bucket and each time you pick.</p></div>'}</section></div>
+    <section class="stack" aria-label="Your batches">${state.grows.length ? state.grows.map(grow => growRecord(state, grow)).join('') : '<div class="panel"><h2>No batches yet</h2><p>Add the kit the day you open it, and each load of grain jars the day you inoculate it. Update a batch when you pack the bucket and each time you pick.</p></div>'}</section></div>
     <section class="lab-section" aria-labelledby="passage-title"><h2 id="passage-title">Harvest by transfer count</h2>${passageChart(state.grows)}</section>`;
 }
 
@@ -217,7 +220,7 @@ export function submitJournal(form, state) {
   const species = values.species.trim();
   if (!name || !species) return 'Enter a batch name and strain.';
   if (values.expected && values.expected < values.started) return 'The planned harvest must be on or after the start date.';
-  if (values.packed && values.packed < values.started) return 'The bucket can’t be packed before the grain bag was injected.';
+  if (values.packed && values.packed < values.started) return 'The bucket can’t be packed before the grain was injected.';
   if (values.pins && values.packed && values.pins < values.packed) return 'Pins can’t appear before the bucket was packed.';
   if (existing?.harvests.some(flush => flush.date < values.started)) return 'The start date must be on or before the first logged harvest.';
   const number = value => value === '' || value === undefined ? null : Number(value);

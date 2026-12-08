@@ -103,7 +103,8 @@ export const fixStages = [
 ];
 
 // Run-sheet offsets in days. Each task starts `days` after the task it follows; a date the
-// grower records replaces the estimate and moves everything that depends on it.
+// grower records replaces the estimate and moves everything that depends on it. An optional
+// task can be skipped, and is never overdue.
 export const schedule = [
   { id: 'arrive', after: null, days: 0, step: 'kit' },
   { id: 'box', after: 'arrive', days: 0, step: 'bench', card: 'pot' },
@@ -113,7 +114,7 @@ export const schedule = [
   { id: 'clone', after: 'pins', days: 2, step: 'clone', card: 'clone' },
   { id: 'kitpick', after: 'clone', days: 1, step: 'kit' },
   { id: 'cleanup', after: 'clone', days: 7, step: 'cleanup', card: 'cleanup' },
-  { id: 'kitbonus', after: 'kitpick', days: 10, step: 'kit' },
+  { id: 'kitbonus', after: 'kitpick', days: 10, step: 'kit', optional: true },
   { id: 'bank', after: 'cleanup', days: 8, step: 'bank', card: 'bank' },
   { id: 'jarb', after: 'bank', days: 10, step: 'working' },
   { id: 'prove', after: 'bank', days: 14, step: 'prove' },

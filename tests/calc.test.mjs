@@ -105,6 +105,30 @@ test('run sheet status against today', () => {
   assert.deepEqual(runSheet({}, '2026-12-07'), []);
 });
 
+test('the optional bonus crop is never overdue, can be skipped, and never leads the next tasks', () => {
+  assert.deepEqual(schedule.filter(task => task.optional).map(task => task.id), ['kitbonus']);
+  const plan = { arrival: '2026-12-03', done: {}, skipped: {} };
+  const bonus = planDates(plan).kitbonus.date;
+  const row = (today, id = 'kitbonus') => runSheet(plan, today).find(item => item.id === id && item.kind === 'task');
+  const next = today => nextTasks(plan, today, 99).map(item => item.id);
+  assert.equal(row(bonus).status, 'today', 'on its day it shows like any other task');
+  assert.ok(next(bonus).includes('kitbonus'));
+  const after = addDays(bonus, 1);
+  assert.equal(row(after).status, 'optional');
+  assert.ok(row(after).optional && !row(after).skipped);
+  assert.ok(!next(after).includes('kitbonus'));
+  assert.equal(row(after, 'kitpick').status, 'late', 'a required task past its date is still late');
+  plan.skipped.kitbonus = bonus;
+  assert.equal(row(after).status, 'skipped');
+  assert.ok(row(after).skipped && !row(after).done);
+  assert.ok(!next(after).includes('kitbonus'));
+  assert.ok(!next(addDays(bonus, -5)).includes('kitbonus'), 'skipped before its date');
+  assert.equal(row(after, 'kitpick').status, 'late');
+  plan.done.kitbonus = after;
+  assert.equal(row(after).status, 'done', 'done, whether or not it was once skipped');
+  assert.ok(!row(after).skipped);
+});
+
 test('where you are on the route', () => {
   assert.equal(currentStage({}), 'kit');
   assert.equal(currentStage({ arrival: '2026-12-03', done: {} }, '2026-12-02'), 'kit');

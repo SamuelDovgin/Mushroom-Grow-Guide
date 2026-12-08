@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { backupJson, parseBackup, backupFileName, backupNotice } from '../records.js';
-import { withDefaults, displayDate } from '../journal.js';
+import { backupJson, parseBackup, backupFileName, backupNotice, recordsPage } from '../records.js';
+import { withDefaults, displayDate, localDate } from '../journal.js';
 import { checkDue } from '../bank-log.js';
 import { applyPlanAction } from '../today.js';
 import { applyTrialAction, testedCounts } from '../trials.js';
@@ -17,11 +17,22 @@ test('a backup file restores exactly', () => {
   assert.equal(backupFileName('2027-01-21'), 'mushroom-lab-backup-2027-01-21.json');
 });
 
+test('a backup file keeps skipped tasks', () => {
+  const state = withDefaults({ version: 1, grows: [] });
+  applyPlanAction(state, { arrival: '2026-12-03' });
+  applyPlanAction(state, { skip: 'kitbonus' });
+  const [restored] = parseBackup(backupJson(state));
+  assert.deepEqual(restored, state);
+  assert.deepEqual(restored.plan.skipped, { kitbonus: localDate() });
+});
+
 test('older saves gain the new fields', () => {
   const [restored] = parseBackup(JSON.stringify({ version: 1, grows: [], read: {}, shopping: {}, tasks: {} }));
-  assert.deepEqual(restored.plan, { arrival: '', done: {}, loops: {} });
+  assert.deepEqual(restored.plan, { arrival: '', done: {}, loops: {}, skipped: {} });
   assert.deepEqual(restored.trials, []);
   assert.deepEqual(restored.bank, []);
+  const plan = { arrival: '2026-12-03', done: { arrive: '2026-12-03' }, loops: { jarb: ['2027-01-10'] } };
+  assert.deepEqual(withDefaults({ version: 1, grows: [], plan }).plan, { ...plan, skipped: {} }, 'a run sheet saved before tasks could be skipped');
 });
 
 test('bad files are refused with a reason', () => {
@@ -59,6 +70,37 @@ test('run sheet actions record and undo dates', () => {
   assert.equal(state.plan.done.clone, undefined);
   applyPlanAction(state, { loop: 'jarb' });
   assert.equal(state.plan.loops.jarb.length, 1);
+});
+
+test('the optional bonus crop can be skipped and the skip undone; a required task can’t be skipped', () => {
+  const state = withDefaults();
+  applyPlanAction(state, { arrival: '2020-01-01' });
+  assert.equal(applyPlanAction(state, { skip: 'kitbonus' }), 'Try a bonus crop: skipped.');
+  assert.equal(state.plan.skipped.kitbonus, localDate());
+  assert.equal(applyPlanAction(state, { undo: 'kitbonus' }), 'Try a bonus crop: no longer skipped.');
+  assert.deepEqual(state.plan.skipped, {});
+  const before = JSON.stringify(state);
+  assert.equal(applyPlanAction(state, { skip: 'clone' }), '');
+  assert.equal(JSON.stringify(state), before, 'nothing changes');
+  applyPlanAction(state, { skip: 'kitbonus' });
+  applyPlanAction(state, { date: ['kitbonus', '2020-02-01'] });
+  assert.equal(state.plan.done.kitbonus, '2020-02-01');
+  assert.equal(state.plan.skipped.kitbonus, undefined, 'recording a done date clears the skip');
+  applyPlanAction(state, { undo: 'kitbonus' });
+  assert.equal(state.plan.done.kitbonus, undefined);
+  applyPlanAction(state, { skip: 'kitbonus' });
+  applyPlanAction(state, { done: 'kitbonus' });
+  assert.equal(state.plan.skipped.kitbonus, undefined, 'so does Done today');
+});
+
+test('the Records page counts lion’s mane buckets with the oyster ones', () => {
+  const grows = [
+    { id: 'o', name: 'O1', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-12-01', harvests: [{ id: 'h1', date: '2027-01-10', weight: 400 }] },
+    { id: 'l', name: 'L1', species: 'Lion’s mane', method: 'Lion’s mane bucket', stage: 'Fruiting', started: '2026-12-01', harvests: [{ id: 'h2', date: '2027-01-12', weight: 200 }] }
+  ];
+  const page = recordsPage(withDefaults({ version: 1, grows }));
+  assert.match(page, /<dt>Buckets running<\/dt><dd>2<\/dd>/);
+  assert.match(page, /<dt>Harvest per bucket<\/dt><dd>300 g<\/dd>/);
 });
 
 test('finished trials count as tested on their plan step', () => {

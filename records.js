@@ -1,6 +1,6 @@
 // Records hub and backup. Everything the site saves is one object in this browser's storage;
 // the backup file is a copy of it that can be restored exactly.
-import { localDate, displayDate, grams, withDefaults } from './journal.js';
+import { localDate, displayDate, grams, withDefaults, isBucketGrow } from './journal.js';
 import { harvestTotals, daysBetween } from './calc.js';
 import { routeData, siteMap, navLabel } from './site.js';
 import { nextBankCheck, checkDue } from './bank-log.js';
@@ -38,7 +38,7 @@ export function recordsPage(state) {
   const vials = state.bank.filter(entry => entry.type === 'water').reduce((sum, entry) => sum + Math.max(0, entry.left), 0);
   const routes = siteMap.find(([group]) => group === 'Records')[1].filter(route => route !== 'records');
   const notice = backupNotice(state);
-  const buckets = state.grows.filter(grow => grow.method === 'Oyster bucket');
+  const buckets = state.grows.filter(isBucketGrow);
   const running = buckets.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost').length;
   const last = state.grows.flatMap(grow => grow.harvests ?? []).sort((a, b) => b.date.localeCompare(a.date))[0];
   const picked = buckets.filter(grow => grow.harvests?.length);

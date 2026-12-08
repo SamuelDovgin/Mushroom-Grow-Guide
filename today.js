@@ -1,6 +1,6 @@
 // The dated run sheet: every task on the route, counted from the day the kit arrives.
 // Recording a date moves everything that depends on it. Dates and ticks are saved with the journal.
-import { R } from './route.js';
+import { R, schedule } from './route.js';
 import { runSheet, nextTasks, loopDates } from './calc.js';
 import { localDate, displayDate, renderCare, escape } from './journal.js';
 import { sectionHeading, toc, docLayout } from './ui.js';
@@ -37,7 +37,7 @@ export const loopText = {
   backup: ['Save a backup file', 'Records, then “Save a backup file”. It keeps the bank log and harvests safe beyond this browser.', '#records/backup', 'About once a month']
 };
 
-const statusLabel = { late: 'Overdue', today: 'Today', soon: 'This week', later: 'Coming up', done: 'Done' };
+const statusLabel = { late: 'Overdue', today: 'Today', soon: 'This week', later: 'Coming up', done: 'Done', optional: 'Optional', skipped: 'Skipped' };
 
 function row(item, plan) {
   const today = localDate();
@@ -54,20 +54,21 @@ function row(item, plan) {
   const recorded = plan.done?.[item.id] ?? '';
   return `<li class="run-row is-${item.status}" id="today-${item.id}">
     <div class="run-date"><b>${displayDate(item.date)}</b><span class="status-pill ${item.status === 'late' ? 'late' : item.status === 'today' || item.status === 'soon' ? 'due' : item.status === 'done' ? 'ok' : ''}">${statusLabel[item.status]}</span>${!item.done && item.estimate ? '<small>estimate</small>' : ''}</div>
-    <div class="run-body"><h3>${title}</h3><p>${what}</p>
+    <div class="run-body"><h3>${title}${item.optional && !item.done && !item.skipped ? ' <small>optional</small>' : ''}</h3><p>${what}</p>
       <p class="run-done"><strong>Done looks like:</strong> ${done}</p>
       <p class="run-links"><a href="#plan/${item.step}">In the plan</a>${item.card ? ` · <a href="#cards/${item.card}">Bench card</a>` : ''} · <a href="${fixHref}">${fixText}</a></p></div>
     <div class="run-action">${item.done
       ? `<label class="run-edit">Done on <input type="date" value="${recorded}" max="${today}" data-plan-date="${item.id}"></label><button class="small-button" type="button" data-plan-undo="${item.id}">Not done</button>`
-      : `<button class="small-button" type="button" data-plan-done="${item.id}">Done today</button><label class="run-edit">or on <input type="date" max="${today}" data-plan-date="${item.id}" aria-label="Date ${escape(title)} was done"></label>`}</div>
+      : item.skipped ? `<button class="small-button" type="button" data-plan-undo="${item.id}">Undo skip</button>`
+      : `<button class="small-button" type="button" data-plan-done="${item.id}">Done today</button>${item.optional ? `<button class="small-button" type="button" data-plan-skip="${item.id}">Skip</button>` : ''}<label class="run-edit">or on <input type="date" max="${today}" data-plan-date="${item.id}" aria-label="Date ${escape(title)} was done"></label>`}</div>
   </li>`;
 }
 
 export function runSheetList(state) {
   const plan = state.plan;
   const items = runSheet(plan, localDate(), state.backupAt);
-  const open = items.filter(item => !item.done);
-  const done = items.filter(item => item.done);
+  const open = items.filter(item => !item.done && !item.skipped);
+  const done = items.filter(item => item.done || item.skipped);
   return `<ol class="run-list">${open.map(item => row(item, plan)).join('')}</ol>
     ${done.length ? `<details class="run-done-list"><summary>Done (${done.length})</summary><ol class="run-list">${done.map(item => row(item, plan)).join('')}</ol></details>` : ''}`;
 }
@@ -112,7 +113,7 @@ export function homeTasks(state) {
   }).join('');
 }
 
-export function applyPlanAction(state, { done, undo, date, loop, arrival }) {
+export function applyPlanAction(state, { done, undo, skip, date, loop, arrival }) {
   const plan = state.plan;
   const today = localDate();
   if (arrival) {
@@ -121,13 +122,25 @@ export function applyPlanAction(state, { done, undo, date, loop, arrival }) {
     if (!plan.done.arrive) delete plan.done.arrive;
     return 'Start date saved.';
   }
-  if (done) { plan.done[done] = today; return `${taskText[done][0]}: done today.`; }
-  if (undo) { delete plan.done[undo]; return `${taskText[undo][0]}: marked not done.`; }
+  if (done) { plan.done[done] = today; delete plan.skipped[done]; return `${taskText[done][0]}: done today.`; }
+  if (undo) {
+    const wasSkipped = plan.skipped[undo] && !plan.done[undo];
+    delete plan.done[undo];
+    delete plan.skipped[undo];
+    return `${taskText[undo][0]}: ${wasSkipped ? 'no longer skipped' : 'marked not done'}.`;
+  }
+  // Only an optional task can be skipped.
+  if (skip) {
+    if (!schedule.find(task => task.id === skip)?.optional) return '';
+    plan.skipped[skip] = today;
+    return `${taskText[skip][0]}: skipped.`;
+  }
   if (date) {
     const [id, value] = date;
     if (!value) return '';
     if (value > today) return 'A done date can’t be in the future.';
     plan.done[id] = value;
+    delete plan.skipped[id];
     return `${taskText[id][0]}: recorded ${displayDate(value)}. Later tasks moved to match.`;
   }
   if (loop) {
