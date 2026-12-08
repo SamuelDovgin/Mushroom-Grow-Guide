@@ -2,6 +2,7 @@ import { link } from './tools.js';
 import { species } from './content.js';
 import { R, rules } from './route.js';
 import { catalog, price, money } from './cart.js';
+import { countWords, holeVerdicts } from './bucket-holes.js';
 
 const tiers = [
   ['S', 'First-grow favorites', 'The strongest combination of forgiving setup, dependable harvests, and kitchen value.'],
@@ -160,7 +161,7 @@ const mushrooms = {
 // How each mushroom fruits and what it takes from a purchased culture, keyed by profile name:
 // [how to fruit it, starting from a culture (optional), extra source keys].
 const fruiting = {
-  'Blue oyster': [`From the sides. Pack spawned pellets into a ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, keep a loose clear bag over it and mist under the bag ${R.bucket.mist}; the mushrooms grow out of the holes. A bag with 1-inch X’s cut around it works too. Field & Forest lists its Blue Oyster at ${R.fruitF.seller} °F; North Spore’s ‘${R.strain.short}’ fruits best cool and still performs in warmer months.`,
+  'Blue oyster': [`From the sides. UW–Madison’s bucket method packs spawned pellets into a ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, keeps a loose clear bag over it and mists under the bag ${R.bucket.mist}; the mushrooms grow out of the holes. Your ${R.bucketPlan.gallons}-gallon pails take fewer, larger holes: <a href="#bucket-plan/holes">Drilling the holes</a>. A bag with 1-inch X’s cut around it works too. Field & Forest lists its Blue Oyster at ${R.fruitF.seller} °F; North Spore’s ‘${R.strain.short}’ fruits best cool and still performs in warmer months.`,
     `The fallback strain for your route: a syringe of ‘${R.strain.short}’ goes onto bought plates, into Jar A and into a sterile grain bag, and the grain is layered with plain hardwood pellets hydrated with boiling water. The pellets need no pressure cooker, but the plates, broth and vault vials do: the bank steps use the ${R.pot.minutes}-minute Instant Pot cycle. The culture banks in the fridge. <a href="#plan">Follow the plan</a>`, ['harborBlue', 'ffBlueGrain', 'bucket', 'ffOysterBlocks', 'ipstudy']],
   'Grey / pearl oyster': ['The same as blue: holes in a bucket or X’s in a bag, humid air and plenty of fresh air. Field & Forest lists its Grey Dove strain at 55–68 °F and fruits its grey oyster blocks at 55–70 °F; it lists PoHu, the most productive oyster it has tested, at 55–85 °F.',
     `Your first culture: fruit your ${R.parent.kitName}, clone a young mushroom onto bought plates, and bank the clone. From there it is the same pellet route as blue oyster, and it banks in the fridge. <a href="#plan/clone">Clone day</a>`, ['roots', 'ffGreyDove', 'ffPohuGrain', 'ffOysterBlocks']],
@@ -170,7 +171,7 @@ const fruiting = {
     'Sold as grain spawn rather than a syringe: spawn a pellet bucket straight from the bag, and plate two or three kernels to bank it. Banks in the fridge.', ['ffPohuGrain']],
   'Pink oyster': ['From holes in a bucket or X’s in a bag, in warmth: Field & Forest fruits its blocks at 68–85 °F. Cook the harvest the day you pick it.',
     'The same pellet route, but never refrigerate the culture: bank it at room temperature.', ['ffOysterBlocks', 'oysterStorage']],
-  'Lion’s mane': ['From the sides, with the same X pattern as oysters and the block standing upside down; spines hang from each cut. Field & Forest fruits it at 55–65 °F and 70–80% humidity. It dries out easily.',
+  'Lion’s mane': ['From the sides, through a few 1-inch openings with the mix or the bag pressed tight behind each, so it doesn’t fruit inside. A block fruits standing upside down, and spines hang from each opening. Field & Forest fruits it at 55–65 °F and 70–80% humidity. It dries out easily.',
     `Field & Forest recommends sterilized sawdust or pellets and gives a 20% spawn rate for substrate that isn’t sterilized. On oak pellets with nothing added, it averaged about 271 g per bag in an Oregon farm trial’s first flush. Banks in the fridge. Your plan starts it from a kit bought on sale, fruited and then cloned, with a ${catalog.get(R.second.catalogId)[4]} syringe as the fallback: <a href="#plan/lion">the plan for it</a>.`, ['ffLionBlocks', 'ffLionGrain', 'pelletTrial']],
   'Shiitake': ['Out of the bag: chill the mature block for 24 hours, take it out of the bag and fruit it at 60–68 °F and 80–90% humidity. Hardwood logs outdoors are the slower, multi-season route.',
     'Needs sterilized, supplemented sawdust and a long incubation: Field & Forest’s LE3790 block strain does best at 16 weeks. Buy a ready-to-fruit block, or use logs.', ['ffShiitakeBlocks', 'ffShiitakeGrain']],
@@ -230,7 +231,7 @@ const glance = [
   ['Phoenix / Italian oyster', 'S', 'Sides', 'Holes in a bucket, or X’s in a bag', '50–70 °F (strain); blocks 55–70 °F', [50, 70], 'Pellets and boiling water', ['yes', 'Side-fruiting, like blue.'], true],
   ['PoHu oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '55–85 °F', [55, 85], 'Grain spawn into pellets', ['yes', 'Spawn a bucket straight from the grain bag.'], true],
   ['Pink oyster', 'A', 'Sides', 'Holes in a bucket, or X’s in a bag', '68–85 °F', [68, 85], 'Pellets and boiling water', ['yes', 'Side-fruiting, in a warm room.'], false],
-  ['Lion’s mane', 'A', 'Sides', 'Two side holes for the bucket trial', '55–65 °F', [55, 65], 'Plain pellets for the trial, sterile bag as fallback', ['try', 'Side-fruiting. The current hot-water pellet recipe is a home trial.'], true],
+  ['Lion’s mane', 'A', 'Sides', `${countWords(R.bucketPlan.lion.holes).replace(/^./, letter => letter.toUpperCase())} ${R.bucketPlan.lion.holeIn}-inch side holes in the bucket`, '55–65 °F', [55, 65], 'Plain pellets for the trial, sterile bag as fallback', ['try', 'Side-fruiting. The current hot-water pellet recipe is a home trial.'], true],
   ['Shiitake', 'A', 'Whole block', 'Chill 24 hours, remove the bag', '60–68 °F', [60, 68], 'Sterile bag, then months', ['no', 'Fruits from the whole block after months of browning.'], true],
   ['King oyster / king trumpet', 'B', 'Top', 'Cut the top off once pins form', '50–62 °F', [50, 62], 'Sterile bag', ['no', 'Fruits from the top of a sterile supplemented bag.'], true],
   ['Black pearl king oyster', 'B', 'Top', 'Leave a 6-inch collar', '50–62 °F', [50, 62], 'Sterile bag', ['no', 'Fruits from the top of a sterile bag.'], true],
@@ -250,9 +251,10 @@ function seasons([low, high]) {
 const seasonTone = fits => fits.length === 2 ? 'fit-best' : fits.length ? 'fit-ok' : 'fit-skip';
 const bucketBadge = { yes: ['fit-best', 'Yes'], try: ['fit-ok', 'Untested'], no: ['fit-skip', 'No'] };
 const chooser = new Map(glance.map(row => [row[0], { bucket: row[7][0], seasons: seasons(row[5])[0], fridge: row[8] ? 'yes' : 'no' }]));
-const slug = name => name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = name => name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const words = text => text.toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).filter(word => word && word !== 'or');
-const allProfiles = () => Object.values(mushrooms).flat().map(([name]) => name);
+// Every profile's name, in tier order. Each one has a verdict in bucket-holes.js (tests/holes.test.mjs checks it).
+export const allProfiles = () => Object.values(mushrooms).flat().map(([name]) => name);
 // The species guide's short names ("Grey or pearl oyster") point at the matching full profile.
 const profileFor = name => allProfiles().find(profile => words(name).every(word => words(profile).includes(word)));
 
@@ -349,6 +351,7 @@ export function mushroomTierPage() {
                   <div><dt>Productivity</dt><dd>${productivity}</dd></div>
                   <div><dt>Why tier ${tier}?</dt><dd>${reason}</dd></div>
                   ${fruiting[name] ? `<div class="tier-fruit"><dt>How to fruit it</dt><dd>${fruiting[name][0]}</dd></div>` : ''}
+                  ${holeVerdicts[name] ? `<div class="tier-fruit"><dt>In a drilled bucket</dt><dd>${holeVerdicts[name][1]} <a href="#bucket-plan/hole-species">Holes by species</a></dd></div>` : ''}
                   ${fruiting[name]?.[1] ? `<div class="tier-fruit"><dt>Starting from a culture</dt><dd>${fruiting[name][1]}</dd></div>` : ''}
                 </dl>
                 <p class="help">Sources · ${[...new Set([...references, ...(fruiting[name]?.[2] ?? [])])].map(link).join(' · ')}</p>

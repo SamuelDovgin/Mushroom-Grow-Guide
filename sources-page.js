@@ -53,11 +53,11 @@ const stages = [
   ['grain', 'Grain spawn', 'Spawn, the stages of cultivation, and keeping grain clean.',
     'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy outGrowGrainJars magicMycologyGrain'],
   ['bucket', 'The bucket', 'Substrate, heat treatment, containers, air, light and fruiting, and the spore warning.',
-    'bucket bucketBags bagPosition bagPlacement co2Shape co2Morphology pleurotusFactors lightWavelength2025 blueLight2026 lightRegime2026 sgfc ffOysterDiy ffOysterBlocks pelletTrial substrate straw strawhtml hotWaterStraw limeStraw pasteurizationTrial lowSterile2026 coirStudy coirSupplemented coirBlend masters soyhulls premadest pelletreddit laMycospherePellets ffOysterStraw ncat sporeAllergy cdcBleach'],
+    'bucket bucketBags bagPosition bagPlacement co2Shape co2Morphology pleurotusFactors lightWavelength2025 blueLight2026 lightRegime2026 sgfc ffOysterDiy ffOysterBlocks pelletTrial substrate straw strawhtml hotWaterStraw limeStraw pasteurizationTrial lowSterile2026 coirStudy coirSupplemented coirBlend masters soyhulls premadest pelletreddit laMycospherePellets ffOysterStraw ncat sporeAllergy cdcBleach holeTrial bagOpening grocycleBuckets almanacBuckets epicBuckets johnnysOyster motherLoves zumwaltProtocol zumwaltLog permiesBuckets permiesHoles milkwoodBucket'],
   ['harvest', 'Harvest and kitchen', 'Flushes, storage, drying, vitamin D, the spent bucket and cooking.',
     'second cook recipes retailStorage dryingNutrition dryingKinetics uvReview uvWinterTrial spentReuse2025 spentMetabolites2026'],
   ['species', 'Species', 'The tier list and the species you might grow next.',
-    'ffGreyDove ffItalian ffLionBlocks ffShiitakeBlocks ffKingBlocks ffPearlBlocks ffChestnutBlocks ffPioppinoBlocks ffLionGrain ffShiitakeGrain ffKingGrain ffPioppinoGrain ffMaitakeGrain ffReishiGrain pioppinoBlock freshcapLion'],
+    'ffGreyDove ffItalian ffLionBlocks ffShiitakeBlocks ffKingBlocks ffPearlBlocks ffChestnutBlocks ffPioppinoBlocks ffLionGrain ffShiitakeGrain ffKingGrain ffPioppinoGrain ffMaitakeGrain ffReishiGrain pioppinoBlock freshcapLion nsLionSheet nsBlockBooklet toyamaLion folkFungiBucket'],
   ['energy', 'Substrate energy', 'Composition tables, yield studies and grower reports behind the substrate energy explorer.',
     Object.keys(energySources).join(' ')],
   ['fix', 'Fixing problems', 'Sources the Fix page added for contamination and disease.', ''],
@@ -67,11 +67,11 @@ const stages = [
 
 // Kinds, judged from where a source is published. First matching rule wins.
 const kinds = [
-  ['study', 'Study', 'Peer-reviewed research, reviews and theses.', /doi\.org|pubmed\.ncbi|pmc\.ncbi|plos\.org|journal\.|research\.wur\.nl|researchwithrutgers|kjmycology|epubs\.icar|asianjournalofmycology|tandfonline|mdpi\.com|digitalcommons|wfs\.swst\.org|edepot\.wur\.nl|annals\.fih\.upt\.ro|bioresources\.cnr\.ncsu\.edu|hdl\.handle\.net|revistascca\.unam\.mx|hro\.or\.jp/],
+  ['study', 'Study', 'Peer-reviewed research, reviews and theses.', /doi\.org|pubmed\.ncbi|pmc\.ncbi|plos\.org|journal\.|research\.wur\.nl|researchwithrutgers|kjmycology|epubs\.icar|asianjournalofmycology|tandfonline|mdpi\.com|digitalcommons|wfs\.swst\.org|edepot\.wur\.nl|annals\.fih\.upt\.ro|bioresources\.cnr\.ncsu\.edu|hdl\.handle\.net|revistascca\.unam\.mx|hro\.or\.jp|globalsciencebooks/],
   ['video', 'Video', 'Recorded demonstrations.', /youtube\.com|youtu\.be/],
   ['photo', 'Photo', 'Image credits.', /commons\.wikimedia\.org/],
-  ['community', 'Grower or community', 'Forum posts and grower write-ups: useful leads, not tests.', /reddit\.com|shroomery\.org|fungiacademy\.com/],
-  ['agency', 'Agency', 'Government health, food, forestry and agriculture agencies.', /\.gov\b|\.gov\.|ema\.europa\.eu|dmrsolan\.res\.in/],
+  ['community', 'Grower or community', 'Forum posts and grower write-ups: useful leads, not tests.', /reddit\.com|shroomery\.org|fungiacademy\.com|permies\.com|milkwood\.net|almanac\.com|epicgardening\.com/],
+  ['agency', 'Agency', 'Government health, food, forestry and agriculture agencies.', /\.gov\b|\.gov\.|ema\.europa\.eu|dmrsolan\.res\.in|pref\.toyama\.jp/],
   ['extension', 'Extension', 'University extension guides and funded farm-trial reports.', /ifas\.ufl\.edu|smallfarms\.cornell\.edu|extension\.|plantpath\.psu\.edu|ces\.ncsu\.edu|nchfp\.uga\.edu|projects\.sare\.org|ncat\.org/],
   ['database', 'Database', 'Feed and biomass composition tables.', /feedipedia\.org|phyllis\.nl|compost\.css\.cornell\.edu/],
   ['seller', 'Seller or maker', 'Product listings, manuals and the sellers’ own guides.', /./]

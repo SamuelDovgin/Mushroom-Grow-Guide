@@ -53,6 +53,8 @@ test('home page: the bucket handbook card opens the topic grid and counts your f
   assert.match(card, /0 of 4 buckets in My grows/);
   const links = [...card.matchAll(/href="#bucket-plan\/([^"]+)"/g)].map(([, anchor]) => anchor);
   assert.ok(links.includes('setup') && links.includes('recipe') && links.includes('clean'));
+  assert.ok(links.includes('holes'), 'the handbook card links straight to the hole patterns');
+  assert.match(card, /href="#bucket-plan\/holes">Drilling the holes</);
 
   const grows = [
     { id: 'a', name: 'O1 first oyster', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-12-01', harvests: [{ id: 'h', date: '2026-12-20', weight: 410 }] },

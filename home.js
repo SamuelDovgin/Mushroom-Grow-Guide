@@ -123,7 +123,7 @@ function handbookCard(state) {
   const logged = entries.filter(entry => entry.grow).length;
   const picked = entries.reduce((sum, entry) => sum + (entry.grow ? yieldOf(entry.grow) : 0), 0);
   const links = [
-    ['Your setup and buckets', 'setup'], ['Equipment and drilling', 'equipment'], ['Recipe by weight', 'recipe'],
+    ['Your setup and buckets', 'setup'], ['Equipment', 'equipment'], ['Drilling the holes', 'holes'], ['Recipe by weight', 'recipe'],
     ['Heat-treat the pellets', 'prep'], ['From culture to bucket', 'pack'], ['Colonize and fruit', 'fruit'],
     ['Harvest and soaks', 'harvest'], ['What to expect', 'yield'], ['Cleaning and bleach', 'clean'],
     ['Troubleshooting', 'fix'], ['First four buckets', 'trial'], ['Revisions', 'log']
@@ -131,7 +131,7 @@ function handbookCard(state) {
   return `<article class="topic-card topic-feature">
     <p class="eyebrow">YOUR LIVING DOCUMENT</p>
     <div class="topic-head">${icons.bucket}<h3><a href="#bucket-plan">Your bucket handbook</a></h3></div>
-    <p>${R.parent.name} and ${R.second.name.toLowerCase()} in ${inWords(plan.buckets.length)} reusable ${plan.gallons}-gallon buckets (${plan.buckets.join(', ')}): your exact setup, the recipe by weight, every step from pellets to the last flush, cleaning, and the records that revise it.</p>
+    <p>${R.parent.name} and ${R.second.name.toLowerCase()} in ${inWords(plan.buckets.length)} reusable ${plan.gallons}-gallon buckets (${plan.buckets.join(', ')}): your exact setup, where to drill each species, the recipe by weight, every step from pellets to the last flush, cleaning, and the records that revise it.</p>
     <p class="topic-feature-meta">Revised ${displayDate(handbookRevisions[0][0])} · ${logged} of ${plan.buckets.length} buckets in My grows${picked ? ` · ${grams(picked)} picked` : ''}</p>
     <ul class="topic-links">${links.map(([name, anchor]) => `<li><a href="#bucket-plan/${anchor}">${name}</a></li>`).join('')}</ul>
     <a class="topic-more" href="#bucket-plan">Open the handbook</a>

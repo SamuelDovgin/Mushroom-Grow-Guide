@@ -1,8 +1,12 @@
 // The bucket handbook (#bucket-plan): the living copy of the grower's Reusable Mushroom Bucket Handbook
 // (December 5, 2026), for pearl oyster and lion's mane in four 2-gallon buckets. Every number comes from
 // R.bucketPlan in route.js or is worked out from it, so a change there reaches every section. Your buckets'
-// progress is read from My grows, and the equipment table from your statuses in my-gear.js.
+// progress is read from My grows, and the equipment table from your statuses in my-gear.js. The hole data the species
+// page shares (other bucket sizes, every species' verdict, the trial numbers) lives in bucket-holes.js.
 import { R } from './route.js';
+import { bagOpening, holeGroups, holeSizes, holeTrial, holeVerdicts, inchText, inches, openArea } from './bucket-holes.js';
+import { holeLayout } from './plan-art.js';
+import { slug as profileSlug } from './mushroom-tiers.js';
 import { displayDate, escape, grams, gramsPerPound, methods, yieldOf } from './journal.js';
 import { bucketBatch, bucketKind, flushesOf, stageLabel } from './planner-model.js';
 import { dryGrainFor, quartJarsFor, substrateMix } from './calc.js';
@@ -14,7 +18,7 @@ import { link } from './tools.js';
 import { docLayout, sectionHeading, sourcesLine, table, toc } from './ui.js';
 
 const plan = R.bucketPlan;
-const { pelletsG, waterG, oyster, lion, straw } = plan;
+const { pelletsG, waterG, oyster, lion, straw, holeTest } = plan;
 const hydratedG = pelletsG + waterG;
 const addedWaterPercent = 100 * waterG / hydratedG;
 const spawnFor = (species, hydrated = hydratedG) => substrateMix({ weight: hydrated, basis: 'hydrated', spawnPercent: species.spawnPercent }).spawn;
@@ -42,7 +46,7 @@ const pelletBagLb = parseFloat(catalog.get('hardwood')?.[2] ?? '') || 0;
 const pelletBagKg = pelletBagLb * gramsPerPound / 1000;
 
 const sections = [
-  ['setup', 'Your setup'], ['species', 'Species and bucket size'], ['equipment', 'Equipment and drilling'],
+  ['setup', 'Your setup'], ['species', 'Species and bucket size'], ['equipment', 'Equipment'], ['holes', 'Drilling the holes'],
   ['recipe', 'Substrate and batch math'], ['pack', 'From culture to bucket'], ['fruit', 'Colonize and fruit'],
   ['harvest', 'Harvest, flushes and soaks'], ['yield', 'What to expect'], ['clean', 'Cleaning and bleach'],
   ['fix', 'Troubleshooting'], ['trial', 'First four buckets and records'], ['evidence', 'Evidence and limits'],
@@ -57,6 +61,7 @@ const steps = items => `<ol class="steps">${items.map(([title, text]) => `<li><h
 
 // Newest first: [date, what changed]. Home shows the first date as the handbook's last revision.
 export const handbookRevisions = [
+  ['2026-12-08', `Holes settled for both species: ${oyster.holes} of ${oyster.holeIn} inch for ${R.parent.name.toLowerCase()}, in ${inWords(oyster.rows)} staggered rows, and ${lion.holes} of ${lion.holeIn} inch for ${R.second.name.toLowerCase()}, on opposite sides. A new section, Drilling the holes, gives the layout to scale, counts for other bucket sizes, a verdict for every species on the site and the evidence, and the trials gain a hole test for the spare pails.`],
   ['2026-12-07', `Six ${plan.gallons}-gallon pails now, ${inWords(plan.buckets.length)} in use and ${inWords(plan.spares)} spares. The pellets can take their boiling water in the undrilled ${plan.prepGallons}-gallon bucket instead of the pot, probed and logged the same way.`],
   ['2026-12-05', `Handbook adopted. Four buckets (${plan.buckets.join(', ')}), the undrilled ${plan.prepGallons}-gallon bucket, the measured heat hold, cover options, fruiting settings, flush and soak steps, planning targets, cleaning and bleach, troubleshooting and records all come from your handbook. First harvest data is pending.`],
   ['2026-12-04', `First plan recorded. The ${plan.gallons}-gallon buckets and the washable, untaped cover became the setup for both species, with starting fill weights, holes, spawn rates and temperatures.`]
@@ -150,19 +155,19 @@ function speciesSection() {
       ['Pioppino, king trumpet', 'Usually better fruited from the top', 'Firm, distinctive texture'],
       ['Shiitake, maitake, wine cap', 'Less suited to an indoor side-hole bucket', 'Distinct; wine cap does better outdoors']
     ])}
-    <p>Pearl and blue oyster are both <i>${R.parent.latin}</i>, but strains differ, so check your strain’s temperatures. Blue oyster study numbers are useful, not pearl-specific. A third culture is optional, not a purchase. <a href="#mushroom-tiers">Compare more species</a></p>
+    <p>Pearl and blue oyster are both <i>${R.parent.latin}</i>, but strains differ, so check your strain’s temperatures. Blue oyster study numbers are useful, not pearl-specific. A third culture is optional, not a purchase. <a href="#mushroom-tiers">Compare more species</a> · <a href="#bucket-plan/hole-species">Holes for every species</a></p>
   </section>`;
 }
 
 function equipmentSection(state) {
   const liters = (plan.gallons * 3.785411784).toFixed(2);
   return `<section class="lab-section">
-    ${heading('equipment', 'What the four buckets need, what your shopping list says you have, and how to drill each species.')}
+    ${heading('equipment', 'What the four buckets need, and what your shopping list says you have.')}
     ${stackTable('Equipment', ['Item', 'What you need', 'On your list'], [
       ['Food-grade buckets with lids', `${pailCount} × ${plan.gallons} US gallons (${liters} L each), HDPE, new or with a food-only history: ${inWords(plan.buckets.length)} in use and ${inWords(plan.spares)} spares`, `${onList(state, ['bucket-2'])}<br>${capital(inWords(pailCount))} from Walmart with Lowe’s lids: ${money(pailCount * price('bucket-2'))}. Lowe’s own food-grade pails with the same lids: ${money(pailCount * lowesSmallEach)}. Amazon’s six-pack delivered: ${money(amazonSixPack.cents)}. Azure’s four, with lids and shipping: ${money(withDropShipping(azureCents(azureElsewhere, ['pails', 'pail', 'pail-lids'])))}, so they’re <a href="#purchase/azure">left out of your Azure order</a>.`],
       ['Undrilled bucket', `1 × ${plan.prepGallons} US gallons with a lid, food-grade if it touches substrate. For mixing, soaks and the bath between flushes, and for the pellets’ boiling water if you skip the pot: plastic pails are rated well below boiling, so stand it where it will stay before you pour and leave it until it cools.`, `${onList(state, ['bucket', 'bucket-lid'])}<br>Azure’s 90 mil pail and lid come to ${money(withDropShipping(azureCents(azureElsewhere, ['pail-5', 'pail-5-lid'])))} with shipping, so they’re <a href="#purchase/azure">left out of your Azure order</a> too.`],
       ['Heat-rated pot with a lid', `For the heat hold: a stock pot big enough for a batch (it fills most of a ${plan.gallons}-gallon bucket), or your canner’s pot used as a plain pot. Or skip it and <a href="#bucket-plan/prep">pour into the undrilled bucket</a>.`, 'Your own'],
-      ['Drill and bits', `A ${oyster.holeIn}-inch bit, a ${lion.holeIn}-inch hole saw, and an optional ${plan.drainIn}-inch bit for drains`, 'Your own'],
+      ['Drill and bits', `A ${oyster.holeIn}-inch bit for ${oysterName}, a ${lion.holeIn}-inch hole saw or step bit for ${lionName}, and an optional ${plan.drainIn}-inch bit for drains`, 'Your own'],
       ['Reusable clear covers', '4 thick, washable clear bags, or clear vented totes', onList(state, ['clear-bag'])],
       ['Plain hardwood pellets', 'Untreated, with nothing added', onList(state, ['hardwood'])],
       ['Gram scale', 'Digital, in 1 g steps', onList(state, ['scale'])],
@@ -173,16 +178,136 @@ function equipmentSection(state) {
       ['Spawn equipment', 'Reusable jars, filtered lids, culture tools and pressure sterilization', onList(state, ['mason-jars', 'lid-filters', 'canner', 'rye-azure'])],
       ['Optional', 'Micropore tape, for a comparison; removable, washable filter plugs', 'Not on the list']
     ])}
-    ${sub('holes', 'Drill each species its own way')}
+    <p>Never pressure-cook an ordinary HDPE bucket. Boiling water goes only into the undrilled bucket, for the pellets, <a href="#bucket-plan/prep">stood where it will stay and left until it cools</a>. Keep each species to its own hole pattern; lids and covers can swap after cleaning. Skip any bucket that once held paint, chemicals or anything unknown. Where to drill each species is in <a href="#bucket-plan/holes">Drilling the holes</a>.</p>
+    ${sourcesLine('bucket', 'reusableBucketTrial', 'caryPail', 'caryPail2')}
+  </section>`;
+}
+
+// A small bar chart in HTML, so its text stays true size on a phone: one series in one color, every value printed at
+// the end of its bar, and ± one standard deviation as a thin whisker where the study gives it. rows: [name, note,
+// value, sd, label]. max is the scale, so two charts can share one.
+function barChart({ id, title, subtitle, rows, max, note }) {
+  const at = value => (value / max).toFixed(4);
+  return `<figure class="en-chart en-tokens hb-chart" id="${id}">
+    <figcaption class="en-chart-head"><strong>${title}</strong><span>${subtitle}</span></figcaption>
+    <ul class="hb-rows">${rows.map(([name, extra, value, sd, label]) => `<li class="hb-row">
+      <span class="hb-name">${name}${extra ? ` <small>${extra}</small>` : ''}</span>
+      <span class="hb-track"><i class="hb-bar" style="--v:${at(value)}" aria-hidden="true"></i>${sd ? `<i class="hb-sd" style="--lo:${at(value - sd)};--hi:${at(value + sd)}" aria-hidden="true"></i>` : ''}<b class="hb-val" style="--at:${at(value + sd)}">${label}</b></span>
+    </li>`).join('')}</ul>
+    <p class="hb-note">${note}</p>
+  </figure>`;
+}
+
+function holesSection() {
+  const { wall } = plan;
+  const [low, high] = oyster.rowsIn;
+  // The room left under the rim at the depth the batch should pack to, deepest pack first: '3 to 4'.
+  const rim = [wall.fillHighIn, wall.fillLowIn].map(fill => inchText(inches(wall.tallIn) - inches(fill))).join(' to ');
+  const area = number(openArea(oyster.holes, oyster.holeIn));
+  const twoDecimals = value => value.toFixed(2);
+  // The bucket trial's two charts share one scale: the next 20 g above the highest mean plus its deviation.
+  const trialRows = [...holeTrial.size, ...holeTrial.count];
+  const trialMax = Math.ceil(Math.max(...trialRows.map(([, g, sd]) => g + sd)) / 20) * 20;
+  const trialBars = (rows, name) => rows.map(([holes, g, sd, bodies]) => [name(holes), `${bodies.toFixed(1)} fruit bodies`, g, sd, `${twoDecimals(g)} g <small>± ${twoDecimals(sd)}</small>`]);
+  const [bestSize] = [...holeTrial.size].sort((a, b) => b[1] - a[1]);
+  const otherSizes = holeTrial.size.filter(row => row !== bestSize).map(([, g]) => g);
+  const [kept, , , removed] = bagOpening;
+  const [, , most, too] = holeTrial.count;
+  const groupRows = ([id, title, note]) => `<tbody><tr><th class="hole-group" colspan="2" scope="rowgroup">${title} <small>${note}</small></th></tr>${Object.entries(holeVerdicts)
+    .filter(([, [group]]) => group === id)
+    .map(([name, [, verdict]]) => `<tr><th scope="row"><a href="#mushroom-tiers/${profileSlug(name)}">${name}</a></th><td>${verdict}</td></tr>`).join('')}</tbody>`;
+  return `<section class="lab-section">
+    ${heading('holes', 'Where to drill each species and why, other bucket sizes, every species on the site, and the evidence.')}
     ${steps([
-      [`${R.parent.name}: ${oysterIds.join(', ')}`, `Drill <strong>${oyster.holes} side holes, ${oyster.holeIn} inch (${oyster.holeMm} mm)</strong>, in two staggered rows around the wall. Keep them well clear of the base and rim, with room between for clusters to spread. This is a scaled-down pattern, not UW’s, which uses many smaller holes.`],
-      [`${R.second.name}: ${lionIds.join(', ')}`, `Drill <strong>${lion.holes} side holes, ${lion.holeIn} inches (${lion.holeMm} mm)</strong>, opposite each other, about halfway up. Fewer openings are meant to concentrate the clusters and lose less water. If the open holes dry out, try smaller holes or washable filter plugs.`],
+      [`${R.parent.name}: ${oysterIds.join(', ')}`, `Drill <strong>${oyster.holes} holes of ${oyster.holeIn} inch (${oyster.holeMm} mm)</strong> in ${inWords(oyster.rows)} staggered rows of ${inWords(oyster.perRow)}. Center the lower row about ${low} inches above the base and the upper row about ${high} inches up, which keeps at least ${wall.coverIn} inches of packed mix above it even if your batch packs only ${wall.fillLowIn} inches deep. Holes in a row sit about ${oyster.apartIn} inches apart; shift the upper row half a space, so each hole is about ${oyster.nearIn} inches from its nearest neighbors. Nothing goes in the bottom ${wall.keepClearIn} inches or above the fill line. The workable range is ${oyster.holeRange} holes, and ${oyster.altIn} inch also has support; don’t go larger than ${oyster.holeIn} inch.`],
+      [`${R.second.name}: ${lionIds.join(', ')}`, `Drill <strong>${lion.holes} holes of ${lion.holeIn} inch (${lion.holeMm} mm)</strong> on opposite sides, about ${lion.atIn} inches above the base: level with the oyster top row, a little above the middle of the mix, with at least ${wall.coverIn} inches of packed mix above. Pack the mix firm behind each hole, with no gap. Folk Fungi’s guide for this size of bucket cuts two holes of 1–2 inches on opposite sides, and block sellers cut 1-inch openings, so start at ${lion.holeIn} inch, where they agree: a bigger opening dries faster. A third hole, or a ${holeTest.lion.holeIn}-inch hole, is the first change worth testing.`],
+      ['Mark it with a strip of paper', `Wrap a strip of paper around the pail, cut it to the circumference, fold it in ${inWords(oyster.perRow)} and mark the folds for the lower row. Slide the strip half a fold along for the upper row. For ${lionName}, fold it in half. For the other bucket sizes below, fold it in three, five or six.`],
+      ['Mark the fill line', `Your batch is about three fifths of what fills this size of pail to the rim: Folk Fungi packs one to the top with 1,440 g of pellets, 2.2 L of water and 750–1,500 g of spawn. So expect your mix to sit ${wall.fillLowIn} to ${wall.fillHighIn} inches deep, ${rim} inches below the rim. That is an estimate from weights, not a measurement, so your first pack shows where it really sits: mark that line on the pail. If the mix ends less than ${wall.coverIn} inches above the top holes, make the next batch a little bigger rather than drilling again: every extra 100 g of pellets with its ${number(100 * waterG / pelletsG)} g of water adds roughly half an inch.`],
       ['Drill and finish', 'Mark the pattern and hold the empty bucket firmly. Drill away from your hands. Deburr every hole, clear out the shavings and check for cracks.'],
       ['Drains, if you want them', `A few ${plan.drainIn}-inch holes in the base and a washable drip tray help if you plan to soak. If you leave the base whole, tip the bucket and drain it through the side holes after a soak.`],
       ['Wash, sanitize and label', 'Wash and sanitize the bucket and lid, then drain and dry them as the product label says. Label each bucket with its species and ID.']
     ])}
-    <p>Never pressure-cook an ordinary HDPE bucket. Boiling water goes only into the undrilled bucket, for the pellets, <a href="#bucket-plan/prep">stood where it will stay and left until it cools</a>. Keep each species to its own hole pattern; lids and covers can swap after cleaning. Skip any bucket that once held paint, chemicals or anything unknown.</p>
-    ${sourcesLine('bucket', 'reusableBucketTrial', 'caryPail', 'caryPail2')}
+    <div class="sg-figures sg-tokens">${holeLayout}</div>
+    <p><strong>Why this pattern.</strong> The one controlled bucket trial of hole size and number found that a middle size and a middle count beat both ends. Published guides center on ½-inch holes 4–6 inches apart, and warn that bigger holes dry the substrate. The Almanac’s small bucket also takes two rows, one near the top and one two-thirds of the way down, in a bucket packed to the lid; yours sit lower because your batch stops ${rim} inches below the rim. On bags of straw, keeping the bag on with a few holes beat opening it up, and fewer, longer openings made bigger clusters, not a bigger harvest. For lion’s mane, Folk Fungi’s guide for a 2-gallon bucket of pellets cuts two holes of 1–2 inches on opposite sides, North Spore and Field &amp; Forest cut 1-inch openings in their blocks, and nobody has compared hole patterns. Both of your patterns open the same area, about ${area} square inches: ${inWords(oyster.holes)} ${oyster.holeIn}-inch holes or ${inWords(lion.holes)} ${lion.holeIn}-inch holes (arithmetic, not a test).</p>
+
+    ${sub('hole-sizes', 'Other bucket sizes')}
+    ${stackTable('Scaled from your pattern, untested', ['Bucket', `${R.parent.name}, ${oyster.holeIn}-inch holes`, 'Layout', `${R.second.name}, ${lion.holeIn}-inch holes`],
+      holeSizes.map(row => [`${row.gallons} gal${row.yours ? ' (yours)' : ''}`, row.oyster, row.layout, row.lion]))}
+    <p>The other rows are scaled from your pattern by spacing: neighboring oyster holes sit about 4–5 inches apart (yours are a little closer, about ${oyster.nearIn}, because your mix is shallow), and rows on taller buckets sit about 3–4 inches apart. Keep the lowest row 2–3 inches above the base and the highest 1½–3 inches below the fill line, and keep lion’s mane holes at least 5–6 inches apart. Only your ${plan.gallons}-gallon row has a published guide behind its lion’s mane count (Folk Fungi: two holes on opposite sides); the rest of that column is inference. GroCycle warns that sawdust or pellets can pack airless in the middle of a 5-gallon bucket, and prefers straw at that size.</p>
+    ${sourcesLine('folkFungiBucket', 'grocycleBuckets')}
+
+    ${sub('hole-species', 'Every species on the site')}
+    <p>Only the oysters are documented in drilled buckets. No source gives any oyster species its own hole size, and no bucket yield exists for any species but oyster. Each name opens its profile.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Holes for every species on the site">
+      <table class="oyster-table hole-species"><caption>Holes for every species on the site</caption>
+        <thead><tr><th scope="col">Species</th><th scope="col">In a drilled bucket</th></tr></thead>
+        ${holeGroups.map(groupRows).join('')}
+      </table></div>
+    ${sourcesLine('grocycleBuckets', 'nsBlockBooklet', 'stages', 'folkFungiBucket')}
+
+    ${sub('hole-evidence', 'The evidence')}
+    <div class="hole-charts">
+      ${barChart({ id: 'bucket-plan-chart-size', title: 'Fresh weight a bucket, by hole size', subtitle: 'Okwulehie &amp; Okwujiako 2008 · mean ± one standard deviation of 5 buckets', rows: trialBars(holeTrial.size, mm => `${mm} mm`), max: trialMax,
+        note: `${bestSize[0]} mm was significantly best. The paper prints the sizes as cm; they are read here as mm, so ${bestSize[0]} mm is about ⅜ inch. Small 2-liter pails of straw; same scale as the next chart.` })}
+      ${barChart({ id: 'bucket-plan-chart-count', title: 'Fresh weight a bucket, by number of holes', subtitle: 'Okwulehie &amp; Okwujiako 2008 · mean ± one standard deviation of 5 buckets', rows: trialBars(holeTrial.count, holes => `${holes} holes`), max: trialMax,
+        note: `${holeTrial.count[1][0]} and ${most[0]} holes beat ${holeTrial.count[0][0]} and ${too[0]}. Counts for a 2-liter pail don’t transfer to yours; that the middle beat both ends does.` })}
+    </div>
+    ${barChart({ id: 'bucket-plan-chart-bag', title: 'Harvest a bag, by how it was opened', subtitle: 'Upamanya et al. 2021 · fresh grams over three flushes from 2 kg of dry rice straw, mean of 10 bags, with biological efficiency', max: Math.ceil(kept[1] / 500) * 500,
+      rows: bagOpening.map(([name, g, efficiency]) => [name, '', g, 0, `${grams(g)} <small>· ${efficiency}%</small>`]),
+      note: 'The bare block pinned first, at 17.6 days against about 21.5, then gave about a third less; the authors put that down to pins drying on the exposed surface. Bags of straw, not buckets, and the hole count wasn’t varied on its own.' })}
+    ${stackTable('Measured results', ['Study', 'What it tested', 'What it found', 'Limits'], [
+      ['Okwulehie &amp; Okwujiako 2008', '2-liter plastic buckets (16 × 17 cm) in Nigeria, 5 to a treatment, each 500 g of steeped <i>Andropogon</i> straw and 30 g of grain spawn. Holes cut with cork borers.', `${bestSize[0]} mm holes gave ${twoDecimals(bestSize[1])} g a bucket, against ${twoDecimals(Math.min(...otherSizes))}–${twoDecimals(Math.max(...otherSizes))} g for the other sizes. ${holeTrial.count[1][0]} and ${most[0]} holes beat ${holeTrial.count[0][0]} and ${too[0]}.`, 'A two-page short note whose units and counts disagree: its methods list 45–72 holes, its tables 54–81. Tiny pails with dozens of small holes, humid tropics, small harvests.'],
+      ['Upamanya et al. 2021', 'Four ways of opening bags of 2 kg dry rice straw, 10 bags each, run twice, three flushes.', `Bag kept on: ${grams(kept[1])} (${kept[2]}%). Bag removed: ${grams(removed[1])} (${removed[2]}%).`, 'Bags of straw, not buckets. The hole count wasn’t varied on its own.'],
+      ['Bandura et al. 2021', 'One total cut length, 600 mm (about 0.2% of the surface), as 12 slits of 50 mm, 6 of 100 mm or 4 of 150 mm, in 12.4 kg blocks, 10 bags each.', 'Clusters of 404–455 g with 25–26 mushrooms at 50 mm, against 585–703 g with 39–43 at 150 mm. First-flush efficiency 71–92%, with no significant difference between slit lengths: bigger clusters, not a bigger harvest.', 'Bags of straw and sunflower husk, slits on one face, first flush only.'],
+      ['Panjikkaran &amp; Mathew 2013', 'Reusable buckets with 1.5 × 1.0 cm holes across the side walls, against plastic bags.', '436 g in buckets against 459 g in bags; 47 days against 38; contamination 9.3% against 12.6%.', 'Abstract only: the bucket size, hole count and substrate weight aren’t given. One hole design, never varied.'],
+      ['SARE FNC22-1335', '1-gallon buckets with tack-size holes in three rings, about 1 cm apart.', 'About 50% biological efficiency: about 1 lb a bucket from 2 lb of dry pellets. The tiny holes clogged with hardened mycelium and were hard to clean.', 'No separate lion’s mane result.'],
+      ['Zumwalt Acres 2022', 'Its protocol drills 6-gallon buckets with ¼-inch holes 4–6 inches apart; its fall 2022 log gives harvest totals for 56 straw buckets.', 'About 1.5 lb a bucket over all flushes, from nothing to about 4 lb.', 'The log doesn’t record holes. If every bucket followed the farm’s one drilling protocol, harvests still ran from nothing to about 4 lb, so strain, straw treatment and contamination likely matter more than the drill bit.']
+    ])}
+    ${sourcesLine('holeTrial', 'bagOpening', 'bagPosition', 'bucketBags', 'reusableBucketTrial', 'zumwaltProtocol', 'zumwaltLog')}
+    ${stackTable('What published guides drill', ['Guide', 'Bucket', 'Holes', 'Spacing, margins and drains', 'Also says'], [
+      ['UW–Madison', `${R.bucket.gallons} gal`, `${R.bucket.holeIn} in, about ${R.bucket.holes}`, `About ${R.bucket.holeSpacingIn} in apart and about 3 in from the top and bottom; ${R.bucket.drains} ${R.bucket.drainIn}-in drains`, '—'],
+      ['GroCycle', '5 gal', '10–15 mm (0.4–0.6 in)', '4–6 in apart, with “no set rules”; a few smaller drains in the base', 'Too few or too small starve the middle of air; too big dries it. Side-fruiting oysters fit best, lion’s mane is named, and king oyster isn’t the best fit. Sawdust or pellets suit 1 gallon and can go airless in the middle of 5.'],
+      ['Cornell Small Farms', '5 gal', '⅝ in', 'A diamond every 6–8 in', '—'],
+      ['Old Farmer’s Almanac', '1 gal; 5 gal', '10–12 mm, or ½ in', '1 gallon: one row near the top and one about two-thirds of the way down. 5 gallons: up to 20, about 6 in apart each way, in four staggered rows. Smaller drains in the base', 'Tape over the holes while it colonizes.'],
+      ['Epic Gardening', '5 gal', '½-in bit', 'A diamond pattern', 'A larger bit dries the substrate.'],
+      ['Johnny’s Selected Seeds', '—', '½ in', '—', '½-inch holes let it fruit while limiting moisture loss.'],
+      ['Mother Love’s Garden (SARE)', '5 gal', '⅜ in', 'About 10, about 6 in apart, staggered, starting about 3 in below the top', '—'],
+      ['Zumwalt Acres (SARE)', '6 gal', '¼ in', '4–6 in apart', '—'],
+      ['SARE FNC22-1335', '1 gal', 'Tack-size', 'Three rings, holes about 1 cm apart', 'They clogged.'],
+      ['Folk Fungi, for lion’s mane', '2 gal', 'Two of 1–2 in with a hole saw, or a series of ¼ in', 'Opposite sides, near the top, in a bucket packed to the top', 'Larger holes give larger fruit bodies. Micropore tape over the big holes while it colonizes. Pellets, not pasteurized, at 20–40% spawn. No harvest weights.']
+    ])}
+    <p>Where they agree: ½ inch is the size most cited, 4–6 inches the usual spacing, and holes stay off the rim and the base. None recommends much above ½–⅝ inch for oysters.</p>
+    ${sourcesLine('bucket', 'grocycleBuckets', 'cornellMethods', 'almanacBuckets', 'epicBuckets', 'johnnysOyster', 'motherLoves', 'zumwaltProtocol', 'reusableBucketTrial', 'folkFungiBucket')}
+    <h4>What growers report</h4>
+    <ul class="handbook-list">
+      <li>One grower on Permies fills 5-gallon buckets with oat straw, drills ¼-inch holes about 4 inches apart, none in the top or bottom 2 inches, and adds several drains in the base: eight buckets gave over 15 lb, then over 20 lb, about 2½ lb a bucket. The same grower, fruiting lion’s mane in bags, finds it discolors if sprayed directly and grows branched without fresh air.</li>
+      <li>Another drills 5/16-inch holes, 12–16 on a 3-gallon bucket in a diamond, and plugs them with polyfil against gnats until fruiting. The thread asked whether anyone had tested hole sizes; nobody had data.</li>
+      <li>Milkwood’s photo shows oysters growing inside the lid, starved of oxygen.</li>
+      <li>Several growers whose pins dried blamed dry room air, not the hole size.</li>
+      <li>Nobody reported a side-by-side hole comparison, a ${plan.gallons}-gallon oyster bucket, or a lion’s mane bucket harvest. These are leads, not tests.</li>
+    </ul>
+    ${sourcesLine('permiesBuckets', 'permiesHoles', 'milkwoodBucket')}
+    <h4>Lion’s mane: one bucket guide, and how sellers open blocks</h4>
+    <ul class="handbook-list">
+      <li>Folk Fungi, the one guide for a 2-gallon bucket: two holes of 1–2 inches cut with a hole saw on opposite sides, or a series of ¼-inch holes, near the top of a bucket packed to the top so the fruit has room to grow. Larger holes give larger fruit bodies. It tapes the big holes with micropore while the bucket colonizes, which <a href="#bucket-plan/trial">your cover test</a> compares with the bag alone. Pellets, not pasteurized, at 20–40% spawn. No harvest weights. Your pail isn’t packed to the top, so your holes sit a little above the middle of the mix instead. The site has changed hands, so the link opens an archived copy from June 2024.</li>
+      <li>North Spore’s block sheet: three 1 × 1-inch X cuts, the bag squeezed tight to the block, and a humidity tent with plenty of ½-inch holes. Stringy growth means it needs more air.</li>
+      <li>North Spore’s booklet: 3–4 small X’s on one face. Lion’s mane is prone to fruiting inside the bag, and wants CO₂ at 500–700 ppm when it pins.</li>
+      <li>Field &amp; Forest: 1-inch X’s on four sides, plus two on the base. Long slits give larger clusters with more risk of drying; both ways yield the same.</li>
+      <li>Cornell: about three small V or X cuts, spaced apart, since the fruit reaches fist size. Side-fruit lion’s mane, with CO₂ under 1,000 ppm (800 for oysters).</li>
+      <li>Toyama, Japan: an 850 mL bottle with its 58 mm mouth fully open gave 130–178 g a bottle at 12 °C and at least 95% humidity. Sterile sawdust in a cold, wet room, not a bucket.</li>
+    </ul>
+    ${sourcesLine('folkFungiBucket', 'nsLionSheet', 'nsBlockBooklet', 'ffLionBlocks', 'stages', 'toyamaLion')}
+    ${stackTable('Best and worst choices', ['What you drill', 'What happens', 'Who found it'], [
+      ['<strong>Best:</strong> a middle size and a middle count', `The most weight: ${bestSize[0]} mm beat smaller and larger holes, and ${holeTrial.count[1][0]}–${most[0]} holes beat fewer and more.`, 'Okwulehie &amp; Okwujiako 2008'],
+      ['<strong>Best:</strong> the cover kept on, with a few holes', `The most weight: ${kept[2]}% efficiency, against ${removed[2]}% with the bag off.`, 'Upamanya et al. 2021'],
+      [`<strong>Best for ${lionName}:</strong> a few 1-inch openings, packed tight behind`, 'Clusters form at the openings, not inside.', 'North Spore; Field &amp; Forest; Folk Fungi'],
+      ['A fully open surface, or oversized holes', 'Pins dry out. The bare block gave about a third less.', 'Upamanya et al. 2021; GroCycle; Epic Gardening'],
+      ['Too few or too small holes', 'Poor air exchange. Milkwood’s oxygen-starved oysters grew inside the lid.', 'GroCycle; Milkwood'],
+      ['Many tiny holes', 'They clog with hardened mycelium and are hard to clean.', 'SARE FNC22-1335'],
+      ['Far too many holes', `At ${too[0]} holes the trial lost about half the weight it got at ${most[0]}.`, 'Okwulehie &amp; Okwujiako 2008'],
+      ['Holes above the fill line, or a gap behind a hole', 'Mushrooms form inside, where the air is. North Spore presses the bag tight to the block and warns that lion’s mane is prone to fruiting inside the bag. No source tests holes above the fill line; that part is reasoning.', 'North Spore; reasoning']
+    ])}
+    <p class="callout"><strong>What nobody has tested.</strong> No study has tested holes in a ${plan.gallons}- or 5-gallon bucket, where on the wall they go, or any hole pattern for lion’s mane. The one guide for lion’s mane in a 2-gallon bucket, Folk Fungi’s, gives no harvest weights. Reddit couldn’t be opened for this research, so the forum evidence is Permies and blogs only. The other bucket sizes are scaled, not tested, and their lion’s mane counts are inference. Your spare pails can test it: <a href="#bucket-plan/hole-test">the hole test</a>.</p>
   </section>`;
 }
 
@@ -233,7 +358,7 @@ function packSection() {
       <li><h3 id="bucket-plan-spawn">Make grain in jars</h3><p>Hydrate rye or millet in quart jars with filtered lids, then run them in your 15 psi canner for ${R.grainJar.cannerMinutes} minutes, up to ${R.grainJar.cannerQuarts} quarts a load. Your 6-quart Instant Pot Pro reaches ${R.pot.psi}, not 15 psi, so don’t assume a short cycle there does the same job. Bought, clean spawn makes a useful control for the first run. For rye, about ${grams(dryGrainFor(spawnFor(oyster)))} dry hydrates to a ${oysterName} bucket’s ${grams(spawnFor(oyster))} of spawn and about ${grams(dryGrainFor(spawnFor(lion)))} to a ${lionName} bucket’s ${grams(spawnFor(lion))} at the calculator’s rye target, with nothing to spare, so cook a little more. A quart jar takes about ${R.grainJar.quartRyeMinG}–${R.grainJar.quartRyeMaxG} g of dry rye, so plan ${jarsInWords(quartJarsFor(dryGrainFor(spawnFor(oyster))))} for a ${oysterName} bucket and ${jarsInWords(quartJarsFor(dryGrainFor(spawnFor(lion))))} for a ${lionName} bucket, plus the control jar. <a href="#calculators/grain">Grain jar hydration</a></p></li>
       <li><h3>Inoculate and let it colonize</h3><p>Inoculate the cooled grain in the still-air box and let it colonize all the way through. Lion’s mane growth can be fine and faint. Reject any jar with mold, wet or slimy patches, or growth that looks wrong; a suspect jar stays shut. <a href="#fix/grain">Grain problems</a></p></li>
       <li><h3>Clean up and weigh</h3><p>Clean your hands, the worktop, the tools and the bucket. Have the substrate cooled and drained. Weigh substrate and spawn separately: <strong>${grams(spawnFor(oyster))} of spawn for a ${oysterName} bucket, ${grams(spawnFor(lion))} for ${lionName}</strong>.</p></li>
-      <li><h3>Mix, pack and close</h3><p>Mix the spawn evenly through the substrate, or layer it, with spawn near the holes. Pack gently to close big air pockets without crushing it. Snap on the lid, label the bucket, set it on its tray and drape its cover.</p></li>
+      <li><h3>Mix, pack and close</h3><p>Mix the spawn evenly through the substrate, or layer it, with spawn near the holes. Pack gently to close big air pockets without crushing it. The mix must come above the top row of holes and sit firm behind every hole, with no gap, or mushrooms form inside. Snap on the lid, label the bucket, set it on its tray and drape its cover. <a href="#bucket-plan/holes">Where the holes go</a></p></li>
       <li><h3>Record it</h3><p>Write down the date, strain and culture code, wet and dry substrate weights, spawn lot and rate, the heat step’s temperature and time, and the cover. <a href="#bucket-plan/records">Where each goes in My grows</a></p></li>
     </ol>
     <p class="callout"><strong>The culture bank behind it.</strong> Early, checked copies of each culture stay in the vault. Working cultures (Jar A and Jar B) make the grain, and nothing from a grain jar or bucket goes back into the vault. Restart the working line from the vault rather than passing liquid culture on forever. The buckets don’t have to wait for the bank: bought spawn works too. <a href="#culture-bank">How the bank works</a></p>
@@ -367,6 +492,8 @@ function fixSection() {
       ['Oyster: long stems, tiny caps', 'Too much CO₂. Give more fresh air and keep the humidity up.'],
       ['Lion’s mane: coral-like branches', 'Possibly CO₂ building up. Give more air.'],
       ['Dry, cracked oyster caps; a dry, yellow mane', 'Low humidity, harsh airflow or overripe. Raise the humidity and pick on time.'],
+      ['Pins drying at the holes', 'Growers blame dry air first, not the hole size. Mist the bag walls and close the bag a little. If it keeps happening, tape over some holes instead of drilling more.'],
+      ['Pins under the lid, or behind a hole inside the bucket', `Holes above the fill line, or a gap between the mix and a hole: mushrooms form where air meets the mix. Pick them. Next time, pack firm to above the top row and mark the real fill line. <a href="#bucket-plan/holes">Where the holes go</a>`],
       ['Pooling water or slimy substrate', 'Too wet, or contamination. Drain it, stop soaking it, and isolate a suspect bucket.'],
       ['Green, black or pink mold, or a bad smell', 'Isolate and retire the bucket. Don’t eat suspect mushrooms, sniff closely or scrape off the mold to save a crop.'],
       ['Slow colonization', 'Check the strain’s temperature, the spawn, the moisture and the heat step. Don’t keep opening it.'],
@@ -389,6 +516,7 @@ function trialSection() {
     <ul class="handbook-list">
       <li><strong>Substrate test:</strong> two ${oysterName} buckets on hardwood against two on straw. Match the spawn lot, dry substrate weight, room and heat step as closely as you can, and record the real hydration.</li>
       <li><strong>Cover test:</strong> bag only against micropore tape, within each species, with the same holes and substrate. Use duplicate buckets or repeat across cycles, and compare contamination, weight loss, days to the first harvest and total yield.</li>
+      <li id="bucket-plan-hole-test"><strong>Hole test:</strong> once the first four buckets have each fruited once, drill the ${inWords(plan.spares)} spare pails and change one thing at a time. ${R.parent.name}: ${holeTest.oyster.holes} holes of ${oyster.holeIn} inch in ${inWords(holeTest.oyster.rows)} rows of ${inWords(holeTest.oyster.perRow)}, against your ${oyster.holes}. ${R.second.name}: ${holeTest.lion.holes} holes of ${lion.holeIn} inch against ${lion.holes}; a ${holeTest.lion.holeIn}-inch hole is the test after that. Use the same batch, spawn and room as the bucket it’s compared with. Record fresh grams per flush, days to pins, clusters per bucket, dried or aborted pins, and the bucket’s weight before and after each flush. <a href="#trials/holes">Set it up on Trials</a></li>
     </ul>
     <p>The <a href="#trials">Trials</a> page pairs two batches and compares them for you.</p>
     ${sub('records', 'What to record, and where it goes')}
@@ -417,13 +545,22 @@ function evidenceSection() {
     ['cornellMethods', 'the hot-water straw benchmark the heat hold adapts.'],
     ['second', 'a short lion’s mane soak, written for commercial blocks rather than buckets.'],
     ['chlorineSanitation', 'food-contact chlorine guidance, where the label and the strength matter.'],
-    ['cdcBleach', 'a fresh dilution, cleaning first, and safe handling.']
+    ['cdcBleach', 'a fresh dilution, cleaning first, and safe handling.'],
+    ['holeTrial', 'the only controlled trial of hole size and number in buckets: a middle size and a middle count beat both ends, in 2-liter pails.'],
+    ['bagOpening', 'a bag kept on with a few holes against opening it up; the bare block lost about a third.'],
+    ['bagPosition', 'one total cut length as short or long slits: fewer, longer openings made bigger clusters, not a bigger harvest.'],
+    ['bucketBags', 'perforated buckets against bags, with one hole design.'],
+    [['grocycleBuckets', 'almanacBuckets', 'epicBuckets', 'johnnysOyster', 'motherLoves', 'zumwaltProtocol'], 'what published guides drill, side by side in Drilling the holes.'],
+    ['zumwaltLog', 'one farm’s harvest log, the widest spread of bucket yields found, from one drilling protocol.'],
+    [['permiesBuckets', 'permiesHoles', 'milkwoodBucket'], 'grower reports: leads, not tests.'],
+    ['folkFungiBucket', 'the one published guide for lion’s mane in a 2-gallon bucket of pellets: two holes of 1–2 inches on opposite sides. No harvest weights.'],
+    [['nsLionSheet', 'nsBlockBooklet', 'toyamaLion'], 'how lion’s mane blocks and bottles are opened. None varies the holes.']
   ];
   return `<section class="lab-section">
     ${heading('evidence', 'The sources behind the handbook, what each is good for, and the limits.')}
-    <ul class="handbook-list">${notes.map(([key, note]) => `<li>${link(key)}: ${note}</li>`).join('')}</ul>
+    <ul class="handbook-list">${notes.map(([keys, note]) => `<li>${[keys].flat().map(link).join(', ')}: ${note}</li>`).join('')}</ul>
     <p>Left out: a hobby forum post about a lion’s mane bucket on plain pellets, a supplier’s micropore tape page, and other hobby yields (340 g of lion’s mane per bucket, 900 g from a 2.5-gallon oyster bucket, about 2,071 g from a 5-gallon one). None was checked again, and none is used as a target.</p>
-    <p class="callout warn"><strong>Key limit.</strong> No controlled side-by-side study was found for these exact ${plan.gallons}-gallon designs, or for tape against a bag alone. SARE used vinegar and smaller holes; this heat step, these large holes and this cover are an adaptation. If lion’s mane proves unreliable, keep oysters in buckets and grow lion’s mane on sterilized hardwood blocks.</p>
+    <p class="callout warn"><strong>Key limit.</strong> No controlled side-by-side study was found for these exact ${plan.gallons}-gallon designs. Nothing has tested holes in a ${plan.gallons}- or 5-gallon bucket, where on the wall they go, or any hole pattern for lion’s mane, and nothing has compared tape against a bag alone. The one bucket hole trial used 2-liter pails in the tropics. SARE used vinegar and tiny holes, so this heat step, these holes and this cover are an adaptation. If lion’s mane proves unreliable, keep oysters in buckets and grow lion’s mane on sterilized hardwood blocks.</p>
   </section>`;
 }
 
@@ -437,7 +574,7 @@ function logSection() {
 
 export function bucketPlanPage(state) {
   return docLayout(toc('bucket-plan', 'Bucket handbook sections', sections), [
-    setupSection(state), speciesSection(), equipmentSection(state), recipeSection(), packSection(), fruitSection(state),
+    setupSection(state), speciesSection(), equipmentSection(state), holesSection(), recipeSection(), packSection(), fruitSection(state),
     harvestSection(), yieldSection(), cleanSection(), fixSection(), trialSection(), evidenceSection(), logSection()
   ].join(''));
 }

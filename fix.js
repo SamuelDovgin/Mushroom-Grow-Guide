@@ -187,8 +187,8 @@ const stages = {
         todo: 'Bag the bucket and put it outside in the trash without opening it indoors. Next round, use water at a full rolling boil and cover the bucket as soon as it is poured.',
         verdict: 'discard', kinds: ['practice'], keys: [], step: 'food', rules: ['suspect', 'burns'] },
       { id: 'top', see: 'Pins under the lid or on top, instead of at the holes',
-        cause: 'Grain near the top surface, or an air gap under the lid.',
-        todo: 'Let them grow and pick them. Next time, pack it full and finish with a thin plain layer with no grain.',
+        cause: 'Grain near the top surface, an air gap under the lid, holes drilled above where the mix sits, or a gap between the mix and a hole.',
+        todo: 'Let them grow and pick them. Next time, pack it full, firm behind every hole and above the top row, and finish with a thin plain layer with no grain. Mark where the mix sits on the pail, and keep new holes below it.',
         verdict: 'keep', kinds: ['practice'], keys: [], step: 'bucket' }
     ]
   },

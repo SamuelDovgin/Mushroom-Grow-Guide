@@ -56,19 +56,32 @@ export const R = {
   // before spawn. The per-bucket grams are planning targets for a successful bucket, not results. Since December 7 the
   // list buys two spare 2-gallon pails, and the undrilled bucket can take the pellets' boiling water instead of the pot.
   // flushWeeks: the handbook's rough timeline, in weeks from packing the bucket to the first, second and third flush.
+  // The hole patterns (decided December 8, #bucket-plan/holes): heights are inches above the base, marked on the outside
+  // wall. wall is the pail's side unrolled flat, about 27½ in around and 9 in tall, the size the layout drawing is drawn
+  // to. The handbook batch should pack fillLowIn to fillHighIn deep, an estimate from weights: it is about three fifths of
+  // the 4.4–5.1 kg Folk Fungi packs into a 2-gallon bucket to the rim. fillIn, the middle, is where the drawing puts its
+  // fill line. Nothing is drilled in the bottom keepClearIn, and the top holes sit low enough to keep coverIn of packed mix
+  // above them even at fillLowIn; if a pack leaves less, the next batch is made a little bigger rather than the pail
+  // drilled again.
+  // Oyster rows are rowsIn up, apartIn apart within a row, nearIn to the nearest hole in the other row; holeRange is the
+  // workable count and altIn the other size with support. Lion's mane holes sit atIn up, level with the upper oyster row.
+  // holeTest is the first hole trial for the spare pails; a lion's mane hole of holeTest.lion.holeIn is the one after it.
   bucketPlan: {
     gallons: 2, buckets: ['O1', 'O2', 'L1', 'L2'], spares: 2, prepGallons: 5, pelletsG: 1000, waterG: 1500, drainIn: '⅛',
     holdF: '140–160', holdC: '60–71', holdHours: 2, colonizeF: '68–74', colonizeC: '20–23', colonizeWeeks: '1–3',
     flushWeeks: [[3, 5], [5, 7], [7, 9]],
     fruitF: '62–66', fruitC: '17–19', humidity: '85–95%', humidityNear: '90–95%', staggerWeeks: '2–3', sanitizerPpm: '100–200',
+    wall: { roundIn: '27½', tallIn: '9', fillLowIn: '5', fillIn: '5½', fillHighIn: '6', keepClearIn: '2', coverIn: '1½' },
     oyster: {
-      holes: '6–8', holeIn: '½', holeMm: '12.7', spawnPercent: 15, toleratesF: '60–75', soakMin: '20–30', flushes: '2–3',
+      holes: '8', holeIn: '½', holeMm: '12.7', rows: 2, perRow: 4, rowsIn: ['2', '3½'], apartIn: '7', nearIn: '3¾',
+      holeRange: '6–10', altIn: '⅜', spawnPercent: 15, toleratesF: '60–75', soakMin: '20–30', flushes: '2–3',
       firstG: [350, 600], secondG: [150, 300], totalG: [500, 900]
     },
     lion: {
-      holes: '2', holeIn: '1–1½', holeMm: '25–38', spawnPercent: 20, toleratesF: '60–70', soakMin: '5–10', flushes: '1–2',
+      holes: '2', holeIn: '1', holeMm: '25', atIn: '3½', spawnPercent: 20, toleratesF: '60–70', soakMin: '5–10', flushes: '1–2',
       firstG: [200, 350], secondG: [50, 150], totalG: [250, 500]
     },
+    holeTest: { oyster: { holes: '12', rows: 2, perRow: 6 }, lion: { holes: '3', holeIn: '1½' } },
     straw: { chopIn: '2–4', spawnPercent: '10–15' }
   },
   // Grain jars made at home (UF/IFAS SS663 soaks millet about 12 hours; GroCycle simmers 10–20 minutes and leaves
@@ -200,7 +213,7 @@ export const firstOrder = [
     ['', 1, 'Aluminum foil, an oven mitt, paper towels, a spray bottle, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends'],
     ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the box’s flaps.', 'Flap supplies'],
     ['', 1, 'Your 6-quart Instant Pot Pro, the sterilizer.', '6-quart Instant Pot Pro'],
-    ['', 1, 'A drill, a ½-inch bit, a 1–1½-inch hole saw, a ⅛-inch bit for drains, a tray, and a heat-safe container for hydrating pellets.', 'Bucket tools']
+    ['', 1, `A drill, a ${R.bucketPlan.oyster.holeIn}-inch bit, a ${R.bucketPlan.lion.holeIn}-inch hole saw or step bit, a ${R.bucketPlan.drainIn}-inch bit for drains, a tray, and a heat-safe container for hydrating pellets.`, 'Bucket tools']
   ]]
 ];
 
@@ -210,14 +223,16 @@ export const guarded = [
   `${R.pot.waterMl} mL of water in the pot`, `${R.bucket.pelletsLb} lb of plain hardwood pellets`,
   `${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water`, `inject ${R.syringeDay.grainMl} mL`,
   `${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g`, `${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g`,
+  `${R.bucketPlan.oyster.holes} holes of ${R.bucketPlan.oyster.holeIn} inch`, `${R.bucketPlan.lion.holes} holes of ${R.bucketPlan.lion.holeIn} inch`,
   // Old values that disagreed with the route; they must not come back.
   '10–15 vials', '10–15 sterile water vials', '10–20 sealed vials', 'and two slants', 'Jar A (master)', 'Master liquid culture',
-  '30 minutes at 15 psi', 'four to seven weeks from injecting', 'mom jar'
+  '30 minutes at 15 psi', 'four to seven weeks from injecting', 'mom jar', '6–8 side holes', '1–1½-inch hole saw'
 ];
 
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-08', `Drill each pearl oyster pail with ${R.bucketPlan.oyster.holes} holes of ${R.bucketPlan.oyster.holeIn} inch in two staggered rows of four, about ${R.bucketPlan.oyster.rowsIn.join(' and ')} inches above the base, and each lion’s mane pail with ${R.bucketPlan.lion.holes} holes of ${R.bucketPlan.lion.holeIn} inch on opposite sides, about ${R.bucketPlan.lion.atIn} inches up. The handbook’s holes section adds a layout to scale, counts for other bucket sizes, a verdict for every species and the evidence.`, `You asked for the best hole size, number and placement for each species, backed by research. The one bucket trial of hole size and number found a middle size and a middle count beat both ends. Published guides center on ${R.bucketPlan.oyster.holeIn}-inch holes 4–6 inches apart and warn that bigger holes dry the substrate. North Spore and Field & Forest cut 1-inch openings in their lion’s mane blocks, and Folk Fungi’s guide for a 2-gallon bucket of pellets cuts two holes of 1–2 inches on opposite sides. Your batch should pack only ${R.bucketPlan.wall.fillLowIn} to ${R.bucketPlan.wall.fillHighIn} inches deep in a ${R.bucketPlan.wall.tallIn}-inch pail, so the upper oyster row and the lion’s mane holes both sit about ${R.bucketPlan.lion.atIn} inches up, to keep at least ${R.bucketPlan.wall.coverIn} inches of packed mix above them. No trial has used a ${R.bucketPlan.gallons}-gallon bucket or compared lion’s mane hole patterns, so the spare pails can.`, ['bucket-plan', 'mushroom-tiers', 'plan', 'cards', 'purchase', 'trials', 'fix']],
   ['2026-12-08', `Make My grows a grow planner. Each batch’s card says what comes next and when, with one button for its next stage that saves today’s date and can be undone the same day. A bucket’s weigh-out sheet sets your handbook’s grams beside the grams you weigh, and every card lists the windows and gram targets to expect beside what you recorded. The kit and the four buckets (${R.bucketPlan.buckets.join(', ')}) wait there as cards you start with one tap, and a bucket comes back for its next round once its batch is finished or lost. Each harvest keeps its flush number.`, 'You wanted a planner with what to expect and the gram weight of everything. It asks only for weights and dates, which your scale and calendar give you. The windows and targets are your handbook’s and the kit booklet’s planning figures, saved with a batch when you start it, so a later change to the handbook leaves a running batch alone.', ['grows', 'today', 'bucket-plan', 'plan', 'cards']],
   ['2026-12-08', 'Size the rye by the bucket: about 217 g dry in one quart jar for a pearl oyster bucket and about 290 g in two jars for a lion’s mane bucket, with one more jar for the control. Size a bucket and the grain calculator now open on your handbook’s recipe and the plan’s soak and simmer, and the grain stage of Fix a problem is about your jars.', 'You wanted the grain spawn and rye numbers ready to use, and the calculators still described the first plan’s 5-gallon bucket and bought grain bag. The rye is the least that hydrates to each bucket’s spawn at the calculator’s target, Fungaia’s weighed batch, so it leaves nothing to spare. The 200–250 g a quart jar takes comes from two sellers’ guides, Out-Grow and Magic Mycology, not from a test.', ['calculators', 'plan', 'cards', 'bucket-plan', 'fix']],
   ['2026-12-07', 'Buy the four 5-gallon buckets as Walmart’s United Solutions four-pack, sold as food grade, each with United Solutions’ lid with a food-grade gasket from Lowe’s: two for the rye, one for the wheat berries and one for the pellets, mixing and soaks.', 'You want the stored grain sealed. The gasketed lid is from the buckets’ maker, at $3.48, and the four-pack is $3.97 a bucket, 13¢ more than Menards’ bucket, and ships free in one Walmart order with the 2-gallon pails. Lowe’s lists the lid for its own United Solutions buckets, so one gets test-fitted first.', ['purchase']],

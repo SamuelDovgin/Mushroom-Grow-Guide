@@ -223,7 +223,7 @@ const cards = {
       'No probe yet? Pour on water at a full boil, cover the pot, and log the batch as unmeasured.',
       'Leave it covered to cool overnight. Next day it should be cool all the way through and evenly damp, with no standing water.',
       `Wash your hands, wipe the worktop and the jar lids, break up the grain and weigh it: ${spawn(S.oyster)} for ${oysterName}, ${spawn(S.lion)} for ${lionName}.`,
-      'Mix the spawn through the substrate, or layer it with spawn near the holes. Pack gently; don’t ram it in.',
+      'Mix the spawn through the substrate, or layer it with spawn near the holes. Pack gently; don’t ram it in, but fill above the top row of holes, firm behind each one.',
       `Snap the lid on, label it with its ID, set it on its tray and drape the bag loosely, with no tape. Keep it near ${S.colonizeF} °F, out of the sun.`
     ],
     numbers: [
@@ -231,7 +231,7 @@ const cards = {
       ['Water', `${grams(S.waterG)}, just off the boil`],
       ['Heat hold', `${S.holdF} °F, about ${S.holdHours} hours`],
       ['Spawn', `${spawn(S.oyster)} ${oysterName} (${S.oyster.spawnPercent}%), ${spawn(S.lion)} ${lionName} (${S.lion.spawnPercent}%)`],
-      ['Holes', `${R.parent.name} ${S.oyster.holes} × ${S.oyster.holeIn} in; ${lionName} ${S.lion.holes} × ${S.lion.holeIn} in`],
+      ['Holes', `${R.parent.name} ${S.oyster.holes} × ${S.oyster.holeIn} in, rows at ${S.oyster.rowsIn.join(' and ')} in; ${lionName} ${S.lion.holes} × ${S.lion.holeIn} in at ${S.lion.atIn} in`],
       ['Colonize', `${S.colonizeF} °F, ${S.colonizeWeeks} weeks`]
     ],
     label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. Tap “Bucket packed today” on its card in My grows.`,

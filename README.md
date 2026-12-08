@@ -24,7 +24,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Routes, menus, redirects for old links | `site.js` |
 | Page bodies (DOM-free, rendered in Node by the check) | `pages.js` and one module per page |
 | The plan and its illustrations | `plan.js`, `plan-art.js` |
-| Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps and [route.js](route.js) (`R.bucketPlan`) for the recipe and dimensions |
+| Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps, [route.js](route.js) (`R.bucketPlan`) for the recipe, dimensions and hole patterns, and [bucket-holes.js](bucket-holes.js) for other bucket sizes, every species’ hole verdict and the hole trial numbers |
 | Substrate energy explorer (`#substrate-energy`) | `substrate-energy.js` (page), `energy-model.js` (model), `energy-data.js` (parameters and evidence rows), `energy-charts.js` (charts), `sources-energy.js` (its sources); tests in `tests/energy.test.mjs` |
 | Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
 | My grows, the grow planner (`#grows`) | `planner.js` (the page and its one-tap moves), `planner-model.js` (each batch’s recipe, windows, flushes and standing; pure); tests in `tests/planner.test.mjs` (model) and `tests/journal.test.mjs` (page and moves) |

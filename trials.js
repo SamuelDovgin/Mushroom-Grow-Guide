@@ -4,6 +4,9 @@ import { R } from './route.js';
 import { escape, displayDate, grams, localDate } from './journal.js';
 import { daysBetween, biologicalEfficiency } from './calc.js';
 import { sourcesLine } from './ui.js';
+import { countWords } from './bucket-holes.js';
+
+const { oyster, lion, holeTest } = R.bucketPlan;
 
 // [id, title, question, what changes, control, measure, plan step, sources]
 export const trialTemplates = [
@@ -12,6 +15,7 @@ export const trialTemplates = [
   ['vault', 'A vault check with a harvest', 'Does a revived vault vial still fruit as well as the working line?', 'The culture: a bucket from a fresh vault vial.', 'A bucket started the same week from the current Jar B.', 'Grams per kilogram of dry pellets, days to pins, cap shape.', 'year', ['richter2008', 'degenerationWang']],
   ['lcage', 'Liquid culture age', 'Does the age of Jar B when you draw from it change the grain bag or the harvest?', 'Jar B’s age at injection, for example 2 weeks against 6 weeks.', 'The younger jar.', 'Days to a fully white grain bag, then harvest per bucket.', 'working', ['lcAge2026']],
   ['light', 'Light', 'Does a cheap LED on a timer change pins or caps?', 'Light: a daylight LED on a 12-hour timer.', 'Window light only, same room and bag.', 'Days to pins, cap color and shape, harvest per bucket.', 'harvest', ['blueLight2026', 'lightRegime2026']],
+  ['holes', 'Hole count', 'Do more holes change the harvest from your pails?', `A spare pail drilled with more holes: ${R.parent.name.toLowerCase()} with ${holeTest.oyster.holes} holes of ${oyster.holeIn} inch in ${countWords(holeTest.oyster.rows)} rows of ${countWords(holeTest.oyster.perRow)}, or ${R.second.name.toLowerCase()} with ${holeTest.lion.holes} holes of ${lion.holeIn} inch.`, `A pail of the same species drilled the handbook’s way, ${oyster.holes} or ${lion.holes} holes, from the same batch and spawn, in the same room.`, 'Fresh grams per flush, days to pins, clusters per bucket, dried or aborted pins, and the bucket’s weight before and after each flush. Start it once the first four buckets have each fruited once.', 'bucket', ['holeTrial', 'bagOpening']],
   ['coir', 'Hardwood with 25% coir', 'Does replacing a quarter of the pellets with coir change the harvest?', '25% of the dry pellet weight swapped for coir, in small bags side by side.', 'Plain pellets at the same dry weight, spawn rate and strain.', 'Grams per kilogram of dry substrate and contamination. Run it after two good baseline buckets.', 'food', ['coirBlend', 'coirSupplemented']],
   ['spent', 'Spent-bucket reuse', 'Does mixing some spent substrate into fresh pellets help or hurt?', '10–20% spent substrate from a finished bucket mixed into fresh pellets.', 'Plain pellets.', 'Days to pins, harvest per bucket, green mold.', 'next', ['spentReuse2025', 'spentMetabolites2026']]
 ];

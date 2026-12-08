@@ -53,7 +53,7 @@ const buckets = ownGrain => ['Buckets and fruiting', 'now', [
     ? ['bucket', 1, `A four-pack: one kept undrilled, for the pellets, mixing and soaking a bucket between flushes, ${ryeBuckets === 2 ? 'two' : ryeBuckets} that keep the ${ryeBuckets * ryeLbPerBucket} lb of rye dry and sealed, ${ryeLbPerBucket} lb each, and ${wheatBuckets === 1 ? 'one' : wheatBuckets} for the ${wheatLb} lb bag of wheat berries. If the pellets take their boiling water in here, stand it where it will stay before you pour, and leave it until it cools.`]
     : ['bucket', 1, 'A four-pack: keep one undrilled for the pellets, mixing and soaking a bucket between flushes, and the rest for storage. If the pellets take their boiling water in here, stand it where it will stay before you pour, and leave it until it cools.'],
   ['bucket-lid', ownGrain ? 1 + ryeBuckets + wheatBuckets : 1, ownGrain ? 'One gasketed lid for each bucket. On the mixing bucket, rest it on without snapping it down while the pellets are hot.' : 'Keeps the undrilled bucket covered between uses.'],
-  ['bucket-2', S.buckets.length + S.spares, `Six ${S.gallons}-gallon pails with lids: four for the handbook, two per species, and two spares. Pearl oyster gets ${S.oyster.holes} side holes of ${S.oyster.holeIn} inch, lion’s mane ${S.lion.holes} of ${S.lion.holeIn} inches, as your bucket handbook shows.`],
+  ['bucket-2', S.buckets.length + S.spares, `Six ${S.gallons}-gallon pails with lids: four for the handbook, two per species, and two spares. Pearl oyster gets ${S.oyster.holes} side holes of ${S.oyster.holeIn} inch, lion’s mane ${S.lion.holes} of ${S.lion.holeIn} inch, as your bucket handbook shows.`],
   ['hardwood', 1, `Weigh out ${grams(S.pelletsG)} plain pellets per bucket. A 40 lb bag makes about ${Math.floor(40 * gramsPerPound / S.pelletsG)} full batches.`],
   ['clear-bag', 1, 'Drape one loosely over each lidded bucket from packing through fruiting. Wash it between batches.'],
   ['hygrometer', 1, 'Room temperature and humidity at the bucket.'],
@@ -70,7 +70,7 @@ const have = extra => ['You already have these', 'have', [
   ['', 1, 'Your 6-quart Instant Pot Pro sterilizes broth, vials, agar and dishes.', '6-quart Instant Pot Pro', true],
   ['', 1, 'Holds straw in the hot-water bath, if you try straw.', 'A pillowcase', true],
   ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', true],
-  ['', 1, 'A drill, ¼-inch bit for lids, ½-inch bit for oyster holes, 1–1½-inch hole saw for lion’s mane, and ⅛-inch bit for drains.', 'Drill and bits', false],
+  ['', 1, `A drill, ¼-inch bit for lids, ${S.oyster.holeIn}-inch bit for oyster holes, ${S.lion.holeIn}-inch hole saw or step bit for lion’s mane, and ${S.drainIn}-inch bit for drains.`, 'Drill and bits', false],
   ['', 1, 'Aluminum foil, a stockpot for simmering grain, a heat-rated pot with a lid for the pellets’ heat hold (the stockpot works), a colander, oven mitts, towels to wrap the pot, paper towels, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
   ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the still-air box’s flaps.', 'Flap supplies', false],
   ...extra

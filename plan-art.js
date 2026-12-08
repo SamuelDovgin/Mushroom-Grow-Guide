@@ -1,4 +1,5 @@
 import { R } from './route.js';
+import { countWords, inches } from './bucket-holes.js';
 const S = R.bucketPlan, G = R.grainJar;
 
 // Illustrations for the plan page: 64 × 64 icons and phone-width diagrams. Colors come from
@@ -139,10 +140,57 @@ export const bucket = figure(`<svg viewBox="0 0 420 330" role="img" aria-label="
   <text class="sg-t sg-t-b" x="266" y="88">Lid on</text>
   <text class="sg-t sg-t-b" x="266" y="118">${R.parent.name}: ${S.oyster.holes} holes</text><text class="sg-t sg-t-m" x="266" y="133">${S.oyster.holeIn} inch, staggered rows</text>
   <text class="sg-t sg-t-b" x="266" y="170">Mushrooms grow</text><text class="sg-t sg-t-b" x="266" y="185">out of the holes</text>
-  <text class="sg-t sg-t-b" x="266" y="222">${R.second.name}: ${S.lion.holes} holes</text><text class="sg-t sg-t-m" x="266" y="237">${S.lion.holeIn} inches, halfway up</text>
+  <text class="sg-t sg-t-b" x="266" y="222">${R.second.name}: ${S.lion.holes} holes</text><text class="sg-t sg-t-m" x="266" y="237">${S.lion.holeIn} inch, halfway up</text>
   <text class="sg-t sg-t-b" x="266" y="296">Optional drains</text><text class="sg-t sg-t-m" x="266" y="311">and a tray</text>
   <text class="sg-t sg-t-m" x="110" y="326" text-anchor="middle">Hardwood and grain spawn, mixed</text>
-</svg>`, `The fruiting bucket, ${S.gallons} gallons. Everything lives inside one closed bucket, and the mushrooms come out through a few large holes where they get plenty of air.`);
+</svg>`, `The fruiting bucket, ${S.gallons} gallons. Everything lives inside one closed bucket, and the mushrooms come out through the side holes, where they get plenty of air.`);
+
+/* ---------- Where to drill: each species' pail wall unrolled flat, to scale ---------- */
+// 12 px to the inch. Heights are measured up from the base; positions along the wall from an arbitrary seam. The dashed
+// line is the middle of the depth the batch should pack to (R.bucketPlan.wall.fillIn, an estimate), the shaded band
+// the bottom that stays clear.
+const W = { s: 12, x0: 46, top: 34 }, roundIn = inches(S.wall.roundIn), tallIn = inches(S.wall.tallIn), clearIn = inches(S.wall.keepClearIn);
+const wx = d => +(W.x0 + d * W.s).toFixed(1);
+const wy = h => +(W.top + (tallIn - h) * W.s).toFixed(1);
+const idsOf = letter => S.buckets.filter(id => id.startsWith(letter)).join(', ');
+// holes: [inches along the wall, inches up, diameter as printed]; heights: the row heights to label; span: the two holes
+// whose spacing the dimension under the wall shows, and its label.
+function wallPanel({ title, label, caption, holes, heights, span: [from, to, spanText] }) {
+  const x1 = wx(roundIn), base = wy(0), fill = wy(inches(S.wall.fillIn)), width = x1 - W.x0;
+  const tick = x => `<line class="sg-ink sg-thin" x1="${x}" x2="${x}" y1="${base + 4}" y2="${base + 16}"/>`;
+  return figure(`<svg viewBox="0 0 420 196" role="img" aria-label="${label}">
+  <text class="sg-t" x="4" y="18">${title}</text>
+  <rect class="sg-f-surface" x="${W.x0}" y="${W.top}" width="${width}" height="${base - W.top}"/>
+  <rect class="sg-f-agar" x="${W.x0}" y="${fill}" width="${width}" height="${base - fill}"/>
+  <rect class="sg-f-soft" x="${W.x0}" y="${wy(clearIn)}" width="${width}" height="${base - wy(clearIn)}"/>
+  <line class="sg-dash" x1="${W.x0}" x2="${x1}" y1="${fill}" y2="${fill}"/>
+  <rect class="sg-ink" x="${W.x0}" y="${W.top}" width="${width}" height="${base - W.top}"/>
+  <text class="sg-t sg-t-m" x="${W.x0 + 6}" y="${fill - 7}">Fill line, about ${S.wall.fillLowIn}–${S.wall.fillHighIn} in: no holes above it</text>
+  <text class="sg-t" x="${wx(roundIn / 2)}" y="${wy(clearIn / 2) + 4}" text-anchor="middle">Bottom ${S.wall.keepClearIn} in: no holes</text>
+  <text class="sg-t sg-t-m" x="${x1 + 6}" y="${W.top + 4}">Rim</text><text class="sg-t sg-t-m" x="${x1 + 6}" y="${base + 4}">Base</text>
+  ${heights.map(h => `<line class="sg-ink sg-thin" x1="${W.x0 - 6}" x2="${W.x0}" y1="${wy(inches(h))}" y2="${wy(inches(h))}"/><text class="sg-t" x="${W.x0 - 9}" y="${wy(inches(h)) + 4}" text-anchor="end">${h} in</text>`).join('')}
+  ${holes.map(([d, h, size]) => `<circle class="sg-ink sg-thin sg-f-bg" cx="${wx(d)}" cy="${wy(h)}" r="${(inches(size) * W.s / 2).toFixed(1)}"/>`).join('')}
+  ${tick(wx(from))}${tick(wx(to))}<line class="sg-ink sg-thin" x1="${wx(from)}" x2="${wx(to)}" y1="${base + 10}" y2="${base + 10}"/>
+  <text class="sg-t" x="${wx((from + to) / 2)}" y="${base + 31}" text-anchor="middle">${spanText}</text>
+  <text class="sg-t sg-t-m" x="${wx(roundIn / 2)}" y="${base + 50}" text-anchor="middle">About ${S.wall.roundIn} in around and ${S.wall.tallIn} in tall, unrolled flat</text>
+</svg>`, caption);
+}
+// Oyster: two rows a quarter-turn apart within the row, the upper row shifted half a space. Lion's mane: two holes half a
+// turn apart. Every position is worked out from the route values, so the drawing follows any change there.
+const O = S.oyster, L = S.lion, step = roundIn / O.perRow;
+const oysterHoles = O.rowsIn.flatMap((h, row) => Array.from({ length: O.perRow }, (_, i) => [step * (i + 0.25 + row / 2), inches(h), O.holeIn]));
+const lionHoles = Array.from({ length: Number(L.holes) }, (_, i) => [roundIn * (i + 0.5) / Number(L.holes), inches(L.atIn), L.holeIn]);
+export const holeLayout = wallPanel({
+  title: `<tspan class="sg-t-b">${R.parent.name}</tspan> · ${idsOf('O')} · ${O.holes} holes of ${O.holeIn} inch (${O.holeMm} mm)`,
+  label: `${R.parent.name} pail wall, unrolled flat and drawn to scale: about ${S.wall.roundIn} inches around and ${S.wall.tallIn} inches tall. ${O.holes} holes of ${O.holeIn} inch in ${countWords(O.rows)} staggered rows of ${countWords(O.perRow)}, at ${O.rowsIn[0]} and ${O.rowsIn[1]} inches above the base. Holes in a row sit about ${O.apartIn} inches apart, and the upper row is shifted half a space. The dashed fill line, ${S.wall.fillLowIn} to ${S.wall.fillHighIn} inches up, is where the batch should sit. Nothing in the bottom ${S.wall.keepClearIn} inches or above the fill line.`,
+  caption: `${R.parent.name}: lower row at ${O.rowsIn[0]} inches, upper row at ${O.rowsIn[1]}, shifted half a space. The dashed line is where your batch should sit, ${S.wall.fillLowIn} to ${S.wall.fillHighIn} inches deep; mark the real line after the first pack.`,
+  holes: oysterHoles, heights: O.rowsIn, span: [oysterHoles[0][0], oysterHoles[1][0], `about ${O.apartIn} in`]
+}) + wallPanel({
+  title: `<tspan class="sg-t-b">${R.second.name}</tspan> · ${idsOf('L')} · ${L.holes} holes of ${L.holeIn} inch (${L.holeMm} mm)`,
+  label: `${R.second.name} pail wall, at the same scale: ${L.holes} holes of ${L.holeIn} inch on opposite sides, half a turn apart, about ${L.atIn} inches above the base, level with the oyster top row. Nothing in the bottom ${S.wall.keepClearIn} inches or above the dashed fill line.`,
+  caption: `${R.second.name}: ${countWords(L.holes)} ${L.holeIn}-inch holes on opposite sides, about ${L.atIn} inches up, level with the oyster top row. Pack firm behind each one.`,
+  holes: lionHoles, heights: [L.atIn], span: [lionHoles[0][0], lionHoles.at(-1)[0], 'half a turn apart']
+});
 
 const weekX = w => (96 + w * (312 / 14)).toFixed(1);
 const ganttRows = [['Bucket 1', 0], ['Bucket 2', 4], ['Bucket 3', 8]];

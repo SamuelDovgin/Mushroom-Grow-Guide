@@ -122,7 +122,7 @@ export function growMethodsPage() {
       <div><dt>Strain</dt><dd>${R.parent.name} (<i>${R.parent.latin}</i>), cloned onto agar from a young mushroom off your ${money(price(R.parent.kitId))} kit and banked in a vault of ${R.bank.vials} water vials. ${R.strain.name} (${R.strain.code}) from ${R.strain.seller} is the named fallback.</dd></div>
       <div><dt>Spawn</dt><dd>Inject Jar B, grown from the vault, into a pre-sterilized grain bag with an injection port</dd></div>
       <div><dt>Substrate</dt><dd>100% hardwood fuel pellets hydrated with boiling water, with nothing added</dd></div>
-      <div><dt>Container</dt><dd>A food-grade ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, reused every round</dd></div>
+      <div><dt>Container</dt><dd>A food-grade ${R.bucket.gallons}-gallon bucket drilled with ${R.bucket.holeIn}-inch holes, reused every round. Your ${R.bucketPlan.gallons}-gallon handbook pails use fewer, larger holes: <a href="#bucket-plan/holes">Drilling the holes</a></dd></div>
       <div><dt>Fruiting</dt><dd>The mushrooms grow out of the holes, with a loose clear bag over the bucket to hold humidity</dd></div>
       <div><dt>Daily care</dt><dd>Mist under the bag ${R.bucket.mist} once pins show, in indirect light</dd></div>
     </dl>
