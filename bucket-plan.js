@@ -4,7 +4,7 @@
 // progress is read from My grows, and the equipment table from your statuses in my-gear.js.
 import { R } from './route.js';
 import { displayDate, escape, grams, gramsPerPound, isBucketGrow, methods, yieldOf } from './journal.js';
-import { substrateMix } from './calc.js';
+import { dryGrainFor, quartJarsFor, substrateMix } from './calc.js';
 import { catalog, money, price } from './cart.js';
 import { amazonSixPack, lowesSmallEach, pailCount } from './best-buys.js';
 import { azureCents, azureElsewhere, withDropShipping } from './local-pickup.js';
@@ -23,6 +23,8 @@ const range = ([low, high]) => `${number(low)}–${grams(high)}`;
 const ml = value => `${new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 }).format(value)} mL`;
 // Small counts in words, for sentences: inWords(4) is 'four'.
 export const inWords = count => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][count] ?? String(count);
+// Jars in words, agreeing with the count: jarsInWords(1) is 'one jar', jarsInWords(2) is 'two jars'.
+export const jarsInWords = count => `${inWords(count)} ${count === 1 ? 'jar' : 'jars'}`;
 const capital = text => text[0].toUpperCase() + text.slice(1);
 const oysterIds = plan.buckets.filter(id => id.startsWith('O'));
 const lionIds = plan.buckets.filter(id => id.startsWith('L'));
@@ -227,7 +229,7 @@ function packSection() {
     ${heading('pack', 'Six steps from a clean culture to a closed, labeled bucket. They work with bought grain spawn too.')}
     <ol class="steps">
       <li><h3>Start from a culture you can name</h3><p>Your ${R.parent.code} clone of the ${oysterName} kit, ${R.second.code} once you have it, a bought culture, or bought grain spawn. Check purity on agar where you can: liquid culture can hide contamination. <a href="#plan/clone">Clone day</a> · <a href="#plan/bank">Bank the clone</a> · <a href="#plan/working">Working culture</a></p></li>
-      <li><h3 id="bucket-plan-spawn">Make grain in jars</h3><p>Hydrate rye or millet in quart jars with filtered lids, then run them in your 15 psi canner for ${R.grainJar.cannerMinutes} minutes, up to ${R.grainJar.cannerQuarts} quarts a load. Your 6-quart Instant Pot Pro reaches ${R.pot.psi}, not 15 psi, so don’t assume a short cycle there does the same job. Bought, clean spawn makes a useful control for the first run. <a href="#calculators/grain">Grain jar hydration</a></p></li>
+      <li><h3 id="bucket-plan-spawn">Make grain in jars</h3><p>Hydrate rye or millet in quart jars with filtered lids, then run them in your 15 psi canner for ${R.grainJar.cannerMinutes} minutes, up to ${R.grainJar.cannerQuarts} quarts a load. Your 6-quart Instant Pot Pro reaches ${R.pot.psi}, not 15 psi, so don’t assume a short cycle there does the same job. Bought, clean spawn makes a useful control for the first run. For rye, about ${grams(dryGrainFor(spawnFor(oyster)))} dry hydrates to a ${oysterName} bucket’s ${grams(spawnFor(oyster))} of spawn and about ${grams(dryGrainFor(spawnFor(lion)))} to a ${lionName} bucket’s ${grams(spawnFor(lion))} at the calculator’s rye target, with nothing to spare, so cook a little more. A quart jar takes about ${R.grainJar.quartRyeMinG}–${R.grainJar.quartRyeMaxG} g of dry rye, so plan ${jarsInWords(quartJarsFor(dryGrainFor(spawnFor(oyster))))} for a ${oysterName} bucket and ${jarsInWords(quartJarsFor(dryGrainFor(spawnFor(lion))))} for a ${lionName} bucket, plus the control jar. <a href="#calculators/grain">Grain jar hydration</a></p></li>
       <li><h3>Inoculate and let it colonize</h3><p>Inoculate the cooled grain in the still-air box and let it colonize all the way through. Lion’s mane growth can be fine and faint. Reject any jar with mold, wet or slimy patches, or growth that looks wrong; a suspect jar stays shut. <a href="#fix/grain">Grain problems</a></p></li>
       <li><h3>Clean up and weigh</h3><p>Clean your hands, the worktop, the tools and the bucket. Have the substrate cooled and drained. Weigh substrate and spawn separately: <strong>${grams(spawnFor(oyster))} of spawn for a ${oysterName} bucket, ${grams(spawnFor(lion))} for ${lionName}</strong>.</p></li>
       <li><h3>Mix, pack and close</h3><p>Mix the spawn evenly through the substrate, or layer it, with spawn near the holes. Pack gently to close big air pockets without crushing it. Snap on the lid, label the bucket, set it on its tray and drape its cover.</p></li>
@@ -239,7 +241,7 @@ function packSection() {
     <p>A SARE farm project used 100 mL of vinegar per 10 lb (4.54 kg) of dry pellets, plus water equal in weight to the pellets. Per gallon bucket that is about ${grams(907)} of pellets, ${grams(907)} of water, 20 mL of vinegar and ${number(227)}–${grams(454)} of rye spawn, placed at three rings of tack-size holes about 1 cm apart. The report doesn’t give the vinegar’s strength, so this describes the trial rather than a tested recipe. Your hot-water step avoids handling acid and doesn’t copy it.</p>
     ${sub('straw', 'Optional: straw for pearl oyster')}
     <p>Use clean, dry wheat straw, not hay, chopped to roughly ${straw.chopIn} inches. Submerge it in a heat-rated vessel and hold ${plan.holdF} °F for at least ${plan.holdHours} hours, checking the temperature in the straw itself (Cornell’s hot-water method). Lift it out in a clean mesh bag and drain it until damp but not dripping. Cool it, weigh the drained straw, and add ${straw.spawnPercent}% wet grain spawn as your starting rate. Straw doesn’t take up water the way pellets do, so weigh rather than assume.</p>
-    ${sourcesLine('reusableBucketTrial', 'cornellMethods')}
+    ${sourcesLine('reusableBucketTrial', 'cornellMethods', 'outGrowGrainJars')}
   </section>`;
 }
 

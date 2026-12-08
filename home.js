@@ -20,7 +20,7 @@ const shortcuts = [
   ['box', 'Still-air box guide', 'Build the tested box from a clear tote, or pick one to buy.', '#still-air-box'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
-  ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar.', '#calculators/grain'],
+  ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar, and size the rye for a bucket’s spawn.', '#calculators/grain'],
   ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate, with a suggested spawn rate for any mix and the best recipe for each mushroom.', '#substrate-energy'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];

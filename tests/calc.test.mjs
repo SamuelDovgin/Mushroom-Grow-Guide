@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   addDays, addMonths, daysBetween, planDates, loopDates, runSheet, nextTasks, currentStage,
   bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, passageSeries, bankStatus,
-  substrateMix, spawnExpansion, scaleRecipe, grainHydration, grainWeightGain
+  substrateMix, spawnExpansion, scaleRecipe, grainHydration, grainWeightGain, ryeGain, dryGrainFor, quartJarsFor
 } from '../calc.js';
 import { R, schedule, loops } from '../route.js';
 
@@ -115,14 +115,60 @@ test('where you are on the route', () => {
   assert.equal(currentStage({ arrival: '2026-12-03', done: { controls: 'x', clone: 'x', bank: 'x', pack1: 'x' } }), 'bucket');
 });
 
-test('bucket calculator uses the plan defaults', () => {
+test('the rye target is the weighed batch, and the dry rye for a spawn weight never falls short', () => {
+  assert.equal(ryeGain, 72.9048);
+  assert.equal(ryeGain, Number(grainWeightGain(R.grainJar.ryeStartG, R.grainJar.ryeDrainedG).toFixed(4)));
+  const { pelletsG, waterG, oyster, lion } = R.bucketPlan;
+  const [oysterSpawn, lionSpawn] = [oyster, lion].map(species => (pelletsG + waterG) * species.spawnPercent / 100);
+  assert.equal(oysterSpawn, 375);
+  assert.equal(lionSpawn, 500);
+  assert.equal(dryGrainFor(oysterSpawn), 217);
+  assert.equal(dryGrainFor(lionSpawn), 290);
+  for (const spawn of [oysterSpawn, lionSpawn, 1, 99.5, 1750, 2600]) {
+    const { target } = grainHydration({ start: dryGrainFor(spawn), gain: ryeGain, moisture: 12, jars: 1 });
+    assert.ok(target >= spawn, `${dryGrainFor(spawn)} g hydrates to at least ${spawn} g`);
+    assert.ok(target < spawn + 2, `${dryGrainFor(spawn)} g hydrates to less than 2 g over ${spawn} g`);
+  }
+  assert.equal(dryGrainFor(172.9048), 100, 'an exact answer is not pushed up a gram by float noise');
+  assert.equal(dryGrainFor(160, 60), 100, 'another grain’s target gain');
+  assert.ok(Object.is(dryGrainFor(0), 0), 'no spawn needs no rye');
+});
+
+test('quart jars: the fewest that keep each at or under the upper figure for dry rye', () => {
+  assert.equal(R.grainJar.quartRyeMaxG, 250);
+  for (const [dryG, jars] of [[217, 1], [290, 2], [1014, 5], [250, 1], [250.5, 2], [0, 0], [500, 2], [-5, 0]]) {
+    assert.equal(quartJarsFor(dryG), jars, `${dryG} g of dry rye`);
+  }
+  assert.equal(quartJarsFor(290, R.grainJar.quartRyeMinG), 2, 'the lower figure');
+  assert.equal(quartJarsFor(401, R.grainJar.quartRyeMinG), 3);
+  assert.equal(quartJarsFor(250.0000000001), 1, 'float noise does not add a jar');
+});
+
+test('bucket calculator uses the handbook defaults, in grams', () => {
+  const { pelletsG, waterG, oyster, lion } = R.bucketPlan;
   const mix = bucketMix();
-  assert.equal(mix.waterLb, R.bucket.waterLb);
-  assert.equal(mix.hydratedLb, R.bucket.pelletsLb + R.bucket.waterLb);
-  assert.equal(mix.totalLb, mix.hydratedLb + R.grain.bagLb);
-  assert.equal(Math.round(mix.spawnPercent), R.bucket.spawnPercent);
-  assert.equal(Math.round(mix.moisturePercent), 60);
-  assert.equal(bucketMix(8, 1.5, 3).waterLb, 12);
+  assert.equal(mix.pelletsG, pelletsG);
+  assert.equal(mix.waterG, waterG);
+  assert.equal(mix.hydratedG, pelletsG + waterG);
+  assert.equal(mix.spawnPercent, oyster.spawnPercent);
+  assert.equal(mix.spawnG, 375);
+  assert.equal(mix.totalG, pelletsG + waterG + 375);
+  assert.equal(mix.addedWaterPercent, 60);
+  assert.equal(mix.ryeG, dryGrainFor(mix.spawnG));
+  assert.equal(mix.jars, 1, 'a pearl oyster bucket’s rye fits one quart jar');
+  const lionMix = bucketMix({ spawnPercent: lion.spawnPercent });
+  assert.equal(lionMix.spawnG, 500);
+  assert.equal(lionMix.ryeG, dryGrainFor(500));
+  assert.equal(lionMix.jars, 2, 'a lion’s mane bucket’s rye takes two');
+  assert.equal(bucketMix({ spawnPercent: 0 }).jars, 0);
+  // The spawn is the handbook's share of the hydrated pellets before spawn, as bucket-plan.js works it out.
+  for (const [pellets, ratio, percent] of [[pelletsG, waterG / pelletsG, oyster.spawnPercent], [800, 1.5, lion.spawnPercent], [600, 1.4, 18]]) {
+    const scaled = bucketMix({ pelletsG: pellets, waterRatio: ratio, spawnPercent: percent });
+    assert.equal(scaled.waterG, pellets * ratio);
+    assert.equal(scaled.spawnG, substrateMix({ weight: scaled.hydratedG, basis: 'hydrated', spawnPercent: percent }).spawn);
+    assert.equal(scaled.ryeG, dryGrainFor(scaled.spawnG));
+    assert.equal(scaled.jars, quartJarsFor(scaled.ryeG));
+  }
 });
 
 test('stagger planner spaces buckets and Jar B refreshes', () => {

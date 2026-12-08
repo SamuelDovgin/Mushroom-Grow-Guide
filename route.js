@@ -67,7 +67,10 @@ export const R = {
   },
   // Grain jars made at home (UF/IFAS SS663 soaks millet about 12 hours; GroCycle simmers 10–20 minutes and leaves
   // 1–2 inches of headroom). A 15 psi canner runs quart jars 90 minutes; UC cooks jars twice, 24 hours apart.
-  grainJar: { soakHours: 12, simmerMin: '10–20', headroomIn: '1–2', cannerMinutes: 90, cannerQuarts: 7, potPints: 4, potRuns: 2, gapHours: 24 },
+  // ryeStartG and ryeDrainedG are Fungaia's weighed rye batch: 2,100 g as sold weighed 3,631 g after soaking, heating
+  // and draining. It is the rye target the calculators use (calc.js ryeGain), and it sizes the dry rye for a bucket's spawn.
+  // quartRyeMinG and quartRyeMaxG: the dry rye a quart jar takes, from Out-Grow's and Magic Mycology's grain spawn guides.
+  grainJar: { soakHours: 12, simmerMin: '10–20', headroomIn: '1–2', cannerMinutes: 90, cannerQuarts: 7, potPints: 4, potRuns: 2, gapHours: 24, ryeStartG: 2100, ryeDrainedG: 3631, quartRyeMinG: 200, quartRyeMaxG: 250 },
   // Fruiting temperature: the seller's figure and the study figure differ; the plan follows the room.
   fruitF: { seller: '55–65', room: '55–75', review: '68–77', reviewC: '20–25' },
   timing: { kitHarvest: 'about 10 days', bucketHarvest: '11–13 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },
@@ -96,7 +99,7 @@ export const sessions = [
 ];
 export const fixStages = [
   ['plate', 'Plates'], ['jars', 'Jar A and Jar B'], ['vault', 'Vials and slants'],
-  ['grain', 'Grain bag'], ['colonizing', 'Bucket, colonizing'], ['fruiting', 'Bucket, fruiting']
+  ['grain', 'Grain jars'], ['colonizing', 'Bucket, colonizing'], ['fruiting', 'Bucket, fruiting']
 ];
 
 // Run-sheet offsets in days. Each task starts `days` after the task it follows; a date the
@@ -208,6 +211,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-08', 'Size the rye by the bucket: about 217 g dry in one quart jar for a pearl oyster bucket and about 290 g in two jars for a lion’s mane bucket, with one more jar for the control. Size a bucket and the grain calculator now open on your handbook’s recipe and the plan’s soak and simmer, and the grain stage of Fix a problem is about your jars.', 'You wanted the grain spawn and rye numbers ready to use, and the calculators still described the first plan’s 5-gallon bucket and bought grain bag. The rye is the least that hydrates to each bucket’s spawn at the calculator’s target, Fungaia’s weighed batch, so it leaves nothing to spare. The 200–250 g a quart jar takes comes from two sellers’ guides, Out-Grow and Magic Mycology, not from a test.', ['calculators', 'plan', 'cards', 'bucket-plan', 'fix']],
   ['2026-12-07', 'Buy the four 5-gallon buckets as Walmart’s United Solutions four-pack, sold as food grade, each with United Solutions’ lid with a food-grade gasket from Lowe’s: two for the rye, one for the wheat berries and one for the pellets, mixing and soaks.', 'You want the stored grain sealed. The gasketed lid is from the buckets’ maker, at $3.48, and the four-pack is $3.97 a bucket, 13¢ more than Menards’ bucket, and ships free in one Walmart order with the 2-gallon pails. Lowe’s lists the lid for its own United Solutions buckets, so one gets test-fitted first.', ['purchase']],
   ['2026-12-07', 'Buy six 2-gallon pails, four for the handbook and two spares: Walmart’s United Solutions pail in two-packs, with the snap-on lid Lowe’s sells for the same pail.', 'Walmart’s listing makes no food-grade claim, but a buyer’s photo shows the pail’s own Food Grade, BPA Free label, and Lowe’s sells the same-size United Solutions pail as food grade, with this lid as its fit. Six cost $35.28 with lids, $8.28 less than Lowe’s own pails. The pails are drilled with holes, so a gasket would seal nothing.', ['purchase', 'bucket-plan']],
   ['2026-12-07', 'Heat-treat the pellets in the pot or, if you’d rather, in the undrilled 5-gallon bucket: boiling water poured over them, then probed and logged like the pot’s hold.', 'Growers often pour boiling water over pellets in a bucket, and you plan to. The probe measures the hold either way, and the mix cools and takes its spawn in the same bucket. Plastic pails are rated well below boiling, so the bucket is set down before the pour and left until it cools, and it can’t be rewarmed if the hold drops early.', ['bucket-plan', 'plan']],

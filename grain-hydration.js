@@ -1,8 +1,9 @@
 // The hydration plan and the measured soak worksheet share the mass balance in calc.js.
-import { grainHydration, grainWeightGain } from './calc.js';
+import { R } from './route.js';
+import { bucketMix, dryGrainFor, grainHydration, grainWeightGain, quartJarsFor, ryeGain } from './calc.js';
 import { link } from './tools.js';
 
-const ryeGain = Number(grainWeightGain(2100, 3631).toFixed(4));
+const G = R.grainJar, S = R.bucketPlan;
 const grains = {
   rye: ['Rye berries', ryeGain, 'Fungaia’s weighed rye batch. The video describes an overnight soak before correcting by weight.', 'fungaiaGrain'],
   oats: ['Whole oats', 80, 'Trial target. One grower recorded an 80.8% mass gain after 14 hours.', 'grainSoakTest'],
@@ -13,10 +14,11 @@ const grains = {
   custom: ['Other grain or blend', 73, 'Start with a measured reference batch from your own grain and replace the example target.']
 };
 
+// The plan's own method comes first, so the calculator opens on it.
 const methods = {
+  simmer: ['Soak + simmer (the plan’s method)', `The plan soaks the rye about ${G.soakHours} hours and simmers it ${G.simmerMin} minutes. After soaking and simmering, drain and let surface water evaporate before weighing. Record both soak and heating time.`],
   topup: ['Soak + measured water top-up', 'Keep the grain submerged as it expands. Drain consistently, then weigh the whole batch. Split the drained grain evenly before adding the measured water per jar.'],
   soak: ['Soak only, drain', 'Keep the grain submerged as it expands, then drain and weigh. Use the result to compare this soak with your target.'],
-  simmer: ['Soak + simmer', 'After soaking and simmering, drain and let surface water evaporate before weighing. Record both soak and heating time.'],
   boil: ['Boil only', 'After heating, drain and let surface water evaporate before weighing. Record heating time and check for split kernels and clumping.'],
   direct: ['No soak, no boil (experimental)', 'The water figure is a planned addition to the starting grain. Check a pilot for pooled water and uneven hydration. Penn State’s direct-mix recipe uses an autoclave and its own flask formulation.']
 };
@@ -27,6 +29,47 @@ const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFra
 const fmt = number => decimal.format(number);
 const mass = number => number > 0 && number < 0.05 ? 'less than 0.1 g' : fmt(number) + ' g';
 const options = choices => Object.entries(choices).map(([value, [label]]) => `<option value="${value}">${label}</option>`).join('');
+
+// "Size the batch for": [what the batch is for, the spawn each of its buckets takes, from your bucket handbook].
+// A bucket choice fills in the starting grain; "my own amount" leaves it to you.
+const spawnOf = species => bucketMix({ spawnPercent: species.spawnPercent }).spawnG;
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const batches = {
+  own: ['my own amount', []],
+  oyster: [`one ${R.parent.name.toLowerCase()} bucket`, [spawnOf(S.oyster)]],
+  lion: [`one ${R.second.name.toLowerCase()} bucket`, [spawnOf(S.lion)]],
+  // The handbook starts one bucket of each species together, then the second pair later.
+  pair: [`one ${R.parent.name.toLowerCase()} and one ${R.second.name.toLowerCase()} bucket`, [spawnOf(S.oyster), spawnOf(S.lion)]],
+  all: [`all ${words[S.buckets.length] ?? S.buckets.length} buckets`, S.buckets.map(id => spawnOf(id.startsWith('L') ? S.lion : S.oyster))]
+};
+const sum = values => values.reduce((total, value) => total + value, 0);
+const spawnNote = ([phrase, spawns]) => phrase + (spawns.length ? ` (${mass(sum(spawns))} of spawn)` : '');
+const batchOptions = Object.entries(batches).map(([value, batch]) => {
+  const label = spawnNote(batch);
+  return `<option value="${value}">${label[0].toUpperCase() + label.slice(1)}</option>`;
+}).join('');
+// The starting grain a batch option fills in at `gain`: each bucket's least dry grain, rounded up, added together.
+export const batchGrain = (key, gain) => sum(batches[key][1].map(spawn => dryGrainFor(spawn, gain)));
+// Whether the batch's target hydrated grain covers its spawn, worked out from the fields as they stand.
+function coverage(target, [phrase, spawns]) {
+  const need = sum(spawns), spare = target - need;
+  if (spare < 0) return `The target is ${mass(-spare)} short of the ${mass(need)} of spawn for ${phrase}.`;
+  return `The target covers the ${mass(need)} of spawn for ${phrase}, with ${spare < 0.05 ? 'nothing' : mass(spare)} to spare.`;
+}
+
+// For rye only: what a quart jar takes (R.grainJar), and the fewest jars when the batch would put more than that in
+// each of the jars entered. It only advises; the jar count stays the grower's.
+export function quartJarNote(grain, start, jars) {
+  if (grain !== 'rye') return '';
+  const takes = `A quart jar takes about ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye`;
+  const fewest = quartJarsFor(start);
+  return fewest > jars ? `${takes}, so split this batch over at least ${fmt(fewest)} jars.` : `${takes}.`;
+}
+
+// The evidence note's comparison points: 250 g of rye at 12% starting moisture, at three trial gains.
+const examples = [65, ryeGain, 80].map(gain => grainHydration({ start: 250, gain, moisture: 12, jars: 1 }));
+const listed = items => `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+
 const copyControls = (id, label) => `<div class="form-actions grain-copy">
   <button class="small-button" type="button" data-grain-copy disabled>${label}</button>
   <span class="help" role="status" data-copy-status></span>
@@ -37,15 +80,20 @@ const copyControls = (id, label) => `<div class="form-actions grain-copy">
 export function grainTools() {
   return `<section class="panel grow-calculator grain-calculator" id="calc-grain">
     <h2>Grain spawn hydration</h2>
-    <p>Weigh grain before rinsing and again after draining to track how much water it gained. Use the calculator to plan a small blue oyster or lion’s mane trial and divide it evenly among jars.</p>
+    <p>Weigh grain before rinsing and again after draining to track how much water it gained. Use the calculator to size a batch for your ${R.parent.name.toLowerCase()} and ${R.second.name.toLowerCase()} buckets and divide it evenly among jars.</p>
     <nav class="chips" aria-label="Grain spawn tools">
+      <a class="chip" href="#plan/grain">The plan’s grain jars step</a>
       <a class="chip" href="#calculators/grain-curve">Soak curve worksheet</a>
       <a class="chip" href="#calculators/grain-pressure">Instant Pot Pro guide</a>
     </nav>
-    <form data-tool="grain-hydration" data-grain="rye">
+    <form data-tool="grain-hydration" data-grain="rye" data-batch="own">
       <div class="fields">
         <label>Grain <select name="grain" aria-describedby="grain-preset">${options(grains)}</select></label>
         <label>Preparation <select name="method" aria-describedby="grain-preparation">${options(methods)}</select></label>
+        <div class="grain-batch">
+          <label>Size the batch for <select name="batch" aria-describedby="grain-batch-note">${batchOptions}</select></label>
+          <p class="help" id="grain-batch-note">A bucket option fills in the least dry grain that hydrates to that spawn at the target gain. It leaves nothing to spare and nothing for the control jar, so cook more.</p>
+        </div>
         <label>Starting grain before rinsing (g) <input required type="number" name="start" min="0.1" max="1000000" step="any" value="250"></label>
         <label>Number of equal jars <input required type="number" name="jars" min="1" max="10000" step="1" value="1"></label>
         <label>Target gain (g water per 100 g starting grain) <input required type="number" name="gain" min="0" max="1000" step="any" value="${ryeGain}"></label>
@@ -68,14 +116,15 @@ export function grainTools() {
     </form>
     <details class="grain-evidence">
       <summary>How the math works and where the targets come from</summary>
-      <p>Fungaia weighed 2,100 g of starting rye and 3,631 g after soaking, heating and draining. The difference is 1,531 g, or 72.9048 g per 100 g starting rye, rounded for this calculator. The video used that weighed batch to set the target for a later soak-and-top-up batch. ${link('fungaiaGrain')}</p>
+      <p>Fungaia weighed ${fmt(G.ryeStartG)} g of starting rye and ${fmt(G.ryeDrainedG)} g after soaking, heating and draining. The difference is ${fmt(G.ryeDrainedG - G.ryeStartG)} g, or ${ryeGain} g per 100 g starting rye, rounded for this calculator. The video used that weighed batch to set the target for a later soak-and-top-up batch. ${link('fungaiaGrain')}</p>
       <ul>
         <li>Target mass = starting mass + planned water gain.</li>
         <li>Estimated wet-basis moisture = (water already in starting grain + net water gain) ÷ total grain-and-water mass × 100.</li>
         <li>Top-up = target mass − drained mass, when the difference is positive. Measure water in grams, or use approximately 1 mL per gram.</li>
       </ul>
       <p>The estimate assumes negligible loss of grain solids and includes any surface water still on the kernels. It tells you nothing about how evenly water is distributed. Per-jar values assume an even split and leave vessel capacity for you to check by volume.</p>
-      <p>For 250 g of rye at an assumed 12% starting moisture, trial gains of 65, 72.9048 and 80 g per 100 g give target masses of 412.5, 432.3 and 450 g and estimated moisture of 46.7%, 49.1% and 51.1%. These are comparison points for a pilot. The soak-only post measured one sample per grain, and UF/IFAS gives a millet soak time without a target weight gain. Penn State measures rye by volume in its autoclave recipe. ${['grainSoakTest', 'ufSpawn', 'psuGrainPrep'].map(link).join(' · ')}</p>
+      <p>The quart-jar figure for rye comes from two sellers’ guides, not tests: Out-Grow puts ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye in each quart jar, filled half to three-quarters full, and Magic Mycology makes one quart jar from 200 g. ${['outGrowGrainJars', 'magicMycologyGrain'].map(link).join(' · ')}</p>
+      <p>For 250 g of rye at an assumed 12% starting moisture, trial gains of ${listed([65, ryeGain, 80])} g per 100 g give target masses of ${listed(examples.map(({ target }) => fmt(target)))} g and estimated moisture of ${listed(examples.map(({ moisture }) => fmt(moisture) + '%'))}. These are comparison points for a pilot. The soak-only post measured one sample per grain, and UF/IFAS gives a millet soak time without a target weight gain. Penn State measures rye by volume in its autoclave recipe. ${['grainSoakTest', 'ufSpawn', 'psuGrainPrep'].map(link).join(' · ')}</p>
       <p>In a replicated lab study, <i>P. ostreatus</i> grew on oats, rye, wheat and barley prepared by soaking, boiling and autoclaving. It measured early growth in dishes. The study leaves soak-only targets, jar performance and lion’s mane hydration open. ${link('grainOysterStudy')}</p>
     </details>
   </section>
@@ -97,6 +146,7 @@ export function grainTools() {
   </section>
   <section class="panel grain-calculator" id="calc-grain-pressure">
     <h2>Instant Pot Pro 6-quart guide</h2>
+    <p>The plan sterilizes grain jars in your 15 psi canner, ${G.cannerMinutes} minutes a load, as its <a href="#plan/grain">grain jars step</a> says; this section is for the Instant Pot Pro only.</p>
     <p><strong>A three-hour High cycle is an unverified trial for grain jars.</strong> Fungaia used a 15 psi stovetop canner. The 6-quart Pro manual lists High at 10.2–11.6 psi. Swenson et al. reported indicator inactivation at 150 minutes in the 8-quart IP‑DUO80 water challenge, and Rubin et al. reported it on two runs at 150 minutes in the Ultra 60 and separately prepared diagnostic agar. Neither study measured heat penetration in grain jars. ${['ipmanual', 'ipstudy', 'ipagar'].map(link).join(' · ')}</p>
     <ul>
       <li>Check the exact model’s manual for loading, clearance and fill limits. Use a compatible rack and pressure-compatible jars with appropriately vented lids. Confirm the fit and leave room inside each jar for the grain to move when shaken.</li>
@@ -131,23 +181,33 @@ export async function copyGrainTool(button) {
   }
 }
 
-function measuredResult(plan, drained, method) {
+// [headline, detail] for a drained reading. Below target, every method but the top-up points to the top-up,
+// which turns the shortfall into water per jar.
+export function measuredResult(plan, drained, method) {
   if (drained === null) return ['Enter the drained mass to compare it with your target.'];
   if (!plan.measured) return ['The drained mass is below the starting mass. Recheck the tare and look for missing grain.'];
   const { gain, moisture, drainedPerJar, balance, topUpPerJar } = plan.measured;
   const observation = `Drained grain per jar ${mass(drainedPerJar)}. Measured gain ${fmt(gain)}%. Estimated moisture now ${fmt(moisture)}%.`;
   if (!balance) return ['At the target within 0.05 g for the batch.', observation];
   if (balance < 0) return [`${mass(-balance)} above target for the batch. Add 0 g water.`, observation];
-  if (method !== 'topup') return [`${mass(balance)} below target for the batch.`, observation];
+  if (method !== 'topup') return [`${mass(balance)} below target for the batch.`,
+    `${observation} To make it up with water, switch the preparation to “${methods.topup[0]}”, which gives the amount per jar.`];
   return [`Add ${mass(balance)} water total${balance === topUpPerJar ? '' : `, or ${mass(topUpPerJar)} per jar`}.`, observation];
 }
 
 function refreshHydration(form) {
-  const { grain, method, start, jars, gain, moisture, gypsum, drained } = form.elements;
-  if (form.dataset.grain !== grain.value) {
+  const { grain, method, batch, start, jars, gain, moisture, gypsum, drained } = form.elements;
+  const grainChanged = form.dataset.grain !== grain.value;
+  if (grainChanged) {
     gain.value = grains[grain.value][1];
     form.dataset.grain = grain.value;
   }
+  // A bucket choice fills in the starting grain when it is picked, and again when a new grain resets the target gain.
+  // Any other edit leaves the starting grain alone; the coverage line below stays true either way.
+  const sized = batches[batch.value];
+  const batchChanged = form.dataset.batch !== batch.value;
+  form.dataset.batch = batch.value;
+  if (sized[1].length && (batchChanged || grainChanged) && gain.validity.valid) start.value = batchGrain(batch.value, gain.valueAsNumber);
   const [, , presetNote, presetSource] = grains[grain.value];
   form.querySelector('#grain-preset').innerHTML = presetNote + (presetSource ? ' ' + link(presetSource) : '');
   const [methodName, prepNote] = methods[method.value];
@@ -178,22 +238,25 @@ function refreshHydration(form) {
     ['Target grain per jar', mass(plan.targetPerJar)]
   ];
   const portions = [`Starting grain per jar ${mass(plan.dryPerJar)}.`];
+  const jarNote = quartJarNote(grain.value, start.valueAsNumber, jars.valueAsNumber);
+  if (jarNote) portions.push(jarNote);
   if (direct) portions.push(`Planned water per jar ${mass(plan.added / jars.valueAsNumber)}.`);
   if (gypsum.checked) portions.push(`Gypsum ${mass(plan.gypsum)} total, ${mass(plan.gypsum / jars.valueAsNumber)} per jar.`);
+  const covers = sized[1].length ? coverage(plan.target, sized) : '';
   output.innerHTML = `<dl class="metrics">${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-    <p>${portions.join(' ')}</p>`;
+    <p>${portions.join(' ')}</p>${covers ? `<p>${covers}</p>` : ''}`;
 
   const readingValid = direct || (drained.validity.valid && (drainedWeight === null || Boolean(plan.measured)));
   const reading = direct ? [] : drained.validity.valid
     ? measuredResult(plan, drainedWeight, method.value) : ['Enter a valid drained mass in grams.'];
   measured.innerHTML = reading.length === 2 ? `<strong>${reading[0]}</strong><p>${reading[1]}</p>` : reading[0] ?? '';
   syncCopy(form, readingValid ? [
-    'Grain spawn hydration trial', grains[grain.value][0], methodName,
+    'Grain spawn hydration trial', grains[grain.value][0], methodName, covers ? `Sized for ${spawnNote(sized)}` : '',
     `Starting grain ${mass(start.valueAsNumber)} across ${jars.value} equal jars`,
     `Target gain ${gain.value} g per 100 g · estimated starting moisture ${moisture.value}%`,
-    ...stats.map(([label, value]) => `${label} — ${value}`), ...portions,
+    ...stats.map(([label, value]) => `${label} — ${value}`), ...portions, covers,
     ...(direct ? [] : [drainedWeight === null ? '' : `Measured drained batch ${mass(drainedWeight)}.`, ...reading]),
-    prepNote, 'For cultivation trials. Grain sterilization in the Instant Pot Pro 6-quart has not been validated for this load.'
+    prepNote, `The plan sterilizes quart jars at 15 psi for ${G.cannerMinutes} minutes in a pressure canner. The Instant Pot Pro 6-quart has not been validated for grain jars.`
   ].filter(Boolean).join('\n') : '');
 }
 

@@ -1,7 +1,7 @@
 import { escape, grams, gramsPerPound, usd, localDate, displayDate } from './journal.js';
 import { sources } from './content.js';
 import { R } from './route.js';
-import { bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, substrateMix, spawnExpansion, scaleRecipe } from './calc.js';
+import { bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, substrateMix, spawnExpansion, scaleRecipe, ryeGain } from './calc.js';
 import { grainTools, refreshGrainTool } from './grain-hydration.js';
 import { refreshEnergyTool } from './substrate-energy.js';
 
@@ -29,26 +29,44 @@ const metrics = entries => '<dl class="metrics">' + entries.map(([label, value])
   `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('') + '</dl>';
 
 /* ---------- On the route ---------- */
+// The bucket form follows your handbook (R.bucketPlan): [name, the handbook's numbers] for each mushroom.
+const S = R.bucketPlan;
+const bucketSpecies = { oyster: [R.parent.name, S.oyster], lion: [R.second.name, S.lion] };
+const ryeFactor = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 }).format(1 + ryeGain / 100);
+// The bucket's result tiles, [label, value] from bucketMix. Qualifiers sit in the short labels, so every label and
+// value fits on one line.
+export const bucketResults = mix => [
+  [`Water (≈${one.format(mix.waterG / 1000)} L)`, grams(mix.waterG)],
+  ['Hydrated pellets', grams(mix.hydratedG)],
+  ['Added water share', `${one.format(mix.addedWaterPercent)}%`],
+  ['Grain spawn', grams(mix.spawnG)],
+  ['Dry rye, at least', grams(mix.ryeG)],
+  ['Quart jars, at least', wholeNumber.format(mix.jars)],
+  ['Packed bucket', grams(mix.totalG)]
+];
+
 const bucketCalculator = () => `<section class="panel grow-calculator" id="calc-bucket">
   <h2>Size a bucket</h2>
-  <p>Pellets, boiling water and the grain bag for one drilled bucket. The defaults are the plan’s: ${R.bucket.pelletsLb} lb of pellets, ${R.bucket.waterLb} lb of water and one ${R.grain.bagLb} lb grain bag.</p>
-  <form data-tool="bucket"><div class="fields">
-    ${number('pellets', 'Dry pellets (lb)', R.bucket.pelletsLb, 0.5, 40)}
-    ${number('ratio', 'Pounds of water per pound of pellets', R.bucket.waterLb / R.bucket.pelletsLb, 0.5, 3)}
-    ${number('grain', 'Grain spawn (lb)', R.grain.bagLb, 0, 20)}
+  <p>Pellets, water and grain spawn for one of your ${S.gallons}-gallon buckets, and the dry rye to cook for that spawn. The defaults are your handbook’s: ${grams(S.pelletsG)} of pellets, ${grams(S.waterG)} of water, and spawn at ${S.oyster.spawnPercent}% for ${R.parent.name.toLowerCase()} or ${S.lion.spawnPercent}% for ${R.second.name.toLowerCase()}.</p>
+  <form data-tool="bucket" data-species="oyster"><div class="fields">
+    <label>Mushroom <select name="species">${Object.entries(bucketSpecies).map(([value, [name]]) => `<option value="${value}">${name}</option>`).join('')}</select></label>
+    ${number('pellets', 'Dry pellets (g)', S.pelletsG, 1, 20000)}
+    ${number('ratio', 'Grams of water per gram of pellets', S.waterG / S.pelletsG, 0.5, 3)}
+    ${number('spawn', 'Grain spawn (% of the hydrated pellets)', S.oyster.spawnPercent, 0, 100)}
   </div><div class="result" data-output role="status"></div></form>
-  <p class="help">The ${R.bucket.pelletsLb} lb fill is an estimate. Weigh what your bucket actually takes on the first round and use that here. Water weighs about 8.34 lb a gallon.</p>
+  <p class="help">If the mix won’t fit the bucket, weigh what fits and lower the dry pellets to match; <a href="#bucket-plan/recipe">your handbook’s recipe</a> has a table for scaling down.</p>
+  <p class="help">The dry rye is the spawn’s weight divided by ${ryeFactor}, from the <a href="#calculators/grain">grain calculator’s</a> rye target, rounded up to a whole gram. It leaves nothing to spare, so cook a little more. A quart jar takes about ${R.grainJar.quartRyeMinG}–${R.grainJar.quartRyeMaxG} g of dry rye, and the control jar needs its own.</p>
 </section>`;
 
 const staggerCalculator = state => `<section class="panel grow-calculator" id="calc-stagger">
   <h2>Space out the buckets</h2>
-  <p>Dates to inject each grain bag, pack each bucket and refresh Jar B, so a new bucket is ready as the last one winds down.</p>
+  <p>Dates to inject each load of grain jars, pack each bucket and refresh Jar B, so a new bucket is ready as the last one winds down.</p>
   <form data-tool="stagger"><div class="fields">
-    <label>First grain bag injected <input required type="date" name="start" value="${state?.plan?.done?.grain1 || localDate()}"></label>
+    <label>First load of grain jars injected <input required type="date" name="start" value="${state?.plan?.done?.grain1 || localDate()}"></label>
     ${number('every', 'Weeks between buckets', R.timing.nextBucketWeeks, 1, 12, 1)}
     ${number('buckets', 'How many buckets to plan', 4, 1, 12, 1)}
   </div><div class="result" data-output role="status"></div></form>
-  <p class="help">Assumes about 3 weeks for a grain bag, pins about ${R.bucket.pinsWeeks} weeks after packing and about ${R.bucket.pickWeeks} weeks of picking, with Jar B refreshed every 6 weeks. Your own dates in My grows beat these estimates.</p>
+  <p class="help">Assumes about 3 weeks for a load of grain jars, pins about ${R.bucket.pinsWeeks} weeks after packing and about ${R.bucket.pickWeeks} weeks of picking, with Jar B refreshed every 6 weeks. Your own dates in My grows beat these estimates.</p>
 </section>`;
 
 function costFromRecords(state) {
@@ -85,14 +103,14 @@ export const substrateCalculator = (dry = true) => `<section class="panel grow-c
     </select></label>
     ${number('weight', 'Batch weight (g)', dry ? 500 : 2268, .1)}
     ${number('moisture', 'Target moisture by weight (%)', 60, 1, 99)}
-    ${number('spawn', 'Grain spawn (% of hydrated substrate)', R.bucket.spawnPercent, 0, 100)}
+    ${number('spawn', 'Grain spawn (% of hydrated substrate)', S.oyster.spawnPercent, 0, 100)}
   </div><div class="result" data-output role="status"></div></form>
   <p class="help">The 60% starting point assumes completely dry ingredients and excludes spawn. ${link('substrate')}</p>
 </section>`;
 
 export const spawnCalculator = () => `<section class="panel grow-calculator">
   <h3>Grain-to-grain expansion</h3>
-  <p>How many jars one colonized parent could make with no losses. The plan buys sterile grain instead, so this is for reference.</p>
+  <p>How many jars one colonized parent could make with no losses. The plan starts every load of grain jars from Jar B, so this is for reference.</p>
   <form data-tool="spawn"><div class="fields">
     <label>New jars per parent <select name="ratio">
       <option value="3">3 jars</option><option value="5" selected>5 jars</option><option value="10">10 jars</option>
@@ -142,6 +160,11 @@ function finderAnswer(values) {
 export function refreshTool(form) {
   if (['grain-hydration', 'grain-curve'].includes(form.dataset.tool)) return refreshGrainTool(form);
   if (form.dataset.tool === 'energy') return refreshEnergyTool(form);
+  // A new mushroom in the bucket form resets the spawn rate to that species' handbook rate, and changes nothing else.
+  if (form.dataset.tool === 'bucket' && form.dataset.species !== form.elements.species.value) {
+    form.dataset.species = form.elements.species.value;
+    form.elements.spawn.value = bucketSpecies[form.dataset.species][1].spawnPercent;
+  }
   const output = form.querySelector('[data-output]');
   if (!form.checkValidity()) {
     output.textContent = 'Enter values within the ranges shown.';
@@ -151,14 +174,8 @@ export function refreshTool(form) {
   const weight = Number(values.weight);
   switch (form.dataset.tool) {
     case 'bucket': {
-      const mix = bucketMix(Number(values.pellets), Number(values.ratio), Number(values.grain));
-      output.innerHTML = metrics([
-        ['Boiling water', `${one.format(mix.waterLb)} lb (${one.format(mix.waterGal)} gal)`],
-        ['Hydrated pellets', `${one.format(mix.hydratedLb)} lb`],
-        ['Moisture', `${Math.round(mix.moisturePercent)}%`],
-        ['Spawn share', `${one.format(mix.spawnPercent)}% of hydrated`],
-        ['Packed bucket', `${one.format(mix.totalLb)} lb`]
-      ]);
+      const mix = bucketMix({ pelletsG: Number(values.pellets), waterRatio: Number(values.ratio), spawnPercent: Number(values.spawn) });
+      output.innerHTML = metrics(bucketResults(mix));
       break;
     }
     case 'stagger': {

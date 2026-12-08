@@ -13,7 +13,7 @@ const rule = Object.fromEntries(rules.map(([id, text, why, keys], i) => [id, { n
 const steps = {
   rules: 'Before you start', order: 'The order', bench: 'Bench week', kit: 'The kit', clone: 'Clone day', lion: 'Lion’s mane', syringe: 'Starting from a syringe', cleanup: 'Clean-up transfer',
   bank: 'Bank the strain', prove: 'Prove the vault', working: 'Jar A and Jar B', restart: 'Restart from the vault',
-  grain: 'Grain bag', food: 'Heat-treat the pellets', bucket: 'Pack the bucket', harvest: 'Fruit and pick', next: 'Keep it rolling', year: 'Once a year'
+  grain: 'Grain jars', food: 'Heat-treat the pellets', bucket: 'Pack the bucket', harvest: 'Fruit and pick', next: 'Keep it rolling', year: 'Once a year'
 };
 
 const kinds = {
@@ -83,7 +83,7 @@ const stages = {
         cause: 'Too little culture went in, the jar sat too cold, or the culture was weak.',
         todo: `Keep it at ${F} and leave it still: GroCycle doesn’t disturb a jar until clumps of mycelium form. North Spore’s broth kit shows growth in about ${R.broth.growDays} days. If nothing shows by three weeks, put a drop on a plate; no growth there means starting again from the vault.`,
         verdict: 'watch', kinds: ['guidance'], keys: ['liquidKit', 'grocycleLc'], step: 'working' },
-      { id: 'hidden', see: 'The jar looks fine, but a grain bag it fed went wet, sour or green',
+      { id: 'hidden', see: 'The jar looks fine, but a grain jar it fed went wet, sour or green',
         cause: 'Broth can hide bacteria that only show once they reach grain.',
         todo: 'Put a drop of that jar on a plate. Anything other than white mycelium retires the jar and every jar started from it; restart from a vault vial.',
         verdict: 'restart', kinds: ['guidance'], keys: ['labskills'], step: 'restart', rules: ['plate', 'vault'] },
@@ -135,7 +135,7 @@ const stages = {
     ]
   },
   grain: {
-    intro: `A healthy bag turns white outward from the injection point and is fully white in about ${R.grain.weeks} weeks at ${F}.`,
+    intro: `A healthy grain jar turns white outward from the injection point and is fully white in about ${R.grain.weeks} weeks at ${F}. The same signs apply to a bought grain bag, which your shopping list still offers as a fallback.`,
     rows: [
       { id: 'nostart', see: 'No white growth at the injection point after 10 days',
         cause: 'Too cold, too little culture, or culture that did not survive.',
@@ -143,27 +143,27 @@ const stages = {
         verdict: 'watch', kinds: ['practice'], keys: [], step: 'grain' },
       { id: 'stall', see: 'Growth stopped partway for more than a week',
         cause: 'Heat, a patch of bacteria, or a slow spot.',
-        todo: 'Look for wet, greasy or discolored grain that the white avoids, and treat that as contamination. If the grain looks clean, massage the bag to spread the white and give it another week, somewhere cooler if the room runs warm.',
+        todo: 'Look for wet, greasy or discolored grain that the white avoids, and treat that as contamination. If the grain looks clean, shake the jar to spread the white and give it another week, somewhere cooler if the room runs warm.',
         verdict: 'watch', kinds: ['study', 'practice'], keys: ['greenMoldHeat'], step: 'grain' },
       { id: 'green', see: 'Green spots or green powder in the grain',
         cause: 'Green mold (Trichoderma). It overtakes heat-stressed oyster mycelium more easily.',
-        todo: 'Do not open the bag. Seal it in a second bag and throw it out. Put a drop of the Jar B that fed it on a plate before the next bag, and keep grain cooler.',
+        todo: 'Do not open the jar. Seal it in a bag and throw it out. Put a drop of the Jar B that fed it on a plate before the next load of jars, and keep grain cooler.',
         verdict: 'discard', kinds: ['study'], keys: ['greenMoldHeat', 'greenMoldReview'], step: 'grain', rules: ['suspect'] },
       { id: 'sour', see: 'Wet, slimy or yellow-brown grain, or a sour smell without opening it',
         cause: 'Bacteria, often from the liquid culture or a wet injection.',
-        todo: 'Throw it out sealed. Put a drop of the source jar on a plate before using that jar again.',
+        todo: 'Keep the jar shut, seal it in a bag and throw it out. Put a drop of the Jar B that fed it on a plate before using that Jar B again.',
         verdict: 'discard', kinds: ['practice'], keys: ['labskills'], step: 'grain', rules: ['suspect'] },
-      { id: 'droplets', see: 'Yellow or amber droplets on the inside of the bag',
+      { id: 'droplets', see: 'Yellow or amber droplets on the inside of the jar',
         cause: 'Droplets the mycelium makes once the grain is well grown.',
         todo: 'Nothing. Pack it soon.',
         verdict: 'keep', kinds: ['practice'], keys: ['repeatGrowVideo'], step: 'grain' },
-      { id: 'pins', see: 'Small mushrooms forming inside the bag',
+      { id: 'pins', see: 'Small mushrooms forming inside the jar',
         cause: 'The grain is fully grown and ready to fruit; light or cool air set it off.',
-        todo: 'Pack the bucket now. If the bucket is not ready, keep the bag cool and dark for a day or two.',
+        todo: 'Pack the bucket now. If the bucket is not ready, keep the jar cool and dark for a day or two.',
         verdict: 'keep', note: 'Pack it now', kinds: ['practice'], keys: [], step: 'bucket' },
       { id: 'waiting', see: 'Fully white, but the bucket will not be ready for a week or more',
         cause: 'Timing.',
-        todo: 'Keep it in the fridge as its seller directs and pack it as soon as you can. Older spawn is slower to take over a bucket.',
+        todo: 'Keep the jars in the fridge, as sellers direct for their own grain spawn, and pack them as soon as you can. Older spawn is slower to take over a bucket.',
         verdict: 'keep', kinds: ['guidance'], keys: ['oysterStorage'], step: 'next' }
     ]
   },
@@ -172,7 +172,7 @@ const stages = {
     rows: [
       { id: 'green', see: 'Green mold at a hole or on the surface',
         cause: 'Green mold that survived the boiling water or came in with the grain, helped by warmth or too little spawn.',
-        todo: 'One small patch with strong white growth around it: tape over that hole and move the bucket away from your bench and grain bags. If it spreads, put the whole bucket in a bag and take it outside to the trash without opening it indoors.',
+        todo: 'One small patch with strong white growth around it: tape over that hole and move the bucket away from your bench and grain jars. If it spreads, put the whole bucket in a bag and take it outside to the trash without opening it indoors.',
         verdict: 'watch', note: 'Throw it out if it spreads', kinds: ['study', 'practice'], keys: ['greenMoldHeat', 'greenMoldReview'], step: 'food', rules: ['suspect'] },
       { id: 'slow', see: 'Little white growth after three weeks, or dark, wet patches',
         cause: 'Too cold, too wet at the bottom, or bacteria.',

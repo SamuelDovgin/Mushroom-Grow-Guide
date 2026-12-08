@@ -47,7 +47,7 @@ const stages = [
   ['working', 'The working line', 'Jar A and Jar B, liquid culture, and why cultures wear out.',
     'labskills liquidKit lcReddit grocycleLc spawnmaster psu degeneration degenerationReview degenerationStraw degenerationWang lcAge2026'],
   ['grain', 'Grain spawn', 'Spawn, the stages of cultivation, and keeping grain clean.',
-    'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy'],
+    'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy outGrowGrainJars magicMycologyGrain'],
   ['bucket', 'The bucket', 'Substrate, heat treatment, containers, air, light and fruiting, and the spore warning.',
     'bucket bucketBags bagPosition bagPlacement co2Shape co2Morphology pleurotusFactors lightWavelength2025 blueLight2026 lightRegime2026 sgfc ffOysterDiy ffOysterBlocks pelletTrial substrate straw strawhtml hotWaterStraw limeStraw pasteurizationTrial lowSterile2026 coirStudy coirSupplemented coirBlend masters soyhulls premadest pelletreddit laMycospherePellets ffOysterStraw ncat sporeAllergy cdcBleach'],
   ['harvest', 'Harvest and kitchen', 'Flushes, storage, drying, vitamin D, the spent bucket and cooking.',

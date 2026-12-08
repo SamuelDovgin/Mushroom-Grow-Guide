@@ -2,6 +2,8 @@ import { R, rules, sessions, schedule } from './route.js';
 import { sourcesLine, toc, docLayout } from './ui.js';
 import { sabCard, sabTitle } from './still-air-box.js';
 import { grams } from './journal.js';
+import { dryGrainFor, quartJarsFor } from './calc.js';
+import { jarsInWords } from './bucket-plan.js';
 
 // Six printable bench cards, one per sitting at the bench. Every number comes from route.js, so a
 // reprint always matches the plan. "Print" buttons carry data-print-card="<id>" or "all": app.js sets
@@ -26,7 +28,12 @@ const code = R.parent.code;
 // The grain and pack cards follow your bucket handbook (R.bucketPlan) and the canner's grain jars (R.grainJar).
 // Spawn is a share of the hydrated wood before spawn, as the handbook defines it.
 const S = R.bucketPlan, G = R.grainJar;
-const spawn = species => grams((S.pelletsG + S.waterG) * species.spawnPercent / 100);
+const spawnG = species => (S.pelletsG + S.waterG) * species.spawnPercent / 100;
+const spawn = species => grams(spawnG(species));
+// The least dry rye that hydrates to a bucket's spawn at the grain calculator's rye target.
+const rye = species => grams(dryGrainFor(spawnG(species)));
+// The quart jars that rye takes, in words, not counting the control.
+const ryeJars = species => jarsInWords(quartJarsFor(dryGrainFor(spawnG(species))));
 const oysterName = R.parent.name.toLowerCase(), lionName = R.second.name.toLowerCase();
 
 // step: the plan step (#plan/<step>); fix: the Fix page section or row (#fix/<fix>).
@@ -164,11 +171,12 @@ const cards = {
     rules: ['early', 'plate', 'suspect']
   },
   grain: {
-    step: 'grain', fix: 'grain', keys: ['ufSpawn', 'grocycleGrain', 'nchfpVent', 'greenMoldHeat', 'labskills'],
+    step: 'grain', fix: 'grain', keys: ['ufSpawn', 'grocycleGrain', 'outGrowGrainJars', 'magicMycologyGrain', 'nchfpVent', 'greenMoldHeat', 'labskills'],
     when: `About every ${R.timing.nextBucketWeeks} weeks, ${span(gap('grain2'))} after packing the last bucket. Soak the rye the night before, cook the jars in the morning, and inoculate them once they are cool. The first jars come from the first Jar B.`,
     layout: [
-      `Whole rye, soaked about ${G.soakHours} hours, a stockpot and a colander`,
-      'Quart jars with filtered, ported lids, including one jar for the control',
+      `Whole rye: a little over ${rye(S.oyster)} dry for each ${oysterName} bucket and ${rye(S.lion)} for each ${lionName} bucket, soaked about ${G.soakHours} hours`,
+      'A stockpot and a colander',
+      `Quart jars with filtered, ported lids: ${ryeJars(S.oyster)} for a ${oysterName} bucket or ${ryeJars(S.lion)} for a ${lionName} bucket, and one more for the control`,
       'Your 15 psi canner and its rack, with water as its manual says',
       'Gloves, 70% alcohol, paper towels and Jar B',
       'A new sterile 10 mL syringe and 16G needle, the sharps container, a pencil and labels'
@@ -183,6 +191,8 @@ const cards = {
       `Keep the jars at ${F}, away from heat. Shake each one when it is ${R.grain.massage}. They are ready when fully white, in about ${R.grain.weeks} weeks.`
     ],
     numbers: [
+      ['Dry rye', `A little over ${rye(S.oyster)} a ${oysterName} bucket, ${rye(S.lion)} a ${lionName} bucket`],
+      ['A quart jar', `About ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye`],
       ['Culture', `${R.syringeDay.grainMl} mL of Jar B a jar`],
       ['Canner', `15 psi, ${G.cannerMinutes} minutes`],
       ['A load', `Up to ${G.cannerQuarts} quarts`],

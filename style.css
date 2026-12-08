@@ -237,6 +237,7 @@ progress{accent-color:var(--green);width:100%}
 .grow-calculator .result .metrics div{background:var(--surface)}
 .grain-calculator{margin-top:1rem}
 .grain-calculator .field{max-width:22rem}
+.grain-batch{display:grid;gap:.3rem;align-content:start}
 .grain-calculator .metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
 .grain-measurement,.grain-evidence{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
 .grain-measurement .field{margin-top:.65rem}

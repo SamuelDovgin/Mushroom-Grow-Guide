@@ -10,6 +10,8 @@ import { link } from './tools.js';
 import { testedCounts, templateById } from './trials.js';
 import { fixRows } from './fix.js';
 import { grams } from './journal.js';
+import { dryGrainFor, quartJarsFor } from './calc.js';
+import { jarsInWords } from './bucket-plan.js';
 import { variantById, defaultVariant } from './shopping-lists.js';
 
 // Which Fix stage each step's problems live in.
@@ -24,6 +26,8 @@ for (const task of schedule) day[task.id] = task.after ? day[task.after] + task.
 const S = R.bucketPlan, G = R.grainJar;
 const { oyster, lion } = S;
 const spawnG = species => (S.pelletsG + S.waterG) * species.spawnPercent / 100;
+// The quart jars a bucket's dry rye takes, not counting the control.
+const ryeJars = species => quartJarsFor(dryGrainFor(spawnG(species)));
 const oysterIds = S.buckets.filter(id => id.startsWith('O')), lionIds = S.buckets.filter(id => id.startsWith('L'));
 const oysterName = R.parent.name.toLowerCase(), lionName = R.second.name.toLowerCase();
 // What a bucket costs after the first order, from the shopping list's version you use.
@@ -166,14 +170,16 @@ const steps = [
   { id: 'grain', icon: 'grain', when: `About day ${day.grain1}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain jars',
     what: 'You make the grain spawn yourself: rye in quart jars, sterilized in your 15 psi canner, because the Instant Pot Pro doesn’t reach 15 psi.',
     todo: () => [
-      `Soak whole rye about ${G.soakHours} hours, simmer it ${G.simmerMin} minutes, then drain it and let the surface dry. Fill quart jars to ${G.headroomIn} inches below the rim and fit filtered lids with an injection port. <a href="#calculators/grain">Grain jar hydration</a>`,
+      `Weigh out the dry rye: about ${grams(dryGrainFor(spawnG(oyster)))} for each ${oysterName} bucket and about ${grams(dryGrainFor(spawnG(lion)))} for each ${lionName} bucket. At the calculator’s rye target they hydrate to the ${grams(spawnG(oyster))} and ${grams(spawnG(lion))} of spawn those buckets take, with nothing to spare, so add a little. <a href="#calculators/grain">Grain jar hydration</a>`,
+      `A quart jar takes about ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye, so that is ${jarsInWords(ryeJars(oyster))} for a ${oysterName} bucket and ${jarsInWords(ryeJars(lion))} for a ${lionName} bucket. Add one more jar, with its own rye, for the control.`,
+      `Soak whole rye about ${G.soakHours} hours, simmer it ${G.simmerMin} minutes, then drain it and let the surface dry. Fill quart jars to ${G.headroomIn} inches below the rim and fit filtered lids with an injection port.`,
       `Vent the canner as its manual says, then hold 15 psi for ${G.cannerMinutes} minutes, up to ${G.cannerQuarts} quarts a load. Let the pressure fall on its own before you open it.`,
       'Let the jars cool to room temperature. Leave one uninoculated as the control: if it grows anything, the whole load failed.',
       `In the still-air box, wipe each port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`,
       `Keep the jars at ${R.grain.colonizeF} °F; heat stress makes green mold more likely. When they are ${R.grain.massage}, shake each jar to spread it. They are ready when fully white, about ${R.grain.weeks} weeks after inoculating.`,
       'Add the batch in My grows with its culture code and transfer count.'],
     done: 'Fully white grain with no green, and a control jar that stayed clean.', ifNot: ['#fix/grain', 'A jar that stalls or turns green'],
-    ev: ['guidance', `The soak, simmer and headroom follow UF/IFAS and GroCycle, and GroCycle runs quart jars ${G.cannerMinutes} minutes at 15 psi. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.`, 'Your canner and this rye haven’t been tested together, which is what the control jar checks. Colonization time varies with strain and temperature.', ['ufSpawn', 'grocycleGrain', 'nchfpVent', 'greenMoldHeat']],
+    ev: ['guidance', `The soak, simmer and headroom follow UF/IFAS and GroCycle, and GroCycle runs quart jars ${G.cannerMinutes} minutes at 15 psi. The rye a quart jar takes comes from two sellers’ guides, Out-Grow and Magic Mycology. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.`, 'Your canner and this rye haven’t been tested together, which is what the control jar checks. Colonization time varies with strain and temperature.', ['ufSpawn', 'grocycleGrain', 'outGrowGrainJars', 'magicMycologyGrain', 'nchfpVent', 'greenMoldHeat']],
     rules: ['burns', 'suspect'], card: 'grain', trial: 'lcage' },
   { id: 'food', icon: 'pot', when: 'The night before packing', title: 'Heat-treat the pellets', figure: heat, options: true,
     what: `Hydrate plain hardwood pellets in a heat-rated pot, hold them hot for about ${S.holdHours} hours, then let them cool completely.`,

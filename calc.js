@@ -90,19 +90,22 @@ export function currentStage(plan = {}, today = '') {
 }
 
 /* ---------- Bucket ---------- */
-// Pellets and water by weight, the grain bag's share of the hydrated mix, and the total packed.
-export function bucketMix(pelletsLb = R.bucket.pelletsLb, waterRatio = R.bucket.waterLb / R.bucket.pelletsLb, grainLb = R.grain.bagLb) {
-  const waterLb = pelletsLb * waterRatio;
-  const hydratedLb = pelletsLb + waterLb;
-  const totalLb = hydratedLb + grainLb;
+// One bucket from your handbook (R.bucketPlan), in grams: pellets, water, the hydrated pellets, grain spawn as a share of
+// the hydrated pellets before spawn (the handbook's basis, so it matches bucket-plan.js), the least dry rye that hydrates
+// to that spawn at the rye target, the quart jars that rye takes (not counting the control), and the total packed.
+// Added water is a share of the hydrated weight.
+export function bucketMix({ pelletsG = R.bucketPlan.pelletsG, waterRatio = R.bucketPlan.waterG / R.bucketPlan.pelletsG, spawnPercent = R.bucketPlan.oyster.spawnPercent } = {}) {
+  const waterG = pelletsG * waterRatio;
+  const hydratedG = pelletsG + waterG;
+  const spawnG = substrateMix({ weight: hydratedG, basis: 'hydrated', spawnPercent }).spawn;
+  const ryeG = dryGrainFor(spawnG);
   return {
-    pelletsLb, waterLb, waterGal: waterLb / 8.34, hydratedLb, grainLb, totalLb,
-    spawnPercent: 100 * grainLb / hydratedLb,
-    moisturePercent: 100 * waterLb / hydratedLb
+    pelletsG, waterG, hydratedG, spawnPercent, spawnG, ryeG, jars: quartJarsFor(ryeG), totalG: hydratedG + spawnG,
+    addedWaterPercent: 100 * waterG / hydratedG
   };
 }
 
-// Dates to inject each grain bag, pack each bucket and refresh Jar B, for buckets every `everyWeeks`.
+// Dates to inject each load of grain jars, pack each bucket and refresh Jar B, for buckets every `everyWeeks`.
 export function staggerPlan(startDate, everyWeeks = R.timing.nextBucketWeeks, buckets = 4, grainWeeks = 3, jarBWeeks = 6) {
   const rows = [];
   for (let i = 0; i < buckets; i += 1) {
@@ -156,6 +159,17 @@ export function bankStatus(entry, checkMonths, renewMonths, today) {
 /* ---------- Reference calculators ---------- */
 // Starting grain is weighed as sold and already contains water. Assume negligible loss of solids.
 export const grainWeightGain = (start, drained) => (drained - start) / start * 100;
+
+// The rye target the calculators use: grams of water gained per 100 g of rye as sold, from Fungaia's weighed batch
+// in R.grainJar (72.9048).
+export const ryeGain = Number(grainWeightGain(R.grainJar.ryeStartG, R.grainJar.ryeDrainedG).toFixed(4));
+
+// The dry grain, in whole grams, that hydrates to `hydratedG` at `gain`. Rounded up, so the hydrated target is never
+// under what was asked; the small allowance keeps float noise from adding a gram to an exact answer.
+export const dryGrainFor = (hydratedG, gain = ryeGain) => Math.max(0, Math.ceil(hydratedG / (1 + gain / 100) - 1e-9));
+
+// The fewest quart jars that keep each at or under the upper figure for dry rye a quart jar takes (R.grainJar).
+export const quartJarsFor = (dryG, perJarG = R.grainJar.quartRyeMaxG) => dryG > 0 ? Math.ceil(dryG / perJarG - 1e-9) : 0;
 
 export function grainHydration({ start, gain, moisture, jars, drained = null, gypsum = false }) {
   const added = start * gain / 100;
