@@ -143,21 +143,25 @@ test('my gear: every best-buys row has a status, and the lists agree on what is 
   const state = withDefaults();
   const need = picks.filter(id => gearStatus(state, id) === 'need');
   const variant = variantById.get(defaultVariant);
-  const toBuy = variantRows(variant, state).flatMap(([, , items]) => items).filter(row => row.tier === 'now' && !row.owned && !row.skip);
+  const list = variantRows(variant, state).flatMap(([, , items]) => items);
+  const toBuy = list.filter(row => row.tier === 'now' && !row.owned && !row.skip);
   assert.deepEqual(toBuy.map(row => row.id).sort(), [...need].sort());
-  // With your own grain the list buys a 5-gallon bucket for mixing, one for each share of the rye and one for the wheat,
-  // each with a lid, and a 2-gallon pail with its lid for each bucket in the handbook and each spare.
+  // With your own grain the list counts a 5-gallon bucket for mixing, one for each share of the rye and one for the wheat,
+  // each with a lid, and a 2-gallon pail with its lid for each bucket in the handbook and each spare. The count holds
+  // once they are bought, so it is read from the whole list, owned rows included.
   const { ryeBuckets, wheatBuckets } = await import('../local-pickup.js');
-  const listed = id => toBuy.find(row => row.id === id);
+  const listed = id => list.find(row => row.id === id);
   const units = id => listed(id).qty * rows.find(row => row.pick === id).per[0];
   assert.equal(units('bucket'), 1 + ryeBuckets + wheatBuckets, 'buckets for mixing, the rye and the wheat');
   assert.equal(units('bucket-2'), R.bucketPlan.buckets.length + R.bucketPlan.spares, 'a 2-gallon pail for each in the handbook, and the spares');
   assert.equal(units('bucket-lid'), units('bucket'), 'a lid for every bucket');
-  // A tick wins: something bought turns grey, and unticking something you had makes it needed.
-  const ticked = withDefaults({ have: { alcohol: true, gloves: false, 'hole-saw': false } });
-  assert.equal(gearStatus(ticked, 'alcohol'), 'have');
-  assert.equal(gearStatus(ticked, 'gloves'), 'need');
-  assert.equal(gearStatus(ticked, 'hole-saw'), 'skip');
+  // A tick wins: something bought turns grey, unticking something you had makes it needed, and unticking something
+  // the plan skips leaves it skipped. Each case takes the first pick that has that status today, so it still tests a
+  // real change after more gear is marked as bought.
+  const cases = [['need', true, 'have'], ['have', false, 'need'], ['skip', false, 'skip']]
+    .map(([status, tick, after]) => [picks.find(id => gear[id][0] === status), tick, after]).filter(([id]) => id);
+  const ticked = withDefaults({ have: Object.fromEntries(cases.map(([id, tick]) => [id, tick])) });
+  for (const [id, , after] of cases) assert.equal(gearStatus(ticked, id), after, `${id} after its tick`);
   // The page brightens what you need, greys the rest, and sums the picks still needed, as many of each as the list buys,
   // so it agrees with the list's total.
   const { purchasePage } = await import('../purchase.js');
