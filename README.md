@@ -35,3 +35,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Research archive | `research/` — additive only; see `research/README.md`, [10 · Frontier scan](research/10_frontier_and_upkeep/README.md), and [11 · Mycology frontiers and field notes](research/11_myco_frontiers_and_field_notes/README.md) |
 
 Records (journal, bank log, run sheet, trials) are saved in the browser. The Records page saves and restores a backup file.
+
+## Improving the site
+
+[IMPROVEMENTS.md](IMPROVEMENTS.md) is the audit of 2026-12-08: where the app needs the most work, the changes ranked by how much they help, and the design for a grow planner with expectations and gram weights.

@@ -1,0 +1,352 @@
+# Improving The Mushroom Lab
+
+An audit of the site as of 2026-12-08 (commit `be3dfb3`) and a plan for what to change. It covers where the app needs the most work, the changes that would help most, and a design for a simple grow planner with expectations and gram weights for every batch.
+
+Nothing here is built yet. No page is folded or removed. Changes to the home page, the menu and the publishing rule are proposals, marked *your call* and collected at the end.
+
+## The short version
+
+The guide is the strong half of this site. It runs to 30 pages and about 143,000 words, prints every number from one file and gives a source for every claim.
+
+The half where you record what you did is the weak one:
+
+- It is five pages and about 1,600 words, roughly 1% of the site.
+- It keeps two records that don't know about each other: the run sheet on Today and the batches in My grows.
+- It sends most bench measurements to a free-text Notes box.
+- Its date arithmetic still uses the 5-gallon bucket that the handbook replaced with 2-gallon buckets in early December.
+
+So the site explains a grow much better than it helps you run one. A grow planner like the one in your microgreen site fixes exactly that, and it is the biggest win on the list.
+
+## Biggest wins, ranked
+
+| # | Change | What you get | Size |
+|---|---|---|---|
+| 1 | Build the grow planner | One screen with every batch: its recipe in grams, what you weighed, what to expect and when, and one button for the next move | Large |
+| 2 | Finish the move to 2-gallon buckets | Every page, calculator and expected date agrees with the handbook | Medium |
+| 3 | Keep one record, not two | Logging "packed" or "pins" once updates both the batch and the run sheet, and optional tasks can be skipped | Medium, built with 1 |
+| 4 | Put "Where you are" first on the home page (*your call*) | Today's task on the first phone screen instead of the eleventh | Small |
+| 5 | Fix the forms for a phone | No zoom on every field, your batches above the add form, wording that fits a kit | Small |
+| 6 | Make backups safe to restore and harder to forget | A restore that merges, no silent overwrite between two tabs, and a reminder tied to new entries instead of a 30-day clock | Medium |
+| 7 | Show one cost figure | The home page, the shopping list and the learning cards agree on what this costs | Small |
+| 8 | Load only the page you opened, and work offline | A faster first load, a site that opens at the bench with no signal, and no broken state after a push | Medium |
+| 9 | Turn on the guard rails | The research check runs on every commit, the tests run on every push, and one browser test covers the bench path | Small |
+| 10 | Make the long pages navigable | A contents list on the Shopping list, and tables that stack on a phone | Small to medium |
+| 11 | Tidy the CSS and the file layout | Cheaper changes later; nothing a reader sees | Medium, last |
+
+Small is about an hour of work, medium is one sitting, and large is two or three.
+
+## The grow planner
+
+### What it is
+
+One page that lists every living batch as a card: the kit, each load of grain jars, and buckets O1, O2, L1 and L2. Each card shows four things:
+
+1. The recipe in grams, with a column for what you actually weighed.
+2. What to expect: the time windows and the yield per flush.
+3. Where the batch stands against those windows: early, on time or late.
+4. One button for the next move, such as "Pins today" or "Picked … g".
+
+### What to borrow from the microgreen planner
+
+| Microgreen planner | Mushroom planner |
+|---|---|
+| Add one tray | Add one batch: pick a kind and everything else is filled in, including the next free bucket ID |
+| The crop method is frozen with the tray | The recipe and the expectations are frozen with the batch, so a later handbook edit doesn't rewrite an old batch's targets |
+| Stage lanes | Stage groups: Not started, Colonizing, Pinning, Fruiting, Resting, Done |
+| Today's outlook | The same, three lines at most, drawn from the run sheet and the batches |
+| Sowing inputs in grams | A weigh-out sheet in grams |
+| Harvest weight | Harvest weight per flush, shown against that flush's target |
+| Export, and import with merge | The same (win 6) |
+
+Leave these out of the first version: the audit trail of corrections, the calendar view, photos and weight checks. Mushroom batches are few and slow, about seven cards over three months rather than a tray every few days, so a plain list of cards is enough.
+
+The planner should ask only for what your gear can measure. You have a scale and a calendar and aren't buying a hygrometer or a probe thermometer, so every weight and date is a field and the room targets are shown as text.
+
+### A batch card
+
+```text
+O1 · Pearl oyster · 2-gallon bucket                Colonizing · day 9 of 7–21
+Packed Feb 12 from grain jars G1 (PO1)
+
+Next: first flush expected Mar 5 – Mar 19 (weeks 3–5)
+[ Pins today ]   [ Picked … g ]   [ Lost ]
+
+Weigh-out             Target      Actual
+Dry pellets           1,000 g     1,004 g
+Boiling water         1,500 g     1,498 g
+Hydrated substrate    2,500 g     2,502 g
+Grain spawn (15%)       375 g       381 g
+Packed, without tare  2,875 g     2,883 g
+
+Expect                Target      Actual
+Colonized             1–3 weeks   –
+First flush           350–600 g   –
+Second flush          150–300 g   –
+Total, 2–3 flushes    500–900 g   –
+```
+
+Type the pellets you actually used and the other targets scale with them, as the handbook's 800 g and 600 g rows already do: water is 1.5 times the pellets, and spawn is 15% or 20% of the hydrated weight.
+
+### Gram weights the planner carries
+
+Every number below is already in [route.js](route.js) or the grain tool. The planner prints them from there and retypes none of them.
+
+| Batch | Goes in | Comes out |
+|---|---|---|
+| Agar, one pour | 500 mL water, 10 g malt, 10 g agar | 20–24 plates |
+| Broth, Jar A | 200 mL distilled water, 6 g light malt | Grown out in 7–14 days |
+| Broth, Jar B | 225 mL distilled water, 7 g light malt | Grown out in 7–14 days; 3–5 mL doses each grain jar |
+| Vault | 20 vials, each 1.2 mL water and 3 plugs | 20 stored copies |
+| Grain jar, one quart | 250 g dry rye (the grain tool's default), soaked 12 hours, simmered 10–20 minutes, 90 minutes at 15 psi, up to 7 quarts a load | About 432 g hydrated |
+| Pearl oyster bucket | 1,000 g pellets, 1,500 g boiling water, 375 g spawn (15%) | 2,875 g packed; first flush 350–600 g, second 150–300 g, total 500–900 g |
+| Lion's mane bucket | 1,000 g pellets, 1,500 g boiling water, 500 g spawn (20%) | 3,000 g packed; first flush 200–350 g, second 50–150 g, total 250–500 g |
+| All four buckets | 4,000 g pellets, 6,000 g water, 1,750 g spawn | 1.5–2.8 kg if all four succeed |
+
+Laying the numbers side by side shows five gaps:
+
+- **Grain jars.** `R.grainJar` holds the soak, simmer and canner times and no weight. The only gram figure is the grain tool's 250 g default, and the 2–3 weeks to colonize comes from the record for the bought 3 lb bag (`R.grain`).
+- **Jars per bucket.** Nothing connects grain jars to buckets. At 250 g of dry rye a jar, 375 g of spawn is about 0.9 of a jar and 500 g is about 1.2 jars. Four buckets need a little over four jars before any spares.
+- **Lion's mane yield.** The handbook plans on 250–500 g a bucket. The substrate energy model gives about 815 g for the same recipe (range 570–1,060 g). For pearl oyster the two agree: 500–900 g against about 780 g. The planner has to show one of them. *Your call*; I'd show the handbook's lower figure and give the model's as a second opinion.
+- **The kit.** `route.js` has the kit's timings and no gram target.
+- **Tare.** No page records the weight of an empty bucket and lid, which later weight checks need.
+
+### Expectations the planner lists
+
+| Batch | Stage | Expect | Where the number lives |
+|---|---|---|---|
+| Kit | First pins | About a week | `R.kit.pinWeek` |
+| Kit | First harvest | About 10 days | `R.timing.kitHarvest` |
+| Grain jars | Colonized | 2–3 weeks at 65–75 °F; shake at about a third white | `R.grain`, written for the bought bag |
+| Bucket | Colonized | 1–3 weeks at 68–74 °F | `R.bucketPlan` |
+| Bucket | First flush | Weeks 3–5 after packing | Handbook timeline |
+| Bucket | Second flush | Weeks 5–7 | Handbook timeline |
+| Bucket | Third flush | Weeks 7–9, optional | Handbook timeline |
+| Bucket | Soak between flushes | 20–30 minutes for pearl oyster, 5–10 for lion's mane, only if dry | `R.bucketPlan` |
+
+Each window shows as "day 24 of 21–35" with early, on time or late beside it.
+
+The handbook says these are planning targets and warns against counting on a set number or timing. The planner should carry the same label. Once two buckets have finished, it shows your own numbers beside the targets.
+
+### How it stores things
+
+Extend each record in `state.grows`. Don't add a third store. Four new fields on a batch and two on a harvest cover the first version:
+
+```js
+{
+  // existing: id, name, species, method, stage, started, packed, pins, cost, notes, harvests
+  kind: 'oyster-bucket',            // kit | grain-jars | oyster-bucket | lion-bucket
+  parentId: 'g1',                   // the batch it was made from; replaces three free-text fields
+  recipe: { pelletsG: 1000, waterG: 1500, spawnPercent: 15, spawnG: 375, packedG: 2875 },
+  actual: { pelletsG: 1004, waterG: 1498, hydratedG: 2502, spawnG: 381, packedG: 2883, tareG: 610 },
+  expect: { colonizeDays: [7, 21], flushDays: [[21, 35], [35, 49], [49, 63]],
+            flushG: [[350, 600], [150, 300]], totalG: [500, 900], from: 'Bucket handbook, 2026-12-07' },
+  harvests: [{ id, date, weight, flush: 1, note: '' }]
+}
+```
+
+`withDefaults` in [journal.js](journal.js) fills the new fields on older records, and a test proves that a backup file saved today still restores.
+
+The arithmetic goes in a new `planner-model.js` with no DOM access, tested in Node like [calc.js](calc.js): the recipe for a kind and a pellet weight, the windows for a packed date, a batch's status on a given day, grams against target per flush, and the spawn and jars a set of buckets needs.
+
+### One record, not two
+
+Today's run sheet and My grows are separate records, and it shows:
+
+- I recorded first pins on O1 in My grows, and "Pins in bucket 1" stayed open on the run sheet.
+- The run sheet has rows for bucket 1 and bucket 2 only. The handbook has four buckets.
+- "Try a bonus crop" is optional, has no skip, and stays "Overdue" at the head of the "Next" line once its date passes.
+
+The fix is for the run sheet to read its bucket rows from the batches. Packing O1 in the planner ticks "Pack O1" on the run sheet. Optional rows get a Skip button.
+
+### Where it lives
+
+I'd make the planner the new face of My grows rather than a 30th page. The address stays `#grows`, the data stays where it is, and old links keep working. Today stays the dated run sheet, and the handbook's "Your four buckets" table reads from the same model. Whether the menu calls the page "Grow planner" and lists it under Grow is *your call*.
+
+### First version, and later
+
+First version:
+
+1. `planner-model.js` and its tests.
+2. The kit and the four handbook buckets listed as "not started" cards, so there is nothing to set up.
+3. One-tap moves that stamp today's date, each with an undo.
+4. The weigh-out sheet and the expectations on each card.
+5. Grain jars as a kind, with "spawn on hand" against "spawn the next bucket needs".
+6. A flush number and a note on each harvest.
+7. The planner's three-line outlook on the home page.
+
+Later:
+
+- Bucket weight checks and a soak log (grams before and after, and minutes).
+- Expected against actual, per flush and per bucket, feeding the handbook's targets.
+- Batch cost filled in from the shopping list's prices.
+- Photos, kept in IndexedDB rather than in the `localStorage` record.
+- A calendar file (`.ics`) of the expected windows, for reminders.
+- A printable pack-day card with the weigh-out sheet.
+
+### Done when
+
+- Adding O1 takes one tap and no typing.
+- Pack day takes five weights, entered on a phone without the page zooming.
+- Every card says what is expected next and whether the batch is early, on time or late.
+- Logging a pick updates the flush total, the percentage of target and the run sheet.
+- No number in the handbook's "What to record" table is sent to Notes.
+- A backup saved before the change restores after it.
+
+## Where it needs the most work
+
+In order, most work first.
+
+### 1. Recording
+
+- My grows has no way to log quart grain jars. Its methods are "Grain bag", "Small test bag", two bucket kinds, a kit and an outdoor bed, and its first stage is "Grain bag". You make your grain in jars.
+- A harvest is a date and a weight. There is no flush number and no note.
+- The handbook's "What to record" table has nine rows. Six send something to Notes, and three go there whole: the heat step and spawn grams, the temperatures and humidity, and the soak weights and time.
+- A lion's mane bucket gets no expected window at all ([journal.js:70](journal.js)).
+- A pearl oyster bucket gets a window from the old 5-gallon model: pins two weeks after packing, then four weeks of picking. The handbook's timeline says the first flush comes in weeks 3–5. For a bucket packed on February 12, the run sheet says first harvest March 3 and the handbook says March 5–19.
+- Expectations sit in three places that don't agree: the handbook's targets, the substrate energy model and the journal's windows.
+
+### 2. Two bucket models
+
+The handbook moved to 2-gallon buckets (`R.bucketPlan`), and the old 5-gallon bucket (`R.bucket`) is still in use.
+
+- Eleven modules still read `R.bucket`, about 60 times: after-harvest, best-buys, calc, content, fix, grow-methods, home, journal, mushroom-tiers, recipes and tools.
+- Pages still say it. Calculators: "10 lb of pellets, 15 lb of water and one 3 lb grain bag". Why this route and Choose a species: a 5-gallon bucket with ¼-inch holes. The plan's first order lists the pre-sterilized grain bag that [my-gear.js](my-gear.js) marks as not buying. The Trials example weighs out 4,536 g.
+- The guard list in `route.js` watches the old sentences (10 lb of pellets, 15 lb of water) and has no entry for the 2-gallon numbers.
+- Two test files pin the old model: [tests/route.test.mjs:44](tests/route.test.mjs) and [tests/calc.test.mjs:120](tests/calc.test.mjs). The check script's sample record uses 4,536 g and the names "Bucket 1" and "Bucket 2".
+- 19 of the 28 dated pages were last checked against the plan on December 1 or 2, before the change.
+
+To fix it:
+
+- Point `bucketMix`, `staggerPlan`, the journal's windows and the calculator defaults at `R.bucketPlan`.
+- Rewrite the sentences that explain the old bucket as history, or remove them.
+- Move the guards and the tests to the new numbers.
+- Have the check flag any page whose checked date is older than the newest decision that lists it. The decision log already records which pages each decision touched.
+
+### 3. The home page (*your call*)
+
+- It is about 12.5 phone screens long, with 136 internal links to 28 of the other 29 pages. The December 1 roadmap measured 7 screens.
+- "Where you are" and "Your numbers" start 10.5 screens down on a phone and 5.8 on a desktop.
+- By section on a phone: the hero 0.8 screens, Quick links 1.4, the guide card 2.6, Pick a topic 5.6, Where you are 0.9, decisions 0.7.
+- The same pages are linked over and over: Start here, Learning cards and Today six times each, The plan and the handbook five.
+- The publishing rule in [AGENTS.md](AGENTS.md) adds a home link for every new resource, so the page grows with each one.
+
+What I'd propose:
+
+- Keep the topic cards as they are.
+- Move "Where you are" to the top, as the planner's three-line outlook.
+- Change the rule so a new resource is linked from its topic card or its group page, and the home page gains a link only by replacing one.
+- [tests/home.test.mjs](tests/home.test.mjs) pins the current order, so it changes with the page.
+
+### 4. Phone use
+
+- 264 of the 267 text fields and selects render at 14 px, and iOS Safari zooms the page on focus for anything under 16 px. The label rule at [style.css:224](style.css) sets 0.88rem and the fields inherit it. Setting the fields to 1rem fixes every form at once.
+- On My grows the add form has 16 fields, takes about two phone screens and sits above your batches. With three batches logged, the first one starts 2.7 screens down.
+- 25 tables scroll sideways inside their frame on a phone: 12 on Substrate energy, 7 on Why this route, 3 in the handbook and one each on three other pages. The handbook's `stackTable`, which turns rows into cards, is the pattern to reuse.
+- The Shopping list is 94 phone screens with no contents list. "Best buys" starts at screen 15, "Local pickup" at 62 and "Everything priced" at 74.
+- 33 tap targets on the home page are under 24 px.
+
+### 5. Today
+
+With the clock running and three batches logged, Today ran 7.3 phone screens. The daily bucket care started 5.8 screens down, below twelve open task rows of 245–400 px each. What to do today should come first: care for what is fruiting, then the next dated task, then the rest folded away.
+
+### 6. Data safety
+
+- Everything is one `localStorage` entry in one browser, and each save rewrites all of it.
+- Two open tabs overwrite each other, and the last one to save wins. No `storage` listener warns you.
+- The backup is a manual download. Restore replaces the whole record after a confirm and can't merge.
+- The reminder on the home page and Records appears when there is no backup yet or the last one is over 30 days old, so up to a month of picks can sit in one browser.
+
+To fix it: remind after any new batch or harvest since the last backup, merge on import by record ID, and reload a tab when another tab saves. The microgreen planner already does the last two.
+
+### 7. Three cost figures
+
+- The home page says "First order $276.62".
+- The Shopping list opens on "Make it all, with a 15 psi canner: $130.03 to buy, $0.56 a bucket".
+- A learning card says a round costs about $26.49, which prices the grain bag you aren't buying.
+
+The home page should read the total of the list version you have selected, and the card should print from the list.
+
+### 8. Loading and offline
+
+- The first visit makes 56 requests for about 2.1 MB uncompressed. [pages.js](pages.js) imports every page module up front, so every visit loads all of them.
+- [paper-archive.js](paper-archive.js) loads 441 kB of JSON on every visit, whichever page you open.
+- That JSON arrives through an import attribute (`with { type: 'json' }`), which browsers have supported together only since April 2025: Chrome 123, Safari 17.2 and Firefox from late April 2025. An older browser gets a blank app, because one failed import stops every module. Fetching the file when the archive page opens removes the risk and the weight together.
+- `oyster.jpg` is 364 kB.
+- There is no web app manifest and no service worker, so the site doesn't open at the bench without a connection.
+- GitHub Pages caches each file for about ten minutes. For that long after a push, a visitor can get a mix of old and new modules, which breaks the app. A service worker that caches one whole version at a time closes that gap.
+
+### 9. Guard rails and housekeeping
+
+- `scripts/hooks/pre-commit` runs the check that keeps local research material out of a commit, and it isn't installed: `core.hooksPath` is unset. `git config core.hooksPath scripts/hooks` turns it on.
+- No CI. A workflow that runs `npm run check` and `npm test` on each push takes a few lines.
+- No browser test. The 84 tests cover the arithmetic and the rendering. Nothing clicks through adding a batch, logging a pick, saving a backup and restoring it.
+- [style.css](style.css) is 131 kB with about 1,600 rules, 16 breakpoints, 130 hex colors, 71 font sizes and 37 uses of `!important`, plus a couple of dozen classes left from retired pages.
+- 55 modules sit flat in the root folder.
+
+## Small bugs found on the way
+
+- **Records undercounts buckets.** "Buckets running" on Records counts pearl oyster buckets only ([records.js:41](records.js)). With one pearl oyster and one lion's mane bucket running, Records says 1 and the home page says 2.
+- **A kit is "Injected".** My grows labels every start date "Injected", including a kit's ([journal.js:130](journal.js)). The form's transfers field still asks for the "P number of the grain bag".
+- **Wrong species in the grain tool.** Its intro says "blue oyster" ([grain-hydration.js:40](grain-hydration.js)). Your culture is pearl oyster.
+- **Optional tasks go overdue for good.** They have no skip (see "One record, not two").
+
+## Still open from the December 1 roadmap
+
+Two of its 85 checks are unticked:
+
+- "Each bench card prints on one sheet in black and white and reads at arm's length" has not been tested.
+- "Bucket one is logged as the baseline" waits for the bucket. The planner makes it one tap.
+
+## What to keep
+
+- `route.js` as the one source of every number, and the guard that stops a page retyping one.
+- The check that renders every page and tests every link.
+- A source on every claim, and "untested" where that is the truth.
+- The decision log.
+- No build step.
+- Backup and restore that round-trip exactly, with tests.
+- The home topic cards.
+- Coming back to where you were after following a link.
+
+## A suggested order
+
+The dates come from the run sheet for a kit that arrives on December 9.
+
+1. **This week, while the kit fruits.** Wins 5 and 9, the four small bugs, and the home page change if you agree to it. Then the kit's card as the first slice of the planner, so the kit's picks are weighed against something.
+2. **Before the first grain jars, about January 22.** Win 2, then the planner's first version with grain jars and buckets, and win 3 with it.
+3. **Before the first bucket is packed, about February 12.** Try the weigh-out sheet on a phone at the bench, and do win 8 so the page opens there without a signal.
+4. **After the first bucket harvest, in March.** Expected against actual, the handbook's targets revised from your own numbers, then wins 6, 7, 10 and 11.
+
+## Your calls
+
+1. Where the planner lives: My grows upgraded (my pick) or a new page.
+2. Whether "Where you are" moves to the top of the home page.
+3. Whether the publishing rule stops adding a home link for every new resource.
+4. Which lion's mane yield the planner shows: the handbook's 250–500 g or the model's higher figure.
+5. Whether the menu lists the planner under Grow.
+
+## How this was measured
+
+- **Health.** `npm run check` rendered 30 pages and tested 1,508 internal links and 260 sources with no problems. `npm test` passed all 84 tests.
+- **Words.** Every page rendered in Node with an empty record, tags stripped.
+- **Screens.** The local preview at 375 × 812 for a phone and 1024 × 768 for a desktop; a screen is one viewport height.
+- **Today and My grows.** A made-up record part-way through the route (the clock running, the kit and two buckets logged), removed afterwards.
+- **Yield.** The substrate energy model run on its two bucket presets. It reports grams per kilogram of dry weight, and I multiplied by the dry weight of pellets and spawn.
+- **Browser support.** [MDN on import attributes](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/import/with), [web.dev on JSON imports](https://web.dev/blog/json-imports-baseline-newly-available) and [Can I use](https://caniuse.com/mdn-javascript_statements_import_import_attributes_type_json).
+
+The ten longest pages, for win 10:
+
+| Page | Words | Phone screens |
+|---|---|---|
+| Paper Archive | 29,258 | 99 |
+| Shopping list | 22,950 | 94 |
+| Substrate energy | 14,366 | 67 |
+| The plan | 9,468 | 16 |
+| Culture bank methods | 8,270 | 33 |
+| Bench and methods | 7,477 | 36 |
+| Choose a species | 6,853 | 17 |
+| Learning cards | 6,498 | 14 |
+| Why this route | 6,159 | 35 |
+| Bucket handbook | 5,743 | 40 |
+
+The five recording pages together: Today 112 words, My grows 266, Records 158, Bank log 406 and Trials 644.
