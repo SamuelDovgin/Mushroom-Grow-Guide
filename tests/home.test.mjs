@@ -12,7 +12,7 @@ test('home page: the bucket handbook leads the quick links before the guide and 
   const shortcuts = page.match(/<nav class="home-block home-shortcuts sg-tokens"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(shortcuts);
   assert.deepEqual([...shortcuts[1].matchAll(/href="(#[^"]+)"/g)].map(([, href]) => href), [
-    '#bucket-plan', '#setup/current', '#purchase/best', '#still-air-box', '#culture-bank/start', '#plan/grain', '#calculators/grain', '#paper-archive'
+    '#bucket-plan', '#setup/current', '#purchase/best', '#still-air-box', '#culture-bank/start', '#plan/grain', '#calculators/grain', '#substrate-energy', '#paper-archive'
   ]);
   assert.ok(shortcuts.index < page.indexOf('id="guide-title"'));
   assert.ok(page.indexOf('id="guide-title"') < page.indexOf('id="explore-title"'));

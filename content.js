@@ -1,9 +1,11 @@
 import { extraSources } from './sources-extra.js';
 import { fixSources } from './sources-fix.js';
+import { energySources } from './sources-energy.js';
 import { R, schedule } from './route.js';
 import { purchaseCatalog, cultureSellers } from './purchase-catalog.js';
 
-// Guide sources. Added sources live in sources-extra.js (plan, trials, records) and sources-fix.js (Fix page).
+// Guide sources. Added sources live in sources-extra.js (plan, trials, records), sources-fix.js (Fix page) and
+// sources-energy.js (Substrate energy explorer).
 const baseSources = {
   florida: ['UF/IFAS · Growing mushrooms at home', 'https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/growing-mushrooms-at-home/'],
   straw: ['UF/IFAS · DIY oyster mushroom guide (PDF)', 'https://ask.ifas.ufl.edu/publication/SS662/pdf'],
@@ -184,7 +186,7 @@ const baseSources = {
   uvWinterTrial: ['Foods · UV-exposed mushrooms and winter vitamin D, a randomized trial (Comboni et al. 2026)', 'https://pubmed.ncbi.nlm.nih.gov/42121515/']
 };
 
-export const sources = { ...baseSources, ...extraSources, ...fixSources };
+export const sources = { ...baseSources, ...extraSources, ...fixSources, ...energySources };
 
 // Prices for the cost card come straight from the shopping list.
 const catalogItem = id => purchaseCatalog.flatMap(([, items]) => items).find(item => item[0] === id);

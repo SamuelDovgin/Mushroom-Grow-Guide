@@ -3,6 +3,7 @@ import { sources } from './content.js';
 import { R } from './route.js';
 import { bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, substrateMix, spawnExpansion, scaleRecipe } from './calc.js';
 import { grainTools, refreshGrainTool } from './grain-hydration.js';
+import { refreshEnergyTool } from './substrate-energy.js';
 
 export const link = key => `<a href="${sources[key][1]}">${sources[key][0]}</a>`;
 
@@ -140,6 +141,7 @@ function finderAnswer(values) {
 
 export function refreshTool(form) {
   if (['grain-hydration', 'grain-curve'].includes(form.dataset.tool)) return refreshGrainTool(form);
+  if (form.dataset.tool === 'energy') return refreshEnergyTool(form);
   const output = form.querySelector('[data-output]');
   if (!form.checkValidity()) {
     output.textContent = 'Enter values within the ranges shown.';

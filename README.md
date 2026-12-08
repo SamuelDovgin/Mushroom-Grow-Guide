@@ -25,6 +25,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Page bodies (DOM-free, rendered in Node by the check) | `pages.js` and one module per page |
 | The plan and its illustrations | `plan.js`, `plan-art.js` |
 | Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps and [route.js](route.js) (`R.bucketPlan`) for the recipe and dimensions |
+| Substrate energy explorer (`#substrate-energy`) | `substrate-energy.js` (page), `energy-model.js` (model), `energy-data.js` (parameters and evidence rows), `energy-charts.js` (charts), `sources-energy.js` (its sources); tests in `tests/energy.test.mjs` |
 | Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
 | Pure calculations | `calc.js` (covered by `tests/`) |
 | Fix page and bench cards | `fix.js`, `session-cards.js` |

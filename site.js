@@ -20,6 +20,7 @@ export const routeData = {
   calculators: ['Calculators', 'Size a bucket, plan grain hydration, space out the next grows, and see what your harvests cost per pound.', 'Calculators', '2026-12-02'],
   reference: ['Reference', 'The deeper pages behind the plan: the reasoning, the methods and the background, for when you want to know why.', 'Reference', '2026-12-02'],
   'grow-methods': ['Why this route', 'Kits, buckets, bags, tubs and beds compared with the research, and why the plan clones a kit, banks it and fruits it in a drilled bucket.', 'Why this route', '2026-12-02'],
+  'substrate-energy': ['Substrate energy explorer', 'A working model of where a substrate’s calories sit, which mushrooms can unlock them, what molds reach first and what the grain spawn brings, checked against published yields.', 'Substrate energy', '2026-12-08'],
   'starter-lab': ['Bench and methods', 'The still-air box, the Instant Pot cycle, agar, broth, jar lids and water vials in detail, with the evidence for each.', 'Bench and methods', '2026-12-02'],
   'culture-bank': ['How a culture bank works', 'Why a vault of identical copies keeps a strain productive for years, and every storage method growers use, compared.', 'Culture bank methods', '2026-12-02'],
   'mushroom-tiers': ['Choose a species', 'Compare 41 mushrooms for home growing, see where lion’s mane, your second culture, fits, and check any other against your bucket, your room by season and your fridge.', 'Choose a species', '2026-12-02'],
@@ -37,7 +38,7 @@ export const navLabel = route => routeData[route]?.[2] ?? routeData[route]?.[0] 
 // two taps from home, and the first page in each group is that group's landing page.
 export const siteMap = [
   ['Start', ['start', 'plan', 'kits', 'finder', 'purchase']],
-  ['Learn', ['learn', 'mushroom-tiers', 'grow-methods', 'after-harvest', 'reference', 'resources', 'paper-archive']],
+  ['Learn', ['learn', 'mushroom-tiers', 'grow-methods', 'substrate-energy', 'after-harvest', 'reference', 'resources', 'paper-archive']],
   ['Lab', ['lab', 'still-air-box', 'starter-lab', 'culture-bank', 'cards', 'recipes']],
   ['Grow', ['today', 'bucket-plan', 'fix', 'setup', 'calculators', 'trials']],
   ['Records', ['records', 'grows', 'bank-log', 'decision-log']]
@@ -71,12 +72,13 @@ export const anchorPrefix = {
   purchase: 'purchase-', trials: 'trial-', calculators: 'calc-', reference: 'ref-', learn: 'module-', 'grow-methods': 'grow-',
   'starter-lab': 'starter-', 'culture-bank': 'bank-', 'mushroom-tiers': 'mushroom-tiers/', 'after-harvest': 'harvest-',
   kits: 'kits-', resources: 'src-', 'paper-archive': 'paper-', 'decision-log': 'decision-', start: 'start-', finder: 'finder-', lab: 'lab-',
-  recipes: 'recipes-', setup: 'setup-', 'still-air-box': 'sab-', 'bucket-plan': 'bucket-plan-'
+  recipes: 'recipes-', setup: 'setup-', 'still-air-box': 'sab-', 'bucket-plan': 'bucket-plan-', 'substrate-energy': 'energy-'
 };
 
 // Pages where an in-page link scrolls instead of re-rendering.
 export const documentRoutes = new Set(['plan', 'cards', 'fix', 'today', 'records', 'trials', 'calculators', 'reference', 'learn', 'grow-methods',
-  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'paper-archive', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup', 'still-air-box', 'bucket-plan']);
+  'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'paper-archive', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup', 'still-air-box', 'bucket-plan',
+  'substrate-energy']);
 
 export function resolveHash(hash) {
   const full = legacy[hash];

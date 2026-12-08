@@ -27,6 +27,7 @@ import { recipesPage } from './recipes.js';
 import { setupPage } from './setup.js';
 import { stillAirBoxPage } from './still-air-box.js';
 import { bucketPlanPage } from './bucket-plan.js';
+import { substrateEnergyPage } from './substrate-energy.js';
 import { displayDate } from './journal.js';
 
 // A card's id is its module and position, unless it carries its own as a sixth element (the restored cards do).
@@ -50,7 +51,7 @@ function learnCard(state, id, entry, index) {
 }
 
 // Deeper pages a learner moves on to from the cards.
-const deeper = [['start', 'Your kit, a checklist and the first weeks'], ['grow-methods', 'Why a kit clone, a bank and a bucket'], ['lab', 'Every bench session in order'],
+const deeper = [['start', 'Your kit, a checklist and the first weeks'], ['grow-methods', 'Why a kit clone, a bank and a bucket'], ['substrate-energy', 'Why each mushroom gets its substrate'], ['lab', 'Every bench session in order'],
   ['culture-bank', 'Every way to keep a strain for years'], ['mushroom-tiers', '41 mushrooms and a second culture'], ['recipes', 'Agar, broth, the pot run and the bucket'],
   ['after-harvest', 'Picking, storing, drying and cooking'], ['fix', 'What went wrong and what to do']];
 
@@ -72,7 +73,7 @@ function hubPage(routes, intro = '') {
   return `${intro}<ul class="hub-grid">${routes.map(route => `<li><a class="hub-card" href="#${route}"><strong>${navLabel(route)}</strong><span>${routeData[route][1]}</span></a></li>`).join('')}</ul>`;
 }
 // The deeper pages behind the plan, from every menu group.
-const referenceRoutes = ['grow-methods', 'still-air-box', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'paper-archive', 'decision-log'];
+const referenceRoutes = ['grow-methods', 'substrate-energy', 'still-air-box', 'starter-lab', 'culture-bank', 'mushroom-tiers', 'kits', 'recipes', 'after-harvest', 'resources', 'paper-archive', 'decision-log'];
 
 function decisionLogPage() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Decision log">
@@ -104,6 +105,7 @@ export function renderPage(route, state) {
     case 'recipes': return recipesPage(moduleCards(state, 'recipes'));
     case 'setup': return setupPage(state);
     case 'grow-methods': return growMethodsPage();
+    case 'substrate-energy': return substrateEnergyPage(state);
     case 'starter-lab': return starterLabPage();
     case 'culture-bank': return cultureBankPage(state);
     case 'mushroom-tiers': return mushroomTierPage();

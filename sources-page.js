@@ -1,5 +1,6 @@
 import { sources } from './content.js';
 import { fixSources } from './sources-fix.js';
+import { energySources } from './sources-energy.js';
 import { toc, docLayout } from './ui.js';
 import { escape } from './journal.js';
 
@@ -53,6 +54,8 @@ const stages = [
     'second cook recipes retailStorage dryingNutrition dryingKinetics uvReview uvWinterTrial spentReuse2025 spentMetabolites2026'],
   ['species', 'Species', 'The tier list and the species you might grow next.',
     'ffGreyDove ffItalian ffLionBlocks ffShiitakeBlocks ffKingBlocks ffPearlBlocks ffChestnutBlocks ffPioppinoBlocks ffLionGrain ffShiitakeGrain ffKingGrain ffPioppinoGrain ffMaitakeGrain ffReishiGrain pioppinoBlock'],
+  ['energy', 'Substrate energy', 'Composition tables, yield studies and grower reports behind the substrate energy explorer.',
+    Object.keys(energySources).join(' ')],
   ['fix', 'Fixing problems', 'Sources the Fix page added for contamination and disease.', ''],
   ['background', 'Background', 'General guides, the photo credit, and sources not tied to one step. Nothing the guide has cited is dropped.',
     'florida cornell utah reddit repeatGrowVideo photo']
@@ -60,12 +63,13 @@ const stages = [
 
 // Kinds, judged from where a source is published. First matching rule wins.
 const kinds = [
-  ['study', 'Study', 'Peer-reviewed research, reviews and theses.', /doi\.org|pubmed\.ncbi|pmc\.ncbi|plos\.org|journal\.|research\.wur\.nl|researchwithrutgers|kjmycology|epubs\.icar|asianjournalofmycology|tandfonline|mdpi\.com|digitalcommons/],
+  ['study', 'Study', 'Peer-reviewed research, reviews and theses.', /doi\.org|pubmed\.ncbi|pmc\.ncbi|plos\.org|journal\.|research\.wur\.nl|researchwithrutgers|kjmycology|epubs\.icar|asianjournalofmycology|tandfonline|mdpi\.com|digitalcommons|wfs\.swst\.org|edepot\.wur\.nl|annals\.fih\.upt\.ro|bioresources\.cnr\.ncsu\.edu|hdl\.handle\.net|revistascca\.unam\.mx|hro\.or\.jp/],
   ['video', 'Video', 'Recorded demonstrations.', /youtube\.com|youtu\.be/],
   ['photo', 'Photo', 'Image credits.', /commons\.wikimedia\.org/],
   ['community', 'Grower or community', 'Forum posts and grower write-ups: useful leads, not tests.', /reddit\.com|shroomery\.org|fungiacademy\.com/],
   ['agency', 'Agency', 'Government health, food, forestry and agriculture agencies.', /\.gov\b|\.gov\.|ema\.europa\.eu|dmrsolan\.res\.in/],
   ['extension', 'Extension', 'University extension guides and funded farm-trial reports.', /ifas\.ufl\.edu|smallfarms\.cornell\.edu|extension\.|plantpath\.psu\.edu|ces\.ncsu\.edu|nchfp\.uga\.edu|projects\.sare\.org|ncat\.org/],
+  ['database', 'Database', 'Feed and biomass composition tables.', /feedipedia\.org|phyllis\.nl|compost\.css\.cornell\.edu/],
   ['seller', 'Seller or maker', 'Product listings, manuals and the sellers’ own guides.', /./]
 ];
 const kindOf = url => kinds.find(([, , , pattern]) => pattern.test(url)) ?? kinds.at(-1);

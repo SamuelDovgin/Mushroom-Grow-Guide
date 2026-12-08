@@ -19,6 +19,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 | How should I compare species, plan each stage, or read the selenium studies? | [09 · Beginner-to-expert species synthesis](09_species_synthesis/README.md) |
 | What is new in 2025–2026, what should I test at home, and how is the archive kept current? | [10 · Frontier scan and upkeep](10_frontier_and_upkeep/README.md) |
 | Which mycology areas sit beyond the current home-cultivation route, and where are the source records? | [11 · Mycology frontiers and field notes](11_myco_frontiers_and_field_notes/README.md) |
+| How much energy does each substrate hold, which mushrooms can unlock it, and what does grain spawn add? | [12 · Substrate energy, access and contamination pressure](12_substrate_energy/README.md) |
 
 ## What the evidence says
 
@@ -26,6 +27,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 - Agar performance and liquid biomass depend on species, strain and medium. The guide’s exact malt-based recipes are working formulations. A useful direct comparison follows the same strain through agar, broth, grain and harvest. [Media evidence](02_agar_and_liquid_culture/README.md)
 - Repeated passage can degrade oyster culture performance. Long storage with later recovery is documented for some isolates. Commercial strain names do not come with a comparative, many-passage fruiting record in the sources reviewed here. [Culture evidence](03_culture_preservation_and_strains/README.md)
 - No study compares kits, bags, buckets and tubs for beginners. Separate evidence covers oyster temperature ranges, humidity, light and CO₂, spawn rate, straw treatment losses, soy hulls on lime-treated straw and weak coir-dominant blends. [Beginner methods](08_beginner_methods/README.md)
+- Common substrates hold similar energy per gram, and each mushroom reaches a different share of it, though the size of each share is an assumption. Straw is richer than hardwood on paper, yet lion’s mane did worse on it even in autoclaved bags, and no trial has counted contamination for lion’s mane on pasteurized straw or tested whether heavy grain spawn makes coir work, though the arithmetic says it can. [Substrate energy](12_substrate_energy/README.md)
 
 ## Browse and maintain the archive
 
@@ -34,6 +36,8 @@ Use **Learn → Sources → Paper Archive** on the site for the searchable paper
 The [source catalog](source_docs/README.md) contains **399 records**, including **123 appraised sources**. There are **222 local full-text captures**, consisting of **44 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 Topic 11 keeps a separate set of **47 locally indexed records** and **7 local full-text captures** so the core source counts and identifiers stay stable.
+
+Topic 12 uses topic-local source IDs E01 onward and adds no records to the core catalog.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)

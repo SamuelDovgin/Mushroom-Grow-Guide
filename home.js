@@ -21,6 +21,7 @@ const shortcuts = [
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
   ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar.', '#calculators/grain'],
+  ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate: where the calories sit, what molds reach first, and what grain spawn adds.', '#substrate-energy'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];
 

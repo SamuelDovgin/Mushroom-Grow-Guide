@@ -9,6 +9,7 @@ import { refreshSabTotal } from './still-air-box.js';
 import { sortRankList, showPath } from './storage-paths.js';
 import { refreshBankPlan, submitBank, bankAction, bankTracker } from './bank-log.js';
 import { initLifeChart } from './culture-bank.js';
+import { initEnergyPage } from './substrate-energy.js';
 import { addItems } from './cart.js';
 import { homePage } from './home.js';
 import { applyPlanAction } from './today.js';
@@ -113,6 +114,7 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
     view.querySelectorAll('[data-tool]').forEach(refreshAnyTool);
     if (route === 'purchase') refreshPurchasePage(view, state.purchaseQuantities);
     if (route === 'culture-bank') initLifeChart(view);
+    if (route === 'substrate-energy') initEnergyPage(view, state);
   } else {
     tocTargets = [];
     renderHome();
