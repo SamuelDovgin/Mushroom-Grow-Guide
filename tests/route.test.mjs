@@ -95,10 +95,13 @@ test('shopping list versions: every item is priced, and the make-it-yourself one
     if (variant.id.startsWith('diy')) assert.ok(!buys(variant).has('sterile-grain'), `${variant.id} buys sterile grain`);
     assert.ok(buys(variant).has('bucket-2'), `${variant.id} uses 2-gallon buckets`);
   }
+  // A tick moves the total both ways, whatever is owned today: with “have it” unticked, the first row the list buys
+  // counts toward the total, and ticking it takes it off again.
   const state = withDefaults();
   const diy = listVariants.find(v => v.id === 'diy-pot');
+  const firstBuy = variantRows(diy, state).flatMap(([, , rows]) => rows).find(row => row.tier === 'now' && row.cents > 0 && !row.skippable);
+  state.have[firstBuy.key] = false;
   const before = variantTotals(diy, state);
-  const firstBuy = variantRows(diy, state).flatMap(([, , rows]) => rows).find(row => row.tier === 'now' && !row.owned && !row.skip);
   state.have[firstBuy.key] = true;
   const after = variantTotals(diy, state);
   assert.equal(before.toBuyCents - after.toBuyCents, firstBuy.cents, 'ticking “have it” takes the item off the total');
