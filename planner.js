@@ -1,51 +1,123 @@
-// My grows as a grow planner (#grows): every batch as a card with what it should weigh going in, what to expect and
-// when, how it stands against that, and one button for its next move. The kit and the handbook's four buckets wait as
-// not-started cards. The arithmetic is in planner-model.js; the saved record and its forms stay in journal.js.
-import { R, fixStages } from './route.js';
-import { harvestTotals } from './calc.js';
-import { displayDate, escape, expectText, grams, gramsPerPound, growForm, localDate, numberInput, passageChart, spanText, usd, windowText, yieldOf } from './journal.js';
-import { flushesOf, isClosed, kindOf, milestones, nextFlush, plannedBatches, recipeFor, stageLabel, standing, statusOf, targetsFor, targetsSnapshot } from './planner-model.js';
+// My grows as a board (#grows): every batch is one card in the lane for where it stands, and one tap moves it to the
+// next. The lanes run from what the route starts next, through prep, growing and ready, to fruiting, and the vault has
+// a lane of its own. Every batch's card shows a short face (what it is, what it came from, where it stands and its
+// moves, with its prep list while in prep and its harvest log while it fruits) and keeps the rest in one fold below;
+// each bank entry gets a card with the Bank log's buttons. The lanes, the windows and what each batch was made from
+// are worked out in planner-model.js; the saved record and its forms stay in journal.js, and the bank's in bank-log.js.
+import { R, fixStages, sessions } from './route.js';
+import { addMonths, harvestTotals } from './calc.js';
+import { displayDate, escape, expectText, grams, gramsPerPound, growForm, localDate, numberInput, passageChart, spanText, usd, whenText, windowText, yieldOf } from './journal.js';
+import { entryStatus, storageTypes, useOne } from './bank-log.js';
+import {
+  bankName, bucketBatch, bucketIdOf, codeOf, flushesOf, fruits, grainRecipe, isBankEntry, isBucket, isClosed, isCulture, kindOf, laneOf, methodOf, methodText,
+  milestones, needsChoice, nextFlush, passageFrom, plannedBatches, proofDate, recipeFor, sameStrain, sourceCandidates, sourceChain, sourceName, stageLabel,
+  standing, statusOf, strainOf, strainOrParent, targetsFor, targetsSnapshot
+} from './planner-model.js';
 import { inWords } from './bucket-plan.js';
 import { applyPlanAction } from './today.js';
 
 const number = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
 const range = ([low, high]) => `${number(low)}–${grams(high)}`;
 const isWeight = value => typeof value === 'number' && Number.isFinite(value);
+const hasValue = value => value !== null && value !== undefined && value !== '';
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const pill = (word, tone = '') => `<span class="status-pill${tone ? ' ' + tone : ''}">${word}</span>`;
 const timingPills = { early: pill('Early'), 'on time': pill('On time', 'ok'), due: pill('Expected now', 'due'), late: pill('Late', 'late') };
 const standingWords = { below: 'under target', within: 'on target', above: 'over target' };
-// The Fix a problem stage for each milestone that runs late: the grain, colonizing, or else fruiting.
-const fixStage = { grain: 'grain', colonized: 'colonizing' };
+// The Fix a problem stage for each milestone that runs late, or that comes due on something judged by eye: the grain,
+// colonizing, the broth jars or the plates, or else fruiting. A restart plate that hasn't grown goes straight to the
+// vault's row for a vial that won't revive.
+const fixStage = { grain: 'grain', colonized: 'colonizing', control: 'jars', ready: 'jars', replace: 'jars', cleanup: 'plate', bank: 'plate' };
+const fixRows = { revive: ['vault-norevive', 'A vial that won’t revive'] };
 const fixLink = key => {
-  const [id, title] = fixStages.find(([stage]) => stage === (fixStage[key] ?? 'fruiting'));
+  const [id, title] = fixRows[key] ?? fixStages.find(([stage]) => stage === (fixStage[key] ?? 'fruiting'));
   return `<a href="#fix/${id}">Fix a problem: ${title}</a>`;
 };
+
+// The board's lanes, in order: [key, heading, what it holds, what arrives there while it is empty].
+const lanes = [
+  ['planned', 'Not started', 'What the route starts next, each with its start button.', 'Nothing waits to start: every step of the route has its card.'],
+  ['prep', 'Prep', 'Cooked or mixed and cooling, with nothing growing yet.', 'Broth arrives here the day you make it, grain jars the day you start their prep, and a bucket the day you heat its pellets.'],
+  ['growing', 'Growing', 'Cloned, inoculated or packed: keep it closed and watch the date.', 'Plates arrive here the day you clone or transfer, broth and grain jars the day you inoculate them, a bucket the day you pack it, and the kit the day you start it.'],
+  ['ready', 'Ready', 'Grown and clean: what the next step draws from.', 'Plates, broth and grain jars arrive here the day you mark them ready.'],
+  ['fruiting', 'Fruiting', 'Pins, picks and rests.', 'The kit or a bucket arrives here with its first pins.'],
+  ['vault', 'Vault', 'The banked copies of your clone: what is left, and when each is next checked and re-banked.', 'The vault arrives here on banking day, as its vials and its backup slants.']
+];
+
+/* ---------- Moves ---------- */
 // Each move as its undo button names it.
-const undoWords = { packed: 'packed today', pins: 'pins today', rest: 'flush over', finish: 'finished' };
+const undoWords = { packed: 'packed today', pins: 'pins today', rest: 'flush over', finish: 'finished', inoculated: 'inoculated today', ready: 'ready today' };
+const undoWord = (grow, action) => isCulture(grow) && action === 'finish' ? 'used up'
+  : kindOf(grow) === 'grain' && action === 'ready' ? 'fully white today' : undoWords[action];
 
 // A planner button. Its accessible name adds the batch's name to the words on it.
 const moveButton = (id, name, action, text, primary = false) =>
   `<button class="${primary ? 'button' : 'small-button'}" type="button" data-grow-action="${action}" data-id="${escape(id)}" aria-label="${escape(`${text}, ${name}`)}">${text}</button>`;
 
-// The usual next move for a batch, if it has one: [action, the words on its button].
+// The usual next move for a batch, if it has one: [action, the words on its button]. A bucket is packed from prep, or,
+// saved before grain jars had cards of their own, from its grain jars. Grain is inoculated after its prep and marked
+// fully white once grown. The kit and the buckets then pin, fruit and rest.
 function nextMove(grow) {
   const kind = kindOf(grow);
-  if (grow.stage === 'Grain bag' && (kind === 'oyster' || kind === 'lion')) return ['packed', 'Bucket packed today'];
+  if (isBucket(grow) && (grow.stage === 'Prep' || grow.stage === 'Grain bag')) return ['packed', 'Bucket packed today'];
+  if (isCulture(grow)) {
+    if (grow.stage === 'Prep') return kind === 'plates' ? null : ['inoculated', 'Inoculated today'];
+    if (grow.stage === 'Colonizing' || grow.stage === 'Grain bag') return ['ready', kind === 'grain' ? 'Fully white today' : 'Ready today'];
+    return null;
+  }
   if (grow.stage === 'Colonizing' || (grow.stage === 'Pinning' && kind === 'kit' && !grow.pins)) return ['pins', 'Pins today'];
   if (grow.stage === 'Resting') return ['pins', 'New pins today'];
   if (grow.stage === 'Fruiting') return ['rest', 'This flush is over'];
   return null;
 }
 
-function moves(grow, today) {
+// The small button that closes a batch: "Mark finished", or "Used up" once grain, broth or plates are ready. Packing a
+// bucket uses up the grain made for it, but that grain has the button too, for a load that goes elsewhere or in the
+// bin. Something that fails before it is ready is marked lost under Edit batch, with its cause.
+function closeMove(grow) {
+  if (isClosed(grow)) return null;
+  if (!isCulture(grow)) return ['finish', 'Mark finished'];
+  return grow.stage === 'Ready' ? ['finish', 'Used up'] : null;
+}
+
+// The source a move takes from a list of candidates, best first: the one chosen in the list beside its button, else the
+// first. Candidates of more than one strain need a choice, so the move waits for one.
+function pickFrom(choices, from) {
+  const chosen = from ? choices.find(item => item.id === from) : null;
+  if (chosen) return { source: chosen };
+  return needsChoice(choices) ? { ask: true } : { source: choices[0] ?? null };
+}
+
+// What a move on this batch could name as its source, best first (sourceCandidates in planner-model.js).
+const candidatesFor = (state, grow) => sourceCandidates(state, {
+  id: grow.id, kind: kindOf(grow), role: grow.role, species: grow.species, bucket: isBucket(grow) ? bucketIdOf(grow) : grow.bucket
+});
+// The moves that name a source: packing a bucket from prep, and inoculating.
+const takesSource = (grow, action) => (action === 'packed' && grow.stage === 'Prep') || action === 'inoculated';
+const passageText = item => hasValue(item.passage ?? item.generation) ? ` · P${item.passage ?? item.generation}` : '';
+
+// The list beside a move's button when what it could be made from isn't all one strain, so you choose rather than the
+// planner guessing. app.js sends the choice with the move.
+const fromSelect = choices => `<label class="planner-from">Made from <select data-grow-from>
+    <option value="">Choose</option>${choices.map(item => `<option value="${escape(item.id)}">${escape(sourceName(item))} · ${escape(strainOf(item))}${passageText(item)}</option>`).join('')}
+  </select></label>`;
+
+function moves(state, grow, today) {
   const buttons = [];
   const next = isClosed(grow) ? null : nextMove(grow);
-  if (next) buttons.push(moveButton(grow.id, grow.name, ...next, true));
-  if (!isClosed(grow)) buttons.push(moveButton(grow.id, grow.name, 'finish', 'Mark finished'));
-  if (grow.undo?.date === today && undoWords[grow.undo.action]) buttons.push(moveButton(grow.id, grow.name, 'undo', `Undo: ${undoWords[grow.undo.action]}`));
+  if (next) {
+    const choices = takesSource(grow, next[0]) ? candidatesFor(state, grow) : [];
+    if (needsChoice(choices)) buttons.push(fromSelect(choices));
+    buttons.push(moveButton(grow.id, grow.name, ...next, true));
+  }
+  const close = closeMove(grow);
+  if (close) buttons.push(moveButton(grow.id, grow.name, ...close));
+  const undo = grow.undo?.date === today && undoWord(grow, grow.undo.action);
+  if (undo) buttons.push(moveButton(grow.id, grow.name, 'undo', `Undo: ${undo}`));
   return buttons.length ? `<div class="planner-actions">${buttons.join('')}</div>` : '';
 }
 
+/* ---------- Sheets ---------- */
 // A planner table: a caption, column names, and rows of [row heading, ...cells]. stack turns each row into a small card
 // on a phone (the handbook's stack-table), for tables whose cells run long. A cell holding only a dash is marked empty,
 // so a phone can leave it out, and one holding only a timing pill is marked, so a phone shows the pill without its label.
@@ -60,15 +132,8 @@ function sheet(caption, columns, rows, stack = false) {
 // The batch's name, for screen readers only, on a card's table captions and fold buttons.
 const forName = name => `<span class="visually-hidden"> for ${escape(name)}</span>`;
 // A fold's id, from its batch's id or its plan's key, so app.js reopens the same folds after a reload. None starts with
-// batch-, the prefix of a card's own id that #grows/<id> links to.
+// batch-, the prefix of the ids that #grows/<id> links to.
 const foldId = (part, key) => `${part}-${escape(key)}`;
-
-// The weigh-out fold's summary: what was weighed, in grams, or that nothing was.
-function weighedText(grow) {
-  const weighed = [['dry', 'pellets'], ['waterG', 'water'], ['spawnG', 'spawn'], ['packedG', 'packed']]
-    .filter(([field]) => isWeight(grow[field])).map(([field, what]) => `${grams(grow[field])} ${what}`);
-  return `Weigh-out${forName(grow.name)}: ${weighed.length ? weighed.join(', ') : 'nothing weighed'}`;
-}
 
 // The weigh-out sheet: the recipe's grams against what you weighed, which saves to the batch. targetsOnly leaves out
 // the Actual column, for a bucket not started yet.
@@ -93,35 +158,129 @@ function weighSheet(grow, name, recipe, targetsOnly = false) {
   </form>`;
 }
 
+// What was recorded for a milestone: its date ("Done" when it was plainly passed without one), its grams against the
+// target, and its timing word, with what an early record means when the milestone says (the clear-broth check skipped).
 function recordedCell(milestone) {
-  const { recorded, timing, targetG } = milestone;
+  const { recorded, timing, targetG, early } = milestone;
   if (!recorded) return timing ? timingPills[timing] : '—';
   const parts = [recorded.date ? displayDate(recorded.date) : 'Done'];
   if (recorded.grams !== undefined) parts.push(grams(recorded.grams) + (targetG ? `, ${standingWords[standing(recorded.grams, targetG)]}` : ''));
-  return parts.join(' · ') + (timing ? ' ' + timingPills[timing] : '');
+  return parts.join(' · ') + (timing ? ' ' + timingPills[timing] : '') + (timing === 'early' && early ? ` (${early})` : '');
 }
 
 // What to expect: each milestone's window (or, before its date exists, how long after what), its gram target, and what
 // was recorded with its timing word, then the total against the species' total target. withRecorded false leaves out
-// what was recorded, for a batch not started yet.
-function expectSheet(grow, name, list, withRecorded = true) {
+// what was recorded, for a batch not started yet; compact leaves out the targets, for grain, broth and plates.
+function expectSheet(grow, name, list, withRecorded = true, compact = false) {
   const t = targetsFor(grow);
   const total = yieldOf(grow);
   const heading = item => item.label + (item.optional ? ' <span class="planner-optional">(optional)</span>' : '');
-  const rows = list.map(item => [heading(item), item.from ? windowText(item.from, item.to) : spanText(item), item.targetG ? range(item.targetG) : '—', ...(withRecorded ? [recordedCell(item)] : [])]);
-  if (t.totalG) rows.push(['Total', `${t.flushes[0]}–${t.flushes[1]} flushes`, range(t.totalG), ...(withRecorded ? [total ? `${grams(total)}, ${standingWords[standing(total, t.totalG)]}${isClosed(grow) ? '' : ' so far'}` : '—'] : [])]);
-  else if (withRecorded && total) rows.push(['Total', '—', '—', grams(total)]);
+  const target = item => compact ? [] : [item.targetG ? range(item.targetG) : '—'];
+  const rows = list.map(item => [heading(item), item.from ? whenText(item) : spanText(item), ...target(item), ...(withRecorded ? [recordedCell(item)] : [])]);
+  if (!compact && t.totalG) rows.push(['Total', `${t.flushes[0]}–${t.flushes[1]} flushes`, range(t.totalG), ...(withRecorded ? [total ? `${grams(total)}, ${standingWords[standing(total, t.totalG)]}${isClosed(grow) ? '' : ' so far'}` : '—'] : [])]);
+  else if (!compact && withRecorded && total) rows.push(['Total', '—', '—', grams(total)]);
   if (!rows.length) return '';
-  const figures = withRecorded ? [
+  const figures = withRecorded && !compact ? [
     Number(grow.dry) > 0 && total > 0 ? `${(100 * total / grow.dry).toFixed(1)}% biological efficiency on ${grams(grow.dry)} of dry pellets` : '',
-    total > 0 && grow.cost !== null && grow.cost !== undefined && grow.cost !== '' ? `${usd(grow.cost * gramsPerPound / total)}/lb` : ''
+    total > 0 && hasValue(grow.cost) ? `${usd(grow.cost * gramsPerPound / total)}/lb` : ''
   ].filter(Boolean) : [];
-  const notes = [figures.length ? figures.join(' · ') + '.' : '', withRecorded && t.saved ? `Targets saved with the batch ${displayDate(t.saved)}.` : ''].filter(Boolean);
-  return `<div class="planner-sheet planner-expect">${sheet('What to expect' + forName(name), ['Expect', 'When', 'Target', ...(withRecorded ? ['Recorded'] : [])], rows, true)}${notes.length ? `<p class="help">${notes.join(' ')}</p>` : ''}</div>`;
+  const notes = [figures.length ? figures.join(' · ') + '.' : '', withRecorded && !compact && t.saved ? `Targets saved with the batch ${displayDate(t.saved)}.` : ''].filter(Boolean);
+  const columns = ['Expect', 'When', ...(compact ? [] : ['Target']), ...(withRecorded ? ['Recorded'] : [])];
+  return `<div class="planner-sheet planner-expect">${sheet('What to expect' + forName(name), columns, rows, true)}${notes.length ? `<p class="help">${notes.join(' ')}</p>` : ''}</div>`;
 }
 
-// The status line: the stage, the day count, and the next thing to expect with its dates, what is late and where Fix a
-// problem covers it, or, with nothing left to expect, what has been picked so far.
+/* ---------- Prep ---------- */
+// The bench card each kind's prep follows, by its id in route.js sessions.
+const benchCard = { oyster: 'pack', lion: 'pack', grain: 'grain', lc: 'pot' };
+
+// A batch's prep steps: [key, words], each with the one number it needs, from route.js. The key is what a tick saves,
+// so it never changes. The bench card has the whole method. Without a probe, the bucket's hold follows the handbook's
+// fallback: covered, and logged as unmeasured.
+function prepSteps(grow) {
+  const kind = kindOf(grow), P = R.bucketPlan, G = R.grainJar;
+  if (isBucket(grow)) {
+    const recipe = recipeFor(grow);
+    return [
+      ['weigh', `Weigh ${grams(recipe.pelletsG)} of pellets and ${grams(recipe.waterG)} of water, on the weigh-out sheet`],
+      ['pour', 'Pour the water just off the boil, stir and cover'],
+      ['hold', `Hold ${P.holdF} °F for about ${P.holdHours} hours by the probe; with no probe, keep it covered and note the batch as unmeasured`],
+      ['cool', 'Cool it covered overnight']
+    ];
+  }
+  if (kind === 'grain') {
+    return [
+      ['soak', `Soak the rye ${G.soakHours} hours`],
+      ['simmer', `Simmer ${G.simmerMin} minutes, drain, and dry the surface`],
+      ['fill', `Fill the jars, leaving ${G.headroomIn} inches of headroom`],
+      ['canner', `Canner, ${G.cannerMinutes} minutes`],
+      ['cool', 'Cool them, and label the control jar']
+    ];
+  }
+  if (kind === 'lc') {
+    const broth = grow.role === 'jarA' || grow.role === 'jarB' ? R.broth[grow.role] : null;
+    return [
+      ['mix', broth ? `Stir ${broth.maltG} g of light malt into ${broth.waterMl} mL of distilled water` : `Mix ${R.broth.maltPercent}% light malt broth, under ${R.broth.maxMl} mL a jar`],
+      ['lid', 'Filtered lid finger-tight, with foil over it'],
+      ['cook', `Pot, ${R.pot.minutes} minutes, then a ${R.pot.release}`],
+      ['clear', `Leave it ${R.broth.clearCheckDays} days and check the broth stays clear`]
+    ];
+  }
+  return [];
+}
+
+// Grain jars' prep also says how much rye to weigh, from the recipe of the bucket they're for, and keeps what you weighed.
+function ryeWeigh(state, grow) {
+  const recipe = grainRecipe(state, grow);
+  const amount = recipe
+    ? `about ${grams(recipe.ryeG)} of dry rye in ${inWords(recipe.jars)} quart ${recipe.jars === 1 ? 'jar' : 'jars'} for ${escape(grow.bucket)}`
+    : `${R.grainJar.quartRyeMinG}–${R.grainJar.quartRyeMaxG} g of dry rye for each quart jar`;
+  return `<p>Weigh ${amount}, plus a control jar.</p>
+    <form class="planner-prep-weigh" data-form="weigh" data-id="${grow.id}">
+      <label>Dry rye you weighed (g) ${numberInput('dry', grow.dry ?? '', 'inputmode="decimal"')}</label>
+      <div class="form-actions"><button class="button secondary" type="submit" aria-label="Save dry rye, ${escape(grow.name)}">Save</button></div>
+    </form>`;
+}
+
+// The prep list: each step a box you tick, saved with the batch, under grain's rye to weigh. It sits on the card's face
+// while the batch is in prep, then in the card's fold as a record of what was ticked.
+function prepBlock(state, grow) {
+  const steps = prepSteps(grow);
+  const ticked = new Set(grow.prep ?? []);
+  const inPrep = grow.stage === 'Prep';
+  if (!steps.length || (!inPrep && !grow.prepared && !ticked.size)) return '';
+  const [card, title] = sessions.find(([id]) => id === benchCard[kindOf(grow)]);
+  const done = steps.filter(([key]) => ticked.has(key)).length;
+  return `<div class="planner-prep"><h4>Prep${forName(grow.name)}${inPrep ? '' : `: ${done} of ${steps.length} ticked`}</h4>
+    ${kindOf(grow) === 'grain' ? ryeWeigh(state, grow) : ''}
+    <ul class="planner-prep-list">${steps.map(([key, words]) => `<li><label class="inline"><input type="checkbox" data-prep="${key}" data-id="${grow.id}"${ticked.has(key) ? ' checked' : ''}> ${words}</label></li>`).join('')}</ul>
+    <p class="help">The whole method is on its bench card, <a href="#cards/${card}">${title}</a>.</p>
+  </div>`;
+}
+
+// In prep, what inoculating grain or a broth jar means, in a line beside its button.
+function inoculateHint(grow) {
+  const kind = kindOf(grow);
+  const words = kind === 'grain' ? `Inoculate each jar with ${R.syringeDay.grainMl} mL of Jar B.`
+    : kind === 'lc' && grow.role === 'jarA' ? 'Inoculate it with a square from the clean-up plate, or from the restart plate.'
+    : kind === 'lc' && grow.role === 'jarB' ? 'Inoculate it with a few mL of Jar A.' : '';
+  return words ? `<p class="help planner-hint">${words}</p>` : '';
+}
+
+/* ---------- Cards ---------- */
+// The day count's words: [what it counts since, what was done today], by the date it counts from.
+function sinceWords(grow, anchor) {
+  const kind = kindOf(grow);
+  if (anchor === 'packed') return ['packing', 'packed'];
+  if (isBucket(grow)) return grow.stage === 'Prep' || grow.prepared ? ['heating the pellets', 'pellets heated'] : ['injecting', 'injected'];
+  if (anchor === 'prepared') return kind === 'lc' ? ['making the broth', 'broth made'] : ['prep began', 'prep started'];
+  if (kind === 'grain' || kind === 'lc') return ['inoculating', 'inoculated'];
+  if (kind === 'plates') return ({ clone: ['cloning', 'cloned'], cleanup: ['the transfer', 'transferred'], restart: ['plating', 'plated'] })[grow.role] ?? ['', 'started'];
+  return ['', 'started'];
+}
+
+// The status line: the stage, the day count (none once grain, broth or plates are ready, and wait for the next step),
+// and the next thing to expect with its dates, what is late and where Fix a problem covers it, or, with nothing left to
+// expect, what has been picked so far.
 function statusLine(grow, status) {
   const stage = `<strong>${escape(stageLabel(grow))}</strong>`;
   const total = yieldOf(grow);
@@ -129,23 +288,51 @@ function statusLine(grow, status) {
     const count = flushesOf(grow).length;
     return stage + (total ? ` · ${grams(total)} in ${count} ${count === 1 ? 'flush' : 'flushes'}` : '');
   }
-  // A bucket counts from injecting its grain, then from packing; anything else from the day it started.
-  const kind = kindOf(grow), counted = kind === 'oyster' || kind === 'lion' || kind === 'grain';
-  const [since, done] = status.anchor === 'packed' ? ['packing', 'packed'] : counted ? ['injecting', 'injected'] : ['', 'started'];
+  const [since, done] = sinceWords(grow, status.anchor);
   const parts = [stage];
-  if (status.days === 0) parts.push(`${done} today`);
-  else if (status.days > 0) parts.push(`day ${status.days}${since ? ' since ' + since : ''}`);
+  const counting = !(isCulture(grow) && grow.stage === 'Ready');
+  if (counting && status.days === 0) parts.push(`${done} today`);
+  else if (counting && status.days > 0) parts.push(`day ${status.days}${since ? ' since ' + since : ''}`);
   const { next } = status;
   if (next?.timing === 'late') parts.push(`${timingPills.late} ${expectText(next)}. ${fixLink(next.key)}`);
-  else if (next) parts.push(expectText(next) + (next.timing === 'due' ? ' ' + timingPills.due : ''));
+  else if (next) parts.push(expectText(next) + (next.timing === 'due' ? ` ${timingPills.due}${next.byEye ? `. ${fixLink(next.key)}` : ''}` : ''));
   else if (total) parts.push(`${grams(total)} picked so far`);
   return parts.join(' · ');
 }
 
-// The harvest log and its form, open while the batch fruits or rests, or pins with a pins date, since a pick is what
-// you log most then. A kit still waiting for pins has nothing to pick for a week.
+// What the batch was made from, for its card's face: its culture code, its P number and its nearest source by name. A
+// batch with no source keeps the older free-text lineage it was saved with.
+function lineageText(state, grow) {
+  const chain = sourceChain(state, grow);
+  const passage = hasValue(grow.passage) ? grow.passage : null;
+  if (chain.length) return [escape(codeOf(state, grow)), passage !== null ? 'P' + passage : '', 'from ' + escape(sourceName(chain[0]))].filter(Boolean).join(' · ');
+  // A bucket's (or test bag's) P number is its grain's; the kit, an outdoor bed, grain, broth and plates carry their own.
+  // Its own isn't repeated when the culture text already gives it, as the kit's "PO1 · P0 · kit" does.
+  const grainP = fruits(grow) && kindOf(grow) !== 'kit' && grow.method !== 'Outdoor bed or log';
+  const named = !grainP && passage !== null && new RegExp(`\\bP${passage}\\b`).test(grow.culture ?? '');
+  return [grow.culture ? 'From ' + escape(grow.culture) : '', grow.jarA ? 'via ' + escape(grow.jarA) : '', grow.jarB ? escape(grow.jarB) : '', passage !== null && !named ? (grainP ? 'grain at P' : 'P') + passage : ''].filter(Boolean).join(', ');
+}
+
+// The dates a batch has, by what happened on each.
+function datesText(grow) {
+  const kind = kindOf(grow), growing = grow.stage !== 'Prep';
+  const rows = isBucket(grow)
+    ? [[grow.prepared || !growing ? 'Pellets heated' : 'Injected', grow.prepared || grow.started], ['Packed', grow.packed], ['First pins', grow.pins], ['Planned next harvest', grow.expected]]
+    : kind === 'grain' || kind === 'lc'
+      ? [[kind === 'lc' ? 'Broth made' : 'Prep began', grow.prepared || (growing ? '' : grow.started)], ['Inoculated', growing ? grow.started : ''], [kind === 'lc' ? 'Ready' : 'Fully white', grow.ready]]
+      : kind === 'plates'
+        ? [[({ clone: 'Cloned', cleanup: 'Transferred', restart: 'Plated' })[grow.role] ?? 'Started', grow.started], ['Ready', grow.ready]]
+        : [[kind === 'kit' || grow.method === 'Outdoor bed or log' ? 'Started' : 'Injected', grow.started], ['Packed', grow.packed], ['First pins', grow.pins], ['Planned next harvest', grow.expected]];
+  return rows.filter(([, date]) => date).map(([label, date]) => `${label} ${displayDate(date)}`).join(' · ');
+}
+
+// Whether a batch is fruiting: it fruits or rests, or pins with a pins date, since a pick is what you log most then. A
+// kit still waiting for pins has nothing to pick for a week.
+const isFruiting = grow => grow.stage === 'Fruiting' || grow.stage === 'Resting' || (grow.stage === 'Pinning' && Boolean(grow.pins));
+
+// The harvest log and its form: open on the card's face while the batch is fruiting, and otherwise closed in its fold.
 function harvestLog(grow, today) {
-  const open = grow.stage === 'Fruiting' || grow.stage === 'Resting' || (grow.stage === 'Pinning' && Boolean(grow.pins));
+  const open = isFruiting(grow);
   const picks = flushesOf(grow).flatMap(({ flush, harvests }) => harvests.map(pick => `<li>Flush ${flush} · ${displayDate(pick.date)} · ${grams(pick.weight)}${pick.note ? ' · ' + escape(pick.note) : ''} <button class="small-button" type="button" data-remove-flush="${pick.id}" data-id="${grow.id}" aria-label="Remove the ${grams(pick.weight)} pick of ${displayDate(pick.date)}, ${escape(grow.name)}">Remove</button></li>`));
   return `<details class="planner-harvests" id="${foldId('harvests', grow.id)}"${open ? ' open' : ''}><summary>${picks.length ? `Harvest log (${picks.length})` : 'Log a harvest'}${forName(grow.name)}</summary>
       ${picks.length ? `<ul>${picks.join('')}</ul>` : ''}
@@ -157,61 +344,234 @@ function harvestLog(grow, today) {
     </details>`;
 }
 
-function batchCard(state, grow, today) {
-  const status = statusOf(grow, today);
+const editFold = (state, grow) => `<details class="planner-edit" id="${foldId('edit', grow.id)}"><summary>Edit batch${forName(grow.name)}</summary>${growForm(state, grow)}<div class="form-actions"><button class="small-button" type="button" data-remove-grow="${grow.id}" aria-label="Delete batch ${escape(grow.name)}">Delete batch</button></div></details>`;
+// Where focus goes after a move whose message sends you to Edit batch: its fold's button, inside the card's open fold.
+const editFocus = '.planner-edit > summary';
+const heading = grow => `<h3 tabindex="-1">${escape(grow.name)}${grow.stage === 'Lost' ? ' <span class="status-pill late">Lost</span>' : ''}</h3>`;
+
+// A batch's history, for its card's fold: its whole line when it came through more than one batch, its dates, what it
+// was lost to and its notes.
+function history(state, grow) {
+  const chain = sourceChain(state, grow), dates = datesText(grow);
+  return [
+    chain.length > 1 ? `<p class="lineage">Made from, nearest first: ${chain.map(item => escape(sourceName(item))).join(', ')}</p>` : '',
+    dates ? `<p>${dates}</p>` : '',
+    grow.loss ? `<p class="loss">Lost to: ${escape(grow.loss)}. <a href="#fix">What to change next time</a></p>` : '',
+    grow.notes ? `<p>${escape(grow.notes)}</p>` : ''
+  ].filter(Boolean).join('\n    ');
+}
+
+// What a card is, in a line short enough for a phone: its strain and kind, with how many grain jars or plates and
+// which bucket the grain is for ("Pearl oyster · 1 grain jar for O1", "Pearl oyster · 3 agar plates"), and for Jar A
+// or Jar B its job ("Pearl oyster · Liquid culture · parent jar").
+const jarJobs = { jarA: 'parent jar', jarB: 'working jar' };
+function kindLine(grow) {
+  const kind = kindOf(grow);
+  const what = kind === 'grain' && grow.count ? plural(grow.count, 'grain jar')
+    : kind === 'plates' && grow.count ? plural(grow.count, 'agar plate')
+    : kind === 'lc' && jarJobs[grow.role] ? `Liquid culture · ${jarJobs[grow.role]}`
+    : escape(methodText(grow.method));
+  return `${escape(grow.species)} · ${what}${kind === 'grain' && grow.bucket ? ' for ' + escape(grow.bucket) : ''}`;
+}
+
+// What a ready batch feeds next, as one line on its face, linking to that card or its row while one of its strain is
+// on the board, and naming it unlinked while none is: the clone plates feed the clean-up transfer, the clean-up plates
+// the vault and Jar A, a restart plate Jar A, Jar A Jar B, Jar B the grain jars, and grain made for a bucket that bucket.
+function feedsLine(state, grow, plans) {
+  if (grow.stage !== 'Ready') return '';
+  const kind = kindOf(grow);
+  const kin = item => sameStrain(strainOrParent(item), strainOrParent(grow));
+  const open = state.grows.filter(other => other.id !== grow.id && !isClosed(other) && kin(other));
+  const rows = plans.filter(kin);
+  const row = key => rows.find(plan => plan.key === key);
+  const link = (target, words) => target ? `<a href="#grows/${escape(target[0])}">${words ?? escape(target[1])}</a>` : words ?? '';
+  // The next batch of a kind and role: its row in Not started, else its open card, one waiting in prep first.
+  const nextOf = (ofKind, role) => {
+    const plan = row(role);
+    if (plan) return [`plan-${plan.key}`, plan.name];
+    const batch = open.filter(other => kindOf(other) === ofKind && other.role === role)
+      .sort((a, b) => (b.stage === 'Prep') - (a.stage === 'Prep') || String(b.started ?? '').localeCompare(String(a.started ?? '')))[0];
+    return batch ? [batch.id, batch.name] : null;
+  };
+  let text = '';
+  if (kind === 'plates' && grow.role === 'clone') text = `Next: ${link(nextOf('plates', 'cleanup'), 'the clean-up transfer')}.`;
+  else if (kind === 'plates' && grow.role === 'cleanup') {
+    const vials = (state.bank ?? []).find(entry => entry.type === 'water' && kin(entry));
+    const vault = row('vault') ? ['plan-vault'] : vials ? [`vault-${vials.id}`] : null;
+    text = `Next: ${link(vault, 'the vault')} and ${link(nextOf('lc', 'jarA'), 'Jar A')}.`;
+  } else if (kind === 'plates' && grow.role === 'restart') text = `Next: ${link(nextOf('lc', 'jarA'), 'Jar A')}.`;
+  else if (kind === 'lc' && grow.role === 'jarA') text = `Next: ${link(nextOf('lc', 'jarB'), 'Jar B')}.`;
+  else if (kind === 'lc' && grow.role === 'jarB') {
+    const waiting = open.find(other => kindOf(other) === 'grain' && other.stage === 'Prep');
+    const bucket = rows.find(plan => isBucket({ method: plan.method }) && !plan.grain);
+    text = `Next: ${waiting ? link([waiting.id], escape(waiting.name)) : link(bucket ? [`plan-${bucket.key}`] : null, 'grain jars')}.`;
+  } else if (kind === 'grain' && grow.bucket) {
+    const plan = row(grow.bucket), batch = plan ? null : bucketBatch(state.grows, grow.bucket);
+    const running = batch && !isClosed(batch) && kin(batch) ? batch : null;
+    const target = plan ? [`plan-${plan.key}`] : running ? [running.id] : null;
+    const then = plan ? ' Heat its pellets the evening before you pack.' : running?.stage === 'Prep' ? ' Pack it once its pellets have cooled.' : '';
+    text = `Next: ${link(target, escape(grow.bucket))}.${then}`;
+  }
+  return text ? `<p class="planner-next">${text}</p>` : '';
+}
+
+// A batch's card. Its face: its name, what it is, what it came from, where it stands and its moves; in prep, its prep
+// list, what inoculating means, and a bucket's weigh-out sheet; once ready, what it feeds next; and while it fruits,
+// the harvest log. Everything else waits in one fold below, closed, with the same short button on every card,
+// "Details and Edit batch": what to expect, the weigh-out and the prep once past prep, its history, the harvest log
+// while it isn't fruiting, and Edit batch last. A bucket in prep is wide, for its sheets, and so is any card with its
+// fold open (style.css). Grain, broth and plates are compact, with their table of what to expect as a list.
+const moreLabel = 'Details and Edit batch';
+function batchCard(state, grow, today, status, plans) {
   const recipe = recipeFor(grow);
-  // A kit or an outdoor bed is started, not injected, and its P number isn't a grain's.
-  const injected = grow.method !== 'Ready-to-fruit kit' && grow.method !== 'Outdoor bed or log';
-  const dates = [[injected ? 'Injected' : 'Started', grow.started], ['Packed', grow.packed], ['First pins', grow.pins], ['Planned next harvest', grow.expected]].filter(([, date]) => date).map(([label, date]) => `${label} ${displayDate(date)}`).join(' · ');
-  const lineage = [grow.culture ? 'From ' + escape(grow.culture) : '', grow.jarA ? 'via ' + escape(grow.jarA) : '', grow.jarB ? escape(grow.jarB) : '', grow.passage !== null && grow.passage !== undefined && grow.passage !== '' ? (injected ? 'grain at P' : 'P') + grow.passage : ''].filter(Boolean).join(', ');
-  // Up to packing, the weigh-out sits beside what to expect; after it, in a fold below, named by what was weighed.
-  const weighOpen = recipe && ['Grain bag', 'Colonizing'].includes(grow.stage);
-  const sheets = (weighOpen ? weighSheet(grow, grow.name, recipe) : '') + expectSheet(grow, grow.name, status.milestones);
-  const weighFold = recipe && !weighOpen ? `<details class="planner-weigh" id="${foldId('weigh', grow.id)}"><summary>${weighedText(grow)}</summary>${weighSheet(grow, grow.name, recipe)}</details>` : '';
-  return `<article class="record planner-card${grow.stage === 'Lost' ? ' is-lost' : ''}" id="batch-${grow.id}">
-    <h3 tabindex="-1">${escape(grow.name)}${grow.stage === 'Lost' ? ' <span class="status-pill late">Lost</span>' : ''}</h3>
-    <p>${escape(grow.species)} · ${escape(grow.method)}</p>
-    <p class="planner-status">${statusLine(grow, status)}</p>
-    ${moves(grow, today)}
-    ${sheets ? `<div class="planner-sheets">${sheets}</div>` : ''}
-    ${weighFold}
+  const inPrep = grow.stage === 'Prep', culture = isCulture(grow);
+  const harvestsOnFace = fruits(grow) && isFruiting(grow);
+  const lineage = lineageText(state, grow);
+  const face = inPrep && recipe
+    ? `<div class="planner-sheets">${prepBlock(state, grow)}${weighSheet(grow, grow.name, recipe)}</div>`
+    : inPrep ? prepBlock(state, grow) : '';
+  const expect = status.milestones.length ? expectSheet(grow, grow.name, status.milestones, true, culture) : '';
+  const weighOut = recipe && !inPrep ? weighSheet(grow, grow.name, recipe) : '';
+  const prep = inPrep ? '' : prepBlock(state, grow);
+  const past = history(state, grow);
+  const harvests = fruits(grow) && !harvestsOnFace ? harvestLog(grow, today) : '';
+  const sheets = expect && weighOut ? `<div class="planner-sheets">${expect}${weighOut}</div>` : expect + weighOut;
+  const classes = ['record', 'planner-card', culture ? 'is-compact' : '', inPrep && recipe ? 'is-wide' : '', grow.stage === 'Lost' ? 'is-lost' : ''].filter(Boolean).join(' ');
+  return `<article class="${classes}" id="batch-${grow.id}">
+    ${heading(grow)}
+    <p class="planner-kind">${kindLine(grow)}</p>
     ${lineage ? `<p class="lineage">${lineage}</p>` : ''}
-    ${dates ? `<p>${dates}</p>` : ''}
-    ${grow.loss ? `<p class="loss">Lost to: ${escape(grow.loss)}. <a href="#fix">What to change next time</a></p>` : ''}
-    ${grow.notes ? '<p>' + escape(grow.notes) + '</p>' : ''}
-    ${harvestLog(grow, today)}
-    <details id="${foldId('edit', grow.id)}"><summary>Edit batch${forName(grow.name)}</summary>${growForm(state, grow)}<div class="form-actions"><button class="small-button" type="button" data-remove-grow="${grow.id}" aria-label="Delete batch ${escape(grow.name)}">Delete batch</button></div></details>
+    <p class="planner-status">${statusLine(grow, status)}</p>
+    ${moves(state, grow, today)}
+    ${inPrep ? inoculateHint(grow) : ''}
+    ${feedsLine(state, grow, plans)}
+    ${face}
+    ${harvestsOnFace ? harvestLog(grow, today) : ''}
+    <details class="planner-more" id="${foldId('more', grow.id)}"><summary>${moreLabel}${forName(grow.name)}</summary>
+    ${sheets}
+    ${prep}
+    ${past}
+    ${harvests}
+    ${editFold(state, grow)}
+    </details>
   </article>`;
 }
 
-// The start button's words, and for the kit a line about the run sheet's clock, which the kit's start date shares.
-function startWords(state, plan, today) {
-  if (plan.kind !== 'kit') return ['Grain injected today', ''];
+// A bank entry's card in the Vault lane. Its face: what it is, how it stands and what is left, and the Bank log's three
+// buttons, which app.js sends to bankAction; while it has never been checked, a line saying to prove it with one plug
+// (or a slant's scraping) on the run sheet's day for proving the vault, or now once that day has come. In its fold:
+// when it is next checked and re-banked, what it was cut from and when. Its history and Edit form stay in the Bank log.
+const unproven = entry => !entry.lastCheck && entry.left > 0;
+const proofWords = (entry, today) => `plate one ${entry.type === 'slant' ? 'scraping' : 'plug'} ${proofDate(entry) <= today ? 'now' : 'about ' + displayDate(proofDate(entry))}`;
+function vaultCard(state, entry, today) {
+  const [tone, status, nextCheck, renewBy] = entryStatus(entry, today);
+  const [label] = storageTypes[entry.type] ?? storageTypes.water;
+  const name = bankName(entry);
+  const chain = sourceChain(state, entry);
+  const button = (action, text) => `<button class="small-button" type="button" data-bank-action="${action}" data-id="${escape(entry.id)}"${action === 'use' && !(entry.left > 0) ? ' disabled' : ''} aria-label="${escape(`${text}, ${name}`)}">${text}</button>`;
+  const proof = unproven(entry) ? `<p>Not proven yet. ${proofWords(entry, today).replace(/^./, first => first.toUpperCase())} and tap Check passed when it grows clean. <a href="#plan/prove">Prove the vault</a></p>` : '';
+  return `<article class="record planner-card is-compact is-vault" id="batch-vault-${escape(entry.id)}">
+    <h3 tabindex="-1">${escape(name)}</h3>
+    <p class="planner-kind">${escape(entry.strain)} · ${label} · P${escape(entry.generation)}</p>
+    <p class="planner-status">${pill(status, tone)} · ${entry.left} of ${entry.count} left</p>
+    ${proof}
+    <div class="planner-actions">${button('use', 'Use one')}${button('check-pass', 'Check passed')}${button('check-fail', 'Check failed')}</div>
+    <details class="planner-more" id="${foldId('more', 'vault-' + entry.id)}"><summary>Next check and history${forName(name)}</summary>
+    <p>Next check ${displayDate(nextCheck)} · Re-bank by ${displayDate(renewBy)}</p>
+    ${chain.length ? `<p class="lineage">From ${chain.map(item => escape(sourceName(item))).join(', ')}</p>` : ''}
+    <p class="help">Banked ${displayDate(entry.banked)}${entry.location ? ' · ' + escape(entry.location) : ''}. Its history and Edit form are in your <a href="#bank-log/tracker">Bank log</a>.</p>
+    </details>
+  </article>`;
+}
+
+/* ---------- Not started ---------- */
+// The kit's start button, and a line about the run sheet's clock, which the kit's start date shares.
+function kitStart(state, today) {
   const arrival = state.plan?.arrival ?? '';
   if (!arrival) return ['Start the kit today', 'This starts the run sheet’s clock from today too.'];
   if (arrival <= today) return [`Start the kit (arrived ${displayDate(arrival)})`, ''];
   return ['Start the kit today', `The run sheet expects it ${displayDate(arrival)} and keeps counting from then.`];
 }
 
+// Where a waiting bucket's grain stands: none yet, in prep, colonizing with its window, or ready.
+function grainState(grain, today) {
+  if (!grain) return 'Its grain: none yet.';
+  const link = `<a href="#grows/${grain.id}">${escape(grain.name)}</a>`;
+  if (grain.stage === 'Prep') return `Its grain: ${link}, in prep since ${displayDate(grain.prepared || grain.started)}.`;
+  if (grain.stage === 'Ready') return `Its grain: ${link}, fully white${grain.ready ? ' since ' + displayDate(grain.ready) : ''} and ready.`;
+  const next = statusOf(grain, today).next;
+  return `Its grain: ${link}, colonizing${next ? '; ' + expectText(next) : ''}.`;
+}
+
+// The start row for the clone, clean-up or restart plates, Jar A or Jar B: what it is, its start button (beside the
+// list to choose a source when the plates' candidates aren't one strain), and what to expect. [button, what it is, a
+// help line or '']
+const cultureStarts = {
+  clone: ['Cloned today', () => `Tissue from inside a young mushroom from the kit, ${R.clone.pieces} pieces on each plate.`, ''],
+  cleanup: ['Transferred today', () => 'A wedge from the cleanest edge of the clone plates onto each fresh plate: the copy you bank.', ''],
+  restart: ['Plated from a vial today', plan => `A plug from one vault vial, lowest number first, on a fresh plate. When it grows clean, a wedge from its edge starts ${escape(plan.feeds)}.`,
+    'This logs the vial as used in your <a href="#bank-log/tracker">Bank log</a>.'],
+  jarA: ['Broth made today', () => `${R.broth.jarA.waterMl} mL of broth from the pot run. The first Jar A is inoculated from the clean-up plate at the banking session; a later one from a restart plate grown from a vault vial.`, ''],
+  jarB: ['Broth made today', () => `${R.broth.jarB.waterMl} mL of broth from the pot run. It takes a few mL of Jar A once Jar A has grown, and feeds the grain jars.`, '']
+};
+function culturePlanCard(state, plan, today) {
+  const draft = { method: plan.method, role: plan.role, stage: plan.kind === 'lc' ? 'Prep' : 'Colonizing', harvests: [] };
+  const [text, summary, help] = cultureStarts[plan.role];
+  const choices = plan.kind === 'plates' ? sourceCandidates(state, { kind: 'plates', role: plan.role, species: plan.species }) : [];
+  const what = plan.kind === 'plates' ? plural(plan.count, 'plate') : 'the ' + jarJobs[plan.role];
+  return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
+    <h3>${escape(plan.name)} · ${what}</h3>
+    <p>${summary(plan)}</p>
+    <div class="planner-actions">${needsChoice(choices) ? fromSelect(choices) : ''}${moveButton(plan.key, plan.name, 'start', text, true)}</div>
+    ${help ? `<p class="help">${help}</p>` : ''}
+    <details id="${foldId('planned', plan.key)}"><summary>What to expect${forName(plan.name)}</summary>${expectSheet(draft, plan.name, milestones(draft, today), false, true)}</details>
+  </article>`;
+}
+
+// The vault's start row while the bank log is empty: its vials and slants, from the clean-up plates, as two entries.
+function vaultPlanCard(state, plan) {
+  const choices = sourceCandidates(state, { kind: 'vault' });
+  const [water, slant] = [storageTypes.water, storageTypes.slant];
+  return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
+    <h3>${escape(plan.name)} · ${R.bank.vials} water vials and ${R.bank.slants} ${R.names.slants}</h3>
+    <p>Cut from the clean-up plate in one sitting. A vial is checked every ${water[2]} months and a slant every ${slant[2]}, and the vault is re-banked within ${R.bank.renewYears} years.</p>
+    <div class="planner-actions">${needsChoice(choices) ? fromSelect(choices) : ''}${moveButton(plan.key, plan.name, 'start', 'Banked today', true)}</div>
+    <p class="help">This logs both in your <a href="#bank-log/tracker">Bank log</a> and puts them in the Vault lane.</p>
+  </article>`;
+}
+
 function planCard(state, plan, today) {
+  if (plan.kind === 'vault') return vaultPlanCard(state, plan);
+  if (plan.kind === 'lc' || plan.kind === 'plates') return culturePlanCard(state, plan, today);
   // The batch the start button will make, before it has any dates.
-  const draft = { method: plan.method, harvests: [] };
+  const draft = { method: plan.method, stage: plan.kind === 'kit' ? 'Pinning' : 'Prep', harvests: [] };
   const recipe = recipeFor(draft), t = targetsFor(draft);
   const title = plan.kind === 'kit' ? plan.name : `${plan.name} · ${plan.species} bucket`;
-  const [text, help] = startWords(state, plan, today);
-  const summary = recipe
-    ? `${grams(recipe.pelletsG)} pellets, ${grams(recipe.waterG)} boiling water and ${grams(recipe.spawnG)} of grain spawn (${recipe.spawnPercent}%). Target ${range(t.totalG)} over ${t.flushes[0]}–${t.flushes[1]} flushes.`
-    : `Soak it ${R.kit.soakHours} hours, then mist under the flaps twice a day. Pins in ${t.pinDays[0]}–${t.pinDays[1]} days and a first harvest in ${t.harvestDays[0]}–${t.harvestDays[1]}, with no gram target yet, so weigh every pick.`;
+  const buttons = [];
+  let summary, help = '';
+  if (plan.kind === 'kit') {
+    const [text, line] = kitStart(state, today);
+    buttons.push(moveButton(plan.key, plan.name, 'start', text, true));
+    help = line;
+    summary = `Soak it ${R.kit.soakHours} hours, then mist under the flaps twice a day. Pins in ${t.pinDays[0]}–${t.pinDays[1]} days and a first harvest in ${t.harvestDays[0]}–${t.harvestDays[1]}, with no gram target yet, so weigh every pick.`;
+  } else {
+    // With no grain yet, its prep is the step to take; once the grain is ready, heating the pellets. While the grain
+    // is in prep or colonizing, the pellets wait as a small button under the line saying where the grain stands.
+    if (!plan.grain) buttons.push(moveButton(`grain-${plan.key}`, plan.name, 'start', 'Grain prep started today', true));
+    buttons.push(moveButton(plan.key, plan.name, 'start', 'Pellets heated today', plan.grain?.stage === 'Ready'));
+    summary = `${grams(recipe.pelletsG)} pellets, ${grams(recipe.waterG)} boiling water and ${grams(recipe.spawnG)} of grain spawn (${recipe.spawnPercent}%). Target ${range(t.totalG)} over ${t.flushes[0]}–${t.flushes[1]} flushes.`;
+  }
   return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
     <h3>${escape(title)}</h3>
-    <p>${pill('Not started')}</p>
     <p>${summary}</p>
-    <div class="planner-actions">${moveButton(plan.key, plan.name, 'start', text, true)}</div>
+    ${plan.kind === 'kit' ? '' : `<p>${grainState(plan.grain, today)}</p>`}
+    <div class="planner-actions">${buttons.join('')}</div>
     ${help ? `<p class="help">${help}</p>` : ''}
     <details id="${foldId('planned', plan.key)}"><summary>${recipe ? 'Recipe and what to expect' : 'What to expect'}${forName(plan.name)}</summary><div class="planner-sheets">${recipe ? weighSheet(draft, plan.name, recipe, true) : ''}${expectSheet(draft, plan.name, milestones(draft, today), false)}</div></details>
   </article>`;
 }
 
+/* ---------- The page ---------- */
 // The soonest harvest window still open or ahead: each active batch's next flush (or a kit's first harvest), or the
 // harvest date planned for it in the Edit form.
 function nextHarvestWindow(active, today) {
@@ -222,86 +582,273 @@ function nextHarvestWindow(active, today) {
   return windows.sort((a, b) => a[0].localeCompare(b[0]))[0];
 }
 
+// When a vault entry's check or re-bank came due, or is due by: the re-bank's date from two months before it, when the
+// Bank log says "Re-bank soon", otherwise the check's.
+const vaultWhen = (today, nextCheck, renewBy) => today > renewBy ? `since ${displayDate(renewBy)}`
+  : today >= addMonths(renewBy, -2) ? `by ${displayDate(renewBy)}` : `since ${displayDate(nextCheck)}`;
+
+// Today's outlook: a line for each card whose next milestone is late or expected now, and for each vault entry with
+// something left whose check or re-bank has come round, or, with neither, that hasn't been proven by its day for it,
+// late first, each linking to its card. Nothing at all when there is none.
+function outlook(state, active, statuses, today) {
+  const batches = active.map(grow => [grow, statuses.get(grow.id).next]).filter(([, next]) => next?.timing === 'late' || next?.timing === 'due')
+    .map(([grow, next]) => [next.timing === 'late', `<li><a href="#grows/${grow.id}">${escape(grow.name)}</a> ${timingPills[next.timing]} ${expectText(next)}</li>`]);
+  const vault = (state.bank ?? []).filter(entry => entry.left > 0).flatMap(entry => {
+    const [tone, status, nextCheck, renewBy] = entryStatus(entry, today);
+    const link = `<a href="#grows/vault-${escape(entry.id)}">${escape(bankName(entry))}</a>`;
+    if (tone === 'due' || tone === 'late') return [[tone === 'late', `<li>${link} ${pill(status, tone)} ${vaultWhen(today, nextCheck, renewBy)}</li>`]];
+    const proof = proofDate(entry);
+    return unproven(entry) && proof <= today ? [[false, `<li>${link} ${timingPills.due} not proven yet: ${proofWords(entry, today)}</li>`]] : [];
+  });
+  const rows = [...batches, ...vault].sort(([a], [b]) => b - a).map(([, row]) => row);
+  return rows.length ? `<section class="panel planner-outlook" aria-labelledby="planner-outlook-title"><h2 id="planner-outlook-title">Today’s outlook</h2><ul>${rows.join('')}</ul></section>` : '';
+}
+
 export function growsPage(state) {
   const today = localDate();
   const active = state.grows.filter(grow => !isClosed(grow));
   const closed = state.grows.filter(isClosed);
-  const planned = plannedBatches(state);
-  const totals = harvestTotals(state.grows);
+  const totals = harvestTotals(state.grows.filter(fruits));
   const next = nextHarvestWindow(active, today);
+  const statuses = new Map(state.grows.map(grow => [grow.id, statusOf(grow, today)]));
+  const plans = plannedBatches(state, today);
+  const card = grow => batchCard(state, grow, today, statuses.get(grow.id), plans);
+  const cards = Object.fromEntries(lanes.map(([key]) => [key, []]));
+  cards.planned = plans.map(plan => planCard(state, plan, today));
+  for (const grow of active) cards[laneOf(grow)].push(card(grow));
+  cards.vault = (state.bank ?? []).map(entry => vaultCard(state, entry, today));
+  const lane = ([key, title, about, empty]) => `<section class="planner-lane" id="batch-lane-${key}" aria-labelledby="lane-${key}-title">
+      <h2 id="lane-${key}-title">${title} <span class="planner-count">${cards[key].length}</span></h2>
+      <p class="help">${about}</p>
+      ${cards[key].length ? `<div class="planner-cards">${cards[key].join('')}</div>` : `<p class="planner-empty">${empty}</p>`}
+    </section>`;
   return `<dl class="metrics metrics-4"><div><dt>Active batches</dt><dd>${active.length}</dd></div><div><dt>Total harvested</dt><dd>${grams(totals.grams)}</dd></div><div><dt>Cost per pound</dt><dd>${totals.perPound ? usd(totals.perPound) : '—'}</dd></div><div><dt>Next harvest window</dt><dd>${next ? windowText(...next) : '—'}</dd></div></dl>
-    <section class="planner-group" aria-labelledby="planner-active-title"><h2 id="planner-active-title">Active batches</h2>
-      ${active.length ? `<div class="stack">${active.map(grow => batchCard(state, grow, today)).join('')}</div>` : `<p class="help">Nothing is growing now. ${planned.length ? 'Start the kit or a bucket from its card below on the day you begin it.' : 'Add your next batch below the day you start it.'}</p>`}
-      <p class="help">Windows and gram targets come from your <a href="#bucket-plan/yield">bucket handbook</a> and the kit’s booklet. They’re planning figures, not promises.</p>
-    </section>
-    ${planned.length ? `<section class="planner-group" aria-labelledby="planner-plans-title"><h2 id="planner-plans-title">Not started</h2>
-      <div class="planner-plans">${planned.map(plan => planCard(state, plan, today)).join('')}</div></section>` : ''}
-    ${closed.length ? `<details class="panel planner-fold" id="planner-closed"><summary>Finished and lost (${closed.length})</summary><div class="stack">${closed.map(grow => batchCard(state, grow, today)).join('')}</div></details>` : ''}
+    ${outlook(state, active, statuses, today)}
+    <nav class="chips planner-chips" aria-label="Lanes on the board">${lanes.map(([key, title]) => `<a class="chip" href="#grows/lane-${key}">${title} <span class="planner-count">${cards[key].length}</span></a>`).join('')}</nav>
+    ${lanes.map(lane).join('')}
+    <p class="help planner-figures">Windows and gram targets come from your <a href="#bucket-plan/yield">bucket handbook</a> and the kit’s booklet. They’re planning figures, not promises.</p>
+    ${closed.length ? `<details class="panel planner-fold" id="planner-closed"><summary>Finished and lost (${closed.length})</summary><div class="stack">${closed.map(card).join('')}</div></details>` : ''}
     <details class="panel planner-fold" id="planner-add"><summary>Add another batch</summary>${growForm(state)}<p class="help">Saved in this browser. <a href="#records/backup">Save a backup file</a> · <a href="#today">Today’s tasks</a></p></details>
     <section class="lab-section" aria-labelledby="passage-title"><h2 id="passage-title">Harvest by transfer count</h2>${passageChart(state.grows)}</section>`;
 }
 
-// Starts a planned batch: a bucket the day its grain is injected, or the kit, from the run sheet's arrival date when
-// that has come. With the clock stopped, starting the kit starts the clock too, so the day is entered once.
-function startBatch(state, key, today) {
-  const plan = plannedBatches(state).find(entry => entry.key === key);
-  if (!plan) return ['', ''];
-  const kit = plan.kind === 'kit';
-  const arrival = state.plan?.arrival ?? '';
-  const started = kit && arrival && arrival <= today ? arrival : today;
-  const batch = {
-    id: crypto.randomUUID(), harvests: [], name: plan.name, species: plan.species, method: plan.method,
-    stage: kit ? 'Pinning' : 'Grain bag', started, packed: '', pins: '', expected: '',
-    culture: kit ? `${R.parent.code} · P0 · kit` : '', jarA: '', jarB: '', passage: kit ? 0 : null, loss: '',
-    cost: null, dry: null, notes: '', vendor: '', waterG: null, spawnG: null, packedG: null,
-    targets: targetsSnapshot(plan.kind, today)
-  };
-  state.grows.unshift(batch);
-  if (!kit) return [`${plan.name} started: grain injected today.`, batch.id];
-  if (!arrival) {
-    applyPlanAction(state, { arrival: started });
-    return [`${plan.name} started today. The run sheet’s clock started too, counting from today.`, batch.id];
+/* ---------- Starting and moving ---------- */
+// A new batch's saved fields. The fields the board added later (prepared, ready, source, role, bucket, count and prep)
+// are all optional, so a record saved before them still reads.
+const newBatch = (kind, today, fields) => ({
+  id: crypto.randomUUID(), harvests: [], packed: '', pins: '', expected: '', culture: '', jarA: '', jarB: '', passage: null, loss: '',
+  cost: null, dry: null, notes: '', vendor: '', waterG: null, spawnG: null, packedG: null, targets: targetsSnapshot(kind, today), ...fields
+});
+
+// Asks which source to take, focusing the list beside the button that waits for it.
+const askFor = (what, id) => [`Choose what ${what} from in the list beside its button, then tap it again.`, id, '[data-grow-from]'];
+
+// The clone or clean-up plates start growing the day they are made, from the kit or the clone plates, and a restart
+// plate the day it is plated from a vault vial, which it logs as used in the Bank log; Jar A or Jar B starts in prep
+// the day its broth is made, and takes its source when it is inoculated.
+function startCulture(state, plan, today, from) {
+  const plates = plan.kind === 'plates';
+  const batch = newBatch(plan.kind, today, {
+    name: plan.name, species: plan.species, method: plan.method, role: plan.role, count: plan.count,
+    stage: plates ? 'Colonizing' : 'Prep', started: today, ...(plates ? {} : { prepared: today })
+  });
+  if (!plates) {
+    state.grows.unshift(batch);
+    return [`${batch.name}: broth made today. Its prep list is on its card, in Prep.`, batch.id];
   }
-  if (started === arrival) return [`${plan.name} started ${displayDate(arrival)}, the day it arrived.`, batch.id];
-  return [`${plan.name} started today. The run sheet still counts from ${displayDate(arrival)}; move its start date on Today if the kit came early.`, batch.id];
+  const pick = chosenSource(state, batch, from);
+  if (pick.ask) return askFor(`the ${plan.name.toLowerCase()} were made`, `plan-${plan.key}`);
+  takeSource(batch, pick.source);
+  state.grows.unshift(batch);
+  const done = { clone: 'cloned', cleanup: 'transferred', restart: 'plated' }[plan.role];
+  const passage = hasValue(batch.passage) ? `, so ${plan.count === 1 ? 'it’s' : 'they’re'} P${batch.passage}` : '';
+  if (!pick.source) return [`${batch.name}: ${done} today.${noSource}`, batch.id, editFocus];
+  const vial = isBankEntry(pick.source) && useOne(pick.source, today) ? ` One vial logged as used: ${pick.source.left} left.` : '';
+  return [`${batch.name}: ${done} today from ${sourceName(pick.source)}${passage}.${vial}`, batch.id];
 }
 
-// One tap on a planner card: start a planned batch, or move a batch on, stamping today's date. Returns [the status
-// message, the batch's id]; an empty message means nothing changed, as on a page left open since the batch moved.
-// Every move but start can be undone the same day: it first saves the stage and dates it replaces.
-export function applyGrowAction(state, { id, action }) {
+// Banking day: the vault's water vials and backup slants as two Bank log entries, shaped as the Bank log's own form
+// saves them, from the clean-up plates with their strain, code and P number (the route's P2 if none is known).
+function bankVault(state, today, from) {
+  const pick = pickFrom(sourceCandidates(state, { kind: 'vault' }), from);
+  if (pick.ask) return askFor('the vault was cut', 'plan-vault');
+  const source = pick.source;
+  const strain = strainOf(source) || R.parent.name;
+  const code = (source ? codeOf(state, source) : '') || (strain === R.parent.name ? R.parent.code : '');
+  const generation = passageFrom(source, 'vault') ?? 2;
+  const entry = (type, count) => ({
+    id: crypto.randomUUID(), log: [{ date: today, text: `Banked ${count} containers` }], lastCheck: '', strain, code, type, count, left: count,
+    generation, banked: today, location: '', notes: '', ...(source ? { source: source.id } : {})
+  });
+  const vials = entry('water', R.bank.vials), slants = entry('slant', R.bank.slants);
+  state.bank.unshift(vials, slants);
+  return [`Banked today: ${R.bank.vials} vault vials and ${R.bank.slants} ${R.names.slants}${source ? ` from ${sourceName(source)}` : ''}, at P${generation}. Both are in the Vault lane and your Bank log.`, `vault-${vials.id}`];
+}
+
+// Starts what the Not started lane offers: the kit, from the run sheet's arrival date when that has come; the plates,
+// a broth jar or the vault; a bucket the day its pellets are heated; or a bucket's grain jars the day their prep starts
+// (key grain-<bucket ID>). With the clock stopped, starting the kit starts the clock too, so the day is entered once.
+function startBatch(state, key, today, from) {
+  const grainFor = key.startsWith('grain-') ? key.slice('grain-'.length) : '';
+  const plan = plannedBatches(state, today).find(entry => entry.key === (grainFor || key));
+  if (!plan) return ['', ''];
+  if (plan.kind === 'vault') return grainFor ? ['', ''] : bankVault(state, today, from);
+  if (plan.kind === 'plates' || plan.kind === 'lc') return grainFor ? ['', ''] : startCulture(state, plan, today, from);
+  if (grainFor) {
+    if (plan.kind === 'kit' || plan.grain) return ['', ''];
+    const grain = newBatch('grain', today, {
+      name: `Grain jars for ${plan.name}`, species: plan.species, method: methodOf('grain'), stage: 'Prep', started: today, prepared: today,
+      bucket: plan.key, count: recipeFor({ method: plan.method }).jars
+    });
+    state.grows.unshift(grain);
+    return [`${grain.name}: prep started today. Its prep list is on its card, in Prep.`, grain.id];
+  }
+  if (plan.kind !== 'kit') {
+    const bucket = newBatch(plan.kind, today, { name: plan.name, species: plan.species, method: plan.method, stage: 'Prep', started: today, prepared: today });
+    state.grows.unshift(bucket);
+    return [`${plan.name}: pellets heated today. Its prep list and weigh-out sheet are on its card, in Prep.`, bucket.id];
+  }
+  const arrival = state.plan?.arrival ?? '';
+  const started = arrival && arrival <= today ? arrival : today;
+  const kit = newBatch('kit', today, { name: plan.name, species: plan.species, method: plan.method, stage: 'Pinning', started, culture: `${R.parent.code} · P0 · kit`, passage: 0 });
+  state.grows.unshift(kit);
+  if (!arrival) {
+    applyPlanAction(state, { arrival: started });
+    return [`${plan.name} started today. The run sheet’s clock started too, counting from today.`, kit.id];
+  }
+  if (started === arrival) return [`${plan.name} started ${displayDate(arrival)}, the day it arrived.`, kit.id];
+  return [`${plan.name} started today. The run sheet still counts from ${displayDate(arrival)}; move its start date on Today if the kit came early.`, kit.id];
+}
+
+// The fields a move can change, which its undo puts back.
+const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'source', 'species', 'passage'];
+const fieldsOf = grow => Object.fromEntries(moveFields.filter(field => field in grow).map(field => [field, grow[field]]));
+// What a move changed: the old value of each field it changed, and the fields it added.
+function changesSince(saved, grow) {
+  const before = {}, added = [];
+  for (const field of moveFields) {
+    if (field in saved) { if (saved[field] !== grow[field]) before[field] = saved[field]; }
+    else if (field in grow) added.push(field);
+  }
+  return { before, added };
+}
+
+// The source a move on a batch takes (pickFrom above).
+const chosenSource = (state, grow, from) => pickFrom(candidatesFor(state, grow), from);
+// A batch made from a source takes its strain and its P number: one transfer more, or the same for a bucket.
+function takeSource(grow, source) {
+  if (!source) return;
+  grow.source = source.id;
+  if (strainOf(source)) grow.species = strainOf(source);
+  const passage = passageFrom(source, kindOf(grow));
+  if (passage !== null) grow.passage = passage;
+}
+const noSource = ' Nothing on the board was ready to draw from, so set Made from under Edit batch if you want it traced.';
+
+function undoMove(state, grow, today) {
+  const undo = grow.undo;
+  if (undo?.date !== today) return ['', ''];
+  if (undo.before) {
+    Object.assign(grow, undo.before);
+    for (const field of undo.added ?? []) delete grow[field];
+  } else Object.assign(grow, { stage: undo.stage, packed: undo.packed, pins: undo.pins });
+  delete grow.undo;
+  // Grain jars a pack used up come back, unless they have changed since.
+  const back = (undo.also ?? []).flatMap(({ id, stage, undo: theirs }) => {
+    const other = state.grows.find(batch => batch.id === id);
+    if (!other || other.stage !== 'Finished') return [];
+    other.stage = stage;
+    if (theirs) other.undo = theirs;
+    return [` ${other.name} is back to ${stageLabel(other).toLowerCase()}.`];
+  });
+  return [`Undid “${undoWord(grow, undo.action)}” on ${grow.name}. It’s back to ${stageLabel(grow).toLowerCase()}.${back.join('')}`, grow.id];
+}
+
+// One tap on the board: start what Not started offers, or move a batch on, stamping today's date. Returns [the status
+// message, the batch's id], and a third item, where to put focus: the list beside the button when the move waits for
+// you to choose its source, or Edit batch when its message sends you there; an empty message means nothing changed, as
+// on a page left open since the batch moved. Every move but a start can be undone the same day: it saves what it
+// changes, and for a pack the grain jars it used up.
+export function applyGrowAction(state, { id, action, from = '' }) {
   const today = localDate();
-  if (action === 'start') return startBatch(state, id, today);
+  if (action === 'start') return startBatch(state, id, today, from);
   const grow = state.grows.find(batch => batch.id === id);
   if (!grow) return ['', ''];
-  const name = grow.name;
-  if (action === 'undo') {
-    const undo = grow.undo;
-    if (undo?.date !== today) return ['', ''];
-    Object.assign(grow, { stage: undo.stage, packed: undo.packed, pins: undo.pins });
-    delete grow.undo;
-    return [`Undid “${undoWords[undo.action]}” on ${name}. It’s back to ${stageLabel(grow).toLowerCase()}.`, grow.id];
-  }
-  const before = { action, date: today, stage: grow.stage, packed: grow.packed ?? '', pins: grow.pins ?? '' };
+  if (action === 'undo') return undoMove(state, grow, today);
+  const name = grow.name, kind = kindOf(grow);
+  const saved = fieldsOf(grow), also = [];
+  const ask = askFor(`${name} was made`, grow.id);
   let message = '';
-  if (action === 'packed' && grow.stage === 'Grain bag') {
+  if (action === 'packed' && isBucket(grow) && (grow.stage === 'Prep' || grow.stage === 'Grain bag')) {
+    // A bucket saved before grain jars had cards of their own was its own grain, so it takes no source.
+    const pick = grow.stage === 'Prep' ? chosenSource(state, grow, from) : {};
+    if (pick.ask) return ask;
+    let used = '';
+    if (pick.source) {
+      takeSource(grow, pick.source);
+      // Grain jars made for this bucket are used up by packing it, and you pack when they look fully white, marked so
+      // or not; the message says when they weren't.
+      if (kindOf(pick.source) === 'grain' && pick.source.bucket && pick.source.bucket === bucketIdOf(grow)) {
+        const white = pick.source.stage === 'Ready';
+        also.push({ id: pick.source.id, stage: pick.source.stage, ...(pick.source.undo ? { undo: pick.source.undo } : {}) });
+        pick.source.stage = 'Finished';
+        delete pick.source.undo;
+        used = white ? ', now used up' : ', which weren’t marked fully white yet and are now used up';
+      }
+    }
     grow.packed ||= today;
     grow.stage = 'Colonizing';
-    message = `${name}: packed ${grow.packed === today ? 'today' : displayDate(grow.packed)}. It’s colonizing now.`;
-  } else if (action === 'pins' && (grow.stage === 'Colonizing' || grow.stage === 'Resting' || (grow.stage === 'Pinning' && !grow.pins))) {
+    message = `${name}: packed ${grow.packed === today ? 'today' : displayDate(grow.packed)}${pick.source ? ` with ${sourceName(pick.source)}${used}` : ''}. It’s colonizing now.${'source' in pick && !pick.source ? noSource : ''}`;
+  } else if (action === 'inoculated' && grow.stage === 'Prep' && (kind === 'grain' || kind === 'lc')) {
+    const pick = chosenSource(state, grow, from);
+    if (pick.ask) return ask;
+    grow.prepared ||= grow.started;
+    grow.started = today;
+    grow.stage = 'Colonizing';
+    takeSource(grow, pick.source);
+    message = pick.source
+      ? `${name}: inoculated today from ${sourceName(pick.source)}${hasValue(grow.passage) ? `, so it’s P${grow.passage}` : ''}.`
+      : `${name}: inoculated today.${noSource}`;
+  } else if (action === 'ready' && isCulture(grow) && (grow.stage === 'Colonizing' || grow.stage === 'Grain bag')) {
+    grow.ready = today;
+    grow.stage = 'Ready';
+    message = kind === 'grain' ? `${name}: fully white today. It’s ready${grow.bucket ? ` for ${grow.bucket}` : ''}.` : `${name}: ready today.${retireWords(state, grow)}`;
+  } else if (action === 'pins' && fruits(grow) && (grow.stage === 'Colonizing' || grow.stage === 'Resting' || (grow.stage === 'Pinning' && !grow.pins))) {
     const first = grow.pins;
     grow.pins ||= today;
     const moved = grow.stage !== 'Pinning';
     grow.stage = 'Pinning';
     message = first ? `${name}: pinning again. Its first pins stay ${displayDate(first)}.` : `${name}: pins today.${moved ? ' It’s pinning now.' : ''}`;
-  } else if (action === 'rest' && grow.stage === 'Fruiting') {
+  } else if (action === 'rest' && fruits(grow) && grow.stage === 'Fruiting') {
     grow.stage = 'Resting';
     message = `${name}: this flush is over. It’s resting now.`;
   } else if (action === 'finish' && !isClosed(grow)) {
     grow.stage = 'Finished';
-    message = `${name}: finished.`;
+    message = `${name}: ${isCulture(grow) ? 'used up' : 'finished'}.`;
   }
   if (!message) return ['', ''];
-  grow.undo = before;
-  return [message, grow.id];
+  const { before, added } = changesSince(saved, grow);
+  grow.undo = { action, date: today, stage: saved.stage, packed: saved.packed ?? '', pins: saved.pins ?? '', before, ...(added.length ? { added } : {}), ...(also.length ? { also } : {}) };
+  return message.endsWith(noSource) ? [message, grow.id, editFocus] : [message, grow.id];
+}
+
+// A jar with a role, ready today while an older jar of the same role and strain is still on the board, says to retire
+// the older one: the new Jar A after a restart, or a new Jar B.
+function retireWords(state, grow) {
+  if (!grow.role || kindOf(grow) !== 'lc') return '';
+  const older = state.grows.filter(other => other.id !== grow.id && kindOf(other) === 'lc' && other.role === grow.role && !isClosed(other)
+    && other.stage !== 'Prep' && sameStrain(other.species, grow.species) && String(other.started ?? '') <= String(grow.started ?? ''));
+  if (!older.length) return '';
+  return ` Tap Used up on ${older.map(other => other.name).join(' and ')} when you retire ${older.length === 1 ? 'it' : 'them'}.`;
+}
+
+// Ticks or unticks one step of a batch's prep list; the ticked steps are saved by key. Returns whether it saved.
+export function applyPrepTick(state, { id, step, checked }) {
+  const grow = state.grows.find(batch => batch.id === id);
+  if (!grow || !/^[a-z]+$/.test(step ?? '')) return false;
+  const ticked = new Set(grow.prep ?? []);
+  if (checked) ticked.add(step);
+  else ticked.delete(step);
+  grow.prep = [...ticked];
+  return true;
 }

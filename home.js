@@ -62,8 +62,8 @@ const topics = () => [
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
     [['Bucket handbook', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
-  ['jar', 'Your records', 'Every batch planned in grams and traced to its culture, the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
-    [['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
+  ['jar', 'Your records', 'Every batch on one board, from plates and broth to buckets, each traced to its culture; the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
+    [['My grows board', '#grows'], ['Your vault on the board', '#grows/lane-vault'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];
 
 // The big card at the top of home: the whole guide in the order a grower uses it, six stops, each
@@ -74,7 +74,7 @@ const guideStops = () => [
   ['learn', 'slant', 'Learn the why', `${cardIds.length} short cards, and the pages that go deeper.`, [['Learning cards', '#learn'], ['Your first kit', '#learn/start'], ['Choose a species', '#mushroom-tiers'], ['Why this route', '#grow-methods'], ['Sources', '#resources']]],
   ['lab', 'box', 'At the bench', 'Every session in the still-air box, in order, each with a card to print.', [['Cultivation Lab', '#lab'], ['Bench cards', '#cards'], ['Bench and methods', '#starter-lab'], ['Recipes', '#recipes'], ['Culture bank', '#culture-bank']]],
   ['grow', 'bucket', 'Grow and fix', 'What to do today, and what to do when something looks wrong.', [['Today', '#today'], ['Fix a problem', '#fix'], ['My setup', '#setup'], ['Calculators', '#calculators'], ['After the harvest', '#after-harvest']]],
-  ['records', 'jar', 'Keep records', 'Every batch planned in grams and traced to its culture, the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
+  ['records', 'jar', 'Keep records', 'Every batch on one board, from the plates to the buckets, traced to its culture; the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
 ];
 // The stop each stage of the route belongs to: the kit is getting ready, the bench work runs through
 // the first grain jars, and the bucket is growing.

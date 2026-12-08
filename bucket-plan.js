@@ -129,7 +129,7 @@ function setupSection(state) {
       <div><dt>Planning target</dt><dd>${kg(cycleG[0])}–${kg(cycleG[1])} kg a cycle</dd></div>
     </dl>
     ${bucketsTable(state)}
-    <p class="help">Start each bucket from its card in <a href="#grows">My grows</a> the day you inject its grain, and again for each new round once the last is finished or lost. A batch you add there yourself counts too, if its name begins with the bucket’s ID (${plan.buckets.join(', ')}) and its method is ${oysterMethod} or ${lionMethod}. This table fills in from those batches.</p>
+    <p class="help">Each bucket waits in <a href="#grows">My grows</a> under Not started: start its grain jars there the day their prep begins, and the bucket itself the day you heat its pellets. It comes back for each new round once the last is finished or lost. A batch you add there yourself counts too, if its name begins with the bucket’s ID (${plan.buckets.join(', ')}) and its method is ${oysterMethod} or ${lionMethod}. This table fills in from those batches.</p>
   </section>`;
 }
 

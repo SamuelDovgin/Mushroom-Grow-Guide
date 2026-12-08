@@ -10,10 +10,10 @@ export const routeData = {
   plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-08'],
   cards: ['Bench cards', 'One printable card for building the still-air box, then one for each session at the bench. Print one, prop it beside the box, and work down it with gloved hands.', 'Bench cards', '2026-12-05'],
   fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
-  today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-05'],
+  today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each batch.', 'Today', '2026-12-05'],
   'bucket-plan': ['Bucket handbook', 'Your living document for pearl oyster and lion’s mane in reusable buckets: your setup, the recipe, every step from pellets to the last flush, cleaning, and the records that revise it.', 'Bucket handbook', '2026-12-08'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
-  grows: ['My grows', 'A grow planner for every batch: the grams that go in, what to expect and when, and one tap for each stage it reaches.', 'My grows', '2026-12-08'],
+  grows: ['My grows', 'Every batch on one board, from the plates and broth to the grain jars, the buckets and the vault: each card moves lane to lane with one tap, with its prep, what to expect and when it’s ready.', 'My grows', '2026-12-08'],
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
   purchase: ['Shopping list', 'Four versions of your list, from making nearly everything yourself to buying the hard parts. What you still need is highlighted, what you have or aren’t buying is greyed out, and the total is what’s left to buy.', 'Shopping list', '2026-12-07'],
   trials: ['Trials', 'Small side-by-side tests that turn your buckets into evidence. Change one thing, keep the rest equal, weigh every flush.', 'Trials', '2026-12-08'],
@@ -76,7 +76,7 @@ export const anchorPrefix = {
 };
 
 // Pages where an in-page link scrolls instead of re-rendering.
-export const documentRoutes = new Set(['plan', 'cards', 'fix', 'today', 'records', 'trials', 'calculators', 'reference', 'learn', 'grow-methods',
+export const documentRoutes = new Set(['plan', 'cards', 'fix', 'today', 'records', 'grows', 'trials', 'calculators', 'reference', 'learn', 'grow-methods',
   'starter-lab', 'culture-bank', 'mushroom-tiers', 'after-harvest', 'kits', 'resources', 'paper-archive', 'decision-log', 'bank-log', 'start', 'lab', 'recipes', 'setup', 'still-air-box', 'bucket-plan',
   'substrate-energy']);
 

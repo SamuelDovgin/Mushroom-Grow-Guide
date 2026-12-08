@@ -3,6 +3,7 @@ import { sources } from './content.js';
 import { R } from './route.js';
 import { bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, substrateMix, spawnExpansion, scaleRecipe, ryeGain } from './calc.js';
 import { grainTools, refreshGrainTool } from './grain-hydration.js';
+import { fruits } from './planner-model.js';
 import { refreshEnergyTool } from './substrate-energy.js';
 
 export const link = key => `<a href="${sources[key][1]}">${sources[key][0]}</a>`;
@@ -69,8 +70,9 @@ const staggerCalculator = state => `<section class="panel grow-calculator" id="c
   <p class="help">Assumes about 3 weeks for a load of grain jars, pins about ${R.bucket.pinsWeeks} weeks after packing and about ${R.bucket.pickWeeks} weeks of picking, with Jar B refreshed every 6 weeks. Your own dates in My grows beat these estimates.</p>
 </section>`;
 
+// The cost per pound from the batches that fruit; grain, broth and plates go into a bucket, not onto the scale.
 function costFromRecords(state) {
-  const totals = harvestTotals(state?.grows ?? []);
+  const totals = harvestTotals((state?.grows ?? []).filter(fruits));
   if (!totals.batches) return '<p class="help">Once your batches have a cost and a harvest in <a href="#grows">My grows</a>, your real cost per pound shows here.</p>';
   return metrics([
     ['Harvested so far', grams(totals.grams)],

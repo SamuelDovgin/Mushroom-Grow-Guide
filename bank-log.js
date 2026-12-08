@@ -72,7 +72,8 @@ export function refreshBankPlan(form) {
 }
 
 /* ---------- Tracker ---------- */
-function entryStatus(entry, today = localDate()) {
+// [tone, status, next check, re-bank by] for an entry, by its storage type. My grows' Vault lane reads it too.
+export function entryStatus(entry, today = localDate()) {
   const [, , checkMonths, renewMonths] = storageTypes[entry.type] ?? storageTypes.water;
   return bankStatus(entry, checkMonths, renewMonths, today);
 }
@@ -168,15 +169,22 @@ export function submitBank(form, state) {
   return [existing ? 'Bank entry updated.' : 'Added to your culture bank.', entry.id];
 }
 
+// Logs one container of an entry as used, as "Use one" does here and a restart plate started in My grows does for its
+// vial. Returns whether there was one to use.
+export function useOne(entry, today = localDate()) {
+  if (!(entry.left > 0)) return false;
+  entry.left -= 1;
+  entry.log.push({ date: today, text: `Used one container · ${entry.left} left` });
+  return true;
+}
+
 export function bankAction(button, state, confirm) {
   const entry = state.bank.find(item => item.id === button.dataset.id);
   if (!entry) return null;
   const today = localDate();
   switch (button.dataset.bankAction) {
     case 'use':
-      if (entry.left <= 0) return null;
-      entry.left -= 1;
-      entry.log.push({ date: today, text: `Used one container · ${entry.left} left` });
+      if (!useOne(entry, today)) return null;
       return [`Logged one container used. ${entry.left} left.`, entry.id];
     case 'check-pass':
       entry.lastCheck = today;
@@ -198,7 +206,8 @@ export function bankLogPage(state) {
   const sections = [['tracker', 'What is in the bank'], ['planner', 'How long it lasts'], ['codes', 'Culture codes']];
   return docLayout(toc('bank-log', 'Bank log sections', sections), `
   <section class="lab-section">
-    ${sectionHeading('banklog-tracker', '01 / LOG', 'What is in the bank', `Log the ${R.bank.vials} vault vials and the ${R.bank.slants} backup slants as two entries on banking day. Tap “Use one” each time a restart opens a vial.`)}
+    ${sectionHeading('banklog-tracker', '01 / LOG', 'What is in the bank', `Log the ${R.bank.vials} vault vials and the ${R.bank.slants} backup slants as two entries on banking day. A restart plate started in My grows logs its vial here; tap “Use one” for any other container you open.`)}
+    <p class="help">Each entry also shows in the <a href="#grows/lane-vault">Vault lane of My grows</a>, with the same three buttons, and its check or re-bank joins the outlook there when it comes due. While this log is empty, “Banked today” on the vault’s row there adds the vials and the backup slants in one tap.</p>
     ${bankTracker(state)}
   </section>
   <section class="lab-section">

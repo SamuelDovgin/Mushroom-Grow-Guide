@@ -64,7 +64,7 @@ const cards = {
       ['Broth', `${R.broth.maltPercent}% light malt, under ${R.broth.maxMl} mL a jar`],
       ['Agar', `${R.agar.percent}% malt, ${R.agar.percent}% agar`]
     ],
-    label: 'Each broth jar: “Jar A” or “Jar B”, “blank” and the date. The plate sleeve and the vial jar: the date of the run.',
+    label: 'Each broth jar: “Jar A” or “Jar B”, “blank” and the date. The plate sleeve and the vial jar: the date of the run. In My grows, tap “Broth made today” on the rows for Jar A and Jar B.',
     check: [
       `Closed at room temperature: plates and broth ${R.pot.controlDays} days, vials ${R.pot.vialControlDays}.`,
       'Throw out, unopened, any plate that grows and any cloudy jar or vial.',
@@ -96,7 +96,7 @@ const cards = {
       ['Piece size', `About ${R.clone.pieceMm} mm`],
       ['Room', F]
     ],
-    label: `Plates <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session.`,
+    label: `Plates <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session. In My grows, tap “Cloned today” on the clone plates’ row.`,
     check: [
       'Daily, without opening: white, fuzzy growth leaving the tissue within a few days.',
       'Shiny, wet, colored or fuzzy green: that plate or piece is contaminated. Clean up from the best one.',
@@ -127,7 +127,7 @@ const cards = {
       ['Wedge', `About ${R.bank.plugMm} mm`],
       ['Room', F]
     ],
-    label: `<b>${code} · P2 · PL</b> and the date. This plate is the copy you bank.`,
+    label: `<b>${code} · P2 · PL</b> and the date. This plate is the copy you bank. In My grows, tap “Transferred today” on the clean-up plates’ row.`,
     check: [
       'In about a week: even white growth across the new plates.',
       `Bank when one is about two-thirds covered, about ${span(gap('bank'))} later.`,
@@ -154,7 +154,7 @@ const cards = {
       'Drop one more square into Jar A through its opened lid, then close it: the first working culture.',
       'Wipe each container with alcohol and label it.',
       'Most go in the fridge box; a few vials go to a second place, such as another fridge.',
-      'Log the vials and the slants as two entries in the Bank log.'
+      'Log the vials and the slants as two entries in the Bank log: in My grows, “Banked today” on the vault’s row adds both, and “Inoculated today” goes on Jar A’s card.'
     ],
     numbers: [
       ['Vials', `${R.bank.vials}, each ${R.bank.vialFillMl} mL water`],
@@ -199,7 +199,7 @@ const cards = {
       ['Room', F],
       ['Ready in', `${R.grain.weeks} weeks`]
     ],
-    label: `<b>${code} · P</b> (one more than Jar B) <b>· GR</b> and the date on each jar. After a vault restart that is P6. The control jar gets <b>Control</b> and the date.`,
+    label: `<b>${code} · P</b> (one more than Jar B) <b>· GR</b> and the date on each jar. After a vault restart that is P6. The control jar gets <b>Control</b> and the date. In My grows, tap “Grain prep started today” on the bucket’s row, then “Inoculated today” on the jars’ card.`,
     check: [
       'Within a week: white spreading from the port.',
       'The control jar stays clean. If it grows anything, the whole load failed.',
@@ -234,7 +234,7 @@ const cards = {
       ['Holes', `${R.parent.name} ${S.oyster.holes} × ${S.oyster.holeIn} in, rows at ${S.oyster.rowsIn.join(' and ')} in; ${lionName} ${S.lion.holes} × ${S.lion.holeIn} in at ${S.lion.atIn} in`],
       ['Colonize', `${S.colonizeF} °F, ${S.colonizeWeeks} weeks`]
     ],
-    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. Tap “Bucket packed today” on its card in My grows.`,
+    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. In My grows, tap “Pellets heated today” on its row the evening before and “Bucket packed today” on its card when you pack.`,
     check: [
       `White growth spreading to the holes over ${S.colonizeWeeks} weeks. Look through the holes; don’t open the lid.`,
       `When it is colonized or pins show, open the bag for more air and fruit it at ${S.fruitF} °F.`,

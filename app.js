@@ -1,5 +1,5 @@
 // Puts pages on screen and wires their events. Page HTML comes from pages.js; routes from site.js.
-import { initialState, saveState, localDate, submitJournal, displayDate } from './journal.js';
+import { initialState, saveState, localDate, submitJournal, displayDate, growForm } from './journal.js';
 import { refreshTool } from './tools.js';
 import { copyGrainTool } from './grain-hydration.js';
 import { filterPapers } from './paper-archive.js';
@@ -13,7 +13,7 @@ import { initEnergyPage } from './substrate-energy.js';
 import { addItems } from './cart.js';
 import { homePage } from './home.js';
 import { applyPlanAction } from './today.js';
-import { applyGrowAction } from './planner.js';
+import { applyGrowAction, applyPrepTick } from './planner.js';
 import { applyTrialAction } from './trials.js';
 import { backupJson, backupFileName, parseBackup } from './records.js';
 import { routeData, siteMap, primaryNav, navLabel, groupOf, groupHome, parseHash, anchorPrefix, documentRoutes } from './site.js';
@@ -46,6 +46,12 @@ function getRoute() {
 }
 
 const anchorTarget = (route, anchor) => anchor ? document.getElementById((anchorPrefix[route] ?? '') + anchor) : null;
+
+// Opens every fold around an element, so a link to a card inside a closed fold (a finished batch in My grows, a field
+// in a card's fold) has something to scroll to.
+function openAround(element) {
+  for (let fold = element?.parentElement?.closest('details'); fold; fold = fold.parentElement?.closest('details')) fold.open = true;
+}
 
 function focusTarget(target) {
   const heading = target.matches('h1, h2, h3') ? target
@@ -92,9 +98,16 @@ window.addEventListener('scroll', () => {
   tocFrame = requestAnimationFrame(() => { tocFrame = 0; updateToc(); });
 }, { passive: true });
 
+// The route on screen, so a redraw can tell that the page stays My grows.
+let shownRoute = '';
 function render({ navigate = false, message = '', batchId = '', focus = '' } = {}) {
   const [route, anchor] = getRoute();
   const isHome = route === 'home';
+  // A redraw of My grows, after a move or a save, keeps every card's fold that was open (a batch's Details and Edit
+  // batch, a vault card's Next check and history) open. Edit batch inside it closes, as do the other folds, unless
+  // what gets focus below is in one.
+  const keepOpen = route === 'grows' && shownRoute === 'grows' ? [...view.querySelectorAll('details.planner-more[open]')].map(fold => fold.id) : [];
+  shownRoute = route;
   view.hidden = isHome;
   home.hidden = !isHome;
   const group = groupOf(route);
@@ -112,6 +125,10 @@ function render({ navigate = false, message = '', batchId = '', focus = '' } = {
     view.innerHTML = `<header class="page-head"><p class="crumbs"><a href="#home">Home</a>${group && landing !== route ? `<span aria-hidden="true">/</span><a href="#${landing}">${group}</a>` : ''}</p><h1 tabindex="-1">${title}</h1><p class="page-intro">${intro}</p>${checked ? `<p class="checked-line">Last checked against the plan ${displayDate(checked)} · <a href="#decision-log">Decision log</a></p>` : ''}</header>` +
       '<p class="status" role="status" data-page-status></p>' + renderPage(route, state);
     if (message) view.querySelector('[data-page-status]').textContent = message;
+    for (const id of keepOpen) {
+      const fold = document.getElementById(id);
+      if (fold) fold.open = true;
+    }
     view.querySelectorAll('[data-tool]').forEach(refreshAnyTool);
     if (route === 'purchase') refreshPurchasePage(view, state.purchaseQuantities);
     if (route === 'culture-bank') initLifeChart(view);
@@ -123,15 +140,17 @@ function render({ navigate = false, message = '', batchId = '', focus = '' } = {
   document.title = isHome ? 'The Mushroom Lab | Home cultivation field guide' : routeData[route][0] + ' | The Mushroom Lab';
   if (batchId) {
     // On the batch's card, a planner move, an edit or a new batch focuses its heading, the weigh-out sheet its Save
-    // button, and a harvest the harvest log. Only the folds around what gets focus open, Finished and lost included.
+    // button, a harvest the harvest log, and a move whose message sends you to Edit batch that fold's button. The folds
+    // around what gets focus open too, Finished and lost included.
     const target = document.getElementById('batch-' + batchId)?.querySelector(focus || '.planner-harvests > summary');
-    for (let fold = target?.parentElement.closest('details'); fold; fold = fold.parentElement.closest('details')) fold.open = true;
+    openAround(target);
     target?.focus();
   }
   if (navigate) {
     const target = anchorTarget(route, anchor);
     if (target) {
       if (target.matches('details')) target.open = true;
+      openAround(target);
       focusTarget(target);
     } else {
       (isHome ? home.querySelector('h1') : view.querySelector('h1'))?.focus({ preventScroll: true });
@@ -298,6 +317,23 @@ view.addEventListener('change', event => {
     }
     persist();
   }
+  // A tick on a prep list in My grows saves with its batch.
+  if (dataset.prep) {
+    if (applyPrepTick(state, { id: dataset.id, step: dataset.prep, checked })) persist();
+    return;
+  }
+  // A batch form shows the fields of its method's kind, so a new Method redraws it with what was typed, and a field the
+  // new kind doesn't show goes, carrying nothing into the save.
+  const growFormElement = event.target.name === 'method' ? event.target.closest('form[data-form="grow"]') : null;
+  if (growFormElement) {
+    const grow = state.grows.find(batch => batch.id === growFormElement.dataset.id);
+    const holder = document.createElement('div');
+    holder.innerHTML = growForm(state, grow, Object.fromEntries(new FormData(growFormElement)));
+    const redrawn = holder.firstElementChild;
+    growFormElement.replaceWith(redrawn);
+    redrawn.querySelector('[name="method"]').focus();
+    return;
+  }
   if (dataset.task) {
     const today = localDate();
     state.tasks[today] ??= {};
@@ -389,14 +425,18 @@ view.addEventListener('click', event => {
   const bankButton = event.target.closest('[data-bank-action]');
   if (bankButton) {
     const result = bankAction(bankButton, state, window.confirm.bind(window));
-    if (result) redrawBank(result[0] + persist(), result[1]);
+    if (!result) return;
+    // A vault card on My grows' board redraws the board and keeps focus on its card; the Bank log redraws its tracker.
+    if (bankButton.closest('.planner-lane')) render({ message: result[0] + persist(), batchId: result[1] ? 'vault-' + result[1] : '', focus: 'h3' });
+    else redrawBank(result[0] + persist(), result[1]);
     return;
   }
-  // The grow planner's one-tap moves on My grows.
+  // The board's one-tap moves on My grows. A move that names a source sends the one chosen in the list beside it.
   const growButton = event.target.closest('[data-grow-action]');
   if (growButton) {
-    const [message, batchId] = applyGrowAction(state, { id: growButton.dataset.id, action: growButton.dataset.growAction });
-    if (message) render({ message: message + persist(), batchId, focus: 'h3' });
+    const from = growButton.closest('.planner-actions')?.querySelector('[data-grow-from]')?.value ?? '';
+    const [message, batchId, focus = 'h3'] = applyGrowAction(state, { id: growButton.dataset.id, action: growButton.dataset.growAction, from });
+    if (message) render({ message: message + persist(), batchId, focus });
     return;
   }
   const button = event.target.closest('[data-remove-grow], [data-remove-flush]');
@@ -555,6 +595,7 @@ window.addEventListener('hashchange', event => {
     }
     if (target && !target.hidden) {
       if (target.matches('details')) target.open = true;
+      openAround(target);
       focusTarget(target);
     } else {
       view.querySelector('h1').focus({ preventScroll: true });

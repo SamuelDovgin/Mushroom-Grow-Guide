@@ -31,7 +31,7 @@ export const taskText = {
 export const loopText = {
   grain: ['Next grain jars', `About every ${R.timing.nextBucketWeeks} weeks: a fresh load of grain jars from Jar B, so a new bucket is ready as the last one winds down.`, '#plan/next', `About every ${R.timing.nextBucketWeeks} weeks`],
   jarb: ['Refresh Jar B', `Every ${R.working.jarBMonths} months: a few mL of Jar A into fresh broth.`, '#plan/working', `Every ${R.working.jarBMonths} months`],
-  restart: ['Restart Jar A from the vault', `Every ${R.working.jarAMonths} months: one vault vial, then a plate, then a new Jar A. Tap “Use one” in the bank log.`, '#plan/restart', `Every ${R.working.jarAMonths} months`],
+  restart: ['Restart Jar A from the vault', `Every ${R.working.jarAMonths} months: one vault vial, then a plate, then a new Jar A. Start the plate from its row in My grows, which logs the vial in the bank log.`, '#plan/restart', `Every ${R.working.jarAMonths} months`],
   slants: ['Yearly check and fresh slants', `Open one extra vial to check it, and make ${R.bank.slants} fresh backup slants.`, '#plan/year', 'Once a year'],
   rebank: ['Re-bank', `Every ${R.bank.renewYears} years: revive a vial, clean it up on a plate, and cut a new vault.`, '#plan/year', `Every ${R.bank.renewYears} years`],
   backup: ['Save a backup file', 'Records, then “Save a backup file”. It keeps the bank log and harvests safe beyond this browser.', '#records/backup', 'About once a month']
@@ -75,7 +75,7 @@ export function runSheetList(state) {
 
 export function todayPage(state) {
   const plan = state.plan;
-  const sections = [['sheet', 'Run sheet'], ['care', 'Bucket care'], ['start', 'The clock']];
+  const sections = [['sheet', 'Run sheet'], ['care', 'Daily care'], ['start', 'The clock']];
   const startForm = `<form class="run-start" data-plan-form>
       <label>The day the kit arrived (or will) <input type="date" name="arrival" required value="${plan.arrival || R.parent.arrives}"></label>
       <div class="form-actions"><button class="button" type="submit">${plan.arrival ? 'Move the start date' : 'Start the clock'}</button></div>
@@ -85,7 +85,7 @@ export function todayPage(state) {
       <p>Enter the day your ${R.parent.name.toLowerCase()} kit arrives. The run sheet then dates every task: fruiting the kit, clone day, the vault, the first bucket and the first vault check, and keeps the repeating jobs on schedule after that.</p>
       ${startForm}
       <p class="help">Day 1 is the kit’s arrival. The kit fruits in ${R.timing.kitHarvest} while the bench gets ready, clone day is about day 10, and your own first bucket fruits about ${R.timing.bucketHarvest} in. <a href="#plan/order">Before then: the first order</a>.</p></section>
-      <section class="lab-section">${sectionHeading('today-care', '', 'Bucket care', 'Daily jobs for each active batch.')}${renderCare(state)}</section>`;
+      <section class="lab-section">${sectionHeading('today-care', '', 'Daily care', 'Daily jobs for each batch in My grows that has one, and anything expected now.')}${renderCare(state)}</section>`;
   }
   const upcoming = nextTasks(plan, localDate(), 3, state.backupAt);
   return docLayout(toc('today', 'Today sections', sections), `
@@ -95,7 +95,7 @@ export function todayPage(state) {
       ${runSheetList(state)}
     </section>
     <section class="lab-section">
-      ${sectionHeading('today-care', '02 / CARE', 'Bucket care', 'Daily jobs for each active batch in My grows.')}
+      ${sectionHeading('today-care', '02 / CARE', 'Daily care', 'Daily jobs for each batch in My grows that has one, and anything expected now.')}
       ${renderCare(state)}
     </section>
     <section class="lab-section">

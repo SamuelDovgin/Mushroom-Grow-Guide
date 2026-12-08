@@ -22,14 +22,23 @@ const { listedStage } = await import('../sources-page.js');
 const problems = [];
 const fail = (area, message) => problems.push(`${area}: ${message}`);
 
-// A state that exercises every page: a running clock, a bank, buckets with harvests and a trial.
+// A state that exercises every page: a running clock, a bank cut from the clean-up plates and not yet proven, Jar A and
+// Jar B, buckets with harvests, grain jars made for a bucket from Jar B, a bucket in prep, a restart plate from a vault
+// vial, a second culture's grain in prep and a trial.
 const state = withDefaults();
 applyPlanAction(state, { arrival: '2026-11-01' });
 applyPlanAction(state, { date: ['clone', '2026-11-10'] });
-state.bank.push({ id: 'bank1', log: [], lastCheck: '', strain: 'Pearl oyster', code: 'PO1', type: 'water', count: 20, left: 17, generation: 2, banked: '2026-11-20', location: '', notes: '' });
+state.bank.push({ id: 'bank1', log: [], lastCheck: '', strain: 'Pearl oyster', code: 'PO1', type: 'water', count: 20, left: 17, generation: 2, banked: '2026-11-20', location: '', notes: '', source: 'g5' });
 state.grows.push(
   { id: 'g1', name: 'Bucket 1', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Fruiting', started: '2026-11-05', packed: '2026-11-26', pins: '2026-11-28', expected: '', culture: 'PO1 · P2 · W01', passage: 5, loss: '', cost: 25, dry: 4536, notes: '', vendor: '', harvests: [{ id: 'h1', date: '2026-11-30', weight: 450 }] },
-  { id: 'g2', name: 'Bucket 2', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Lost', started: '2026-11-20', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: 'Green mold', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
+  { id: 'g2', name: 'Bucket 2', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Lost', started: '2026-11-20', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: 'Green mold', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g3', name: 'Grain jars for O2', species: 'Pearl oyster', method: 'Grain bag', stage: 'Colonizing', started: '2026-12-01', prepared: '2026-11-30', bucket: 'O2', count: 1, prep: ['soak', 'simmer'], source: 'g6', packed: '', pins: '', expected: '', culture: '', passage: 5, loss: '', cost: null, dry: 217, notes: '', vendor: '', harvests: [] },
+  { id: 'g4', name: 'O1', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Prep', started: '2026-12-07', prepared: '2026-12-07', prep: ['weigh'], packed: '', pins: '', expected: '', culture: '', passage: null, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g5', name: 'Clean-up plates', species: 'Pearl oyster', method: 'Agar plates', role: 'cleanup', count: 2, stage: 'Ready', started: '2026-11-12', ready: '2026-11-19', packed: '', pins: '', expected: '', culture: '', passage: 2, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g6', name: 'Jar B', species: 'Pearl oyster', method: 'Liquid culture jar', role: 'jarB', count: 1, stage: 'Ready', prepared: '2026-11-18', started: '2026-11-26', ready: '2026-12-05', prep: ['mix', 'lid', 'cook', 'clear'], source: 'g7', packed: '', pins: '', expected: '', culture: '', passage: 4, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g7', name: 'Jar A', species: 'Pearl oyster', method: 'Liquid culture jar', role: 'jarA', count: 1, stage: 'Colonizing', prepared: '2026-11-18', started: '2026-11-20', source: 'g5', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g8', name: 'Restart plate', species: 'Pearl oyster', method: 'Agar plates', role: 'restart', count: 1, stage: 'Colonizing', started: '2026-11-21', source: 'bank1', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g9', name: 'Grain jars for L1', species: 'Lion’s mane', method: 'Grain bag', stage: 'Prep', started: '2026-12-06', prepared: '2026-12-06', bucket: 'L1', count: 2, prep: ['soak'], packed: '', pins: '', expected: '', culture: '', passage: null, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
 state.trials.push({ id: 't1', template: 'baseline', started: '2026-11-26', a: 'g1', b: '', result: '', finished: '2026-12-01' });
 
 // Count which sources each page reads.

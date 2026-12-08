@@ -5,6 +5,7 @@ import { escape, displayDate, grams, localDate } from './journal.js';
 import { daysBetween, biologicalEfficiency } from './calc.js';
 import { sourcesLine } from './ui.js';
 import { countWords } from './bucket-holes.js';
+import { fruits } from './planner-model.js';
 
 const { oyster, lion, holeTest } = R.bucketPlan;
 
@@ -52,7 +53,9 @@ function armCell(label, grow) {
 function trialCard(state, trial) {
   const [, title, question, variable, control, measure, step] = templateById[trial.template];
   const grows = state.grows;
-  const select = arm => `<select data-trial-arm="${trial.id}:${arm}" aria-label="${arm === 'a' ? 'Changed' : 'Control'} batch"><option value="">Choose a batch</option>${grows.map(grow => `<option value="${grow.id}"${trial[arm] === grow.id ? ' selected' : ''}>${escape(grow.name)}</option>`).join('')}</select>`;
+  // An arm is a batch that fruits: grain, broth and plates have no harvest to compare. One already chosen stays listed.
+  const choices = arm => grows.filter(grow => fruits(grow) || grow.id === trial[arm]);
+  const select = arm => `<select data-trial-arm="${trial.id}:${arm}" aria-label="${arm === 'a' ? 'Changed' : 'Control'} batch"><option value="">Choose a batch</option>${choices(arm).map(grow => `<option value="${grow.id}"${trial[arm] === grow.id ? ' selected' : ''}>${escape(grow.name)}</option>`).join('')}</select>`;
   const a = grows.find(grow => grow.id === trial.a), b = grows.find(grow => grow.id === trial.b);
   const single = trial.template === 'baseline' || trial.template === 'pot';
   return `<article class="panel trial-card${trial.finished ? ' is-finished' : ''}" id="trial-${trial.id}">

@@ -136,6 +136,7 @@ button{cursor:pointer}
 .chip:hover{border-color:var(--green);color:var(--forest);background:#dce6d3}
 .small-button{color:var(--forest);background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:.2rem .65rem;font-size:.82rem;font-weight:650}
 .small-button:hover{border-color:var(--green)}
+.small-button:disabled{opacity:.55;border-color:var(--line-strong);cursor:not-allowed}
 .small-button.danger{color:#7a2d22;border-color:#dfb9b2}
 .small-button.danger:hover{background:#f8e3df}
 .price{font:1.9rem var(--serif);color:var(--forest)}
@@ -890,10 +891,43 @@ body.has-return .footer{padding-bottom:5rem}
 .pc-name{font-size:10.5px;fill:var(--muted)}
 .records-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
 .file-pick{display:grid;gap:.4rem;margin-top:.8rem;font-weight:650;color:var(--forest)}
-/* My grows, the grow planner (planner.js): a card's weigh-out and what to expect sit side by side when there's room and
-   stack on a phone; a not-started card is dashed; the planner's buttons are 44 px tall on touch screens. */
-.planner-group{margin-top:1.5rem}
-.planner-group>h2{margin-bottom:.8rem}
+/* My grows, the board (planner.js): a lane for each stage, its cards in a grid on a wide screen and one column on a
+   phone. A card takes the whole row only while it shows sheets: a bucket in prep, with its weigh-out, or a batch's card
+   with its fold open (a vault card's fold holds three lines, so it stays put). A card's face keeps its lines close; its weigh-out and what to expect sit side by side when there's
+   room and stack on a phone; a not-started card is dashed; the planner's buttons, lists, ticks and fold buttons are
+   44 px tall on touch screens. */
+.planner-outlook{margin-top:1.2rem}
+.planner-outlook ul{margin:.6rem 0 0;padding-left:1.1rem}
+.planner-outlook li{margin:.3rem 0;color:var(--muted)}
+.planner-outlook li a{font-weight:650}
+.planner-chips{margin:1.2rem 0 .4rem}
+.planner-count{display:inline-block;min-width:1.6em;margin-left:.15rem;padding:0 .4em;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.78rem;font-weight:700;line-height:1.5;text-align:center;color:var(--forest);font-family:inherit;vertical-align:middle}
+.planner-lane{margin-top:1.8rem;scroll-margin-top:calc(var(--header-h) + 1rem)}
+.planner-lane>h2{display:flex;align-items:center;gap:.45rem}
+.planner-lane>.help{margin:.2rem 0 .8rem}
+.planner-empty{padding:.8rem 1rem;border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted)}
+.planner-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.9rem;align-items:start}
+.planner-cards>.planner-card.is-wide,.planner-cards>.planner-card:not(.is-vault):has(>details[open]:not(.planner-harvests)){grid-column:1/-1}
+.planner-card{min-width:0;scroll-margin-top:calc(var(--header-h) + 1rem)}
+.planner-card h4{margin-top:.9rem;font-size:.95rem;color:var(--forest)}
+.record.planner-card>h3{margin-bottom:.2rem}
+.record.planner-card>p{margin-top:.25rem;line-height:1.45}
+.planner-card>.planner-kind{font-size:.88rem}
+.planner-card>.planner-next{color:var(--ink)}
+.planner-card>.planner-actions{margin-top:.6rem}
+.planner-card>details{margin-top:.5rem}
+.planner-more>summary{font-size:.92rem}
+.planner-sheets>.planner-prep{flex:1 1 17rem;min-width:0}
+.planner-prep{margin-top:.6rem}
+.planner-prep-list{list-style:none;padding:0;margin:.5rem 0 0}
+.planner-prep-list li{margin:.15rem 0}
+.planner-prep-list label{align-items:flex-start;color:var(--ink)}
+.planner-prep-list input{margin-top:.3rem;flex:none}
+.planner-prep-weigh{margin-top:.4rem}
+.planner-prep-weigh label{display:grid;gap:.3rem;max-width:14rem;font-weight:650;color:var(--forest)}
+.planner-from{display:inline-flex;align-items:center;gap:.4rem;flex:1 1 15rem;max-width:100%;font-size:.88rem;font-weight:650;color:var(--forest)}
+.planner-from select{flex:1 1 auto;width:auto;min-width:0}
+.planner-figures{margin-top:1.2rem}
 .record .planner-status{color:var(--ink)}
 .planner-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
 .planner-sheets{display:flex;flex-wrap:wrap;gap:0 1.2rem;align-items:flex-start}
@@ -903,7 +937,6 @@ body.has-return .footer{padding-bottom:5rem}
 .planner-table th,.planner-table td{padding:.45rem .5rem}
 .planner-table td[data-label="Target"]{white-space:nowrap}
 .planner-table input{max-width:7rem;padding:.35rem .5rem}
-.planner-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem;align-items:start}
 .record.is-planned{border-style:dashed;background:var(--sage-2)}
 .planner-fold{margin-top:1.2rem}
 .planner-fold>summary{cursor:pointer;font-weight:700;color:var(--forest)}
@@ -911,9 +944,11 @@ body.has-return .footer{padding-bottom:5rem}
 .planner-harvests .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
 .planner-optional{font-weight:400;color:var(--muted)}
 .planner-table .status-pill{white-space:nowrap}
-.planner-group>.stack+.help{margin-top:.8rem}
 @media (pointer:coarse){
-  .planner-actions .button,.planner-actions .small-button,.planner-card .form-actions .button{min-height:44px}
+  .planner-actions .button,.planner-actions .small-button,.planner-actions select,.planner-card .form-actions .button,.planner-card .form-actions .small-button,.planner-harvests li .small-button,.planner-chips .chip{min-height:44px}
+  .planner-card summary{min-height:44px;align-content:center}
+  .planner-prep-list label{min-height:44px;align-items:center}
+  .planner-prep-list input{margin-top:0}
 }
 /* On a phone each expectation is its name, its window and target on one line, and what was recorded only when there
    is something to show: a cell holding a dash is marked data-empty and left out, and one holding only a timing pill,
@@ -930,6 +965,21 @@ body.has-return .footer{padding-bottom:5rem}
   .planner-expect .planner-table td[data-pill]::before{content:none}
   .planner-expect .planner-table td[data-empty]{display:none}
 }
+/* A compact card's short table of what to expect reads as a list at any width: each expectation's name and its date,
+   then what was recorded when there is something to show. */
+.is-compact .planner-table,.is-compact .planner-table tbody,.is-compact .planner-table caption{display:block}
+.is-compact .planner-table{min-width:0}
+.is-compact .planner-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.is-compact .planner-table tr{display:block;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.is-compact .planner-table tr:last-child{border-bottom:0}
+.is-compact .planner-table th[scope=row]{display:block;padding:0 0 .1rem;border:0}
+.is-compact .planner-table td{display:inline;padding:0;border:0}
+.is-compact .planner-table td>div{display:inline}
+.is-compact .planner-table td::before{content:none}
+.is-compact .planner-table td[data-label="Recorded"]{display:block;margin-top:.2rem}
+.is-compact .planner-table td[data-label="Recorded"]::before{content:"Recorded";margin-right:.45rem;font-size:.78rem;font-weight:700;color:var(--muted)}
+.is-compact .planner-table td[data-pill]::before{content:none}
+.is-compact .planner-table td[data-empty]{display:none}
 .trial-card{margin-bottom:.8rem}
 .trial-card.is-finished{background:var(--sage-2)}
 .trial-card h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;color:var(--forest)}
