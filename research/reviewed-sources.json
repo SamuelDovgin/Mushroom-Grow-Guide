@@ -245,6 +245,13 @@
       "format": "xml.gz",
       "bytes": 26368,
       "sha256": "384d11802002d0c43a1e365f0e0d6016eb627d79a6624f62fa62e7f794b6f3c6"
+    },
+    "localPdf": {
+      "path": "source_docs/S09.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7660624.1/PMC7660624.1.pdf",
+      "format": "pdf",
+      "bytes": 4260258,
+      "sha256": "dd718e0a6e083a7d4a810b6e45e1a7e2ca4b4ad79d040f7c829660c1d278dcfa"
     }
   },
   {
@@ -701,7 +708,15 @@
     "finding": "Compared preservation durations and repeated subculture using fruiting body formation as an endpoint in cultivated Cordyceps.",
     "limits": "Cordyceps is a different crop. Its culture response cannot supply an oyster passage limit.",
     "pmcid": "PMC3769573",
-    "pmid": "24039498"
+    "pmid": "24039498",
+    "local": {
+      "path": "source_docs/S33.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3769573.1/PMC3769573.1.pdf",
+      "format": "pdf",
+      "bytes": 639752,
+      "sha256": "3e96320d15e39c9e6228ef95cd9cb4d2e9102ee76886fb57e671e657e270d4d4"
+    },
+    "license": "https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
     "id": "S34",
@@ -2219,6 +2234,95 @@
     "license": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
+    "id": "PMC10397519",
+    "title": "Oxidative damage from repeated tissue isolation for subculturing causes degeneration in Volvariella volvacea",
+    "year": 2023,
+    "doi": "10.3389/fmicb.2023.1210496",
+    "pmid": "37547686",
+    "authors": [
+      "Fengyun Zhao",
+      "Qiaoli Wang",
+      "XueMing An",
+      "Qiangfei Tan",
+      "Jianmin Yun",
+      "Yubin Zhang"
+    ],
+    "journal": "Frontiers in Microbiology",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10397519/",
+    "topics": [
+      "bank"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "review": "Appraised source",
+    "local": {
+      "path": "source_docs/PMC10397519.xml.gz",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10397519",
+      "format": "xml.gz",
+      "bytes": 22714,
+      "sha256": "e530acc7302682ec30172c5b2fe94bdd3ae24e69b494aa2abb3b89ff5b0d4fd3"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Repeated tissue isolation caused degeneration in paddy straw mushroom; supports restarting from the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    },
+    "localPdf": {
+      "path": "source_docs/PMC10397519.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10397519.1/PMC10397519.1.pdf",
+      "format": "pdf",
+      "bytes": 13188342,
+      "sha256": "d5d12684120ae541233a3272e37f42e1f49797fc216e1b4ff3c88cf81bc5cc70"
+    },
+    "finding": "A commercial paddy straw strain was re-cloned from its own fruit body 19 times (T1–T19). Yield rose for the first four clones (biological efficiency about 22% to 25%), fell from about T8, was 64.5% below the original at T18 (7.87%), and T19 formed no mushrooms. Mycelial growth rate changed far less: about 5% below the original at T12 and 16% below at T19.",
+    "limits": "Paddy straw mushroom, a warm-growing species that cannot be stored cold and degenerates fast; one strain. Each generation was a grow-out and a new tissue clone, not a plate transfer. Values between T0 and T18 are read from the published figures."
+  },
+  {
+    "id": "PMC11766388",
+    "title": "Molecular Mechanism During Mycelium Subculture Degeneration of Volvariella volvacea",
+    "year": 2024,
+    "doi": "10.3390/jof11010007",
+    "pmid": "39852427",
+    "authors": [
+      "Lidan Feng",
+      "Lujuan Wang",
+      "Yuanxi Lei",
+      "Jie Li",
+      "Fengyun Zhao"
+    ],
+    "journal": "Journal of Fungi",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11766388/",
+    "topics": [
+      "bank"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "review": "Appraised source",
+    "local": {
+      "path": "source_docs/PMC11766388.xml.gz",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11766388",
+      "format": "xml.gz",
+      "bytes": 20394,
+      "sha256": "89153ab6cc72f17de49b1077555612a0b4129892354c8f4a95c4c7eb9d38c830"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Subculture degeneration in paddy straw mushroom; background for the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    },
+    "localPdf": {
+      "path": "source_docs/PMC11766388.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11766388.1/PMC11766388.1.pdf",
+      "format": "pdf",
+      "bytes": 3843949,
+      "sha256": "4a2296a46da0ffbdeb291acc78fe8a8b77a23fd8ac78de0576f3a7ae4e8140d0"
+    },
+    "finding": "A paddy straw strain was subcultured on agar every 4 days and sampled every 4 months (M1–M5, about 30 transfers each). Biological efficiency was unchanged at M1, 54.7% lower at M2 and 80.7% lower at M3; M4 and M5 formed primordia but no mushrooms. Colony diameter shrank, and primordia came 5.8 days later by M5.",
+    "limits": "One strain of a fast-degenerating warm-season species. Transfer counts are derived from the stated 4-day schedule."
+  },
+  {
     "id": "PMC12111476",
     "title": "The Domestication and Cultivation of Pholiota adiposa and Its High-Temperature Adaptability: Enhancing the Utilization of Agricultural Residues and Grain Nutrition in Northeast China",
     "year": 2025,
@@ -2405,6 +2509,47 @@
     }
   },
   {
+    "id": "PMC13321679",
+    "title": "Parallel and comparative transcriptome and proteome provide insight into degeneration-related key candidates in Agaricus bisporus",
+    "year": 2026,
+    "doi": "10.1186/s12864-026-12813-9",
+    "pmid": "42106639",
+    "authors": [
+      "Yuanping Lu",
+      "Huiqing Zheng",
+      "Binrong Ke",
+      "Zhongjie Guo",
+      "Zhixin Cai",
+      "Zhiheng Zeng",
+      "Wenzhi Chen",
+      "Hui Zeng",
+      "Meiyuan Chen"
+    ],
+    "journal": "BMC Genomics",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13321679/",
+    "topics": [
+      "bank"
+    ],
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "review": "Appraised source",
+    "triage": {
+      "tag": "Watch",
+      "note": "Degeneration candidates in button mushroom; background for the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    },
+    "local": {
+      "path": "source_docs/PMC13321679.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13321679.1/PMC13321679.1.pdf",
+      "format": "pdf",
+      "bytes": 5998025,
+      "sha256": "c8adc425dfd250d2e8e658de6bb9ea30b51e8596c4a1bba2c032a6caea768b85"
+    },
+    "finding": "Degenerated button mushroom strains grew like the normal strain on agar but grew abnormally and did not fruit on compost. Transcriptome and proteome comparisons point to degeneration-related candidate genes.",
+    "limits": "Button mushroom on compost; the number of transfers was not the variable studied."
+  },
+  {
     "id": "PMC13364761",
     "title": "Preventive application of Delftia acidovorans suppresses Pseudomonas tolaasii-induced brown blotch in Pleurotus ostreatus",
     "year": 2026,
@@ -2501,6 +2646,42 @@
     "limits": "Five months and small samples; the −20 °C arm was a laboratory freezer. It cannot rate frost-free household freezers."
   },
   {
+    "id": "PMC5657973",
+    "title": "Transcriptome-wide analysis reveals the progress of Cordyceps militaris subculture degeneration",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0186279",
+    "pmid": "29073171",
+    "authors": [
+      "Juan Yin",
+      "Xiangdong Xin",
+      "Yujie Weng",
+      "Zhongzheng Gui"
+    ],
+    "journal": "PLoS ONE",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5657973/",
+    "topics": [
+      "bank"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "review": "Appraised source",
+    "local": {
+      "path": "source_docs/PMC5657973.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5657973.1/PMC5657973.1.pdf",
+      "format": "pdf",
+      "bytes": 1408486,
+      "sha256": "35c85d3ae2c59ccc9b192686e38bc37f61ce0604ab12a51403f4fac2ea032e36"
+    },
+    "triage": {
+      "tag": "Set aside",
+      "note": "Off-route: Cordyceps degeneration, which follows ascomycete mating-type biology unlike an oyster dikaryon.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    },
+    "finding": "Cordyceps militaris was cultured for six generations. Changes appeared from the third generation, fruiting bodies were much smaller at the fourth, and by the fifth only mycelium grew.",
+    "limits": "Cordyceps is an ascomycete whose degeneration is tied to its mating-type balance, so its speed does not transfer to oysters."
+  },
+  {
     "id": "PMC5658199",
     "title": "High temperature enhances the ability of Trichoderma asperellum to infect Pleurotus ostreatus mycelia",
     "year": 2017,
@@ -2530,5 +2711,139 @@
     },
     "finding": "Heat-treated P. ostreatus mycelium was more easily infected and covered by Trichoderma asperellum, and conidia from mycelium grown at 36 °C germinated better than at 28 °C.",
     "limits": "Plate and dual-culture experiments at 36 °C. It supports avoiding heat stress during colonization, not a specific temperature limit for bags."
+  },
+  {
+    "id": "PMC6733957",
+    "title": "Characteristics Analysis Reveals the Progress of Volvariella volvacea Mycelium Subculture Degeneration",
+    "year": 2019,
+    "doi": "10.3389/fmicb.2019.02045",
+    "pmid": "31551980",
+    "authors": [
+      "Xiao Chen",
+      "Zheng Zhang",
+      "Xiaoxia Liu",
+      "Bo Cui",
+      "Wentao Miao",
+      "Weiwei Cheng",
+      "Fengyun Zhao"
+    ],
+    "journal": "Frontiers in Microbiology",
+    "kind": "Research article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6733957/",
+    "topics": [
+      "bank"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "review": "Appraised source",
+    "local": {
+      "path": "source_docs/PMC6733957.xml.gz",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6733957",
+      "format": "xml.gz",
+      "bytes": 21696,
+      "sha256": "e2e299bc83626525123150fee6cb79b25b6eb4555cae5dd68ad065a5d45492bf"
+    },
+    "triage": {
+      "tag": "Watch",
+      "note": "Subculture degeneration in paddy straw mushroom; background for the vault.",
+      "date": "2026-12-01",
+      "method": "first pass by title and topic"
+    },
+    "localPdf": {
+      "path": "source_docs/PMC6733957.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6733957.1/PMC6733957.1.pdf",
+      "format": "pdf",
+      "bytes": 1269192,
+      "sha256": "5a1269f8df61aaac29be4dd915b37c1cd18fc204880c2786be3dc6c75ca98ff7"
+    },
+    "finding": "The same paddy straw strain was subcultured every 4 days for 18 months and sampled every 3 months (M1–M6). Mycelial growth rate rose from 0.0503 to 0.0534 cm/h at M1, then fell to 0.041 cm/h at M6, 18% below the original; biomass and nutrient contents fell too.",
+    "limits": "Measured mycelium and nutrients, not fruiting. One strain of a fast-degenerating species."
+  },
+  {
+    "id": "S109",
+    "year": null,
+    "topics": [
+      "bank",
+      "agar"
+    ],
+    "title": "Care and handling of cultures of the cultivated mushroom (Agaricus bisporus)",
+    "url": "https://plantpath.psu.edu/about/facilities/mushroom/cultures-spawn/care-handling.pdf",
+    "review": "Appraised source",
+    "kind": "Extension guidance",
+    "finding": "Penn State’s mushroom lab guide for Agaricus cultures: grow a received culture 2–4 weeks to confirm its typical traits, move it to fresh agar within 1–2 weeks, take pieces no larger than 3 × 3 mm from several areas but never the original center plug or a sector, check new transfers weekly for sectoring, store 4–6-week-old agar cultures at 4 °C for up to 4 months, transfer room-temperature cultures at least every 60 days, and keep cultures in liquid nitrogen, as the lab has since the early 1980s. “No method is available to determine the ultimate productivity of a culture on agar.”",
+    "limits": "Button mushroom practice from a university lab. It gives no passage limit, and its long-term step needs liquid nitrogen. Linked, not captured: no open license.",
+    "authors": [
+      "Daniel J. Royse",
+      "Vija Wilkinson"
+    ]
+  },
+  {
+    "id": "S110",
+    "year": null,
+    "topics": [
+      "liquid",
+      "bank"
+    ],
+    "title": "Liquid mycelium culture: recipe, professional method and mistakes to avoid",
+    "url": "https://lamycosphere.com/en/blogs/the-futur-is-fungi/culture-liquide-de-mycelium-recette-methode-pro-erreurs-a-eviter",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Advises working from a mother culture on agar or a slant, making separate working cultures for production, and labeling generations G0, G1, G2. Repeated liquid-to-liquid expansion raises the risk of genetic drift and declining vigor, and grain-to-grain expansion risks drift, senescence and latent contaminants. Gives no safe number of generations.",
+    "limits": "Supplier guidance with no data behind the limits. Linked, not captured: no open license."
+  },
+  {
+    "id": "S111",
+    "year": null,
+    "topics": [
+      "liquid",
+      "bank"
+    ],
+    "title": "Liquid Fungi frequently asked questions: culture generation and mother cultures",
+    "url": "https://liquidfungi.com/apps/frequently-asked-questions",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Mother cultures are kept on plates or slants at 39 °F and rotated out every three months; every liquid culture sold is G2, made directly from a living sample on a plate.",
+    "limits": "One vendor’s stated practice, not a test of how long its lines hold. Linked, not captured: no open license."
+  },
+  {
+    "id": "S112",
+    "year": null,
+    "topics": [
+      "bank",
+      "substrate"
+    ],
+    "title": "Fungi Perfecti mushroom grain spawn: getting started",
+    "url": "https://fungi.com/blogs/articles/mushroom-grain-spawn",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Sells only first- or second-generation grain masters, each expandable up to 1,000 times its mass, and describes expanding grain ten times and then each second-generation bag ten times, so one bag makes 100.",
+    "limits": "Vendor guidance; it does not measure yield across those generations. Linked, not captured: no open license."
+  },
+  {
+    "id": "S113",
+    "year": 2023,
+    "topics": [
+      "substrate",
+      "pressure"
+    ],
+    "title": "Out-Grow: How to grow oyster mushrooms, step by step",
+    "url": "https://www.out-grow.com/blogs/growing-mushrooms/how-to-grow-oyster-mushrooms",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "For grain spawn, weighs 200–250 g of dry rye berries for each quart jar, with gypsum at 2% of the dry grain. Soaks the rye 24 hours, simmers it 10 minutes, dries the surface for about an hour and fills quart jars half to three-quarters full without packing. Sterilizes the jars 2–2.5 hours at 15 psi.",
+    "limits": "A supplier’s how-to, not a trial: it gives no hydrated weight, moisture or colonization result for that fill. Its sterilizing time is longer than the 90–120 minutes in S114. The page is dated 2023 and was revised in June 2026; read on 8 December 2026. Linked, not captured: no open license."
+  },
+  {
+    "id": "S114",
+    "year": 2022,
+    "topics": [
+      "substrate",
+      "pressure"
+    ],
+    "title": "Magic Mycology: How to make perfect grain spawn every time",
+    "url": "https://magic-mycology.com/how-to-make-perfect-grain-spawn-every-time/",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Gives 200 g of rye berries (1 cup) with 220 mL of distilled water as the ratio that makes one quart jar, and one quart of dry grain for every three quart jars of finished spawn. Soaks the grain 12–24 hours, simmers it 10–15 minutes, dries it 1–3 hours and fills jars two-thirds to three-quarters full. Sterilizes 90–120 minutes at 15 psi.",
+    "limits": "A supplier’s how-to, not a trial. The 220 mL of water is given beside a soak that submerges the grain, so the page does not say how the two fit together, and it gives no hydrated weight for the jar. Read on 8 December 2026. Linked, not captured: no open license."
   }
 ]

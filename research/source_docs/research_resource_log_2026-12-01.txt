@@ -4462,3 +4462,9 @@ Class: vendor guidance
 Used in: plan grain step, grain bench card, bucket handbook, calculators ("Grain spawn hydration" and "Size a bucket")
 Finding: Out-Grow's oyster guide weighs 200–250 g of dry rye berries for each quart jar, filled half to three-quarters full after a soak and simmer. Magic Mycology's grain spawn guide makes one quart jar from 200 g of rye. Both were read on the live pages on 2026-12-08.
 Limits: Practice, not trials: neither gives a hydrated weight or a colonization result for that fill. Their sterilizing times at 15 psi differ (2–2.5 hours and 90–120 minutes). Neither carries an open license, so each stays a link and no copy is kept.
+
+[UPKEEP-2026-12-08] Appraised-source data brought back in step with the catalog
+Class: archive maintenance
+Used in: reviewed-sources.json
+Finding: reviewed-sources.json was last written on 1 December 2026 and held 114 of the catalog's appraised records. It is now the appraised subset of catalog.json again, 125 records in catalog order. That adds S109–S112 and PMC10397519, PMC11766388, PMC13321679, PMC5657973 and PMC6733957, all appraised on 2 December, with S113–S114, and it copies the local-file fields S09 and S33 gained that day.
+Limits: A copy of the catalog's records, with no new appraisal. No page or script reads the file.

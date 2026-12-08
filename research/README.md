@@ -51,4 +51,4 @@ Topic 12 uses topic-local source IDs E01 onward and adds no records to the core 
 
 For the state of evidence on any card, start with its audit row and visit the appraised source. For a new source, keep a stable ID, study design, organism or equipment identification, endpoint, limitation and preservation status. Report changing vendor prices or instructions with a new observation date. Store and hash full text only where the available terms permit redistribution. Records are never removed: a newer finding is added beside an older one, and a record judged off-route is tagged Set aside, not deleted.
 
-The December 2 addition uses topic-local IDs M01 onward so its records do not renumber or replace the core S01–S112 records or the existing PMC queue. It links back to overlapping material already in the core catalog.
+The December 2 addition uses topic-local IDs M01 onward so its records do not renumber or replace the core S01–S114 records or the existing PMC queue. It links back to overlapping material already in the core catalog.
