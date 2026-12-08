@@ -234,7 +234,7 @@ const cards = {
       ['Holes', `${R.parent.name} ${S.oyster.holes} × ${S.oyster.holeIn} in; ${lionName} ${S.lion.holes} × ${S.lion.holeIn} in`],
       ['Colonize', `${S.colonizeF} °F, ${S.colonizeWeeks} weeks`]
     ],
-    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. Start its entry in My grows with a name that begins with that ID.`,
+    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. Tap “Bucket packed today” on its card in My grows.`,
     check: [
       `White growth spreading to the holes over ${S.colonizeWeeks} weeks. Look through the holes; don’t open the lid.`,
       `When it is colonized or pins show, open the bag for more air and fruit it at ${S.fruitF} °F.`,

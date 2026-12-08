@@ -13,7 +13,7 @@ export const routeData = {
   today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each bucket.', 'Today', '2026-12-05'],
   'bucket-plan': ['Bucket handbook', 'Your living document for pearl oyster and lion’s mane in reusable buckets: your setup, the recipe, every step from pellets to the last flush, cleaning, and the records that revise it.', 'Bucket handbook', '2026-12-07'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
-  grows: ['My grows', 'Each grain bag and bucket, traced to the culture it came from, with every pick weighed.', 'My grows', '2026-12-02'],
+  grows: ['My grows', 'A grow planner for every batch: the grams that go in, what to expect and when, and one tap for each stage it reaches.', 'My grows', '2026-12-08'],
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
   purchase: ['Shopping list', 'Four versions of your list, from making nearly everything yourself to buying the hard parts. What you still need is highlighted, what you have or aren’t buying is greyed out, and the total is what’s left to buy.', 'Shopping list', '2026-12-07'],
   trials: ['Trials', 'Small side-by-side tests that turn your buckets into evidence. Change one thing, keep the rest equal, weigh every flush.', 'Trials', '2026-12-01'],

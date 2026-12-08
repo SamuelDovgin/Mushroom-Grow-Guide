@@ -13,6 +13,7 @@ import { initEnergyPage } from './substrate-energy.js';
 import { addItems } from './cart.js';
 import { homePage } from './home.js';
 import { applyPlanAction } from './today.js';
+import { applyGrowAction } from './planner.js';
 import { applyTrialAction } from './trials.js';
 import { backupJson, backupFileName, parseBackup } from './records.js';
 import { routeData, siteMap, primaryNav, navLabel, groupOf, groupHome, parseHash, anchorPrefix, documentRoutes } from './site.js';
@@ -91,7 +92,7 @@ window.addEventListener('scroll', () => {
   tocFrame = requestAnimationFrame(() => { tocFrame = 0; updateToc(); });
 }, { passive: true });
 
-function render({ navigate = false, message = '', batchId = '' } = {}) {
+function render({ navigate = false, message = '', batchId = '', focus = '' } = {}) {
   const [route, anchor] = getRoute();
   const isHome = route === 'home';
   view.hidden = isHome;
@@ -121,9 +122,11 @@ function render({ navigate = false, message = '', batchId = '' } = {}) {
   }
   document.title = isHome ? 'The Mushroom Lab | Home cultivation field guide' : routeData[route][0] + ' | The Mushroom Lab';
   if (batchId) {
-    const record = document.getElementById('batch-' + batchId);
-    record?.querySelector('details')?.setAttribute('open', '');
-    record?.querySelector('summary')?.focus();
+    // On the batch's card, a planner move, an edit or a new batch focuses its heading, the weigh-out sheet its Save
+    // button, and a harvest the harvest log. Only the folds around what gets focus open, Finished and lost included.
+    const target = document.getElementById('batch-' + batchId)?.querySelector(focus || '.planner-harvests > summary');
+    for (let fold = target?.parentElement.closest('details'); fold; fold = fold.parentElement.closest('details')) fold.open = true;
+    target?.focus();
   }
   if (navigate) {
     const target = anchorTarget(route, anchor);
@@ -308,6 +311,10 @@ view.addEventListener('change', event => {
   }
 });
 
+// Where focus lands on the batch's card after a My grows form saves: the weigh-out's Save button, the card's heading
+// after an edit or a new batch, and otherwise (a harvest) the harvest log.
+const focusAfterSave = { weigh: '[data-form="weigh"] button', grow: 'h3' };
+
 view.addEventListener('submit', event => {
   const form = event.target;
   event.preventDefault();
@@ -320,7 +327,7 @@ view.addEventListener('submit', event => {
   if (!form.dataset.form) return;
   const message = submitJournal(form, state);
   if (message.endsWith('added.') || message.endsWith('updated.') || message.endsWith('saved.')) {
-    render({ message: message + persist(), batchId: form.dataset.id ?? state.grows[0].id });
+    render({ message: message + persist(), batchId: form.dataset.id ?? state.grows[0].id, focus: focusAfterSave[form.dataset.form] ?? '' });
   } else {
     view.querySelector('[data-page-status]').textContent = message;
   }
@@ -383,6 +390,13 @@ view.addEventListener('click', event => {
   if (bankButton) {
     const result = bankAction(bankButton, state, window.confirm.bind(window));
     if (result) redrawBank(result[0] + persist(), result[1]);
+    return;
+  }
+  // The grow planner's one-tap moves on My grows.
+  const growButton = event.target.closest('[data-grow-action]');
+  if (growButton) {
+    const [message, batchId] = applyGrowAction(state, { id: growButton.dataset.id, action: growButton.dataset.growAction });
+    if (message) render({ message: message + persist(), batchId, focus: 'h3' });
     return;
   }
   const button = event.target.closest('[data-remove-grow], [data-remove-flush]');

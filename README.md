@@ -27,6 +27,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps and [route.js](route.js) (`R.bucketPlan`) for the recipe and dimensions |
 | Substrate energy explorer (`#substrate-energy`) | `substrate-energy.js` (page), `energy-model.js` (model), `energy-data.js` (parameters and evidence rows), `energy-charts.js` (charts), `sources-energy.js` (its sources); tests in `tests/energy.test.mjs` |
 | Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
+| My grows, the grow planner (`#grows`) | `planner.js` (the page and its one-tap moves), `planner-model.js` (each batch’s recipe, windows, flushes and standing; pure); tests in `tests/planner.test.mjs` (model) and `tests/journal.test.mjs` (page and moves) |
 | Pure calculations | `calc.js` (covered by `tests/`) |
 | Fix page and bench cards | `fix.js`, `session-cards.js` |
 | Prices and the first order | `purchase-catalog.js` (each price carries its checked date), `cart.js` |
@@ -38,4 +39,4 @@ Records (journal, bank log, run sheet, trials) are saved in the browser. The Rec
 
 ## Improving the site
 
-[IMPROVEMENTS.md](IMPROVEMENTS.md) is the audit of 2026-12-08: where the app needs the most work, the changes ranked by how much they help, and the design for a grow planner with expectations and gram weights.
+[IMPROVEMENTS.md](IMPROVEMENTS.md) is the audit of 2026-12-08: where the app needs the most work, the changes ranked by how much they help, and the design the grow planner in My grows was built from, with what is built so far.

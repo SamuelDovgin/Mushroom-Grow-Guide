@@ -1,10 +1,10 @@
 import { R } from './route.js';
-import { passageSeries, harvestTotals, addDays } from './calc.js';
+import { passageSeries } from './calc.js';
+import { stages, methods, kindOf, isBucket, isClosed, stageLabel, stageText, statusOf } from './planner-model.js';
 
-export const stages = ['Grain bag', 'Colonizing', 'Pinning', 'Fruiting', 'Resting', 'Finished', 'Lost'];
-const lionBucketMethod = 'Lion’s mane bucket';
-export const methods = ['Oyster bucket', lionBucketMethod, 'Grain bag', 'Small test bag', 'Ready-to-fruit kit', 'Outdoor bed or log'];
-export const isBucketGrow = grow => grow.method === 'Oyster bucket' || grow.method === lionBucketMethod;
+// The stored stage and method names live in planner-model.js, beside the kinds read from them.
+export { stages, methods };
+export const isBucketGrow = isBucket;
 export const lossCauses = ['', 'Green mold', 'Bacteria or a sour smell', 'Never colonized', 'No pins', 'Dried out', 'Other'];
 export const gramsPerPound = 453.59237;
 export const usd = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
@@ -64,36 +64,46 @@ const lionBucketTasks = {
   Pinning: ['Give the pins indirect light and fresh air, and mist the cover if it is drying'],
   Fruiting: ['Check under the cover morning and evening', 'Harvest when teeth have developed and the head is still firm and pale, then weigh it']
 };
+// A ready-to-fruit kit, in the run sheet's words (today.js).
+const kitTasks = {
+  ...stageTasks,
+  Pinning: [`Mist under the flaps twice a day, ${R.kit.sprays} sprays each time`, 'Keep the kit in its box, in indirect light and out of direct sun'],
+  Fruiting: [`Mist under the flaps twice a day, ${R.kit.sprays} sprays each time`, `Twist clusters off at the base when the caps are ${R.kit.capIn} inches across, then weigh them`],
+  Resting: ['For a bonus crop, repeat the set-up on the other side of the bag: cut, scratch, soak, mist', 'Watch where you scratched for new pins']
+};
 
 export const yieldOf = grow => grow.harvests.reduce((total, flush) => total + flush.weight, 0);
 
-// When pins and picking are expected for a bucket, from its packing date.
-function windows(grow) {
-  if (grow.stage === 'Finished' || grow.stage === 'Lost') return null;
-  if (grow.expected) return [grow.expected, grow.expected];
-  if (grow.method === lionBucketMethod) return null;
-  if (grow.method === 'Ready-to-fruit kit' && !grow.harvests.length) return [addDays(grow.started, 7), addDays(grow.started, 21)];
-  if (grow.packed) return [addDays(grow.packed, R.bucket.pinsWeeks * 7), addDays(grow.packed, (R.bucket.pinsWeeks + R.bucket.pickWeeks) * 7)];
-  return null;
+// A date window as text: one date, "Mar 5 to Mar 19, 2027" within a year, or "Dec 29, 2026 to Jan 12, 2027" across one.
+const monthDay = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+export const windowText = (from, to) => from === to ? displayDate(from)
+  : `${from.slice(0, 4) === to.slice(0, 4) ? monthDay(from) : displayDate(from)} to ${displayDate(to)}`;
+// A milestone's window before the date it counts from exists: "1–3 weeks after packing".
+export const spanText = ({ span: [low, high], unit, after }) => `${low === high ? low : `${low}–${high}`} ${unit} after ${after}`;
+
+// The next thing a batch expects, in a few words, for its card in My grows and Today's care list: "first flush expected
+// Mar 5, 2027 to Mar 19, 2027", or, once that window has passed with nothing recorded, when it was due. First pins
+// are what record a bucket as colonized, so a late one says so.
+export function expectText(next) {
+  if (!next) return '';
+  const what = next.key === 'colonized' ? 'fully colonized' : next.label.toLowerCase();
+  if (next.timing === 'late') return `${what} expected by ${displayDate(next.to)}, ${next.key === 'colonized' ? 'and no pins' : 'nothing'} recorded yet`;
+  return `${what} expected ${next.from ? windowText(next.from, next.to) : spanText(next)}`;
 }
 
-function windowLabel(window) {
-  if (window[0] === window[1]) return displayDate(window[0]);
-  return displayDate(window[0]) + ' to ' + displayDate(window[1]);
+// A select's options. label gives the words shown for a value; a value shown in other words carries its own value.
+function options(values, selected, label = value => value) {
+  return values.map(value => '<option' + (label(value) !== value ? ' value="' + escape(value) + '"' : '') + (value === selected ? ' selected' : '') + '>' + escape(label(value)) + '</option>').join('');
 }
 
-function options(values, selected) {
-  return values.map(value => '<option' + (value === selected ? ' selected' : '') + '>' + escape(value) + '</option>').join('');
-}
-
-function numberInput(name, value = '', extra = '') {
+export function numberInput(name, value = '', extra = '') {
   return '<input type="number" name="' + name + '" min="0" max="1000000" step="any" value="' + escape(value) + '" ' + extra + '>';
 }
 
 // Codes from the bank log, offered as suggestions in the culture field.
 const cultureCodes = state => [...new Set([`${R.parent.code} · P0 · kit`, `${R.second.code} · P0 · kit`, ...state.bank.map(entry => [entry.code || entry.strain, 'P' + entry.generation, entry.type === 'water' ? 'W' : entry.type === 'slant' ? 'S' : entry.type.toUpperCase()].join(' · '))])];
 
-function growForm(state, grow) {
+export function growForm(state, grow) {
   const today = localDate();
   const id = grow?.id ?? 'new';
   return `<form data-form="grow" ${grow ? 'data-id="' + grow.id + '"' : ''}>
@@ -101,7 +111,7 @@ function growForm(state, grow) {
       <label>Batch name <input name="name" required maxlength="80" placeholder="Bucket 1" value="${escape(grow?.name)}"></label>
       <label>Strain <input name="species" required maxlength="80" value="${escape(grow?.species ?? R.parent.name)}"></label>
       <label>Method <select name="method">${options(methods, grow?.method ?? 'Oyster bucket')}</select></label>
-      <label>Stage <select name="stage">${options(stages, grow?.stage ?? 'Grain bag')}</select></label>
+      <label>Stage <select name="stage">${options(stages, grow?.stage ?? 'Grain bag', stageText)}</select></label>
       <label>Started (grain injected or kit opened) <input name="started" type="date" required max="${today}" value="${grow?.started ?? today}"></label>
       <label>Bucket packed <input name="packed" type="date" max="${today}" value="${grow?.packed ?? ''}"></label>
       <label>First pins <input name="pins" type="date" max="${today}" value="${grow?.pins ?? ''}"></label>
@@ -116,39 +126,8 @@ function growForm(state, grow) {
       <label>Notes <textarea name="notes" maxlength="1500" rows="2" placeholder="Water added, room temperature, anything unusual">${escape(grow?.notes)}</textarea></label>
     </div>
     <p class="help">The P number counts transfers: the mushroom you cloned P0, the clone plates P1, the clean-up plate and the vault P2. The first Jar A, from the clean-up plate, is P3, Jar B P4 and its grain P5; after a restart, plate P3, Jar A P4, Jar B P5, grain P6. A kit you fruit is the P0 mushroom itself.</p>
-    <div class="form-actions"><button class="button" type="submit">${grow ? 'Save changes' : 'Add batch'}</button></div>
+    <div class="form-actions"><button class="button" type="submit"${grow ? ` aria-label="Save changes to ${escape(grow.name)}"` : ''}>${grow ? 'Save changes' : 'Add batch'}</button></div>
   </form>`;
-}
-
-function growRecord(state, grow) {
-  const weight = yieldOf(grow);
-  const window = windows(grow);
-  // A kit or an outdoor bed is started, not injected, and its P number isn't a grain's.
-  const injected = grow.method !== 'Ready-to-fruit kit' && grow.method !== 'Outdoor bed or log';
-  const metrics = [
-    grams(weight),
-    weight > 0 && grow.cost !== null && grow.cost !== undefined ? usd(grow.cost * gramsPerPound / weight) + '/lb' : '',
-    grow.dry > 0 && weight > 0 ? (100 * weight / grow.dry).toFixed(1) + '% biological efficiency' : ''
-  ].filter(Boolean).join(' · ');
-  const dates = [[injected ? 'Injected' : 'Started', grow.started], ['Packed', grow.packed], ['First pins', grow.pins]].filter(([, date]) => date).map(([label, date]) => `${label} ${displayDate(date)}`).join(' · ');
-  const lineage = [grow.culture ? 'From ' + escape(grow.culture) : '', grow.jarA ? 'via ' + escape(grow.jarA) : '', grow.jarB ? escape(grow.jarB) : '', grow.passage !== null && grow.passage !== undefined && grow.passage !== '' ? (injected ? 'grain at P' : 'P') + grow.passage : ''].filter(Boolean).join(', ');
-  return `<article class="record${grow.stage === 'Lost' ? ' is-lost' : ''}" id="batch-${grow.id}">
-    <h3>${escape(grow.name)}${grow.stage === 'Lost' ? ' <span class="status-pill late">Lost</span>' : ''}</h3>
-    <p>${escape(grow.species)} · ${escape(grow.method)} · ${escape(grow.stage)}</p>
-    ${lineage ? `<p class="lineage">${lineage}</p>` : ''}
-    <p>${dates}</p>
-    <p>${metrics}${window ? ' · Expected ' + windowLabel(window) : ''}</p>
-    ${grow.loss ? `<p class="loss">Lost to: ${escape(grow.loss)}. <a href="#fix">What to change next time</a></p>` : ''}
-    ${grow.notes ? '<p>' + escape(grow.notes) + '</p>' : ''}
-    <details><summary>${grow.harvests.length ? 'Harvest log (' + grow.harvests.length + ')' : 'Log a harvest'}</summary>
-      ${grow.harvests.length ? '<ul>' + grow.harvests.map(flush => `<li>${displayDate(flush.date)} · ${grams(flush.weight)} <button class="small-button" type="button" data-remove-flush="${flush.id}" data-id="${grow.id}" aria-label="Remove ${grams(flush.weight)} harvest from ${displayDate(flush.date)}">Remove</button></li>`).join('') + '</ul>' : ''}
-      <form data-form="harvest" data-id="${grow.id}">
-        <div class="fields"><label>Harvest date <input type="date" name="date" min="${grow.started}" max="${localDate()}" value="${localDate()}" required></label><label>Fresh weight (g) <input type="number" name="weight" min="0.1" max="1000000" step="any" required></label></div>
-        <div class="form-actions"><button class="button" type="submit">Save harvest</button></div>
-      </form>
-    </details>
-    <details><summary>Edit batch</summary>${growForm(state, grow)}<div class="form-actions"><button class="small-button" type="button" data-remove-grow="${grow.id}">Delete batch</button></div></details>
-  </article>`;
 }
 
 // Grams per kilogram of dry pellets for each bucket, labeled with its transfer count, so a
@@ -173,47 +152,57 @@ export function passageChart(grows) {
   <tbody>${points.map(point => `<tr><th scope="row">${escape(point.name)}</th><td>${displayDate(point.started)}</td><td>${point.passage !== null && point.passage !== '' ? 'P' + point.passage : '—'}</td><td>${grams(point.grams)}</td><td>${point.perKg !== null ? Math.round(point.perKg) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
-export function renderGrows(state) {
-  const active = state.grows.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost');
-  const totals = harvestTotals(state.grows);
-  const today = localDate();
-  const next = active.map(windows).filter(window => window && window[1] >= today).sort((a, b) => a[0].localeCompare(b[0]))[0];
-  return `<dl class="metrics metrics-4"><div><dt>Active batches</dt><dd>${active.length}</dd></div><div><dt>Total harvested</dt><dd>${grams(totals.grams)}</dd></div><div><dt>Cost per pound</dt><dd>${totals.perPound ? usd(totals.perPound) : '—'}</dd></div><div><dt>Next harvest window</dt><dd>${next ? windowLabel(next) : '—'}</dd></div></dl>
-    <div class="two"><section class="panel"><h2>Add a batch</h2>${growForm(state)}<p class="help">Saved in this browser. <a href="#records/backup">Save a backup file</a> · <a href="#today">Today’s tasks</a></p></section>
-    <section class="stack" aria-label="Your batches">${state.grows.length ? state.grows.map(grow => growRecord(state, grow)).join('') : '<div class="panel"><h2>No batches yet</h2><p>Add the kit the day you open it, and each load of grain jars the day you inoculate it. Update a batch when you pack the bucket and each time you pick.</p></div>'}</section></div>
-    <section class="lab-section" aria-labelledby="passage-title"><h2 id="passage-title">Harvest by transfer count</h2>${passageChart(state.grows)}</section>`;
-}
-
-// Daily care for every active batch, by stage. Shown on the Today page.
+// Daily care for every active batch, by stage, under the next thing it expects. Shown on the Today page.
 export function renderCare(state) {
   const today = localDate();
-  const active = state.grows.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost');
-  if (!active.length) return '<div class="panel"><p>Add a batch in <a href="#grows">My grows</a> to see its daily care here.</p></div>';
+  const active = state.grows.filter(grow => !isClosed(grow));
+  if (!active.length) return '<div class="panel"><p>Start the kit or a bucket from its card in <a href="#grows">My grows</a> to see its daily care here.</p></div>';
   const checked = state.tasks[today] ?? {};
   const tasks = grow => {
-    const byStage = grow.method === lionBucketMethod ? lionBucketTasks : stageTasks;
+    const kind = kindOf(grow);
+    const byStage = kind === 'lion' ? lionBucketTasks : kind === 'kit' ? kitTasks : stageTasks;
     return (byStage[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task]);
   };
   const all = active.flatMap(tasks);
   const completed = all.filter(([id]) => checked[id]).length;
   return `<section class="stack"><div class="panel"><h3>${displayDate(today)}</h3><p id="task-count">${completed} of ${all.length} tasks complete</p><progress id="task-progress" aria-label="Daily care progress" value="${completed}" max="${all.length}"></progress></div>
     ${active.map(grow => {
-      const window = windows(grow);
+      const planned = grow.expected && grow.expected >= today ? `harvest planned ${displayDate(grow.expected)}` : '';
+      const line = [escape(stageLabel(grow)), expectText(statusOf(grow, today).next), planned].filter(Boolean).join(' · ');
       return `<article class="record"><h3><a href="#grows/${grow.id}">${escape(grow.name)}</a></h3>
-        <p>${escape(grow.stage)}${window ? ' · Expected ' + windowLabel(window) : ''}</p>
+        <p>${line}</p>
         ${tasks(grow).map(([id, label]) => `<label class="inline"><input type="checkbox" data-task="${id}" ${checked[id] ? 'checked' : ''}> ${label}</label>`).join('')}</article>`;
     }).join('')}</section>`;
 }
 
-export function submitJournal(form, state) {
-  const values = Object.fromEntries(new FormData(form));
-  const existing = state.grows.find(grow => grow.id === form.dataset.id);
-  if (form.dataset.form === 'harvest') {
-    if (!existing || values.date < existing.started || values.date > localDate() || Number(values.weight) <= 0) return 'Check the harvest date and enter a positive weight.';
-    existing.harvests.push({ id: crypto.randomUUID(), date: values.date, weight: Number(values.weight) });
+// The weigh-out sheet's fields: grams actually used, each a number or null.
+const weighFields = ['dry', 'waterG', 'spawnG', 'packedG'];
+
+// Every journal form, on plain values, so tests can run it in Node: a batch ('grow'), a harvest ('harvest') or a
+// bucket's weigh-out sheet ('weigh'). Returns the status message; app.js re-renders the page on one ending in
+// "saved.", "added." or "updated.".
+export function saveJournal(state, { form, id, values }) {
+  const existing = state.grows.find(grow => grow.id === id);
+  if (form === 'weigh') {
+    if (!existing) return 'That batch is no longer saved here. Reload the page.';
+    const weights = weighFields.map(name => values[name] === '' || values[name] === undefined || values[name] === null ? null : Number(values[name]));
+    if (weights.some(weight => weight !== null && !(weight >= 0))) return 'A weight can’t be negative. Leave a box blank if you haven’t weighed it.';
+    weighFields.forEach((name, i) => { existing[name] = weights[i]; });
+    return 'Weights saved.';
+  }
+  if (form === 'harvest') {
+    if (!existing || !values.date || values.date < existing.started || values.date > localDate() || !(Number(values.weight) > 0)) return 'Check the harvest date and enter a positive weight.';
+    const flush = values.flush === '' || values.flush === undefined ? null : Number(values.flush);
+    if (flush !== null && !(Number.isInteger(flush) && flush >= 1)) return 'Enter the flush as a whole number, 1 or more.';
+    const note = String(values.note ?? '').trim().slice(0, 200);
+    existing.harvests.push({ id: crypto.randomUUID(), date: values.date, weight: Number(values.weight), ...(flush ? { flush } : {}), ...(note ? { note } : {}) });
     existing.harvests.sort((a, b) => a.date.localeCompare(b.date));
     if (existing.expected && values.date >= existing.expected) existing.expected = '';
-    if (existing.stage === 'Pinning' || existing.stage === 'Colonizing') existing.stage = 'Fruiting';
+    if (existing.stage === 'Pinning' || existing.stage === 'Colonizing' || existing.stage === 'Resting') {
+      existing.stage = 'Fruiting';
+      // My grows' undo would put back the stage before this pick, so it goes.
+      delete existing.undo;
+    }
     return 'Harvest saved.';
   }
   const name = values.name.trim();
@@ -233,7 +222,15 @@ export function submitJournal(form, state) {
     cost: number(values.cost), dry: number(values.dry), notes: values.notes.trim(),
     vendor: existing?.vendor ?? ''
   };
+  // My grows' undo puts back a stage and dates, so an edit that changes any of them makes it stale.
+  const moved = existing && (grow.stage !== existing.stage || grow.packed !== (existing.packed ?? '') || grow.pins !== (existing.pins ?? ''));
   if (existing) Object.assign(existing, grow);
   else state.grows.unshift(grow);
+  if (moved) delete existing.undo;
   return existing ? 'Batch updated.' : 'Batch added.';
+}
+
+// A journal form on the page: its data-form, its batch's id and its fields.
+export function submitJournal(form, state) {
+  return saveJournal(state, { form: form.dataset.form, id: form.dataset.id, values: Object.fromEntries(new FormData(form)) });
 }

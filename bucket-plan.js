@@ -3,7 +3,8 @@
 // R.bucketPlan in route.js or is worked out from it, so a change there reaches every section. Your buckets'
 // progress is read from My grows, and the equipment table from your statuses in my-gear.js.
 import { R } from './route.js';
-import { displayDate, escape, grams, gramsPerPound, isBucketGrow, methods, yieldOf } from './journal.js';
+import { displayDate, escape, grams, gramsPerPound, methods, yieldOf } from './journal.js';
+import { bucketBatch, bucketKind, flushesOf, stageLabel } from './planner-model.js';
 import { dryGrainFor, quartJarsFor, substrateMix } from './calc.js';
 import { catalog, money, price } from './cart.js';
 import { amazonSixPack, lowesSmallEach, pailCount } from './best-buys.js';
@@ -61,12 +62,12 @@ export const handbookRevisions = [
   ['2026-12-04', `First plan recorded. The ${plan.gallons}-gallon buckets and the washable, untaped cover became the setup for both species, with starting fill weights, holes, spawn rates and temperatures.`]
 ];
 
-// Your four buckets, matched to My grows entries whose name starts with the bucket's ID.
+// Your four buckets, matched to My grows entries whose name starts with the bucket's ID (the rule is in planner-model.js):
+// the round running now, otherwise the newest.
 export function bucketEntries(state) {
   return plan.buckets.map(id => {
-    const isLion = id.startsWith('L');
-    const grow = state.grows.find(entry => isBucketGrow(entry) && new RegExp(`^${id}\\b`, 'i').test(String(entry.name ?? '').trim()));
-    return { id, name: isLion ? R.second.name : R.parent.name, species: isLion ? lion : oyster, grow };
+    const isLion = bucketKind(id) === 'lion';
+    return { id, name: isLion ? R.second.name : R.parent.name, species: isLion ? lion : oyster, grow: bucketBatch(state.grows, id) };
   });
 }
 
@@ -82,9 +83,9 @@ function stackTable(caption, columns, rows) {
 
 function bucketsTable(state) {
   return stackTable('Your four buckets, from My grows', ['Bucket', 'Species', 'Now', 'Packed', 'Harvested', 'Target if it succeeds'], bucketEntries(state).map(({ id, name, species, grow }) => {
-    const flushes = grow?.harvests?.length ?? 0;
+    const flushes = grow ? flushesOf(grow).length : 0;
     return [
-      `<code>${id}</code>`, name, grow ? escape(grow.stage) : 'Not in My grows yet', grow?.packed ? displayDate(grow.packed) : '—',
+      `<code>${id}</code>`, name, grow ? escape(stageLabel(grow)) : 'Not started', grow?.packed ? displayDate(grow.packed) : '—',
       flushes ? `${grams(yieldOf(grow))} in ${flushes} flush${flushes === 1 ? '' : 'es'}` : '—', `${range(species.totalG)} over ${species.flushes} flushes`
     ];
   }));
@@ -123,7 +124,7 @@ function setupSection(state) {
       <div><dt>Planning target</dt><dd>${kg(cycleG[0])}–${kg(cycleG[1])} kg a cycle</dd></div>
     </dl>
     ${bucketsTable(state)}
-    <p class="help">Start an entry in <a href="#grows">My grows</a> for each bucket, with a name that begins with its ID (${plan.buckets.join(', ')}) and ${oysterMethod} or ${lionMethod} as the method. This table fills in from those entries.</p>
+    <p class="help">Start each bucket from its card in <a href="#grows">My grows</a> the day you inject its grain, and again for each new round once the last is finished or lost. A batch you add there yourself counts too, if its name begins with the bucket’s ID (${plan.buckets.join(', ')}) and its method is ${oysterMethod} or ${lionMethod}. This table fills in from those batches.</p>
   </section>`;
 }
 
@@ -285,9 +286,8 @@ function harvestSection() {
     ])}
     ${stackTable('A rough timeline from inoculation', ['Stage', 'Weeks', 'What to do'], [
       ['Colonization', plan.colonizeWeeks, 'Check growth and watch for contamination'],
-      ['First flush', '3–5', 'Usually the largest; record its fresh weight'],
-      ['Second flush', '5–7', 'Expect less; check the moisture'],
-      ['Third flush', '7–9', 'Optional, if it’s healthy and worth it'],
+      ...[['First flush', 'Usually the largest; record its fresh weight'], ['Second flush', 'Expect less; check the moisture'], ['Third flush', 'Optional, if it’s healthy and worth it']]
+        .map(([stage, what], i) => [stage, plan.flushWeeks[i].join('–'), what]),
       ['Fourth or later', '9+', 'Possible; not counted on']
     ])}
     <p>The estimate is ${oyster.flushes} flushes for ${oysterName} and ${lion.flushes} for ${lionName}, with more possible. The SARE bucket project found repeat harvests often too small to be worth the contamination risk, so don’t count on a set number or timing.</p>
@@ -394,12 +394,13 @@ function trialSection() {
     ${sub('records', 'What to record, and where it goes')}
     ${table('One record per bucket, in My grows', ['Record', 'Where it goes in My grows'], [
       ['Bucket ID, species, strain, culture lot', 'Batch name (start it with the ID), Strain, Method and Culture it came from'],
-      ['Substrate: dry, water and hydrated grams', 'Dry pellets, and the rest in Notes'],
-      ['Heat step: core temperature and time; spawn grams', 'Notes'],
+      ['Substrate: dry, water and hydrated grams', 'The weigh-out sheet on the bucket’s card: dry pellets and boiling water, which it adds up'],
+      ['Spawn and packed grams', 'The weigh-out sheet: grain spawn and packed weight'],
+      ['Heat step: core temperature and time', 'Notes'],
       ['Inoculation date, cover, hole design', 'Bucket packed, and Notes'],
       ['Colonizing and fruiting temperatures, humidity', 'Notes'],
       ['Colonized, pinning and harvest dates', 'Stage, First pins, and each harvest’s date'],
-      ['Fresh grams per flush and in total', 'Each harvest’s fresh weight; My grows adds them up'],
+      ['Fresh grams per flush and in total', 'Each harvest’s fresh weight and flush number; My grows adds them up by flush and in total'],
       ['Weights before and after a soak, soak time', 'Notes'],
       ['Contamination, retirement date', 'Stage (Lost or Finished), If lost, the cause, and Notes']
     ])}

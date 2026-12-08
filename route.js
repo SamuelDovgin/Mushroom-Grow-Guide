@@ -16,8 +16,12 @@ export const R = {
   // Where the first culture really comes from (decided 2026-12-02): fruit a kit, then clone a young
   // mushroom onto agar. The named strain above stays the fallback if the clone fails.
   parent: { name: 'Pearl oyster', latin: 'Pleurotus ostreatus', code: 'PO1', kitId: 'bttr-kit', kitName: 'Back to the Roots organic oyster kit', bought: '2026-12-01', arrives: '2026-12-09' },
-  // The kit's own instructions (its booklet) and the clone session.
-  kit: { soakHours: '6–10', sprays: '7–8', pinWeek: 'about a week', capIn: '1–2' },
+  // The kit's own instructions (its booklet) and the clone session. pinDays and harvestDays are the guide's kit
+  // timings in days, for My grows: pins "about a week" after the soak (pinWeek), with "No pins after two weeks" the
+  // run sheet's cue to check Fix a problem, and a first harvest from day 10, the kit's own "about 10 days"
+  // (timing.kitHarvest) and the run sheet's first pick, to day 21, the end of Field & Forest's 10–21 days on the
+  // learning card in content.js.
+  kit: { soakHours: '6–10', sprays: '7–8', pinWeek: 'about a week', capIn: '1–2', pinDays: [7, 14], harvestDays: [10, 21] },
   clone: { plates: 3, pieces: '2–3', pieceMm: '3–5' },
   // Instant Pot Pro, 6 quart. The Pro's High setting is 10.2–11.6 psi, not 15 psi.
   pot: {
@@ -51,9 +55,11 @@ export const R = {
   // two per species, and an undrilled 5-gallon bucket for mixing and soaks. Spawn is a share of the hydrated bulk
   // before spawn. The per-bucket grams are planning targets for a successful bucket, not results. Since December 7 the
   // list buys two spare 2-gallon pails, and the undrilled bucket can take the pellets' boiling water instead of the pot.
+  // flushWeeks: the handbook's rough timeline, in weeks from packing the bucket to the first, second and third flush.
   bucketPlan: {
     gallons: 2, buckets: ['O1', 'O2', 'L1', 'L2'], spares: 2, prepGallons: 5, pelletsG: 1000, waterG: 1500, drainIn: '⅛',
     holdF: '140–160', holdC: '60–71', holdHours: 2, colonizeF: '68–74', colonizeC: '20–23', colonizeWeeks: '1–3',
+    flushWeeks: [[3, 5], [5, 7], [7, 9]],
     fruitF: '62–66', fruitC: '17–19', humidity: '85–95%', humidityNear: '90–95%', staggerWeeks: '2–3', sanitizerPpm: '100–200',
     oyster: {
       holes: '6–8', holeIn: '½', holeMm: '12.7', spawnPercent: 15, toleratesF: '60–75', soakMin: '20–30', flushes: '2–3',
@@ -212,6 +218,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-08', `Make My grows a grow planner. Each batch’s card says what comes next and when, with one button for its next stage that saves today’s date and can be undone the same day. A bucket’s weigh-out sheet sets your handbook’s grams beside the grams you weigh, and every card lists the windows and gram targets to expect beside what you recorded. The kit and the four buckets (${R.bucketPlan.buckets.join(', ')}) wait there as cards you start with one tap, and a bucket comes back for its next round once its batch is finished or lost. Each harvest keeps its flush number.`, 'You wanted a planner with what to expect and the gram weight of everything. It asks only for weights and dates, which your scale and calendar give you. The windows and targets are your handbook’s and the kit booklet’s planning figures, saved with a batch when you start it, so a later change to the handbook leaves a running batch alone.', ['grows', 'today', 'bucket-plan', 'plan', 'cards']],
   ['2026-12-08', 'Size the rye by the bucket: about 217 g dry in one quart jar for a pearl oyster bucket and about 290 g in two jars for a lion’s mane bucket, with one more jar for the control. Size a bucket and the grain calculator now open on your handbook’s recipe and the plan’s soak and simmer, and the grain stage of Fix a problem is about your jars.', 'You wanted the grain spawn and rye numbers ready to use, and the calculators still described the first plan’s 5-gallon bucket and bought grain bag. The rye is the least that hydrates to each bucket’s spawn at the calculator’s target, Fungaia’s weighed batch, so it leaves nothing to spare. The 200–250 g a quart jar takes comes from two sellers’ guides, Out-Grow and Magic Mycology, not from a test.', ['calculators', 'plan', 'cards', 'bucket-plan', 'fix']],
   ['2026-12-07', 'Buy the four 5-gallon buckets as Walmart’s United Solutions four-pack, sold as food grade, each with United Solutions’ lid with a food-grade gasket from Lowe’s: two for the rye, one for the wheat berries and one for the pellets, mixing and soaks.', 'You want the stored grain sealed. The gasketed lid is from the buckets’ maker, at $3.48, and the four-pack is $3.97 a bucket, 13¢ more than Menards’ bucket, and ships free in one Walmart order with the 2-gallon pails. Lowe’s lists the lid for its own United Solutions buckets, so one gets test-fitted first.', ['purchase']],
   ['2026-12-07', 'Buy six 2-gallon pails, four for the handbook and two spares: Walmart’s United Solutions pail in two-packs, with the snap-on lid Lowe’s sells for the same pail.', 'Walmart’s listing makes no food-grade claim, but a buyer’s photo shows the pail’s own Food Grade, BPA Free label, and Lowe’s sells the same-size United Solutions pail as food grade, with this lid as its fit. Six cost $35.28 with lids, $8.28 less than Lowe’s own pails. The pails are drilled with holes, so a gasket would seal nothing.', ['purchase', 'bucket-plan']],

@@ -890,6 +890,46 @@ body.has-return .footer{padding-bottom:5rem}
 .pc-name{font-size:10.5px;fill:var(--muted)}
 .records-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
 .file-pick{display:grid;gap:.4rem;margin-top:.8rem;font-weight:650;color:var(--forest)}
+/* My grows, the grow planner (planner.js): a card's weigh-out and what to expect sit side by side when there's room and
+   stack on a phone; a not-started card is dashed; the planner's buttons are 44 px tall on touch screens. */
+.planner-group{margin-top:1.5rem}
+.planner-group>h2{margin-bottom:.8rem}
+.record .planner-status{color:var(--ink)}
+.planner-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+.planner-sheets{display:flex;flex-wrap:wrap;gap:0 1.2rem;align-items:flex-start}
+.planner-sheet{flex:1 1 17rem;min-width:0}
+.planner-sheet.planner-expect{flex:1.6 1 24rem}
+.planner-sheet .table-wrap{margin:.8rem 0 .3rem}
+.planner-table th,.planner-table td{padding:.45rem .5rem}
+.planner-table td[data-label="Target"]{white-space:nowrap}
+.planner-table input{max-width:7rem;padding:.35rem .5rem}
+.planner-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem;align-items:start}
+.record.is-planned{border-style:dashed;background:var(--sage-2)}
+.planner-fold{margin-top:1.2rem}
+.planner-fold>summary{cursor:pointer;font-weight:700;color:var(--forest)}
+.planner-fold[open]>summary{margin-bottom:.8rem}
+.planner-harvests .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.planner-optional{font-weight:400;color:var(--muted)}
+.planner-table .status-pill{white-space:nowrap}
+.planner-group>.stack+.help{margin-top:.8rem}
+@media (pointer:coarse){
+  .planner-actions .button,.planner-actions .small-button,.planner-card .form-actions .button{min-height:44px}
+}
+/* On a phone each expectation is its name, its window and target on one line, and what was recorded only when there
+   is something to show: a cell holding a dash is marked data-empty and left out, and one holding only a timing pill,
+   marked data-pill, shows the pill without the "Recorded" label. */
+@media (max-width:620px){
+  .planner-expect .planner-table tr{padding:.55rem 0}
+  .planner-expect .planner-table th[scope=row]{padding:0 0 .15rem}
+  .planner-expect .planner-table td{display:inline;padding:0}
+  .planner-expect .planner-table td>div{display:inline}
+  .planner-expect .planner-table td::before{content:none}
+  .planner-expect .planner-table td[data-label="Target"]::before{content:" · ";font:inherit;color:inherit}
+  .planner-expect .planner-table td[data-label="Recorded"]{display:block;margin-top:.25rem}
+  .planner-expect .planner-table td[data-label="Recorded"]::before{content:"Recorded";margin-right:.45rem;font-size:.78rem;font-weight:700;color:var(--muted)}
+  .planner-expect .planner-table td[data-pill]::before{content:none}
+  .planner-expect .planner-table td[data-empty]{display:none}
+}
 .trial-card{margin-bottom:.8rem}
 .trial-card.is-finished{background:var(--sage-2)}
 .trial-card h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;color:var(--forest)}
