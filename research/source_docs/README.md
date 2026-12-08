@@ -1,6 +1,6 @@
 # Source catalog
 
-**399 records · 44 PDFs · 178 compressed full-text articles · 181 URL-only records.**
+**401 records · 44 PDFs · 178 compressed full-text articles · 183 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -1263,6 +1263,28 @@ Sells only first- or second-generation grain masters, each expandable up to 1,00
 Vendor guidance; it does not measure yield across those generations. Linked, not captured: no open license.
 
 [Original source](https://fungi.com/blogs/articles/mushroom-grain-spawn)
+
+<a id="s113"></a>
+### S113 · Out-Grow: How to grow oyster mushrooms, step by step
+
+2023 · Manufacturer or vendor guidance
+
+For grain spawn, weighs 200–250 g of dry rye berries for each quart jar, with gypsum at 2% of the dry grain. Soaks the rye 24 hours, simmers it 10 minutes, dries the surface for about an hour and fills quart jars half to three-quarters full without packing. Sterilizes the jars 2–2.5 hours at 15 psi.
+
+A supplier’s how-to, not a trial: it gives no hydrated weight, moisture or colonization result for that fill. Its sterilizing time is longer than the 90–120 minutes in S114. The page is dated 2023 and was revised in June 2026; read on 8 December 2026. Linked, not captured: no open license.
+
+[Original source](https://www.out-grow.com/blogs/growing-mushrooms/how-to-grow-oyster-mushrooms)
+
+<a id="s114"></a>
+### S114 · Magic Mycology: How to make perfect grain spawn every time
+
+2022 · Manufacturer or vendor guidance
+
+Gives 200 g of rye berries (1 cup) with 220 mL of distilled water as the ratio that makes one quart jar, and one quart of dry grain for every three quart jars of finished spawn. Soaks the grain 12–24 hours, simmers it 10–15 minutes, dries it 1–3 hours and fills jars two-thirds to three-quarters full. Sterilizes 90–120 minutes at 15 psi.
+
+A supplier’s how-to, not a trial. The 220 mL of water is given beside a soak that submerges the grain, so the page does not say how the two fit together, and it gives no hydrated weight for the jar. Read on 8 December 2026. Linked, not captured: no open license.
+
+[Original source](https://magic-mycology.com/how-to-make-perfect-grain-spawn-every-time/)
 
 <a id="pmc13302646"></a>
 ### PMC13302646 · Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods

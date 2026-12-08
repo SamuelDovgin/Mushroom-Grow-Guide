@@ -33,7 +33,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 
 Use **Learn → Sources → Paper Archive** on the site for the searchable paper list. The [paper library workflow](paper-archive/README.md) covers local discovery, full-text storage and summaries for the archive.
 
-The [source catalog](source_docs/README.md) contains **399 records**, including **123 appraised sources**. There are **222 local full-text captures**, consisting of **44 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **401 records**, including **125 appraised sources**. There are **222 local full-text captures**, consisting of **44 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 Topic 11 keeps a separate set of **47 locally indexed records** and **7 local full-text captures** so the core source counts and identifiers stay stable.
 

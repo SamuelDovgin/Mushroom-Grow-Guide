@@ -33,7 +33,8 @@ const archive = {
   sporeAllergy: ['S96', 's96'], lightWavelength2025: ['S41', 's41'], retailStorage: ['S19', 's19'], dryingNutrition: ['PMC5608979', ''],
   uvReview: ['S106', 's106'], uvWinterTrial: ['S107', 's107'], degenerationWang: ['S98', 's98'], grainCryo2025: ['S97', 's97'],
   lcAge2026: ['S08', 's08'], lowSterile2026: ['PMC13302646', 'pmc13302646'], blueLight2026: ['S99', 's99'], lightRegime2026: ['PMC13301140', 'pmc13301140'],
-  spentReuse2025: ['S101', 's101'], spentMetabolites2026: ['S102', 's102'], greenMoldReview: ['PMC13462021', 'pmc13462021'], brownBlotch: ['PMC13364761', 'pmc13364761']
+  spentReuse2025: ['S101', 's101'], spentMetabolites2026: ['S102', 's102'], greenMoldReview: ['PMC13462021', 'pmc13462021'], brownBlotch: ['PMC13364761', 'pmc13364761'],
+  outGrowGrainJars: ['S113', 's113'], magicMycologyGrain: ['S114', 's114']
 };
 
 // Route stages, in the order the plan runs. A key not listed falls into Fix (if the Fix page added it) or Background.

@@ -4456,3 +4456,9 @@ Class: extension and vendor guidance
 Used in: culture bank page, "How experienced home growers handle it"
 Finding: Penn State's culture handling guide, La Mycosphère's liquid culture guide, Liquid Fungi's FAQ and Fungi Perfecti's grain spawn page, each summarized with the practice it states.
 Limits: Practice, not trials. None carries an open license, so each stays a link and no copy is kept.
+
+[S113–S114] Two suppliers' grain spawn guides, for the rye a quart jar takes (added 8 December 2026)
+Class: vendor guidance
+Used in: plan grain step, grain bench card, bucket handbook, calculators ("Grain spawn hydration" and "Size a bucket")
+Finding: Out-Grow's oyster guide weighs 200–250 g of dry rye berries for each quart jar, filled half to three-quarters full after a soak and simmer. Magic Mycology's grain spawn guide makes one quart jar from 200 g of rye. Both were read on the live pages on 2026-12-08.
+Limits: Practice, not trials: neither gives a hydrated weight or a colonization result for that fill. Their sterilizing times at 15 psi differ (2–2.5 hours and 90–120 minutes). Neither carries an open license, so each stays a link and no copy is kept.
