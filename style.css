@@ -1610,6 +1610,32 @@ Merged into style.css at the end of the rebuild. */
 .en-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
 .en-pair>.en-chart{margin:0}
 .en-follow{margin:0 0 .4rem;color:var(--muted)}
+/* The suggestion: grain spawn for the mix beside the best recipe for the mushroom, stacked below 1180px. */
+.en-advice{margin:1.2rem 0;padding:1rem 1.15rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:var(--radius)}
+.en-advice>h3{color:var(--forest)}
+.en-advice-parts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.2rem 1.8rem;align-items:start;margin-top:.7rem}
+.en-advice-part h4{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.en-advice-part h5{margin:1.1rem 0 0;font-size:.95rem;color:var(--forest)}
+.en-advice-part>p{max-width:78ch;margin:.6rem 0 0;font-size:.92rem}
+.en-advice .en-facts{font-size:.92rem}
+.en-advice-part>.lab-sources{max-width:78ch}
+.en-advice-part>p.en-advice-rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .9rem;margin-top:.45rem;font-size:.95rem}
+.en-advice-rate strong{font:500 2.1rem/1.1 var(--serif);color:var(--forest);font-variant-numeric:tabular-nums}
+.en-advice-rate span{flex:1 1 16rem;max-width:60ch}
+.en-advice .en-advice-actions{margin:.55rem 0 0}
+.en-advice-now{display:inline-block;padding:.05rem .45rem;border-radius:999px;background:var(--sage);color:var(--forest);font-size:.7rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase}
+.en-advice-picks>li+li{padding-top:.7rem;border-top:1px solid var(--line)}
+.en-advice-picks{list-style:none;padding-left:0}
+.en-advice-table-wrap{margin:.9rem 0 0}
+.en-advice-table{font-size:.84rem;font-variant-numeric:tabular-nums}
+.en-advice-table th,.en-advice-table td{padding:.45rem .55rem;vertical-align:middle}
+.en-advice-table td{white-space:nowrap}
+.en-advice-table td .en-status{margin-left:.3rem;padding-block:.1rem;font-size:.8rem}
+.en-advice-table tbody th small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.en-advice-table tr.is-suggested>*{background:var(--sage)}
+.en-advice-table tr.is-suggested>th{box-shadow:inset 3px 0 0 var(--green)}
+.en-advice-table tr.is-current>th small{color:var(--forest)}
+.en-advice-note{max-width:84ch;margin:1rem 0 0;padding-top:.7rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
 
 /* Chart frame, legend, tooltip and table twin */
 .en-chart{position:relative;margin:1.2rem 0;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
@@ -1734,6 +1760,7 @@ rect.en-zone{fill:var(--k)}
 .en-params .en-icon{vertical-align:-3px}
 
 @media (max-width:1180px){
+  .en-advice-parts{grid-template-columns:minmax(0,1fr)}
   .en-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
   .en-stat{grid-column:span 2}
   .en-stat:nth-child(n+4){grid-column:span 3}
@@ -1745,6 +1772,14 @@ rect.en-zone{fill:var(--k)}
 @media (max-width:620px){
   .en-locks{grid-template-columns:minmax(0,1fr)}
   .en-chart{padding:.85rem .8rem}
+  .en-advice{padding:.85rem .8rem .95rem}
+  .en-advice-rate strong{font-size:1.8rem}
+  .en-advice-table{font-size:.8rem}
+  .en-advice-table th,.en-advice-table td{padding:.4rem .3rem}
+  .en-advice-table thead th{font-size:.72rem}
+  /* The band sits under its index, so a "Very high" row still fits a phone. */
+  .en-advice-table td .en-status{display:flex;width:max-content;margin:.2rem 0 0;padding:.05rem .45rem .05rem .2rem;gap:.25rem;font-size:.74rem}
+  .en-advice-table td .en-icon{width:14px;height:14px}
   .en-grid{font-size:.78rem;border-spacing:1px}
   .en-grid th{padding:.35rem .3rem}
   .en-grid thead th{font-size:.72rem}

@@ -5,7 +5,9 @@
 // tables); the charts from energy-charts.js. Every modeled number the page prints is computed here, never typed.
 // substrateEnergyPage() is a pure string, so the check script renders it in Node.
 // refreshEnergyTool() redraws the explorer's results when the form changes (tools.js calls it), and
-// initEnergyPage() adds the presets, tooltips, keyboard steps, filters and the redraw at the screen's width.
+// initEnergyPage() adds the presets, the suggestion's buttons, tooltips, keyboard steps, filters and the redraw at the
+// screen's width. The results open with a suggested spawn rate for the mix and the best recipe for the mushroom
+// (adviceBlock), worked out by spawnAdvice() and bestRecipes() in energy-model.js.
 import { R } from './route.js';
 import { escape, grams, yieldOf } from './journal.js';
 import { sources } from './content.js';
@@ -15,8 +17,8 @@ import {
   competitor, constants, energy, evidence, families, ingredients, practiceCheck, practiceRows, presets, pressureBands, species, treatments, trends
 } from './energy-data.js';
 import {
-  beOn, familyBand, fractionSum, ligninGuardOf, matchingPreset, nearestPreset, normalizeRecipe, opennessOf, poolsOf, presetRecipe,
-  pressureDrivers, pressureGrid, simulate, spawnCurve, SHARE_MAX, SPAWN_MAX, SPAWN_MIN
+  beOn, bestRecipes, familyBand, fractionSum, ligninGuardOf, matchingPreset, nearestPreset, normalizeRecipe, opennessOf, poolsOf, presetRecipe,
+  pressureDrivers, pressureGrid, simulate, spawnAdvice, spawnCurve, spawnGuidance, spawnStandards, treatmentClass, SHARE_MAX, SPAWN_MAX, SPAWN_MIN
 } from './energy-model.js';
 import {
   bandIcon, bandLabel, bandRange, bucketFigure, bucketPlot, evidenceFigure, evidencePlot, fateFigure, gridFigure, lockFigure,
@@ -242,9 +244,224 @@ export function whyText(result, reference = simulate(defaultRecipe())) {
   return `<div class="en-why"><h3>Why</h3><p>${yieldLine}</p><p>${limit}${locked}</p><p>${pressure} ${inputs}</p>${practice}</div>`;
 }
 
+/* ---------- The suggestion: grain spawn for this mix, and the best recipe for the mushroom ---------- */
+// The rates the comparison table always shows; the suggested, current and handbook rates join them.
+const tableRates = [0.02, 0.05, 0.1, 0.15, 0.2, 0.3];
+const rateText = spawn => `${reported(100 * spawn)}%`;
+const numberWord = n => ['no', 'one', 'two', 'three', 'four', 'five'][n] ?? String(n);
+// A yardstick recipe by name, with the mushroom and the spawn rate it is run at.
+const yardstick = (item, withSpecies = true) => `${escape(item.preset.name)}, ${withSpecies ? `for ${nameOf(item.species)} ` : ''}at ${pct(item.preset.spawn)} spawn`;
+const guideKinds = { extension: 'extension guide', supplier: 'supplier' };
+const guideKind = row => guideKinds[row.kind] ? ` (${guideKinds[row.kind]})` : '';
+const guideFact = (row, cite = true) => fact(`<strong>${escape(row.who)}</strong>${guideKind(row)}: ${escape(row.rate)}.`, ...(cite ? row.sources : []));
+// A run of rows from the same sources cites them once, under the last of the run.
+const guideFacts = rows => facts(rows.map((row, i) => guideFact(row, rows[i + 1]?.sources.join() !== row.sources.join())));
+// The mix as the guide table keys it: treatment class, bulk substrate, and whether it carries a supplement.
+const guideMixWords = r => {
+  const treated = { sterile: 'sterilized', pasteurized: 'pasteurized', none: 'untreated' }[treatmentClass(r.treatment)];
+  return `${treated} ${lower(ingredients[r.base].name)}${r.supplement ? ' with a supplement' : ''}`;
+};
+// What sets the suggested rate, and what the other needs would call for alone.
+const needNames = { race: 'the race', food: 'the food', guide: 'the guides' };
+function setByWords(advice) {
+  const { rate, needs, setBy } = advice;
+  if (setBy[0] === 'floor') {
+    const most = Math.max(...[needs.race, needs.food].filter(need => need != null));
+    return `${needs.food != null ? 'Neither the race nor the food calls for more than' : 'The race calls for only'} ${pct(most)}, and no extension guide or supplier read gives a rate by weight for a mix like this, so the suggestion falls back to the explorer’s floor: ${pct(needs.floor)}, NCAT’s minimum for sterile conditions and the least any guide read gives.`;
+  }
+  const setters = setBy.map(id => needNames[id]);
+  const lead = setBy.length > 1 ? `${capital(listWords(setters))} ${setBy.length > 2 ? 'all' : 'both'} call for ${pct(rate)}`
+    : `${capital(setters[0])} ${setBy[0] === 'guide' ? 'set' : 'sets'} it`;
+  const others = ['race', 'food', 'guide'].filter(id => !setBy.includes(id) && needs[id] != null)
+    .map((id, i) => `${needNames[id]} ${i ? 'for' : 'would call for only'} ${pct(needs[id])}`);
+  return `${lead}${others.length ? `; alone, ${listWords(others)}` : ''}.`;
+}
+// A listed recipe's name inside a sentence: the handbook's own buckets read "your … bucket".
+const plainName = item => item.mine ? lower(item.name) : item.name;
+const recipeName = item => escape(plainName(item));
+
+// The handbook's own rate for a mix, where it has one: its pellet bucket for oyster or lion's mane, or its optional
+// hot-soaked straw for oyster. rates: the rate, or the two ends of the range the handbook prints.
+function handbookRate(r) {
+  const bucket = presets.find(item => item.mine && item.species === r.species && item.base === r.base && !r.supplement && item.treatment === r.treatment);
+  if (bucket) return { text: `${plan[r.species].spawnPercent}%`, rates: [plan[r.species].spawnPercent / 100], what: 'this bucket' };
+  if (r.species === 'oyster' && r.base === 'straw' && !r.supplement && r.treatment === 'soak') {
+    return { text: `${plan.straw.spawnPercent}%`, rates: String(plan.straw.spawnPercent).split('–').map(value => Number(value) / 100), what: 'oyster on straw' };
+  }
+  return null;
+}
+
+function handbookLine(advice, handbook) {
+  const { rate, recipe: r } = advice;
+  const [low, high = low] = handbook.rates;
+  const say = `The handbook spawns ${handbook.what} at ${handbook.text}`;
+  if (rate == null) return `${say}.`;
+  if (low === high) {
+    if (Math.abs(low - rate) < 1e-9) return `${say} too.`;
+    const there = simulate({ ...r, spawn: low });
+    const food = advice.standards.food;
+    if (low < rate) return `${say}. There the model gives about ${num(there.yield)} g${food ? `, ${pct(there.yield / food.result.yield)} of the ${num(food.result.yield)} g yardstick` : ''}, and an index of ${num(there.pressure)}.`;
+    return `${say}, more than the suggestion: there the model gives about ${num(there.yield)} g in about ${num(there.days)} days, against ${num(advice.suggested.yield)} g in about ${num(advice.suggested.days)} days at ${pct(rate)}.`;
+  }
+  const place = rate < low - 1e-9 ? `above the suggested ${pct(rate)}` : rate > high + 1e-9 ? `under the suggested ${pct(rate)}` : `a range the suggested ${pct(rate)} falls in`;
+  return `${say} as a starting rate, ${place}.`;
+}
+
+// The same mix at a handful of spawn rates. The suggested and current rows are marked in words, not color alone.
+function spawnTable(advice, handbook) {
+  const r = advice.recipe;
+  const rows = new Map();
+  const add = (spawn, mark) => {
+    const key = Math.round(spawn * 1e4);
+    if (!rows.has(key)) rows.set(key, { spawn, marks: [] });
+    if (mark) rows.get(key).marks.push(mark);
+  };
+  tableRates.forEach(spawn => add(spawn));
+  // Where no rate is enough, the table also shows the slider's top rate, which the text cites.
+  if (advice.rate == null) add(advice.curve.at(-1).spawn);
+  if (advice.rate != null) add(advice.rate, 'suggested');
+  add(r.spawn, 'now');
+  for (const spawn of handbook?.rates ?? []) add(spawn, 'handbook');
+  const body = [...rows.values()].sort((a, b) => a.spawn - b.spawn).map(({ spawn, marks }) => {
+    const result = simulate({ ...r, spawn });
+    const cls = [marks.includes('suggested') && 'is-suggested', marks.includes('now') && 'is-current'].filter(Boolean).join(' ');
+    return `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${rateText(spawn)}${marks.length ? `<small>${marks.join(', ')}</small>` : ''}</th><td>${num(result.mix.wetSpawnG)} g</td><td>${num(result.days)}</td><td>${num(result.pressure)} ${bandLabel(result.band)}</td><td>${num(result.yield)} g</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap en-advice-table-wrap"><table class="oyster-table en-advice-table"><caption>This mix at other spawn rates, all modeled, per kilogram of dry bulk</caption>
+    <thead><tr><th scope="col">Spawn</th><th scope="col">Wet spawn</th><th scope="col">Days to colonize</th><th scope="col">Pressure index</th><th scope="col">Yield</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+
+// What spawn the mix calls for, and why: the race, the food, the guides, the handbook and the cautions.
+function spawnPart(advice, guidance, handbook) {
+  const { recipe: r, rate, needs, suggested: s, flags, curve } = advice;
+  const name = nameOf(r.species);
+  const race = advice.standards.race, food = advice.standards.food;
+  const first = curve[0].spawn, last = curve.at(-1);
+  const at = spawn => curve.find(point => Math.abs(point.spawn - spawn) < 1e-9);
+  const raceStandard = race ? `${num(race.result.pressure)}, the most pressure any recipe growers use runs at (${yardstick(race)})` : '';
+  const lines = [];
+  let head;
+  if (rate == null) {
+    // The other treatments, and the spawn the model would suggest for each.
+    const others = Object.keys(treatments).filter(id => id !== r.treatment).map(id => {
+      const mix = { ...r, treatment: id, moisture: handbookMoisture({ ...r, treatment: id }) ?? null };
+      return { id, rate: spawnAdvice(mix).rate };
+    }).filter(item => item.rate != null).sort((a, b) => a.rate - b.rate);
+    const instead = others.length ? `In the model these would be enough instead: ${listWords(others.map(item => `${afterWords[item.id]} with about ${pct(item.rate)} spawn`), 'or')}.`
+      : 'In the model no other treatment is enough either.';
+    head = `<p class="en-advice-rate"><strong>No spawn rate is enough</strong></p>
+      <p>In the model, even ${pct(last.spawn)} spawn leaves the index at ${num(last.pressure)} (${last.band.label.toLowerCase()}), ${race ? `above ${raceStandard}` : 'with no recipe growers use listed to measure it against'}. ${instead} Or start from the best recipe for ${name}, in the next part.</p>`;
+  } else {
+    const bucket = handbookMoisture(r) != null;
+    const perBucket = bucket ? ` One ${plan.gallons}-gallon bucket holds ${plan.pelletsG === 1000 ? 'exactly that kilogram of pellets' : `${grams(plan.pelletsG)} of pellets, so it takes about ${num(s.mix.wetSpawnG * plan.pelletsG / 1000)} g`}.` : '';
+    const button = Math.abs(rate - r.spawn) > 1e-9
+      ? `<p class="en-advice-actions"><button type="button" class="small-button" data-en-set-spawn="${Math.round(100 * rate)}">Set the spawn rate to ${pct(rate)}</button></p>` : '';
+    head = `<p class="en-advice-rate"><strong>About ${pct(rate)}</strong><span>${num(s.mix.wetSpawnG)} g of wet grain spawn per kilogram of dry bulk, which weighs about ${num(s.mix.hydratedG)} g hydrated.${perBucket}</span></p>
+      ${button}<p>${setByWords(advice)}</p>${advice.setBy[0] === 'floor' ? sourcesLine('ncat') : ''}`;
+    const raceAt = at(needs.race);
+    const raceWhere = needs.race === first ? `this mix is no higher even at ${pct(first)}, where its index is ${num(raceAt.pressure)}`
+      : `this mix first comes down to that at ${pct(needs.race)}, where its index is ${num(raceAt.pressure)}`;
+    lines.push(fact(`<strong>The race.</strong> The most pressure any recipe growers use runs at is ${num(race.result.pressure)} (${yardstick(race)}); ${raceWhere}.${Math.abs(needs.race - rate) > 1e-9 ? ` At ${pct(rate)} it is ${num(s.pressure)}, ${bandWords(s)}.` : ''}`));
+    if (food) {
+      const standard = `${num(food.result.yield)} g per kilogram of dry bulk, the yield of the leanest recipe growers use for ${name} (${yardstick(food, false)})`;
+      const reach = needs.food == null ? `No rate up to ${pct(last.spawn)} brings the modeled yield to ${standard}; at ${pct(last.spawn)} it is ${num(last.yield)} g.`
+        : needs.food === first ? `Even at ${pct(first)} the modeled yield, about ${num(at(first).yield)} g, reaches ${standard}.`
+          : `At ${pct(needs.food)} the modeled yield first reaches ${standard}.`;
+      const share = s.limit === 'nitrogen' ? `${pct(s.grainNShare)} of the nitrogen` : `${pct(s.grainReachShare)} of the energy ${name} can reach`;
+      lines.push(fact(`<strong>The food.</strong> ${reach} ${needs.food === rate ? 'There' : `At ${pct(rate)}`} the grain carries ${share}, and the yield is ${limitWords[s.limit]}.`));
+    }
+    // Where a guide sets or ties the rate, the guide and its advice. A guide for this mushroom comes before one for
+    // mushrooms in general, so any general guide that gives less is named, to show why it doesn't count.
+    const row = advice.guideRow;
+    if (advice.setBy.includes('guide') && row) {
+      const who = `${escape(row.who)}${guideKind(row)}`;
+      const lower = [...guidance.specific, ...guidance.general].filter(item => !item.species && item.low != null && item.low < row.low - 1e-9);
+      const least = row.species
+        ? `The least an extension guide or supplier gives ${name} on a mix like this comes from ${who}: ${escape(row.rate)}.${lower.length
+          ? ` ${listWords(lower.map(item => `${escape(item.who)} (${pct(item.low)})`))} ${lower.length > 1 ? 'give' : 'gives'} less, but not for ${name} in particular.` : ''}`
+        : `No extension guide or supplier gives ${name} its own rate by weight on a mix like this; for mushrooms in general, the least comes from ${who}: ${escape(row.rate)}.`;
+      lines.push(fact(`<strong>The guides.</strong> ${least} The suggestion never goes under the least a guide gives for that mushroom on a mix like it.`, ...row.sources));
+    }
+  }
+  if (handbook) lines.push(fact(`<strong>Your handbook.</strong> ${handbookLine(advice, handbook)}`));
+  if (flags.rawSupplement) lines.push(fact(`<strong>A raw supplement.</strong> Guides say to sterilize a supplemented mix, and the index may underrate a supplement that isn’t sterilized (see <a href="#substrate-energy/race">the race</a>).${rate != null ? ` Read ${pct(rate)} as the least the model asks for, not a safe dose.` : ''}`, 'ncat', 'stages'));
+  const near = nearestPreset(r, presets.filter(item => !item.species || item.species === r.species));
+  if (near && !near.mine && !near.usedBy.length) lines.push(fact('<strong>Untested.</strong> No grower or trial read uses this recipe, so nothing has checked the number; see What growers do, in the Why panel below.'));
+  if (rate != null && rate > 0.1 + 1e-9 && advice.setBy.includes('food')) {
+    const manuals = 'two cultivation manuals cap useful spawn for oyster near 10%, because yield stops rising there';
+    lines.push(fact(`<strong>Above 10%.</strong> ${r.species === 'oyster' ? capital(manuals) : `No trial read measured how ${name} yield responds to spawn rate, and ${manuals}`}; the model’s yield keeps climbing (see <a href="#substrate-energy/limits">the limits</a>).`, 'pleurotusFactors'));
+  }
+  const guides = [];
+  if (guidance.specific.length) guides.push(guideFacts(guidance.specific));
+  else {
+    // The general rows below may still speak to the mushroom on any substrate, hence "in particular".
+    const otherNames = [...new Set(guidance.others.map(row => nameOf(row.species)))];
+    guides.push(`<p>No guide or trial read gives a spawn rate for this mix${guidance.general.length ? ' in particular' : ''}: ${name} on ${guideMixWords(r)}.${otherNames.length ? ` For ${listWords(otherNames)} on the same mix:` : ''}</p>`);
+    if (guidance.others.length) guides.push(guideFacts(guidance.others));
+  }
+  if (guidance.general.length) guides.push(`<p>For ${name} on any substrate:</p>${guideFacts(guidance.general)}`);
+  return `<div class="en-advice-part">
+      <h4>Grain spawn for this mix</h4>
+      ${head}
+      ${lines.length ? facts(lines) : ''}
+      <h5>What guides and trials give</h5>
+      ${guides.join('')}
+      ${spawnTable(advice, handbook)}
+    </div>`;
+}
+
+// The best listed recipes for the mushroom, the highest published result, and the mix against them.
+function recipePart(r, best) {
+  const name = nameOf(r.species);
+  const { standard, unsterile, runnerUp, untested, published } = best.picks;
+  const isNow = item => Boolean(matchingPreset(r, [item.preset]));
+  const action = item => `<p class="en-advice-actions">${isNow(item) ? '<span class="en-advice-now">Your mix now</span>'
+    : `<button type="button" class="small-button" data-en-load="${item.preset.id}">Load ${recipeName(item.preset)}</button>`}</p>`;
+  const stats = item => `In the model it runs at ${bandWords(item.result)} pressure (index ${num(item.result.pressure)}) and gives about ${num(item.result.yield)} g per kilogram of dry bulk at ${pct(item.preset.spawn)} spawn.`;
+  // A recipe's own practice line, unless it is the mix now (the Why panel prints that one) or the handbook's own
+  // trial (the line above says so).
+  const practice = item => isNow(item) || !item.preset.usedBy.includes(r.species) ? '' : ` ${item.preset.practice}`;
+  const practiceSources = item => practice(item) ? sourcesLine(...item.preset.practiceSources) : '';
+  const items = [];
+  if (standard) items.push(`<li><p><strong>Best recipe growers use: ${escape(standard.preset.name)}.</strong> ${stats(standard)}${practice(standard)}</p>${practiceSources(standard)}${action(standard)}</li>`);
+  else items.push(`<li><p><strong>Best recipe growers use.</strong> No listed recipe is one growers use for ${name}.</p></li>`);
+  if (unsterile) {
+    const kind = unsterile.preset.usedBy.includes(r.species) ? 'a recipe growers use' : 'your own trial';
+    items.push(`<li><p><strong>Best without sterilizing: ${recipeName(unsterile.preset)}</strong>, ${kind}. ${stats(unsterile)}${practice(unsterile)}</p>${practiceSources(unsterile)}${action(unsterile)}</li>`);
+    if (runnerUp) items.push(`<li><p>${escape(runnerUp.preset.name)} yields more in the model, about ${num(runnerUp.result.yield)} g, at ${bandWords(runnerUp.result)} pressure (index ${num(runnerUp.result.pressure)}).</p>${action(runnerUp)}</li>`);
+  } else {
+    const rows = evidence.filter(row => row.species === r.species && row.recipe && row.recipe.treatment !== 'sterile' && row.basis !== 'wet').sort((a, b) => b.be - a.be);
+    const found = rows.length ? ` The evidence table holds ${numberWord(rows.length)} ${name} ${rows.length === 1 ? 'result' : 'results'} on substrate that wasn’t sterilized, reported, not modeled: ${rows.map(row => `${reported(row.be)}% on ${escape(lower(row.substrate))}`).join('; ')}.` : ` The evidence table has no ${name} result on substrate that wasn’t sterilized.`;
+    items.push(`<li><p><strong>Without sterilizing.</strong> No listed recipe growers use for ${name} skips sterilizing.${found}</p>${sourcesLine(...new Set(rows.map(row => row.source)))}</li>`);
+  }
+  if (untested) items.push(`<li><p>The model ranks ${escape(lower(untested.preset.name))} above ${escape(standard.preset.name)}, at about ${num(untested.result.yield)} g per kilogram of dry bulk, but the grain carries ${pct(untested.result.grainReachShare)} of the energy within reach and no trial has tried it.</p></li>`);
+  if (published) items.push(`<li><p><strong>Highest published result for ${name}:</strong> ${reported(published.be)}% biological efficiency on ${escape(lower(published.substrate))}, about ${num(10 * published.be)} g per kilogram of dry ${published.basis === 'total' ? 'substrate and spawn' : 'substrate'}. Reported, not modeled. ${escape(published.note)}</p>${sourcesLine(published.source)}</li>`);
+  const picked = [standard, unsterile, runnerUp, untested].filter(Boolean);
+  if (standard && !picked.some(isNow)) {
+    const now = simulate(r);
+    items.push(`<li><p><strong>Your mix:</strong> about ${num(now.yield)} g at ${bandWords(now)} pressure (index ${num(now.pressure)}), against about ${num(standard.result.yield)} g at ${bandWords(standard.result)} pressure (index ${num(standard.result.pressure)}) for ${escape(standard.preset.name)}.</p></li>`);
+  }
+  return `<div class="en-advice-part">
+      <h4>Best recipe for ${escape(species[r.species].name.toLowerCase())}</h4>
+      <ul class="en-facts en-advice-picks">${items.join('')}</ul>
+    </div>`;
+}
+
+export function adviceBlock(recipe) {
+  const advice = spawnAdvice(recipe);
+  const r = advice.recipe;
+  return `<section class="en-advice" id="energy-suggestion" aria-labelledby="en-advice-title">
+    <h3 id="en-advice-title" tabindex="-1">Suggested spawn and the best recipe</h3>
+    <div class="en-advice-parts">${spawnPart(advice, spawnGuidance(r), handbookRate(r))}${recipePart(r, bestRecipes(r.species))}</div>
+    <p class="en-advice-note">This is the model’s arithmetic set against standard practice, not a tested dose: no trial has measured contamination against spawn rate with the treatment held fixed (<a href="#substrate-energy/claim-3">Part 3 of the theory</a>).</p>
+  </section>`;
+}
+
 export function explorerResults(recipe, { width = 640 } = {}) {
   const result = simulate(recipe);
   return `${statTiles(result)}
+    ${adviceBlock(recipe)}
     <div class="en-pair">${fateFigure(result)}${sourceFigure(result)}</div>
     ${whyText(result)}
     ${evidenceFigure({ rows: stripRows(result.recipe.species), speciesName: result.species.name }, { width })}`;
@@ -301,11 +518,11 @@ function claimsSection() {
   const [oysterLow, oysterHigh] = study('lorenzana2023-oyster').beRange;
   const [strainLow, strainHigh] = study('myronycheva2017-strains').beRange;
   const [lionLow, lionHigh] = study('mishra2026-straw').beRange;
-  const claim = (number, title, verdict, items, link, linkText) => `<article class="en-claim">
+  const claim = (number, title, verdict, items, links) => `<article class="en-claim" id="energy-claim-${number}">
       <p class="eyebrow">Part ${number}</p><h3>${title}</h3>
       <p class="en-verdict"><strong>Verdict:</strong> ${verdict}</p>
       ${facts(items)}
-      <p class="en-claim-link"><a href="#substrate-energy/${link}">${linkText}</a></p>
+      <p class="en-claim-link">${links.map(([link, text]) => `<a href="#substrate-energy/${link}">${text}</a>`).join(' · ')}</p>
     </article>`;
   return `<section class="lab-section">
     ${heading('idea', 'Same calories, different keys', 'A model built to test one theory about why each mushroom gets its own substrate, and the published results it was checked against.')}
@@ -322,7 +539,7 @@ function claimsSection() {
           'enLorenzana2023', 'enVanKuijk2016', 'enZied2023'),
         fact(`The limit: nobody has measured the energy itself for these species, so the model’s access shares are set to fit these directions. Strains differ as much as species: eight oyster strains ran from ${reported(oysterLow)}% to ${reported(oysterHigh)}% on one mix, thirteen from ${reported(strainLow)}% to ${reported(strainHigh)}% on another, and two lion’s mane strains gave ${num(lionLow)}% and ${num(lionHigh)}% on wheat straw.`,
           'enLorenzana2023', 'enMyronycheva2017', 'enMishra2026')
-      ], 'locks', 'Where the calories sit')}
+      ], [['locks', 'Where the calories sit']])}
       ${claim(2, 'Straw holds more reachable food for lion’s mane, but it grows too slowly to hold straw against molds, so hardwood is the better choice', 'Half right. Straw is richer on paper, but lion’s mane did worse on it even with molds shut out, and the contamination half has never been tested.', [
         fact(`On paper, straw is ${straw.open}% open food and ${straw.easyFiber}% easy fiber against ${hardwood.open}% and ${hardwood.easyFiber}% for hardwood, with about ${times(straw.n / hardwood.n)} times the nitrogen. The model gives lion’s mane a biological efficiency of ${num(lionStraw.be)}% on sterile straw and ${num(lionOak.be)}% on sterile oak.`,
           'enInlStraw', 'enFeedStraw', 'enRowell2013'),
@@ -335,7 +552,7 @@ function claimsSection() {
         fact(`Nobody has published a pasteurized-straw lion’s mane trial with contamination counts. Eight Chinese production standards all sterilize, and none uses straw as the base. The nearest stand-in is shiitake, the slowest of the three: older trials on pasteurized straw got about half the yield of sterilized sawdust and blamed green mold, though two later trials reached ${num(study('zied2023-straw').be)}% and ${num(study('gaitan2014-straw').be)}%.`,
           'enYang2026', 'enRoyseSanchez2007', 'enZied2023', 'enGaitan2014'),
         fact(`The index agrees with the theory’s direction. In the model, lion’s mane on hot-soaked straw at ${pct(lionSoak.recipe.spawn)} spawn scores ${num(lionSoak.pressure)}, ${bandWords(lionSoak)}, where oyster on the same straw scores ${num(oysterSoak.pressure)}, ${bandWords(oysterSoak)}, and your ${nameOf('lion')} pellet bucket scores ${num(lionBucket.pressure)}, ${bandWords(lionBucket)}.`)
-      ], 'race', 'The race with molds')}
+      ], [['race', 'The race with molds']])}
       ${claim(3, 'Enough grain spawn makes a nearly empty substrate like coir work', 'The arithmetic holds. No trial has tested it.', [
         fact(`Coir pith is ${num(coir.lignin)}% lignin and ${num(coir.easyFiber + coir.lockedFiber)}% cellulose with ${coir.n}% nitrogen, so the model’s lignin guard leaves only ${pct(opennessOf(coir, constants.guard))} of its locked fiber open, and a mushroom reaches almost none of it.`,
           'enCoirPith2013'),
@@ -344,14 +561,14 @@ function claimsSection() {
           'enRoyse2004', 'enGaitan2014', 'spawnRate'),
         fact(`Against: on pure coir dust, oysters gave ${tenths(study('aguilar2026-coir').beRange)} g per 100 g of wet substrate, where rice straw gave 22.5–24.9 g. No study pairs a high spawn rate with an inert bulk, and none measures contamination against spawn rate with the treatment held fixed.`,
           'coirBlend')
-      ], 'spawn', 'What grain spawn adds')}
+      ], [['spawn', 'What grain spawn adds'], ['suggestion', 'The spawn rate the explorer suggests']])}
     </div>
   </section>`;
 }
 
 function explorerSection(recipe) {
   return `<section class="lab-section en-explorer">
-    ${heading('explorer', 'Try a recipe', 'Pick a mushroom, a substrate, a treatment and a spawn rate, or start from a recipe. The results follow every change.')}
+    ${heading('explorer', 'Try a recipe', 'Pick a mushroom, a substrate, a treatment and a spawn rate, or start from a recipe. The results follow every change, with a suggested spawn rate for the mix and the best recipe for that mushroom.')}
     ${explorerForm(recipe)}
     <div class="en-results" data-en-out="results">${explorerOutputs(recipe).results}</div>
   </section>`;
@@ -456,6 +673,7 @@ function spawnSection(recipe) {
     ${facts([
       fact(`In the model, at ${pct(coir.recipe.spawn)} spawn the grain carries ${pct(coir.grainReachShare)} of the energy an oyster can reach in a coir bucket and ${pct(coir.grainNShare)} of its nitrogen. Counted against the coir alone that is a biological efficiency of ${num(coir.be)}%; counted against the coir and the grain together, ${num(beOn(coir, 'total'))}%.`),
       fact(`In the model, going from ${pct(thin.recipe.spawn)} to ${pct(thick.recipe.spawn)} spawn moves lion’s mane on hot-soaked straw from ${num(thin.pressure)}, ${bandWords(thin)}, to ${num(thick.pressure)}, ${bandWords(thick)}.`),
+      fact('For any mix, the explorer suggests the least spawn at which the model rates it as good as standard practice, in the race and in yield, and never less than the guides give for that mushroom on a mix like it. <a href="#substrate-energy/suggestion">See the suggestion for your mix</a>.'),
       fact('The limit: the model treats spawn as clean and credits grain like any other open food.')
     ])}
     <div data-en-out="spawn">${spawnBlock(recipe, 640)}</div>
@@ -604,6 +822,7 @@ function limitsSection() {
   const tag = ' <span class="en-tag">assumed</span>';
   const treatmentRows = Object.values(treatments).map(item => [escape(item.name), item.survive, item.leach, escape(item.note)]);
   const { colonize, guard } = constants;
+  const { race, food } = spawnStandards();
   const constantRows = [
     ['Energy in fiber', `${energy.fiber} kcal per g`], ['Energy in lignin', `${energy.lignin} kcal per g`],
     ['Grain food molds can reach', `${pct(constants.grainHeld)}, since the mycelium already holds the grain${tag}`],
@@ -612,7 +831,8 @@ function limitsSection() {
     ['Yield band', `±${pct(constants.yieldBand)} around the modeled yield`],
     ['Colonizing', `${colonize.days} days at ${colonize.mmDay} mm a day and ${pct(colonize.spawn)} spawn, scaled by speed and the cube root of the spawn rate`],
     ['Competitors', `${escape(competitor.name)} reach ${competitor.access.open} of open food, ${competitor.access.easy} of easy fiber and ${competitor.access.locked} of locked fiber${tag}`],
-    ...pressureBands.map((band, i) => [`${band.label} pressure`, `${bandIcon(band.id)} index ${bandRange(pressureBands, i)}`])
+    ...pressureBands.map((band, i) => [`${band.label} pressure`, `${bandIcon(band.id)} index ${bandRange(pressureBands, i)}`]),
+    ['Spawn floor', `${pct(constants.spawnFloor)}: the least the explorer suggests for a mix no guide speaks to; NCAT gives 2% as the minimum for sterile conditions`]
   ];
   const limits = [
     ['Many settings are assumptions.', 'The access shares, the mold’s reach, the survivor shares, nitrogen recovery and the grain shield (how much of the colonized grain molds can still take) are the model’s own, set to match the direction of the evidence.', []],
@@ -622,7 +842,9 @@ function limitsSection() {
     ['Survivors only threaten.', 'Surviving microbes can protect a pasteurized substrate; the index counts them only as a threat.', ['enColavolpe2014']],
     ['Pellets count as wood.', 'Pellets are treated like the wood they came from, and the boiling pour is counted as a pasteurization. Pellets leave the mill’s die at about 150 °C and are dried to 8% water or less, so they start pre-heated and dry, but nothing read counted what survives that.', ['enPennPellets']],
     ['One sample stands for many.', 'One reference sample stands for all wheat straw. Two coir analyses disagree on lignin (54% against 30–46%), and the model uses the higher.', ['enInlStraw', 'enCoirPith2013', 'enCoirPith2012']],
-    ['Light, strain, warmth and flushes are outside it.', 'Light and strain each moved a published result by more than the model’s whole band. Room temperature and how many flushes you take are outside the model too.', ['blueLight2026', 'enLorenzana2023']]
+    ['Light, strain, warmth and flushes are outside it.', 'Light and strain each moved a published result by more than the model’s whole band. Room temperature and how many flushes you take are outside the model too.', ['blueLight2026', 'enLorenzana2023']],
+    ['The suggested spawn rate rests on two yardsticks and the guides.', `It is the least spawn at which a mix’s index is no higher than the most pressure any recipe growers use runs at (${num(race.result.pressure)}: ${yardstick(race)}), and its modeled yield no lower than the leanest recipe growers use for that mushroom (${listWords(speciesIds.filter(id => food[id]).map(id => `${num(food[id].result.yield)} g for ${nameOf(id)}: ${yardstick(food[id], false)}`))}). It never goes under the least a guide gives for that mushroom on a mix like it, or, where no guide names the mushroom, the least a guide gives any mushroom on it; only extension guides and suppliers that give a share by weight count, not trials, manuals or cup recipes. A mix no guide speaks to falls back to ${pct(constants.spawnFloor)}, NCAT’s minimum for sterile conditions. The handbook’s own buckets stay out of both yardsticks, and both move if the listed recipes change.`, ['ncat']],
+    ['Yield never levels off with spawn.', 'In the model, yield keeps rising as spawn goes up. Trials disagree on where the gain stops: on cottonseed hulls and straw, yield peaked at 3.75–5%; one trial found no difference across 6–10%; another found 16–18% beat 12% on plain straw; and two manuals cap useful spawn near 10% because yield stops rising. In the model the food need climbs past 10% only on lean bulk, meaning pellets or cardboard with little or no supplement, and coir; there the one trial on a poor bulk, switchgrass, did see yield rise with spawn across 2.5–5%.', ['spawnRate', 'enRoyse2004', 'pleurotusFactors']]
   ];
   return `<section class="lab-section">
     ${heading('limits', 'What the model can’t tell you', 'Where it simplifies, and every number it runs on.')}
@@ -635,7 +857,7 @@ function limitsSection() {
         <p class="help">In trials, the water drained from a hot soak carried off sugars and nitrogen, and yield fell at least 20%; contamination ran from 12% to 16% across steam, hot water and a chemical soak, with hot water highest; every heat or lime treatment kept visible contamination near zero at 1.25% spawn; and every untreated bag was overrun.</p>
         ${sourcesLine('hotWaterStraw', 'enShrestha2021', 'pasteurizationTrial')}
         ${table('Constants', ['Constant', 'Value'], constantRows)}
-        ${sourcesLine('enHandbook74', 'enWhite1987', 'enNoble2024')}
+        ${sourcesLine('enHandbook74', 'enWhite1987', 'enNoble2024', 'ncat')}
       </div>
     </details>
   </section>`;
@@ -665,7 +887,8 @@ function replaceOut(page, key, html) {
 
 const widthOf = (page, key) => Math.round(page.querySelector(`[data-en-plot="${key}"]`)?.clientWidth || 0) || 640;
 
-export function refreshEnergyTool(form) {
+// lead: what a button just did, read out before the new numbers.
+export function refreshEnergyTool(form, { lead = '' } = {}) {
   const page = form.closest('.en-page');
   if (!page) return;
   syncSupplementShare(form);
@@ -680,7 +903,8 @@ export function refreshEnergyTool(form) {
   const summary = form.querySelector('[data-en-summary]');
   if (summary && form.dataset.enReady) {
     const result = simulate(recipe);
-    summary.textContent = `Modeled yield about ${num(result.yield)} g per kilogram of dry bulk, ${limitWords[result.limit]}. ${result.band.label} pressure.`;
+    const { rate } = spawnAdvice(recipe);
+    summary.textContent = `${lead ? lead + ' ' : ''}Modeled yield about ${num(result.yield)} g per kilogram of dry bulk, ${limitWords[result.limit]}. ${result.band.label} pressure. ${rate == null ? 'No spawn rate is enough.' : `Suggested spawn about ${pct(rate)}.`}`;
   }
   form.dataset.enReady = 'true';
 }
@@ -697,9 +921,9 @@ function syncSupplementShare(form) {
   form.dataset.enSupplement = supplement.value;
 }
 
-function applyPreset(form, id) {
+function applyPreset(form, id, options) {
   const item = preset(id);
-  if (!item) return;
+  if (!item) return false;
   const set = (name, value) => { if (form.elements[name]) form.elements[name].value = value; };
   if (item.species) set('species', item.species);
   set('base', item.base);
@@ -707,7 +931,25 @@ function applyPreset(form, id) {
   set('share', Math.round(100 * item.share));
   set('treatment', item.treatment);
   set('spawn', Math.round(100 * item.spawn));
-  refreshEnergyTool(form);
+  refreshEnergyTool(form, options);
+  return true;
+}
+
+// The suggestion's button: the slider takes the suggested rate (the input keeps it within its own range).
+function setSpawnRate(form, percent) {
+  const input = form.elements.spawn;
+  if (!input || !Number.isFinite(percent)) return false;
+  input.value = String(percent);
+  refreshEnergyTool(form, { lead: `Spawn rate set to ${input.value}%.` });
+  return true;
+}
+
+// The suggestion's buttons go away with the redraw, so focus moves to the suggestion's heading instead of the page.
+function focusAdvice(page) {
+  const title = page.querySelector('#en-advice-title');
+  if (!title) return;
+  title.focus({ preventScroll: true });
+  title.scrollIntoView({ block: 'nearest' });
 }
 
 // Labels inside the tall bar that don't fit their block move to the legend.
@@ -824,9 +1066,15 @@ export function initEnergyPage(root, state = {}) {
   pageStates.set(page, state);
   const form = page.querySelector('form[data-tool="energy"]');
 
+  // The presets sit in the form; the suggestion's buttons sit in the results, which every change redraws.
   page.addEventListener('click', event => {
-    const button = event.target.closest('[data-en-preset]');
-    if (button && form) applyPreset(form, button.dataset.enPreset);
+    const button = event.target.closest('[data-en-preset], [data-en-load], [data-en-set-spawn]');
+    if (!button || !form) return;
+    const { enPreset, enLoad, enSetSpawn } = button.dataset;
+    if (enPreset) return applyPreset(form, enPreset);
+    const loading = enLoad ? preset(enLoad) : null;
+    const done = enLoad ? Boolean(loading) && applyPreset(form, enLoad, { lead: `Loaded ${plainName(loading)}.` }) : setSpawnRate(form, Number(enSetSpawn));
+    if (done) focusAdvice(page);
   });
   page.addEventListener('input', event => {
     const filter = event.target.form;

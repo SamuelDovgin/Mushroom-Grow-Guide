@@ -21,7 +21,7 @@ const shortcuts = [
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
   ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar.', '#calculators/grain'],
-  ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate: where the calories sit, what molds reach first, and what grain spawn adds.', '#substrate-energy'],
+  ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate, with a suggested spawn rate for any mix and the best recipe for each mushroom.', '#substrate-energy'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];
 
@@ -61,7 +61,7 @@ const topics = () => [
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
-    [['Bucket handbook', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket']]],
+    [['Bucket handbook', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
   ['jar', 'Your records', 'Every batch traced to its culture, the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
     [['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];

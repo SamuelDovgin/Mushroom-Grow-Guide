@@ -5,14 +5,15 @@ import { withDefaults } from '../journal.js';
 import { sources } from '../content.js';
 import { energySources } from '../sources-energy.js';
 import {
-  ingredients, species, treatments, presets, families, evidence, competitor, constants, trends, practiceRows, practiceCheck
+  ingredients, species, treatments, presets, families, evidence, competitor, constants, trends, practiceRows, practiceCheck, spawnGuides
 } from '../energy-data.js';
 import {
   simulate, mixOf, poolsOf, pressureBand, pressureDrivers, spawnCurve, pressureGrid, presetRecipe, fractionSum, evidenceProblems,
-  recipeProblems, matchingPreset, spawnRates, beOn, opennessOf, ligninGuardOf
+  recipeProblems, matchingPreset, spawnRates, beOn, opennessOf, ligninGuardOf, spawnAdvice, spawnStandards, bestRecipes, spawnGuidance,
+  treatmentClass, guideFloor, SPAWN_MIN, SPAWN_MAX
 } from '../energy-model.js';
-import { substrateEnergyPage, recipeOf, explorerOutputs, whyText, recipeWords, evidenceSelection } from '../substrate-energy.js';
-import { observedFigure } from '../energy-charts.js';
+import { substrateEnergyPage, recipeOf, explorerOutputs, whyText, recipeWords, evidenceSelection, adviceBlock } from '../substrate-energy.js';
+import { observedFigure, num } from '../energy-charts.js';
 import { sourcesPage } from '../sources-page.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
@@ -511,4 +512,377 @@ test('sources page: no energy source is labeled a seller', () => {
     assert.ok(kind, `${key} is listed`);
     assert.notEqual(kind, 'seller', `${key} is labeled a seller`);
   }
+});
+
+/* ---------- The suggestion: spawn for the mix, and the best recipe for the mushroom ---------- */
+// Every mix the form can make, at 5% spawn: each mushroom, bulk, supplement (none, or 5–50%) and treatment.
+const formMixes = () => {
+  const ofRole = role => Object.entries(ingredients).filter(([, item]) => item.role === role).map(([id]) => id);
+  const mixes = [];
+  for (const speciesId of Object.keys(species)) for (const base of ofRole('base')) for (const supplement of ['', ...ofRole('supplement')]) {
+    for (const share of supplement ? [5, 10, 20, 30, 50] : [0]) for (const treatment of Object.keys(treatments)) {
+      mixes.push(recipeOf({ species: speciesId, base, supplement, share: String(share), treatment, spawn: '5' }));
+    }
+  }
+  return mixes;
+};
+const percent = share => share == null ? null : Math.round(100 * share);
+
+test('energy suggestion: the yardsticks come from the recipes growers use, each at its own spawn rate', () => {
+  const { set, race, food } = spawnStandards();
+  // Every listed recipe growers use, once for each mushroom that uses it; the handbook's own buckets stay out.
+  assert.deepEqual(set.map(item => `${item.preset.id}/${item.species}`), presets.filter(item => !item.mine).flatMap(item => item.usedBy.map(id => `${item.id}/${id}`)));
+  for (const item of set) assert.equal(item.result.pressure, simulate(presetRecipe(item.preset, item.species)).pressure);
+  assert.equal(race.result.pressure, Math.max(...set.map(item => item.result.pressure)));
+  for (const id of Object.keys(species)) {
+    assert.equal(food[id].result.yield, Math.min(...set.filter(item => item.species === id).map(item => item.result.yield)), id);
+  }
+  // As the data stands: oyster on lime-soaked straw sets the race, and sawdust and bran is the leanest for all three.
+  assert.equal(`${race.preset.id}/${race.species}`, 'straw-lime/oyster');
+  assert.deepEqual(Object.keys(species).map(id => food[id].preset.id), ['sawdust-bran', 'sawdust-bran', 'sawdust-bran']);
+  // No note shows growers using Master's Mix for shiitake.
+  assert.deepEqual(preset('masters').usedBy, ['oyster', 'lion']);
+  // So no recipe growers use is asked for more spawn than it is given.
+  for (const item of set) {
+    const advice = spawnAdvice(presetRecipe(item.preset, item.species));
+    assert.ok(advice.rate != null && advice.rate <= item.preset.spawn + 1e-9, `${item.preset.id} for ${item.species}`);
+  }
+});
+
+test('energy suggestion: each need is the first whole percent that meets its yardstick or guide, and the rate is the largest, never under the floor', () => {
+  assert.equal(constants.spawnFloor, 0.02);
+  const { race, food } = spawnStandards();
+  const mixes = formMixes();
+  assert.equal(mixes.length, 660);
+  let unsettled = 0, guided = 0;
+  for (const recipe of mixes) {
+    const advice = spawnAdvice(recipe);
+    const { needs, rate, curve, guideRow } = advice;
+    const label = `${recipe.species}: ${recipeWords(recipe)}`;
+    assert.deepEqual(curve.map(point => point.spawn), spawnRates, label);
+    const step = spawnRates.indexOf(spawnRates.find(spawn => spawn > 0.1));
+    assert.equal(curve[step].yield, simulate({ ...recipe, spawn: spawnRates[step] }).yield, label);
+    // The race need: the first rate at or under the race yardstick, or none.
+    const raceAt = needs.race == null ? -1 : spawnRates.indexOf(needs.race);
+    assert.equal(raceAt, curve.findIndex(point => point.pressure <= race.result.pressure), label);
+    if (raceAt > 0) assert.ok(curve[raceAt - 1].pressure > race.result.pressure, `${label}: a point less meets the race`);
+    // The food need: the first rate whose yield reaches the leanest recipe growers use; every form mix reaches it.
+    const yardstick = food[recipe.species].result.yield;
+    const foodAt = spawnRates.indexOf(needs.food);
+    assert.ok(foodAt >= 0 && curve[foodAt].yield >= yardstick, label);
+    if (foodAt > 0) assert.ok(curve[foodAt - 1].yield < yardstick, `${label}: a point less meets the food`);
+    assert.equal(advice.flags.rawSupplement, Boolean(recipe.supplement) && recipe.treatment !== 'sterile', label);
+    // The guide row: of the rows that fit the mix and give a low, the least of those for this mushroom, or, where
+    // none is for it, the least of those for any mushroom. The guide need is the first rate at or above its low.
+    const { specific, general } = spawnGuidance(recipe);
+    const priced = [...specific, ...general].filter(row => row.low != null);
+    const own = priced.filter(row => row.species === recipe.species);
+    const pool = own.length ? own : priced.filter(row => !row.species);
+    assert.equal(guideRow?.low ?? null, pool.length ? Math.min(...pool.map(row => row.low)) : null, label);
+    assert.ok(!guideRow || pool.includes(guideRow), label);
+    assert.equal(guideFloor(recipe), guideRow, label);
+    assert.equal(needs.guide, guideRow ? spawnRates.find(spawn => spawn >= guideRow.low - 1e-9) : null, label);
+    if (needs.race == null) {
+      unsettled++;
+      assert.ok(advice.flags.raceUnreachable && rate === null && advice.suggested === null, label);
+      assert.deepEqual(advice.setBy, [], label);
+      continue;
+    }
+    assert.ok(!advice.flags.raceUnreachable, label);
+    assert.equal(rate, Math.max(constants.spawnFloor, needs.race, needs.food, needs.guide ?? 0), label);
+    // setBy names every need equal to the rate, in the order race, food, guide; the floor only when none is.
+    const setBy = ['race', 'food', 'guide'].filter(id => needs[id] === rate);
+    assert.deepEqual(advice.setBy, setBy.length ? setBy : ['floor'], label);
+    if (setBy.includes('guide')) guided++;
+    // At the suggested rate the mix meets both yardsticks and its guide.
+    assert.ok(advice.suggested.pressure <= race.result.pressure && advice.suggested.yield >= yardstick, label);
+    assert.ok(!guideRow || rate >= guideRow.low - 1e-9, label);
+  }
+  assert.ok(unsettled > 0 && unsettled < mixes.length, `${unsettled} mixes unsettled`);
+  assert.ok(guided > 0 && guided < mixes.length - unsettled, `${guided} mixes set by a guide`);
+});
+
+test('energy suggestion: the rates for the handbook buckets, the listed recipes and the odd mixes', () => {
+  const form = (speciesId, base, treatment, supplement = '', share = 0) => recipeOf({ species: speciesId, base, supplement, share: String(share), treatment, spawn: '5' });
+  const listed = (id, speciesId) => presetRecipe(preset(id), speciesId);
+  // [what, recipe, suggested percent, what sets it, [race, food, guide needs in percent], the guide row]
+  const cases = [
+    ['oyster bucket', listed('oyster-bucket'), 17, ['food'], [1, 17, 5], 'ncat-pasteurized'],
+    ['lion’s mane bucket', listed('lion-bucket'), 20, ['guide'], [1, 15, 20], 'ff-lion-pasteurized'],
+    ['oyster, hot-soaked straw', listed('straw-soak', 'oyster'), 5, ['race', 'guide'], [5, 3, 5], 'ufifas-straw'],
+    ['oyster, lime-soaked straw', listed('straw-lime', 'oyster'), 5, ['race', 'guide'], [5, 2, 5], 'ufifas-straw'],
+    ['oyster, Master’s Mix', listed('masters', 'oyster'), 2, ['guide'], [1, 1, 2], 'ncat-sawdust'],
+    ['lion’s mane, Master’s Mix', listed('masters', 'lion'), 5, ['guide'], [1, 1, 5], 'ff-lion-sterile'],
+    ['shiitake, Master’s Mix', listed('masters', 'shiitake'), 3, ['guide'], [1, 1, 3], 'cornell-shiitake'],
+    ['oyster, sawdust and bran', listed('sawdust-bran', 'oyster'), 5, ['food'], [1, 5, 2], 'ncat-sawdust'],
+    ['lion’s mane, sawdust and bran', listed('sawdust-bran', 'lion'), 5, ['food', 'guide'], [1, 5, 5], 'ff-lion-sterile'],
+    ['shiitake, sawdust and bran', listed('sawdust-bran', 'shiitake'), 5, ['food'], [1, 5, 3], 'cornell-shiitake'],
+    ['oyster, coir and grain', listed('coir-grain', 'oyster'), 17, ['food'], [1, 17, 5], 'ncat-pasteurized'],
+    ['lion’s mane, hot-soaked straw', listed('straw-soak', 'lion'), 20, ['guide'], [19, 2, 20], 'ff-lion-pasteurized'],
+    ['lion’s mane, lime-soaked straw', listed('straw-lime', 'lion'), 21, ['race'], [21, 1, 20], 'ff-lion-pasteurized'],
+    ['shiitake, hot-soaked straw', listed('straw-soak', 'shiitake'), null, [], [null, 5, 5], 'ncat-pasteurized'],
+    ['oyster, sterilized straw', form('oyster', 'straw', 'sterile'), 2, ['floor'], [1, 1, null], null],
+    ['oyster, straw with a boiling pour', form('oyster', 'straw', 'pour'), 7, ['race'], [7, 1, 5], 'ufifas-straw'],
+    ['oyster, Master’s Mix poured', form('oyster', 'hardwood', 'pour', 'soyhulls', 50), 8, ['race'], [8, 1, null], null],
+    ['lion’s mane, Master’s Mix poured', form('lion', 'hardwood', 'pour', 'soyhulls', 50), 29, ['race'], [29, 1, 20], 'ff-lion-pasteurized'],
+    ['shiitake, Master’s Mix poured', form('shiitake', 'hardwood', 'pour', 'soyhulls', 50), null, [], [null, 1, null], null],
+    ...Object.keys(species).map(id => [`${id}, untreated straw`, form(id, 'straw', 'none'), null, [], [null, id === 'shiitake' ? 2 : 1, null], null])
+  ];
+  for (const [what, recipe, rate, setBy, needs, guide] of cases) {
+    const advice = spawnAdvice(recipe);
+    assert.equal(percent(advice.rate), rate, what);
+    assert.deepEqual(advice.setBy, setBy, what);
+    assert.deepEqual(['race', 'food', 'guide'].map(id => percent(advice.needs[id])), needs, what);
+    assert.equal(advice.guideRow?.id ?? null, guide, what);
+  }
+  // A guide for the mushroom itself comes first: NCAT's 5% and La Mycosphère's 10% fit the lion's mane bucket too, and
+  // NCAT's 2% fits Master's Mix for shiitake, but neither is for that mushroom in particular.
+  const lowOf = id => spawnGuides.find(row => row.id === id).low;
+  const fitting = recipe => { const { specific, general } = spawnGuidance(recipe); return [...specific, ...general].map(row => row.id); };
+  assert.ok(['ncat-pasteurized', 'lamycosphere-pellets'].every(id => fitting(listed('lion-bucket')).includes(id) && lowOf(id) < lowOf('ff-lion-pasteurized')));
+  assert.ok(fitting(listed('masters', 'shiitake')).includes('ncat-sawdust') && lowOf('ncat-sawdust') < lowOf('cornell-shiitake'));
+  // With no guide rows the rate is the race, the food or the floor, as before the guides were added.
+  const bare = spawnAdvice(listed('lion-bucket'), { guides: [] });
+  assert.deepEqual([percent(bare.rate), bare.setBy, bare.needs.guide, bare.guideRow], [15, ['food'], null, null]);
+  assert.ok(spawnAdvice(form('oyster', 'hardwood', 'pour', 'soyhulls', 50)).flags.rawSupplement);
+  assert.ok(!spawnAdvice(listed('masters', 'oyster')).flags.rawSupplement);
+  // The handbook's 15% gives the oyster bucket 93% of the yield standard.
+  const { food } = spawnStandards();
+  assert.equal(percent(simulate(listed('oyster-bucket')).yield / food.oyster.result.yield), 93);
+});
+
+test('energy suggestion: the best recipes come from the right sets, and an untested recipe never wins', () => {
+  const rank = (a, b) => a.result.band.index - b.result.band.index || b.result.yield - a.result.yield;
+  const usedFor = (item, id) => !item.preset.mine && item.preset.usedBy.includes(id);
+  for (const id of Object.keys(species)) {
+    const { ranked, picks } = bestRecipes(id);
+    const { standard, unsterile, runnerUp, untested, published } = picks;
+    assert.deepEqual(ranked.map(item => item.preset.id).sort(), presets.filter(item => !item.species || item.species === id).map(item => item.id).sort(), id);
+    ranked.forEach((item, i) => assert.ok(!i || rank(ranked[i - 1], item) <= 0, `${id}: ranked at ${item.preset.id}`));
+    for (const item of ranked) assert.equal(item.result.yield, simulate(presetRecipe(item.preset, id)).yield);
+    // The best recipe growers use: the first in the ranking that growers use for this mushroom.
+    assert.equal(standard, ranked.find(item => usedFor(item, id)), id);
+    // Best without sterilizing: the first unsterilized recipe growers use for it, or the handbook's bucket for it.
+    const skips = ranked.filter(item => item.preset.treatment !== 'sterile' && (usedFor(item, id) || (item.preset.mine && item.preset.species === id)));
+    assert.equal(unsterile, skips[0] ?? null, id);
+    if (runnerUp) {
+      assert.ok(skips.includes(runnerUp) && runnerUp.result.yield > unsterile.result.yield, id);
+      assert.equal(runnerUp.result.yield, Math.max(...skips.map(item => item.result.yield)), id);
+    }
+    // No pick is an untested recipe; one that ranks above the best recipe growers use is only named.
+    for (const pick of [standard, unsterile, runnerUp].filter(Boolean)) assert.ok(pick.preset.mine || pick.preset.usedBy.length, `${id}: ${pick.preset.id}`);
+    if (untested) assert.ok(!untested.preset.mine && !untested.preset.usedBy.length && ranked.indexOf(untested) < ranked.indexOf(standard), id);
+    // The highest published result, wet-basis rows aside.
+    assert.equal(published.be, Math.max(...evidence.filter(row => row.species === id && row.basis !== 'wet').map(row => row.be)), id);
+  }
+  const picked = key => Object.keys(species).map(id => bestRecipes(id).picks[key]?.preset.id ?? null);
+  assert.deepEqual(picked('standard'), ['masters', 'masters', 'sawdust-bran']);
+  assert.deepEqual(picked('unsterile'), ['oyster-bucket', 'lion-bucket', null]);
+  assert.deepEqual(picked('runnerUp'), ['straw-lime', null, null]);
+  assert.deepEqual(picked('untested'), ['coir-grain', 'coir-grain', null]);
+  assert.deepEqual(Object.keys(species).map(id => bestRecipes(id).picks.published.id), ['mkhize2017-bran12', 'lu2024-wood', 'royse2007-straw16']);
+});
+
+test('energy suggestion: the spawn-rate guides are well formed, cite no forum, and match the mixes they speak to', () => {
+  const ids = spawnGuides.map(row => row.id);
+  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);
+  for (const row of spawnGuides) {
+    assert.ok(!row.species || species[row.species], `${row.id} species`);
+    assert.ok(!row.bases || (row.bases.length && row.bases.every(id => ingredients[id]?.role === 'base')), `${row.id} bases`);
+    assert.ok(row.supplemented == null || typeof row.supplemented === 'boolean', `${row.id} supplemented`);
+    assert.ok(row.treatment == null || ['sterile', 'pasteurized', 'none'].includes(row.treatment), `${row.id} treatment`);
+    assert.ok(['extension', 'supplier', 'trial', 'manual'].includes(row.kind), `${row.id} kind`);
+    assert.ok(row.who && row.rate && !row.rate.endsWith('.'), `${row.id} wording`);
+    // A guide's kind is printed after its name in the singular, so no extension or supplier row names two.
+    assert.ok(!['extension', 'supplier'].includes(row.kind) || !row.who.includes(' and '), `${row.id} names one guide`);
+    // low: the least the row advises, a fraction, only on extension and supplier rows.
+    if (row.low != null) {
+      assert.ok(['extension', 'supplier'].includes(row.kind), `${row.id} low on a ${row.kind}`);
+      assert.ok(typeof row.low === 'number' && row.low >= 0.01 && row.low <= 0.5, `${row.id} low`);
+    }
+    assert.ok(row.sources.length, `${row.id} sources`);
+    for (const key of row.sources) {
+      assert.ok(Object.hasOwn(sources, key), `${row.id} cites ${key}`);
+      assert.doesNotMatch(sources[key][1], /reddit\.com|shroomery|forum/i, `${row.id} cites a forum`);
+    }
+  }
+  // The lows as the guides give them; Field & Forest's cup recipe, the trials and the manuals carry none.
+  assert.deepEqual(Object.fromEntries(spawnGuides.filter(row => row.low != null).map(row => [row.id, row.low])), {
+    'ncat-sawdust': 0.02, 'ncat-pasteurized': 0.05, 'ufifas-straw': 0.05, 'ff-straw': 0.05, 'cornell-lime-soy': 0.05,
+    'lamycosphere-pellets': 0.1, 'cornell-shiitake': 0.025, 'freshcap-lion': 0.1, 'ff-lion-sterile': 0.05, 'ff-lion-pasteurized': 0.2
+  });
+  const rowOf = id => spawnGuides.find(row => row.id === id);
+  // NCAT's minimum, La Mycosphère for any of its mushrooms, and Field & Forest's lion's mane rates for any bulk.
+  assert.match(rowOf('ncat-sawdust').rate, /minimum of 2% for sterile conditions/);
+  assert.deepEqual([rowOf('ncat-pasteurized').bases, rowOf('ncat-pasteurized').supplemented, rowOf('ncat-pasteurized').treatment], [['hardwood', 'straw', 'coir', 'cardboard'], false, 'pasteurized']);
+  assert.deepEqual(rowOf('ufifas-straw').sources, ['straw']);
+  assert.equal(rowOf('lamycosphere-pellets').species, undefined);
+  assert.deepEqual(['ff-lion-sterile', 'ff-lion-pasteurized'].map(id => [rowOf(id).species, rowOf(id).bases, rowOf(id).treatment]), [['lion', undefined, 'sterile'], ['lion', undefined, 'pasteurized']]);
+  assert.deepEqual(['shiitake-straw-trials', 'ff-straw'].map(id => [rowOf(id).species, rowOf(id).bases, rowOf(id).treatment]), [['shiitake', ['straw'], 'pasteurized'], ['oyster', ['straw'], 'pasteurized']]);
+  assert.deepEqual(['sterile', 'soak', 'pour', 'lime', 'none'].map(treatmentClass), ['sterile', 'pasteurized', 'pasteurized', 'pasteurized', 'none']);
+  const idsOf = rows => rows.map(row => row.id);
+  const guided = (id, speciesId) => spawnGuidance(presetRecipe(preset(id), speciesId));
+  const shown = (id, speciesId) => { const { specific, general, others } = guided(id, speciesId); return [idsOf(specific), idsOf(general), idsOf(others)]; };
+  // [recipe, mushroom, [specific, general, others]]: what the block shows for each listed recipe.
+  for (const [id, speciesId, rows] of [
+    ['oyster-bucket', undefined, [['ncat-pasteurized', 'ff-pellets', 'lamycosphere-pellets'], ['review-trials', 'manuals'], []]],
+    ['lion-bucket', undefined, [['ncat-pasteurized', 'lamycosphere-pellets'], ['ff-lion-pasteurized'], []]],
+    ['straw-soak', 'oyster', [['ncat-pasteurized', 'ufifas-straw', 'ff-straw', 'royse', 'zhang-straw'], ['review-trials', 'manuals'], []]],
+    ['straw-lime', 'oyster', [['ncat-pasteurized', 'ufifas-straw', 'ff-straw', 'royse', 'zhang-straw'], ['review-trials', 'manuals'], []]],
+    ['straw-soak', 'lion', [['ncat-pasteurized'], ['ff-lion-pasteurized'], []]],
+    ['straw-soak', 'shiitake', [['ncat-pasteurized', 'shiitake-straw-trials'], [], []]],
+    ['masters', 'oyster', [['ncat-sawdust'], ['review-trials', 'manuals'], []]],
+    ['masters', 'lion', [['ncat-sawdust', 'freshcap-lion', 'lion-trials'], ['ff-lion-sterile'], []]],
+    ['masters', 'shiitake', [['ncat-sawdust', 'cornell-shiitake'], [], []]],
+    ['sawdust-bran', 'shiitake', [['ncat-sawdust', 'cornell-shiitake'], [], []]],
+    ['coir-grain', 'oyster', [['ncat-pasteurized'], ['review-trials', 'manuals'], []]],
+    ['cardboard', 'lion', [['ncat-pasteurized'], ['ff-lion-pasteurized'], []]]
+  ]) assert.deepEqual(shown(id, speciesId), rows, `${id} for ${speciesId ?? 'its own mushroom'}`);
+  // Where no row speaks to the mix, the block shows what the guides give another mushroom on it: lion's mane on
+  // pellets with soy hulls and a pour gets Field & Forest's oyster recipe. Untreated straw gets none of the
+  // pasteurized rows, Field & Forest's 20% for lion's mane included.
+  const form = (speciesId, base, treatment, supplement = '', share = 0) => recipeOf({ species: speciesId, base, supplement, share: String(share), treatment, spawn: '5' });
+  const raw = spawnGuidance(form('lion', 'hardwood', 'pour', 'soyhulls', 20));
+  assert.deepEqual([idsOf(raw.specific), idsOf(raw.general), idsOf(raw.others)], [[], ['ff-lion-pasteurized'], ['ff-pellets']]);
+  assert.deepEqual(idsOf(spawnGuidance(form('lion', 'straw', 'none')).general), []);
+  assert.ok(formMixes().some(recipe => spawnGuidance(recipe).others.length), 'some form mix shows another mushroom’s guides');
+});
+
+test('energy suggestion: the shiitake straw trial row says what its two evidence rows report', () => {
+  const row = spawnGuides.find(item => item.id === 'shiitake-straw-trials');
+  const trials = ['gaitan2014-straw', 'zied2023-straw'].map(id => evidence.find(item => item.id === id));
+  assert.deepEqual(row.sources, trials.map(item => item.source));
+  assert.equal(row.low, undefined);
+  for (const item of trials) {
+    assert.equal(item.species, row.species, item.id);
+    assert.ok(row.bases.includes(item.recipe.base) && !item.recipe.supplement, item.id);
+    assert.equal(treatmentClass(item.recipe.treatment), row.treatment, item.id);
+    // Each trial's spawn rate, then its biological efficiency, in the row's text.
+    const spawnAt = row.rate.indexOf(`${percent(item.recipe.spawn)}% by weight`);
+    const beAt = row.rate.search(new RegExp(`gave (a biological efficiency of )?${String(item.be).replace('.', '\\.')}%`));
+    assert.ok(spawnAt >= 0 && beAt > spawnAt, item.id);
+  }
+  assert.match(row.rate, /^5% by weight on pasteurized wheat straw gave a biological efficiency of 77\.8%.*\(Gaitán-Hernández 2014\), and 2% by weight .* gave 68\.8% \(Zied 2023\); neither varied the rate$/);
+  // Neither trial varied the rate: each source has one shiitake straw row.
+  for (const item of trials) assert.equal(evidence.filter(other => other.source === item.source && other.species === 'shiitake' && other.recipe?.base === 'straw').length, 1, item.id);
+});
+
+test('energy suggestion: the block renders for every recipe and form mix, with its headline and working buttons', () => {
+  const presetIds = new Set(presets.map(item => item.id));
+  for (const recipe of [...everyRecipe(), ...formMixes()]) {
+    const html = adviceBlock(recipe);
+    const advice = spawnAdvice(recipe);
+    const label = `${recipe.species}: ${recipeWords(recipe)}`;
+    for (const bad of ['undefined', 'NaN', '[object Object]', 'null', 'Infinity']) assert.ok(!html.includes(bad), `${label} shows ${bad}`);
+    assert.doesNotMatch(html, /Sources · <\/p>|<ul class="en-facts[^"]*">\s*<\/ul>|<p>\s*<\/p>/, label);
+    assert.deepEqual([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]), ['energy-suggestion', 'en-advice-title'], label);
+    const head = textOf(html).match(/About \d+%|No spawn rate is enough/)?.[0];
+    assert.equal(head, advice.rate == null ? 'No spawn rate is enough' : `About ${percent(advice.rate)}%`, label);
+    // A guide line appears where a guide sets or ties the rate; the floor's line only where no guide speaks to the mix.
+    assert.equal(/ The guides\. /.test(textOf(html)), advice.setBy.includes('guide'), label);
+    assert.equal(textOf(html).includes('falls back to the explorer’s floor'), advice.setBy[0] === 'floor', label);
+    // The set button appears only when the slider is somewhere else, and asks for a rate the slider has.
+    const sets = [...html.matchAll(/data-en-set-spawn="(\d+)"/g)].map(match => Number(match[1]));
+    assert.deepEqual(sets, advice.rate == null || percent(advice.rate) === percent(advice.recipe.spawn) ? [] : [percent(advice.rate)], label);
+    for (const value of sets) assert.ok(value >= 100 * SPAWN_MIN && value <= 100 * SPAWN_MAX, label);
+    for (const [, id] of html.matchAll(/data-en-load="([^"]+)"/g)) assert.ok(presetIds.has(id), `${label} loads ${id}`);
+  }
+});
+
+test('energy suggestion: the block prints the model’s numbers and the handbook’s rates', () => {
+  const bucket = presetRecipe(preset('oyster-bucket'));
+  const advice = spawnAdvice(bucket);
+  const { race, food } = spawnStandards();
+  const html = adviceBlock(bucket);
+  const text = textOf(html);
+  const s = advice.suggested, now = simulate(bucket);
+  const yardstickRace = `The most pressure any recipe growers use runs at is ${num(race.result.pressure)} (${race.preset.name}, for oyster at ${percent(race.preset.spawn)}% spawn);`;
+  for (const phrase of [
+    `About ${percent(advice.rate)}% ${num(s.mix.wetSpawnG)} g of wet grain spawn per kilogram of dry bulk, which weighs about ${num(s.mix.hydratedG)} g hydrated.`,
+    `One ${R.bucketPlan.gallons}-gallon bucket holds exactly that kilogram of pellets.`,
+    `Set the spawn rate to ${percent(advice.rate)}%`,
+    'The food sets it; alone, the race would call for only 1% and the guides for 5%.',
+    `The race. ${yardstickRace} this mix is no higher even at 1%, where its index is ${num(advice.curve[0].pressure)}.`,
+    `the modeled yield first reaches ${num(food.oyster.result.yield)} g per kilogram of dry bulk`,
+    `The handbook spawns this bucket at ${R.bucketPlan.oyster.spawnPercent}%. There the model gives about ${num(now.yield)} g, ${percent(now.yield / food.oyster.result.yield)}% of the ${num(food.oyster.result.yield)} g yardstick, and an index of ${num(now.pressure)}.`
+  ]) assert.ok(text.includes(phrase), phrase);
+  // The food sets the bucket's rate, so no guide line.
+  assert.ok(!text.includes(' The guides. '));
+  // The table: the fixed rates plus the suggested and current ones, marked in words, with the model's numbers.
+  const marks = Object.fromEntries([...html.matchAll(/<th scope="row">(\d+)%(?:<small>([^<]+)<\/small>)?<\/th>/g)].map(([, rate, mark]) => [rate, mark ?? '']));
+  assert.deepEqual(marks, { 2: '', 5: '', 10: '', 15: 'now, handbook', 17: 'suggested', 20: '', 30: '' });
+  const rows = [...html.matchAll(/<th scope="row">(\d+)%(?:<small>[^<]*<\/small>)?<\/th>(.*?)<\/tr>/g)];
+  assert.equal(rows.length, 7);
+  for (const [, rate, cells] of rows) {
+    const result = simulate({ ...bucket, spawn: Number(rate) / 100 });
+    assert.deepEqual([...cells.matchAll(/<td>([\d,]+)/g)].map(match => match[1]), [num(result.mix.wetSpawnG), num(result.days), num(result.pressure), num(result.yield)], `${rate}%`);
+  }
+  assert.match(html, /<tr class="is-suggested"><th scope="row">17%/);
+  const rowOf = id => spawnGuides.find(row => row.id === id);
+  const never = 'The suggestion never goes under the least a guide gives for that mushroom on a mix like it.';
+  // Oyster on hot-soaked straw: the race and UF/IFAS tie at 5%, and the handbook's straw range sits above.
+  const strawRecipe = presetRecipe(preset('straw-soak'), 'oyster');
+  const straw = textOf(adviceBlock(strawRecipe));
+  for (const phrase of [
+    'The race and the guides both call for 5%; alone, the food would call for only 3%.',
+    `The race. ${yardstickRace} this mix first comes down to that at 5%, where its index is ${num(spawnCurve(strawRecipe)[4].pressure)}.`,
+    `The guides. The least an extension guide or supplier gives oyster on a mix like this comes from UF/IFAS (extension guide): ${rowOf('ufifas-straw').rate}. ${never}`,
+    `The handbook spawns oyster on straw at ${R.bucketPlan.straw.spawnPercent}% as a starting rate, above the suggested 5%.`
+  ]) assert.ok(straw.includes(phrase), phrase);
+  // The lion's mane bucket: Field & Forest's 20% for lion's mane sets it, over NCAT and La Mycosphère, which aren't
+  // for lion's mane in particular; the handbook's 20% matches.
+  const lionHtml = adviceBlock(presetRecipe(preset('lion-bucket')));
+  const lion = textOf(lionHtml);
+  for (const phrase of [
+    'The guides set it; alone, the race would call for only 1% and the food for 15%.',
+    `The guides. The least an extension guide or supplier gives lion’s mane on a mix like this comes from Field &amp; Forest (supplier): ${rowOf('ff-lion-pasteurized').rate}. NCAT (5%) and La Mycosphère (10%) give less, but not for lion’s mane in particular. ${never}`,
+    `The handbook spawns this bucket at ${R.bucketPlan.lion.spawnPercent}% too.`
+  ]) assert.ok(lion.includes(phrase), phrase);
+  assert.match(lionHtml, /<strong>The guides\.<\/strong>[^]*?<\/p><p class="lab-sources">Sources · <a href="https:\/\/fieldforest\.net\/lions-mane/);
+  // Master's Mix: for oyster no guide of its own gives a rate by weight, so NCAT's for any mushroom counts; for
+  // shiitake, Cornell's 2.5% comes before NCAT's 2%.
+  const oysterMasters = textOf(adviceBlock(presetRecipe(preset('masters'), 'oyster')));
+  assert.ok(oysterMasters.includes(`The guides. No extension guide or supplier gives oyster its own rate by weight on a mix like this; for mushrooms in general, the least comes from NCAT (extension guide): ${rowOf('ncat-sawdust').rate}. ${never}`));
+  const shiitakeMasters = textOf(adviceBlock(presetRecipe(preset('masters'), 'shiitake')));
+  assert.ok(shiitakeMasters.includes(`comes from Cornell Small Farms (extension guide): ${rowOf('cornell-shiitake').rate}. NCAT (2%) gives less, but not for shiitake in particular.`));
+  // Sterilized straw for oyster: no extension guide or supplier speaks to it, so the floor sets the rate.
+  const sterileStraw = textOf(adviceBlock(recipeOf({ species: 'oyster', base: 'straw', supplement: '', share: '0', treatment: 'sterile', spawn: '5' })));
+  assert.ok(sterileStraw.includes('Neither the race nor the food calls for more than 1%, and no extension guide or supplier read gives a rate by weight for a mix like this, so the suggestion falls back to the explorer’s floor: 2%, NCAT’s minimum for sterile conditions and the least any guide read gives.'));
+  // Lion's mane on pellets with soy hulls and a pour: no row speaks to it, so the oyster guide for the same mix shows.
+  const soyPour = textOf(adviceBlock(recipeOf({ species: 'lion', base: 'hardwood', supplement: 'soyhulls', share: '20', treatment: 'pour', spawn: '5' })));
+  assert.ok(soyPour.includes('No guide or trial read gives a spawn rate for this mix in particular: lion’s mane on pasteurized hardwood pellets with a supplement. For oyster on the same mix:'));
+  // A mix no rate is enough for says so in the model's voice, gives the index at 50%, and what would be enough instead.
+  const shiitake = presetRecipe(preset('straw-soak'), 'shiitake');
+  const curve = spawnCurve(shiitake);
+  const unsettled = textOf(adviceBlock(shiitake));
+  assert.ok(unsettled.includes(`No spawn rate is enough In the model, even 50% spawn leaves the index at ${num(curve[49].pressure)} (${curve[49].band.label.toLowerCase()}), above ${num(race.result.pressure)}, the most pressure any recipe growers use runs at`));
+  assert.ok(unsettled.includes('In the model these would be enough instead: sterilizing with about 2% spawn.'));
+  assert.doesNotMatch(adviceBlock(shiitake), /data-en-set-spawn/);
+  assert.match(adviceBlock(shiitake), /<th scope="row">50%<\/th>/);
+});
+
+test('energy suggestion: the block sits under the stat tiles, and the page links to it and explains it', () => {
+  const results = explorerOutputs(presetRecipe(preset('oyster-bucket'))).results;
+  const [tiles, block, pair] = ['class="en-stats"', 'id="energy-suggestion"', 'class="en-pair"'].map(mark => results.indexOf(mark));
+  assert.ok(tiles >= 0 && tiles < block && block < pair);
+  const page = renderPage();
+  for (const anchor of ['suggestion', 'claim-1', 'claim-2', 'claim-3']) assert.ok(page.includes(` id="energy-${anchor}"`), anchor);
+  assert.match(page, /href="#substrate-energy\/suggestion">See the suggestion for your mix</);
+  assert.match(page, /href="#substrate-energy\/suggestion">The spawn rate the explorer suggests</);
+  assert.match(page, /href="#substrate-energy\/claim-3">Part 3 of the theory</);
+  const text = textOf(page);
+  assert.ok(text.includes('The results follow every change, with a suggested spawn rate for the mix and the best recipe for that mushroom.'));
+  const { race } = spawnStandards();
+  assert.ok(text.includes(`The suggested spawn rate rests on two yardsticks and the guides. It is the least spawn at which a mix’s index is no higher than the most pressure any recipe growers use runs at (${num(race.result.pressure)}:`));
+  assert.ok(text.includes('It never goes under the least a guide gives for that mushroom on a mix like it, or, where no guide names the mushroom, the least a guide gives any mushroom on it;'));
+  assert.ok(text.includes(`A mix no guide speaks to falls back to ${percent(constants.spawnFloor)}%, NCAT’s minimum for sterile conditions.`));
+  assert.ok(text.includes(`Spawn floor ${percent(constants.spawnFloor)}%: the least the explorer suggests for a mix no guide speaks to; NCAT gives 2% as the minimum for sterile conditions`));
+  assert.ok(text.includes('and never less than the guides give for that mushroom on a mix like it.'));
+  // The limits say the food need passes 10% only on lean bulk: pellets or cardboard with little or no supplement, and coir.
+  assert.ok(text.includes('In the model the food need climbs past 10% only on lean bulk, meaning pellets or cardboard with little or no supplement, and coir'));
+  const high = formMixes().filter(recipe => spawnAdvice(recipe).needs.food > 0.1 + 1e-9);
+  for (const recipe of high) {
+    assert.ok(recipe.base === 'coir' || (['hardwood', 'cardboard'].includes(recipe.base) && recipe.share <= 0.1), `${recipe.species}: ${recipeWords(recipe)}`);
+  }
+  for (const base of ['hardwood', 'cardboard', 'coir']) assert.ok(high.some(recipe => recipe.base === base), base);
 });

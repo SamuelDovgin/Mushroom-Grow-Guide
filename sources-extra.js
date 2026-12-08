@@ -28,5 +28,8 @@ export const extraSources = {
   blueLight2026: ['Plant Foods for Human Nutrition · Blue light against darkness in five mushroom species (Guzmán-de-Casa et al. 2026)', 'https://pubmed.ncbi.nlm.nih.gov/42560541/'],
   lightRegime2026: ['Journal of Fungi · White then blue light for P. pulmonarius (Yu et al. 2026)', 'https://pubmed.ncbi.nlm.nih.gov/42346556/'],
   spentReuse2025: ['BioTech · Spent substrate with coffee grounds or straw for P. columbinus (Dedousi et al. 2025)', 'https://pubmed.ncbi.nlm.nih.gov/40407489/'],
-  spentMetabolites2026: ['Bioresource Technology · Spent substrate brought oyster harvest forward (Guo et al. 2026)', 'https://pubmed.ncbi.nlm.nih.gov/41238132/']
+  spentMetabolites2026: ['Bioresource Technology · Spent substrate brought oyster harvest forward (Guo et al. 2026)', 'https://pubmed.ncbi.nlm.nih.gov/41238132/'],
+  laMycospherePellets: ['La Mycosphère · Beech wood pellets for growing mushrooms, with a boiling-water method and spawn rate', 'https://lamycosphere.com/en/products/pellets-100-hetre'],
+  freshcapLion: ['FreshCap · Lion’s mane as a candidate for cultivation: substrates and spawn rate', 'https://freshcap.com/blogs/growing/candidates-for-cultivation-the-lions-mane-mushroom'],
+  ffOysterStraw: ['Field & Forest · How to grow oyster mushrooms on straw, with a spawn rate', 'https://fieldforest.net/how-to-grow-oyster-mushrooms-on-straw/']
 };

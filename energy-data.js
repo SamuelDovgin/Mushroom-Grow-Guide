@@ -1,5 +1,6 @@
 // Data for the substrate energy explorer (#substrate-energy): ingredients, species, the competitor, treatments,
-// recipe presets, substrate families, the published results, and the tables on practice and on other mushrooms.
+// recipe presets, substrate families, the published results, the tables on practice and on other mushrooms, and what
+// guides advise on spawn rate.
 // The model lives in energy-model.js; the source keys resolve in sources-energy.js and the site's other source files.
 //
 // Where the numbers come from: composition from feed tables (Feedipedia), the Idaho National Laboratory straw
@@ -76,13 +77,16 @@ export const energy = { fiber: 4.2, lignin: 6.25 };
 // 25 of the 43 published results the model can be run on fall inside it.
 // moldKcalPerGramN: the C:N 30 rule; 30 g of carbon per g of nitrogen is about 68 g of carbohydrate, about 280 kcal.
 // guard: the lignin guard on locked fiber, fitted to one coir trial. colonize: the reference run, 12 days at 8 mm a
-// day and 5% spawn.
+// day and 5% spawn. spawnFloor: the least spawn rate the explorer ever suggests, the fallback for a mix no guide speaks
+// to (the guide rows' own lows come first): NCAT's table gives 2–5% for sterilized sawdust blocks, with a minimum of 2%
+// for sterile conditions, the least any guide read gives (ncat).
 export const constants = {
   grainHeld: 0.15,
   yieldBand: 0.3,
   moldKcalPerGramN: 280,
   guard: { full: 0.25, none: 0.65, floor: 0.05 },
-  colonize: { days: 12, mmDay: 8, spawn: 0.05 }
+  colonize: { days: 12, mmDay: 8, spawn: 0.05 },
+  spawnFloor: 0.02
 };
 
 // Upper bounds of the relative index. Calibrated against practice, not against contamination counts.
@@ -237,7 +241,7 @@ export const presets = [
     practice: 'Extension guides pasteurize straw for oyster in hot water and spawn at 5–10%.', practiceSources: ['straw', 'ncat'] },
   { id: 'straw-lime', name: 'Straw, lime soak', base: 'straw', supplement: '', share: 0, treatment: 'lime', spawn: 0.05, family: 'straw', usedBy: ['oyster'],
     practice: 'A cold lime soak is the low-energy way to treat straw for oyster.', practiceSources: ['cornellMethods', 'limeStraw'] },
-  { id: 'masters', name: 'Master’s Mix, sterilized', base: 'hardwood', supplement: 'soyhulls', share: 0.5, treatment: 'sterile', spawn: 0.05, family: 'woodSupplemented', usedBy: ['oyster', 'lion', 'shiitake'],
+  { id: 'masters', name: 'Master’s Mix, sterilized', base: 'hardwood', supplement: 'soyhulls', share: 0.5, treatment: 'sterile', spawn: 0.05, family: 'woodSupplemented', usedBy: ['oyster', 'lion'],
     practice: 'Half hardwood, half soy hulls is sterilized in filter bags before spawning.', practiceSources: ['masters'] },
   { id: 'sawdust-bran', name: 'Sawdust and bran, sterilized', base: 'hardwood', supplement: 'bran', share: 0.2, treatment: 'sterile', spawn: 0.05, family: 'woodSupplemented', usedBy: ['lion', 'shiitake', 'oyster'],
     practice: 'Sawdust with bran in a sterilized filter bag is the usual way to grow lion’s mane and shiitake.', practiceSources: ['ncat', 'stages'] },
@@ -302,7 +306,7 @@ export const evidence = [
   row('guzman2026-shiitake-dark', 'shiitake', 'woodSupplemented', 'Oak sawdust with 15% wheat bran, sterilized, incubated in the dark', r('hardwood', 'sterile', 0.05, 'bran', 0.15), 62.3, null, 'bulk', null, '', 'study', 'blueLight2026', 'The highest of four species on this recipe in the dark.'),
   row('guzman2026-shiitake-blue', 'shiitake', 'woodSupplemented', 'Oak sawdust with 15% wheat bran, sterilized, incubated under blue light', r('hardwood', 'sterile', 0.05, 'bran', 0.15), 69.8, null, 'bulk', null, '', 'study', 'blueLight2026', 'Blue light added only a little for shiitake.'),
   row('royse2007-oak', 'shiitake', 'woodSupplemented', 'Oak sawdust with 48% grain and bran supplements', r('hardwood', 'sterile', 0.05, 'bran', 0.48), 80.4, [71.4, 88.8], 'bulk', 3, '', 'study', 'enRoyseSanchez2007', 'Steamed at 111 °C for 20 minutes, which the authors call pasteurizing; modeled as sterilized. Three flushes.'),
-  row('royse2007-straw16', 'shiitake', 'woodSupplemented', 'The same mix with 16% wheat straw in place of sawdust', r('hardwood', 'sterile', 0.05, 'bran', 0.48), 98.9, null, 'bulk', 3, '', 'study', 'enRoyseSanchez2007', 'A little straw in the sawdust raised the yield.'),
+  row('royse2007-straw16', 'shiitake', 'woodSupplemented', 'Oak sawdust and 16% wheat straw with 48% grain and bran supplements', r('hardwood', 'sterile', 0.05, 'bran', 0.48), 98.9, null, 'bulk', 3, '', 'study', 'enRoyseSanchez2007', 'A little straw in the sawdust raised the yield.'),
   row('gaitan2014-straw', 'shiitake', 'straw', 'Wheat straw, pasteurized at 65 °C', r('straw', 'soak', 0.05), 77.8, [66.0, 93.1], 'bulk', 2, '', 'study', 'enGaitan2014', 'Spawn enriched with bran and peat raised this to 188.'),
   row('zied2023-straw', 'shiitake', 'straw', 'Wheat straw, pasteurized', r('straw', 'pour', 0.02), 68.8, null, 'bulk', null, '', 'study', 'enZied2023', 'A commercial pasteurized-straw block at 2% spawn.'),
   row('zied2023-sawdust', 'shiitake', 'woodSupplemented', 'Commercial sawdust block, sterilized', null, 94.2, null, 'bulk', null, '', 'study', 'enZied2023', 'The recipe is not given, so the model cannot be run on it.'),
@@ -351,4 +355,52 @@ export const practiceCheck = [
   ['lion', r('straw', 'soak', 0.05), 'Nobody reports doing it', ['enYang2026']],
   ['shiitake', r('straw', 'soak', 0.07), 'Works in some trials; older ones lost yield to green mold', ['enGaitan2014', 'enRoyseSanchez2007']],
   ['oyster', r('straw', 'none', 0.05), 'Fails: mold in 6 of 6 untreated bags by week three, and no harvest', ['pasteurizationTrial']]
+];
+
+// What guides, suppliers and trials advise on spawn rate, set beside the explorer's suggestion. Each row is keyed so a
+// recipe can find it: species (absent: any mushroom), bases (the bulk substrates it covers; absent: any),
+// supplemented (true or false where the advice turns on it) and treatment ('sterile', 'pasteurized' for a soak, pour or
+// lime, or 'none'). rate: the advice as the source gives it, on the source's own basis. kind: 'extension', 'supplier',
+// 'trial' or 'manual'. low: only on extension and supplier rows whose advice is a share by weight a recipe can be set
+// to, the least the row advises, as a fraction; the suggested rate never goes under the least low among the rows that
+// fit a mix (spawnAdvice in energy-model.js). Cup recipes, trials and manuals carry none.
+// The two manuals and three of the trials are read through one review (pleurotusFactors). The Field & Forest, NCAT,
+// UF/IFAS and La Mycosphère rows were checked against the live pages on 2026-12-08.
+export const spawnGuides = [
+  { id: 'ncat-sawdust', bases: ['hardwood'], treatment: 'sterile', who: 'NCAT', kind: 'extension', low: 0.02,
+    rate: '2–5% for sterilized sawdust or supplemented sawdust blocks in indoor bags or bottles, with a minimum of 2% for sterile conditions', sources: ['ncat'] },
+  { id: 'ncat-pasteurized', bases: ['hardwood', 'straw', 'coir', 'cardboard'], supplemented: false, treatment: 'pasteurized', who: 'NCAT', kind: 'extension', low: 0.05,
+    rate: '5–10% for pasteurized straw or unsupplemented substrates in buckets, bags or totes', sources: ['ncat'] },
+  { id: 'ufifas-straw', species: 'oyster', bases: ['straw'], supplemented: false, treatment: 'pasteurized', who: 'UF/IFAS', kind: 'extension', low: 0.05,
+    rate: '5–10% by volume or weight, for pasteurized straw', sources: ['straw'] },
+  { id: 'ff-straw', species: 'oyster', bases: ['straw'], treatment: 'pasteurized', who: 'Field & Forest', kind: 'supplier', low: 0.05,
+    rate: '5–10% of the straw’s wet weight, and at least 10% when starting out', sources: ['ffOysterStraw'] },
+  { id: 'cornell-lime-soy', species: 'oyster', bases: ['straw'], supplemented: true, treatment: 'pasteurized', who: 'Cornell Small Farms', kind: 'extension', low: 0.05,
+    rate: '5% of the damp weight, for lime-soaked straw with soy hulls', sources: ['substrate'] },
+  { id: 'ff-pellets', species: 'oyster', bases: ['hardwood'], treatment: 'pasteurized', who: 'Field & Forest', kind: 'supplier',
+    rate: '1.5 cups of grain spawn to 5 cups of fuel, cottonseed hull and soy hull pellets, with boiling water and no sterilizing; no weights are given', sources: ['ffOysterDiy'] },
+  { id: 'lamycosphere-pellets', bases: ['hardwood'], supplemented: false, treatment: 'pasteurized', who: 'La Mycosphère', kind: 'supplier', low: 0.1,
+    rate: 'about 10% of the moistened weight, for 1 kg of beech pellets hydrated with 1.8 L of boiling water; it names oyster, shiitake and lion’s mane among six mushrooms the pellets suit', sources: ['laMycospherePellets'] },
+  { id: 'cornell-shiitake', species: 'shiitake', bases: ['hardwood'], treatment: 'sterile', who: 'Cornell Small Farms', kind: 'extension', low: 0.025,
+    rate: 'about 2.5% by weight; stretching one bag of spawn over 50 bags slowed colonizing and raised contamination', sources: ['stages'] },
+  { id: 'freshcap-lion', species: 'lion', bases: ['hardwood'], supplemented: true, treatment: 'sterile', who: 'FreshCap', kind: 'supplier', low: 0.1,
+    rate: '10–15% added to sterilized hardwood with bran, or to Master’s Mix', sources: ['freshcapLion'] },
+  // Field & Forest gives its lion's mane spawn's rates for any substrate, so these rows carry no bases.
+  { id: 'ff-lion-sterile', species: 'lion', treatment: 'sterile', who: 'Field & Forest', kind: 'supplier', low: 0.05,
+    rate: '5–10% with sterilized substrate; it suggests hardwood sawdust or fuel pellets with bran', sources: ['ffLionGrain'] },
+  { id: 'ff-lion-pasteurized', species: 'lion', treatment: 'pasteurized', who: 'Field & Forest', kind: 'supplier', low: 0.2,
+    rate: '20% with non-sterilized substrate, though it recommends growing the spawn into sterilized hardwood sawdust or pellets', sources: ['ffLionGrain'] },
+  { id: 'lion-trials', species: 'lion', bases: ['hardwood', 'straw'], treatment: 'sterile', who: 'The lion’s mane trials read', kind: 'trial',
+    rate: '3% on oak sawdust and wheat straw, 5% on a corn stover mix and 8% on sunflower hulls; none varied the rate', sources: ['enAtila2019Lion', 'enLorenzana2023', 'enFiglas2007'] },
+  // The two evidence rows gaitan2014-straw and zied2023-straw; a test holds this text to their numbers.
+  { id: 'shiitake-straw-trials', species: 'shiitake', bases: ['straw'], treatment: 'pasteurized', who: 'Two shiitake trials', kind: 'trial',
+    rate: '5% by weight on pasteurized wheat straw gave a biological efficiency of 77.8%, the mean of four strains (Gaitán-Hernández 2014), and 2% by weight in a commercial pasteurized-straw block gave 68.8% (Zied 2023); neither varied the rate', sources: ['enGaitan2014', 'enZied2023'] },
+  { id: 'royse', species: 'oyster', bases: ['straw'], treatment: 'pasteurized', who: 'Royse’s trials', kind: 'trial',
+    rate: 'yield peaked at 3.75–5% of the wet weight on cottonseed hulls and straw; on switchgrass, a poor substrate, it rose across 2.5–5%', sources: ['spawnRate', 'enRoyse2004'] },
+  { id: 'zhang-straw', species: 'oyster', bases: ['straw'], supplemented: false, who: 'Zhang 2002, in a review', kind: 'trial',
+    rate: '16% and 18% out-yielded 12% on plain rice or wheat straw', sources: ['pleurotusFactors'] },
+  { id: 'review-trials', species: 'oyster', who: 'Two trials in a review', kind: 'trial',
+    rate: 'yield rose across 5–10% in Alananbeh 2014 and did not differ across 6–10% in Smita 2011', sources: ['pleurotusFactors'] },
+  { id: 'manuals', species: 'oyster', who: 'Two cultivation manuals, in a review', kind: 'manual',
+    rate: 'no more than 10% of the substrate’s weight, 7–10% commercially, because yield stops rising past that', sources: ['pleurotusFactors'] }
 ];

@@ -3,7 +3,10 @@
 // `sources`, and the Sources page lists them under their own heading. Label style: 'Journal or publisher · What it is
 // (Author Year)'. The page also cites keys from the guide's other lists (spawnRate, hotWaterStraw, limeStraw, pelletTrial,
 // substrate, cornellMethods, stages, ncat, straw, masters, ffOysterDiy, ucSpawn, lightWavelength2025, coirBlend,
-// lowSterile2026, blueLight2026, greenMoldReview, greenMoldHeat, pasteurizationTrial); they are defined there, not here.
+// lowSterile2026, blueLight2026, greenMoldReview, greenMoldHeat, pasteurizationTrial, pleurotusFactors, ffLionGrain,
+// and the three sellers added for the spawn-rate guide table, laMycospherePellets, freshcapLion and ffOysterStraw);
+// they are defined there, not here. A seller never goes in this list: a test checks that the Sources page labels none
+// of these a seller.
 export const energySources = {
   // what substrates and mushrooms are made of
   enInlStraw: ['Idaho National Laboratory · Wheat straw reference material, composition sheet (2016)', 'https://bioenergylibrary.inl.gov/content/uploads/36/2024/12/Reference-Materials_Wheat-Straw_AH-20161128.pdf'],

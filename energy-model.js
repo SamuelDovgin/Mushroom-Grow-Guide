@@ -10,7 +10,7 @@
 // into mushrooms and by the nitrogen the bucket holds; the harvest fate is the energy in that yield. Race:
 // contamination pressure grows with the food molds can reach, the competitors that survive treatment and the days
 // the species needs to claim the bucket.
-import { ingredients, species, treatments, competitor, energy, constants, pressureBands, grainId, presets, families } from './energy-data.js';
+import { ingredients, species, treatments, competitor, energy, constants, pressureBands, grainId, presets, families, evidence, spawnGuides } from './energy-data.js';
 
 export const defaultData = { ingredients, species, treatments, competitor, energy, constants, pressureBands, grainId, families };
 export const lockClasses = ['open', 'easy', 'locked', 'lignin'];
@@ -194,12 +194,124 @@ export function pressureDrivers(result, reference) {
 // The spawn rates the curves are drawn at: every whole percent from 1 to 50.
 export const spawnRates = Array.from({ length: 50 }, (_, i) => (i + 1) / 100);
 
-// One recipe across spawn rates.
+// One recipe across spawn rates. wetSpawnG: grams of wet grain spawn per kilogram of dry bulk.
 export function spawnCurve(recipe, rates = spawnRates, data = defaultData) {
   return rates.map(spawn => {
     const result = simulate({ ...recipe, spawn }, data);
-    return { spawn, yield: result.yield, days: result.days, grainNShare: result.grainNShare, grainReachShare: result.grainReachShare, pressure: result.pressure };
+    return {
+      spawn, yield: result.yield, days: result.days, grainNShare: result.grainNShare, grainReachShare: result.grainReachShare,
+      pressure: result.pressure, band: result.band, limit: result.limit, wetSpawnG: result.mix.wetSpawnG
+    };
   });
+}
+
+// The standard set: every listed recipe growers use (its usedBy), for each mushroom that uses it, run at the recipe's
+// own spawn rate. The handbook's own buckets stay out: they are what the suggestion judges, not the yardstick.
+export function standardSet(list = presets, data = defaultData) {
+  return list.filter(preset => !preset.mine).flatMap(preset => preset.usedBy.filter(id => data.species[id])
+    .map(speciesId => ({ preset, species: speciesId, result: simulate(presetRecipe(preset, speciesId), data) })));
+}
+
+// The two yardsticks. race: the member of the standard set with the highest pressure index, the most pressure any
+// recipe growers use runs at. food: for each mushroom, its member with the lowest modeled yield, the leanest recipe
+// growers use for it.
+export function spawnStandards(list = presets, data = defaultData) {
+  const set = standardSet(list, data);
+  const race = set.reduce((top, item) => !top || item.result.pressure > top.result.pressure ? item : top, null);
+  const food = {};
+  for (const item of set) if (!food[item.species] || item.result.yield < food[item.species].result.yield) food[item.species] = item;
+  return { set, race, food };
+}
+
+// The guide row whose low a mix may not go under: among the rows that fit the mix (specific and general) and carry a
+// low, the lowest of those that name this mushroom, or, where none does, the lowest of those for any mushroom. Null
+// when no such row fits. Ties go to the row listed first.
+export function guideFloor(recipe, rows = spawnGuides) {
+  const r = normalizeRecipe(recipe);
+  const { specific, general } = spawnGuidance(r, rows);
+  const priced = [...specific, ...general].filter(row => row.low != null);
+  const named = priced.filter(row => row.species === r.species);
+  return (named.length ? named : priced.filter(row => !row.species)).reduce((least, row) => !least || row.low < least.low ? row : least, null);
+}
+
+// The suggested spawn rate: the least whole-percent rate at which the model rates the mix as good as standard
+// practice, in the race and in yield, and never under the least a guide gives for that mushroom on a mix like it.
+// needs.race: the first rate whose index is at or under the race standard; needs.food: the first rate whose modeled
+// yield reaches the leanest recipe growers use for this mushroom; needs.guide: the first rate at or above the low of
+// guideRow (see guideFloor); needs.floor: the fallback for a mix no guide speaks to. No race need, no suggestion: spawn
+// alone can't settle the mix. setBy lists every need equal to the rate, in the order race, food, guide; ['floor'] when
+// none reaches it; [] when there is no rate. flags.rawSupplement: a supplement that isn't sterilized, which guides
+// advise against and the index may underrate.
+export function spawnAdvice(recipe, { list = presets, data = defaultData, rates = spawnRates, guides = spawnGuides } = {}) {
+  const r = normalizeRecipe(recipe, data);
+  const standards = spawnStandards(list, data);
+  const raceStandard = standards.race, foodStandard = standards.food[r.species] ?? null;
+  const curve = spawnCurve(r, rates, data);
+  const near = 1e-9;
+  const guideRow = guideFloor(r, guides);
+  const needs = {
+    race: raceStandard ? curve.find(point => point.pressure <= raceStandard.result.pressure + near)?.spawn ?? null : null,
+    food: foodStandard ? curve.find(point => point.yield >= foodStandard.result.yield - near)?.spawn ?? null : null,
+    guide: guideRow ? curve.find(point => point.spawn >= guideRow.low - near)?.spawn ?? null : null,
+    floor: data.constants.spawnFloor ?? 0
+  };
+  const rate = needs.race == null ? null : Math.max(needs.floor, needs.race, needs.food ?? 0, needs.guide ?? 0);
+  const same = (a, b) => a != null && Math.abs(a - b) < near;
+  const setBy = rate == null ? [] : ['race', 'food', 'guide'].filter(id => same(needs[id], rate));
+  if (rate != null && !setBy.length) setBy.push('floor');
+  return {
+    recipe: r, curve, standards: { race: raceStandard, food: foodStandard }, needs, guideRow, rate, setBy,
+    suggested: rate == null ? null : simulate({ ...r, spawn: rate }, data),
+    current: simulate(r, data),
+    flags: {
+      raceUnreachable: needs.race == null,
+      foodShort: Boolean(foodStandard) && needs.food == null,
+      rawSupplement: Boolean(r.supplement) && r.treatment !== 'sterile'
+    }
+  };
+}
+
+// The listed recipes for one mushroom, each at its own spawn rate, ranked the page's way: lowest pressure band first,
+// then highest modeled yield. standard: a recipe growers use for this mushroom (in the standard set). own: the
+// handbook's own bucket for it. untested: a recipe nobody was found using.
+// picks.standard: the best recipe growers use. picks.unsterile: the best that skips sterilizing, among recipes growers
+// use and the handbook's own bucket. picks.runnerUp: of those, the one that out-yields that pick by the most.
+// picks.untested: an untested recipe that ranks ahead of the best standard one, which the page names but never picks.
+// picks.published: the highest reported biological efficiency for the mushroom, wet-basis results aside.
+export function bestRecipes(speciesId, { list = presets, data = defaultData, rows = evidence } = {}) {
+  const ranked = list.filter(preset => !preset.species || preset.species === speciesId).map(preset => ({
+    preset,
+    result: simulate(presetRecipe(preset, speciesId), data),
+    standard: !preset.mine && preset.usedBy.includes(speciesId),
+    own: Boolean(preset.mine) && preset.species === speciesId,
+    untested: !preset.mine && !preset.usedBy.length
+  })).sort((a, b) => a.result.band.index - b.result.band.index || b.result.yield - a.result.yield);
+  const standard = ranked.find(item => item.standard) ?? null;
+  const skips = ranked.filter(item => item.preset.treatment !== 'sterile' && (item.standard || item.own));
+  const unsterile = skips[0] ?? null;
+  const runnerUp = unsterile ? skips.filter(item => item.result.yield > unsterile.result.yield).sort((a, b) => b.result.yield - a.result.yield)[0] ?? null : null;
+  const untested = standard ? ranked.slice(0, ranked.indexOf(standard)).find(item => item.untested) ?? null : null;
+  const published = rows.filter(row => row.species === speciesId && row.basis !== 'wet').reduce((top, row) => !top || row.be > top.be ? row : top, null);
+  return { ranked, picks: { standard, unsterile, runnerUp, untested, published } };
+}
+
+// The treatment's class, as guides speak of it: sterilized, pasteurized (a soak, a pour or lime) or untreated.
+export const treatmentClass = id => id === 'sterile' ? 'sterile' : id === 'none' ? 'none' : 'pasteurized';
+
+// What guides, suppliers and trials advise on spawn rate for a recipe. A row matches when each key it sets agrees
+// with the recipe: species, bulk substrate, supplemented or not, and treatment class. specific: matching rows about
+// this bulk substrate; general: matching rows about the mushroom in general; others: guides about this same mix for
+// another mushroom, looked up only when no row speaks to this one.
+export function spawnGuidance(recipe, rows = spawnGuides) {
+  const r = normalizeRecipe(recipe);
+  const fits = (row, anySpecies = false) => (anySpecies || !row.species || row.species === r.species)
+    && (!row.bases || row.bases.includes(r.base))
+    && (row.supplemented == null || row.supplemented === Boolean(r.supplement))
+    && (!row.treatment || row.treatment === treatmentClass(r.treatment));
+  const specific = rows.filter(row => row.bases && fits(row));
+  const general = rows.filter(row => !row.bases && fits(row));
+  const others = specific.length ? [] : rows.filter(row => row.bases && row.species && row.species !== r.species && ['extension', 'supplier'].includes(row.kind) && fits(row, true));
+  return { specific, general, others };
 }
 
 // Pressure for every recipe and species, with a mark where growers use the pairing.
