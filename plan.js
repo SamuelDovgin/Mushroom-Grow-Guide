@@ -247,8 +247,8 @@ const steps = [
   { id: 'lion', icon: 'mushrooms', when: 'When a lion’s mane kit goes on sale', title: 'Lion’s mane, the second culture',
     what: 'Fruit a kit, clone a young head and bank the clone. Start the first bulk grow with a reusable bucket trial.',
     todo: () => [
-      `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet.`,
-      'Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on three plates. Give it its own session, never the same one as oyster plates.',
+      `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet. Its kit has a row in <a href="#grows/lane-planned">My grows</a>, and its plates, jars and vault get rows of their own once you start the kit.`,
+      `Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on ${R.clone.plates} plates. Give it its own session, never the same one as oyster plates.`,
       `Clean it up, bank it under its own code (${R.second.code} · P2 · W01 and the date) and prove it, exactly as for the oyster.`,
       'Use its own Jar B to inoculate grain jars. Take the colonized spawn through the <a href="#bucket-plan">bucket handbook</a> and log the results.',
       'A commercially prepared sterile supplemented bag is the bulk-fruiting fallback. Follow the bag supplier’s directions.'],

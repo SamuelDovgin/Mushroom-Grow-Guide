@@ -1,17 +1,18 @@
 // My grows as a board (#grows): every batch is one card in the lane for where it stands, and one tap moves it to the
-// next. The lanes run from what the route starts next, through prep, growing and ready, to fruiting, and the vault has
-// a lane of its own. Every batch's card shows a short face (what it is, what it came from, where it stands and its
-// moves, with its prep list while in prep and its harvest log while it fruits) and keeps the rest in one fold below;
-// each bank entry gets a card with the Bank log's buttons. The lanes, the windows and what each batch was made from
-// are worked out in planner-model.js; the saved record and its forms stay in journal.js, and the bank's in bank-log.js.
+// next. The lanes run from what the route starts next, each culture's kit, plates, jars and vault and then its buckets,
+// through prep, growing and ready, to fruiting, and the vault has a lane of its own. Every batch's card shows a short
+// face (what it is, what it came from, where it stands and its moves, with its prep list while in prep and its harvest
+// log while it fruits) and keeps the rest in one fold below; each bank entry gets a card with the Bank log's buttons.
+// The lanes, the windows and what each batch was made from are worked out in planner-model.js; the saved record and its
+// forms stay in journal.js, and the bank's in bank-log.js.
 import { R, fixStages, sessions } from './route.js';
 import { addMonths, harvestTotals } from './calc.js';
 import { displayDate, escape, expectText, grams, gramsPerPound, growForm, localDate, numberInput, passageChart, spanText, usd, whenText, windowText, yieldOf } from './journal.js';
 import { entryStatus, storageTypes, useOne } from './bank-log.js';
 import {
   bankName, bucketBatch, bucketIdOf, codeOf, flushesOf, fruits, grainRecipe, isBankEntry, isBucket, isClosed, isCulture, kindOf, laneOf, methodOf, methodText,
-  milestones, needsChoice, nextFlush, passageFrom, plannedBatches, proofDate, recipeFor, sameStrain, sourceCandidates, sourceChain, sourceName, stageLabel,
-  standing, statusOf, strainOf, strainOrParent, targetsFor, targetsSnapshot
+  milestones, needsChoice, nextFlush, passageFrom, plannedBatches, proofDate, recipeFor, rowKey, sameStrain, secondCode, sourceCandidates, sourceChain,
+  sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, targetsSnapshot
 } from './planner-model.js';
 import { inWords } from './bucket-plan.js';
 import { applyPlanAction } from './today.js';
@@ -21,6 +22,15 @@ const range = ([low, high]) => `${number(low)}–${grams(high)}`;
 const isWeight = value => typeof value === 'number' && Number.isFinite(value);
 const hasValue = value => value !== null && value !== undefined && value !== '';
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+// One of a culture's own jars, plates or vault, named in a line about a batch or row of that culture: "Jar A" or "the
+// clean-up plate" for the parent's, "LM1 Jar A" or "the LM1 clean-up plate" for the second culture's.
+function ownName(item, name) {
+  const code = secondCode(item);
+  if (!code) return name;
+  return name.startsWith('the ') ? `the ${code} ${name.slice('the '.length)}` : `${code} ${name}`;
+}
+// A row's name inside a sentence: "the clone plates", "the LM1 clone plates", "the vault", "the LM1 vault".
+const theName = name => 'the ' + name.replace(/^The /, '').replace(/^[A-Z](?=[a-z])/, first => first.toLowerCase());
 const pill = (word, tone = '') => `<span class="status-pill${tone ? ' ' + tone : ''}">${word}</span>`;
 const timingPills = { early: pill('Early'), 'on time': pill('On time', 'ok'), due: pill('Expected now', 'due'), late: pill('Late', 'late') };
 const standingWords = { below: 'under target', within: 'on target', above: 'over target' };
@@ -38,10 +48,10 @@ const fixLink = key => {
 const lanes = [
   ['planned', 'Not started', 'What the route starts next, each with its start button.', 'Nothing waits to start: every step of the route has its card.'],
   ['prep', 'Prep', 'Cooked or mixed and cooling, with nothing growing yet.', 'Broth arrives here the day you make it, grain jars the day you start their prep, and a bucket the day you heat its pellets.'],
-  ['growing', 'Growing', 'Cloned, inoculated or packed: keep it closed and watch the date.', 'Plates arrive here the day you clone or transfer, broth and grain jars the day you inoculate them, a bucket the day you pack it, and the kit the day you start it.'],
+  ['growing', 'Growing', 'Cloned, inoculated or packed: keep it closed and watch the date.', 'Plates arrive here the day you clone or transfer, broth and grain jars the day you inoculate them, a bucket the day you pack it, and a kit the day you start it.'],
   ['ready', 'Ready', 'Grown and clean: what the next step draws from.', 'Plates, broth and grain jars arrive here the day you mark them ready.'],
-  ['fruiting', 'Fruiting', 'Pins, picks and rests.', 'The kit or a bucket arrives here with its first pins.'],
-  ['vault', 'Vault', 'The banked copies of your clone: what is left, and when each is next checked and re-banked.', 'The vault arrives here on banking day, as its vials and its backup slants.']
+  ['fruiting', 'Fruiting', 'Pins, picks and rests.', 'A kit or a bucket arrives here with its first pins.'],
+  ['vault', 'Vault', 'The banked copies of each culture you cloned: what is left, and when each is next checked and re-banked.', 'A culture’s vault arrives here on its banking day, as its vials and its backup slants.']
 ];
 
 /* ---------- Moves ---------- */
@@ -257,12 +267,13 @@ function prepBlock(state, grow) {
   </div>`;
 }
 
-// In prep, what inoculating grain or a broth jar means, in a line beside its button.
+// In prep, what inoculating grain or a broth jar means, in a line beside its button, naming its own culture's jar or
+// plate.
 function inoculateHint(grow) {
   const kind = kindOf(grow);
-  const words = kind === 'grain' ? `Inoculate each jar with ${R.syringeDay.grainMl} mL of Jar B.`
-    : kind === 'lc' && grow.role === 'jarA' ? 'Inoculate it with a square from the clean-up plate, or from the restart plate.'
-    : kind === 'lc' && grow.role === 'jarB' ? 'Inoculate it with a few mL of Jar A.' : '';
+  const words = kind === 'grain' ? `Inoculate each jar with ${R.syringeDay.grainMl} mL of ${ownName(grow, 'Jar B')}.`
+    : kind === 'lc' && grow.role === 'jarA' ? `Inoculate it with a square from ${ownName(grow, 'the clean-up plate')}, or from ${ownName(grow, 'the restart plate')}.`
+    : kind === 'lc' && grow.role === 'jarB' ? `Inoculate it with a few mL of ${ownName(grow, 'Jar A')}.` : '';
   return words ? `<p class="help planner-hint">${words}</p>` : '';
 }
 
@@ -377,13 +388,16 @@ function kindLine(grow) {
 // What a ready batch feeds next, as one line on its face, linking to that card or its row while one of its strain is
 // on the board, and naming it unlinked while none is: the clone plates feed the clean-up transfer, the clean-up plates
 // the vault and Jar A, a restart plate Jar A, Jar A Jar B, Jar B the grain jars, and grain made for a bucket that bucket.
+// A jar or the vault is its own culture's, by name and by row: the second culture's carry its code.
 function feedsLine(state, grow, plans) {
   if (grow.stage !== 'Ready') return '';
-  const kind = kindOf(grow);
+  const kind = kindOf(grow), code = secondCode(grow);
   const kin = item => sameStrain(strainOrParent(item), strainOrParent(grow));
   const open = state.grows.filter(other => other.id !== grow.id && !isClosed(other) && kin(other));
   const rows = plans.filter(kin);
-  const row = key => rows.find(plan => plan.key === key);
+  const byKey = key => rows.find(plan => plan.key === key);
+  // Its culture's row for a step of the route.
+  const row = step => byKey(rowKey(step, code));
   const link = (target, words) => target ? `<a href="#grows/${escape(target[0])}">${words ?? escape(target[1])}</a>` : words ?? '';
   // The next batch of a kind and role: its row in Not started, else its open card, one waiting in prep first.
   const nextOf = (ofKind, role) => {
@@ -397,16 +411,16 @@ function feedsLine(state, grow, plans) {
   if (kind === 'plates' && grow.role === 'clone') text = `Next: ${link(nextOf('plates', 'cleanup'), 'the clean-up transfer')}.`;
   else if (kind === 'plates' && grow.role === 'cleanup') {
     const vials = (state.bank ?? []).find(entry => entry.type === 'water' && kin(entry));
-    const vault = row('vault') ? ['plan-vault'] : vials ? [`vault-${vials.id}`] : null;
-    text = `Next: ${link(vault, 'the vault')} and ${link(nextOf('lc', 'jarA'), 'Jar A')}.`;
-  } else if (kind === 'plates' && grow.role === 'restart') text = `Next: ${link(nextOf('lc', 'jarA'), 'Jar A')}.`;
-  else if (kind === 'lc' && grow.role === 'jarA') text = `Next: ${link(nextOf('lc', 'jarB'), 'Jar B')}.`;
+    const vault = row('vault') ? [`plan-${row('vault').key}`] : vials ? [`vault-${vials.id}`] : null;
+    text = `Next: ${link(vault, ownName(grow, 'the vault'))} and ${link(nextOf('lc', 'jarA'), ownName(grow, 'Jar A'))}.`;
+  } else if (kind === 'plates' && grow.role === 'restart') text = `Next: ${link(nextOf('lc', 'jarA'), ownName(grow, 'Jar A'))}.`;
+  else if (kind === 'lc' && grow.role === 'jarA') text = `Next: ${link(nextOf('lc', 'jarB'), ownName(grow, 'Jar B'))}.`;
   else if (kind === 'lc' && grow.role === 'jarB') {
     const waiting = open.find(other => kindOf(other) === 'grain' && other.stage === 'Prep');
     const bucket = rows.find(plan => isBucket({ method: plan.method }) && !plan.grain);
     text = `Next: ${waiting ? link([waiting.id], escape(waiting.name)) : link(bucket ? [`plan-${bucket.key}`] : null, 'grain jars')}.`;
   } else if (kind === 'grain' && grow.bucket) {
-    const plan = row(grow.bucket), batch = plan ? null : bucketBatch(state.grows, grow.bucket);
+    const plan = byKey(grow.bucket), batch = plan ? null : bucketBatch(state.grows, grow.bucket);
     const running = batch && !isClosed(batch) && kin(batch) ? batch : null;
     const target = plan ? [`plan-${plan.key}`] : running ? [running.id] : null;
     const then = plan ? ' Heat its pellets the evening before you pack.' : running?.stage === 'Prep' ? ' Pack it once its pellets have cooled.' : '';
@@ -485,7 +499,7 @@ function vaultCard(state, entry, today) {
 }
 
 /* ---------- Not started ---------- */
-// The kit's start button, and a line about the run sheet's clock, which the kit's start date shares.
+// The parent's kit's start button, and a line about the run sheet's clock, which that kit's start date shares.
 function kitStart(state, today) {
   const arrival = state.plan?.arrival ?? '';
   if (!arrival) return ['Start the kit today', 'This starts the run sheet’s clock from today too.'];
@@ -504,18 +518,21 @@ function grainState(grain, today) {
 }
 
 // The start row for the clone, clean-up or restart plates, Jar A or Jar B: what it is, its start button (beside the
-// list to choose a source when the plates' candidates aren't one strain), and what to expect. [button, what it is, a
-// help line or '']
+// list to choose a source when the plates' candidates aren't one strain), and what to expect. Each names its own
+// culture's jars, plates and vault, and the second culture's clone plates follow the plan's lion's mane step.
+// [button, what it is, a help line or '']
 const cultureStarts = {
-  clone: ['Cloned today', () => `Tissue from inside a young mushroom from the kit, ${R.clone.pieces} pieces on each plate.`, ''],
-  cleanup: ['Transferred today', () => 'A wedge from the cleanest edge of the clone plates onto each fresh plate: the copy you bank.', ''],
-  restart: ['Plated from a vial today', plan => `A plug from one vault vial, lowest number first, on a fresh plate. When it grows clean, a wedge from its edge starts ${escape(plan.feeds)}.`,
+  clone: ['Cloned today', plan => secondCode(plan)
+    ? 'Small pieces from inside a young, firm head from the kit, on each plate. Clone it in its own session, never the same one as oyster plates.'
+    : `Tissue from inside a young mushroom from the kit, ${R.clone.pieces} pieces on each plate.`, ''],
+  cleanup: ['Transferred today', plan => `A wedge from the cleanest edge of ${ownName(plan, 'the clone plates')} onto each fresh plate: the copy you bank.`, ''],
+  restart: ['Plated from a vial today', plan => `A plug from one ${ownName(plan, 'vault vial')}, lowest number first, on a fresh plate. When it grows clean, a wedge from its edge starts ${escape(plan.feeds)}.`,
     'This logs the vial as used in your <a href="#bank-log/tracker">Bank log</a>.'],
-  jarA: ['Broth made today', () => `${R.broth.jarA.waterMl} mL of broth from the pot run. The first Jar A is inoculated from the clean-up plate at the banking session; a later one from a restart plate grown from a vault vial.`, ''],
-  jarB: ['Broth made today', () => `${R.broth.jarB.waterMl} mL of broth from the pot run. It takes a few mL of Jar A once Jar A has grown, and feeds the grain jars.`, '']
+  jarA: ['Broth made today', plan => `${R.broth.jarA.waterMl} mL of broth from the pot run. The first ${ownName(plan, 'Jar A')} is inoculated from ${ownName(plan, 'the clean-up plate')} at the banking session; a later one from a restart plate grown from a vault vial.`, ''],
+  jarB: ['Broth made today', plan => `${R.broth.jarB.waterMl} mL of broth from the pot run. It takes a few mL of ${ownName(plan, 'Jar A')} once ${ownName(plan, 'Jar A')} has grown, and feeds the grain jars.`, '']
 };
 function culturePlanCard(state, plan, today) {
-  const draft = { method: plan.method, role: plan.role, stage: plan.kind === 'lc' ? 'Prep' : 'Colonizing', harvests: [] };
+  const draft = { method: plan.method, role: plan.role, species: plan.species, stage: plan.kind === 'lc' ? 'Prep' : 'Colonizing', harvests: [] };
   const [text, summary, help] = cultureStarts[plan.role];
   const choices = plan.kind === 'plates' ? sourceCandidates(state, { kind: 'plates', role: plan.role, species: plan.species }) : [];
   const what = plan.kind === 'plates' ? plural(plan.count, 'plate') : 'the ' + jarJobs[plan.role];
@@ -528,21 +545,34 @@ function culturePlanCard(state, plan, today) {
   </article>`;
 }
 
-// The vault's start row while the bank log is empty: its vials and slants, from the clean-up plates, as two entries.
+// A culture's vault's start row while the bank log has nothing of its strain: its vials and slants, from its clean-up
+// plates, as two entries.
 function vaultPlanCard(state, plan) {
-  const choices = sourceCandidates(state, { kind: 'vault' });
+  const choices = sourceCandidates(state, { kind: 'vault', species: plan.species });
   const [water, slant] = [storageTypes.water, storageTypes.slant];
   return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
     <h3>${escape(plan.name)} · ${R.bank.vials} water vials and ${R.bank.slants} ${R.names.slants}</h3>
-    <p>Cut from the clean-up plate in one sitting. A vial is checked every ${water[2]} months and a slant every ${slant[2]}, and the vault is re-banked within ${R.bank.renewYears} years.</p>
+    <p>Cut from ${ownName(plan, 'the clean-up plate')} in one sitting. A vial is checked every ${water[2]} months and a slant every ${slant[2]}, and the vault is re-banked within ${R.bank.renewYears} years.</p>
     <div class="planner-actions">${needsChoice(choices) ? fromSelect(choices) : ''}${moveButton(plan.key, plan.name, 'start', 'Banked today', true)}</div>
     <p class="help">This logs both in your <a href="#bank-log/tracker">Bank log</a> and puts them in the Vault lane.</p>
+  </article>`;
+}
+
+// The second culture's kit row, in the plan's words for that kit. The kit booklet in route.js is the oyster kit's, so
+// the row has none of its soak, sprays or windows, and starting it leaves the run sheet's clock alone.
+function secondKitCard(plan) {
+  return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
+    <h3>${escape(plan.name)}</h3>
+    <p>Fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet. Clone a young, firm head before its spines lengthen, and weigh every pick.</p>
+    <div class="planner-actions">${moveButton(plan.key, plan.name, 'start', 'Start the kit today', true)}</div>
+    <p class="help">Once it’s started, its plates, jars and vault get rows of their own here.</p>
   </article>`;
 }
 
 function planCard(state, plan, today) {
   if (plan.kind === 'vault') return vaultPlanCard(state, plan);
   if (plan.kind === 'lc' || plan.kind === 'plates') return culturePlanCard(state, plan, today);
+  if (plan.kind === 'kit' && secondCode(plan)) return secondKitCard(plan);
   // The batch the start button will make, before it has any dates.
   const draft = { method: plan.method, stage: plan.kind === 'kit' ? 'Pinning' : 'Prep', harvests: [] };
   const recipe = recipeFor(draft), t = targetsFor(draft);
@@ -637,7 +667,7 @@ export function growsPage(state) {
 // are all optional, so a record saved before them still reads.
 const newBatch = (kind, today, fields) => ({
   id: crypto.randomUUID(), harvests: [], packed: '', pins: '', expected: '', culture: '', jarA: '', jarB: '', passage: null, loss: '',
-  cost: null, dry: null, notes: '', vendor: '', waterG: null, spawnG: null, packedG: null, targets: targetsSnapshot(kind, today), ...fields
+  cost: null, dry: null, notes: '', vendor: '', waterG: null, spawnG: null, packedG: null, targets: targetsSnapshot(kind, today, fields.species), ...fields
 });
 
 // Asks which source to take, focusing the list beside the button that waits for it.
@@ -657,7 +687,7 @@ function startCulture(state, plan, today, from) {
     return [`${batch.name}: broth made today. Its prep list is on its card, in Prep.`, batch.id];
   }
   const pick = chosenSource(state, batch, from);
-  if (pick.ask) return askFor(`the ${plan.name.toLowerCase()} were made`, `plan-${plan.key}`);
+  if (pick.ask) return askFor(`${theName(plan.name)} were made`, `plan-${plan.key}`);
   takeSource(batch, pick.source);
   state.grows.unshift(batch);
   const done = { clone: 'cloned', cleanup: 'transferred', restart: 'plated' }[plan.role];
@@ -667,14 +697,15 @@ function startCulture(state, plan, today, from) {
   return [`${batch.name}: ${done} today from ${sourceName(pick.source)}${passage}.${vial}`, batch.id];
 }
 
-// Banking day: the vault's water vials and backup slants as two Bank log entries, shaped as the Bank log's own form
-// saves them, from the clean-up plates with their strain, code and P number (the route's P2 if none is known).
-function bankVault(state, today, from) {
-  const pick = pickFrom(sourceCandidates(state, { kind: 'vault' }), from);
-  if (pick.ask) return askFor('the vault was cut', 'plan-vault');
+// Banking day: a culture's water vials and backup slants as two Bank log entries, shaped as the Bank log's own form
+// saves them, from its clean-up plates with their strain, code and P number (the route's P2 if none is known). With
+// nothing of its strain to cut from, the entries take the row's strain and that culture's code.
+function bankVault(state, today, from, plan) {
+  const pick = pickFrom(sourceCandidates(state, { kind: 'vault', species: plan.species }), from);
+  if (pick.ask) return askFor(`${theName(plan.name)} was cut`, `plan-${plan.key}`);
   const source = pick.source;
-  const strain = strainOf(source) || R.parent.name;
-  const code = (source ? codeOf(state, source) : '') || (strain === R.parent.name ? R.parent.code : '');
+  const strain = strainOf(source) || plan.species;
+  const code = (source ? codeOf(state, source) : '') || (sameStrain(strain, R.parent.name) ? R.parent.code : secondCode({ strain }));
   const generation = passageFrom(source, 'vault') ?? 2;
   const entry = (type, count) => ({
     id: crypto.randomUUID(), log: [{ date: today, text: `Banked ${count} containers` }], lastCheck: '', strain, code, type, count, left: count,
@@ -685,14 +716,16 @@ function bankVault(state, today, from) {
   return [`Banked today: ${R.bank.vials} vault vials and ${R.bank.slants} ${R.names.slants}${source ? ` from ${sourceName(source)}` : ''}, at P${generation}. Both are in the Vault lane and your Bank log.`, `vault-${vials.id}`];
 }
 
-// Starts what the Not started lane offers: the kit, from the run sheet's arrival date when that has come; the plates,
-// a broth jar or the vault; a bucket the day its pellets are heated; or a bucket's grain jars the day their prep starts
-// (key grain-<bucket ID>). With the clock stopped, starting the kit starts the clock too, so the day is entered once.
+// Starts what the Not started lane offers: the parent's kit, from the run sheet's arrival date when that has come; the
+// second culture's kit, today; the plates, a broth jar or the vault; a bucket the day its pellets are heated; or a
+// bucket's grain jars the day their prep starts (key grain-<bucket ID>). With the clock stopped, starting the parent's
+// kit starts the clock too, so the day is entered once. The second culture's kit leaves the clock alone: the run sheet
+// counts from the oyster kit.
 function startBatch(state, key, today, from) {
   const grainFor = key.startsWith('grain-') ? key.slice('grain-'.length) : '';
   const plan = plannedBatches(state, today).find(entry => entry.key === (grainFor || key));
   if (!plan) return ['', ''];
-  if (plan.kind === 'vault') return grainFor ? ['', ''] : bankVault(state, today, from);
+  if (plan.kind === 'vault') return grainFor ? ['', ''] : bankVault(state, today, from, plan);
   if (plan.kind === 'plates' || plan.kind === 'lc') return grainFor ? ['', ''] : startCulture(state, plan, today, from);
   if (grainFor) {
     if (plan.kind === 'kit' || plan.grain) return ['', ''];
@@ -707,6 +740,12 @@ function startBatch(state, key, today, from) {
     const bucket = newBatch(plan.kind, today, { name: plan.name, species: plan.species, method: plan.method, stage: 'Prep', started: today, prepared: today });
     state.grows.unshift(bucket);
     return [`${plan.name}: pellets heated today. Its prep list and weigh-out sheet are on its card, in Prep.`, bucket.id];
+  }
+  const code = secondCode(plan);
+  if (code) {
+    const kit = newBatch('kit', today, { name: plan.name, species: plan.species, method: plan.method, stage: 'Pinning', started: today, culture: `${code} · P0 · kit`, passage: 0 });
+    state.grows.unshift(kit);
+    return [`${plan.name} started today. Its plates, jars and vault now have rows of their own in Not started.`, kit.id];
   }
   const arrival = state.plan?.arrival ?? '';
   const started = arrival && arrival <= today ? arrival : today;
@@ -833,11 +872,11 @@ export function applyGrowAction(state, { id, action, from = '' }) {
 }
 
 // A jar with a role, ready today while an older jar of the same role and strain is still on the board, says to retire
-// the older one: the new Jar A after a restart, or a new Jar B.
+// the older one: the new Jar A after a restart, or a new Jar B. A jar saved with no strain is the parent's.
 function retireWords(state, grow) {
   if (!grow.role || kindOf(grow) !== 'lc') return '';
   const older = state.grows.filter(other => other.id !== grow.id && kindOf(other) === 'lc' && other.role === grow.role && !isClosed(other)
-    && other.stage !== 'Prep' && sameStrain(other.species, grow.species) && String(other.started ?? '') <= String(grow.started ?? ''));
+    && other.stage !== 'Prep' && sameStrain(strainOrParent(other), strainOrParent(grow)) && String(other.started ?? '') <= String(grow.started ?? ''));
   if (!older.length) return '';
   return ` Tap Used up on ${older.map(other => other.name).join(' and ')} when you retire ${older.length === 1 ? 'it' : 'them'}.`;
 }

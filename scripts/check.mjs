@@ -24,7 +24,8 @@ const fail = (area, message) => problems.push(`${area}: ${message}`);
 
 // A state that exercises every page: a running clock, a bank cut from the clean-up plates and not yet proven, Jar A and
 // Jar B, buckets with harvests, grain jars made for a bucket from Jar B, a bucket in prep, a restart plate from a vault
-// vial, a second culture's grain in prep and a trial.
+// vial, a second culture's kit started (so its plates, jars and vault have rows in My grows) and its grain in prep, and
+// a trial.
 const state = withDefaults();
 applyPlanAction(state, { arrival: '2026-11-01' });
 applyPlanAction(state, { date: ['clone', '2026-11-10'] });
@@ -38,7 +39,8 @@ state.grows.push(
   { id: 'g6', name: 'Jar B', species: 'Pearl oyster', method: 'Liquid culture jar', role: 'jarB', count: 1, stage: 'Ready', prepared: '2026-11-18', started: '2026-11-26', ready: '2026-12-05', prep: ['mix', 'lid', 'cook', 'clear'], source: 'g7', packed: '', pins: '', expected: '', culture: '', passage: 4, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
   { id: 'g7', name: 'Jar A', species: 'Pearl oyster', method: 'Liquid culture jar', role: 'jarA', count: 1, stage: 'Colonizing', prepared: '2026-11-18', started: '2026-11-20', source: 'g5', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
   { id: 'g8', name: 'Restart plate', species: 'Pearl oyster', method: 'Agar plates', role: 'restart', count: 1, stage: 'Colonizing', started: '2026-11-21', source: 'bank1', packed: '', pins: '', expected: '', culture: '', passage: 3, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
-  { id: 'g9', name: 'Grain jars for L1', species: 'Lion’s mane', method: 'Grain bag', stage: 'Prep', started: '2026-12-06', prepared: '2026-12-06', bucket: 'L1', count: 2, prep: ['soak'], packed: '', pins: '', expected: '', culture: '', passage: null, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
+  { id: 'g9', name: 'Grain jars for L1', species: 'Lion’s mane', method: 'Grain bag', stage: 'Prep', started: '2026-12-06', prepared: '2026-12-06', bucket: 'L1', count: 2, prep: ['soak'], packed: '', pins: '', expected: '', culture: '', passage: null, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] },
+  { id: 'g10', name: 'Lion’s mane kit', species: 'Lion’s mane', method: 'Ready-to-fruit kit', stage: 'Pinning', started: '2026-12-02', targets: { kind: 'kit', saved: '2026-12-02' }, packed: '', pins: '', expected: '', culture: 'LM1 · P0 · kit', passage: 0, loss: '', cost: null, dry: null, notes: '', vendor: '', harvests: [] });
 state.trials.push({ id: 't1', template: 'baseline', started: '2026-11-26', a: 'g1', b: '', result: '', finished: '2026-12-01' });
 
 // Count which sources each page reads.

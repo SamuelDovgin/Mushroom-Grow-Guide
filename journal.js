@@ -1,6 +1,6 @@
 import { R } from './route.js';
 import { passageSeries } from './calc.js';
-import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, findSource, sourceChain } from './planner-model.js';
+import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, findSource, routeStrain, sameStrain, secondCode, sourceChain, strainOrParent } from './planner-model.js';
 
 // The stored stage and method names live in planner-model.js, beside the kinds read from them.
 export { stages, methods };
@@ -64,13 +64,20 @@ const lionBucketTasks = {
   Pinning: ['Give the pins indirect light and fresh air, and mist the cover if it is drying'],
   Fruiting: ['Check under the cover morning and evening', 'Harvest when teeth have developed and the head is still firm and pale, then weigh it']
 };
-// A ready-to-fruit kit, in the run sheet's words (today.js).
+// The parent's ready-to-fruit kit, in the run sheet's words (today.js).
 const kitTasks = {
   ...stageTasks,
   Pinning: [`Mist under the flaps twice a day, ${R.kit.sprays} sprays each time`, 'Keep the kit in its box, in indirect light and out of direct sun'],
   Fruiting: [`Mist under the flaps twice a day, ${R.kit.sprays} sprays each time`, `Twist clusters off at the base when the caps are ${R.kit.capIn} inches across, then weigh them`],
   Resting: ['For a bonus crop, repeat the set-up on the other side of the bag: cut, scratch, soak, mist', 'Watch where you scratched for new pins']
 };
+// The second culture's kit, in the plan's words for it (plan.js): the oyster kit's sprays and cap size are not its. Its
+// own instructions carry it until pins show, and once it fruits, every pick is weighed. From its first pins until the
+// board has clone plates of its strain, it also asks for the clone (secondKitCare).
+const followKit = 'Fruit it as its instructions say';
+const keepCool = `Keep it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity`;
+const secondKitTasks = { Pinning: [followKit, keepCool], Fruiting: [keepCool, 'Weigh every pick'], Resting: [followKit] };
+const cloneHead = 'Clone a young, firm head before its spines lengthen';
 // Grain jars, broth and plates have a daily job only while they grow, in the guide's words (the bench and methods
 // page for broth, the clone day and clean-up cards for plates). Nothing on the board has one in prep or once ready.
 const grainTasks = { 'Grain bag': stageTasks['Grain bag'], Colonizing: stageTasks['Grain bag'] };
@@ -79,12 +86,26 @@ const plateTasks = {
   clone: { Colonizing: ['Look at the plates daily, without opening them: white, fuzzy growth leaving the tissue', 'Shiny, wet, colored or green on a plate means that plate or piece is contaminated: clean up from the best one'] },
   other: { Colonizing: ['Look at the plates daily, without opening them, for even white growth', 'Anything else growing: repeat the transfer from the cleanest edge'] }
 };
-// The daily jobs for a batch at its stage: [the job's id for the day's ticks, its words].
-function careTasks(grow) {
+// The daily jobs for a batch at its stage: [the job's id for the day's ticks, its words]. A job's id is its batch, its
+// stage and its place in the stage's list, so a tick made earlier in the day stays on its job.
+function careTasks(state, grow) {
   const kind = kindOf(grow);
+  if (grow.stage === 'Prep') return [];
+  if (kind === 'kit' && secondCode(grow)) return secondKitCare(state, grow);
   const byStage = kind === 'lion' ? lionBucketTasks : kind === 'kit' ? kitTasks : kind === 'grain' ? grainTasks : kind === 'lc' ? brothTasks
     : kind === 'plates' ? plateTasks[grow.role === 'clone' ? 'clone' : 'other'] : stageTasks;
-  return grow.stage === 'Prep' ? [] : (byStage[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task]);
+  return (byStage[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task]);
+}
+
+// The second culture's kit: its stage's jobs, without following its instructions once pins show, and from the day they
+// do (or it fruits or rests) the clone, until the board has clone plates of its strain, open or closed. The clone's id
+// is its own, not a place in the list, and the jobs keep their places as it or the instructions come and go.
+function secondKitCare(state, grow) {
+  const pinned = grow.stage === 'Pinning' ? Boolean(grow.pins) : grow.stage === 'Fruiting' || grow.stage === 'Resting';
+  const jobs = (secondKitTasks[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task])
+    .filter(([, task]) => !(grow.stage === 'Pinning' && pinned && task === followKit));
+  const cloned = (state.grows ?? []).some(other => kindOf(other) === 'plates' && other.role === 'clone' && sameStrain(strainOrParent(other), strainOrParent(grow)));
+  return pinned && !cloned ? [...jobs, [grow.id + '-' + grow.stage + '-clone', cloneHead]] : jobs;
 }
 
 export const yieldOf = grow => grow.harvests.reduce((total, flush) => total + flush.weight, 0);
@@ -241,7 +262,7 @@ export function renderCare(state) {
   const active = state.grows.filter(grow => !isClosed(grow));
   if (!active.length) return '<div class="panel"><p>Start the kit or a bucket from its card in <a href="#grows">My grows</a> to see its daily care here.</p></div>';
   const checked = state.tasks[today] ?? {};
-  const listed = active.map(grow => ({ grow, tasks: careTasks(grow), next: statusOf(grow, today).next }))
+  const listed = active.map(grow => ({ grow, tasks: careTasks(state, grow), next: statusOf(grow, today).next }))
     .filter(({ tasks, next }) => tasks.length || next?.timing === 'due' || next?.timing === 'late');
   if (!listed.length) return '<div class="panel"><p>Nothing in <a href="#grows">My grows</a> has a daily job or anything expected today.</p></div>';
   const all = listed.flatMap(({ tasks }) => tasks);
@@ -294,7 +315,8 @@ export function saveJournal(state, { form, id, values }) {
     return 'Harvest saved.';
   }
   const name = values.name.trim();
-  const species = values.species.trim();
+  // One of the two cultures, however it was typed, is saved in the route's spelling.
+  const species = routeStrain(values.species);
   if (!name || !species) return 'Enter a batch name and strain.';
   if (values.expected && values.expected < values.started) return 'The planned harvest must be on or after the start date.';
   if (values.prepared && values.prepared > values.started) return 'Prep can’t begin after the start date.';

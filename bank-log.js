@@ -2,6 +2,7 @@ import { escape, localDate, displayDate } from './journal.js';
 import { sectionHeading, toc, docLayout } from './ui.js';
 import { R } from './route.js';
 import { bankStatus } from './calc.js';
+import { routeStrain, strainKey } from './planner-model.js';
 
 // The bank log: what is in the vault, what is left, and when each check or re-bank is due.
 // Moved here from the culture bank page so it sits with the other records.
@@ -130,7 +131,8 @@ function bankEntry(entry) {
 export function bankTracker(state, message = '') {
   const bank = state.bank;
   const left = bank.reduce((sum, entry) => sum + Math.max(0, entry.left), 0);
-  const strains = new Set(bank.map(entry => (entry.code || entry.strain).toLowerCase())).size;
+  // Each entry counts by its code, else its strain however it was typed.
+  const strains = new Set(bank.map(entry => entry.code ? entry.code.toLowerCase() : strainKey(entry.strain))).size;
   const methodsUsed = new Set(bank.filter(entry => entry.left > 0 && bankable.includes(entry.type)).map(entry => entry.type)).size;
   const upcoming = bank.filter(entry => entry.left > 0).map(entry => entryStatus(entry)[2]).sort()[0];
   return `<section class="bank-tracker" data-bank-tracker aria-labelledby="bank-tracker-title">
@@ -148,16 +150,22 @@ export function bankTracker(state, message = '') {
   </section>`;
 }
 
+// The bank form on the page: its entry's id, if it edits one, and its fields.
 export function submitBank(form, state) {
-  const values = Object.fromEntries(new FormData(form));
-  const strain = values.strain.trim();
+  return saveBank(state, { id: form.dataset.id, values: Object.fromEntries(new FormData(form)) });
+}
+
+// Saves the bank form's fields as a new entry, or over the entry with that id. Returns [message, the entry's id or ''].
+export function saveBank(state, { id, values }) {
+  // One of the two cultures, however it was typed, is saved in the route's spelling.
+  const strain = routeStrain(values.strain);
   if (!strain) return ['Enter a strain name.', ''];
   if (!storageTypes[values.type]) return ['Choose a storage method.', ''];
   const count = Math.floor(Number(values.count));
   const generation = Math.floor(Number(values.generation));
   if (!(count >= 1 && count <= 500) || !(generation >= 0 && generation <= 99)) return ['Check the container count and passage number.', ''];
   if (!values.banked || values.banked > localDate()) return ['Enter a banking date on or before today.', ''];
-  const existing = state.bank.find(entry => entry.id === form.dataset.id);
+  const existing = id ? state.bank.find(entry => entry.id === id) : undefined;
   const left = existing ? Math.max(0, Math.min(count, Math.floor(Number(values.left)))) : count;
   const entry = {
     id: existing?.id ?? crypto.randomUUID(), log: existing?.log ?? [{ date: values.banked, text: `Banked ${count} containers` }],
@@ -207,7 +215,7 @@ export function bankLogPage(state) {
   return docLayout(toc('bank-log', 'Bank log sections', sections), `
   <section class="lab-section">
     ${sectionHeading('banklog-tracker', '01 / LOG', 'What is in the bank', `Log the ${R.bank.vials} vault vials and the ${R.bank.slants} backup slants as two entries on banking day. A restart plate started in My grows logs its vial here; tap “Use one” for any other container you open.`)}
-    <p class="help">Each entry also shows in the <a href="#grows/lane-vault">Vault lane of My grows</a>, with the same three buttons, and its check or re-bank joins the outlook there when it comes due. While this log is empty, “Banked today” on the vault’s row there adds the vials and the backup slants in one tap.</p>
+    <p class="help">Each entry also shows in the <a href="#grows/lane-vault">Vault lane of My grows</a>, with the same three buttons, and its check or re-bank joins the outlook there when it comes due. Until a culture has entries here, “Banked today” on its vault’s row there adds its vials and backup slants in one tap.</p>
     ${bankTracker(state)}
   </section>
   <section class="lab-section">

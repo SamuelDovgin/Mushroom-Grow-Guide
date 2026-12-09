@@ -6,7 +6,7 @@ import { displayDate, expectText, grams, spanText, whenText, withDefaults } from
 import { bucketPlanPage } from '../bucket-plan.js';
 import {
   bucketBatch, codeOf, flushesOf, kindRoles, laneOf, milestones, needsChoice, newFlushGapDays, nextFlush, passageFrom, plannedBatches, proofDate, rangeOf,
-  recipeFor, sourceCandidates, sourceChain, stageLabel, stages, stagesFor, statusOf, targetsFor, targetsSnapshot
+  recipeFor, routeStrain, sameStrain, sourceCandidates, sourceChain, stageLabel, stages, stagesFor, statusOf, strainKey, targetsFor, targetsSnapshot
 } from '../planner-model.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
@@ -281,23 +281,31 @@ test('a bucket comes back for its next round once its batch is finished or lost'
   assert.ok(!plannedBatches({ grows: [kit({ stage: 'Finished' })] }).some(entry => entry.key === 'kit'));
 });
 
+// The handbook's buckets by culture, and the second culture's kit row, which waits between them.
+const oysterIds = S.buckets.filter(id => !id.startsWith('L')), lionIds = S.buckets.filter(id => id.startsWith('L'));
+const lionKitRow = `kit-${R.second.code}`;
+
 test('the kit and each bucket wait as plans until a batch takes them, in the order of each one’s first job', () => {
-  // The broth for Jar A and Jar B is made at the pot run, the day before clone day.
+  // The broth for Jar A and Jar B is made at the pot run, the day before clone day. The second culture's kit waits
+  // after the pearl oyster buckets, alone until it is started, and then its lion's mane buckets.
   const cultures = ['jarA', 'jarB', 'clone', 'cleanup', 'vault'];
-  assert.deepEqual(plannedBatches(withDefaults()).map(plan => plan.key), ['kit', ...cultures, ...S.buckets]);
+  assert.deepEqual(plannedBatches(withDefaults()).map(plan => plan.key), ['kit', ...cultures, ...oysterIds, lionKitRow, ...lionIds]);
   const task = id => schedule.find(entry => entry.id === id);
   assert.deepEqual([task('pot').after, task('clone').after, task('cleanup').after, task('bank').after], ['box', 'pins', 'clone', 'cleanup']);
   const [id] = S.buckets;
   const grows = [kit({ name: 'Any name' }), oyster({ name: `${id.toLowerCase()} retry` }), oyster({ name: `${id}0` }), batch('Grain bag', { name: S.buckets[1] })];
-  assert.deepEqual(plannedBatches({ grows }).map(plan => plan.key), [...cultures, ...S.buckets.slice(1)]);
+  assert.deepEqual(plannedBatches({ grows }).map(plan => plan.key), [...cultures, ...oysterIds.slice(1), lionKitRow, ...lionIds]);
   const planned = plannedBatches(withDefaults());
-  assert.deepEqual(planned.map(plan => plan.method), ['Ready-to-fruit kit', 'Liquid culture jar', 'Liquid culture jar', 'Agar plates', 'Agar plates', undefined, ...S.buckets.map(bucket => bucket.startsWith('L') ? 'Lion’s mane bucket' : 'Oyster bucket')]);
+  assert.deepEqual(planned.map(plan => plan.method), ['Ready-to-fruit kit', 'Liquid culture jar', 'Liquid culture jar', 'Agar plates', 'Agar plates', undefined,
+    ...oysterIds.map(() => 'Oyster bucket'), 'Ready-to-fruit kit', ...lionIds.map(() => 'Lion’s mane bucket')]);
+  const lionKit = planned.find(plan => plan.key === lionKitRow);
+  assert.deepEqual([lionKit.kind, lionKit.name, lionKit.species, lionKit.round], ['kit', `${R.second.name} kit`, R.second.name, 1]);
 });
 
 test('the plates wait until a batch of them exists, the vault while the bank is empty, and each jar whenever none is open', () => {
   const plates = role => batch('Agar plates', { id: role, role, stage: 'Finished' });
   const jar = (role, stage, id = role) => batch('Liquid culture jar', { id, role, stage });
-  const keys = state => plannedBatches(state).map(plan => plan.key).filter(key => !S.buckets.includes(key) && key !== 'kit');
+  const keys = state => plannedBatches(state).map(plan => plan.key).filter(key => !S.buckets.includes(key) && key !== 'kit' && key !== lionKitRow);
   // Plates come once: used up, they don't come back.
   assert.deepEqual(keys({ grows: [plates('clone')] }), ['jarA', 'jarB', 'cleanup', 'vault']);
   assert.deepEqual(keys({ grows: [plates('clone'), plates('cleanup')], bank: [{ id: 'v' }] }), ['jarA', 'jarB']);
@@ -354,7 +362,8 @@ test('the kit, jar, plate and vault rows are the parent strain’s: a second cul
   const dueA = addMonths(today, -rangeOf(R.working.jarAMonths)[0]);
   const vials = (extra = {}) => ({ id: 'w', type: 'water', strain: R.parent.name, code: R.parent.code, generation: 2, count: R.bank.vials, left: 5, banked: '2026-12-20', ...extra });
   const plans = (grows, bank = [vials()]) => plannedBatches({ grows, bank }, today);
-  const keys = (grows, bank) => plans(grows, bank).map(plan => plan.key).filter(key => !S.buckets.includes(key));
+  // The parent's rows: the second culture's carry its code.
+  const keys = (grows, bank) => plans(grows, bank).map(plan => plan.key).filter(key => !S.buckets.includes(key) && !key.endsWith(`-${R.second.code}`));
   // A Pearl oyster Jar A two months old, beside a lion's mane Jar A that isn't due: Jar A round 2 and the restart plate.
   const ours = [jar('a', 'jarA', dueA), jar('b', 'jarB', today)];
   const lionJar = jar('lm-a', 'jarA', today, lm);
@@ -375,6 +384,118 @@ test('the kit, jar, plate and vault rows are the parent strain’s: a second cul
     assert.deepEqual(keys([...ours, ...mine]), ['jarA'], String(species));
     assert.deepEqual(keys(mine, [vials({ strain: species })]), ['jarA', 'jarB'], String(species));
   }
+});
+
+test('the second culture’s rows wait for its kit, then come after the pearl oyster buckets named with its code, and the parent’s rows stay as they were', () => {
+  const lm = R.second.name, code = R.second.code;
+  const own = state => plannedBatches(state).filter(plan => plan.key.endsWith(`-${code}`));
+  const parents = state => plannedBatches(state).filter(plan => !plan.key.endsWith(`-${code}`) && !lionIds.includes(plan.key));
+  // Its grain jars and buckets don't begin it, so its kit's row waits alone.
+  const grainAndBucket = [batch('Grain bag', { id: 'g', species: lm, bucket: lionIds[0], stage: 'Prep' }), lion({ id: 'l', name: lionIds[1] })];
+  assert.deepEqual(own({ grows: grainAndBucket }).map(plan => plan.key), [lionKitRow]);
+  // Its kit begins it: the kit's row goes, and its jars, plates and vault follow, with the parent's counts and methods.
+  const lionKit = kit({ id: 'lk', species: lm });
+  const rows = own({ grows: [lionKit] });
+  assert.deepEqual(rows.map(plan => [plan.key, plan.name, plan.kind, plan.role, plan.species, plan.method, plan.count, plan.round]), [
+    [`jarA-${code}`, `${code} Jar A`, 'lc', 'jarA', lm, 'Liquid culture jar', 1, 1], [`jarB-${code}`, `${code} Jar B`, 'lc', 'jarB', lm, 'Liquid culture jar', 1, 1],
+    [`clone-${code}`, `${code} clone plates`, 'plates', 'clone', lm, 'Agar plates', R.clone.plates, 1],
+    [`cleanup-${code}`, `${code} clean-up plates`, 'plates', 'cleanup', lm, 'Agar plates', R.bank.cleanupPlates, 1],
+    [`vault-${code}`, `The ${code} vault`, 'vault', undefined, lm, undefined, undefined, 1]
+  ]);
+  assert.deepEqual(plannedBatches({ grows: [lionKit] }).map(plan => plan.key), ['kit', 'jarA', 'jarB', 'clone', 'cleanup', 'vault', ...oysterIds, ...rows.map(plan => plan.key), ...lionIds]);
+  assert.deepEqual(parents({ grows: [lionKit, ...grainAndBucket] }), parents({ grows: [] }));
+  // Begun from a syringe, with plates or a jar made by hand, or with a bank entry, it has no kit row at all.
+  assert.deepEqual(own({ grows: [batch('Agar plates', { id: 'p', role: 'clone', species: lm, stage: 'Ready' })] }).map(plan => plan.key), [`jarA-${code}`, `jarB-${code}`, `cleanup-${code}`, `vault-${code}`]);
+  assert.deepEqual(own({ grows: [batch('Liquid culture jar', { id: 'j', role: 'jarA', species: lm })] }).map(plan => plan.key), [`jarB-${code}`, `clone-${code}`, `cleanup-${code}`, `vault-${code}`]);
+  assert.deepEqual(own({ grows: [], bank: [{ id: 'w', type: 'water', strain: lm, code, generation: 2, count: R.bank.vials, left: 5 }] }).map(plan => plan.key), [`jarA-${code}`, `jarB-${code}`, `clone-${code}`, `cleanup-${code}`]);
+});
+
+test('the second culture’s rows count only its own batches and bank entries, and its restart plate only its own vials', () => {
+  const today = '2027-06-01';
+  const lm = R.second.name, code = R.second.code;
+  const jar = (id, role, started, species = lm) => batch('Liquid culture jar', { id, name: id, role, stage: 'Ready', started, species });
+  const dueA = addMonths(today, -rangeOf(R.working.jarAMonths)[0]);
+  const vials = (extra = {}) => ({ id: 'lw', type: 'water', strain: lm, code, generation: 2, count: R.bank.vials, left: 5, banked: '2026-12-20', ...extra });
+  const parentVials = vials({ id: 'pw', strain: R.parent.name, code: R.parent.code });
+  const plans = (grows, bank = [vials()]) => plannedBatches({ grows, bank }, today);
+  const keys = (grows, bank) => plans(grows, bank).map(plan => plan.key).filter(key => key.endsWith(`-${code}`));
+  // Its Jar A two months old, with vials of its own: its Jar A round 2, and beside it its restart plate.
+  const ours = [kit({ id: 'lk', species: lm }), jar('a', 'jarA', dueA), jar('b', 'jarB', today)];
+  assert.deepEqual(keys(ours), [`jarA-${code}`, `clone-${code}`, `cleanup-${code}`, `restart-${code}`]);
+  const restart = plans(ours).find(plan => plan.key === `restart-${code}`);
+  assert.deepEqual([restart.name, restart.feeds, restart.species, restart.kind, restart.role, restart.count],
+    [`${code} restart plate`, `${code} Jar A round 2`, lm, 'plates', 'restart', agarUse.find(row => row.step === 'restart').plates]);
+  // Pearl oyster jars, plates, kit and vials never hide its rows, bring them back or add to their rounds.
+  const theirs = [
+    kit({ id: 'pk', species: R.parent.name }), jar('pa', 'jarA', dueA, R.parent.name), { ...jar('pa2', 'jarA', dueA), species: undefined }, jar('pb', 'jarB', today, R.parent.name),
+    batch('Agar plates', { id: 'pc', role: 'clone' }), batch('Agar plates', { id: 'pcu', role: 'cleanup', species: R.parent.name }), batch('Agar plates', { id: 'pr', role: 'restart', species: R.parent.name })
+  ];
+  assert.deepEqual(keys([...ours, ...theirs], [vials(), parentVials]), keys(ours));
+  assert.equal(plans([...ours, ...theirs]).find(plan => plan.key === `jarA-${code}`).name, `${code} Jar A round 2`, 'its jars alone count toward the round');
+  assert.deepEqual(keys([kit({ id: 'lk', species: lm }), jar('a', 'jarA', today), jar('b', 'jarB', today), jar('pa', 'jarA', dueA, R.parent.name)]), [`clone-${code}`, `cleanup-${code}`], 'a due Pearl oyster jar brings back none of its rows');
+  // With only Pearl oyster vials it has no restart plate, and its own vault waits; its vials hide its vault and not the parent's.
+  assert.deepEqual(keys(ours, [parentVials]), [`jarA-${code}`, `clone-${code}`, `cleanup-${code}`, `vault-${code}`]);
+  assert.deepEqual(['vault', `vault-${code}`].map(key => plans(ours).some(plan => plan.key === key)), [true, false]);
+  // Its restart plate draws only on its own vials, and one open makes way for no other.
+  assert.deepEqual(sourceCandidates({ grows: [], bank: [vials(), parentVials] }, { kind: 'plates', role: 'restart', species: lm }).map(entry => entry.id), ['lw']);
+  assert.deepEqual(keys([...ours, batch('Agar plates', { id: 'lr', role: 'restart', species: lm })]), [`jarA-${code}`, `clone-${code}`, `cleanup-${code}`]);
+});
+
+test('a lion’s mane kit has none of the oyster kit booklet’s windows, saved or live, and the pearl oyster kit keeps them', () => {
+  const day = '2027-01-01';
+  assert.deepEqual(targetsSnapshot('kit', day, R.second.name), { kind: 'kit', saved: day });
+  assert.deepEqual(targetsSnapshot('kit', day, R.parent.name), { kind: 'kit', pinDays: R.kit.pinDays, harvestDays: R.kit.harvestDays, saved: day });
+  assert.deepEqual(targetsSnapshot('kit', day), targetsSnapshot('kit', day, R.parent.name), 'a kit with no strain is the parent’s');
+  const lionKit = kit({ species: R.second.name, started: day, targets: targetsSnapshot('kit', day, R.second.name) });
+  assert.deepEqual([targetsFor(lionKit), targetsFor({ ...lionKit, targets: undefined })], [{ kind: 'kit', saved: day }, { kind: 'kit' }]);
+  assert.deepEqual(milestones(lionKit, addDays(day, R.kit.harvestDays[1] + 30)), []);
+  assert.equal(statusOf(lionKit, addDays(day, R.kit.harvestDays[1] + 30)).next, null, 'never expected, so never late');
+  assert.deepEqual(milestones(kit({ species: R.parent.name, started: day }), day).map(item => item.key), ['pins', 'harvest']);
+});
+
+test('sources: each culture’s plates, jars and vault draw only on its own strain, a batch with none counting as the parent’s', () => {
+  const lm = R.second.name;
+  const plates = (id, role, species) => batch('Agar plates', { id, name: id, role, species, stage: 'Ready' });
+  const jarA = (id, species) => batch('Liquid culture jar', { id, name: id, role: 'jarA', species, stage: 'Ready' });
+  const grows = [
+    kit({ id: 'pk', species: R.parent.name }), kit({ id: 'lk', species: lm }), plates('pc', 'clone', undefined), plates('lc', 'clone', lm),
+    plates('pcu', 'cleanup', R.parent.name), plates('lcu', 'cleanup', lm), jarA('pa', undefined), jarA('la', lm)
+  ];
+  const ids = (target, list = grows) => sourceCandidates({ grows: list }, target).map(item => item.id);
+  for (const [species, [kitId, clone, cleanup, jar]] of [[R.parent.name, ['pk', 'pc', 'pcu', 'pa']], [undefined, ['pk', 'pc', 'pcu', 'pa']], [lm, ['lk', 'lc', 'lcu', 'la']]]) {
+    assert.deepEqual(ids({ kind: 'plates', role: 'clone', species }), [kitId], String(species));
+    assert.deepEqual(ids({ kind: 'plates', role: 'cleanup', species }), [clone], String(species));
+    assert.deepEqual(ids({ kind: 'lc', role: 'jarA', species }), [cleanup, clone], String(species));
+    assert.deepEqual(ids({ kind: 'lc', role: 'jarB', species }), [jar], String(species));
+    assert.deepEqual(ids({ kind: 'vault', species }), [cleanup], String(species));
+  }
+  // With nothing of its strain on the board, a move has nothing to draw on.
+  const lionOnly = grows.filter(grow => grow.species === lm);
+  for (const target of [{ kind: 'plates', role: 'clone' }, { kind: 'plates', role: 'cleanup' }, { kind: 'lc', role: 'jarA' }, { kind: 'lc', role: 'jarB' }, { kind: 'vault' }]) {
+    assert.deepEqual(ids({ ...target, species: R.parent.name }, lionOnly), [], `${target.kind} ${target.role ?? ''}`);
+  }
+});
+
+test('strain names match by their letters and digits in any case, script or punctuation, and a name with neither matches only its own text', () => {
+  const lm = R.second.name;
+  for (const typed of ['Lion’s mane', 'Lion\'s mane', 'lions mane', 'LION\'S  MANE', 'Lion\'s-mane', ' lion‘s mane ', 'Lion\u{2BC}s mane']) {
+    assert.ok(sameStrain(typed, lm), typed);
+    assert.equal(routeStrain(typed), lm, typed);
+  }
+  for (const typed of ['Pearl oyster', 'pearl-oyster', 'PEARL_OYSTER', ' pearl  oyster. ']) assert.equal(routeStrain(typed), R.parent.name, typed);
+  assert.ok(!sameStrain(R.parent.name, lm));
+  // In any script: an accented letter is a letter, composed or not, and other alphabets keep theirs.
+  assert.ok(sameStrain('Pleurote en huître', 'PLEUROTE-EN-HUI\u{302}TRE') && !sameStrain('Pleurote en huître', 'pleurote en huitre'));
+  assert.ok(sameStrain('ヤマブシタケ', 'ヤマブシ・タケ') && !sameStrain('ヤマブシタケ', 'マイタケ'));
+  // A name with no letter or digit is its trimmed lowercase text, so it is never the batch with no strain.
+  assert.equal(strainKey(' ?? '), '??');
+  assert.ok(sameStrain('??', ' ?? ') && !sameStrain('??', '?') && !sameStrain('??', '') && !sameStrain('??', undefined));
+  assert.ok(needsChoice([{ species: '??' }, { species: undefined }]));
+  // An empty name, or one of spaces, is no strain.
+  assert.equal(strainKey(undefined), '');
+  assert.ok(sameStrain('', undefined) && sameStrain('  ', null) && !sameStrain('', R.parent.name));
+  // Saved from a form, any other strain is kept as typed, trimmed.
+  assert.deepEqual(['  Blue oyster ', 'Lion’s mane 2', '??', '  '].map(routeStrain), ['Blue oyster', 'Lion’s mane 2', '??', '']);
 });
 
 test('a restart plate expects to grow clean for Jar A by the weeks a vault plug may take, due from that day and never early or late', () => {
@@ -438,6 +559,17 @@ test('a broth jar checks its broth clear a few days after it is made, is ready i
   // Marking it ready records it, and what is next is its replacement.
   const readyJar = { ...inoculated, stage: 'Ready', ready: '2027-01-24' };
   assert.equal(statusOf(readyJar, '2027-01-25').next.key, 'replace');
+});
+
+test('a lion’s mane jar or restart plate names its own jar and vault in what it expects, and the pearl oyster’s read as they always have', () => {
+  const code = R.second.code, started = '2027-01-14';
+  const last = (species, method, role) => milestones(batch(method, { role, species, started }), started).at(-1);
+  const labels = species => [['Liquid culture jar', 'jarA'], ['Liquid culture jar', 'jarB'], ['Agar plates', 'restart']].map(([method, role]) => last(species, method, role).label);
+  for (const species of [R.second.name, 'lion\'s mane', 'LIONS-MANE']) assert.deepEqual(labels(species), [`Restart from the ${code} vault`, `New ${code} Jar B`, `Grown clean for ${code} Jar A`], species);
+  for (const species of [R.parent.name, undefined, 'Blue oyster']) assert.deepEqual(labels(species), ['Restart from the vault', 'New Jar B', 'Grown clean for Jar A'], String(species));
+  // In a line only the first letter is lowered, so the code reads as it is.
+  assert.ok(expectText({ ...last(R.second.name, 'Liquid culture jar', 'jarB'), timing: '' }).startsWith(`new ${code} Jar B expected `));
+  assert.equal(expectText({ ...last(R.second.name, 'Agar plates', 'restart'), timing: '' }), `grown clean for ${code} Jar A by ${displayDate(addDays(started, R.bank.reviveWeeks * 7))}`);
 });
 
 test('clone plates expect the clean-up transfer and clean-up plates banking, each about the run sheet’s days later and never late', () => {

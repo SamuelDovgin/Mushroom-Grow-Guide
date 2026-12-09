@@ -17,8 +17,9 @@ All on 2026-12-08, after the audit:
   - **The vault.** "Banked today" writes the vials and the backup slants to the Bank log. Each vault card shows what is left and whether a check or re-bank is due. Two months after Jar A is inoculated, the next Jar A's row comes back with a restart plate's beside it, and starting that plate logs its vial as used.
   - **Today's outlook.** A panel at the top lists every batch that is late or expected now, and every vault entry whose check has come round.
   - **Short cards.** A card's face gives what it is, what it came from, where it stands and its next move. The tables, the history and the Edit form sit in one fold, and the Edit form shows only the fields for its kind of batch.
+  - **Lion's mane's own rows.** The second culture has the rows pearl oyster has: its kit, its clone and clean-up plates, its vault, Jar A and Jar B, and a restart plate when its Jar A comes due. Only the "Lion's mane kit" row shows until you start it. Then the others follow, each named with its code, such as "LM1 Jar A". A move draws only on its own culture, so pearl oyster's Jar B never takes a lion's mane Jar A or asks about one. The lion's mane kit shows no pin or harvest windows, because the only ones the route has are from the oyster kit's booklet, and starting it leaves the run sheet's clock alone. On Today its care follows the plan's lion's mane step, with a reminder to clone a young head from its first pins until its clone plates are on the board. A strain you type by hand counts as the same culture whatever its apostrophe, capitals or spacing.
 
-  In the preview at phone size, with a made-up record of 13 batches and two vault entries, a card outside Prep and Fruiting took a quarter to under half a screen, a card in Prep 0.8 to 1.3 screens and a fruiting bucket's about three quarters. The whole board ran about 13 screens. It has not been tried on an iPhone. What it leaves out is listed under [First version, and later](#first-version-and-later).
+  In the preview at phone size, with a made-up record of 13 batches and two vault entries, a card outside Prep and Fruiting took a quarter to under half a screen, a card in Prep 0.8 to 1.3 screens and a fruiting bucket's about three quarters. The whole board ran about 13 screens. A second made-up record with both cultures on the board (13 batches, none in Prep, and four vault entries) ran about 10 screens, and the "Lion's mane kit" row adds a third of a screen to a board with nothing started. It has not been tried on an iPhone. What it leaves out is listed under [First version, and later](#first-version-and-later).
 - **Grain sized by the bucket** (commit `c826eb5`). Size a bucket and the grain calculator open on the 2-gallon recipe. The plan, the grain card and the handbook give the rye and the jars for each bucket: about 217 g dry in one quart jar for pearl oyster and about 290 g in two for lion's mane, with one more jar as the control. The calculators no longer describe the 5-gallon bucket or say "blue oyster". This closes two of the five gaps in the gram table and starts win 2: the old bucket is read 48 times now, down from 58.
 - **Phone form fields** (win 5, in part). On a phone or touch screen every text field, select and textarea is 16 px, the size below which iOS Safari zooms the page on focus. On a made-up record in the preview at phone size, 256 of 260 fields were under 16 px before and none are now, and desktop sizes are the same on every page. It has not been tried on an iPhone yet. The planner has since put your batches above the add form.
 - **The four small bugs.** Records counts lion's mane buckets. A kit is "Started", and My grows says grain or grain jars where it said grain bag. "Try a bonus crop" is marked optional: it is never overdue, never leads the "Next" line, and has a Skip button.
@@ -230,7 +231,7 @@ Second pass, the stage board, also on December 8:
 2. Cards for grain jars, Jar A and Jar B, and the clone, clean-up and restart plates, each with its prep list and when it is ready. *Built. The agar pour has no card.*
 3. What each batch was made from, recorded by the move that makes it. *Built.*
 4. The vault on the board, with banking and restarts writing the Bank log. *Built. Proving the vault is a line on each vault card and its "Check passed" button; the proof plate has no card.*
-5. Rows for a second culture. *Not built. The Not started rows for the kit, the plates, the jars and the vault are pearl oyster's. Lion's mane's own plates, jars and vault entries go in through "Add another batch" and the Bank log. With two cultures on the board, inoculating Jar B asks which Jar A it was made from.*
+5. Rows for a second culture. *Built the same day, after the board. Lion's mane has its own rows for the kit, the plates, the jars and the vault, and each culture's moves draw only on its own batches. Its kit has no pin or harvest windows, since the route has only the oyster kit's booklet. A culture started from a syringe has no row for the syringe: it begins with a batch you add by hand, and its first plates go on the clone plates' row, whose words describe cloning from a kit, and record no source.*
 6. An undo for a start. *Not built. Every later move can be undone the same day. A card started by mistake is deleted under Edit batch, and a restart plate's vial is put back in the Bank log's Edit form.*
 
 Later:
@@ -250,7 +251,7 @@ Later:
 - Logging a pick updates the flush total, the percentage of target and the run sheet. *Partly: the flush total and whether it is under, on or over target, and the biological efficiency. The run sheet is not updated.*
 - No number in the handbook's "What to record" table is sent to Notes. *Partly: the substrate, spawn and packed grams have fields. The heat step, the room's temperature and humidity, and the soak still go to Notes.*
 - A backup saved before the change restores after it. *Met, with a test.*
-- Every step from the clone plates to the vault has a card that says when it is ready. *Met for pearl oyster. A second culture's cards are added by hand.*
+- Every step from the clone plates to the vault has a card that says when it is ready. *Met for both cultures.*
 
 ## Where it needs the most work
 
@@ -377,7 +378,7 @@ Two of its 85 checks are unticked:
 The dates come from the run sheet for a kit that arrives on December 9.
 
 1. **This week, while the kit fruits.** The phone fields and the four small bugs are done. The planner is built too, as a stage board, so the kit's picks have somewhere to go and the plates, the jars and the vault have rows waiting. Still to do: a first try of the board on your iPhone, win 9, and the home page change if you agree to it.
-2. **Before the first grain jars, about January 22.** Win 2, and the rest of win 3: the run sheet reading its bucket rows from the batches. Grain jars already have their cards. Add the second culture's rows before you clone the lion's mane.
+2. **Before the first grain jars, about January 22.** Win 2, and the rest of win 3: the run sheet reading its bucket rows from the batches. Grain jars already have their cards, and lion's mane has its rows.
 3. **Before the first bucket is packed, about February 12.** Try the weigh-out sheet on a phone at the bench, and do win 8 so the page opens there without a signal.
 4. **After the first bucket harvest, in March.** Expected against actual, the handbook's targets revised from your own numbers, then wins 6, 7, 10 and 11.
 

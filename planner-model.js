@@ -82,6 +82,8 @@ export function rangeOf(text) {
 // The handbook's buckets: an ID that starts with L is lion's mane, the rest pearl oyster. A batch is that bucket when
 // it is a bucket and its name starts with the ID as a whole word, in any case: 'O1' and 'o1 round 2', not 'O10'.
 export const bucketKind = id => id.startsWith('L') ? 'lion' : 'oyster';
+// The culture a handbook bucket grows: lion's mane is the second culture, pearl oyster the parent.
+const bucketSpecies = id => bucketKind(id) === 'lion' ? R.second.name : R.parent.name;
 export const isBucketBatch = (grow, id) => isBucket(grow) && new RegExp(`^${id}\\b`, 'i').test(String(grow.name ?? '').trim());
 // The handbook bucket a batch is, or ''.
 export const bucketIdOf = grow => R.bucketPlan.buckets.find(id => isBucketBatch(grow, id)) ?? '';
@@ -109,12 +111,13 @@ function runSheetDays(from, to) {
 export const proofDate = entry => entry?.banked ? addDays(entry.banked, runSheetDays('bank', 'prove')) : '';
 
 // The numbers the planner reads from route.js for one kind of batch, as copies, so a snapshot never shares an array with R.
+// A kit: its pin and harvest days, which are the oyster kit's booklet, so a kit of the second culture's strain has none.
 // Broth: the days it sits to show it stays clear, the days it grows, and the months before a fresh Jar A or Jar B.
 // Plates: the run sheet's days from cloning to the clean-up transfer and from that transfer to banking, and the weeks
 // a plug from the vault may take to revive.
-function liveTargets(kind) {
+function liveTargets(kind, strain = '') {
   const grainWeeks = rangeOf(R.grain.weeks);
-  if (kind === 'kit') return { kind, pinDays: [...R.kit.pinDays], harvestDays: [...R.kit.harvestDays] };
+  if (kind === 'kit') return sameStrain(strain, R.second.name) ? { kind } : { kind, pinDays: [...R.kit.pinDays], harvestDays: [...R.kit.harvestDays] };
   if (kind === 'grain') return { kind, grainWeeks };
   if (kind === 'lc') return { kind, clearDays: R.broth.clearCheckDays, growDays: rangeOf(R.broth.growDays), jarAMonths: rangeOf(R.working.jarAMonths), jarBMonths: rangeOf(R.working.jarBMonths) };
   if (kind === 'plates') return { kind, cleanupDays: runSheetDays('clone', 'cleanup'), bankDays: runSheetDays('cleanup', 'bank'), reviveWeeks: R.bank.reviveWeeks };
@@ -127,14 +130,15 @@ function liveTargets(kind) {
   };
 }
 
-// What the planner saves on a batch it starts: today's numbers for its kind, and the date they were saved.
-export const targetsSnapshot = (kind, saved) => ({ ...liveTargets(kind), saved });
+// What the planner saves on a batch it starts: today's numbers for its kind (and, for a kit, its strain), and the date
+// they were saved.
+export const targetsSnapshot = (kind, saved, strain = '') => ({ ...liveTargets(kind, strain), saved });
 
 // A batch's targets: its snapshot, over today's numbers for anything the snapshot lacks. A snapshot saved for another
 // kind (the method was changed since) is ignored.
 export function targetsFor(grow) {
   const kind = kindOf(grow);
-  const live = liveTargets(kind);
+  const live = liveTargets(kind, strainOf(grow));
   return grow?.targets?.kind === kind ? { ...live, ...grow.targets } : live;
 }
 
@@ -164,11 +168,30 @@ export function grainRecipe(state, grow) {
 /* ---------- What a batch was made from ---------- */
 // A batch's source is the id of the batch or bank entry it came from. A move that inoculates, packs, starts one batch
 // from another or banks picks the best candidate, and the child takes its strain and passage.
-const strainKey = text => String(text ?? '').trim().toLowerCase();
+// Strain names match however they are typed: by their letters and digits alone, in any case and any script, so
+// "Lion’s mane", "Lion's mane", "lions mane", "LION'S  MANE" and "Lion's-mane" are one strain, and "Pearl oyster" is
+// "pearl-oyster". The modifier-letter apostrophe (ʼ) some keyboards type counts as an apostrophe, not a letter. A name
+// with no letter or digit keeps its trimmed lowercase text, so it never matches a batch with no strain.
+export const strainKey = text => {
+  const plain = String(text ?? '').trim();
+  return plain.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]|\u{2BC}/gu, '') || plain.toLowerCase();
+};
 export const sameStrain = (a, b) => strainKey(a) === strainKey(b);
 export const strainOf = item => item?.species ?? item?.strain ?? '';
 // A batch's or bank entry's strain, or the parent's when none was recorded, which is what the Edit form fills in.
 export const strainOrParent = item => strainOf(item) || R.parent.name;
+// A strain typed into a form, as it is saved: in the route's own spelling when it is one of the two cultures, so every
+// page that prints or groups by it agrees, and otherwise as typed, trimmed.
+export const routeStrain = text => {
+  const typed = String(text ?? '').trim();
+  return [R.parent.name, R.second.name].find(name => sameStrain(name, typed)) ?? typed;
+};
+// The second culture's code for a batch, bank entry or row of its strain, and '' for any other. The parent's rows have
+// always gone by their own keys and names, so only the second culture's carry a code ("LM1 Jar A").
+export const secondCode = item => sameStrain(strainOrParent(item), R.second.name) ? R.second.code : '';
+// A culture row's key, which its start button sends and its card's id carries: the step alone for the parent's rows, as
+// they have always been, and the step with the code for the second culture's (jarA-LM1). Keys are never saved.
+export const rowKey = (step, code) => code ? `${step}-${code}` : step;
 const newestFirst = (a, b) => String(b.started ?? '').localeCompare(String(a.started ?? ''));
 const readyFirst = (a, b) => (b.stage === 'Ready') - (a.stage === 'Ready') || newestFirst(a, b);
 const jarRank = role => ({ jarB: 0, jarA: 1 })[role] ?? 2;
@@ -177,7 +200,9 @@ const jarRank = role => ({ jarB: 0, jarA: 1 })[role] ?? 2;
 const plateRank = role => ({ restart: 0, cleanup: 1, clone: 3 })[role] ?? 2;
 
 // What a move can name as the source, best first. target is the batch being made or moved ({ id, kind, role, bucket,
-// species }), or { kind: 'vault' } for banking. Nothing still in prep is a source: it has nothing growing in it.
+// species }), or { kind: 'vault', species } for banking a culture's vault. Nothing still in prep is a source: it has
+// nothing growing in it. Jars, plates and the vault draw only from the target's own strain, a batch saved with no strain
+// counting as the parent's, so one culture's moves never take, or ask about, the other's.
 //   A bucket: the grain made for it, ready before still colonizing (you pack when it looks fully white, marked or not),
 //   else ready grain of its strain made for no bucket.
 //   Grain jars: a ready broth jar of the same strain, Jar B before Jar A.
@@ -189,22 +214,23 @@ export function sourceCandidates(state, target) {
   const grows = (state.grows ?? []).filter(grow => grow.id !== target.id);
   const open = kind => grows.filter(grow => kindOf(grow) === kind && !isClosed(grow) && grow.stage !== 'Prep');
   const { kind, role } = target;
+  const own = item => sameStrain(strainOrParent(item), strainOrParent(target));
   if (kind === 'oyster' || kind === 'lion') {
     const grain = open('grain');
     const made = target.bucket ? grain.filter(grow => grow.bucket === target.bucket).sort(readyFirst) : [];
     return made.length ? made : grain.filter(grow => grow.stage === 'Ready' && !grow.bucket && sameStrain(grow.species, target.species)).sort(newestFirst);
   }
   if (kind === 'grain') return open('lc').filter(grow => grow.stage === 'Ready' && sameStrain(grow.species, target.species)).sort((a, b) => jarRank(a.role) - jarRank(b.role) || newestFirst(a, b));
-  if (kind === 'lc') return role === 'jarB' ? open('lc').filter(grow => grow.role === 'jarA').sort(readyFirst) : open('plates').sort((a, b) => plateRank(a.role) - plateRank(b.role) || readyFirst(a, b));
+  if (kind === 'lc') return role === 'jarB' ? open('lc').filter(grow => grow.role === 'jarA' && own(grow)).sort(readyFirst) : open('plates').filter(own).sort((a, b) => plateRank(a.role) - plateRank(b.role) || readyFirst(a, b));
   if (kind === 'plates' && role === 'restart') return vialsFor(state, target.species);
   if (kind === 'plates' && role === 'clone') {
-    const kits = grows.filter(grow => kindOf(grow) === 'kit').sort(newestFirst);
+    const kits = grows.filter(grow => kindOf(grow) === 'kit' && own(grow)).sort(newestFirst);
     const running = kits.filter(grow => !isClosed(grow));
     return running.length ? running : kits.slice(0, 1);
   }
-  if (kind === 'plates' && role === 'cleanup') return open('plates').filter(grow => grow.role === 'clone').sort(readyFirst);
+  if (kind === 'plates' && role === 'cleanup') return open('plates').filter(grow => grow.role === 'clone' && own(grow)).sort(readyFirst);
   if (kind === 'vault') {
-    const plates = open('plates').sort(newestFirst);
+    const plates = open('plates').filter(own).sort(newestFirst);
     const cleanup = plates.filter(grow => grow.role === 'cleanup');
     return cleanup.length ? cleanup : plates;
   }
@@ -328,15 +354,18 @@ const flushLabels = ['First flush', 'Second flush', 'Third flush'];
 //   A bucket: colonized (recorded by its first pins), and a first, second and, when the species' flush range reaches
 //   three, third flush; flushes past the range's low end are optional. A bucket saved before grain jars were batches
 //   of their own expects its grain fully white first, until it is packed.
-//   A kit: pins, and a first harvest. Grain jars: fully white, counted from inoculating.
+//   A kit: pins, and a first harvest, in the oyster kit booklet's days; a kit of the second culture, which has none of
+//   them, expects nothing. Grain jars: fully white, counted from inoculating.
 //   A broth jar: the clear-broth check, judged by eye a few days after the broth is made and recorded by inoculating,
 //   with the day it was inoculated; ready, counted from inoculating; and for Jar A or Jar B, the fresh jar that
 //   replaces it, in the route's months.
 //   Clone plates: ready for the clean-up transfer; clean-up plates: ready to bank. Each is judged by eye, about the
 //   run sheet's days after the plates were started, and recorded by marking them ready. A restart plate: grown clean
 //   for Jar A within the weeks a plug from the vault may take to revive. Anything else: nothing.
+// The second culture's labels name its own jar and vault ("New LM1 Jar B"); the parent's read as they always have.
 export function milestones(grow, today) {
   const kind = kindOf(grow), t = targetsFor(grow);
+  const code = secondCode(grow), own = name => code ? `${code} ${name}` : name;
   const flushes = flushesOf(grow);
   const flush = n => flushes.find(group => group.flush === n);
   const picked = n => flush(n) ? { date: flush(n).date, grams: flush(n).grams } : null;
@@ -350,7 +379,7 @@ export function milestones(grow, today) {
   const inoculated = grow.stage === 'Prep' ? '' : grow.started;
   // What marking it ready records: its date, or done without one once it has plainly moved past.
   const readied = grow.ready ? { date: grow.ready } : ['Ready', 'Finished', 'Pinning', 'Fruiting', 'Resting'].includes(grow.stage) ? { date: '' } : null;
-  if (kind === 'kit') {
+  if (kind === 'kit' && t.pinDays && t.harvestDays) {
     const pinned = grow.pins ? { date: grow.pins } : flushes.length || ['Fruiting', 'Resting'].includes(grow.stage) ? { date: '' } : null;
     add('pins', 'Pins', 'starting', grow.started, t.pinDays, 'days', { recorded: pinned });
     add('harvest', 'First harvest', 'starting', grow.started, t.harvestDays, 'days', { pick: true, recorded: picked(1) });
@@ -360,12 +389,12 @@ export function milestones(grow, today) {
     const brothMade = grow.prepared || (grow.stage === 'Prep' ? grow.started : '');
     add('control', 'Clear-broth check', 'making the broth', brothMade, [t.clearDays, t.clearDays], 'days', { byEye: true, early: 'check skipped', recorded: grow.stage === 'Prep' ? null : { date: inoculated ?? '' } });
     add('ready', 'Ready', 'inoculating', inoculated, t.growDays, 'days', { recorded: readied });
-    if (grow.role === 'jarA') add('replace', 'Restart from the vault', 'inoculating', inoculated, t.jarAMonths, 'months');
-    if (grow.role === 'jarB') add('replace', 'New Jar B', 'inoculating', inoculated, t.jarBMonths, 'months');
+    if (grow.role === 'jarA') add('replace', `Restart from the ${own('vault')}`, 'inoculating', inoculated, t.jarAMonths, 'months');
+    if (grow.role === 'jarB') add('replace', `New ${own('Jar B')}`, 'inoculating', inoculated, t.jarBMonths, 'months');
   }
   if (kind === 'plates' && grow.role === 'clone') add('cleanup', 'Ready for the clean-up transfer', 'cloning', grow.started, [t.cleanupDays, t.cleanupDays], 'days', { byEye: true, recorded: readied });
   if (kind === 'plates' && grow.role === 'cleanup') add('bank', 'Ready to bank', 'the transfer', grow.started, [t.bankDays, t.bankDays], 'days', { byEye: true, recorded: readied });
-  if (kind === 'plates' && grow.role === 'restart') add('revive', 'Grown clean for Jar A', 'plating', grow.started, [t.reviveWeeks, t.reviveWeeks], 'weeks', { byEye: true, by: true, recorded: readied });
+  if (kind === 'plates' && grow.role === 'restart') add('revive', `Grown clean for ${own('Jar A')}`, 'plating', grow.started, [t.reviveWeeks, t.reviveWeeks], 'weeks', { byEye: true, by: true, recorded: readied });
   if (isBucket(grow) && !grow.packed && !grow.prepared && grow.stage !== 'Prep') {
     const used = grow.stage && !['Grain bag', 'Lost'].includes(grow.stage) ? { date: '' } : null;
     add('grain', 'Grain fully white', 'injecting', grow.started, t.grainWeeks, 'weeks', { recorded: used });
@@ -399,50 +428,67 @@ export function statusOf(grow, today) {
 }
 
 /* ---------- Not started ---------- */
-// What the route starts next, in the order of each one's first job: the kit while there is no kit batch; Jar A and
-// Jar B, whose broth is made at the pot run before clone day, whenever no open jar has that role or every open one has
-// come due for replacing; the clone plates, then the clean-up plates, each until a batch of them exists; the vault
-// while the bank log is empty; a restart plate while a later round of Jar A waits, the vault has a water vial of its
-// strain left and no restart plate is open; then each handbook bucket with nothing running in it, with the open grain
-// made for it, if any. The jars, the restart plate and the buckets are reused, so one comes back for its next round:
-// the first is named alone, a later one "Jar B round 2" or "O1 round 2", counting every earlier round. key is what its
-// start button sends. With no today given, no jar is due for replacing.
-// The kit, the jars, the plates and the vault are the parent strain's rows, so only its batches and bank entries hide
-// them, bring them back or count toward their rounds; a second culture's never do. The buckets go by their own ids.
+// What the route starts next: each culture's rows and then its handbook buckets, the parent's first (with the pearl
+// oyster buckets), then the second culture's (with the lion's mane buckets). A culture's rows come in the order of each
+// one's first job: the kit while there is no kit batch; Jar A and Jar B, whose broth is made at the pot run before clone
+// day, whenever no open jar has that role or every open one has come due for replacing; the clone plates, then the
+// clean-up plates, each until a batch of them exists; the vault while the bank log has nothing of its strain; and a
+// restart plate while a later round of Jar A waits, the vault has a water vial of its strain left and no restart plate
+// is open. Each of its buckets with nothing running in it follows, with the open grain made for it, if any. The jars,
+// the restart plate and the buckets are reused, so one comes back for its next round: the first is named alone, a later
+// one "Jar B round 2" or "O1 round 2", counting every earlier round. key is what its start button sends. With no today
+// given, no jar is due for replacing.
+// A culture's rows go by its strain: only its own batches and bank entries hide them, bring them back or count toward
+// their rounds, and one saved with no strain counts as the parent's. The second culture's rows wait for its kit: until it
+// has begun, with a kit, plates or a broth jar of its strain or a bank entry of it (grain jars and buckets don't count),
+// only its kit's row shows; once it has, the kit's row goes and the others follow these rules, so a culture begun from a
+// syringe has no kit row. The second culture's keys and names carry its code (rowKey, "LM1 Jar A"); the parent's keep
+// the ones they have always had. The buckets go by their own ids.
 export function plannedBatches(state, today = '') {
   const grows = state.grows ?? [];
   const planned = [];
-  const species = R.parent.name;
-  const parents = item => sameStrain(strainOrParent(item), species);
-  const ours = grows.filter(parents);
-  const withRole = (kind, role) => ours.filter(grow => kindOf(grow) === kind && grow.role === role);
   const named = (name, round) => round === 1 ? name : `${name} round ${round}`;
   // A jar whose replacement's window has opened: a fresh Jar A from the vault, or a new Jar B from Jar A.
   const replaceDue = jar => Boolean(today) && milestones(jar, today).some(item => item.key === 'replace' && item.from && item.from <= today);
-  if (!ours.some(grow => kindOf(grow) === 'kit')) planned.push({ key: 'kit', kind: 'kit', name: `${R.parent.name} kit`, species, method: methodOf('kit'), round: 1 });
-  for (const [role, name] of [['jarA', 'Jar A'], ['jarB', 'Jar B']]) {
-    const jars = withRole('lc', role);
-    const open = jars.filter(grow => !isClosed(grow));
-    if (open.length && !open.every(replaceDue)) continue;
-    const round = jars.length + 1;
-    planned.push({ key: role, kind: 'lc', role, name: named(name, round), species, method: methodOf('lc'), count: 1, round });
-  }
-  for (const [role, name, count] of [['clone', 'Clone plates', R.clone.plates], ['cleanup', 'Clean-up plates', R.bank.cleanupPlates]]) {
-    if (!withRole('plates', role).length) planned.push({ key: role, kind: 'plates', role, name, species, method: methodOf('plates'), count, round: 1 });
-  }
-  if (!(state.bank ?? []).some(parents)) planned.push({ key: 'vault', kind: 'vault', name: 'The vault', species, round: 1 });
-  const restarts = withRole('plates', 'restart');
-  const nextJarA = planned.find(plan => plan.key === 'jarA' && plan.round > 1);
-  if (nextJarA && vialsFor(state, species).length && !restarts.some(grow => !isClosed(grow))) {
-    const round = restarts.length + 1;
-    const count = agarUse.find(row => row.step === 'restart')?.plates ?? 1;
-    planned.push({ key: 'restart', kind: 'plates', role: 'restart', name: named('Restart plate', round), species, method: methodOf('plates'), count, round, feeds: nextJarA.name });
-  }
-  for (const id of R.bucketPlan.buckets) {
-    const rounds = bucketRounds(grows, id);
-    if (rounds.some(grow => !isClosed(grow))) continue;
-    const kind = bucketKind(id), round = rounds.length + 1;
-    planned.push({ key: id, kind, name: named(id, round), species: kind === 'lion' ? R.second.name : R.parent.name, method: methodOf(kind), round, grain: grainFor(grows, id) });
+  for (const culture of [R.parent, R.second]) {
+    const species = culture.name, code = culture === R.parent ? '' : culture.code;
+    const key = step => rowKey(step, code);
+    // A row's name: the parent's as it has always read, the second culture's with its code.
+    const name = (parents, seconds) => code ? seconds : parents;
+    const ofStrain = item => sameStrain(strainOrParent(item), species);
+    const ours = grows.filter(ofStrain);
+    const withRole = (kind, role) => ours.filter(grow => kindOf(grow) === kind && grow.role === role);
+    const banked = (state.bank ?? []).some(ofStrain);
+    const begun = banked || ours.some(grow => ['kit', 'plates', 'lc'].includes(kindOf(grow)));
+    const kitRow = code ? !begun : !ours.some(grow => kindOf(grow) === 'kit');
+    if (kitRow) planned.push({ key: key('kit'), kind: 'kit', name: `${species} kit`, species, method: methodOf('kit'), round: 1 });
+    if (!code || begun) {
+      for (const [role, jar] of [['jarA', 'Jar A'], ['jarB', 'Jar B']]) {
+        const jars = withRole('lc', role);
+        const open = jars.filter(grow => !isClosed(grow));
+        if (open.length && !open.every(replaceDue)) continue;
+        const round = jars.length + 1;
+        planned.push({ key: key(role), kind: 'lc', role, name: named(name(jar, `${code} ${jar}`), round), species, method: methodOf('lc'), count: 1, round });
+      }
+      for (const [role, plates, count] of [['clone', 'Clone plates', R.clone.plates], ['cleanup', 'Clean-up plates', R.bank.cleanupPlates]]) {
+        const title = name(plates, `${code} ${plates.toLowerCase()}`);
+        if (!withRole('plates', role).length) planned.push({ key: key(role), kind: 'plates', role, name: title, species, method: methodOf('plates'), count, round: 1 });
+      }
+      if (!banked) planned.push({ key: key('vault'), kind: 'vault', name: name('The vault', `The ${code} vault`), species, round: 1 });
+      const restarts = withRole('plates', 'restart');
+      const nextJarA = planned.find(plan => plan.key === key('jarA') && plan.round > 1);
+      if (nextJarA && vialsFor(state, species).length && !restarts.some(grow => !isClosed(grow))) {
+        const round = restarts.length + 1;
+        const count = agarUse.find(row => row.step === 'restart')?.plates ?? 1;
+        planned.push({ key: key('restart'), kind: 'plates', role: 'restart', name: named(name('Restart plate', `${code} restart plate`), round), species, method: methodOf('plates'), count, round, feeds: nextJarA.name });
+      }
+    }
+    for (const id of R.bucketPlan.buckets.filter(bucket => bucketSpecies(bucket) === species)) {
+      const rounds = bucketRounds(grows, id);
+      if (rounds.some(grow => !isClosed(grow))) continue;
+      const kind = bucketKind(id), round = rounds.length + 1;
+      planned.push({ key: id, kind, name: named(id, round), species, method: methodOf(kind), round, grain: grainFor(grows, id) });
+    }
   }
   return planned;
 }

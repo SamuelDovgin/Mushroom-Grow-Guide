@@ -8,7 +8,7 @@ import { rangeOf, recipeFor } from '../planner-model.js';
 import { applyPlanAction } from '../today.js';
 import { backupJson, parseBackup } from '../records.js';
 import { bucketPlanPage } from '../bucket-plan.js';
-import { bankAction, bankLogPage } from '../bank-log.js';
+import { bankAction, bankLogPage, saveBank } from '../bank-log.js';
 import { trialsPage } from '../trials.js';
 import { costCalculator } from '../tools.js';
 
@@ -34,6 +34,11 @@ const editValues = (grow, changes = {}) => ({
 // Each fold on a page: whether it starts open, and its id.
 const folds = html => [...html.matchAll(/<details\b([^>]*)>/g)].map(([, attrs]) => ({ open: /\sopen\b/.test(attrs), id: attrs.match(/\sid="([^"]*)"/)?.[1] }));
 const fold = (html, id) => folds(html).find(entry => entry.id === id);
+// The handbook's buckets by culture, and the second culture's row keys, which carry its code.
+const oysterIds = S.buckets.filter(id => !id.startsWith('L')), lionIds = S.buckets.filter(id => id.startsWith('L'));
+const lionRow = step => `${step}-${R.second.code}`;
+// The rows in the Not started lane, by key.
+const plannedKeys = page => [...lane(page, 'planned').matchAll(/id="batch-plan-([^"]+)"/g)].map(match => match[1]);
 
 test('a kit or an outdoor bed is started, and a bucket is still injected', () => {
   const grows = [
@@ -53,10 +58,10 @@ test('a kit or an outdoor bed is started, and a bucket is still injected', () =>
   assert.ok(bucket.includes('<p class="lineage">grain at P5</p>'));
 });
 
-test('with nothing saved, My grows lists the route’s starts in order: the kit, both jars, the plates, the vault and the four buckets', () => {
+test('with nothing saved, My grows lists the route’s starts in order: the kit, both jars, the plates, the vault and the oyster buckets, then the lion’s mane kit and buckets', () => {
   const page = growsPage(withDefaults());
   const plans = [...page.matchAll(/<article class="record planner-card is-planned" id="batch-plan-([^"]+)">/g)].map(match => match[1]);
-  assert.deepEqual(plans, ['kit', 'jarA', 'jarB', 'clone', 'cleanup', 'vault', ...S.buckets]);
+  assert.deepEqual(plans, ['kit', 'jarA', 'jarB', 'clone', 'cleanup', 'vault', ...oysterIds, lionRow('kit'), ...lionIds]);
   for (const [key, words] of [['clone', 'Cloned today'], ['cleanup', 'Transferred today'], ['vault', 'Banked today'], ['jarA', 'Broth made today'], ['jarB', 'Broth made today']]) {
     assert.match(record(page, `plan-${key}`), new RegExp(`data-grow-action="start" data-id="${key}" aria-label="${words}, [^"]+">${words}</button>`), key);
   }
@@ -782,16 +787,23 @@ test('the clone plates start from the kit as P1 and the clean-up plates from the
   assert.doesNotMatch(growsPage(state), /id="batch-plan-(clone|cleanup)"/);
 });
 
-test('the clone row asks which kit when two of different strains are running, and the plates take the one you choose', () => {
-  const kitOf = (id, species, code) => ({ id, name: `${species} kit`, species, method: 'Ready-to-fruit kit', stage: 'Pinning', started: addDays(today, -5), culture: `${code} · P0 · kit`, passage: 0, harvests: [] });
+test('each culture’s clone row takes its own kit without asking, and the row asks only between kits it can’t tell apart', () => {
+  const kitOf = (id, species, code) => ({ id, name: `${species || 'Old'} kit`, species, method: 'Ready-to-fruit kit', stage: 'Pinning', started: addDays(today, -5), culture: `${code} · P0 · kit`, passage: 0, harvests: [] });
   const state = withDefaults({ version: 1, grows: [kitOf('po', R.parent.name, R.parent.code), kitOf('lm', R.second.name, R.second.code)] });
-  assert.match(record(growsPage(state), 'plan-clone'), /<label class="planner-from">Made from <select data-grow-from>\s*<option value="">Choose<\/option><option value="po">Pearl oyster kit · Pearl oyster · P0<\/option><option value="lm">Lion’s mane kit · Lion’s mane · P0<\/option>/);
-  assert.deepEqual(applyGrowAction(state, { id: 'clone', action: 'start' }), ['Choose what the clone plates were made from in the list beside its button, then tap it again.', 'plan-clone', '[data-grow-from]']);
-  assert.equal(state.grows.length, 2, 'nothing started');
-  const [, id] = applyGrowAction(state, { id: 'clone', action: 'start', from: 'lm' });
-  const plates = state.grows.find(grow => grow.id === id);
-  assert.deepEqual([plates.source, plates.species, plates.passage], ['lm', R.second.name, 1]);
-  assert.ok(record(growsPage(state), id).includes(`<p class="lineage">${R.second.code} · P1 · from Lion’s mane kit</p>`));
+  const page = growsPage(state);
+  for (const key of ['clone', lionRow('clone')]) assert.doesNotMatch(record(page, `plan-${key}`), /planner-from/, key);
+  const oyster = start(state, 'clone'), lion = start(state, lionRow('clone'));
+  assert.deepEqual([oyster.name, oyster.source, oyster.species, oyster.passage], ['Clone plates', 'po', R.parent.name, 1]);
+  assert.deepEqual([lion.name, lion.source, lion.species, lion.passage], [`${R.second.code} clone plates`, 'lm', R.second.name, 1]);
+  assert.ok(record(growsPage(state), lion.id).includes(`<p class="lineage">${R.second.code} · P1 · from ${R.second.name} kit</p>`));
+  // A kit saved with no strain counts as the parent's, so beside a Pearl oyster kit the clone row still asks which.
+  const two = withDefaults({ version: 1, grows: [kitOf('po', R.parent.name, R.parent.code), kitOf('old', '', R.parent.code)] });
+  assert.match(record(growsPage(two), 'plan-clone'), /<label class="planner-from">Made from <select data-grow-from>/);
+  assert.deepEqual(applyGrowAction(two, { id: 'clone', action: 'start' }), ['Choose what the clone plates were made from in the list beside its button, then tap it again.', 'plan-clone', '[data-grow-from]']);
+  assert.equal(two.grows.length, 2, 'nothing started');
+  const [, id] = applyGrowAction(two, { id: 'clone', action: 'start', from: 'old' });
+  const plates = two.grows.find(grow => grow.id === id);
+  assert.deepEqual([plates.source, plates.passage], ['old', 1]);
 });
 
 test('Jar A and Jar B start in prep the day their broth is made, are inoculated from the clean-up plates and Jar A, and come back as a new round once used up', () => {
@@ -868,12 +880,12 @@ test('a ready card’s Next line links only to a card or row of its own strain, 
   state.grows.push({ ...lionGrain, id: 'go', name: `Grain jars for ${oysters[0]}`, species: R.parent.name, bucket: oysters[0], undo: null });
   assert.equal(next(state, 'jb'), `<p class="planner-next">Next: <a href="#grows/go">Grain jars for ${oysters[0]}</a>.</p>`);
   // A second culture's Jar A and clean-up plates skip the Pearl oyster rows for Jar B, the vault and Jar A, and link
-  // only to its own.
-  const second = withDefaults();
+  // only to its own rows and cards, named with its code.
+  const second = withDefaults(), code = R.second.code;
   second.grows.push(ready('lja', 'LM Jar A', R.second.name, 'jarA', 'Liquid culture jar'), ready('lcu', 'LM clean-up plates', R.second.name, 'cleanup', 'Agar plates'));
   assert.ok(['jarA', 'jarB', 'vault'].every(key => growsPage(second).includes(`id="batch-plan-${key}"`)), 'the rows are on the board');
-  assert.equal(next(second, 'lja'), '<p class="planner-next">Next: Jar B.</p>');
-  assert.equal(next(second, 'lcu'), '<p class="planner-next">Next: the vault and <a href="#grows/lja">Jar A</a>.</p>');
+  assert.equal(next(second, 'lja'), `<p class="planner-next">Next: <a href="#grows/plan-${lionRow('jarB')}">${code} Jar B</a>.</p>`);
+  assert.equal(next(second, 'lcu'), `<p class="planner-next">Next: <a href="#grows/plan-${lionRow('vault')}">the ${code} vault</a> and <a href="#grows/lja">${code} Jar A</a>.</p>`);
   // Its own grain made for a bucket of another strain names the bucket unlinked.
   const grain = ready('lg', `Grain jars for ${oysters[0]}`, R.second.name, undefined, lionGrain.method);
   second.grows.push({ ...grain, bucket: oysters[0] });
@@ -1106,8 +1118,7 @@ test('a restart plate comes back beside a later Jar A, is plated from a vault vi
   state.bank.push({ id: 'v1', log: [], lastCheck: today, strain: R.parent.name, code: R.parent.code, type: 'water', count: R.bank.vials, left: 17, generation: 2, banked: addMonths(today, -months), location: '', notes: '' });
   let page = growsPage(state);
   // Jar A is due for replacing, so its row is back for round 2, and with it the restart plate's, after the plates'.
-  const plans = [...lane(page, 'planned').matchAll(/id="batch-plan-([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(plans, ['kit', 'jarA', 'clone', 'cleanup', 'restart', ...S.buckets]);
+  assert.deepEqual(plannedKeys(page), ['kit', 'jarA', 'clone', 'cleanup', 'restart', ...oysterIds, lionRow('kit'), ...lionIds]);
   assert.ok(record(page, 'plan-jarA').includes('<h3>Jar A round 2 · the parent jar</h3>'));
   const row = record(page, 'plan-restart');
   assert.ok(row.includes('<h3>Restart plate · 1 plate</h3>'));
@@ -1149,6 +1160,283 @@ test('a restart plate comes back beside a later Jar A, is plated from a vault vi
   act(state, jarA, 'undo');
   act(state, state.grows.find(grow => grow.id === 'a1'), 'finish');
   assert.equal(act(state, jarA, 'ready'), 'Jar A round 2: ready today.');
+});
+
+/* ---------- The second culture ---------- */
+test('the lion’s mane kit starts from its own row today, leaves the run sheet’s clock alone, and has none of the oyster kit’s windows or care', () => {
+  const code = R.second.code, name = `${R.second.name} kit`;
+  // Its row, in the plan's words for it: no soak, sprays, windows or clock, and no fold.
+  const row = record(growsPage(withDefaults()), `plan-${lionRow('kit')}`);
+  assert.ok(row.includes(`<h3>${name}</h3>`));
+  for (const words of ['Fruit it as its instructions say.', `It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity`, 'Clone a young, firm head before its spines lengthen', 'weigh every pick']) assert.ok(row.includes(words), words);
+  assert.match(row, new RegExp(`data-grow-action="start" data-id="${lionRow('kit')}" aria-label="Start the kit today, ${name}">Start the kit today</button>`));
+  assert.doesNotMatch(row, /<details|Soak it|Pins in|clock/);
+  // Started with the clock stopped, running, or waiting for a kit due later, the clock and the oyster kit's row stay as they were.
+  for (const arrival of ['', addDays(today, -2), addDays(today, 3)]) {
+    const state = withDefaults();
+    if (arrival) applyPlanAction(state, { arrival });
+    const plan = structuredClone(state.plan), before = record(growsPage(state), 'plan-kit');
+    const [message, id] = applyGrowAction(state, { id: lionRow('kit'), action: 'start' });
+    const kit = state.grows.find(grow => grow.id === id);
+    assert.deepEqual([kit.name, kit.species, kit.method, kit.stage, kit.started, kit.culture, kit.passage, kit.targets, kit.undo],
+      [name, R.second.name, 'Ready-to-fruit kit', 'Pinning', today, `${code} · P0 · kit`, 0, { kind: 'kit', saved: today }, undefined], arrival || 'clock stopped');
+    assert.equal(message, `${name} started today. Its plates, jars and vault now have rows of their own in Not started.`);
+    assert.deepEqual(state.plan, plan, arrival || 'clock stopped');
+    const page = growsPage(state);
+    assert.equal(record(page, 'plan-kit'), before);
+    // Its kit's row goes, and its plates, jars and vault take its place, after the pearl oyster buckets.
+    assert.deepEqual(plannedKeys(page), ['kit', 'jarA', 'jarB', 'clone', 'cleanup', 'vault', ...oysterIds, ...['jarA', 'jarB', 'clone', 'cleanup', 'vault'].map(lionRow), ...lionIds]);
+  }
+  // Started long ago, the pearl oyster kit is late in the outlook; the lion's mane kit expects nothing, so it never is.
+  const state = withDefaults();
+  const oyster = start(state, 'kit'), lion = start(state, lionRow('kit'));
+  oyster.started = lion.started = addDays(today, -(R.kit.harvestDays[1] + 1));
+  assert.deepEqual([oyster.targets.pinDays, oyster.targets.harvestDays], [R.kit.pinDays, R.kit.harvestDays]);
+  const page = growsPage(state);
+  const outlook = page.match(/<section class="panel planner-outlook"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.ok(outlook.includes(`href="#grows/${oyster.id}"`) && !outlook.includes(`href="#grows/${lion.id}"`));
+  assert.match(record(page, oyster.id), /pins expected|What to expect/);
+  assert.doesNotMatch(record(page, lion.id), /pins expected|first harvest expected|What to expect|status-pill/);
+  assert.ok(record(page, lion.id).includes(`<p class="lineage">From ${code} · P0 · kit</p>`));
+  // On Today, its care is the plan's for it, and none of the oyster kit's.
+  const care = renderCare(state);
+  const cardFor = grow => care.split(`<a href="#grows/${grow.id}">`)[1].split('</article>')[0];
+  assert.ok(cardFor(lion).includes('Fruit it as its instructions say') && cardFor(lion).includes(`Keep it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity`));
+  assert.doesNotMatch(cardFor(lion), /flaps|sprays|expected/);
+  assert.ok(cardFor(oyster).includes(`${R.kit.sprays} sprays each time`));
+  lion.stage = 'Fruiting';
+  const fruiting = renderCare(state).split(`<a href="#grows/${lion.id}">`)[1].split('</article>')[0];
+  assert.ok(fruiting.includes('Weigh every pick') && fruiting.includes('Clone a young, firm head before its spines lengthen'));
+  // Begun without its kit, from plates added by hand, the culture has no kit row and its other rows show.
+  const byHand = withDefaults({ version: 1, grows: [{ id: 'lp', name: 'LM plates', species: R.second.name, method: 'Agar plates', role: 'clone', count: R.clone.plates, stage: 'Colonizing', started: addDays(today, -2), passage: 1, harvests: [] }] });
+  assert.deepEqual(plannedKeys(growsPage(byHand)).filter(key => key.endsWith(`-${code}`)), ['jarA', 'jarB', 'cleanup', 'vault'].map(lionRow));
+});
+
+test('the lion’s mane kit’s care follows its pins and picks, asks for the clone from its first pins until clone plates of its strain exist, and keeps each tick on its job', () => {
+  const follow = 'Fruit it as its instructions say', cool = `Keep it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity`;
+  const weigh = 'Weigh every pick', clone = 'Clone a young, firm head before its spines lengthen';
+  const kitOf = (id, species, code) => ({ id, name: `${species} kit`, species, method: 'Ready-to-fruit kit', stage: 'Pinning', started: addDays(today, -10), pins: '', culture: `${code} · P0 · kit`, passage: 0, harvests: [] });
+  const plates = (id, species, stage) => ({ id, name: id, species, method: 'Agar plates', role: 'clone', count: R.clone.plates, stage, started: addDays(today, -2), passage: 1, harvests: [] });
+  // A batch's jobs in Today's care list: [its tick's id, its words, whether it is ticked].
+  const jobs = (state, grow) => [...renderCare(state).split(`<a href="#grows/${grow.id}">`)[1].split('</article>')[0].matchAll(/data-task="([^"]+)" (checked)?> ([^<]*)<\/label>/g)]
+    .map(([, id, checked, words]) => [id, words, Boolean(checked)]);
+  const state = withDefaults({ version: 1, grows: [kitOf('lk', R.second.name, R.second.code)] });
+  const [kit] = state.grows;
+  // Waiting for pins: its instructions, kept cool and humid.
+  assert.deepEqual(jobs(state, kit), [['lk-Pinning-0', follow, false], ['lk-Pinning-1', cool, false]]);
+  // Pins seen later the same day: the instructions go, a tick made earlier stays on its job, and the clone comes.
+  state.tasks[today] = { 'lk-Pinning-1': true };
+  kit.pins = today;
+  assert.deepEqual(jobs(state, kit), [['lk-Pinning-1', cool, true], ['lk-Pinning-clone', clone, false]]);
+  // Fruiting, pins recorded or not: kept cool and humid and every pick weighed, with the clone. Resting: as before, with the clone.
+  for (const pins of [today, '']) {
+    Object.assign(kit, { stage: 'Fruiting', pins });
+    assert.deepEqual(jobs(state, kit), [['lk-Fruiting-0', cool, false], ['lk-Fruiting-1', weigh, false], ['lk-Fruiting-clone', clone, false]], pins || 'no pins');
+  }
+  kit.stage = 'Resting';
+  assert.deepEqual(jobs(state, kit), [['lk-Resting-0', follow, false], ['lk-Resting-clone', clone, false]]);
+  // Pearl oyster's clone plates, or plates saved with no strain, leave it asking.
+  kit.stage = 'Fruiting';
+  state.tasks[today] = { 'lk-Fruiting-1': true };
+  state.grows.push(plates('pc', R.parent.name, 'Colonizing'), plates('old', undefined, 'Finished'));
+  assert.deepEqual(jobs(state, kit), [['lk-Fruiting-0', cool, false], ['lk-Fruiting-1', weigh, true], ['lk-Fruiting-clone', clone, false]]);
+  // Clone plates of its strain, typed with a straight apostrophe, open or closed, end it, and the jobs keep their ticks.
+  for (const stage of ['Colonizing', 'Finished']) {
+    state.grows.push(plates('lc', 'lion\'s mane', stage));
+    assert.deepEqual(jobs(state, kit), [['lk-Fruiting-0', cool, false], ['lk-Fruiting-1', weigh, true]], stage);
+    state.grows.pop();
+  }
+  // The pearl oyster kit's jobs and ids are as they were, pins or not, and it never asks for the clone.
+  const oyster = withDefaults({ version: 1, grows: [kitOf('pk', R.parent.name, R.parent.code)] });
+  const [pk] = oyster.grows;
+  const mist = `Mist under the flaps twice a day, ${R.kit.sprays} sprays each time`;
+  const words = {
+    Pinning: [mist, 'Keep the kit in its box, in indirect light and out of direct sun'],
+    Fruiting: [mist, `Twist clusters off at the base when the caps are ${R.kit.capIn} inches across, then weigh them`],
+    Resting: ['For a bonus crop, repeat the set-up on the other side of the bag: cut, scratch, soak, mist', 'Watch where you scratched for new pins']
+  };
+  for (const pins of ['', today]) {
+    for (const [stage, list] of Object.entries(words)) {
+      Object.assign(pk, { stage, pins });
+      assert.deepEqual(jobs(oyster, pk), list.map((text, index) => [`pk-${stage}-${index}`, text, false]), `${stage} ${pins || 'no pins'}`);
+    }
+  }
+});
+
+test('the lion’s mane culture runs the route from its own rows: its clone and clean-up plates, its vault, Jar A, Jar B and grain for its bucket, each of its strain', () => {
+  const state = withDefaults(), code = R.second.code, lm = R.second.name;
+  const lionKit = start(state, lionRow('kit'));
+  const [cloned, cloneId] = applyGrowAction(state, { id: lionRow('clone'), action: 'start' });
+  const clone = state.grows.find(grow => grow.id === cloneId);
+  assert.equal(cloned, `${code} clone plates: cloned today from ${lionKit.name}, so they’re P1.`);
+  assert.deepEqual([clone.name, clone.role, clone.count, clone.source, clone.passage, clone.species], [`${code} clone plates`, 'clone', R.clone.plates, lionKit.id, 1, lm]);
+  act(state, clone, 'ready');
+  assert.ok(faceOf(record(growsPage(state), clone.id)).includes(`<p class="planner-next">Next: <a href="#grows/plan-${lionRow('cleanup')}">the clean-up transfer</a>.</p>`));
+  // Its clean-up row names its own clone plates.
+  assert.ok(record(growsPage(state), `plan-${lionRow('cleanup')}`).includes(`A wedge from the cleanest edge of the ${code} clone plates`));
+  const cleanup = start(state, lionRow('cleanup'));
+  assert.deepEqual([cleanup.name, cleanup.count, cleanup.source, cleanup.passage, cleanup.species], [`${code} clean-up plates`, R.bank.cleanupPlates, clone.id, 2, lm]);
+  act(state, cleanup, 'ready');
+  assert.ok(faceOf(record(growsPage(state), cleanup.id)).includes(`<p class="planner-next">Next: <a href="#grows/plan-${lionRow('vault')}">the ${code} vault</a> and <a href="#grows/plan-${lionRow('jarA')}">${code} Jar A</a>.</p>`));
+  // Its vault: two entries shaped as the parent's, of its strain and code, cut from its clean-up plates at P2.
+  assert.ok(record(growsPage(state), `plan-${lionRow('vault')}`).includes(`<h3>The ${code} vault · ${R.bank.vials} water vials and ${R.bank.slants} ${R.names.slants}</h3>`));
+  const [banked, focus] = applyGrowAction(state, { id: lionRow('vault'), action: 'start' });
+  const [vials, slants] = state.bank;
+  assert.equal(banked, `Banked today: ${R.bank.vials} vault vials and ${R.bank.slants} ${R.names.slants} from ${code} clean-up plates, at P2. Both are in the Vault lane and your Bank log.`);
+  assert.equal(focus, `vault-${vials.id}`);
+  const shape = ['id', 'log', 'lastCheck', 'strain', 'code', 'type', 'count', 'left', 'generation', 'banked', 'location', 'notes', 'source'];
+  for (const entry of [vials, slants]) assert.deepEqual(Object.keys(entry), shape);
+  assert.deepEqual([vials, slants].map(entry => [entry.type, entry.count, entry.left, entry.strain, entry.code, entry.generation, entry.banked, entry.source]),
+    [['water', R.bank.vials, R.bank.vials, lm, code, 2, today, cleanup.id], ['slant', R.bank.slants, R.bank.slants, lm, code, 2, today, cleanup.id]]);
+  // Its vault's row goes; the parent's waits for a bank entry of its own.
+  assert.ok(!plannedKeys(growsPage(state)).includes(lionRow('vault')) && plannedKeys(growsPage(state)).includes('vault'));
+  // Its Jar A from its clean-up plates, its Jar B from its Jar A, and grain for its bucket from its Jar B.
+  const jarA = start(state, lionRow('jarA'));
+  assert.deepEqual([jarA.name, jarA.stage, jarA.species], [`${code} Jar A`, 'Prep', lm]);
+  assert.ok(faceOf(record(growsPage(state), jarA.id)).includes(`<p class="help planner-hint">Inoculate it with a square from the ${code} clean-up plate, or from the ${code} restart plate.</p>`));
+  assert.equal(act(state, jarA, 'inoculated'), `${code} Jar A: inoculated today from ${code} clean-up plates, so it’s P3.`);
+  act(state, jarA, 'ready');
+  const jarB = start(state, lionRow('jarB'));
+  assert.ok(faceOf(record(growsPage(state), jarB.id)).includes(`<p class="help planner-hint">Inoculate it with a few mL of ${code} Jar A.</p>`));
+  assert.equal(act(state, jarB, 'inoculated'), `${code} Jar B: inoculated today from ${code} Jar A, so it’s P4.`);
+  act(state, jarB, 'ready');
+  const grain = start(state, `grain-${lionIds[0]}`);
+  assert.ok(faceOf(record(growsPage(state), grain.id)).includes(`Inoculate each jar with ${R.syringeDay.grainMl} mL of ${code} Jar B.`));
+  assert.equal(act(state, grain, 'inoculated'), `${grain.name}: inoculated today from ${code} Jar B, so it’s P5.`);
+  for (const batch of [clone, cleanup, jarA, jarB, grain]) assert.equal(batch.species, lm, batch.name);
+  assert.ok(record(growsPage(state), grain.id).includes(`<p class="lineage">${code} · P5 · from ${code} Jar B</p>`));
+  // Its rows are all taken, and the parent's all still wait.
+  const keys = plannedKeys(growsPage(state));
+  assert.deepEqual(keys.filter(key => key.endsWith(`-${code}`)), []);
+  assert.deepEqual(keys.filter(key => !S.buckets.includes(key)), ['kit', 'jarA', 'jarB', 'clone', 'cleanup', 'vault']);
+});
+
+test('with both cultures on the board, each Jar B takes its own Jar A without asking, and with only the other’s open it records no source and says so', () => {
+  const code = R.second.code;
+  const jar = (id, name, species, role, stage, extra = {}) => ({ id, name, species, method: 'Liquid culture jar', role, count: 1, stage, started: addDays(today, -12), prepared: addDays(today, -15), passage: 3, harvests: [], ...extra });
+  const grows = () => [
+    jar('pa', 'Jar A', R.parent.name, 'jarA', 'Ready', { ready: addDays(today, -1) }), jar('la', `${code} Jar A`, R.second.name, 'jarA', 'Ready', { ready: addDays(today, -1) }),
+    jar('pb', 'Jar B', R.parent.name, 'jarB', 'Prep', { passage: null }), jar('lb', `${code} Jar B`, R.second.name, 'jarB', 'Prep', { passage: null })
+  ];
+  const state = withDefaults({ version: 1, grows: grows() });
+  const page = growsPage(state);
+  for (const id of ['pb', 'lb']) assert.doesNotMatch(record(page, id), /planner-from/, id);
+  const [pb, lb] = ['pb', 'lb'].map(id => state.grows.find(grow => grow.id === id));
+  assert.equal(act(state, pb, 'inoculated'), 'Jar B: inoculated today from Jar A, so it’s P4.');
+  assert.equal(act(state, lb, 'inoculated'), `${code} Jar B: inoculated today from ${code} Jar A, so it’s P4.`);
+  assert.deepEqual([pb.source, pb.species, lb.source, lb.species], ['pa', R.parent.name, 'la', R.second.name]);
+  // With only the other culture's Jar A open, nothing is offered, and the move goes ahead with no source and says so.
+  for (const [taken, id, words] of [['pa', 'pb', 'Jar B'], ['la', 'lb', `${code} Jar B`]]) {
+    const alone = withDefaults({ version: 1, grows: grows().filter(grow => grow.id !== taken) });
+    const batch = alone.grows.find(grow => grow.id === id);
+    assert.doesNotMatch(record(growsPage(alone), id), /planner-from/, id);
+    assert.deepEqual(applyGrowAction(alone, { id, action: 'inoculated' }),
+      [`${words}: inoculated today. Nothing on the board was ready to draw from, so set Made from under Edit batch if you want it traced.`, id, '.planner-edit > summary']);
+    assert.deepEqual([batch.stage, 'source' in batch, batch.passage], ['Colonizing', false, null], id);
+  }
+});
+
+test('a lion’s mane restart plate comes back beside its later Jar A, is plated from its own vault vial and never the pearl oyster’s, and feeds its Jar A', () => {
+  const months = rangeOf(R.working.jarAMonths)[0], code = R.second.code, lm = R.second.name;
+  const jar = (id, name, species, role, started, passage) => ({ id, name, species, method: 'Liquid culture jar', role, stage: 'Ready', started, prepared: addDays(started, -3), ready: addDays(started, 10), passage, harvests: [] });
+  // The pearl oyster vials have the lower P number, so they would come first if strain were ignored.
+  const vials = (id, strain, entryCode, generation) => ({ id, log: [], lastCheck: today, strain, code: entryCode, type: 'water', count: R.bank.vials, left: 17, generation, banked: addMonths(today, -months), location: '', notes: '' });
+  const state = withDefaults({ version: 1, grows: [
+    jar('la1', `${code} Jar A`, lm, 'jarA', addMonths(today, -months), 3), jar('lb1', `${code} Jar B`, lm, 'jarB', addDays(today, -10), 4), jar('pa1', 'Jar A', R.parent.name, 'jarA', addMonths(today, -months), 3)
+  ] });
+  state.bank.push(vials('pv', R.parent.name, R.parent.code, 1), vials('lv', lm, code, 2));
+  let page = growsPage(state);
+  assert.deepEqual(plannedKeys(page).filter(key => key.endsWith(`-${code}`)), ['jarA', 'clone', 'cleanup', 'restart'].map(lionRow));
+  assert.ok(record(page, `plan-${lionRow('jarA')}`).includes(`<h3>${code} Jar A round 2 · the parent jar</h3>`));
+  const row = record(page, `plan-${lionRow('restart')}`);
+  assert.ok(row.includes(`<h3>${code} restart plate · 1 plate</h3>`));
+  assert.ok(row.includes(`A plug from one ${code} vault vial, lowest number first`) && row.includes(`a wedge from its edge starts ${code} Jar A round 2.`));
+  const [message, id] = applyGrowAction(state, { id: lionRow('restart'), action: 'start' });
+  const plate = state.grows.find(grow => grow.id === id);
+  const [parentVials, lionVials] = state.bank;
+  assert.equal(message, `${code} restart plate: plated today from ${code} vault vials, so it’s P3. One vial logged as used: 16 left.`);
+  assert.deepEqual([plate.name, plate.role, plate.source, plate.passage, plate.species], [`${code} restart plate`, 'restart', 'lv', 3, lm]);
+  assert.deepEqual([lionVials.left, parentVials.left, parentVials.log], [16, 17, []]);
+  // Its row goes; the pearl oyster's restart plate still waits beside its own Jar A.
+  page = growsPage(state);
+  assert.ok(!plannedKeys(page).includes(lionRow('restart')) && plannedKeys(page).includes('restart'));
+  // Ready, it feeds its Jar A round 2, which takes it before anything else and is P4.
+  act(state, plate, 'ready');
+  assert.ok(faceOf(record(growsPage(state), plate.id)).includes(`<p class="planner-next">Next: <a href="#grows/plan-${lionRow('jarA')}">${code} Jar A</a>.</p>`));
+  const jarA = start(state, lionRow('jarA'));
+  assert.equal(jarA.name, `${code} Jar A round 2`);
+  assert.equal(act(state, jarA, 'inoculated'), `${code} Jar A round 2: inoculated today from ${code} restart plate, so it’s P4.`);
+  // Ready while its old Jar A is on the board, it says to retire that one, and not the pearl oyster's.
+  assert.equal(act(state, jarA, 'ready'), `${code} Jar A round 2: ready today. Tap Used up on ${code} Jar A when you retire it.`);
+});
+
+test('a strain you type with any apostrophe, case or spacing is that culture’s and is saved in the route’s spelling, and any other is saved as typed', () => {
+  const code = R.second.code;
+  const lionKeys = page => plannedKeys(page).filter(key => key.endsWith(`-${code}`));
+  const added = (species, role) => editValues({ name: `${role} by hand`, species, method: 'Liquid culture jar', stage: 'Colonizing', started: today }, { role, count: '1' });
+  // A broth jar added by hand, typed with a straight apostrophe, begins lion's mane: its kit's row goes and its other rows follow.
+  const state = withDefaults();
+  assert.deepEqual(lionKeys(growsPage(state)), [lionRow('kit')]);
+  assert.equal(saveJournal(state, { values: added('  lion\'s  MANE ', 'jarA') }), 'Batch added.');
+  const [jar] = state.grows;
+  assert.equal(jar.species, R.second.name);
+  assert.deepEqual(lionKeys(growsPage(state)), ['jarB', 'clone', 'cleanup', 'vault'].map(lionRow));
+  // Any other strain is saved as typed, trimmed, and is neither culture's, so both Jar B rows still wait.
+  saveJournal(state, { values: added('  Blue oyster ', 'jarB') });
+  assert.equal(state.grows[0].species, 'Blue oyster');
+  assert.ok(plannedKeys(growsPage(state)).includes('jarB') && plannedKeys(growsPage(state)).includes(lionRow('jarB')));
+  // Edited, the pearl oyster typed any way is saved as the route spells it.
+  assert.equal(saveJournal(state, { id: jar.id, values: editValues(jar, { species: 'PEARL-OYSTER', role: 'jarA', count: '1' }) }), 'Batch updated.');
+  assert.equal(jar.species, R.parent.name);
+  // With its kit started, a Bank log entry typed "lions mane" is lion's mane's vault: The LM1 vault's row goes, and the
+  // pearl oyster's still waits.
+  const banked = withDefaults();
+  start(banked, lionRow('kit'));
+  assert.ok(plannedKeys(growsPage(banked)).includes(lionRow('vault')));
+  const entry = strain => ({ strain, code: '', type: 'water', generation: '2', count: String(R.bank.vials), banked: today, location: '', notes: '' });
+  const [message, id] = saveBank(banked, { values: entry('lions mane') });
+  assert.equal(message, 'Added to your culture bank.');
+  assert.equal(banked.bank.find(item => item.id === id).strain, R.second.name);
+  const page = growsPage(banked);
+  assert.ok(!plannedKeys(page).includes(lionRow('vault')) && !page.includes(`The ${code} vault`) && plannedKeys(page).includes('vault'));
+  // An older entry typed with a straight apostrophe counts as the same strain in the Bank log, and an unknown one is saved as typed.
+  banked.bank.push({ ...banked.bank[0], id: 'older', strain: 'Lion\'s mane', log: [] });
+  assert.ok(bankLogPage(banked).includes('<div><dt>Strains</dt><dd>1</dd></div>'));
+  saveBank(banked, { values: entry('  Blue oyster ') });
+  assert.equal(banked.bank[0].strain, 'Blue oyster');
+  assert.ok(plannedKeys(growsPage(banked)).includes('vault'));
+});
+
+test('a lion’s mane jar or restart plate names its own jar and vault on its card and row, in the outlook and in Today’s care, and the pearl oyster’s read as before', () => {
+  const code = R.second.code;
+  const [low] = rangeOf(R.working.jarAMonths), [lowB] = rangeOf(R.working.jarBMonths);
+  const jar = (id, name, species, role, started) => ({ id, name, species, method: 'Liquid culture jar', role, count: 1, stage: 'Ready', started, prepared: addDays(started, -3), ready: addDays(started, 9), passage: 3, harvests: [] });
+  const windowOf = (started, months) => windowText(...rangeOf(months).map(n => addMonths(started, n)));
+  const [startedA, startedB, by] = [addMonths(today, -low), addMonths(today, -lowB), today];
+  // Each one's replacement or revival is due today. Jar B was saved before strains matched loosely, with a straight apostrophe.
+  const state = withDefaults({ version: 1, grows: [
+    jar('la', `${code} Jar A`, R.second.name, 'jarA', startedA), jar('lb', `${code} Jar B`, 'lion\'s mane', 'jarB', startedB),
+    { id: 'lr', name: `${code} restart plate`, species: R.second.name, method: 'Agar plates', role: 'restart', count: 1, stage: 'Colonizing', started: addDays(by, -R.bank.reviveWeeks * 7), passage: 3, harvests: [] },
+    jar('pa', 'Jar A', R.parent.name, 'jarA', startedA)
+  ] });
+  const lines = {
+    la: [`restart from the ${code} vault expected ${windowOf(startedA, R.working.jarAMonths)}`, `Restart from the ${code} vault`, 'Ready'],
+    lb: [`new ${code} Jar B expected ${windowOf(startedB, R.working.jarBMonths)}`, `New ${code} Jar B`, 'Ready'],
+    lr: [`grown clean for ${code} Jar A by ${displayDate(by)}`, `Grown clean for ${code} Jar A`, 'Growing'],
+    pa: [`restart from the vault expected ${windowOf(startedA, R.working.jarAMonths)}`, 'Restart from the vault', 'Ready']
+  };
+  const page = growsPage(state), care = renderCare(state);
+  const outlook = page.match(/<section class="panel planner-outlook"[\s\S]*?<\/section>/)?.[0] ?? '';
+  for (const [id, [line, label, stage]] of Object.entries(lines)) {
+    const card = record(page, id), name = state.grows.find(grow => grow.id === id).name;
+    assert.ok(card.includes(`${line} <span class="status-pill due">Expected now</span>`), id);
+    assert.ok(card.includes(`<th scope="row">${label}</th>`), id);
+    assert.ok(outlook.includes(`<li><a href="#grows/${id}">${name}</a> <span class="status-pill due">Expected now</span> ${line}</li>`), id);
+    assert.ok(care.includes(`<p>${stage} · ${line}</p>`), id);
+  }
+  // Due for replacing, each Jar B's row is back, and its What to expect names its own jar.
+  assert.ok(record(page, `plan-${lionRow('jarB')}`).includes(`<th scope="row">New ${code} Jar B</th>`));
+  assert.ok(record(page, 'plan-jarB').includes('<th scope="row">New Jar B</th>'));
 });
 
 test('a move whose message sends you to Edit batch puts focus on that fold’s button, inside the card’s fold', () => {
