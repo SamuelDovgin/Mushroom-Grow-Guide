@@ -35,6 +35,10 @@ const archive = {
   lcAge2026: ['S08', 's08'], lowSterile2026: ['PMC13302646', 'pmc13302646'], blueLight2026: ['S99', 's99'], lightRegime2026: ['PMC13301140', 'pmc13301140'],
   spentReuse2025: ['S101', 's101'], spentMetabolites2026: ['S102', 's102'], greenMoldReview: ['PMC13462021', 'pmc13462021'], brownBlotch: ['PMC13364761', 'pmc13364761'],
   outGrowGrainJars: ['S113', 's113'], magicMycologyGrain: ['S114', 's114'],
+  holeTrial: ['S115', 's115'], bagOpening: ['S116', 's116'], grocycleBuckets: ['S117', 's117'], almanacBuckets: ['S118', 's118'],
+  epicBuckets: ['S119', 's119'], johnnysOyster: ['S120', 's120'], motherLoves: ['S121', 's121'], zumwaltProtocol: ['S122', 's122'],
+  zumwaltLog: ['S123', 's123'], permiesBuckets: ['S124', 's124'], permiesHoles: ['S125', 's125'], milkwoodBucket: ['S126', 's126'],
+  nsLionSheet: ['S127', 's127'], nsBlockBooklet: ['S128', 's128'], toyamaLion: ['S129', 's129'], folkFungiBucket: ['S130', 's130'],
   enMiskiewicz2025: ['PMC12663327', ''], enGirmay2016: ['PMC5050175', ''], enTesfay2020: ['PMC6969873', ''], enLu2024: ['S46', 's46'],
   enLu2025: ['S47', 's47'], enZhang2026: ['PMC12985026', ''], enYang2026: ['PMC13117637', ''], enJatuwong2026: ['PMC13705923', ''],
   enColavolpe2014: ['PMC4323299', '']

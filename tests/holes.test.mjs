@@ -6,6 +6,9 @@ import { sources } from '../content.js';
 import { allProfiles, mushroomTierPage } from '../mushroom-tiers.js';
 import { bucketPlanPage } from '../bucket-plan.js';
 import { withDefaults } from '../journal.js';
+import { sourcesPage } from '../sources-page.js';
+import { paperArchivePage } from '../paper-archive.js';
+import catalog from '../research/catalog.json' with { type: 'json' };
 
 const { gallons, wall, oyster, lion, holeTest } = R.bucketPlan;
 
@@ -81,6 +84,27 @@ test('holes: Folk Fungi is linked only through its archived copy', () => {
   const hrefs = [...handbook.matchAll(/href="([^"]*folkfungi\.com[^"]*)"/g)].map(([, href]) => href);
   assert.ok(hrefs.includes(sources.folkFungiBucket[1]), 'the handbook links the archived copy');
   for (const href of hrefs) assert.match(href, archived, `${href} links the live domain`);
+});
+
+test('holes: each source links its appraised archive record, and guides and threads stay out of the Paper Archive', () => {
+  const records = new Map(catalog.map(record => [record.id, record]));
+  const page = sourcesPage();
+  const keys = 'holeTrial bagOpening grocycleBuckets almanacBuckets epicBuckets johnnysOyster motherLoves zumwaltProtocol zumwaltLog permiesBuckets permiesHoles milkwoodBucket nsLionSheet nsBlockBooklet toyamaLion folkFungiBucket';
+  for (const key of keys.split(' ')) {
+    const [, anchor, id] = page.match(new RegExp(`<li id="src-key-${key}">.*?class="src-archive" href="[^"]*#([^"]*)"[^>]*>Archive ([^<]*)</a></li>`)) ?? [];
+    const record = records.get(id);
+    assert.ok(record, `${key} links no archive record`);
+    assert.equal(anchor, id.toLowerCase(), `${key} links its record’s anchor`);
+    assert.equal(record.review, 'Appraised source', `${key}: ${id} is appraised`);
+    assert.equal(record.url, sources[key][1], `${key}: ${id} has the page’s url`);
+  }
+  // Guidance, specifications and protocols are not papers.
+  const papers = paperArchivePage();
+  assert.match(papers, /id="paper-s115"/);
+  assert.ok(catalog.some(record => record.kind === 'Grower or community guidance'));
+  for (const { id, kind } of catalog.filter(record => /(guidance|specification|protocol)$/.test(record.kind))) {
+    assert.ok(!papers.includes(`id="paper-${id.toLowerCase()}"`), `${id} (${kind}) is listed as a paper`);
+  }
 });
 
 test('holes: inch values parse and print back, and anything else throws', () => {

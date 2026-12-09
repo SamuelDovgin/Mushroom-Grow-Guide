@@ -4468,3 +4468,9 @@ Class: archive maintenance
 Used in: reviewed-sources.json
 Finding: reviewed-sources.json was last written on 1 December 2026 and held 114 of the catalog's appraised records. It is now the appraised subset of catalog.json again, 125 records in catalog order. That adds S109–S112 and PMC10397519, PMC11766388, PMC13321679, PMC5657973 and PMC6733957, all appraised on 2 December, with S113–S114, and it copies the local-file fields S09 and S33 gained that day.
 Limits: A copy of the catalog's records, with no new appraisal. No page or script reads the file.
+
+[S115–S130] Sixteen sources on hole size, number and placement in fruiting buckets (added 8 December 2026)
+Class: research articles, an agency technical report, a funded farm's protocol and harvest log, vendor protocols, and vendor and grower guidance
+Used in: bucket handbook ("Drilling the holes"), Choose a species, the plan, bench cards, trials, fix a problem
+Finding: Two trials measure openings: in the only controlled bucket trial of hole size and number found (S115), a middle size and a middle count gave the most weight, and on bags of straw (S116) keeping the bag on with 6–8 holes beat opening it. The oyster guides and growers (S117–S126) most often drill ½-inch holes about 4–6 inches apart, and several warn that bigger holes dry the substrate; only a farm's harvest log (S123), which ran from nothing to about 4 lb a bucket under one drilling protocol, and one grower (S124) give weights. For lion's mane, North Spore's sheets (S127–S128), a Japanese bottle study (S129) and Folk Fungi's 2-gallon pellet bucket (S130) fruit from a few openings, from 1-inch X cuts and 1–2-inch holes to a 58 mm bottle mouth.
+Limits: None tests a 2- or 5-gallon bucket, where on the wall the holes go, or a lion's mane hole pattern. Reddit could not be opened for this pass. None carries an open license, so each stays a link and no copy is kept.

@@ -33,7 +33,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 
 Use **Learn → Sources → Paper Archive** on the site for the searchable paper list. The [paper library workflow](paper-archive/README.md) covers local discovery, full-text storage and summaries for the archive.
 
-The [source catalog](source_docs/README.md) contains **401 records**, including **125 appraised sources**. There are **222 local full-text captures**, consisting of **44 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
+The [source catalog](source_docs/README.md) contains **417 records**, including **141 appraised sources**. There are **222 local full-text captures**, consisting of **44 PDFs** and **178 compressed JATS XML articles**. The remaining records link to the original source. The reading queue gives leads by topic and leaves individual appraisal open.
 
 Topic 11 keeps a separate set of **47 locally indexed records** and **7 local full-text captures** so the core source counts and identifiers stay stable.
 
@@ -51,4 +51,4 @@ Topic 12 uses topic-local source IDs E01 onward and adds no records to the core 
 
 For the state of evidence on any card, start with its audit row and visit the appraised source. For a new source, keep a stable ID, study design, organism or equipment identification, endpoint, limitation and preservation status. Report changing vendor prices or instructions with a new observation date. Store and hash full text only where the available terms permit redistribution. Records are never removed: a newer finding is added beside an older one, and a record judged off-route is tagged Set aside, not deleted.
 
-The December 2 addition uses topic-local IDs M01 onward so its records do not renumber or replace the core S01–S114 records or the existing PMC queue. It links back to overlapping material already in the core catalog.
+The December 2 addition uses topic-local IDs M01 onward so its records do not renumber or replace the core S01–S130 records or the existing PMC queue. It links back to overlapping material already in the core catalog.

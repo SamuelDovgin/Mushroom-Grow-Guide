@@ -12150,5 +12150,281 @@
     "kind": "Manufacturer or vendor guidance",
     "finding": "Gives 200 g of rye berries (1 cup) with 220 mL of distilled water as the ratio that makes one quart jar, and one quart of dry grain for every three quart jars of finished spawn. Soaks the grain 12–24 hours, simmers it 10–15 minutes, dries it 1–3 hours and fills jars two-thirds to three-quarters full. Sterilizes 90–120 minutes at 15 psi.",
     "limits": "A supplier’s how-to, not a trial. The 220 mL of water is given beside a soak that submerges the grain, so the page does not say how the two fit together, and it gives no hydrated weight for the jar. Read on 8 December 2026. Linked, not captured: no open license."
+  },
+  {
+    "id": "S115",
+    "year": 2008,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Effect of hole size and number on the fruit-body yield of P. ostreatus var. florida Eger.",
+    "url": "http://www.globalsciencebooks.info/Online/GSBOnline/images/0812/DBPBMB_2(1)/DBPBMB_2(1)45-46o.pdf",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Authors from Michael Okpara University of Agriculture, Umudike, Nigeria, fruited P. ostreatus var. florida in 2,000 mL plastic buckets (16 × 17 cm), five to a treatment, each holding 500 g of pre-steeped, pasteurized Andropogon gayanus straw and 30 g of grain spawn, with the holes cut by cork borers. By hole size 7, 8, 9 and 10, mean fresh weight, which the paper calls the yield, was 29.74, 40.46, 61.50 and 40.56 g a bucket, from 17.2, 19.8, 33.8 and 21.6 fruit bodies; the third size was significantly best. By hole number 54, 63, 72 and 81, it was 24.20, 46.06, 56.56 and 29.28 g, and 63 and 72 holes beat 54 and 81.",
+    "limits": "A two-page short communication whose units and counts disagree: it prints the hole sizes as 7–10 cm, which cannot fit a 16 × 17 cm pail with dozens of holes, so the guide reads them as mm, and its methods list 45–72 holes while its abstract and tables give 54–81. Tiny pails with dozens of small holes, fruited under conditions it gives only as “optimal”, and small harvests, so the counts do not transfer to a 2-gallon pail of pellets. It is the only controlled trial of hole size and number in buckets that was found. Read from the PDF. Linked, not captured: © Global Science Books, no open license.",
+    "authors": [
+      "Ikechukwuka Cyriacus Okwulehie",
+      "Ikechukwu Adiele Okwujiako"
+    ],
+    "journal": "Dynamic Biochemistry, Process Biotechnology and Molecular Biology"
+  },
+  {
+    "id": "S116",
+    "year": 2021,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Effect of different bag opening methods of oyster mushroom (Pleurotus ostreatus) on growth parameter, yield and benefit cost ratio",
+    "url": "https://doi.org/10.23910/2/2021.0430a",
+    "review": "Appraised source",
+    "kind": "Research article",
+    "finding": "Four ways of opening polythene bags of 2 kg dry rice straw after the spawn run were compared, 10 bags a treatment, with the experiment run twice and three flushes harvested. Keeping the bag on with 6–8 holes gave 1,645 g a bag (82.2% biological efficiency), opening the top 1,537 g (76.8%), opening the top and bottom 1,469 g (73.4%) and removing the bag 1,111 g (55.6%). The bare block pinned first, at 17.6 days against 21.3–21.8, and the authors put its loss down to more pinheads drying on the exposed surface.",
+    "limits": "Bags of rice straw at Assam Agricultural University, India, fruited from November 2020 to March 2021, not buckets, and the number of holes was not varied on its own. Read from the PDF. Linked, not captured: © PP House, no open license.",
+    "doi": "10.23910/2/2021.0430a",
+    "authors": [
+      "G. K. Upamanya",
+      "R. Brahma",
+      "R. Sarma",
+      "P. Sharma",
+      "K. Das"
+    ],
+    "journal": "International Journal of Economic Plants"
+  },
+  {
+    "id": "S117",
+    "year": 2021,
+    "topics": [
+      "fruiting",
+      "substrate",
+      "species"
+    ],
+    "title": "GroCycle: How to grow mushrooms in buckets",
+    "url": "https://grocycle.com/growing-mushrooms-in-buckets/",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "For 5-gallon (20 L) buckets, drills holes of 10–15 mm (0.4–0.6 inch) about 4–6 inches apart all around the sides, saying there are “no set rules”, and a few smaller drain holes in the base. Micropore tape covers the holes while the bucket colonizes. Holes too small or too few leave poor air exchange in the middle, and holes too big can let the substrate dry out. Side-fruiting oysters (white, pink, blue and yellow) are perfect for buckets and lion’s mane is named among the side fruiters, while king oyster, mainly a top fruiter, isn’t the best oyster for the method. Sawdust and pellets are better suited to smaller containers such as 1-gallon (4 L) buckets, and may compact with poor air exchange in the middle of a 5-gallon one.",
+    "limits": "A spawn seller and course provider’s guide with no harvest weights and no comparison of hole patterns. Published 27 September 2021 and revised in March 2026; read on 8 December 2026. Linked, not captured: no open license.",
+    "authors": [
+      "Adam Sayner"
+    ]
+  },
+  {
+    "id": "S118",
+    "year": 2025,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "The Old Farmer’s Almanac: How to grow mushrooms at home, the bucket method",
+    "url": "https://www.almanac.com/plant/mushrooms",
+    "review": "Appraised source",
+    "kind": "Grower or community guidance",
+    "finding": "A 1-gallon bucket gets one row of holes fairly close to the top and a lower row about two-thirds of the way down, each hole 10–12 mm or exactly half an inch across, plus smaller drain holes across the bottom. A 5-gallon (20 L) bucket takes up to 20 holes about 6 inches (15 cm) apart each way, in four staggered rows along its height. Squares of breathable surgical tape cover the wall holes while the bucket colonizes.",
+    "limits": "A gardening publisher’s how-to with no harvest weights or comparison. Published 7 November 2025 and revised in October 2026; read on 8 December 2026. Linked, not captured: no open license.",
+    "authors": [
+      "Benedict Vanheems"
+    ]
+  },
+  {
+    "id": "S119",
+    "year": 2025,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Epic Gardening: How to grow mushrooms in buckets and containers",
+    "url": "https://www.epicgardening.com/grow-mushrooms-buckets/",
+    "review": "Appraised source",
+    "kind": "Grower or community guidance",
+    "finding": "For a 5-gallon bucket, drills holes with a ½-inch bit in a diamond pattern around the whole circumference, for airflow and room to fruit, and warns against a larger bit, which lets the substrate dry out. It gives no hole count, spacing, margins or drain holes.",
+    "limits": "A gardening site’s how-to with no harvest weights or comparison. Updated 23 June 2025; read on 8 December 2026. Linked, not captured: no open license.",
+    "authors": [
+      "Logan Hailey"
+    ]
+  },
+  {
+    "id": "S120",
+    "year": 2024,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Johnny’s Selected Seeds: Growing oyster mushrooms from sawdust spawn (tech sheet 8823)",
+    "url": "https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dw82a04295/assets/information/8823-oyster-mushrooms-sawdust-spawn-tech-sheet.pdf",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "Growing instructions for oyster mushrooms from sawdust spawn on logs, stumps, pillars, beds or containers. A container fruited from the side either has side openings already, such as a milk or bulb crate, or gets drilled holes: ½-inch holes let the mushrooms fruit while limiting moisture loss during colonization. A container fruited from the top needs no holes beyond its opening. Spawn goes in at ½–1 bag per 5 gallons of substrate, and containers can begin fruiting in 10 days to 3 weeks.",
+    "limits": "A seed seller’s tech sheet with no harvest weights: it says variability in containers and substrates makes yield hard to predict. Revised 27 February 2024; read from the PDF. Linked, not captured: no open license.",
+    "authors": [
+      "Johnny’s Selected Seeds"
+    ]
+  },
+  {
+    "id": "S121",
+    "year": 2019,
+    "topics": [
+      "fruiting",
+      "substrate"
+    ],
+    "title": "Straw bucket production: a step-by-step guide (Mother Love’s Garden)",
+    "url": "https://projects.sare.org/media/pdf/M/o/t/Mother-Loves-STRAW.pdf",
+    "review": "Appraised source",
+    "kind": "Technical guidance",
+    "finding": "A method for 5-gallon buckets with lids, filled with cereal straw cut to 1–3 inches, pasteurized and layered with spawn. Each bucket gets about 10 holes from a ⅜-inch bit, about 6 inches apart and staggered around the center section, starting about 3 inches below the top, where the mushrooms emerge. It mentions no drain holes for the buckets.",
+    "limits": "A farmer’s two-page method sheet hosted by SARE, with no harvest weights or comparison. It names no grant number and prints no date; the year is when its PDF was made. Read from the PDF. Linked, not captured: no open license.",
+    "authors": [
+      "Tysha Ahmad"
+    ],
+    "journal": "SARE"
+  },
+  {
+    "id": "S122",
+    "year": 2022,
+    "topics": [
+      "fruiting",
+      "substrate"
+    ],
+    "title": "Oyster mushroom indoor cultivation protocols 2022: inoculation, incubation and fruiting (Zumwalt Acres)",
+    "url": "https://projects.sare.org/media/pdf/O/y/s/Oyster-Mushrooms-Inoculation-Incubation-Fruiting-Protocol.pdf",
+    "review": "Appraised source",
+    "kind": "Technical guidance",
+    "finding": "The farm’s protocol uses clean 6-gallon buckets with lids and ¼-inch holes drilled 4–6 inches apart, each layered with 9–11 lb of chopped, pasteurized straw and grain spawn, one 4 lb bag of spawn for 6–8 buckets. The buckets incubate on basement shelves, ideally at about 70 °F though the basement runs 50–75 °F, until pins emerge from the holes in about 2–3 weeks, and then move to a fruiting chamber.",
+    "limits": "It gives no hole count, pattern, margins or reason for the size. A product of North Central SARE project FNC22-1358, whose final report is S40; the farm’s harvests are in S123. Read from the PDF. Linked, not captured: no open license.",
+    "authors": [
+      "Zumwalt Acres"
+    ],
+    "journal": "North Central SARE",
+    "reportIdentifier": "FNC22-1358"
+  },
+  {
+    "id": "S123",
+    "year": 2022,
+    "topics": [
+      "fruiting",
+      "genetics"
+    ],
+    "title": "Oyster mushroom harvest log, fall 2022 (Zumwalt Acres)",
+    "url": "https://projects.sare.org/media/pdf/o/y/s/oyster-mushroom-harvest-log-fall-2022.pdf",
+    "review": "Appraised source",
+    "kind": "Funded on-farm trial",
+    "finding": "The farm’s log of straw buckets in fall 2022 gives a total harvest for 56 buckets over all their flushes: about 1.5 lb a bucket on average (mean 1.46 lb), from nothing to about 4 lb (4.06 lb). The mean and range are arithmetic from the log’s per-bucket totals, not figures it prints. The buckets ran several strains on straw soaked in lime or biochar, with up to four flushes logged.",
+    "limits": "The log does not record holes: if every bucket followed the farm’s one drilling protocol (S122), harvests still ran from nothing to about 4 lb, so strain, straw treatment and contamination likely matter more than the drill bit. Bucket size varies: 27 rows say 6-gallon, 14 say 5-gallon and 15 do not record it. The totals come from a PDF export of the farm’s spreadsheet whose columns had to be matched by position, and a row with no weight entered counts as nothing. A product of North Central SARE project FNC22-1358, whose final report is S40; read from the PDF. Linked, not captured: no open license.",
+    "authors": [
+      "Zumwalt Acres"
+    ],
+    "journal": "North Central SARE",
+    "reportIdentifier": "FNC22-1358"
+  },
+  {
+    "id": "S124",
+    "year": null,
+    "topics": [
+      "fruiting",
+      "species"
+    ],
+    "title": "Permies forum thread: My experiences so far growing mushrooms",
+    "url": "https://permies.com/t/176222/Experiences-Growing-Mushrooms",
+    "review": "Appraised source",
+    "kind": "Grower or community guidance",
+    "finding": "One grower fills 5-gallon buckets with oat straw, soaked overnight but neither sterilized nor chopped, and layers it with spawn under a lid. Each bucket gets several drain holes in the bottom and ¼-inch holes all over, about 4 inches apart, with none in the top or bottom 2 inches. Eight buckets gave 8.8 lb, then over 15 lb, then over 20 lb so far. The same grower, fruiting lion’s mane in bags of masters mix, finds it discolors if sprayed directly and grows upward and branched without enough fresh air.",
+    "limits": "A forum thread: one grower’s account, with no comparison of hole patterns. The posts were shown as “4 years ago” when read on 8 December 2026. Linked, not captured: no open license."
+  },
+  {
+    "id": "S125",
+    "year": null,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Permies forum thread: Oyster mushroom, hole size and number",
+    "url": "https://permies.com/t/148830/Oyster-mushroom-hole-size-number",
+    "review": "Appraised source",
+    "kind": "Grower or community guidance",
+    "finding": "A grower setting up 100 recycled 10-liter buckets of barley straw asked whether anyone had tested hole sizes, citing the 2008 bucket trial (S115) as calling for 7 cm holes. The one reply drills 5/16-inch holes, about 12–16 on a 3-gallon bucket in a diamond pattern, and plugs them with polyfil against fungus gnats until the bucket is ready to fruit. Nobody in the thread had data.",
+    "limits": "A forum thread with no weights or comparison. Both posts were shown as “6 years ago” when read on 8 December 2026. Linked, not captured: no open license."
+  },
+  {
+    "id": "S126",
+    "year": 2012,
+    "topics": [
+      "fruiting"
+    ],
+    "title": "Milkwood: Growing oyster mushrooms in a bucket",
+    "url": "https://www.milkwood.net/2012/07/16/growing-oyster-mushrooms-in-a-bucket/",
+    "review": "Appraised source",
+    "kind": "Grower or community guidance",
+    "finding": "A double-bucket method: two matching food-grade buckets and one lid, with “multiple” holes drilled in advance in the inner bucket and no size or count given; a bigger bucket takes more. A photo caption describes oyster pins growing on the inside of the lid, starved of oxygen.",
+    "limits": "A blog post from Milkwood, in Australia, with no hole figures and no harvest weights. Published 16 July 2012 and revised in October 2026; read on 8 December 2026. Linked, not captured: no open license.",
+    "authors": [
+      "Kirsten Bradley"
+    ]
+  },
+  {
+    "id": "S127",
+    "year": null,
+    "topics": [
+      "fruiting",
+      "species"
+    ],
+    "title": "North Spore: Lion’s mane fruiting block instructions",
+    "url": "https://cdn.shopify.com/s/files/1/2418/8179/files/LionsMane_FruitingBlock_Instructions.pdf",
+    "review": "Appraised source",
+    "kind": "Vendor protocol",
+    "finding": "The seller’s lion’s mane grow kit, a colonized sawdust block in a bag, is opened with three 1 × 1-inch X cuts spaced apart on the side facing up; the air is then squeezed out of the bag and the loose flap folded under. Pins should form within two weeks. In a dry home a humidity tent, a loose plastic bag with plenty of ½-inch holes, goes over the kit, and stringy or strange growth means it needs more air.",
+    "limits": "Instructions for the seller’s own kit, a block in a bag rather than a bucket, with no weights. The sheet prints no date. Read from the PDF. Linked, not captured: no open license.",
+    "authors": [
+      "North Spore"
+    ]
+  },
+  {
+    "id": "S128",
+    "year": null,
+    "topics": [
+      "fruiting",
+      "species"
+    ],
+    "title": "North Spore: Fruiting block instruction booklet",
+    "url": "https://cdn.shopify.com/s/files/1/2418/8179/files/FruitingBlockBookletUpdated.pdf",
+    "review": "Appraised source",
+    "kind": "Vendor protocol",
+    "finding": "Fruiting instructions for the seller’s blocks, species by species: blue, Italian, golden, pink and snow oyster, reishi, lion’s mane, black king, king trumpet, chestnut, shiitake, pioppino and nameko. Lion’s mane gets 3–4 small X’s cut on one face of the bag; it is prone to fruiting inside the bag before it meets air, holes should not be cut where those fruits have begun, and it wants CO₂ at 500–700 ppm when it pins. Italian oyster forms clusters of fewer, larger mushrooms than other oysters, and king trumpet, pioppino and nameko fruit from the top once the bag is cut back to walls about 4 inches tall.",
+    "limits": "Instructions for the seller’s own blocks, not buckets, with no weights. The booklet prints no date. Read from the PDF. Linked, not captured: no open license.",
+    "authors": [
+      "North Spore"
+    ]
+  },
+  {
+    "id": "S129",
+    "year": 2013,
+    "topics": [
+      "species",
+      "fruiting",
+      "substrate"
+    ],
+    "title": "Reutilization of cultural waste from Hypsizygus marmoreus for sawdust-based cultivation of Hericium erinaceum",
+    "url": "https://taffrc.pref.toyama.jp/nsgc/shinrin/wp-content/uploads/sites/9/2024/09/p.12-18-%E9%AB%98%E7%95%A0%E5%B9%B8%E5%8F%B8-%E3%83%96%E3%83%8A%E3%82%B7%E3%83%A1%E3%82%B8%E5%BB%83%E8%8F%8C%E5%BA%8A%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A4%E3%83%9E%E3%83%96%E3%82%B7%E3%82%BF%E3%82%B1%E8%8F%8C%E5%BA%8A%E6%A0%BD%E5%9F%B9.pdf",
+    "review": "Appraised source",
+    "kind": "Agency technical report",
+    "finding": "Lion’s mane strain Her-14 was grown in 850 mL polypropylene bottles with a 58 mm mouth, each filled with 550 g of sawdust and bran medium at 63% moisture, autoclaved at 118 °C for 45 minutes, spawned with 10 g and incubated 4 weeks at 22 ± 2 °C. The cap was then removed and the bottles fruited at 12 ± 2 °C, at least 95% relative humidity and 100–300 lux, 16 bottles a treatment. The standard beech sawdust medium gave 130 g a bottle; replacing half the beech sawdust with spent bunashimeji substrate gave 178 g, about 40% more, while 75% and 100% replacement gave short-spined, coral-like fruit bodies.",
+    "limits": "Sterile sawdust in bottles in a cold, wet room, not a bucket, and the opening, the whole bottle mouth, was never varied. Read from an OCR copy of the Japanese PDF; the weights are from its results text, and the year is from its running head, volume 5 (2013). Linked, not captured: no open license.",
+    "authors": [
+      "Koji Takabatake"
+    ],
+    "journal": "Toyama Prefectural Agricultural, Forestry and Fisheries Research Center, Forestry Research Institute"
+  },
+  {
+    "id": "S130",
+    "year": 2023,
+    "topics": [
+      "species",
+      "fruiting",
+      "substrate"
+    ],
+    "title": "Folk Fungi: How to grow lion’s mane mushrooms in a bucket (archived copy, June 2024)",
+    "url": "https://web.archive.org/web/20240615035639/https://folkfungi.com/blogs/mush-blog/how-to-grow-lions-mane-mushrooms-in-a-bucket",
+    "review": "Appraised source",
+    "kind": "Manufacturer or vendor guidance",
+    "finding": "For an 8-liter (2-gallon) bucket, mixes 1,440 g of hardwood fuel pellets with 2.2 L of cold water and 750–1,500 g of lion’s mane grain spawn (20–40%), without sterilizing or pasteurizing, and packs the bucket to the top. It cuts two holes of 1–2 inches with a hole saw on opposite sides, or a series of ¼-inch holes, near the top so the mushrooms have room to grow; larger holes give larger fruit bodies, and smaller ones a series of smaller fruit bodies. Micropore tape covers the two large holes while the bucket colonizes, about a week or two at room temperature.",
+    "limits": "A spawn seller’s blog guide with no harvest weights. Published 9 February 2023; the folkfungi.com domain now serves an unrelated site, so the record links the Wayback Machine capture of 15 June 2024, read on 8 December 2026. Linked, not captured: no open license.",
+    "authors": [
+      "Spenser Smith"
+    ]
   }
 ]

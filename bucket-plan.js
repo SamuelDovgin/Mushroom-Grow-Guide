@@ -290,7 +290,7 @@ function holesSection() {
     <h4>Lion’s mane: one bucket guide, and how sellers open blocks</h4>
     <ul class="handbook-list">
       <li>Folk Fungi, the one guide for a 2-gallon bucket: two holes of 1–2 inches cut with a hole saw on opposite sides, or a series of ¼-inch holes, near the top of a bucket packed to the top so the fruit has room to grow. Larger holes give larger fruit bodies. It tapes the big holes with micropore while the bucket colonizes, which <a href="#bucket-plan/trial">your cover test</a> compares with the bag alone. Pellets, not pasteurized, at 20–40% spawn. No harvest weights. Your pail isn’t packed to the top, so your holes sit a little above the middle of the mix instead. The site has changed hands, so the link opens an archived copy from June 2024.</li>
-      <li>North Spore’s block sheet: three 1 × 1-inch X cuts, the bag squeezed tight to the block, and a humidity tent with plenty of ½-inch holes. Stringy growth means it needs more air.</li>
+      <li>North Spore’s block sheet: three 1 × 1-inch X cuts, the air squeezed out of the bag, and a humidity tent with plenty of ½-inch holes. Stringy growth means it needs more air.</li>
       <li>North Spore’s booklet: 3–4 small X’s on one face. Lion’s mane is prone to fruiting inside the bag, and wants CO₂ at 500–700 ppm when it pins.</li>
       <li>Field &amp; Forest: 1-inch X’s on four sides, plus two on the base. Long slits give larger clusters with more risk of drying; both ways yield the same.</li>
       <li>Cornell: about three small V or X cuts, spaced apart, since the fruit reaches fist size. Side-fruit lion’s mane, with CO₂ under 1,000 ppm (800 for oysters).</li>
@@ -305,7 +305,7 @@ function holesSection() {
       ['Too few or too small holes', 'Poor air exchange. Milkwood’s oxygen-starved oysters grew inside the lid.', 'GroCycle; Milkwood'],
       ['Many tiny holes', 'They clog with hardened mycelium and are hard to clean.', 'SARE FNC22-1335'],
       ['Far too many holes', `At ${too[0]} holes the trial lost about half the weight it got at ${most[0]}.`, 'Okwulehie &amp; Okwujiako 2008'],
-      ['Holes above the fill line, or a gap behind a hole', 'Mushrooms form inside, where the air is. North Spore presses the bag tight to the block and warns that lion’s mane is prone to fruiting inside the bag. No source tests holes above the fill line; that part is reasoning.', 'North Spore; reasoning']
+      ['Holes above the fill line, or a gap behind a hole', 'Mushrooms form inside, where the air is. North Spore squeezes the air out of the bag and warns that lion’s mane is prone to fruiting inside the bag. No source tests holes above the fill line; that part is reasoning.', 'North Spore; reasoning']
     ])}
     <p class="callout"><strong>What nobody has tested.</strong> No study has tested holes in a ${plan.gallons}- or 5-gallon bucket, where on the wall they go, or any hole pattern for lion’s mane. The one guide for lion’s mane in a 2-gallon bucket, Folk Fungi’s, gives no harvest weights. Reddit couldn’t be opened for this research, so the forum evidence is Permies and blogs only. The other bucket sizes are scaled, not tested, and their lion’s mane counts are inference. Your spare pails can test it: <a href="#bucket-plan/hole-test">the hole test</a>.</p>
   </section>`;

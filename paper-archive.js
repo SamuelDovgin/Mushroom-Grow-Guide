@@ -8,7 +8,7 @@ const topics = {
   liquid: 'Liquid culture and spawn', pressure: 'Heat treatment', species: 'Species', substrate: 'Substrates and yield'
 };
 const excludedKinds = new Set(['Extension guidance', 'Agency guidance', 'Technical guidance',
-  'Manufacturer or vendor guidance', 'Vendor specification', 'Manufacturer specification', 'Vendor protocol']);
+  'Manufacturer or vendor guidance', 'Vendor specification', 'Manufacturer specification', 'Vendor protocol', 'Grower or community guidance']);
 const papers = new Map(catalog.filter(paper => !excludedKinds.has(paper.kind)).map(paper => [paper.id, paper]));
 for (const summary of summaries) papers.set(summary.id, { ...papers.get(summary.id), ...summary });
 
