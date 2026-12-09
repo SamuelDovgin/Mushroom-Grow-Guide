@@ -237,7 +237,7 @@ function holesSection() {
     ${sourcesLine('folkFungiBucket', 'grocycleBuckets')}
 
     ${sub('hole-species', 'Every species on the site')}
-    <p>Only the oysters are documented in drilled buckets. No source gives any oyster species its own hole size, and no bucket yield exists for any species but oyster. Each name opens its profile.</p>
+    <p>In drilled buckets, only the oysters have harvest weights of their own from a trial or a farm. Lion’s mane has one guide and one photo. No source gives any oyster species its own hole size. Each name opens its profile.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Holes for every species on the site">
       <table class="oyster-table hole-species"><caption>Holes for every species on the site</caption>
         <thead><tr><th scope="col">Species</th><th scope="col">In a drilled bucket</th></tr></thead>
@@ -284,19 +284,20 @@ function holesSection() {
       <li>Another drills 5/16-inch holes, 12–16 on a 3-gallon bucket in a diamond, and plugs them with polyfil against gnats until fruiting. The thread asked whether anyone had tested hole sizes; nobody had data.</li>
       <li>Milkwood’s photo shows oysters growing inside the lid, starved of oxygen.</li>
       <li>Several growers whose pins dried blamed dry room air, not the hole size.</li>
-      <li>Nobody reported a side-by-side hole comparison, a ${plan.gallons}-gallon oyster bucket, or a lion’s mane bucket harvest. These are leads, not tests.</li>
+      <li>None of these growers reported a side-by-side hole comparison, a ${plan.gallons}-gallon oyster bucket, or a lion’s mane bucket harvest. These are leads, not tests.</li>
     </ul>
     ${sourcesLine('permiesBuckets', 'permiesHoles', 'milkwoodBucket')}
-    <h4>Lion’s mane: one bucket guide, and how sellers open blocks</h4>
+    <h4>Lion’s mane: one bucket guide, one bucket photo, and how sellers open blocks</h4>
     <ul class="handbook-list">
       <li>Folk Fungi, the one guide for a 2-gallon bucket: two holes of 1–2 inches cut with a hole saw on opposite sides, or a series of ¼-inch holes, near the top of a bucket packed to the top so the fruit has room to grow. Larger holes give larger fruit bodies. It tapes the big holes with micropore while the bucket colonizes, which <a href="#bucket-plan/trial">your cover test</a> compares with the bag alone. Pellets, not pasteurized, at 20–40% spawn. No harvest weights. Your pail isn’t packed to the top, so your holes sit a little above the middle of the mix instead. The site has changed hands, so the link opens an archived copy from June 2024.</li>
+      <li>SARE’s reusable-bucket farm (FNC22-1335), in a photo: a large lion’s mane sits on the side of a lidded 1-gallon bucket, just under the lid. The report describes no openings but three rings of tack-size holes about 1 cm apart, the highest about 1½ inches below the top, so by its account the fruit formed without a large hole. The photo can’t show whether it came through those holes or out under the lid. It is one photo with no weight, and those holes clogged with hardened mycelium, so it isn’t a reason to change your holes.</li>
       <li>North Spore’s block sheet: three 1 × 1-inch X cuts, the air squeezed out of the bag, and a humidity tent with plenty of ½-inch holes. Stringy growth means it needs more air.</li>
       <li>North Spore’s booklet: 3–4 small X’s on one face. Lion’s mane is prone to fruiting inside the bag, and wants CO₂ at 500–700 ppm when it pins.</li>
       <li>Field &amp; Forest: 1-inch X’s on four sides, plus two on the base. Long slits give larger clusters with more risk of drying; both ways yield the same.</li>
       <li>Cornell: about three small V or X cuts, spaced apart, since the fruit reaches fist size. Side-fruit lion’s mane, with CO₂ under 1,000 ppm (800 for oysters).</li>
       <li>Toyama, Japan: an 850 mL bottle with its 58 mm mouth fully open gave 130–178 g a bottle at 12 °C and at least 95% humidity. Sterile sawdust in a cold, wet room, not a bucket.</li>
     </ul>
-    ${sourcesLine('folkFungiBucket', 'nsLionSheet', 'nsBlockBooklet', 'ffLionBlocks', 'stages', 'toyamaLion')}
+    ${sourcesLine('folkFungiBucket', 'reusableBucketTrial', 'nsLionSheet', 'nsBlockBooklet', 'ffLionBlocks', 'stages', 'toyamaLion')}
     ${stackTable('Best and worst choices', ['What you drill', 'What happens', 'Who found it'], [
       ['<strong>Best:</strong> a middle size and a middle count', `The most weight: ${bestSize[0]} mm beat smaller and larger holes, and ${holeTrial.count[1][0]}–${most[0]} holes beat fewer and more.`, 'Okwulehie &amp; Okwujiako 2008'],
       ['<strong>Best:</strong> the cover kept on, with a few holes', `The most weight: ${kept[2]}% efficiency, against ${removed[2]}% with the bag off.`, 'Upamanya et al. 2021'],
