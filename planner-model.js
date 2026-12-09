@@ -73,6 +73,32 @@ export function laneOf(grow) {
   return 'growing';
 }
 
+// The steps a batch of each kind goes through on the board, by the stage each one is: a bucket from prep to resting,
+// grain and broth from prep to ready, plates from growing to ready, and a kit from waiting for pins to resting. A kit
+// waits for pins at the stage 'Pinning', so its first step goes by its label.
+const journeys = {
+  bucket: ['Prep', 'Colonizing', 'Pinning', 'Fruiting', 'Resting'],
+  grain: ['Prep', 'Colonizing', 'Ready'],
+  lc: ['Prep', 'Colonizing', 'Ready'],
+  plates: ['Colonizing', 'Ready'],
+  kit: ['Waiting for pins', 'Pinning', 'Fruiting', 'Resting']
+};
+// A batch's journey, for its card's pictures: its kind's steps, each { key, label } with the label as the reader sees
+// that stage ("Growing" for broth and plates), and the step it is at, counted from 1. 0 when it is at none of them: a
+// plate still in prep, a batch finished or lost, a stage its kind never uses, or a bucket saved at the legacy stage
+// 'Grain bag', from before grain jars were batches of their own: its card shows its grain growing, which is none of a
+// bucket's steps. Grain, broth or plates saved at that stage are growing. Null for a method with no journey.
+export function journeyOf(grow) {
+  const kind = kindOf(grow);
+  const list = journeys[isBucket(grow) ? 'bucket' : kind];
+  if (!list) return null;
+  const steps = list.map(stage => ({ key: stage === 'Waiting for pins' ? 'waiting' : stage.toLowerCase(), label: stage === 'Waiting for pins' ? stageLabel({ method: grow.method, stage: 'Pinning' }) : stageName(stage, kind) }));
+  const legacy = grow.stage === 'Grain bag';
+  if (isClosed(grow) || (legacy && isBucket(grow))) return { steps, at: 0 };
+  const stage = legacy ? 'Colonizing' : kind === 'kit' && grow.stage === 'Pinning' ? stageLabel(grow) : grow.stage;
+  return { steps, at: list.indexOf(stage) + 1 };
+}
+
 // A display range such as '1–3' as numbers, [1, 3]; a single value n as [n, n].
 export function rangeOf(text) {
   const [low, high = low] = String(text).split(/[–-]/).map(Number);

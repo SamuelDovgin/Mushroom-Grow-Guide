@@ -393,7 +393,7 @@ test('the harvest log sits on the face, open, while a batch fruits, and the weig
   assert.doesNotMatch(moreOf(card(o1)), /data-form="weigh"/);
   act(state, o1, 'packed');
   assert.doesNotMatch(faceOf(card(o1)), /data-form="weigh"/);
-  assert.match(moreOf(card(o1)), /^<details class="planner-more" id="more-[^"]+"><summary>Details and Edit batch<span class="visually-hidden"> for O1<\/span><\/summary>\s*<div class="planner-sheets"><div class="planner-sheet planner-expect">[\s\S]*?<\/div><form class="planner-sheet" data-form="weigh"/);
+  assert.match(moreOf(card(o1)), /^<details class="planner-more" id="more-[^"]+"><summary>Details and Edit batch<span class="visually-hidden"> for O1<\/span><\/summary>\s*<div class="planner-stages">[\s\S]*?<\/div>\s*<div class="planner-sheets"><div class="planner-sheet planner-expect">[\s\S]*?<\/div><form class="planner-sheet" data-form="weigh"/);
   assert.equal(harvests(o1).open, false);
   // From pins on the log is on the face, open, and the weigh-out stays in the fold with what you weighed.
   act(state, o1, 'pins');

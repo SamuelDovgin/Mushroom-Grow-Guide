@@ -7,19 +7,37 @@ const S = R.bucketPlan, G = R.grainJar;
 /* ---------- Small illustrations (64 × 64) ---------- */
 const icon = (label, body) => `<svg class="sg-icon" viewBox="0 0 64 64" role="img" aria-label="${label}"><g class="sg-i">${body}</g></svg>`;
 const tube = '<path d="M24 18h16v34a8 8 0 0 1-16 0z"/><rect class="sg-f-accent" x="21" y="8" width="22" height="10" rx="2"/>';
+// The shapes the icons below are drawn from, most of them shared with the pictures on My grows' board (planner-art.js),
+// so a jar, a plate, a vial or the fridge looks the same on both pages: path data, or whole drawings to go inside an
+// sg-i group.
+export const parts = {
+  jar: 'M18 20h28v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z',
+  jarLid: '<rect class="sg-f-accent" x="16" y="12" width="32" height="8" rx="2"/><circle class="sg-f-surface" cx="32" cy="16" r="2" stroke-width="1.5"/>',
+  grainFill: 'M19 27h26v25a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3z',
+  kernels: '<g class="sg-dots"><circle cx="24" cy="33" r="1.8"/><circle cx="32" cy="31" r="1.8"/><circle cx="40" cy="34" r="1.8"/><circle cx="27" cy="41" r="1.8"/><circle cx="36" cy="43" r="1.8"/><circle cx="24" cy="49" r="1.8"/><circle cx="32" cy="50" r="1.8"/><circle cx="40" cy="49" r="1.8"/></g>',
+  plate: '<circle class="sg-f-surface" cx="32" cy="32" r="26"/><circle class="sg-f-agar" cx="32" cy="32" r="21" stroke="none"/>',
+  wedge: 'M41 27l6 3-1 6-6-1z',
+  caps: ['M40 35c6-6 14-6 18-1-6-1-11 1-14 5z', 'M40 38c7-1 13 2 15 7-5-3-10-4-14-3z'],
+  pot: '<path class="sg-f-surface" d="M14 27h36v23a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z"/><rect class="sg-f-accent" x="12" y="21" width="40" height="6" rx="2"/><path d="M26 15c0-3 3-3 3-6M35 15c0-3 3-3 3-6"/><rect x="26" y="36" width="12" height="8" rx="1.5"/>',
+  vial: `<path class="sg-f-water" d="M25 27h14v25a7 7 0 0 1-14 0z" stroke="none"/>${tube}<rect class="sg-f-myc" x="28" y="36" width="5" height="5" stroke-width="1.5"/><rect class="sg-f-myc" x="31" y="45" width="5" height="5" stroke-width="1.5"/>`,
+  slant: `<path class="sg-f-agar" d="M25 44l14-14v22a7 7 0 0 1-14 0z" stroke="none"/><path class="sg-myc-line" d="M28 43l9-9"/>${tube}`,
+  mushrooms: '<path class="sg-f-myc" d="M10 38c6-14 22-19 34-14-9 3-16 9-20 17z"/><path class="sg-f-myc" d="M20 46c8-12 24-15 34-8-9 1-16 6-19 13z"/><path d="M21 42l7 13M33 50l3 7"/>',
+  fridge: '<rect class="sg-f-surface" x="16" y="5" width="32" height="54" rx="4"/><path d="M16 24h32M42 11v7M42 30v9"/><rect class="sg-f-water" x="21" y="36" width="5" height="14" rx="2" stroke-width="1.5"/><rect class="sg-f-water" x="29" y="36" width="5" height="14" rx="2" stroke-width="1.5"/>'
+};
+const P = parts;
 export const icons = {
   box: icon('Still-air box: a clear tote with two arm holes', '<path class="sg-f-surface" d="M8 22h48v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><rect class="sg-f-accent" x="6" y="17" width="52" height="5" rx="1.5"/><circle class="sg-f-bg" cx="22" cy="40" r="6.5"/><circle class="sg-f-bg" cx="42" cy="40" r="6.5"/>'),
-  pot: icon('Instant Pot', '<path class="sg-f-surface" d="M14 27h36v23a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z"/><rect class="sg-f-accent" x="12" y="21" width="40" height="6" rx="2"/><path d="M26 15c0-3 3-3 3-6M35 15c0-3 3-3 3-6"/><rect x="26" y="36" width="12" height="8" rx="1.5"/>'),
+  pot: icon('Instant Pot', P.pot),
   syringe: icon('Liquid culture syringe', '<path class="sg-f-water" d="M17 28h17v8H17z" stroke="none"/><rect x="14" y="25" width="30" height="14" rx="2"/><path d="M44 32h14M8 32h6M8 25v14M22 25v5M28 25v5M34 25v5"/>'),
-  plate: icon('Agar plate with white mycelium growing outward', '<circle class="sg-f-surface" cx="32" cy="32" r="26"/><circle class="sg-f-agar" cx="32" cy="32" r="21" stroke="none"/><circle class="sg-f-myc sg-fuzz" cx="30" cy="31" r="12"/>'),
-  wedge: icon('Agar plate with a wedge cut from the growing edge', '<circle class="sg-f-surface" cx="32" cy="32" r="26"/><circle class="sg-f-agar" cx="32" cy="32" r="21" stroke="none"/><circle class="sg-f-myc sg-fuzz" cx="29" cy="32" r="14"/><path class="sg-f-myc" d="M41 27l6 3-1 6-6-1z" stroke-width="1.8"/>'),
-  vial: icon('Water vial with agar plugs in sterile water', `<path class="sg-f-water" d="M25 27h14v25a7 7 0 0 1-14 0z" stroke="none"/>${tube}<rect class="sg-f-myc" x="28" y="36" width="5" height="5" stroke-width="1.5"/><rect class="sg-f-myc" x="31" y="45" width="5" height="5" stroke-width="1.5"/>`),
-  slant: icon('Agar slant tube', `<path class="sg-f-agar" d="M25 44l14-14v22a7 7 0 0 1-14 0z" stroke="none"/><path class="sg-myc-line" d="M28 43l9-9"/>${tube}`),
-  jar: icon('Liquid culture jar with an injection port', '<rect class="sg-f-water" x="19" y="30" width="26" height="23" rx="3" stroke="none"/><circle class="sg-f-myc" cx="28" cy="42" r="4" stroke="none"/><circle class="sg-f-myc" cx="37" cy="46" r="3" stroke="none"/><path d="M18 20h28v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><rect class="sg-f-accent" x="16" y="12" width="32" height="8" rx="2"/><circle class="sg-f-surface" cx="32" cy="16" r="2" stroke-width="1.5"/>'),
-  grain: icon('Grain jar fully grown through with white mycelium', '<path class="sg-f-myc" d="M19 27h26v25a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3z" stroke="none"/><g class="sg-dots"><circle cx="24" cy="33" r="1.8"/><circle cx="32" cy="31" r="1.8"/><circle cx="40" cy="34" r="1.8"/><circle cx="27" cy="41" r="1.8"/><circle cx="36" cy="43" r="1.8"/><circle cx="24" cy="49" r="1.8"/><circle cx="32" cy="50" r="1.8"/><circle cx="40" cy="49" r="1.8"/></g><path d="M18 20h28v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><rect class="sg-f-accent" x="16" y="12" width="32" height="8" rx="2"/><circle class="sg-f-surface" cx="32" cy="16" r="2" stroke-width="1.5"/>'),
-  bucket: icon('Bucket with holes and mushrooms growing out', '<path class="sg-f-surface" d="M14 19h34l-4 37H18z"/><rect class="sg-f-accent" x="12" y="14" width="38" height="5" rx="1.5"/><circle cx="22" cy="29" r="1.6"/><circle cx="31" cy="29" r="1.6"/><circle cx="22" cy="42" r="1.6"/><circle cx="31" cy="42" r="1.6"/><path class="sg-f-myc" d="M40 35c6-6 14-6 18-1-6-1-11 1-14 5z" stroke-width="1.8"/><path class="sg-f-myc" d="M40 38c7-1 13 2 15 7-5-3-10-4-14-3z" stroke-width="1.8"/>'),
-  mushrooms: icon('A cluster of oyster mushrooms', '<path class="sg-f-myc" d="M10 38c6-14 22-19 34-14-9 3-16 9-20 17z"/><path class="sg-f-myc" d="M20 46c8-12 24-15 34-8-9 1-16 6-19 13z"/><path d="M21 42l7 13M33 50l3 7"/>'),
-  vault: icon('Fridge holding the vault of vials', '<rect class="sg-f-surface" x="16" y="5" width="32" height="54" rx="4"/><path d="M16 24h32M42 11v7M42 30v9"/><rect class="sg-f-water" x="21" y="36" width="5" height="14" rx="2" stroke-width="1.5"/><rect class="sg-f-water" x="29" y="36" width="5" height="14" rx="2" stroke-width="1.5"/>'),
+  plate: icon('Agar plate with white mycelium growing outward', `${P.plate}<circle class="sg-f-myc sg-fuzz" cx="30" cy="31" r="12"/>`),
+  wedge: icon('Agar plate with a wedge cut from the growing edge', `${P.plate}<circle class="sg-f-myc sg-fuzz" cx="29" cy="32" r="14"/><path class="sg-f-myc" d="${P.wedge}" stroke-width="1.8"/>`),
+  vial: icon('Water vial with agar plugs in sterile water', P.vial),
+  slant: icon('Agar slant tube', P.slant),
+  jar: icon('Liquid culture jar with an injection port', `<rect class="sg-f-water" x="19" y="30" width="26" height="23" rx="3" stroke="none"/><circle class="sg-f-myc" cx="28" cy="42" r="4" stroke="none"/><circle class="sg-f-myc" cx="37" cy="46" r="3" stroke="none"/><path d="${P.jar}"/>${P.jarLid}`),
+  grain: icon('Grain jar fully grown through with white mycelium', `<path class="sg-f-myc" d="${P.grainFill}" stroke="none"/>${P.kernels}<path d="${P.jar}"/>${P.jarLid}`),
+  bucket: icon('Bucket with holes and mushrooms growing out', `<path class="sg-f-surface" d="M14 19h34l-4 37H18z"/><rect class="sg-f-accent" x="12" y="14" width="38" height="5" rx="1.5"/><circle cx="22" cy="29" r="1.6"/><circle cx="31" cy="29" r="1.6"/><circle cx="22" cy="42" r="1.6"/><circle cx="31" cy="42" r="1.6"/>${P.caps.map(d => `<path class="sg-f-myc" d="${d}" stroke-width="1.8"/>`).join('')}`),
+  mushrooms: icon('A cluster of oyster mushrooms', P.mushrooms),
+  vault: icon('Fridge holding the vault of vials', P.fridge),
   energy: icon('A sawdust block beside three stacked bars of energy', '<rect class="sg-f-agar" x="7" y="16" width="27" height="40" rx="3"/><g class="sg-dots"><circle cx="13" cy="24" r="1.6"/><circle cx="22" cy="28" r="1.6"/><circle cx="28" cy="22" r="1.6"/><circle cx="15" cy="37" r="1.6"/><circle cx="27" cy="40" r="1.6"/><circle cx="13" cy="49" r="1.6"/><circle cx="23" cy="50" r="1.6"/></g><rect class="sg-f-accent" x="40" y="18" width="18" height="9" rx="2"/><rect class="sg-f-soft" x="40" y="32" width="14" height="9" rx="2"/><rect class="sg-f-surface" x="40" y="46" width="10" height="9" rx="2"/>')
 };
 

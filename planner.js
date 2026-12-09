@@ -3,6 +3,7 @@
 // through prep, growing and ready, to fruiting, and the vault has a lane of its own. Every batch's card shows a short
 // face (what it is, what it came from, where it stands and its moves, with its prep list while in prep and its harvest
 // log while it fruits) and keeps the rest in one fold below; each bank entry gets a card with the Bank log's buttons.
+// Every card and lane heading has a picture, drawn in planner-art.js, of what the batch is at the stage recorded.
 // The lanes, the windows and what each batch was made from are worked out in planner-model.js; the saved record and its
 // forms stay in journal.js, and the bank's in bank-log.js.
 import { R, fixStages, sessions } from './route.js';
@@ -10,10 +11,11 @@ import { addMonths, harvestTotals } from './calc.js';
 import { displayDate, escape, expectText, grams, gramsPerPound, growForm, localDate, numberInput, passageChart, spanText, usd, whenText, windowText, yieldOf } from './journal.js';
 import { entryStatus, storageTypes, useOne } from './bank-log.js';
 import {
-  bankName, bucketBatch, bucketIdOf, codeOf, flushesOf, fruits, grainRecipe, isBankEntry, isBucket, isClosed, isCulture, kindOf, laneOf, methodOf, methodText,
-  milestones, needsChoice, nextFlush, passageFrom, plannedBatches, proofDate, recipeFor, rowKey, sameStrain, secondCode, sourceCandidates, sourceChain,
-  sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, targetsSnapshot
+  bankName, bucketBatch, bucketIdOf, codeOf, flushesOf, fruits, grainRecipe, isBankEntry, isBucket, isClosed, isCulture, journeyOf, kindOf, laneOf, methodOf,
+  methodText, milestones, needsChoice, nextFlush, passageFrom, plannedBatches, proofDate, recipeFor, rowKey, sameStrain, secondCode, sourceCandidates,
+  sourceChain, sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, targetsSnapshot
 } from './planner-model.js';
+import { bankArt, batchArt, laneArt, planArt, rackArt, stepArt, sunArt } from './planner-art.js';
 import { inWords } from './bucket-plan.js';
 import { applyPlanAction } from './today.js';
 
@@ -360,6 +362,28 @@ const editFold = (state, grow) => `<details class="planner-edit" id="${foldId('e
 const editFocus = '.planner-edit > summary';
 const heading = grow => `<h3 tabindex="-1">${escape(grow.name)}${grow.stage === 'Lost' ? ' <span class="status-pill late">Lost</span>' : ''}</h3>`;
 
+/* ---------- Pictures (planner-art.js) ---------- */
+// A picture in a tile tinted for its lane ('closed' for finished and lost, 'sun' for Today's outlook), hidden from
+// screen readers, since the words beside it say the same.
+const tile = (lane, svg, track = '') => `<span class="planner-pic sg-tokens is-${lane}" aria-hidden="true">${svg}${track}</span>`;
+// Under an open batch's picture, its journey as a track: a segment for each step, filled through the step it is at.
+const trackOf = journey => journey ? `<span class="planner-track">${journey.steps.map((_, i) => `<span${i < journey.at ? ' class="is-filled"' : ''}></span>`).join('')}</span>` : '';
+// The top of a card: its picture beside its name and the lines under it.
+const cardHead = (pic, title) => `<div class="planner-head">${pic}<div class="planner-title">${title}</div></div>`;
+// The first thing in a card's fold: the steps of its kind in pictures, each tile tinted for that step's lane. On an open
+// batch's card the step it is at is ringed and the ones after it paler; a finished, lost or Not started one marks none.
+const stepLanes = { prep: 'prep', colonizing: 'growing', waiting: 'growing', ready: 'ready', pinning: 'fruiting', fruiting: 'fruiting', resting: 'fruiting' };
+function stagesStrip(item, name, open = false) {
+  const journey = journeyOf(item);
+  if (!journey) return '';
+  const at = open ? journey.at : 0, options = { role: item.role, lion: Boolean(secondCode(item)), method: item.method };
+  const steps = journey.steps.map(({ key, label }, i) => {
+    const mark = i + 1 === at ? ' aria-current="step"' : open && i + 1 > at ? ' class="is-later"' : '';
+    return `<li${mark}>${tile(stepLanes[key], stepArt(kindOf(item), key, options))}<span>${escape(label)}</span></li>`;
+  }).join('');
+  return `<div class="planner-stages"><h4>Stage by stage${forName(name)}</h4><ol>${steps}</ol><p class="help">The pictures show the stage you recorded, not how far your batch has really grown.</p></div>`;
+}
+
 // A batch's history, for its card's fold: its whole line when it came through more than one batch, its dates, what it
 // was lost to and its notes.
 function history(state, grow) {
@@ -429,12 +453,13 @@ function feedsLine(state, grow, plans) {
   return text ? `<p class="planner-next">${text}</p>` : '';
 }
 
-// A batch's card. Its face: its name, what it is, what it came from, where it stands and its moves; in prep, its prep
-// list, what inoculating means, and a bucket's weigh-out sheet; once ready, what it feeds next; and while it fruits,
-// the harvest log. Everything else waits in one fold below, closed, with the same short button on every card,
-// "Details and Edit batch": what to expect, the weigh-out and the prep once past prep, its history, the harvest log
-// while it isn't fruiting, and Edit batch last. A bucket in prep is wide, for its sheets, and so is any card with its
-// fold open (style.css). Grain, broth and plates are compact, with their table of what to expect as a list.
+// A batch's card. Its face: its picture beside its name, what it is and what it came from, then where it stands and its
+// moves; in prep, its prep list, what inoculating means, and a bucket's weigh-out sheet; once ready, what it feeds next;
+// and while it fruits, the harvest log. Everything else waits in one fold below, closed, with the same short button on
+// every card, "Details and Edit batch": its stages in pictures, what to expect, the weigh-out and the prep once past
+// prep, its history, the harvest log while it isn't fruiting, and Edit batch last. A bucket in prep is wide, for its
+// sheets, and so is any card with its fold open (style.css). Grain, broth and plates are compact, with their table of
+// what to expect as a list.
 const moreLabel = 'Details and Edit batch';
 function batchCard(state, grow, today, status, plans) {
   const recipe = recipeFor(grow);
@@ -451,10 +476,12 @@ function batchCard(state, grow, today, status, plans) {
   const harvests = fruits(grow) && !harvestsOnFace ? harvestLog(grow, today) : '';
   const sheets = expect && weighOut ? `<div class="planner-sheets">${expect}${weighOut}</div>` : expect + weighOut;
   const classes = ['record', 'planner-card', culture ? 'is-compact' : '', inPrep && recipe ? 'is-wide' : '', grow.stage === 'Lost' ? 'is-lost' : ''].filter(Boolean).join(' ');
+  const open = !isClosed(grow);
+  const pic = tile(open ? laneOf(grow) : 'closed', batchArt(grow), open ? trackOf(journeyOf(grow)) : '');
   return `<article class="${classes}" id="batch-${grow.id}">
-    ${heading(grow)}
+    ${cardHead(pic, `${heading(grow)}
     <p class="planner-kind">${kindLine(grow)}</p>
-    ${lineage ? `<p class="lineage">${lineage}</p>` : ''}
+    ${lineage ? `<p class="lineage">${lineage}</p>` : ''}`)}
     <p class="planner-status">${statusLine(grow, status)}</p>
     ${moves(state, grow, today)}
     ${inPrep ? inoculateHint(grow) : ''}
@@ -462,6 +489,7 @@ function batchCard(state, grow, today, status, plans) {
     ${face}
     ${harvestsOnFace ? harvestLog(grow, today) : ''}
     <details class="planner-more" id="${foldId('more', grow.id)}"><summary>${moreLabel}${forName(grow.name)}</summary>
+    ${stagesStrip(grow, grow.name, open)}
     ${sheets}
     ${prep}
     ${past}
@@ -484,10 +512,13 @@ function vaultCard(state, entry, today) {
   const chain = sourceChain(state, entry);
   const button = (action, text) => `<button class="small-button" type="button" data-bank-action="${action}" data-id="${escape(entry.id)}"${action === 'use' && !(entry.left > 0) ? ' disabled' : ''} aria-label="${escape(`${text}, ${name}`)}">${text}</button>`;
   const proof = unproven(entry) ? `<p>Not proven yet. ${proofWords(entry, today).replace(/^./, first => first.toUpperCase())} and tap Check passed when it grows clean. <a href="#plan/prove">Prove the vault</a></p>` : '';
+  // Under its status line, its containers as a rack of tubes, the used ones empty.
+  const rack = rackArt(entry);
   return `<article class="record planner-card is-compact is-vault" id="batch-vault-${escape(entry.id)}">
-    <h3 tabindex="-1">${escape(name)}</h3>
-    <p class="planner-kind">${escape(entry.strain)} · ${label} · P${escape(entry.generation)}</p>
+    ${cardHead(tile('vault', bankArt(entry)), `<h3 tabindex="-1">${escape(name)}</h3>
+    <p class="planner-kind">${escape(entry.strain)} · ${label} · P${escape(entry.generation)}</p>`)}
     <p class="planner-status">${pill(status, tone)} · ${entry.left} of ${entry.count} left</p>
+    ${rack ? `<div class="planner-rack sg-tokens" aria-hidden="true">${rack}</div>` : ''}
     ${proof}
     <div class="planner-actions">${button('use', 'Use one')}${button('check-pass', 'Check passed')}${button('check-fail', 'Check failed')}</div>
     <details class="planner-more" id="${foldId('more', 'vault-' + entry.id)}"><summary>Next check and history${forName(name)}</summary>
@@ -538,10 +569,11 @@ function culturePlanCard(state, plan, today) {
   const what = plan.kind === 'plates' ? plural(plan.count, 'plate') : 'the ' + jarJobs[plan.role];
   return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
     <h3>${escape(plan.name)} · ${what}</h3>
+    ${tile('planned', planArt(plan))}
     <p>${summary(plan)}</p>
     <div class="planner-actions">${needsChoice(choices) ? fromSelect(choices) : ''}${moveButton(plan.key, plan.name, 'start', text, true)}</div>
     ${help ? `<p class="help">${help}</p>` : ''}
-    <details id="${foldId('planned', plan.key)}"><summary>What to expect${forName(plan.name)}</summary>${expectSheet(draft, plan.name, milestones(draft, today), false, true)}</details>
+    <details id="${foldId('planned', plan.key)}"><summary>What to expect${forName(plan.name)}</summary>${stagesStrip(plan, plan.name)}${expectSheet(draft, plan.name, milestones(draft, today), false, true)}</details>
   </article>`;
 }
 
@@ -552,6 +584,7 @@ function vaultPlanCard(state, plan) {
   const [water, slant] = [storageTypes.water, storageTypes.slant];
   return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
     <h3>${escape(plan.name)} · ${R.bank.vials} water vials and ${R.bank.slants} ${R.names.slants}</h3>
+    ${tile('planned', planArt(plan))}
     <p>Cut from ${ownName(plan, 'the clean-up plate')} in one sitting. A vial is checked every ${water[2]} months and a slant every ${slant[2]}, and the vault is re-banked within ${R.bank.renewYears} years.</p>
     <div class="planner-actions">${needsChoice(choices) ? fromSelect(choices) : ''}${moveButton(plan.key, plan.name, 'start', 'Banked today', true)}</div>
     <p class="help">This logs both in your <a href="#bank-log/tracker">Bank log</a> and puts them in the Vault lane.</p>
@@ -563,6 +596,7 @@ function vaultPlanCard(state, plan) {
 function secondKitCard(plan) {
   return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
     <h3>${escape(plan.name)}</h3>
+    ${tile('planned', planArt(plan))}
     <p>Fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet. Clone a young, firm head before its spines lengthen, and weigh every pick.</p>
     <div class="planner-actions">${moveButton(plan.key, plan.name, 'start', 'Start the kit today', true)}</div>
     <p class="help">Once it’s started, its plates, jars and vault get rows of their own here.</p>
@@ -593,11 +627,12 @@ function planCard(state, plan, today) {
   }
   return `<article class="record planner-card is-planned" id="batch-plan-${plan.key}">
     <h3>${escape(title)}</h3>
+    ${tile('planned', planArt(plan))}
     <p>${summary}</p>
     ${plan.kind === 'kit' ? '' : `<p>${grainState(plan.grain, today)}</p>`}
     <div class="planner-actions">${buttons.join('')}</div>
     ${help ? `<p class="help">${help}</p>` : ''}
-    <details id="${foldId('planned', plan.key)}"><summary>${recipe ? 'Recipe and what to expect' : 'What to expect'}${forName(plan.name)}</summary><div class="planner-sheets">${recipe ? weighSheet(draft, plan.name, recipe, true) : ''}${expectSheet(draft, plan.name, milestones(draft, today), false)}</div></details>
+    <details id="${foldId('planned', plan.key)}"><summary>${recipe ? 'Recipe and what to expect' : 'What to expect'}${forName(plan.name)}</summary>${stagesStrip(plan, plan.name)}<div class="planner-sheets">${recipe ? weighSheet(draft, plan.name, recipe, true) : ''}${expectSheet(draft, plan.name, milestones(draft, today), false)}</div></details>
   </article>`;
 }
 
@@ -631,7 +666,7 @@ function outlook(state, active, statuses, today) {
     return unproven(entry) && proof <= today ? [[false, `<li>${link} ${timingPills.due} not proven yet: ${proofWords(entry, today)}</li>`]] : [];
   });
   const rows = [...batches, ...vault].sort(([a], [b]) => b - a).map(([, row]) => row);
-  return rows.length ? `<section class="panel planner-outlook" aria-labelledby="planner-outlook-title"><h2 id="planner-outlook-title">Today’s outlook</h2><ul>${rows.join('')}</ul></section>` : '';
+  return rows.length ? `<section class="panel planner-outlook" aria-labelledby="planner-outlook-title"><h2 id="planner-outlook-title">${tile('sun', sunArt())}Today’s outlook</h2><ul>${rows.join('')}</ul></section>` : '';
 }
 
 export function growsPage(state) {
@@ -648,7 +683,7 @@ export function growsPage(state) {
   for (const grow of active) cards[laneOf(grow)].push(card(grow));
   cards.vault = (state.bank ?? []).map(entry => vaultCard(state, entry, today));
   const lane = ([key, title, about, empty]) => `<section class="planner-lane" id="batch-lane-${key}" aria-labelledby="lane-${key}-title">
-      <h2 id="lane-${key}-title">${title} <span class="planner-count">${cards[key].length}</span></h2>
+      <div class="planner-lane-head">${tile(key, laneArt(key))}<h2 id="lane-${key}-title">${title} <span class="planner-count">${cards[key].length}</span></h2></div>
       <p class="help">${about}</p>
       ${cards[key].length ? `<div class="planner-cards">${cards[key].join('')}</div>` : `<p class="planner-empty">${empty}</p>`}
     </section>`;
