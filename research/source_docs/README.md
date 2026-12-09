@@ -1,6 +1,6 @@
 # Source catalog
 
-**417 records · 44 PDFs · 178 compressed full-text articles · 199 URL-only records.**
+**418 records · 44 PDFs · 178 compressed full-text articles · 200 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -1461,6 +1461,17 @@ For an 8-liter (2-gallon) bucket, mixes 1,440 g of hardwood fuel pellets with 2.
 A spawn seller’s blog guide with no harvest weights. Published 9 February 2023; the folkfungi.com domain now serves an unrelated site, so the record links the Wayback Machine capture of 15 June 2024, read on 8 December 2026. Linked, not captured: no open license.
 
 [Original source](https://web.archive.org/web/20240615035639/https://folkfungi.com/blogs/mush-blog/how-to-grow-lions-mane-mushrooms-in-a-bucket)
+
+<a id="s131"></a>
+### S131 · Mushroom farming without single-use plastic: a simple, low-tech method for family farmers
+
+Maks’ Mushrooms. 2022 · FNC22-1335 · Funded on-farm trial
+
+A Wisconsin grower replaced single-use grow bags with reusable 1-gallon plastic buckets, each perforated with three rings of tack-size holes about 1 cm apart: about 1 inch above the bottom, at the middle and about 1½ inches below the top. Each bucket took 2 lb of hardwood fuel pellets hydrated with their own weight of water plus vinegar, 100 mL for every 10 lb of pellets, with ½–1 lb of rye grain spawn layered only at the rings of holes, not mixed through. Buckets were ready to fruit in 1½–2 weeks, and the photos show oyster mushrooms and a lion’s mane fruiting from the perforated buckets, with the mycelium thickest around the rings of holes. Biological efficiency averaged about 50%, about 1 lb of mushrooms from 2 lb of dry pellets, and a second flush usually added little. The tiny holes clogged with hardened mycelium and had to be cleared with a nail or tack, workable for 1–10 buckets but not at scale. From October to April nearly every bucket fruited with very little contamination; as spring warmed, a large share had to be composted, and the grower stopped by early summer. The grower judged the method right for a home grower and not feasible for a market farm.
+
+One farm’s final report with no data table: the 50% is the grower’s stated average, with no bucket counts or weights by flush. The text never names the species harvested: the objectives name oyster and lion’s mane and the photos, which carry no species labels, show both, so the one average cannot be split and there is no separate lion’s mane result. The objectives promise a time, cost and yield comparison with single-use bags, but the report gives no figures for bags. One hole design, never varied, on a 1-gallon bucket of vinegar-treated pellets, so it does not test ½-inch or 1-inch holes or a 2-gallon pail, and it does not give the vinegar’s strength. The report prints no date of its own: the grant was awarded in 2022, and it says the trial ended in early summer 2022. Read on 8 December 2026. Linked, not captured: no open license.
+
+[Original source](https://projects.sare.org/project-reports/fnc22-1335/)
 
 <a id="pmc13302646"></a>
 ### PMC13302646 · Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods

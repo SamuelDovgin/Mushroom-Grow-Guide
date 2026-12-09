@@ -89,7 +89,7 @@ test('holes: Folk Fungi is linked only through its archived copy', () => {
 test('holes: each source links its appraised archive record, and guides and threads stay out of the Paper Archive', () => {
   const records = new Map(catalog.map(record => [record.id, record]));
   const page = sourcesPage();
-  const keys = 'holeTrial bagOpening grocycleBuckets almanacBuckets epicBuckets johnnysOyster motherLoves zumwaltProtocol zumwaltLog permiesBuckets permiesHoles milkwoodBucket nsLionSheet nsBlockBooklet toyamaLion folkFungiBucket';
+  const keys = 'holeTrial bagOpening grocycleBuckets almanacBuckets epicBuckets johnnysOyster motherLoves zumwaltProtocol zumwaltLog permiesBuckets permiesHoles milkwoodBucket nsLionSheet nsBlockBooklet toyamaLion folkFungiBucket reusableBucketTrial';
   for (const key of keys.split(' ')) {
     const [, anchor, id] = page.match(new RegExp(`<li id="src-key-${key}">.*?class="src-archive" href="[^"]*#([^"]*)"[^>]*>Archive ([^<]*)</a></li>`)) ?? [];
     const record = records.get(id);
