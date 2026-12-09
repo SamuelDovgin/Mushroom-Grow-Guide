@@ -894,8 +894,8 @@ body.has-return .footer{padding-bottom:5rem}
 /* My grows, the board (planner.js): a lane for each stage, its cards in a grid on a wide screen and one column on a
    phone. A card takes the whole row only while it shows sheets: a bucket in prep, with its weigh-out, or a batch's card
    with its fold open (a vault card's fold holds three lines, so it stays put). A card's face keeps its lines close; its weigh-out and what to expect sit side by side when there's
-   room and stack on a phone; a not-started card is dashed; the planner's buttons, lists, ticks and fold buttons are
-   44 px tall on touch screens. */
+   room and stack on a phone; a not-started card is dashed; the planner's buttons, lists, ticks, fold buttons and
+   weight boxes are 44 px tall on touch screens. */
 .planner-outlook{margin-top:1.2rem}
 .planner-outlook ul{margin:.6rem 0 0;padding-left:1.1rem}
 .planner-outlook li{margin:.3rem 0;color:var(--muted)}
@@ -945,8 +945,8 @@ body.has-return .footer{padding-bottom:5rem}
 .planner-optional{font-weight:400;color:var(--muted)}
 .planner-table .status-pill{white-space:nowrap}
 @media (pointer:coarse){
-  .planner-actions .button,.planner-actions .small-button,.planner-actions select,.planner-card .form-actions .button,.planner-card .form-actions .small-button,.planner-harvests li .small-button,.planner-chips .chip{min-height:44px}
-  .planner-card summary{min-height:44px;align-content:center}
+  .planner-actions .button,.planner-actions .small-button,.planner-actions select,.planner-card .form-actions .button,.planner-card .form-actions .small-button,.planner-harvests li .small-button,.planner-chips .chip,.planner-fold .form-actions .button,.planner-table input[type=number]{min-height:44px}
+  .planner-fold>summary,.planner-card summary{min-height:44px;align-content:center}
   .planner-prep-list label{min-height:44px;align-items:center}
   .planner-prep-list input{margin-top:0}
 }
