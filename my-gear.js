@@ -60,7 +60,7 @@ export const gear = {
   cryovials: ['have', `${amazonOrder} The bag of ${vialsOrdered} holds both cultures’ first banks; buy more before you re-bank. Run one vial through a pressure cycle first.`],
   slants: ['skip', 'Passing on the second backup for now.'],
   // Grain spawn
-  'rye-azure': ['need', ''],
+  'rye-azure': ['have', 'Ordered from Azure on December 7 with the 25 lb of wheat berries, for pickup the week of December 13.'],
   gypsum: ['maybe', 'Not needed to start.'],
   'integrator-strips': ['skip', 'Optional with a 15 psi canner.'],
   canner: ['have', 'Your pressure canner, so grain gets the standard 15 psi run.'],

@@ -169,7 +169,7 @@ test('my gear: every best-buys row has a status, and the lists agree on what is 
   for (const id of picks) assert.match(html, new RegExp(`<tr id="purchase-best-${id}" class="gear-row gear-${gearStatus(state, id)}"`), id);
   const summary = html.match(/<div class="gear-summary"[\s\S]*?<\/ol>/)?.[0] ?? '';
   assert.equal([...summary.matchAll(/<li>/g)].length, need.length, 'the summary lists every item still needed');
-  assert.match(html, new RegExp(`${need.length} items: ${money(variantTotals(variant, state).toBuyCents).replace('$', '\\$')} for the picks`));
+  assert.match(html, new RegExp(`${need.length} ${need.length === 1 ? 'item' : 'items'}: ${money(variantTotals(variant, state).toBuyCents).replace('$', '\\$')} for the picks`));
 });
 
 test('the vault vials: the bag of 50 holds both cultures’ first banks, and the case of 100 the re-bank too', () => {

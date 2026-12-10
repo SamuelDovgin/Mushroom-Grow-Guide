@@ -274,7 +274,7 @@ function localPickupSection() {
           }).join('')}</tbody>
         </table>
       </div>
-      <p class="help">Azure’s <a href="${azureDrop.url}">Tinley Park drop</a> lists ${dropPercent} shipping, and Azure <a href="https://www.azurestandard.com/frequently-asked-questions">adds $5 to orders under $50</a>. <a href="#purchase/azure">Your Azure order</a> is the rye alone, fee and all: nothing else on your list costs less there. Search for Tinley Park in the locator, then check the next pickup date at checkout. Prices exclude tax.</p>
+      <p class="help">Azure’s <a href="${azureDrop.url}">Tinley Park drop</a> lists ${dropPercent} shipping, and Azure <a href="https://www.azurestandard.com/frequently-asked-questions">adds $5 to orders under $50</a>. Only the rye on your list costs less there, fee and all; <a href="#purchase/azure">your Azure order</a>, placed December 7, adds the wheat berries. Search for Tinley Park in the locator, then check the next pickup date at checkout. Prices exclude tax.</p>
       <p class="help">For a walk-in grain lead, <a href="https://mostfeed.com/locations/">Most Feed &amp; Garden in Crete</a> lists livestock feed. Ask about whole rye or wheat and the bag price before driving. <a href="https://www.janiesmill.com/pages/where-to-buy">Janie’s Mill in Ashkum</a> offers mill pickup and lists <a href="https://www.janiesmill.com/products/whole-rye-berries">whole rye</a> and <a href="https://www.janiesmill.com/products/soft-red-winter-wheat-berries">whole wheat</a>.</p>
       <p class="help">Listings checked <time datetime="${localPickupChecked}">${longDate(localPickupChecked)}</time>. Compare the branch price and stock before traveling.</p>
     </section>`;
@@ -416,7 +416,8 @@ function azureSection() {
     ? ` ${capital(new Intl.ListFormat('en-US').format(cheaperByWeight.map(row => `the ${row.weight.noun}`)))} ${one ? 'costs' : 'cost'} less by weight at Azure, but only in ${one ? 'a bag' : 'bags'} bigger than you need.`
     : '';
   return `<section class="panel" id="purchase-azure">
-      <h2>Your Azure order: the rye alone</h2>
+      <h2>Your Azure order: placed December 7</h2>
+      <p class="callout"><strong>Ordered:</strong> the rye and the 25 lb bag of wheat berries (option 2 below), for pickup the week of December 13. Azure emails the date and time. The rest of this section is how the order was chosen.</p>
       <p>Of everything on your list, only the rye costs less at Azure, even with the ${whole(azureFee.cents)} Azure adds to orders under ${whole(azureFee.under)}. Everything else on your list that Azure sells costs less on Amazon or in a store, so the order is the rye and the fee. Groceries you would cook with anyway can take the fee off instead: two ways are below.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Your Azure order">
         <table class="oyster-table oyster-table-wide stack-table"><caption class="sr-only">Your Azure order for the Tinley Park drop</caption>
@@ -437,7 +438,7 @@ function azureSection() {
         </table>
       </div>
       <p>Azure doesn’t sell isopropyl alcohol, hardwood pellets or a plain spray bottle.</p>
-      ${fee ? `<p><strong>Skipping the fee:</strong> padding the order costs more than the fee. Clearing ${whole(azureFee.under)} with the malt and the ${inWords(R.bucketPlan.buckets.length)} pails with lids comes to ${money(padded)} with shipping, ${money(padded - apart)} more than paying the fee and buying those two where they cost least. Groceries you would cook with anyway are different: ${money(azureFee.under - subtotal)} more of them clears ${whole(azureFee.under)} and drops the fee, which is ${money(total - withDropShipping(subtotal))} with shipping. Two ways to do it, neither chosen yet:</p>${azureGroceryOptions({ whole, percent })}` : ''}
+      ${fee ? `<p><strong>Skipping the fee:</strong> padding the order costs more than the fee. Clearing ${whole(azureFee.under)} with the malt and the ${inWords(R.bucketPlan.buckets.length)} pails with lids comes to ${money(padded)} with shipping, ${money(padded - apart)} more than paying the fee and buying those two where they cost least. Groceries you would cook with anyway are different: ${money(azureFee.under - subtotal)} more of them clears ${whole(azureFee.under)} and drops the fee, which is ${money(total - withDropShipping(subtotal))} with shipping. Two ways to do it, and you ordered the second:</p>${azureGroceryOptions({ whole, percent })}` : ''}
       <p class="help">Order on Azure’s site and choose the Tinley Park drop at checkout, where its next pickup date shows; <a href="#purchase/local">local pickup</a> links the drop locator. Prices and stock from Azure’s product pages, checked <time datetime="${azureOrderChecked}">${longDate(azureOrderChecked)}</time>. The fee and the ${percent} are from <a href="https://www.azurestandard.com/frequently-asked-questions">Azure’s FAQ</a>. Prices exclude tax.</p>
     </section>`;
 }
