@@ -61,7 +61,7 @@ const steps = items => `<ol class="steps">${items.map(([title, text]) => `<li><h
 
 // Newest first: [date, what changed]. Home shows the first date as the handbook's last revision.
 export const handbookRevisions = [
-  ['2026-12-10', 'Polyfill plugs and a spare-pail sleeve added as untried cover options; the loose bag stays the setup.'],
+  ['2026-12-10', 'Polyfill plugs and a spare-pail sleeve added as untried cover options; the loose bag stays the setup. The misting line now says how often.'],
   ['2026-12-08', `Holes settled for both species: ${oyster.holes} of ${oyster.holeIn} inch for ${R.parent.name.toLowerCase()}, in ${inWords(oyster.rows)} staggered rows, and ${lion.holes} of ${lion.holeIn} inch for ${R.second.name.toLowerCase()}, on opposite sides. A new section, Drilling the holes, gives the layout to scale, counts for other bucket sizes, a verdict for every species on the site and the evidence, and the trials gain a hole test for the spare pails.`],
   ['2026-12-07', `Six ${plan.gallons}-gallon pails now, ${inWords(plan.buckets.length)} in use and ${inWords(plan.spares)} spares. The pellets can take their boiling water in the undrilled ${plan.prepGallons}-gallon bucket instead of the pot, probed and logged the same way.`],
   ['2026-12-05', `Handbook adopted. Four buckets (${plan.buckets.join(', ')}), the undrilled ${plan.prepGallons}-gallon bucket, the measured heat hold, cover options, fruiting settings, flush and soak steps, planning targets, cleaning and bleach, troubleshooting and records all come from your handbook. First harvest data is pending.`],
@@ -396,7 +396,7 @@ function fruitSection(state) {
       ['Temperature', `${plan.fruitF} °F (${plan.fruitC} °C) for both; follow your strain’s guidance. Oyster may tolerate ${oyster.toleratesF} °F and lion’s mane ${lion.toleratesF} °F.`],
       ['Humidity', `About ${plan.humidity} RH, and ${plan.humidityNear} near the holes at first, without keeping the mushrooms wet.`],
       ['Air and light', 'Plenty of fresh air and diffuse light. No direct sun, and never an airtight bag.'],
-      ['Misting', 'Mist the bag walls or the air around the bucket with drinking water. Keep the bag off the clusters and don’t let water pool.']
+      ['Misting', `Mist the bag walls or the air around the bucket with drinking water, ${R.bucket.mist} from the first pins until you pick. Keep the bag off the clusters and don’t let water pool.`]
     ])}
     <p>Field &amp; Forest lists ${R.second.fruitF} °F and ${R.second.humidity} humidity for its lion’s mane blocks; your strain’s guidance wins. A tote without enough fresh air grows misshapen mushrooms even at the right humidity, so open up if oysters grow long stems with tiny caps or lion’s mane branches without teeth. Check morning and evening. Keep the buckets out of the bedroom: oyster spores are a known allergen.</p>
     ${noHygrometer ? '<p class="help">Your list has the hygrometer as not buying, so read the mushrooms instead: dry, cracked caps or a dry, yellowing mane mean too dry; surfaces that stay wet or water that pools mean too wet.</p>' : ''}
