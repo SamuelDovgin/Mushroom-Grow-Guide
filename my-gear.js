@@ -10,11 +10,12 @@ import { amazonBestBuys } from './amazon-best-buys.js';
 import { ryeBuckets, ryeLbPerBucket, wheatBuckets, wheatLb } from './local-pickup.js';
 import { R } from './route.js';
 
-export const gearChecked = '2026-12-07';
+export const gearChecked = '2026-12-10';
 export const gearWords = { need: 'Still need', maybe: 'Maybe', have: 'Have', skip: 'Not buying' };
 
-// The same vault vials in a smaller bag, from the row's Amazon cheapest column.
-const vialBag = { cents: amazonBestBuys.cryovials.cheap[3], units: amazonBestBuys.cryovials.cheap[6].units };
+// How many vault vials are in the bag you ordered, from the row's Amazon cheapest column.
+const vialsOrdered = amazonBestBuys.cryovials.cheap[6].units;
+const amazonOrder = 'Ordered from Amazon on December 9.';
 // One of a pick sold as several, priced by the row's unit.
 const bestRow = id => bestBuys.flatMap(([, rows]) => rows).find(row => row.pick === id);
 const onePrice = id => Math.round(price(id) / (bestRow(id)?.per?.[0] ?? 1));
@@ -28,7 +29,7 @@ const screwTop = bestRow('bucket-lid').top[2];
 export const gear = {
   // Still-air box
   'clear-tote': ['have', 'You have a box shell.'],
-  'sab-covers': ['need', ''],
+  'sab-covers': ['have', amazonOrder],
   'hole-saw': ['skip', 'You’re making the arm holes another way.'],
   'sab-bags': ['have', 'Your own gallon bags.'],
   'sab-tape': ['have', 'Your clear packing tape.'],
@@ -37,12 +38,12 @@ export const gear = {
   alcohol: ['have', 'Ordered two 32 oz bottles of 70% IPA from Walmart on December 7.'],
   gloves: ['have', ''],
   scalpels: ['have', 'Your metal scalpel can go in the canner: wrap it in foil, give it at least 30 minutes at 121 °C (15 psi), the CDC’s minimum for wrapped instruments, and let it dry before opening. Stainless blades take this; carbon-steel ones can rust.', ['cdcSteam']],
-  syringes: ['need', ''],
-  needles: ['need', ''],
-  sharps: ['need', 'Or the free detergent jug in this row, if your local rules accept one.', [], 'Or a free empty detergent jug, if local rules accept one'],
+  syringes: ['have', `${amazonOrder} When they arrive, check that each wrapper is marked sterile.`],
+  needles: ['have', amazonOrder],
+  sharps: ['have', amazonOrder],
   // Agar and plates
-  'agar-powder': ['need', ''],
-  malt: ['need', 'Not on your list, but your own broth and agar both need it.'],
+  'agar-powder': ['have', `${amazonOrder} It keeps until you pour your own plates.`],
+  malt: ['have', `${amazonOrder} Your broth jars need it, and so will agar if you pour your own.`],
   'reusable-dishes': ['skip', 'Not for now: you have ready-poured plates.'],
   dishes: ['skip', 'Not for now: you have ready-poured plates.'],
   'poured-mea': ['have', 'Your sterile ready-poured plates.'],
@@ -54,9 +55,9 @@ export const gear = {
   'injection-ports': ['have', 'Ordered.'],
   'lid-filters': ['have', 'Your filter stickers.'],
   'broth-kit': ['skip', 'You’re making your own broth.'],
-  'stir-plate': ['need', ''],
+  'stir-plate': ['have', `${amazonOrder} Each broth jar gets one of its four bars before it is sterilized.`],
   // The vault
-  cryovials: ['need', `The fridge needs no cryo rating, but no plain tube checked beats this vial: the cheaper ones on Amazon have snap caps or no heat rating. A ${R.bank.vialMl} mL vial holds the method’s ${R.bank.vialFillMl} mL of water and ${R.bank.plugs} plugs. The same vials come ${vialBag.units} for ${money(vialBag.cents)} in the cheapest column, enough for both cultures’ first banks; 100 also covers the re-bank.`, [], `Or the same vials, ${vialBag.units} for ${money(vialBag.cents)}, enough for both first banks`],
+  cryovials: ['have', `${amazonOrder} The bag of ${vialsOrdered} holds both cultures’ first banks; buy more before you re-bank. Run one vial through a pressure cycle first.`],
   slants: ['skip', 'Passing on the second backup for now.'],
   // Grain spawn
   'rye-azure': ['need', ''],
