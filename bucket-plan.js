@@ -61,6 +61,7 @@ const steps = items => `<ol class="steps">${items.map(([title, text]) => `<li><h
 
 // Newest first: [date, what changed]. Home shows the first date as the handbook's last revision.
 export const handbookRevisions = [
+  ['2026-12-10', 'Polyfill plugs and a spare-pail sleeve added as untried cover options; the loose bag stays the setup.'],
   ['2026-12-08', `Holes settled for both species: ${oyster.holes} of ${oyster.holeIn} inch for ${R.parent.name.toLowerCase()}, in ${inWords(oyster.rows)} staggered rows, and ${lion.holes} of ${lion.holeIn} inch for ${R.second.name.toLowerCase()}, on opposite sides. A new section, Drilling the holes, gives the layout to scale, counts for other bucket sizes, a verdict for every species on the site and the evidence, and the trials gain a hole test for the spare pails.`],
   ['2026-12-07', `Six ${plan.gallons}-gallon pails now, ${inWords(plan.buckets.length)} in use and ${inWords(plan.spares)} spares. The pellets can take their boiling water in the undrilled ${plan.prepGallons}-gallon bucket instead of the pot, probed and logged the same way.`],
   ['2026-12-05', `Handbook adopted. Four buckets (${plan.buckets.join(', ')}), the undrilled ${plan.prepGallons}-gallon bucket, the measured heat hold, cover options, fruiting settings, flush and soak steps, planning targets, cleaning and bleach, troubleshooting and records all come from your handbook. First harvest data is pending.`],
@@ -176,7 +177,7 @@ function equipmentSection(state) {
       ['Sprayer', 'Mists the bag walls and the air', onList(state, ['mister'])],
       ['Trays, mesh bag, labels', '4 washable drip trays, a mesh draining bag for straw, and labels', 'Your own'],
       ['Spawn equipment', 'Reusable jars, filtered lids, culture tools and pressure sterilization', onList(state, ['mason-jars', 'lid-filters', 'canner', 'rye-azure'])],
-      ['Optional', 'Micropore tape, for a comparison; removable, washable filter plugs', 'Not on the list']
+      ['Optional', 'Micropore tape, for a comparison; polyfill or removable filter plugs', 'Not on the list']
     ])}
     <p>Never pressure-cook an ordinary HDPE bucket. Boiling water goes only into the undrilled bucket, for the pellets, <a href="#bucket-plan/prep">stood where it will stay and left until it cools</a>. Keep each species to its own hole pattern; lids and covers can swap after cleaning. Skip any bucket that once held paint, chemicals or anything unknown. Where to drill each species is in <a href="#bucket-plan/holes">Drilling the holes</a>.</p>
     ${sourcesLine('bucket', 'reusableBucketTrial', 'caryPail', 'caryPail2')}
@@ -281,7 +282,7 @@ function holesSection() {
     <h4>What growers report</h4>
     <ul class="handbook-list">
       <li>One grower on Permies fills 5-gallon buckets with oat straw, drills ¼-inch holes about 4 inches apart, none in the top or bottom 2 inches, and adds several drains in the base: eight buckets gave over 15 lb, then over 20 lb, about 2½ lb a bucket. The same grower, fruiting lion’s mane in bags, finds it discolors if sprayed directly and grows branched without fresh air.</li>
-      <li>Another drills 5/16-inch holes, 12–16 on a 3-gallon bucket in a diamond, and plugs them with polyfil against gnats until fruiting. The thread asked whether anyone had tested hole sizes; nobody had data.</li>
+      <li>Another drills 5/16-inch holes, 12–16 on a 3-gallon bucket in a diamond, and plugs them with polyfill against gnats until fruiting. The thread asked whether anyone had tested hole sizes; nobody had data.</li>
       <li>Milkwood’s photo shows oysters growing inside the lid, starved of oxygen.</li>
       <li>Several growers whose pins dried blamed dry room air, not the hole size.</li>
       <li>None of these growers reported a side-by-side hole comparison, a ${plan.gallons}-gallon oyster bucket, or a lion’s mane bucket harvest. These are leads, not tests.</li>
@@ -289,7 +290,7 @@ function holesSection() {
     ${sourcesLine('permiesBuckets', 'permiesHoles', 'milkwoodBucket')}
     <h4>Lion’s mane: one bucket guide, one bucket photo, and how sellers open blocks</h4>
     <ul class="handbook-list">
-      <li>Folk Fungi, the one guide for a 2-gallon bucket: two holes of 1–2 inches cut with a hole saw on opposite sides, or a series of ¼-inch holes, near the top of a bucket packed to the top so the fruit has room to grow. Larger holes give larger fruit bodies. It tapes the big holes with micropore while the bucket colonizes, which <a href="#bucket-plan/trial">your cover test</a> compares with the bag alone. Pellets, not pasteurized, at 20–40% spawn. No harvest weights. Your pail isn’t packed to the top, so your holes sit a little above the middle of the mix instead. The site has changed hands, so the link opens an archived copy from June 2024.</li>
+      <li>Folk Fungi, the one guide for a 2-gallon bucket: two holes of 1–2 inches cut with a hole saw on opposite sides, or a series of ¼-inch holes, near the top of a bucket packed to the top so the fruit has room to grow. Larger holes give larger fruit bodies. It tapes the big holes with micropore while the bucket colonizes, which <a href="#bucket-plan/trial">your cover test</a> can compare with the bag alone. Pellets, not pasteurized, at 20–40% spawn. No harvest weights. Your pail isn’t packed to the top, so your holes sit a little above the middle of the mix instead. The site has changed hands, so the link opens an archived copy from June 2024.</li>
       <li>SARE’s reusable-bucket farm (FNC22-1335), in a photo: a large lion’s mane sits on the side of a lidded 1-gallon bucket, just under the lid. The report describes no openings but three rings of tack-size holes about 1 cm apart, the highest about 1½ inches below the top, so by its account the fruit formed without a large hole. The photo can’t show whether it came through those holes or out under the lid. It is one photo with no weight, and those holes clogged with hardened mycelium, so it isn’t a reason to change your holes.</li>
       <li>North Spore’s block sheet: three 1 × 1-inch X cuts, the air squeezed out of the bag, and a humidity tent with plenty of ½-inch holes. Stringy growth means it needs more air.</li>
       <li>North Spore’s booklet: 3–4 small X’s on one face. Lion’s mane is prone to fruiting inside the bag, and wants CO₂ at 500–700 ppm when it pins.</li>
@@ -379,15 +380,16 @@ function fruitSection(state) {
     ${steps([
       ['Cover it loosely', 'Drape a clean, thick clear bag loosely over each closed bucket. Leave the bottom open or cut a few slits; never seal or tie it. A clean, vented tote works too.'],
       ['Keep it warm and still', `Incubate near <strong>${plan.colonizeF} °F (${plan.colonizeC} °C)</strong>, away from sun, heaters and drafts. Don’t mist the substrate while it colonizes, and don’t let condensation pool.`],
-      ['Watch through the holes', `Look through the side holes rather than opening the lid. Lion’s mane growth is finer and harder to see than oyster’s. Allow about ${plan.colonizeWeeks} weeks, longer if the strain or temperature needs it. If you see spreading green mold or smell something sour, keep it closed and take it out of the grow area. <a href="#fix/colonizing">Colonization problems</a>`],
-      ['Switch to fruiting', 'When it’s well colonized or healthy pins appear, open the cover for more air and move to fruiting conditions. The lid stays on.']
+      ['Watch through the holes', `Look through the side holes rather than opening the lid, taking out a plug or lifting the sleeve for a moment if you use one. Lion’s mane growth is finer and harder to see than oyster’s. Allow about ${plan.colonizeWeeks} weeks, longer if the strain or temperature needs it. If you see spreading green mold or smell something sour, keep it closed and take it out of the grow area. <a href="#fix/colonizing">Colonization problems</a>`],
+      ['Switch to fruiting', 'When it’s well colonized or healthy pins appear, open the cover for more air and move to fruiting conditions. Pull any plugs from the holes, or lift the bucket out of its sleeve. The lid stays on.']
     ])}
     ${sub('covers', 'Cover options')}
     ${table('Covers compared', ['Cover', 'Use and trade-offs'], [
       ['Loose bag only · <strong>chosen</strong>', 'Reusable and holds moisture, but it isn’t a filter. UW drapes a loose bag over oyster buckets of wood chips. For lion’s mane it’s still a trial.'],
       ['Micropore tape only', 'A common oyster-guide method: breathable tape over the holes, not a sterile barrier. It comes off at fruiting.'],
       ['Tape and a loose bag', 'Some growers use both. Watch the air and condensation; it means more waste and handling.'],
-      ['Removable plugs', 'A possible washable option; how well they clean and perform is untested.'],
+      ['Polyfill or other plugs', 'A small wad in each side hole while the bucket colonizes, still under the bag, if fungus gnats are about. Pull the wads when you switch to fruiting. One forum grower plugs 5/16-inch holes with polyfill until fruiting; nobody there had data, and your holes are bigger. Cleaning and reusing plugs is untested.'],
+      ['A spare pail as a sleeve', 'Milkwood stands the drilled bucket inside a second, identical one while it colonizes, then lifts it out and stands it on the upturned sleeve to fruit. Your spare pails can do this until you drill them. Less air gets in, you have to lift the pail out to check growth, and it was built for outdoor growing, so try it against a bag-only bucket first. Check that two empty pails pull apart easily.'],
       ['Bare holes', 'Simplest, but they can dry out. SARE used many tack-size holes, not large open ones.']
     ])}
     ${table('Fruiting conditions to start from', ['Factor', 'Starting setting'], [
@@ -398,7 +400,7 @@ function fruitSection(state) {
     ])}
     <p>Field &amp; Forest lists ${R.second.fruitF} °F and ${R.second.humidity} humidity for its lion’s mane blocks; your strain’s guidance wins. A tote without enough fresh air grows misshapen mushrooms even at the right humidity, so open up if oysters grow long stems with tiny caps or lion’s mane branches without teeth. Check morning and evening. Keep the buckets out of the bedroom: oyster spores are a known allergen.</p>
     ${noHygrometer ? '<p class="help">Your list has the hygrometer as not buying, so read the mushrooms instead: dry, cracked caps or a dry, yellowing mane mean too dry; surfaces that stay wet or water that pools mean too wet.</p>' : ''}
-    ${sourcesLine('bucket', 'reusableBucketTrial', 'ffLionBlocks', 'co2Shape', 'sporeAllergy')}
+    ${sourcesLine('bucket', 'permiesHoles', 'milkwoodBucket', 'reusableBucketTrial', 'ffLionBlocks', 'co2Shape', 'sporeAllergy')}
   </section>`;
 }
 
@@ -513,10 +515,10 @@ function trialSection() {
       `<code>${id}</code>`, id.startsWith('L') ? R.second.name : R.parent.name, 'Plain hardwood', 'Reusable loose bag',
       first.includes(id) ? 'First pair, together' : `${plan.staggerWeeks} weeks later`
     ]))}
-    <p>Start one of each species together, then the second pair about ${plan.staggerWeeks} weeks later, to spread the harvests for meals. To compare treatments instead, start matched buckets the same day. Straw against wood is a separate test from tape against bag: change one thing at a time. One bucket per treatment is exploratory, so repeat it before drawing conclusions.</p>
+    <p>Start one of each species together, then the second pair about ${plan.staggerWeeks} weeks later, to spread the harvests for meals. To compare treatments instead, start matched buckets the same day. Straw against wood and each cover against the bag are separate tests: change one thing at a time. One bucket per treatment is exploratory, so repeat it before drawing conclusions.</p>
     <ul class="handbook-list">
       <li><strong>Substrate test:</strong> two ${oysterName} buckets on hardwood against two on straw. Match the spawn lot, dry substrate weight, room and heat step as closely as you can, and record the real hydration.</li>
-      <li><strong>Cover test:</strong> bag only against micropore tape, within each species, with the same holes and substrate. Use duplicate buckets or repeat across cycles, and compare contamination, weight loss, days to the first harvest and total yield.</li>
+      <li><strong>Cover test:</strong> bag only against one other cover at a time (micropore tape, polyfill plugs or a spare-pail sleeve), within each species, with the same holes and substrate. Use duplicate buckets or repeat across cycles, and compare contamination, weight loss, days to the first harvest and total yield.</li>
       <li id="bucket-plan-hole-test"><strong>Hole test:</strong> once the first four buckets have each fruited once, drill the ${inWords(plan.spares)} spare pails and change one thing at a time. ${R.parent.name}: ${holeTest.oyster.holes} holes of ${oyster.holeIn} inch in ${inWords(holeTest.oyster.rows)} rows of ${inWords(holeTest.oyster.perRow)}, against your ${oyster.holes}. ${R.second.name}: ${holeTest.lion.holes} holes of ${lion.holeIn} inch against ${lion.holes}; a ${holeTest.lion.holeIn}-inch hole is the test after that. Use the same batch, spawn and room as the bucket it’s compared with. Record fresh grams per flush, days to pins, clusters per bucket, dried or aborted pins, and the bucket’s weight before and after each flush. <a href="#trials/holes">Set it up on Trials</a></li>
     </ul>
     <p>The <a href="#trials">Trials</a> page pairs two batches and compares them for you.</p>
