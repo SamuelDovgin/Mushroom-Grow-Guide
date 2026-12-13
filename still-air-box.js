@@ -8,7 +8,7 @@ export const sabTitle = 'Build a covered still-air box';
 
 const sections = [
   ['answer', 'The short answer'], ['evidence', 'What the study found'], ['options', 'Build or buy'],
-  ['tub', 'Check your tub'], ['buy', 'What to buy'], ['build', 'Build it'], ['use', 'The routine'],
+  ['tub', 'Check your tub'], ['buy', 'What to buy'], ['homz', 'Your Homz tote'], ['build', 'Build it'], ['use', 'The routine'],
   ['test', 'Test your box'], ['care', 'Clean and maintain'], ['no-tub', 'No tub yet']
 ];
 
@@ -57,6 +57,7 @@ const portDimensions = [
   ['Flap hinge and bottom hem above the floor', '9 and 1 in', '8 and 1 in']
 ];
 const boxMinimum = '20 in long × 12 in deep × 12 in high inside';
+const homzExterior = '28.75 × 16 × 18.25 in';
 const buildCardSteps = [
   ['Check the tote upside down', `Start at ${boxMinimum} and leave at least 4 in above the tallest capped jar. Flat front and reach matter too.`],
   ['Mark the wall', 'Measure up from the working face of the lid. Mark centers 6½ in either side of the flat panel midpoint. Tape up paper circles and flaps and check reach from your chair.'],
@@ -155,6 +156,29 @@ const care = [
 ];
 
 /* ---------- The diagram ---------- */
+const homzDiagram = `<figure class="box-figure">
+  <svg viewBox="0 0 420 275" role="img" aria-labelledby="sab-homz-size-title">
+    <title id="sab-homz-size-title">Inverted Homz 112 quart tote with lid on the bottom. Its outside dimensions are 28.75 inches long, 16 inches deep and 18.25 inches high.</title>
+    <g stroke="var(--forest)" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M52 61 107 25H320L269 61Z" fill="var(--sage)"/>
+      <path d="M269 61 320 25 333 172 281 216Z" fill="var(--sage)"/>
+      <path d="M52 61H269L281 216H39Z" fill="var(--paper)"/>
+      <path d="M33 213H287V224H33Z" fill="var(--sage)"/>
+    </g>
+    <g fill="none" stroke="var(--green)" stroke-width="1.5">
+      <path d="M39 235V250M281 235V250M39 243H281M339 25H355M339 224H355M349 25V224"/>
+      <path d="M44 52 99 16M39 46 48 58M95 10 103 22"/>
+    </g>
+    <g fill="var(--forest)" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+      <text x="159" y="263">28.75 in long</text>
+      <text x="369" y="126" transform="rotate(-90 369 126)">18.25 in high</text>
+      <text x="55" y="29" transform="rotate(-33 55 29)">16 in</text>
+      <text x="160" y="201">Lid is the working floor</text>
+    </g>
+  </svg>
+  <figcaption><p><strong>Homz 112 qt (106 L).</strong> The catalog’s exterior dimensions are <strong>${homzExterior}</strong> (length × depth × height). Measure the clear space inside the inverted tote and the flat area on its long wall before marking the holes.</p></figcaption>
+</figure>`;
+
 const layoutDiagram = `<figure class="box-figure">
   <svg viewBox="0 0 440 300" role="img" aria-labelledby="sab-layout-title">
     <title id="sab-layout-title">Five-inch layout. The two cut centers are 13 inches apart and 5 inches above the inside floor, centered on the flat panel. The dashed outlines are the flaps.</title>
@@ -366,6 +390,19 @@ export function stillAirBoxPage() {
   </section>
 
   <section class="lab-section">
+    ${sectionHeading('sab-homz', '', 'Your 112 qt Homz tote')}
+    <p>Use this tote if it passes the fit checks below. Its size makes it a good candidate for quart grain jars, agar plates, broth jars, and vials on your oyster and lion’s mane bench.</p>
+    ${homzDiagram}
+    <ul class="sab-checks">
+      <li><strong>Check room and visibility.</strong> Empty the tote and set it upside down on its lid. Check for ${boxMinimum} and at least 4 in above your tallest capped jar. From your chair, check that you can see the edge of an agar dish and read a jar label through the plastic under your bench light. Rehearse lifting a jar lid and holding your longest tool.</li>
+      <li><strong>Tape up the 5 in layout first.</strong> Find the midpoint of the usable flat area on the long wall. Mark centers 6½ in to either side of that midpoint and 5 in above the working face of the lid. That puts the openings 13 in apart, with their bottom edges 2½ in above the floor. Check for 22 in of usable flat width and flat wall up to the 10 in mark for the two 8 × 8 in flaps. Try the opposite long wall if a rib or latch interferes.</li>
+      <li><strong>Test the cuff fit before cutting.</strong> Use removable elastic cuffs and weighted flaps. Start with 5 in openings. A 6 in opening would need a larger cuff skirt and a flap at least 9 in wide to keep the same overlap. If you need the 4 in option to clear the wall, try it with a gloved hand and cuff in cardboard first.</li>
+    </ul>
+    <p class="chips"><a class="chip" href="#still-air-box/build">Open the cut and assembly diagrams</a><a class="chip" href="#cards/sab">Print the build card</a></p>
+    ${sourcesLine('homz112')}
+  </section>
+
+  <section class="lab-section">
     ${sectionHeading('sab-build', '05 / BUILD', 'Build the covered still-air box', 'Measure your tote, mark the ports, cut the plastic, and rehearse at your bench.')}
     ${buildGuide()}
     <p class="chips"><a class="chip" href="#cards/sab">Print the build card</a><a class="chip" href="#starter-lab/lids">Make the jar lids</a></p>
@@ -415,7 +452,7 @@ export function sabCard() {
   return `<article class="session-card sab-card" id="card-sab" data-card="sab" aria-labelledby="card-sab-title">
     <header class="sc-head">
       <h2 id="card-sab-title">${sabTitle}</h2>
-      <p class="sc-when">For a rigid clear tote you already own. Each arm hole gets an elastic cuff and a weighted outer flap, the design that tested cleanest.</p>
+      <p class="sc-when">Your Homz 112 qt tote is ${homzExterior} outside. Invert it on its lid and check the working area before cutting.</p>
     </header>
     <div class="sc-cols">
       <section class="sc-block">
@@ -440,6 +477,6 @@ export function sabCard() {
       <a class="button secondary" href="#still-air-box/build">The illustrated build guide</a>
       <a class="chip" href="#purchase">Shopping list</a>
     </div>
-    ${sourcesLine('sabStudy', 'sabBuild')}
+    ${sourcesLine('sabStudy', 'sabBuild', 'homz112')}
   </article>`;
 }

@@ -122,6 +122,7 @@ const baseSources = {
   rake1978: ['Appl. Environ. Microbiol. (1978) · Crossdrafts and safety cabinet protection', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC291215/'],
   fidler2021: ['Anesthesiology (2021) · Aerosol leakage from barrier boxes', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7687877/'],
   sabUse: ['North Spore · How to use a still-air box', 'https://northspore.com/blogs/the-black-trumpet/how-to-use-a-nocbox-still-air-box'],
+  homz112: ['Homz catalog · 112 qt latching clear storage tote dimensions', 'https://assets.unilogcorp.com/187/ITEM/DOC/homz_103109710_Catalog.pdf#page=14'],
   drillSafety: ['CCOHS · Powered hand drill safety', 'https://www.ccohs.ca/oshanswers/safety_haz/power_tools/drills.html'],
   plasticJigsaw: ['Bosch · Jigsaw blades for polypropylene and polyethylene', 'https://www.bosch-professional.com/gb/en/pro-plastics-pp-clean-t102d-jigsaw-blade-3076986-ocs-ac/'],
   lidStepBit: ['Klein Tools · Step bits for thin plastic', 'https://data.kleintools.com/sites/all/product_assets/documents/brochures/klein/82771_VACO_step_drill_bits_sellsheet.pdf'],

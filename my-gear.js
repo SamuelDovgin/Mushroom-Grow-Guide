@@ -28,7 +28,7 @@ const screwTop = bestRow('bucket-lid').top[2];
 
 export const gear = {
   // Still-air box
-  'clear-tote': ['have', 'You have a box shell.'],
+  'clear-tote': ['have', 'Your 112 qt Homz latching clear tote is the still-air box shell.', ['homz112']],
   'sab-covers': ['have', amazonOrder],
   'hole-saw': ['skip', 'You’re making the arm holes another way.'],
   'sab-bags': ['have', 'Your own gallon bags.'],

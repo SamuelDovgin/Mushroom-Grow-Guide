@@ -17,7 +17,7 @@ const shortcuts = [
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
   ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with the best value overall from any store and Amazon’s best value and cheapest for every item.', '#purchase/best'],
-  ['box', 'Build the still-air box', 'Measure your tote, cut the arm holes, and fit the cuffs and weighted flaps.', '#still-air-box/build'],
+  ['box', 'Build the still-air box', 'Check the fit of your 112 qt Homz tote and see where to mark the arm holes.', '#still-air-box/homz'],
   ['jar', 'Make your jar lids', 'Lay out and drill the plastic lids for broth and grain jars.', '#starter-lab/lids'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
