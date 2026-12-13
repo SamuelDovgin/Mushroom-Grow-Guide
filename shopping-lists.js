@@ -25,7 +25,7 @@ const planBucket = Math.round(perLb('sterile-grain') * oysterSpawnLb) + pellets;
 const bench = ['Still-air box and tools', 'now', [
   ['clear-tote', 1, 'Becomes the shell of the still-air box. Reuse a suitable tote if you have one.'],
   ['sab-covers', 1, 'Two become the elastic cuffs on the arm holes.'],
-  ['hole-saw', 1, 'A 4 in saw with its arbor cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.'],
+  ['hole-saw', 1, 'This listing fits the 4 in layout. Check the <a href="#still-air-box/build">5 in and 4 in templates</a> before picking a saw or using the jigsaw method.'],
   ['alcohol', 1, 'A 32 oz bottle for the box, gloves, jar tops and ports. 70% works better than 91% or 99%.'],
   ['gloves', 1, 'Easier to keep clean than skin.'],
   ['scalpels', 1, 'One per session, straight from the wrapper.'],
@@ -43,8 +43,8 @@ const agar = ['Agar plates and the vault, made at home', 'now', [
 ]];
 const lids = ['Broth jars, with lids you make', 'now', [
   ['pint-jars', 1, 'Two broth jars, two agar jars, one to stand the vials in, and grain jars.'],
-  ['injection-ports', 1, 'Drill a small hole in a canning lid and stick a port over it: a needle goes through and it reseals.'],
-  ['lid-filters', 1, 'Drill a ¼-inch hole and stick a 0.22 µm filter over it, so the jar breathes but keeps spores out.'],
+  ['injection-ports', 1, 'Center the port over its own hole in a steam-rated lid. See the <a href="#starter-lab/lids">lid drilling and assembly guide</a>.'],
+  ['lid-filters', 1, 'Center the filter over its own ¼ in hole. Check the package for the drilling dimensions and steam rating.'],
   ['stir-plate', 1, 'Optional: stirs the broth so it stays even and draws cleanly. A daily swirl works too.']
 ]];
 // Making your own grain adds the lidded buckets that hold the bulk rye.
@@ -97,7 +97,7 @@ export const listVariants = [
     groups: [bench, agar, lids,
       ['Grain jars, made in a pressure canner', 'now', [
         ['canner', 1, `Holds 15 psi, so quart jars of grain get ${G.cannerMinutes} minutes, as GroCycle’s method does. Seven quarts a load.`],
-        ['mason-jars', 1, 'Quart jars for grain, with lids you drill the same way.'],
+        ['mason-jars', 1, 'Quart jars for grain, with <a href="#starter-lab/lids">lids you drill the same way</a>.'],
         ['rye-azure', 1, `Soak about ${G.soakHours} hours, simmer ${G.simmerMin} minutes, let the surface dry, and fill to ${G.headroomIn} inches below the rim. Weigh out finished spawn by species.`],
         ['integrator-strips', 1, 'Optional for a canner: one in the first load confirms the middle of a full jar gets there.']
       ]],

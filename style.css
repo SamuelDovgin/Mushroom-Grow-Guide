@@ -716,7 +716,8 @@ tr.is-pick>th,tr.is-pick>td{background:#eef4e6}
   .chain li+li::before{display:none}
 }
 @media (max-width:760px){
-  .lab-card-grid,.lab-recipe-grid,.compare-pair,.rule-321,.box-figure,.kit-groups{grid-template-columns:1fr}
+  .lab-card-grid,.lab-recipe-grid,.compare-pair,.rule-321,.box-figure,.kit-groups{grid-template-columns:minmax(0,1fr)}
+  .lab-card-grid .callout{overflow-wrap:anywhere}
   .kit-group:nth-child(odd){border-right:0}
   .decision-grid{grid-template-columns:1fr 1fr}
   .proscons{grid-template-columns:1fr}
@@ -767,12 +768,15 @@ tr.is-pick>th,tr.is-pick>td{background:#eef4e6}
   .tier-facts{grid-template-columns:1fr}
   .kit-item{grid-template-columns:1fr}
   .decision-grid{grid-template-columns:1fr}
-  .kit-meta{grid-auto-flow:column;justify-content:start;justify-items:start;align-items:center;gap:.6rem;text-align:left}
+  .kit-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;text-align:left}
   .kit-total{justify-items:start;text-align:left;width:100%}
   .fields,.metrics{grid-template-columns:1fr}
   .lab-detail,.lab-card summary{padding-inline:.95rem}
   .steps>li{padding-left:3.2rem}
   .steps>li::before{left:.85rem}
+  .build-steps>li{padding-inline:.85rem}
+  .build-steps>li>h3{padding-left:2.35rem;min-height:1.75rem}
+  .build-steps .box-figure{padding:.75rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}

@@ -16,12 +16,12 @@ const sections = [
 // [catalog id, on the list by default, what it is for]. Unticked rows are things most homes already have.
 const parts = [
   ['sab-covers', true, 'Two become the cuffs. Keep the rest as spares.'],
-  ['hole-saw', true, 'A 4 in saw with its arbor cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.'],
+  ['hole-saw', true, 'This listing is the 4 in fallback. Match the saw to your template, or use the jigsaw method below.'],
   ['sab-bags', false, 'Two become the hanging flaps. Most kitchens have them.'],
   ['sab-tape', false, 'Holds the cuff skirts and the top edge of each flap.']
 ];
 export const sabPartIds = parts.map(([id]) => id);
-const gather = 'A drill, two clamps, scrap wood, safety glasses, a tape measure, a marker, scissors, a utility knife or sandpaper for the cut edges, cardboard and printer paper for templates, and two smooth metal weights about 6 in long, such as old butter knives.';
+const gather = 'A variable-speed drill and the cutting tool you choose, clamps, scrap wood, safety glasses, a ruler and square, a marker, scissors, 180–220 grit sandpaper, cardboard and paper for templates, and two smooth blunt weights about 6 in long.';
 
 // What the parts on the list by default cost: the cuffs and the saw.
 export const sabKitCents = () => parts.filter(([, on]) => on).reduce((sum, [id]) => sum + catalog.get(id)[3], 0);
@@ -48,24 +48,21 @@ function partsForm(idPrefix) {
 }
 
 /* ---------- Sizes ---------- */
-// [part, size]. One list for the guide and the card.
-const specs = [
-  ['Holes', '4 in (10.2 cm) across, a common saw size close to the study’s 11 cm ports. If your gloved hand won’t pass through a 4 in test hole in cardboard, cut 5 in (12.7 cm) holes with a 5 in saw.'],
-  ['Spacing', 'Centers 12–14 in apart, where your forearms fall when you sit at the box. Too wide is kinder to your shoulders than too narrow.'],
-  ['Height', 'Centers about 4½ in above the lid you stand the box on (5 in for 5 in holes), so each hole clears the tote’s rim.'],
-  ['Wall space', 'A flat stretch of front wall about 20 in wide and 7 in tall, just above the rim, fits two 4 in holes 13 in apart with their flaps. Allow 21 × 8 in for 5 in holes.'],
-  ['Cuffs', 'One shoe cover per hole with the sole cut off. The elastic sits in the middle of the hole and at least ¾ in of skirt is taped down beyond the cut edge all round.'],
-  ['Flaps', 'One gallon freezer bag per hole, zipped shut. Tape the top edge only, about 1½ in above the hole. It should hang at least 1 in below the hole and 1½ in past each side.'],
-  ['Weights', 'A smooth, blunt metal piece about 6 in long, taped inside each bag along its bottom seam. The study glued a glass rod inside a clear bag.']
+const portDimensions = [
+  ['Circular opening, width × height', '5 × 5 in (12.7 × 12.7 cm)', '4 × 4 in (10.2 × 10.2 cm)'],
+  ['Center above the working floor', '5 in', '4½ in'],
+  ['Bottom and top of each opening above the floor', '2½ and 7½ in', '2½ and 6½ in'],
+  ['Flat front needed at 13 in center spacing', '22 in wide, flat up to the 10 in mark', '21 in wide, flat up to the 9 in mark'],
+  ['Finished flap, width × hanging drop', '8 × 8 in', '7 × 7 in'],
+  ['Flap hinge and bottom hem above the floor', '9 and 1 in', '8 and 1 in']
 ];
-const specList = () => `<dl class="sab-specs">${specs.map(([part, size]) => `<div><dt>${part}</dt><dd>${size}</dd></div>`).join('')}</dl>`;
-
-const buildSteps = [
-  ['Mock it up in paper', 'Cut a 4 in hole in a piece of cardboard and push a gloved hand through it; if it is a squeeze, plan on 5 in holes. Turn the tote upside down on its lid. Cut two paper circles that size and two 9 × 10 in paper flaps, and tape them to the front wall. Sit as if you were working, check your reach, and move them until your forearms rest naturally. Check that the flaps clear each other and the lid, and hold a shoe cover against a circle to see that its skirt reaches past the edge.'],
-  ['Cut the holes', 'Mark both centers. Clamp scrap wood behind the first mark, put on safety glasses, and start the saw’s pilot bit on the mark. Drill slowly with light pressure and let the teeth do the work; some clear totes are brittle and crack if forced. Smooth both rims with sandpaper or a knife, then wash out the chips and dry the box.'],
-  ['Tape on the cuffs', 'Cut the sole off each shoe cover, keeping the elastic opening and enough material for the skirt. Center the elastic over a hole from the outside, spread the skirt flat around it, and tape the edge down with overlapping strips. A gloved hand should pass through and the elastic should close on your forearm without pulling the wall.'],
-  ['Hang the flaps', 'Tape a weight inside each freezer bag along its bottom seam, press out the air and zip it shut. Tape the zipper edge to the wall above the hole, top edge only, and leave the sides and bottom free.'],
-  ['Do a dry run', 'Slide your arms in under the flaps. Open an empty jar, then move an empty Petri dish from one end of the floor to the other six times, as the study did. The box should not shift, and both flaps should drop back over the cuffs when your arms come out.']
+const boxMinimum = '20 in long × 12 in deep × 12 in high inside';
+const buildCardSteps = [
+  ['Check the tote upside down', `Start at ${boxMinimum} and leave at least 4 in above the tallest capped jar. Flat front and reach matter too.`],
+  ['Mark the wall', 'Measure up from the working face of the lid. Mark centers 6½ in either side of the flat panel midpoint. Tape up paper circles and flaps and check reach from your chair.'],
+  ['Cut and smooth', 'Secure the shell, support the wall and wear eye protection. Cut with a supported hole saw or a jigsaw blade rated for the plastic. Sand the rims, wash out chips and dry.'],
+  ['Fit cuffs and weighted flaps', 'Tape each opened shoe cover all around the rim, leaving its elastic free. Tape a blunt weight inside each bag, fold to size, then tape the top hinge to the tote.'],
+  ['Dry run with empty equipment', 'Open a quart jar, reach both sides and withdraw each arm. The tote stays put and both flaps fall closed without snagging.']
 ];
 
 /* ---------- The study ---------- */
@@ -105,7 +102,7 @@ const item = id => catalog.get(id);
 // [option, cost, walls, arm ports, evidence, verdict, fit class, fit words]
 function options() {
   const kit = sabKitCents();
-  const tent = item('sab-tent'), box = item('still-air'), hood = item('hood'), tote = item('clear-tote');
+  const tent = item('sab-tent'), box = item('still-air'), hood = item('hood');
   return [
     ['Covered tote, built from yours', `${money(kit)} in parts`, 'Rigid, clear', 'Elastic cuff and a weighted outer flap on each hole', 'The tested design: as clean as a sealed glovebox in the study, with free arms.', 'Build this.', 'fit-best', 'Best'],
     ['Open-hole tote', `${money(0)} if you own the tote`, 'Rigid, clear', 'Two open holes', 'Tested, and no better than the cuffs-only box: close to room air on the sampler.', 'Add the cuffs and flaps. It is the same box plus the parts above.', 'fit-skip', 'Upgrade it'],
@@ -113,7 +110,7 @@ function options() {
     [`NocBox (${box[4]})`, money(box[3]), 'Collapsible', 'Fabric sleeves with drawstrings', 'Untested.', 'Fabric sleeves instead of elastic, at about twice the price, with the same open question.', 'fit-ok', 'If it must fold'],
     ['Sealed glovebox', 'None sold by the mycology shops checked', 'Rigid', 'Gloves sealed into the ports', 'A sealed glovebox matched the covered tote in the study.', 'No cleaner than the covered tote for this plan, and gloves slow fine work.', 'fit-skip', 'Skip'],
     [`HEPA flow hood (${hood[4]})`, money(hood[3]), 'Open front', 'None: filtered air blows across the work', 'A different tool, for frequent large batches.', 'Skip at this scale.', 'fit-skip', 'Skip'],
-    ['No tub yet?', `${money(tote[3])} for the ${tote[2]}`, 'Rigid, clear', 'Build the covered box', 'Close to the study’s 67 L tote.', `Buy the tote and build. <a href="#still-air-box/no-tub">Tote choices</a>`, 'fit-best', 'Best']
+    ['No tub yet?', `From ${money(item('tote-big')[3])} in the catalog`, 'Rigid, clear', 'Build the covered box', 'Check the flat front width and actual inside height.', `Measure before buying. <a href="#still-air-box/no-tub">Tote choices</a>`, 'fit-ok', 'Check fit']
   ];
 }
 
@@ -158,6 +155,50 @@ const care = [
 ];
 
 /* ---------- The diagram ---------- */
+const layoutDiagram = `<figure class="box-figure">
+  <svg viewBox="0 0 440 300" role="img" aria-labelledby="sab-layout-title">
+    <title id="sab-layout-title">Five-inch layout. The two cut centers are 13 inches apart and 5 inches above the inside floor, centered on the flat panel. The dashed outlines are the flaps.</title>
+    <rect x="32" y="25" width="376" height="235" rx="12" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
+    <path d="M32 245H408" stroke="var(--forest)" stroke-width="2"/>
+    <path d="M220 33V245" stroke="var(--line-strong)" stroke-dasharray="5 4"/>
+    <g fill="none" stroke="var(--green)" stroke-dasharray="5 4">
+      <rect x="57" y="105" width="124" height="124" rx="3"/>
+      <rect x="259" y="105" width="124" height="124" rx="3"/>
+    </g>
+    <g fill="var(--sage)" stroke="var(--forest)" stroke-width="2">
+      <circle cx="119" cy="168" r="39"/><circle cx="321" cy="168" r="39"/>
+    </g>
+    <path d="M119 129V73M321 129V73M119 80H321M113 168H125M119 162V174M315 168H327M321 162V174M360 168H395M388 168V245M382 245H394" fill="none" stroke="var(--green)" stroke-width="1.7"/>
+    <g fill="var(--forest)" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+      <text x="220" y="56">Flat panel midpoint</text>
+      <text x="220" y="74">13 in</text>
+      <text x="119" y="192">Ø 5 in</text><text x="321" y="192">Ø 5 in</text>
+      <text x="400" y="213" transform="rotate(-90 400 213)">5 in</text>
+      <text x="220" y="280">Working floor · zero height</text>
+    </g>
+  </svg>
+  <figcaption><p><strong>Figure 1. Mark the working side.</strong> From the midpoint of the usable flat wall, measure 6½ in left and right. Measure up from the surface the jar sits on. The circles are the cuts. The dashed rectangles show where the flaps need to hang.</p></figcaption>
+</figure>`;
+
+const cutDiagram = `<figure class="box-figure">
+  <svg viewBox="0 0 420 175" role="img" aria-labelledby="sab-cut-title">
+    <title id="sab-cut-title">For the hole saw, a pilot passes through the supported tote wall into scrap wood. For the jigsaw, the starter hole and blade are inside the marked cut, with clear space behind the blade.</title>
+    <g fill="var(--sage)" stroke="var(--forest)" stroke-width="1.8">
+      <path d="M22 91H191V100H22Z"/>
+      <rect x="229" y="15" width="168" height="110" rx="6"/>
+      <circle cx="313" cy="69" r="52" fill="var(--paper)" stroke-dasharray="4 4"/>
+      <circle cx="285" cy="69" r="6" fill="var(--clay)"/>
+      <path d="M106 28V109M64 85V53H149V85M85 53V44H128V53" fill="none"/>
+      <path d="M32 100H181V127H32Z" fill="#e5d6b9"/>
+    </g>
+    <g fill="var(--forest)" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+      <text x="106" y="147">Hole saw · backing block</text>
+      <text x="313" y="147">Jigsaw · starter in the waste</text>
+    </g>
+  </svg>
+  <figcaption><p><strong>Figure 2. Support the cut.</strong> Back the wall directly for a hole saw. For a jigsaw, support the wall beside the circle so the blade can travel through it without hitting a clamp, wood, or the bench.</p></figcaption>
+</figure>`;
+
 const diagram = `<figure class="box-figure sab-figure">
   <svg viewBox="0 0 560 330" role="img" aria-labelledby="sab-svg-title">
     <title id="sab-svg-title">Front view of a clear tote upside down on its lid. Each of the two arm holes has an elastic cuff taped around it and a clear, weighted flap hanging over it from a strip of tape along its top edge.</title>
@@ -191,7 +232,7 @@ const diagram = `<figure class="box-figure sab-figure">
     </g>
     <path d="M280 37 L280 46" stroke="var(--forest)" stroke-width="2"/>
   </svg>
-  <figcaption><ol class="box-key">
+  <figcaption><p><strong>Figure 3. Assemble the covers.</strong></p><ol class="box-key">
     <li><strong>Rigid clear tote, upside down.</strong> Its base is the roof, so you can see straight in.</li>
     <li><strong>The lid is the floor.</strong> Lift one side of the box to load it.</li>
     <li><strong>Elastic cuff.</strong> A shoe cover with the sole cut off: the elastic sits in the middle of the hole and the skirt is taped around it.</li>
@@ -200,22 +241,79 @@ const diagram = `<figure class="box-figure sab-figure">
   </ol></figcaption>
 </figure>`;
 
+const floorDiagram = `<figure class="box-figure">
+  <svg viewBox="0 0 420 260" role="img" aria-labelledby="sab-floor-title">
+    <title id="sab-floor-title">Top view of the dry run. A closed quart jar and plates sit in the center of the floor. Wrapped supplies sit to one side. Leave the front clear for both arms.</title>
+    <rect x="25" y="22" width="370" height="208" rx="11" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
+    <rect x="58" y="67" width="80" height="28" rx="4" fill="var(--sage)" stroke="var(--green)"/>
+    <circle cx="213" cy="94" r="28" fill="var(--sage)" stroke="var(--forest)" stroke-width="2"/>
+    <circle cx="296" cy="107" r="21" fill="var(--sage)" stroke="var(--forest)" stroke-width="2"/>
+    <path d="M119 225V171m-8 9 8-9 8 9m174 45v-54m-8 9 8-9 8 9" stroke="var(--green)" stroke-width="2" fill="none"/>
+    <path d="M84 230h70m112 0h70" stroke="var(--clay)" stroke-width="6" stroke-linecap="round"/>
+    <g fill="var(--forest)" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+      <text x="98" y="55">Tools</text><text x="213" y="99">Jar</text><text x="296" y="147">Dish</text>
+      <text x="210" y="202">Clear reach</text><text x="210" y="253">You sit here</text>
+    </g>
+  </svg>
+  <figcaption><p><strong>Figure 4. Test the working space.</strong> Reach both sides without lifting your elbows or pushing on the cuffs. Make sure you can open the tallest jar and lift a dish lid with the equipment arranged as you’ll actually use it.</p></figcaption>
+</figure>`;
+
+const portTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-label="The two arm-hole layouts">
+  <table class="oyster-table stack-table"><caption>Cut and flap dimensions at the starting height</caption>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">5 in · first choice</th><th scope="col">4 in · compact option</th></tr></thead>
+  <tbody>${portDimensions.map(([part, standard, compact]) => `<tr><th scope="row">${part}</th><td data-label="5 in">${standard}</td><td data-label="4 in">${compact}</td></tr>`).join('')}</tbody>
+  </table></div>`;
+
+function buildGuide() {
+  return `<p class="callout"><strong>Start with the tote you own and the 5 in layout.</strong> Keep the original lid as the floor. Cut two round openings on the long side, 13 in apart on center and 5 in up from the working floor. Fit an elastic cuff and a weighted clear flap on each. Use the 4 in layout if the 5 in layout will crowd the wall and the smaller template passes the hand-fit test.</p>
+    <ol class="steps build-steps">
+      <li><h3>Measure the shell in working position</h3>
+        <p>Turn the clear tote upside down on its lid on the table you’ll use. Inside, start at <strong>${boxMinimum}</strong> (about 51 × 30 × 30 cm). Length runs left to right along the ports. Depth runs front to back. Height runs from the inside floor to the lowest part of the roof above your work. Measure the usable rectangle on the floor inside the lip, and account for the way the walls narrow toward the roof.</p>
+        <p>If buying, aim closer to 24–30 in long × 15–18 in deep × 15–18 in high inside, or use your measured fit if the existing tote passes. Leave at least 4 in above the tallest capped jar as a starting allowance for your hand and lid. A vertical syringe can need more room, so rehearse with the longest tool you’ll hold. Racks count against that headroom. A rigid wall, clear sightline and steady base matter more than the tote’s advertised capacity.</p>
+        <p>These dimensions are fit targets for your jars, plates and tools. The 2021 study used an upside-down 67 L tote and described 11 cm ports in its design.</p>
+      </li>
+      <li><h3>Mark both arm holes and test the layout</h3>
+        ${layoutDiagram}
+        ${portTable()}
+        <p>Start at 13 in center to center. From your actual chair, 12–14 in is a reasonable range if your shoulders and wrists sit more naturally there. Mark each center half that distance from the midpoint. On a 22 in flat panel, the default marks are 4½ and 17½ in from its left edge. For a 5 in layout, allow at least the center spacing plus 9 in of flat width. For 4 in holes, allow the spacing plus 8 in. This leaves room for the flaps and roughly 2 in of flat wall outside each outer cut edge.</p>
+        <p>Transfer the line of the lid’s inside floor to the outside with a square. Measure straight up from that line to each center, even if the tote wall slopes. Draw your paper circles with a compass set to a 2½ in radius for the 5 in cuts or 2 in for the 4 in cuts. Check the cut and tape land for ribs, handles, latches and rounded corners. Keep the hole at least 1 in from the nearest rim or rib. If a rib forces a height change, shift the paper circles and flaps together and repeat the seated test. Try the opposite long wall if you run out of flat space.</p>
+        <p>Try both gloved hands in two cardboard holes taped at the same height and spacing. One at a time, pass a loosely closed hand and the widest part of your forearm through. Hold a cut test cuff against the template to check reach and snugness. Tape up the actual paper flap sizes on the tote and confirm both hems clear the floor, latches and one another. Keep the wall intact until all three checks pass.</p>
+      </li>
+      <li><h3>Cut, deburr, and wash</h3>
+        ${cutDiagram}
+        <p>Take the lid off, lay the working wall facing up, and stabilize the shell with blocks and clamps. Wear safety glasses and keep hands clear of the back of the cut. Test on comparable scrap first if you have it. Keep the alcohol and clean-bench supplies elsewhere during fabrication.</p>
+        <p><strong>With a hole saw.</strong> Use the marked diameter, a matching arbor and pilot bit, and a drill rated for that saw size. Clamp a flat scrap board firmly behind the wall. Start the pilot square to the panel and use the saw maker’s speed guidance for plastic. Feed lightly, especially at breakthrough. Release the trigger if the saw snags. Disconnect power before clearing the cutter.</p>
+        <p><strong>Without a large hole saw.</strong> A variable-speed jigsaw with a curve-cutting blade rated for the tote’s plastic works if the shoe can sit flat on the panel. Drill a starter hole entirely inside each circle, large enough for the blade. With the underside clear along the cut, start in the waste, then follow the inside edge of the line with the shoe flat. Pause if the wall vibrates or the plastic starts to melt. Start with one opening and inspect it before cutting the second.</p>
+        <p>Sand both faces of each rim until a cloth passes without snagging. Check for cracks or a thin rim that flexes under hand pressure. Wash with dish soap, rinse off all dust and chips, and dry the shell before applying tape.</p>
+      </li>
+      <li><h3>Fit the elastic cuffs and weighted flaps</h3>
+        ${diagram}
+        <p><strong>Cuffs.</strong> With scissors, remove the solid sole from a new elastic shoe cover, keeping the elastic and a wide ring of film. Center the elastic over the opening on the outside. Spread the skirt so it reaches at least ¾ in beyond the cut all the way around. Tape the perimeter with overlapping strips. Leave the elastic and gathered film free to move.</p>
+        <p><strong>Flaps.</strong> Tape a smooth, blunt weight about 6 in long inside each clear gallon bag along its bottom seam. Flatten and zip the bag shut. Fold excess width behind each side and tape the folds to the bag. Fold excess drop at the top to make the hinge. Use the finished dimensions in the table. Each flap should cover the hole by 1½ in on both sides and above and below. Tape just the hinge to the wall so an arm can slide up underneath, with the weighted hem about 1 in above the floor.</p>
+      </li>
+      <li><h3>Set up the bench and rehearse with empty equipment</h3>
+        ${floorDiagram}
+        <p>Put the box on the level table away from vents. Seat the shell on its lid with the latches free so you can briefly lift one side to load it. Arrange the tallest empty jar, a dish and wrapped tools inside. Use a light outside the box if you need it. From your chair, lift the jar lid, reach across the work area, then slowly withdraw each arm. Both flaps should fall flat by themselves and the shell should stay put.</p>
+        <p>If the wall follows your forearms, loosen or recenter the cuff. If a flap rests on the rim or catches the other flap, shorten or refold it. If reach or overhead clearance still feels tight, go back to the fit checks before doing open work. After the dry run, use the <a href="#still-air-box/use">session setup and cleaning routine</a> before opening any cultures. Keep flame and hot tools away from alcohol and the box.</p>
+      </li>
+    </ol>`;
+}
+
 /* ---------- Tote choices ---------- */
 // [catalog id, what makes it a fit]
 const totes = [
-  ['clear-tote', 'Nearly the study’s 67 L box, 16½ in tall, with a clear base and a clear lid. The guide’s pick if you have nothing suitable.'],
-  ['tote-big', 'About 100 L and long, with room for a pot of jars or a row of plates. Only 13 in tall, with a white lid that becomes the floor. Check the front wall is flat where the holes go.']
+  ['clear-tote', 'Tall and clear. Its listed exterior length is only about 22 in, so the flat panel may be too narrow for the default layout. Check the compact layout in person.'],
+  ['tote-big', 'A longer shell to measure first. The maker lists 12 in of inside height. Test your tallest jar and tool before buying, and look for a taller shell if you use a syringe upright.']
 ];
 
 /* ---------- The page ---------- */
 export function stillAirBoxPage() {
-  const kit = sabKitCents();
   return `<section class="panel guide-intro" id="sab-answer">
     <h2>The short answer: build the covered box</h2>
-    <p>Turn the rigid clear tote you already own into the one still-air box design with a controlled test behind it: an elastic cuff and a weighted outer flap on each arm hole. Sprayed inside with 70% alcohol, it held airborne microbes as low as a sealed glovebox in a 2021 study, and your arms stay free. The parts cost about ${money(kit)}, most of it a hole saw you keep.</p>
+    <p>Turn the rigid clear tote you already own into a covered still-air box. Fit each opening with an elastic cuff and a weighted outer flap. Kosel and Ropret tested this arrangement in 2021. The parts list includes a hole saw, and the build shows a jigsaw option if you already have one that fits.</p>
     <p>Buy a box only if you can’t cut plastic or need one that folds flat. No bought box has been tested, and their elastic cuffs alone did nothing measurable in the study, so add the same weighted flaps to one.</p>
     <dl class="metrics sab-metrics">
-      <div><dt>Parts for a tote you own</dt><dd>${money(kit)}</dd></div>
+      <div><dt>Cuffs and 4 in saw</dt><dd>${money(sabKitCents())}</dd></div>
       <div><dt>A bought box, best value</dt><dd>${money(catalog.get('sab-tent')[3])}</dd></div>
       <div><dt>Matters as much as the box</dt><dd>The alcohol spray</dd></div>
     </dl>
@@ -250,13 +348,13 @@ export function stillAirBoxPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('sab-tub', '03 / YOUR TUB', 'Check the tub you have', 'Five things to check before you cut. A tub that fails one is still worth a mock-up in paper.')}
+    ${sectionHeading('sab-tub', '03 / YOUR TUB', 'Check the tub you have', 'Use the inside working dimensions and the actual flat cutting area.')}
     <ul class="sab-checks">
       <li><strong>Rigid.</strong> Press the walls: they shouldn’t bow, or the cuffs will tug the box around as you work. The study used a rigid storage tote.</li>
       <li><strong>Clear base and front.</strong> The base becomes the roof. A frosted or tinted one makes the box dim.</li>
-      <li><strong>About 60–110 liters (64–116 quarts).</strong> The study’s tote was 67 L. Fungi Academy prefers 80–110 quarts for elbow room.</li>
-      <li><strong>A flat front panel</strong> about 21 in wide and 9 in tall above the rim, clear of ribs and handles, for the holes and flaps.</li>
-      <li><strong>A lid that sits flat and snaps on.</strong> It becomes the floor and keeps the box from sliding.</li>
+      <li><strong>Working room.</strong> Start at ${boxMinimum}, with at least 4 in above your tallest capped jar. Check tool clearance and reach with your actual gear.</li>
+      <li><strong>A flat front panel.</strong> Start with 22 in of usable width and flat wall up to 10 in above the floor for the 5 in layout. The 4 in layout needs 21 in of width and 9 in of height. Keep the cuts and adhesive clear of ribs and handles.</li>
+      <li><strong>A lid that sits flat.</strong> It becomes the working floor. The shell should sit steadily while you can still lift one side to load it.</li>
     </ul>
     <p class="help">If the walls are curved or ribbed where the holes would go, turn the tub around and use the other long side, or see <a href="#still-air-box/no-tub">tote choices</a>.</p>
   </section>
@@ -268,12 +366,10 @@ export function stillAirBoxPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('sab-build', '05 / BUILD', 'Build it, step by step', 'Mock it up in paper first; the cutting takes minutes.')}
-    ${diagram}
-    ${specList()}
-    <ol class="steps">${buildSteps.map(([title, text]) => `<li><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol>
-    <p class="help">No drill? Fungi Academy melts the holes with a hot metal can at least 4 in across. If you do, work outdoors or by an open window, hold the can with pliers, and keep the box well away from alcohol until it has cooled and aired.</p>
-    ${sourcesLine('sabStudy', 'sabBuild')}
+    ${sectionHeading('sab-build', '05 / BUILD', 'Build the covered still-air box', 'Measure your tote, mark the ports, cut the plastic, and rehearse at your bench.')}
+    ${buildGuide()}
+    <p class="chips"><a class="chip" href="#cards/sab">Print the build card</a><a class="chip" href="#starter-lab/lids">Make the jar lids</a></p>
+    ${sourcesLine('sabStudyText', 'sabBuild', 'drillSafety', 'plasticJigsaw')}
   </section>
 
   <section class="lab-section">
@@ -304,9 +400,9 @@ export function stillAirBoxPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('sab-no-tub', '09 / NO TUB YET', 'Which tote to buy', 'Clear, rigid and about the study’s size. Either of these builds the same covered box.')}
+    ${sectionHeading('sab-no-tub', '09 / NO TUB YET', 'Which tote to check', 'Compare the listed sizes, then check the flat panel and working room in person.')}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Tote choices">
-      <table class="oyster-table stack-table"><caption>Two totes that fit the build</caption>
+      <table class="oyster-table stack-table"><caption>Two rigid clear totes to check</caption>
         <thead><tr><th scope="col">Tote</th><th scope="col">Size</th><th scope="col">Price</th><th scope="col">Why</th></tr></thead>
         <tbody>${totes.map(([id, why]) => { const [, name, pack, cents, retailer, url] = catalog.get(id); return `<tr><th scope="row"><a href="${url}">${name}</a></th><td data-label="Size">${pack}</td><td data-label="Price">${money(cents)} at ${retailer}</td><td data-label="Why">${why}</td></tr>`; }).join('')}</tbody>
       </table></div>
@@ -328,12 +424,12 @@ export function sabCard() {
       </section>
       <section class="sc-block sc-numbers">
         <h3>Sizes</h3>
-        ${specList()}
+        <dl class="sab-specs">${portDimensions.map(([part, standard, compact]) => `<div><dt>${part}</dt><dd><strong>5 in layout</strong> · ${standard}<br><strong>4 in layout</strong> · ${compact}</dd></div>`).join('')}</dl>
       </section>
     </div>
     <section class="sc-block sc-moves">
       <h3>Build and test</h3>
-      <ol>${buildSteps.map(([title, text]) => `<li><strong>${title}.</strong> ${text}</li>`).join('')}</ol>
+      <ol>${buildCardSteps.map(([title, text]) => `<li><strong>${title}.</strong> ${text}</li>`).join('')}</ol>
     </section>
     <section class="sc-block">
       <h3>Every session</h3>
@@ -341,7 +437,7 @@ export function sabCard() {
     </section>
     <div class="card-actions">
       <button class="button" type="button" data-print-card="sab">Print this card</button>
-      <a class="button secondary" href="#still-air-box">The still-air box guide</a>
+      <a class="button secondary" href="#still-air-box/build">The illustrated build guide</a>
       <a class="chip" href="#purchase">Shopping list</a>
     </div>
     ${sourcesLine('sabStudy', 'sabBuild')}

@@ -2,6 +2,7 @@ import { card, sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
 import { R, agarUse, rules } from './route.js';
 import { catalog, price, money, orderList, orderTotal, orderSpec, addItems } from './cart.js';
 import { sabKitCents } from './still-air-box.js';
+import { jarLidBuild } from './jar-lid-build.js';
 
 // Bench and methods: the detail behind the bench steps in the plan. Still-air box, 70% alcohol,
 // disposable tools, the Instant Pot Pro as the sterilizer, jars and lids, agar, broth and vials.
@@ -56,7 +57,7 @@ const potTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-
   <table class="oyster-table oyster-table-wide stack-table"><caption>What goes in the Instant Pot, and for how long</caption>
     <thead><tr><th scope="col">Item</th><th scope="col">How to load it</th><th scope="col">Time on High</th><th scope="col">Why that long</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Liquid culture broth</th><td data-label="How to load it">${R.broth.jarOz} oz jar holding less than ${R.broth.maxMl} mL, filtered injection-port lid on finger-tight with foil over it</td><td data-label="Time on High"><strong>${R.pot.minutes} min</strong></td><td data-label="Why that long">Plain broth is the easiest load: 15 minutes cleared ordinary microbes from 1.5 L of broth in 2018. The full cycle adds the spore-level margin.</td></tr>
+      <tr><th scope="row">Liquid culture broth</th><td data-label="How to load it">${R.broth.jarOz} oz jar holding less than ${R.broth.maxMl} mL, with a filtered injection-port lid fitted for steam according to its maker</td><td data-label="Time on High"><strong>${R.pot.minutes} min</strong></td><td data-label="Why that long">Plain broth is the easiest load: 15 minutes cleared ordinary microbes from 1.5 L of broth in 2018. The full cycle adds the spore-level margin.</td></tr>
       <tr><th scope="row">Vault vials</th><td data-label="How to load it">All ${R.bank.vials}, ${R.bank.vialFillMl} mL each, caps loosened a quarter turn, standing in a pint jar with foil over it</td><td data-label="Time on High"><span><strong>${R.pot.minutes} min</strong>, same run</span></td><td data-label="Why that long">Same evidence. Plain water is an easy load, but the vials are your long-term vault.</td></tr>
       <tr><th scope="row">Agar, if you pour your own</th><td data-label="How to load it">Up to ${R.agar.waterMl / R.agar.jars} mL in a pint jar (half full at most), foil over the mouth or the band backed off</td><td data-label="Time on High"><span><strong>${R.pot.minutes} min</strong>, same run or a second one</span></td><td data-label="Why that long">The only time that killed heat-resistant spore indicators in both Instant Pot studies. Agar made this way performed like autoclaved agar.</td></tr>
       <tr><th scope="row">Steel tools</th><td data-label="How to load it">Two layers of foil, standing upright in a jar</td><td data-label="Time on High">Ride along in the full run; at least 30 min on their own</td><td data-label="Why that long">Foil-wrapped tools were clean after 15 min; hinged scissors needed 30. That test used soil microbes, not spores.</td></tr>
@@ -127,11 +128,11 @@ const lidTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-
   <table class="oyster-table oyster-table-wide stack-table lid-table"><caption>Pick the lid by what is inside</caption>
     <thead><tr><th scope="col">What’s inside</th><th scope="col">Container</th><th scope="col">Lid</th><th scope="col">In the pot and after</th></tr></thead>
     <tbody>
-      <tr class="is-pick"><th scope="row">Broth: Jar A and Jar B</th><td data-label="Container">${R.broth.jarOz} oz wide-mouth jar, less than ${R.broth.maxMl} mL of broth</td><td data-label="Lid"><strong>Filtered injection-port lid</strong>: a 0.22 µm gas-exchange filter plus a self-healing port, ${money(price('lc-lid'))} for six</td><td data-label="In the pot and after">Finger-tight with foil over it. Inject and draw through the port without opening the jar. Keep the filter dry.</td></tr>
+      <tr class="is-pick"><th scope="row">Broth: Jar A and Jar B</th><td data-label="Container">${R.broth.jarOz} oz wide-mouth jar in the base plan, or your matching quart jar. Check that it fits the cooker upright.</td><td data-label="Lid"><strong>Filtered injection-port lid</strong> with a dry gas-exchange filter and a self-healing port.</td><td data-label="In the pot and after">Follow the maker’s instructions for steam and keep the jar from sealing airtight during the cycle. Keep the filter dry.</td></tr>
       <tr><th scope="row">Agar to pour</th><td data-label="Container">Wide-mouth pint jar, half full at most</td><td data-label="Lid">Foil, or the band backed off a little</td><td data-label="In the pot and after">Pour into plates in the still-air box once you can hold the jar.</td></tr>
       <tr><th scope="row">Vault vials</th><td data-label="Container">${R.bank.vialMl} mL screw-cap cryovials, standing in a pint jar</td><td data-label="Lid">Their own caps, loosened a quarter turn</td><td data-label="In the pot and after">Tighten every cap inside the box once cool.</td></tr>
       <tr><th scope="row">Backup slants</th><td data-label="Container">Bought pre-poured screw-cap tubes</td><td data-label="Lid">Their own caps</td><td data-label="In the pot and after">Never in the pot: they arrive sterile.</td></tr>
-      <tr><th scope="row">Grain</th><td data-label="Container">A bought sterile ${R.grain.bagLb} lb bag with an injection port and filter patch</td><td data-label="Lid">None</td><td data-label="In the pot and after">Never in the Pro. Dense grain needs a 15 psi canner, so the route buys it sterile.</td></tr>
+      <tr><th scope="row">Grain</th><td data-label="Container">Your quart jars or a bought sterile ${R.grain.bagLb} lb bag</td><td data-label="Lid">Filter plus injection port for grain jars you inoculate by syringe. The bag comes with its own filter and port.</td><td data-label="In the pot and after">Use the <a href="#plan/grain">pressure-canner grain route</a> for jars. A bought sterile bag is ready to use.</td></tr>
       <tr><th scope="row">Optional: no-pour agar</th><td data-label="Container">Shallow 4–8 oz jars, 15–25 mL of agar set in each</td><td data-label="Lid">A vented lid made for it</td><td data-label="In the pot and after">The agar sets in the jar, so nothing is poured; open it briefly in the box. Bulkier, with less surface than a plate.</td></tr>
     </tbody>
   </table></div>`;
@@ -283,10 +284,10 @@ export function starterLabPage() {
   </section>
 
   <section class="lab-section">
-    ${sectionHeading('starter-lids', '06 / JARS AND LIDS', 'Which jar and lid for each job', 'Pick the lid by what is inside. Only the two broth jars need the special lid.')}
+    ${sectionHeading('starter-lids', '06 / JARS AND LIDS', 'Make your plastic jar lids', 'Drill and assemble one lid for broth or grain, then test it before making the rest.')}
+    ${jarLidBuild()}
     ${lidTable()}
     <div class="lab-card-grid">
-      <div class="callout warn"><p><strong>A filter is not a pressure relief.</strong> The filtered lid lets the jar breathe while it grows, but it is not a valve. In the pot it goes on finger-tight, as its maker directs, and a jar is never pressure-cooked sealed tight.</p></div>
       <div class="callout"><p><strong>Keep the filter dry.</strong> A wet filter stops working and can wick contamination in. Swirl gently, draw from below the surface, and don’t tip the jar onto its lid. A <a href="#purchase/stir-plate">stir plate</a> is optional: put the bar in before sterilizing and run it slowly, with no heat. A gentle swirl once a day does the job too.</p></div>
     </div>
     ${sourcesLine('jarSupplies', 'liquidKit', 'lcReddit', 'noPourReddit', 'labskills')}
@@ -328,13 +329,13 @@ export function starterLabPage() {
         <table class="lab-table"><tr><td>Jar A, the parent jar</td><td>${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract</td></tr><tr><td>Jar B, the working jar</td><td>${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g light dry malt extract</td></tr><tr><td>Agar</td><td><strong>None</strong>: it must stay liquid</td></tr></table>
         <p>North Spore’s broth uses 2% malt plus 0.2% yeast instead (4 g malt and 0.4 g yeast per 200 mL). Both are working recipes; no study ranks them. The route uses the ${R.broth.maltPercent}% recipe everywhere, so keep it the same between batches.</p></div>
       <div class="lab-recipe-overview"><p class="lab-eyebrow">WHAT YOU NEED</p><h3>Jars and lids</h3>
-        <p>Two ${R.broth.jarOz} oz wide-mouth jars, each with a <strong>filtered injection-port lid</strong> (${money(price('lc-lid'))} for a pack of six, in the first order): a 0.22 µm gas-exchange filter plus a self-healing port, so you can inject and draw culture without opening the jar.</p>
+        <p>Two ${R.broth.jarOz} oz wide-mouth jars for the base plan, or matching quart jars if they fit the cooker. Each needs a filtered injection-port lid. <a href="#starter-lab/lids">Make the lids from your plastic caps</a> or use a compatible ready-made pair.</p>
         <p>Rather skip cooking broth? A sterile broth kit (${money(price('broth-kit'))}) replaces steps 1–5.</p></div>
     </div>
     <ol class="steps">
       <li><span class="when">Mix</span><h3>Dissolve the malt</h3><p>Stir the malt extract into warm distilled water until no clumps remain, then pour each jar’s amount. Malt dissolves easily; nothing needs to cook first.</p></li>
       <li><span class="when">Fill</span><h3>Stay under half full</h3><p>A ${R.broth.jarOz} oz jar holds about 470 mL, so keep each jar under ${R.broth.maxMl} mL. That leaves room to swirl and keeps hot broth from boiling over; the 2025 Instant Pot study kept its flasks no more than half full for exactly that reason.</p></li>
-      <li><span class="when">Cap</span><h3>Lid finger-tight, foil on top</h3><p>Screw the filtered lid on finger-tight, or as its maker directs for pressure cooking; the filter lets the jar breathe, and a jar must never be sealed airtight. Cover the lid with a square of foil to keep the filter dry and the port clean.</p></li>
+      <li><span class="when">Cap</span><h3>Fit the filtered lid for steam</h3><p>Follow the lid maker’s instructions for pressure cooking and keep the jar from sealing airtight. If the maker permits it, cover the lid loosely with foil to shield the filter and port from drips.</p></li>
       <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Stand the jars on the rack with the vials and follow <a href="#starter-lab/pot">the Instant Pot steps above</a>. If everything doesn’t sit flat on the rack, run the rest in a second cycle.</p></li>
       <li><span class="when">${R.broth.clearCheckDays} days</span><h3>Cool, then watch for clouding</h3><p>Leave the jars at room temperature for ${R.broth.clearCheckDays} days before using them. Broth that stays clear passed; cloudy or filmy broth failed and goes in the trash unopened. In the 2018 study, media that wasn’t sterile turned cloudy within one to three days at 30 °C.</p></li>
       <li><span class="when">Inoculate</span><h3>In the still-air box</h3><p>Wipe the lid and port with 70% alcohol and let them dry. The first Jar A gets one small square from the clean-up plate on banking day, dropped in with the lid lifted just long enough. Every later Jar A gets a square the same way, from a plate grown from a vault vial (<a href="#plan/restart">restart from the vault</a>). Jar B gets a few mL from Jar A once Jar A has grown. Label each jar with its <a href="#bank-log/codes">culture code</a>.</p></li>
