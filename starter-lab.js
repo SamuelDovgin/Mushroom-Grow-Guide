@@ -221,7 +221,7 @@ export function starterLabPage() {
   <section class="lab-section">
     ${sectionHeading('starter-box', '02 / WORKSPACE', 'The still-air box', 'A clear tote that keeps the air still while plates and vials are open. It has its own guide, with the study behind it.')}
     <div class="compare-pair">
-      <div class="good"><h3>Build the covered box</h3><span class="big">${money(sabKitCents())}</span><p>A rigid clear tote upside down on its lid, with an elastic cuff and a weighted flap on each arm hole. It is the one design a study has tested: sprayed with 70% alcohol, it was as clean inside as a sealed glovebox.</p><p><a class="button" href="#still-air-box">Open the still-air box guide</a></p></div>
+      <div class="good"><h3>Build the covered box</h3><span class="big">${money(sabKitCents())}</span><p>A rigid clear tote turned upside down, with an elastic cuff and a weighted flap on each arm hole. It is the one design a study has tested: sprayed with 70% alcohol, it was as clean inside as a sealed glovebox.</p><p><a class="button" href="#still-air-box">Open the still-air box guide</a></p></div>
       <div><h3>Or buy one</h3><span class="big">about ${money(price('sab-tent'))}</span><p>Pop-up tents and the NocBox fold flat but are untested, and elastic cuffs alone did nothing measurable in the study, so add weighted flaps. <a href="#still-air-box/options">Every option compared</a></p></div>
     </div>
     <p>Every session: a still room, the inside sprayed with 70% alcohol, everything loaded, 10–15 minutes to settle, then slow, small moves with sprayed gloves. <a href="#still-air-box/use">The routine, with the evidence for each habit</a></p>
