@@ -4,7 +4,7 @@ export const routeData = {
   start: ['Start here', 'Your kit, a first-kit checklist, the first weeks on one clock, and the questions every first grow raises.', 'Start here', '2026-12-02'],
   finder: ['Find your method', 'Three questions about your goal, budget and room, and one suggestion for where to start.', 'Find your method', '2026-12-02'],
   lab: ['Cultivation Lab', 'Every sitting at the bench in order, with its day, its printable card and the method behind it.', 'Cultivation Lab', '2026-12-05'],
-  'still-air-box': ['Still-air box guide', 'Build or buy, what the one controlled study found, the covered box built from a clear tote you own, and the routine that keeps the air still.', 'Still-air box', '2026-12-04'],
+  'still-air-box': ['Still-air box guide', 'Build or buy, what the one controlled study found, the covered box built from your Homz 112 qt tote, and the routine that keeps the air still.', 'Still-air box', '2026-12-17'],
   recipes: ['Cultivation recipes', 'The route’s agar, broth, pot run and bucket in one place, and the published protocols the guide draws on.', 'Recipes', '2026-12-02'],
   setup: ['My setup', 'Your two cultures, your bench and room, and the routine you are building toward, read from your records.', 'My setup', '2026-12-02'],
   plan: ['The plan', 'Your whole route on one clock, from the kit to the next bucket. Each step says what done looks like, what to do if it isn’t, and how much evidence stands behind it.', 'The plan', '2026-12-08'],

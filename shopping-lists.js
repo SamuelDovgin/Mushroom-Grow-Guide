@@ -25,7 +25,7 @@ const planBucket = Math.round(perLb('sterile-grain') * oysterSpawnLb) + pellets;
 const bench = ['Still-air box and tools', 'now', [
   ['clear-tote', 1, 'Becomes the shell of the still-air box. Reuse a suitable tote if you have one.'],
   ['sab-covers', 1, 'Two become the elastic cuffs on the arm holes.'],
-  ['hole-saw', 1, 'This listing fits the 4 in layout. Check the <a href="#still-air-box/build">5 in and 4 in templates</a> before picking a saw or using the jigsaw method.'],
+  ['hole-saw', 1, 'This 4 in saw cuts only the compact holes. Your Homz layout uses <a href="#still-air-box/build">5 in holes</a>: use a 5 in saw or the jigsaw method.'],
   ['alcohol', 1, 'A 32 oz bottle for the box, gloves, jar tops and ports. 70% works better than 91% or 99%.'],
   ['gloves', 1, 'Easier to keep clean than skin.'],
   ['scalpels', 1, 'One per session, straight from the wrapper.'],
@@ -72,7 +72,7 @@ const have = extra => ['You already have these', 'have', [
   ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale', true],
   ['', 1, `A drill, ¼-inch bit for lids, ${S.oyster.holeIn}-inch bit for oyster holes, ${S.lion.holeIn}-inch hole saw or step bit for lion’s mane, and ${S.drainIn}-inch bit for drains.`, 'Drill and bits', false],
   ['', 1, 'Aluminum foil, a stockpot for simmering grain, a heat-rated pot with a lid for the pellets’ heat hold (the stockpot works), a colander, oven mitts, towels to wrap the pot, paper towels, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends', false],
-  ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the still-air box’s flaps.', 'Flap supplies', false],
+  ['', 1, 'Two gallon zipper bags, clear packing tape and four to six wooden chopsticks, cut to 7½ in, to weight the still-air box’s flaps.', 'Flap supplies', false],
   ...extra
 ]];
 

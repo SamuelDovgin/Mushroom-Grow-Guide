@@ -173,7 +173,7 @@ export const firstOrder = [
   ['Still-air box and tools', 'now', [
     ['clear-tote', 1, 'Becomes the shell of the still-air box. Reuse a suitable tote if you have one.'],
     ['sab-covers', 1, 'Two become the elastic cuffs on the arm holes.'],
-    ['hole-saw', 1, 'A 4 in saw with its arbor cuts both arm holes. Skip it if you own a 4 or 5 in hole saw and arbor.'],
+    ['hole-saw', 1, 'A 4 in saw with its arbor cuts the compact arm holes; your Homz layout’s 5 in holes need a 5 in saw or a jigsaw. Skip it if you own either.'],
     ['alcohol', 1, 'A 32 oz bottle for the box, gloves, jar and vial tops, and ports. 70% works better than 91% or 99%.'],
     ['gloves', 1, 'Easier to keep clean than skin.'],
     ['scalpels', 1, 'One per session, straight from the wrapper, with no flame.'],
@@ -211,7 +211,7 @@ export const firstOrder = [
     ['', 5, 'Wide-mouth pint (16 oz) Mason jars: two for broth, two for agar, one to hold the vials in the pot.', 'Pint wide-mouth Mason jars'],
     ['', 1, 'A kitchen scale with 1 g steps.', 'Kitchen scale'],
     ['', 1, 'Aluminum foil, an oven mitt, paper towels, a spray bottle, labels, a permanent marker and a small lidded box for the fridge.', 'Kitchen odds and ends'],
-    ['', 1, 'Two gallon zipper bags, clear packing tape and two smooth 6 in metal weights for the box’s flaps.', 'Flap supplies'],
+    ['', 1, 'Two gallon zipper bags, clear packing tape and four to six wooden chopsticks, cut to 7½ in, to weight the box’s flaps.', 'Flap supplies'],
     ['', 1, 'Your 6-quart Instant Pot Pro, the sterilizer.', '6-quart Instant Pot Pro'],
     ['', 1, `A drill, a ${R.bucketPlan.oyster.holeIn}-inch bit, a ${R.bucketPlan.lion.holeIn}-inch hole saw or step bit, a ${R.bucketPlan.drainIn}-inch bit for drains, a tray, and a heat-safe container for hydrating pellets.`, 'Bucket tools']
   ]]
