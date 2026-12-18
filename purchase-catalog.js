@@ -62,7 +62,7 @@ export const purchaseCatalog = [
     ['sab-covers', 'Waterproof disposable shoe covers', '100 covers, plastic film, elastic opening (MAQIHAN)', 699, 'Amazon', 'https://www.amazon.com/dp/B0C3HJ4SW3', 'culture',
       'Two become the still-air box’s cuffs, the rest are spares at about 7¢ each. Film wipes clean with alcohol; fabric covers don’t.', 'waterproof disposable shoe covers elastic 100', '2026-12-07'],
     ['hole-saw', 'Hole saw, 4 in, with arbor', '1 VIKITON saw with arbor', 999, 'Amazon', 'https://www.amazon.com/dp/B0BVMQC899', 'culture',
-      'Cuts 4 in arm holes, the compact option; the Homz layout uses 5 in. Skip it if you own a 4 or 5 in hole saw and arbor.', '4 inch hole saw with arbor', '2026-12-04'],
+      'Cuts 4 in arm holes, the compact option. The Homz layout drills and snips 6 in holes instead, so skip it unless you want the compact ones.', '4 inch hole saw with arbor', '2026-12-04'],
     ['sab-bags', 'Gallon freezer bags', '20 bags, Hefty press-to-close', 393, 'Amazon', 'https://www.amazon.com/dp/B0FH183WKY', 'culture',
       'Two become the still-air box’s hanging flaps. Freezer bags are thicker than storage bags and hang flatter.', 'gallon freezer bags', '2026-12-04'],
     ['sab-tape', 'Clear packing tape', '1.88 in × 25 yd, Duck EZ Start', 286, 'Walmart', 'https://www.walmart.com/c/kp/duck-ez-start-packing-tape', 'culture',

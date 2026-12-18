@@ -14,17 +14,18 @@ const sections = [
 ];
 
 /* ---------- Parts ---------- */
-// [catalog id, on the list by default, what it is for]. Unticked rows are things most homes already have.
+// [catalog id, on the list by default, what it is for]. Unticked rows are things most homes already have, or that
+// your layout does not need.
 const parts = [
   ['sab-covers', true, 'Two become the cuffs. Keep the rest as spares.'],
-  ['hole-saw', true, 'This saw cuts 4 in holes, the compact option. Your Homz layout uses 5 in holes: use a 5 in saw, or the jigsaw method below.'],
+  ['hole-saw', false, 'Not needed for your 6 in holes, which you drill and snip. It cuts only 4 in holes, for the compact layout.'],
   ['sab-bags', false, 'Two become the hanging flaps. Most kitchens have them.'],
   ['sab-tape', false, 'Holds the cuff skirts and the top edge of each flap.']
 ];
 export const sabPartIds = parts.map(([id]) => id);
-const gather = 'A variable-speed drill and the cutting tool you choose, clamps, scrap wood, safety glasses, a ruler and square, a marker, scissors, 180–220 grit sandpaper, cardboard and paper for templates, and four to six wooden chopsticks for the flap weights.';
+const gather = 'A drill with a ¼ in bit, curved shears or sturdy scissors, a scrap board or flattened cardboard to drill onto, safety glasses, a ruler, a marker, 120 and 220 grit sandpaper, cardboard and paper for templates, and four to six wooden chopsticks for the flap weights.';
 
-// What the parts on the list by default cost: the cuffs and the saw.
+// What the parts on the list by default cost: the shoe covers for the cuffs.
 export const sabKitCents = () => parts.filter(([, on]) => on).reduce((sum, [id]) => sum + catalog.get(id)[3], 0);
 
 export function refreshSabTotal(form) {
@@ -52,25 +53,25 @@ function partsForm(idPrefix) {
 // The Homz catalog gives the outside size (item 3450CLBL or 3450CLGR); the layout follows from it. The tote stands
 // upside down straight on the table, without its lid, where it sits steadier, so the table is the floor and every
 // height runs up from it. Photos of the tote show both long walls plain down to a thin lip at the table, the latches
-// and handles on the short ends, and the Homz label in the middle of one long wall. The flaps stop at 1½ in, clear
-// of the lip.
+// and handles on the short ends, and the Homz label in the middle of one long wall. You chose 6 in holes, 12 in apart
+// with 2 in of wall below them, so each flap reaches 1 in below its hole and stops at 1 in, clear of the lip.
 const homzOutside = '28¾ × 16 × 18¼ in';
 const boxMinimum = '20 in long × 12 in deep × 12 in high inside';
 // [measurement, your Homz layout]
 const homzLayout = [
-  ['Holes', 'Two 5 in circles (2½ in radius, 12.7 cm across) in one long wall'],
-  ['Side to side', 'Centers 6½ in either side of the wall’s midpoint, so 13 in apart. Each lands roughly 7½–8 in from its end of the wall.'],
-  ['Height', 'Centers 5½ in above the table, so each hole runs from 3 to 8 in'],
-  ['Flaps', '8 × 8 in, hinged at 9½ in, with the weighted hem at 1½ in, clear of the thin lip at the table'],
-  ['Weight in each flap', 'Two or three wooden chopsticks cut to 7½ in and taped into a bundle'],
+  ['Holes', 'Two 6 in circles (3 in radius, 15.2 cm across) in one long wall, drilled and snipped'],
+  ['Side to side', 'Centers 6 in either side of the wall’s midpoint, so 12 in apart, with 6 in of wall between the holes. Each center lands roughly 8 in from its end of the wall.'],
+  ['Height', 'Centers 5 in above the table, so each hole runs from 2 to 8 in'],
+  ['Flaps', '9 in wide and 8½ in tall, taped at 9½ in, with the weighted hem at 1 in, clear of the thin lip at the table. Each covers its hole by 1½ in at the sides and top and 1 in below.'],
+  ['Weight in each flap', 'Two or three wooden chopsticks cut to 8½ in and taped into a bundle'],
   ['Wall the layout uses', '21 in wide and 9½ in high, all on the plain part of the long wall']
 ];
-const compactLayout = 'With a 4 in hole saw instead: 4 in holes at the same centers but 5 in up (3 to 7 in), with 7 × 7 in flaps hinged at 8½ in.';
+const compactLayout = 'Smaller holes fit the same centers: 5 in holes (2½ to 7½ in up) take 8 × 8 in flaps taped at 9 in, and the 4 in hole saw’s holes (3 to 7 in up) take 7 × 7 in flaps taped at 8½ in.';
 const buildCardSteps = [
   ['Set up the Homz', 'Empty it and stand it upside down straight on the table where you’ll work, without the lid. The table is the floor: clean it with the box and measure every height from it. Leave at least 4 in above the tallest capped jar.'],
-  ['Mark the wall', 'Peel off the label. On one long wall, mark the midpoint, then a hole center 6½ in either side of it and 5½ in above the table. Tape up 5 in paper circles and 8 × 8 in paper flaps and check your reach from your chair.'],
-  ['Cut and smooth', 'Secure the shell, support the wall and wear eye protection. Cut with a supported hole saw or a jigsaw blade rated for the plastic. Sand the rims, wash out chips and dry.'],
-  ['Fit cuffs and chopstick flaps', 'Tape each opened shoe cover all around its hole, leaving the elastic free. Tape a bundle of chopsticks cut to 7½ in inside each bag along the bottom, fold the bag to 8 × 8 in, and tape only its top edge to the wall, 9½ in above the table.'],
+  ['Mark the wall', 'Peel off the label. On one long wall, mark the midpoint, then a hole center 6 in either side of it and 5 in above the table. Tape up 6 in paper circles and 9 × 8½ in paper flaps and check your reach from your chair.'],
+  ['Drill, snip and smooth', 'Lay the tote on its side, working wall down on a scrap board, and wear eye protection. From inside, drill a ring of ¼ in holes just inside each circle, snip the slivers between them and sand the edge back to the line. Wash out chips and dry.'],
+  ['Fit cuffs and chopstick flaps', 'Tape each opened shoe cover all around its hole, leaving the elastic free. Tape a bundle of chopsticks cut to 8½ in inside each bag along the bottom, fold the bag to 9 in wide with an 8½ in drop, and tape only its top edge to the wall, 9½ in above the table.'],
   ['Dry run with empty equipment', 'Open a quart jar, reach both sides and withdraw each arm. The tote stays put and both flaps fall closed without catching on the lip.']
 ];
 
@@ -188,53 +189,60 @@ const homzDiagram = `<figure class="box-figure">
   <figcaption><p><strong>Homz 112 qt (106 L).</strong> The catalog gives its outside size as <strong>${homzOutside}</strong> (length × depth × height, with the lid). It stands upside down straight on the table without the lid, where it sits steadier, so the table is the floor and every height in the build is measured up from it.</p></figcaption>
 </figure>`;
 
-// Drawn to scale at 12.5 px an inch from the table (y 236): the 28¾ in long wall, its thin lip, the holes and the flaps.
+// Drawn to scale at 12.5 px an inch from the table (y 236): the 28¾ in long wall, its thin lip, the 6 in holes and the flaps.
 const layoutDiagram = `<figure class="box-figure">
   <svg viewBox="34 34 392 230" role="img" aria-labelledby="sab-layout-title">
-    <title id="sab-layout-title">Front view of your Homz’s long wall, upside down straight on the table without its lid. Two 5 inch holes have their centers 6½ inches either side of the wall’s midpoint, 13 inches apart, and 5½ inches above the table. Dashed 8 by 8 inch flaps hang from 9½ inches down to 1½ inches, clear of the thin lip at the bottom of the wall.</title>
+    <title id="sab-layout-title">Front view of your Homz’s long wall, upside down straight on the table without its lid. Two 6 inch holes have their centers 6 inches either side of the wall’s midpoint, 12 inches apart, and 5 inches above the table, so each hole runs from 2 to 8 inches up. Dashed flaps 9 inches wide hang from 9½ inches down to 1 inch, clear of the thin lip at the bottom of the wall.</title>
     <path d="M50 236L64 52Q65 40 77 40H382.4Q394.4 40 395.4 52L409.4 236Z" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
     <rect x="46" y="230" width="367.4" height="6" rx="1.5" fill="var(--sage)" stroke="var(--forest)" stroke-width="1.5"/>
     <path d="M36 236H424" stroke="var(--forest)" stroke-width="2"/>
     <path d="M229.7 48V230" stroke="var(--line-strong)" stroke-dasharray="5 4"/>
     <g fill="none" stroke="var(--green)" stroke-dasharray="5 4">
-      <rect x="98.4" y="117.3" width="100" height="100" rx="3"/>
-      <rect x="261" y="117.3" width="100" height="100" rx="3"/>
+      <rect x="98.45" y="117.25" width="112.5" height="106.25" rx="3"/>
+      <rect x="248.45" y="117.25" width="112.5" height="106.25" rx="3"/>
     </g>
-    <g fill="var(--clay)" stroke="var(--green)" stroke-width="1"><rect x="94.4" y="113.3" width="108" height="6" rx="2"/><rect x="257" y="113.3" width="108" height="6" rx="2"/></g>
+    <g fill="var(--clay)" stroke="var(--green)" stroke-width="1"><rect x="94.45" y="113.25" width="120.5" height="6" rx="2"/><rect x="244.45" y="113.25" width="120.5" height="6" rx="2"/></g>
     <g fill="var(--sage)" stroke="var(--forest)" stroke-width="2">
-      <circle cx="148.4" cy="167.3" r="31.3"/><circle cx="311" cy="167.3" r="31.3"/>
+      <circle cx="154.7" cy="173.5" r="37.5"/><circle cx="304.7" cy="173.5" r="37.5"/>
     </g>
-    <path d="M148.4 111V88M311 111V88M229.7 90V102M148.4 96H311M142.4 167.3H154.4M148.4 161.3V173.3M305 167.3H317M311 161.3V173.3M80 167.3H117M86 167.3V236M80 236H92" fill="none" stroke="var(--green)" stroke-width="1.7"/>
+    <path d="M154.7 111V88M304.7 111V88M229.7 90V102M154.7 96H304.7M148.7 173.5H160.7M154.7 167.5V179.5M298.7 173.5H310.7M304.7 167.5V179.5M80 173.5H117M86 173.5V236M80 236H92M305 211H380M374 211V236M368 236H380M396 233V245" fill="none" stroke="var(--green)" stroke-width="1.7"/>
     <g fill="var(--forest)" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
       <text x="229.7" y="64">Midpoint</text>
-      <text x="189" y="90">6½ in</text><text x="270.4" y="90">6½ in</text>
-      <text x="148.4" y="189" font-size="13">Ø 5 in</text><text x="311" y="189" font-size="13">Ø 5 in</text>
-      <text x="148.4" y="132" font-size="13">8 × 8 in flap</text><text x="311" y="132" font-size="13">8 × 8 in flap</text>
-      <text x="77" y="202" transform="rotate(-90 77 202)">5½ in</text>
-      <text x="385" y="226" font-size="12">Lip</text>
-      <text x="229.7" y="254" font-size="13">The table is the floor: no lid</text>
+      <text x="192.2" y="90">6 in</text><text x="267.2" y="90">6 in</text>
+      <text x="154.7" y="196" font-size="13">Ø 6 in</text><text x="304.7" y="196" font-size="13">Ø 6 in</text>
+      <text x="154.7" y="131" font-size="13">9 × 8½ in flap</text><text x="304.7" y="131" font-size="13">9 × 8½ in flap</text>
+      <text x="77" y="205" transform="rotate(-90 77 205)">5 in</text>
+      <text x="391" y="228" font-size="13">2 in</text>
+      <text x="396" y="257" font-size="12">Lip</text>
+      <text x="200" y="257" font-size="13">The table is the floor: no lid</text>
     </g>
   </svg>
-  <figcaption><p><strong>Figure 1. Mark your Homz.</strong> Find the long wall’s midpoint and measure 6½ in to either side, so the hole centers sit 13 in apart. Measure every height up from the table. The circles are the cuts. The dashed squares are the 8 × 8 in flaps, taped at 9½ in and stopping at 1½ in, clear of the thin lip at the bottom of the wall.</p></figcaption>
+  <figcaption><p><strong>Figure 1. Mark your Homz.</strong> Find the long wall’s midpoint and measure 6 in to either side, so the hole centers sit 12 in apart. Measure every height up from the table: the centers sit 5 in up, so each 6 in hole runs from 2 to 8 in. The circles are the cuts. The dashed outlines are the 9 in wide flaps, taped at 9½ in and stopping at 1 in, clear of the thin lip at the bottom of the wall.</p></figcaption>
 </figure>`;
 
+// Figure 2's ring of drilled holes: 40 dots just inside the marked circle, drawn schematically.
+const ringDots = Array.from({ length: 40 }, (_, i) => {
+  const a = i * Math.PI / 20;
+  return `M${(310.6 + 49 * Math.cos(a)).toFixed(1)} ${(69 + 49 * Math.sin(a)).toFixed(1)}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0`;
+}).join('');
 const cutDiagram = `<figure class="box-figure">
   <svg viewBox="0 0 420 175" role="img" aria-labelledby="sab-cut-title">
-    <title id="sab-cut-title">For the hole saw, a pilot passes through the supported tote wall into scrap wood. For the jigsaw, the starter hole and blade are inside the marked cut, with clear space behind the blade.</title>
+    <title id="sab-cut-title">The tote lies on its side with the working wall flat on a scrap board, and a drill bit comes down through the wall from inside into the board. On the marked circle, a ring of small holes sits just inside the line, with thin slivers of plastic between them to snip.</title>
     <g fill="var(--sage)" stroke="var(--forest)" stroke-width="1.8">
       <path d="M22 91H191V100H22Z"/>
+      <path d="M32 100H181V127H32Z" fill="#e5d6b9"/>
+      <rect x="96" y="12" width="20" height="26" rx="3" fill="var(--clay)"/>
       <rect x="229" y="15" width="168" height="110" rx="6"/>
       <circle cx="313" cy="69" r="52" fill="var(--paper)" stroke-dasharray="4 4"/>
-      <circle cx="285" cy="69" r="6" fill="var(--clay)"/>
-      <path d="M106 28V109M64 85V53H149V85M85 53V44H128V53" fill="none"/>
-      <path d="M32 100H181V127H32Z" fill="#e5d6b9"/>
     </g>
+    <path d="M106 38V106" stroke="var(--forest)" stroke-width="3"/>
+    <path d="${ringDots}" fill="var(--forest)"/>
     <g fill="var(--forest)" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
-      <text x="106" y="147">Hole saw · backing block</text>
-      <text x="313" y="147">Jigsaw · starter in the waste</text>
+      <text x="106" y="147">Wall flat on a board</text>
+      <text x="313" y="147">¼ in holes inside the line</text>
     </g>
   </svg>
-  <figcaption><p><strong>Figure 2. Support the cut.</strong> Back the wall directly for a hole saw. For a jigsaw, support the wall beside the circle so the blade can travel through it without hitting a clamp, wood, or the bench.</p></figcaption>
+  <figcaption><p><strong>Figure 2. Drill a ring, then snip.</strong> Lay the working wall flat on a scrap board and drill from inside the tote, so the board backs every hole. Drill ¼ in holes just inside each line, snip the slivers between them and sand the edge back to the line.</p></figcaption>
 </figure>`;
 
 const diagram = `<figure class="box-figure sab-figure">
@@ -304,32 +312,33 @@ const homzTable = () => `<div class="table-wrap" tabindex="0" role="region" aria
   <p class="help">${compactLayout}</p>`;
 
 function buildGuide() {
-  return `<p class="callout"><strong>Your layout, on the Homz 112 qt.</strong> Stand it upside down straight on the table, without the lid, so the table is the floor. Cut two 5 in holes in one long wall, 13 in apart on center and 5½ in up from the table, then fit an elastic cuff and a chopstick-weighted clear flap on each. Every size below is worked out for this tote.</p>
+  return `<p class="callout"><strong>Your layout, on the Homz 112 qt.</strong> Stand it upside down straight on the table, without the lid, so the table is the floor. Drill and snip two 6 in holes in one long wall, 12 in apart on center and 5 in up from the table, then fit an elastic cuff and a chopstick-weighted clear flap on each. Every size below is worked out for this tote.</p>
     <ol class="steps build-steps">
       <li><h3>Set the Homz up in working position</h3>
         <p>Empty it and stand it upside down straight on the table you’ll use, without the lid. It sits steadier there than on its lid, and a box that rocks tugs at the cuffs and pushes air through the holes. The table is now the floor, and every height in this build is measured up from it, so work on a smooth, sealed surface you can wipe and spray, like a laminate counter.</p>
         <p>The Homz is ${homzOutside} outside (length × depth × height, with the lid), far more than the ${boxMinimum} (about 51 × 30 × 30 cm) a box needs, so quart grain jars, plates, broth jars and vials all fit with room to spare. Leave at least 4 in above the tallest capped jar for your hand and the lid. A vertical syringe can need more room, so rehearse with the longest tool you’ll hold.</p>
-        <p>The 2021 study used an upside-down 67 L tote about as tall as yours (47 cm, or 18½ in), standing on its lid, and described 11 cm ports in its design. A clean table does the lid’s job, as long as you wipe and spray it like the rest of the box.</p>
+        <p>The 2021 study used an upside-down 67 L tote about as tall as yours (47 cm, or 18½ in), standing on its lid, and described 11 cm ports in its design. A clean table does the lid’s job, as long as you wipe and spray it like the rest of the box. Your 6 in holes are bigger than those 11 cm (4⅓ in) ports: the cuffs and flaps close them the same way, but the study didn’t test that size.</p>
       </li>
       <li><h3>Mark both arm holes and test the layout</h3>
         ${layoutDiagram}
         ${homzTable()}
-        <p>Either long wall works: both are plain down to a thin lip at the table, and the latches and handles are on the short ends, out of the way. The Homz label sits in the middle of one of them, where the inner edges of the cuffs and flaps go, so peel it off and wash off any glue, or cut the other wall. Measure the wall’s length about 5½ in above the table and mark its midpoint. Mark the two hole centers 6½ in either side of it, so they sit 13 in apart. If your shoulders sit more naturally wider or narrower, anything from 12 to 14 in apart works: keep the centers the same distance either side of the midpoint.</p>
-        <p>Stand a ruler on the table inside the tote, upright against the wall, and mark the outside at 3, 5½ and 8 in: the bottom, center and top of each hole. Measure straight up, even though the wall slopes. Draw the circles with a compass set to 2½ in, or trace a 5 in paper circle.</p>
-        <p>The flaps hang from 9½ in down to 1½ in, clear of the lip at the bottom of the wall. If the lip on yours reaches higher than 1 in, raise the holes and flaps by the difference. If any molded text or seam on your wall falls where the tape goes, shift the paper circles and flaps together, keeping them centered on the midpoint, or use the other long wall.</p>
-        <p>Before cutting, try both gloved hands in two cardboard holes taped at the same marks. One at a time, pass a loosely closed hand and the widest part of your forearm through. Hold a cut test cuff against the template to check reach and snugness. Tape the 8 × 8 in paper flaps in place and check that both hems clear the lip and each other. Keep the wall intact until all three checks pass.</p>
+        <p>Either long wall works: both are plain down to a thin lip at the table, and the latches and handles are on the short ends, out of the way. The Homz label sits in the middle of one of them, right where the inner edges of the holes and flaps go, so peel it off and wash off any glue, or cut the other wall. Measure the wall’s length about 5 in above the table and mark its midpoint. Mark the two hole centers 6 in either side of it, so they sit 12 in apart. If your shoulders sit more naturally wider, anything up to 14 in apart works: keep the centers the same distance either side of the midpoint.</p>
+        <p>Stand a ruler on the table inside the tote, upright against the wall, and mark the outside at 2, 5 and 8 in: the bottom, center and top of each hole. Measure straight up, even though the wall slopes. Draw the circles with a compass set to 3 in, or trace a 6 in bowl or paper circle.</p>
+        <p>The flaps hang from 9½ in down to 1 in, clear of the lip at the bottom of the wall. With the holes reaching down to 2 in, that leaves 1 in of flap below each hole. If the lip on yours stands taller than ½ in, fold a little more of each flap into its top hinge so the hem hangs clear of it. If any molded text or seam on your wall falls where the tape goes, shift the paper circles and flaps together, keeping them centered on the midpoint, or use the other long wall.</p>
+        <p>Before cutting, try both gloved hands in two 6 in cardboard holes taped at the same marks. One at a time, pass a loosely closed hand and the widest part of your forearm through. Hold a cut test cuff against the template to check reach and snugness. Tape the 9 × 8½ in paper flaps in place and check that both hems clear the lip and each other. Keep the wall intact until all three checks pass.</p>
       </li>
       <li><h3>Cut, deburr, and wash</h3>
         ${cutDiagram}
-        <p>Lay the tote on its back with the working wall facing up, and stabilize the shell with blocks and clamps. Wear safety glasses and keep hands clear of the back of the cut. Test on comparable scrap first if you have it. Keep the alcohol and clean-bench supplies elsewhere during fabrication.</p>
-        <p><strong>With a hole saw.</strong> Use the marked diameter, a matching arbor and pilot bit, and a drill rated for that saw size. Clamp a flat scrap board firmly behind the wall. Start the pilot square to the panel and use the saw maker’s speed guidance for plastic. Feed lightly, especially at breakthrough. Release the trigger if the saw snags. Disconnect power before clearing the cutter.</p>
-        <p><strong>Without a large hole saw.</strong> A variable-speed jigsaw with a curve-cutting blade rated for the tote’s plastic works if the shoe can sit flat on the panel. Drill a starter hole entirely inside each circle, large enough for the blade. With the underside clear along the cut, start in the waste, then follow the inside edge of the line with the shoe flat. Pause if the wall vibrates or the plastic starts to melt. Start with one opening and inspect it before cutting the second.</p>
-        <p>Sand both faces of each rim until a cloth passes without snagging. Check for cracks or a thin rim that flexes under hand pressure. Wash with dish soap, rinse off all dust and chips, and dry the shell before applying tape.</p>
+        <p>Lay the tote on its side, working wall down, on a flat scrap board or a few layers of flattened cardboard that reach under both circles, so the drill comes out into the backing and not your table. Stop the backing about 1 in short of the open rim, so the lip hangs past its edge and the wall lies flat. Wear safety glasses. Test on comparable scrap first if you have it. Keep the alcohol and clean-bench supplies elsewhere while you cut.</p>
+        <p><strong>With your drill: a ring of holes.</strong> Drill from inside the tote, straight down through the wall into the backing; your marks show through the clear plastic. With a sharp ¼ in bit, drill a ring of holes just inside each circle, their edges touching the line and about 5/16 in apart on center, so only a thin sliver of plastic is left between neighbors: about 58 holes a circle. If the bit wanders into the hole beside it, space them ⅜ in apart instead, about 48 a circle. Use medium speed and light pressure, start each hole gently so the bit doesn’t skate, and with the drill stopped, pull off any strings of plastic that wrap the bit. Then snip the slivers one by one with the tips of your curved shears or sturdy scissors, a blade through a hole, until the center drops out. Don’t twist, pry or punch it out, which can crack the wall. Trim the biggest bumps with the shears, then sand the edge back to the line with 120 grit sandpaper wrapped around a marker or dowel.</p>
+        <p><strong>Or with a hole saw.</strong> Use the marked diameter, a matching arbor and pilot bit, and a drill rated for that saw size. Clamp a flat scrap board firmly behind the wall. Start the pilot square to the panel and use the saw maker’s speed guidance for plastic. Feed lightly, especially at breakthrough. Release the trigger if the saw snags. Disconnect power before clearing the cutter.</p>
+        <p><strong>Or with a jigsaw.</strong> A variable-speed jigsaw with a curve-cutting blade rated for the tote’s plastic works if the shoe can sit flat on the panel. Drill a starter hole entirely inside each circle, large enough for the blade. Prop the wall on blocks either side of the circle instead of the flat backing, so the blade has clear space under the cut. Start in the waste, then follow the inside edge of the line with the shoe flat. Pause if the wall vibrates or the plastic starts to melt. Start with one opening and inspect it before cutting the second.</p>
+        <p>Finish both faces of each rim with 220 grit until a cloth passes without snagging. Check for cracks or a thin rim that flexes under hand pressure. Wash with dish soap, rinse off all dust and chips, and dry the shell before applying tape.</p>
       </li>
       <li><h3>Fit the elastic cuffs and chopstick-weighted flaps</h3>
         ${diagram}
-        <p><strong>Cuffs.</strong> With scissors, remove the solid sole from a new elastic shoe cover, keeping the elastic and a wide ring of film. Center the elastic over the opening on the outside. Spread the skirt so it reaches at least ¾ in beyond the cut all the way around, which is a ring at least 6½ in across on your 5 in holes. Tape the perimeter with overlapping strips. Leave the elastic and gathered film free to move.</p>
-        <p><strong>Flaps.</strong> For each flap, cut two or three wooden chopsticks to 7½ in so they fit inside the folded flap, tape them into a bundle, and wrap the cut ends in tape so they can’t poke through the bag. One wooden chopstick is light; the study weighted its flaps with a glass rod. Lay the bundle inside a clear gallon bag along its bottom seam and tape it there, then flatten and zip the bag shut. Fold the sides behind until the bag is 8 in wide and tape the folds. Fold the top behind to make the hinge, so the flap hangs 8 in. Tape only that top edge to the wall, 9½ in above the table and centered over the hole, so an arm can slide up underneath. The flap covers the hole by 1½ in on every side, with its weighted hem at 1½ in, clear of the lip. Lift each flap and let go: it should drop flat over the cuff by itself. If it hangs open or swings back slowly, tape in another chopstick.</p>
+        <p><strong>Cuffs.</strong> With scissors, remove the solid sole from a new elastic shoe cover, keeping the elastic and a wide ring of film. Center the elastic over the opening on the outside. Spread the skirt so it reaches at least ¾ in beyond the cut all the way around, which is a ring at least 7½ in across on your 6 in holes. Tape the perimeter with overlapping strips. Leave the elastic and gathered film free to move.</p>
+        <p><strong>Flaps.</strong> For each flap, cut two or three wooden chopsticks to 8½ in, or leave shorter ones whole, so they fit inside the folded flap, tape them into a bundle, and wrap the cut ends in tape so they can’t poke through the bag. One wooden chopstick is light; the study weighted its flaps with a glass rod. Lay the bundle inside a clear gallon bag along its bottom seam and tape it there, then flatten and zip the bag shut. Fold the sides behind until the bag is 9 in wide and tape the folds. Fold the top behind to make the hinge, so the flap hangs 8½ in. Tape only that top edge to the wall, 9½ in above the table and centered over the hole, so an arm can slide up underneath. The flap covers the hole by 1½ in at the sides and top and 1 in below it, with its weighted hem at 1 in, clear of the lip. Lift each flap and let go: it should drop flat over the cuff by itself. If it hangs open or swings back slowly, tape in another chopstick.</p>
       </li>
       <li><h3>Set up the bench and rehearse with empty equipment</h3>
         ${floorDiagram}
@@ -350,10 +359,10 @@ const totes = [
 export function stillAirBoxPage() {
   return `<section class="panel guide-intro" id="sab-answer">
     <h2>The short answer: build the covered box</h2>
-    <p>Turn your Homz 112 qt tote into a covered still-air box: two 5 in arm holes in one long wall, each fitted with an elastic cuff and a weighted outer flap. Kosel and Ropret tested this arrangement in 2021. Every size in the build is worked out for your Homz. The parts list includes a hole saw, and the build shows a jigsaw option if you already have one that fits.</p>
+    <p>Turn your Homz 112 qt tote into a covered still-air box: two 6 in arm holes in one long wall, each fitted with an elastic cuff and a weighted outer flap. Kosel and Ropret tested this arrangement in 2021. Every size in the build is worked out for your Homz. You’ll drill a ring of small holes and snip between them, so you need no hole saw.</p>
     <p>Buy a box only if you can’t cut plastic or need one that folds flat. No bought box has been tested, and their elastic cuffs alone did nothing measurable in the study, so add the same weighted flaps to one.</p>
     <dl class="metrics sab-metrics">
-      <div><dt>Cuffs and 4 in saw</dt><dd>${money(sabKitCents())}</dd></div>
+      <div><dt>Shoe covers for the cuffs</dt><dd>${money(sabKitCents())}</dd></div>
       <div><dt>A bought box, best value</dt><dd>${money(catalog.get('sab-tent')[3])}</dd></div>
       <div><dt>Matters as much as the box</dt><dd>The alcohol spray</dd></div>
     </dl>
@@ -411,10 +420,10 @@ export function stillAirBoxPage() {
     <p>This is your box’s shell, and every size on this page is worked out for it. It is far roomier than a box needs for quart grain jars, agar plates, broth jars and vials on your oyster and lion’s mane bench. Its long walls are plain, and its latches and handles sit on the short ends, out of the way of the holes. It stands upside down straight on the table, without its lid, where it sits steadier.</p>
     ${homzDiagram}
     <ul class="sab-checks">
-      <li><strong>Your layout.</strong> Two 5 in holes in one long wall, their centers 6½ in either side of the wall’s midpoint (13 in apart) and 5½ in above the table, so each runs from 3 to 8 in. Over each, an 8 × 8 in flap weighted with chopsticks hangs from tape at 9½ in down to 1½ in. <a href="#still-air-box/build">Figure 1 in the build</a> draws it to scale.</li>
+      <li><strong>Your layout.</strong> Two 6 in holes in one long wall, their centers 6 in either side of the wall’s midpoint (12 in apart) and 5 in above the table, so each runs from 2 to 8 in. Over each, a 9 in wide flap weighted with chopsticks hangs from tape at 9½ in down to 1 in. <a href="#still-air-box/build">Figure 1 in the build</a> draws it to scale.</li>
       <li><strong>Check room and visibility.</strong> Empty the tote and stand it upside down on the table. Leave at least 4 in above your tallest capped jar. From your chair, check that you can see the edge of an agar dish and read a jar label through the plastic under your bench light. Rehearse lifting a jar lid and holding your longest tool.</li>
-      <li><strong>Check the lip, the latches and the label.</strong> The wall runs down to a thin lip at the table, and the flaps stop at 1½ in, clear of it. If yours reaches higher than 1 in, raise the holes and flaps by the difference. The latches should hang clear of the table so the lip sits flat. Peel the label off the middle of its long wall, or cut the other wall.</li>
-      <li><strong>Test the cuff fit before cutting.</strong> Tape paper circles and flaps at the marks, then try a gloved hand and a cuff through 5 in cardboard holes. ${compactLayout}</li>
+      <li><strong>Check the lip, the latches and the label.</strong> The wall runs down to a thin lip at the table, and the flaps stop at 1 in, clear of it. If yours stands taller than ½ in, fold a little more of each flap into its top hinge so the hem clears it. The latches should hang clear of the table so the lip sits flat. Peel the label off the middle of its long wall, or cut the other wall.</li>
+      <li><strong>Test the cuff fit before cutting.</strong> Tape paper circles and flaps at the marks, then try a gloved hand and a cuff through 6 in cardboard holes. ${compactLayout}</li>
     </ul>
     <p class="chips"><a class="chip" href="#still-air-box/build">Open the cut and assembly diagrams</a><a class="chip" href="#cards/sab">Print the build card</a></p>
     ${sourcesLine('homz112', 'homzPhotos')}
