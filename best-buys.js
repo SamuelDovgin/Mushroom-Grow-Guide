@@ -122,7 +122,7 @@ const stillAirBox = ['Still-air box', [
     ['Ziploc freezer gallon bags', '80 bags, 2.7 mil', 1248, 'Walmart', 'https://www.walmart.com/ip/Ziploc-Freezer-Gallon-Bag-School-Supplies-Stay-Open-Design-Grip-n-Seal-Technology-Reusable-80-Count/766832294', D, 'About 16¢ a bag.'],
     ['Great Value storage gallon bags', '80 bags', 467, 'Walmart', 'https://www.walmart.com/ip/Great-Value-Fresh-Seal-Double-Zipper-Storage-Bags-Gallon-80-Count/44676672', D, 'Thinner than freezer bags, at about 6¢ a bag.']
   ] },
-  { need: 'Tape', pick: 'sab-tape', why: 'A small roll is plenty: two flaps and two cuffs take a few feet. It is clear, so you can still see in, it peels off when a cuff needs replacing, and it costs less in store than the Amazon roll.', alts: [
+  { need: 'Tape', pick: 'sab-tape', why: 'A small roll is plenty: the rims, cuffs and flaps use well under half of a 25 yd roll. It is clear, so you can still see in, it peels off when a cuff needs replacing, and it costs less in store than the Amazon roll.', alts: [
     ['Scotch Heavy Duty packing tape', '1.88 in × 54.6 yd, #3850', 597, 'Walmart', 'https://www.walmart.com/ip/seort/21175897', D, 'Cheaper per yard, but far more tape than the box will use.'],
     ['Gorilla Crystal Clear Repair Tape', '1.88 in × 9 yd', 796, 'Walmart', 'https://www.walmart.com/ip/5001971237', D, 'Gorilla says it should work well on plastic. Buy it only if packing tape lets go.']
   ] },
