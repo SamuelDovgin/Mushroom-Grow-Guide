@@ -27,6 +27,7 @@ import { recipesPage } from './recipes.js';
 import { setupPage } from './setup.js';
 import { stillAirBoxPage } from './still-air-box.js';
 import { bucketPlanPage } from './bucket-plan.js';
+import { chamberPage } from './fruiting-chamber.js';
 import { substrateEnergyPage } from './substrate-energy.js';
 import { displayDate } from './journal.js';
 
@@ -91,6 +92,7 @@ export function renderPage(route, state) {
     case 'fix': return fixPage();
     case 'today': return todayPage(state);
     case 'bucket-plan': return bucketPlanPage(state);
+    case 'fruiting-chamber': return chamberPage(state);
     case 'records': return recordsPage(state);
     case 'grows': return growsPage(state);
     case 'bank-log': return bankLogPage(state);

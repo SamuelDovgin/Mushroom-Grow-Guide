@@ -241,6 +241,11 @@ progress{accent-color:var(--green);width:100%}
 .grow-calculator .result>strong+.metrics{margin-top:.6rem}
 .grow-calculator .result p{margin-top:.65rem}
 .grow-calculator .result .metrics div{background:var(--surface)}
+.chamber-fit{margin:1rem 0;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.chamber-fit .fields{margin-top:.6rem}
+.chamber-fit .metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem .85rem;margin:0}
+.chamber-fit .result .metrics div{background:var(--surface)}
+.chamber-fit .result p{margin-top:.65rem}
 .grain-calculator{margin-top:1rem}
 .grain-calculator .field{max-width:22rem}
 .grain-batch{display:grid;gap:.3rem;align-content:start}

@@ -5,6 +5,7 @@ import { bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficien
 import { grainTools, refreshGrainTool } from './grain-hydration.js';
 import { fruits } from './planner-model.js';
 import { refreshEnergyTool } from './substrate-energy.js';
+import { refreshChamberTool } from './fruiting-chamber.js';
 
 export const link = key => `<a href="${sources[key][1]}">${sources[key][0]}</a>`;
 
@@ -162,6 +163,7 @@ function finderAnswer(values) {
 export function refreshTool(form) {
   if (['grain-hydration', 'grain-curve'].includes(form.dataset.tool)) return refreshGrainTool(form);
   if (form.dataset.tool === 'energy') return refreshEnergyTool(form);
+  if (form.dataset.tool === 'chamber') return refreshChamberTool(form);
   // A new mushroom in the bucket form resets the spawn rate to that species' handbook rate, and changes nothing else.
   if (form.dataset.tool === 'bucket' && form.dataset.species !== form.elements.species.value) {
     form.dataset.species = form.elements.species.value;

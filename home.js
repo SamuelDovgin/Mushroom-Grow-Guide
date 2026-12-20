@@ -15,6 +15,7 @@ import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 
 const shortcuts = [
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
+  ['chamber', 'Build the fruiting chamber', 'Close in a wire shelf for your buckets and humidify it: the build, the settings, the daily checks and the safety rules.', '#fruiting-chamber'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
   ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with the best value overall from any store and Amazon’s best value and cheapest for every item.', '#purchase/best'],
   ['box', 'Build the still-air box', 'Where to cut the two arm holes in your 112 qt Homz tote, and how to hang the cuffs and chopstick-weighted flaps.', '#still-air-box/homz'],
@@ -62,7 +63,7 @@ const topics = () => [
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
-    [['Bucket handbook', '#bucket-plan'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
+    [['Bucket handbook', '#bucket-plan'], ['Shelf fruiting chamber', '#fruiting-chamber'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
   ['jar', 'Your records', 'Every batch on one board, from plates and broth to buckets, each traced to its culture; the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
     [['My grows board', '#grows'], ['Your vault on the board', '#grows/lane-vault'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];
@@ -193,7 +194,7 @@ export function homePage(state) {
       <div class="section-head"><div><p class="eyebrow">DECIDED</p><h2 id="decided-title">Your three decisions</h2></div><a class="text-link" href="#decision-log">Decision log</a></div>
       <ul class="home-decisions">
         <li><strong>Strain:</strong> ${R.parent.name.toLowerCase()}, cloned from a young mushroom off your ${R.parent.kitName}. ${R.strain.name} from ${R.strain.seller} is the fallback if a clone fails. <a href="#plan/clone">How to clone it</a></li>
-        <li><strong>Fruiting:</strong> ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets, two per species, of plain hardwood pellets under loose, clear washable bags, with the side holes left open. <a href="#bucket-plan">Your bucket handbook</a></li>
+        <li><strong>Fruiting:</strong> ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets, two per species, of plain hardwood pellets under loose, clear washable bags, with the side holes left open, until a <a href="#fruiting-chamber">shelf fruiting chamber</a> takes over the humidity. <a href="#bucket-plan">Your bucket handbook</a></li>
         <li><strong>Second culture:</strong> ${R.second.name.toLowerCase()}, from a kit bought on sale and cloned the same way. The first bulk grow is a pellet-bucket trial. A ${catalog.get(R.second.catalogId)[4]} syringe is the culture fallback. <a href="#plan/lion">The plan for it</a></li>
       </ul>
     </section>

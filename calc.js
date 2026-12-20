@@ -1,6 +1,7 @@
 // Pure calculations: run-sheet dates, bucket sizing, stagger planning and harvest economics.
 // No DOM access; tests/ cover every function here.
 import { R, schedule, loops } from './route.js';
+import { inches } from './bucket-holes.js';
 
 export const gramsPerPound = 453.59237;
 
@@ -157,6 +158,27 @@ export function bankStatus(entry, checkMonths, renewMonths, today) {
   if (today >= addMonths(renewBy, -2)) return ['due', 'Re-bank soon', nextCheck, renewBy];
   if (today >= nextCheck) return ['due', 'Viability check due', nextCheck, renewBy];
   return ['', 'On track', nextCheck, renewBy];
+}
+
+/* ---------- The shelf fruiting chamber ---------- */
+// How many pails a wire shelf holds inside the chamber (#fruiting-chamber/fit). Each fruiting pail gets a square of its
+// rim plus R.chamber.roomIn on every side for its clusters, so two pails side by side keep twice that between them,
+// and each shelf needs the pail's height plus R.chamber.headIn of clear space above it. Lion's mane pails only fruit
+// from two opposite holes, so turned with the holes along the shelf they need the depth of the rim plus sideIn.
+// Sizes are inches; the volume is cubic feet of the shelves the cover closes in.
+export function shelfFit({ widthIn, depthIn, clearIn, shelves = 1 }) {
+  const C = R.chamber;
+  const pail = inches(C.pailIn), room = inches(C.roomIn), side = inches(C.sideIn);
+  const square = pail + 2 * room;
+  const needHeight = inches(C.pailTallIn) + inches(C.headIn);
+  const tallEnough = clearIn + 1e-9 >= needHeight;
+  const across = tallEnough && depthIn + 1e-9 >= pail ? Math.floor(widthIn / square + 1e-9) : 0;
+  const deepEnough = depthIn + 1e-9 >= square;
+  const lionDeepEnough = depthIn + 1e-9 >= pail + side;
+  return {
+    square, needHeight, needDepth: square, lionDepth: pail + side, tallEnough, deepEnough, lionDeepEnough,
+    perShelf: across, total: across * shelves, volumeFt3: widthIn * depthIn * clearIn * shelves / 1728
+  };
 }
 
 /* ---------- Reference calculators ---------- */

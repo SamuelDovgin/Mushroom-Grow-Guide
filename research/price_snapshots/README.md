@@ -6,4 +6,5 @@ Account names, addresses and recommendations drawn from shopping history are lef
 
 | Date | Store | What | Total |
 | --- | --- | --- | ---: |
+| 2026-12-20 | Home Depot and the makers’ stores | [Shelf fruiting chamber parts](2026-12-20_fruiting_chamber_parts.md), eleven listings; Amazon not checked | $235.69 |
 | 2026-12-06 | Amazon | [Cart of six culture supplies](2026-12-06_amazon_cart.md), with the afternoon's needle swap and 28 other supply listings from the same pages | $56.96 |

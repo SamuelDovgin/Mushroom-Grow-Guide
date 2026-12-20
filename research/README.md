@@ -20,6 +20,7 @@ This archive follows the Microgreen Guide research project’s numbered topic no
 | What is new in 2025–2026, what should I test at home, and how is the archive kept current? | [10 · Frontier scan and upkeep](10_frontier_and_upkeep/README.md) |
 | Which mycology areas sit beyond the current home-cultivation route, and where are the source records? | [11 · Mycology frontiers and field notes](11_myco_frontiers_and_field_notes/README.md) |
 | How much energy does each substrate hold, which mushrooms can unlock it, and what does grain spawn add? | [12 · Substrate energy, access and contamination pressure](12_substrate_energy/README.md) |
+| How do I close in a shelf as a fruiting chamber, and what humidity, air and light should it hold? | [13 · Shelf fruiting chamber](13_fruiting_chamber/README.md) |
 
 ## What the evidence says
 
@@ -38,6 +39,8 @@ The [source catalog](source_docs/README.md) contains **418 records**, including 
 Topic 11 keeps a separate set of **47 locally indexed records** and **7 local full-text captures** so the core source counts and identifiers stay stable.
 
 Topic 12 uses topic-local source IDs E01 onward and adds no records to the core catalog.
+
+Topic 13 uses topic-local source IDs C01 onward and adds no records to the core catalog.
 
 - [Dated source log](source_docs/research_resource_log_2026-12-01.txt)
 - [Local file integrity manifest](source_docs/archived_source_sha256_manifest_2026-12-01.tsv)
