@@ -1379,7 +1379,7 @@ Merged into style.css at the end of the rebuild. */
   body[data-print="all"] .session-card,
   body[data-print="sab"] .session-card[data-card="sab"],
   body[data-print="pot"] .session-card[data-card="pot"],
-  body[data-print="syringe"] .session-card[data-card="syringe"],
+  body[data-print="clone"] .session-card[data-card="clone"],
   body[data-print="cleanup"] .session-card[data-card="cleanup"],
   body[data-print="bank"] .session-card[data-card="bank"],
   body[data-print="grain"] .session-card[data-card="grain"],
