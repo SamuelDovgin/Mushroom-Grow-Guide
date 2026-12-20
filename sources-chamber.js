@@ -16,5 +16,11 @@ export const chamberSources = {
   pennBlotch: ['Penn State Extension · Bacterial blotch disease', 'https://extension.psu.edu/bacterial-blotch-disease'],
   pennFungal: ['Penn State Extension · Organic IPM: fungal diseases of mushrooms', 'https://extension.psu.edu/basic-ipm-practices-for-organic-mushroom-farms-fungal-diseases-of-mushrooms'],
   pennFlies: ['Penn State Extension · Monitoring mushroom flies', 'https://extension.psu.edu/all-about-monitoring-mushroom-flies'],
-  lionYellowing: ['Mushroom Science and Biotechnology · Ewingella americana from yellow-browning, rotting oyster and lion’s mane (Arima et al. 2016)', 'https://doi.org/10.24465/msb.24.3_136']
+  lionYellowing: ['Mushroom Science and Biotechnology · Ewingella americana from yellow-browning, rotting oyster and lion’s mane (Arima et al. 2016)', 'https://doi.org/10.24465/msb.24.3_136'],
+  // Which enclosure (#fruiting-chamber/enclosure), added later on 2026-12-20.
+  boomroomSpecs: ['North Spore · BoomRoom II Martha tent and grow rack: sizes, shelves and shelf load', 'https://northspore.com/products/boomroom-mushroom-grow-tent'],
+  formosaCover: ['Formosa Covers · Wire shelving cover for 48 × 18 × 72 in racks, with a clear front panel', 'https://formosacovers.com/products/wire-rack-shelving-covers-sizes-48-18-72-see-through-charcoal-grey'],
+  formosaClear: ['Formosa Covers · All-clear PVC cover for 48 × 18 × 72 in racks', 'https://formosacovers.com/products/storage-shelving-unit-cover-fits-racks-48-w-x-18-d-x-72-h-all-clear-see-through-pvc'],
+  metroChrome: ['Metro · The best shelving for a walk-in cooler: chrome wire is certified for dry rooms only', 'https://metro.com/blog/what-is-the-best-shelving-for-a-walkin-cooler-or-freezer/'],
+  pennMicrogreens: ['Penn State Extension · Growing microgreens: damping-off is favored by warm, humid conditions', 'https://extension.psu.edu/growing-microgreens']
 };

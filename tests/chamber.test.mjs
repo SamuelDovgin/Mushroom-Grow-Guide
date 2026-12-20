@@ -19,6 +19,29 @@ test('shelf fit: each fruiting pail takes its rim plus room for clusters on ever
   assert.equal(fit.tallEnough, 18 >= height);
   assert.equal(fit.deepEnough, 18 >= square);
   assert.equal(fit.volumeFt3, 48 * 18 * 18 * 2 / 1728);
+  // Two pails spread along a 48 in shelf: (24 − rim) ÷ 2 at each side, and (18 − rim) ÷ 2 in front and behind.
+  assert.equal(fit.sideRoomIn, (48 / 2 - inches(C.pailIn)) / 2);
+  assert.equal(fit.frontRoomIn, (18 - inches(C.pailIn)) / 2);
+});
+
+test('shelf fit: the room around each pail rounds down to an eighth inch, so the page can always print it', async () => {
+  const { inchText } = await import('../bucket-holes.js');
+  for (const [widthIn, depthIn] of [[60.25, 17.75], [47.25, 18.5], [37.5, 13.25], [96, 36], [12, 6]]) {
+    const fit = shelfFit({ widthIn, depthIn, clearIn: 20 });
+    for (const value of [fit.sideRoomIn, fit.frontRoomIn]) {
+      assert.ok(value >= 0 && Number.isInteger(value * 8), `${widthIn} × ${depthIn}: ${value}`);
+      assert.doesNotThrow(() => inchText(value));
+    }
+    if (fit.perShelf) assert.ok(fit.sideRoomIn <= (widthIn / fit.perShelf - inches(C.pailIn)) / 2 + 1e-9);
+  }
+});
+
+test('shelf fit notes: a shelf a hair short of the depth is close enough, a shallow one is flagged', async () => {
+  const { fitResult } = await import('../fruiting-chamber.js');
+  const rack = fitResult(shelfFit({ widthIn: 48, depthIn: 18, clearIn: 18, shelves: 2 }));
+  assert.match(rack, /close enough/);
+  assert.doesNotMatch(rack, /against the plastic/);
+  assert.match(fitResult(shelfFit({ widthIn: 36, depthIn: 14, clearIn: 16 })), /against the plastic/);
 });
 
 test('shelf fit: a shelf exactly one square wide holds one pail, and float noise never loses it', () => {
@@ -62,7 +85,7 @@ test('chamber page: every part is priced and dated in the catalog, the total add
   const html = chamberPage();
   const ticked = [...html.matchAll(/<input type="checkbox" value="(\d+)" checked>/g)].reduce((sum, [, cents]) => sum + Number(cents), 0);
   assert.equal(ticked, chamberKitCents());
-  for (const anchor of ['answer', 'why', 'targets', 'fit', 'layout', 'buy', 'build', 'settings', 'routine', 'read', 'safety', 'evidence']) {
+  for (const anchor of ['answer', 'why', 'targets', 'enclosure', 'fit', 'layout', 'buy', 'build', 'settings', 'routine', 'read', 'safety', 'evidence']) {
     assert.ok(html.includes(`id="chamber-${anchor}"`), `#fruiting-chamber/${anchor}`);
   }
   assert.ok(html.includes(`HS ${C.rhOff}, HD ${C.rhOff - C.rhOn}`), 'the controller settings print from the route');

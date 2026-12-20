@@ -127,3 +127,48 @@ C01 to C26 are this topic’s sources in the order the note first cites them, wi
 
 - Five research agents on Claude Haiku read the guides, manuals, safety pages and product pages; every figure the page states was then re-read from its source before it went on the site. Two of the agents’ links were dropped: a North Spore blog address that returned 404 (the working address is C04’s), and a 2026 light study that could not be confirmed. Two of their summaries overstated a study and were corrected from the abstracts: C14 did not report thinner stems or an observed lack of spores, and C22 did not compare tap with distilled water.
 - The browser extension refused Amazon, so no Amazon listing was compared. Buying from Amazon instead is open for a later check.
+
+## Second pass: which enclosure (December 20)
+
+Asked the same day: the page said to wrap "your wire shelf", while covering a whole shelving unit in plastic is the more common way. Which setup works best for the four 2-gallon pails, given the rack the microgreens already grow on?
+
+**The microgreen rack.** The Microgreen Guide's rack notes record a Costco TRINITY 6-tier NSF wire rack, 48 × 18 × 72 in on its feet and 77 in on wheels, with six 48 × 18 in shelves set in 1 in steps. It holds the microgreens, so it is not free for the chamber.
+
+| Way | The four pails | Finding |
+| --- | --- | --- |
+| A 48 × 18 in rack of its own, covered top to bottom | Two to a shelf on two shelves, with 6⅞ in at each side and 3⅞ in in front and behind for the clusters, and the shelves set as far apart as they need. The rack priced takes 600 lb a shelf (C32) | The Martha tent build in C04 and C05: a whole shelving unit inside one clear cover, with a plastic roof and floor. **Chosen** |
+| North Spore BoomRoom II tent and rack | One to a shelf. Shelves 25½ × 17½ in, 12½ in apart, 20 lb each (C27), for a pail that needs 12¼ in with its tray | Ready-made, with a floor and holes for the fan and humidifier. Tight above each pail, and the 29 in boot trays are longer than its shelves. **The fallback** |
+| A 4-tier mini greenhouse (INMITOM) | Two to a 38.4 in shelf, if the shelves hold them | The listing gives no shelf load and sells it for lightweight pots and trays (C26). **Only if its shelves hold** |
+| A shelf or two of the microgreen rack | Two to a shelf | Open wire shelves above and below can't be sealed and drips fall through them. The chamber's damp air and spores would reach the greens, and damping-off is favored by warm, humid conditions (C31). **Rejected** |
+
+The 3⅞ in in front and behind is ⅛ in under the 4 in planning figure. The shelf check now prints the room each pail gets and calls a shortfall of ½ in or less on each side close enough, since a cover hanging outside the posts gives a little.
+
+### Covers for a 48 × 18 × 72 in rack
+
+- **4 mil sheeting**, already on the list: clear all round, with taped seams and a clipped curtain door.
+- **Formosa's all-clear PVC cover** (C28): four corner zippers, a front that rolls up and ties with Velcro tags, open at the bottom; TRINITY is among the racks it lists. $91, out of stock on December 20. The Lowe's marketplace listing, sold by Formosa, showed no price and no cart button.
+- **Formosa's gray cover with a clear PVC front** (C29): 3-way zippers on the clear front and on the solid back, Velcro straps to hold a panel rolled up, woven polyester with a PU undercoat and a water-repellent top surface, sold as resisting moisture and humidity. $55, in stock. Formosa asks buyers to measure the rack including its feet or wheels. Orders ship in up to 5–7 business days; the shipping cost wasn't checked.
+- Formosa's other 48 × 18 in covers that day: all-fabric covers at $55–65 in stock; gray enclosures for 72, 76 and 78 in racks at $74–90, and a semi-transparent mesh PVC cover at $101, all out of stock.
+
+### Rust
+
+Metro, a shelving maker, certifies its chrome wire for dry environments only and says it can rust when regularly exposed to moisture; some epoxy-coated wire, stainless steel and plastic shelving are certified for all environments (C30). The TRINITY black rack priced (C32) doesn't say what its finish is or how it stands up to damp, and a search for it found nothing. The page asks for the wire to be dried well between rounds.
+
+### Sources added
+
+| ID | Source | Link | Read | Used for |
+| --- | --- | --- | --- | --- |
+| <a id="c27"></a>C27 | North Spore · BoomRoom II Martha tent and grow rack. Site key `boomroomSpecs` | [Link](https://northspore.com/products/boomroom-mushroom-grow-tent) | Product page and its store data, December 20 | 27 × 19 × 63 in; five shelves 25.5 × 17.5 in, 12.5 in apart, 20 lb each; 18 cu ft; clear vinyl with woven siding, a built-in sub-floor, adjustable holes for the fan and humidifier; $99.99 |
+| <a id="c28"></a>C28 | Formosa Covers · All-clear PVC cover for 48 × 18 × 72 in racks. Site key `formosaClear` | [Link](https://formosacovers.com/products/storage-shelving-unit-cover-fits-racks-48-w-x-18-d-x-72-h-all-clear-see-through-pvc) | Product page and its store data, December 20 | Design, compatible racks, $91, out of stock |
+| <a id="c29"></a>C29 | Formosa Covers · Wire shelving cover for 48 × 18 × 72 in racks, clear front panel. Site key `formosaCover` | [Link](https://formosacovers.com/products/wire-rack-shelving-covers-sizes-48-18-72-see-through-charcoal-grey) | Product page, its store data and the store's shipping policy, December 20 | Zippers, fabric and coating, fit advice, $55, in stock, shipping time |
+| <a id="c30"></a>C30 | Metro · What is the best shelving for a walk-in cooler or freezer? Site key `metroChrome` | [Link](https://metro.com/blog/what-is-the-best-shelving-for-a-walkin-cooler-or-freezer/) | Page text | Chrome certified for dry environments only and can rust when regularly exposed to moisture |
+| <a id="c31"></a>C31 | Penn State Extension · Growing microgreens. Site key `pennMicrogreens` | [Link](https://extension.psu.edu/growing-microgreens) | Page text | Damping-off, the one disease or pest issue its hydroponics class met, is favored by warm, humid conditions |
+| <a id="c32"></a>C32 | Home Depot · 48 × 18 × 72 in wire shelving | See the [enclosure price snapshot](../price_snapshots/2026-12-20_chamber_enclosures.md) | Search results and product page | Rack prices, ratings and the 600 lb shelf load |
+
+### Gaps
+
+- No trial compares a whole covered rack with a partly wrapped shelf, or measures how far a chamber's damp air and spores carry to greens nearby. The choice rests on how each way seals and drains.
+- How the TRINITY black finish holds up at 85–90% humidity is unknown.
+- North Spore gives the BoomRoom's shelves as 12.5 in apart without saying whether that is the clear gap.
+- Whether the clear-front cover's coated fabric stays free of mildew after months at 85–90% wasn't found, nor was its shipping cost.
+- Amazon still wasn't checked.

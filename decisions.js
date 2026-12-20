@@ -45,9 +45,9 @@ const setups = [
   ['One-box tub (monotub)', 'Spawn and substrate in the bottom of a closed tub; mushrooms fruit from the flat top.',
     'Holds humidity well, but CO₂ builds up between airings', 'Mist and fan 1–2× a day', 'Top-fruiting species such as pioppino',
     'Oysters grown at 1% CO₂ or more formed deformed, cauliflower-like clumps.', 'Skip for oysters'],
-  ['Martha tent or shelf chamber', 'A zip-up greenhouse shelf, or a wire shelf wrapped in clear plastic, with a humidifier on a humidity controller and a timed exhaust fan.',
+  ['Martha tent or shelf chamber', 'A zip-up greenhouse rack, or a whole wire rack covered in clear plastic, with a humidifier on a humidity controller and a timed exhaust fan.',
     'The controller holds the humidity; the fan clears the CO₂ in bursts', 'Refill and check the humidifier', 'Four or more buckets or blocks at once',
-    'Grower and seller guides; no trial compares settings. <a href="#fruiting-chamber">Build one from your shelf</a>.', 'Your next step']
+    'Grower and seller guides; no trial compares settings. <a href="#fruiting-chamber/enclosure">Which enclosure, and how to build it</a>.', 'Your next step']
 ];
 
 // [mushroom, where it fruits, how to open the block, fruiting range, humidity] from Field & Forest's block instructions.

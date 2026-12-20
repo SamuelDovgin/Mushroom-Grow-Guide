@@ -12,7 +12,7 @@ export const routeData = {
   fix: ['Fix a problem', 'What you see, the likely cause, what to do, and whether to keep or throw it away, for every living stage of the route.', 'Fix a problem', '2026-12-02'],
   today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each batch.', 'Today', '2026-12-05'],
   'bucket-plan': ['Bucket handbook', 'Your living document for pearl oyster and lion’s mane in reusable buckets: your setup, the recipe, every step from pellets to the last flush, cleaning, and the records that revise it.', 'Bucket handbook', '2026-12-08'],
-  'fruiting-chamber': ['Shelf fruiting chamber', 'Close in a wire shelf and humidify it so your buckets fruit in steady, humid air: what it has to hold, the build, the settings, the daily routine, and the safety rules that come with a humid box indoors.', 'Fruiting chamber', '2026-12-20'],
+  'fruiting-chamber': ['Shelf fruiting chamber', 'Cover a wire rack of its own and humidify it so your buckets fruit in steady, humid air: what it has to hold, which enclosure, the build, the settings, the daily routine, and the safety rules that come with a humid box indoors.', 'Fruiting chamber', '2026-12-20'],
   records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
   grows: ['My grows', 'Every batch on one board, from the plates and broth to the grain jars, the buckets and the vault: each card moves lane to lane with one tap, with its prep, what to expect and when it’s ready.', 'My grows', '2026-12-08'],
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],

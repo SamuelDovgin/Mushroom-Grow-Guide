@@ -175,8 +175,13 @@ export function shelfFit({ widthIn, depthIn, clearIn, shelves = 1 }) {
   const across = tallEnough && depthIn + 1e-9 >= pail ? Math.floor(widthIn / square + 1e-9) : 0;
   const deepEnough = depthIn + 1e-9 >= square;
   const lionDeepEnough = depthIn + 1e-9 >= pail + side;
+  // The room each pail gets for its clusters with the pails spread evenly along the shelf, at each side and in front
+  // and behind, rounded down to the eighth inch the pages print.
+  const eighths = value => Math.max(0, Math.floor(value * 8 + 1e-9) / 8);
+  const sideRoomIn = across ? eighths((widthIn / across - pail) / 2) : 0;
+  const frontRoomIn = eighths((depthIn - pail) / 2);
   return {
-    square, needHeight, needDepth: square, lionDepth: pail + side, tallEnough, deepEnough, lionDeepEnough,
+    square, needHeight, needDepth: square, lionDepth: pail + side, tallEnough, deepEnough, lionDeepEnough, sideRoomIn, frontRoomIn,
     perShelf: across, total: across * shelves, volumeFt3: widthIn * depthIn * clearIn * shelves / 1728
   };
 }

@@ -15,7 +15,7 @@ import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 
 const shortcuts = [
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
-  ['chamber', 'Build the fruiting chamber', 'Close in a wire shelf for your buckets and humidify it: the build, the settings, the daily checks and the safety rules.', '#fruiting-chamber'],
+  ['chamber', 'Build the fruiting chamber', 'Cover a wire rack of its own for your buckets and humidify it: which enclosure, the build, the settings, the daily checks and the safety rules.', '#fruiting-chamber'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
   ['syringe', 'Best buys &amp; prices', 'What you still need, highlighted, with the best value overall from any store and Amazon’s best value and cheapest for every item.', '#purchase/best'],
   ['box', 'Build the still-air box', 'Where to cut the two arm holes in your 112 qt Homz tote, and how to hang the cuffs and chopstick-weighted flaps.', '#still-air-box/homz'],

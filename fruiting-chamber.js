@@ -1,19 +1,20 @@
-// The shelf fruiting chamber (#fruiting-chamber): a wire shelf wrapped in clear plastic, a humidifier switched by a
-// humidity controller, and a small exhaust fan on a repeat-cycle timer, for the bucket handbook's pails. Its settings
+// The shelf fruiting chamber (#fruiting-chamber): a wire rack of its own covered top to bottom in clear plastic, a
+// humidifier switched by a humidity controller, and a small exhaust fan on a repeat-cycle timer, for the bucket
+// handbook's pails. Its settings
 // are route values (R.chamber), the pail sizes it checks a shelf against too; parts and prices come from
 // purchase-catalog.js; the evidence behind each section is in research/13_fruiting_chamber.
 import { R } from './route.js';
 import { catalog, money } from './cart.js';
 import { shortDate } from './purchase-catalog.js';
 import { shelfFit } from './calc.js';
-import { inchText } from './bucket-holes.js';
+import { inches, inchText } from './bucket-holes.js';
 import { sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
 
 const C = R.chamber, plan = R.bucketPlan;
 const pails = plan.buckets.length;
 
 const sections = [
-  ['answer', 'The short answer'], ['why', 'Why a chamber'], ['targets', 'What it has to hold'], ['fit', 'Check your shelf'],
+  ['answer', 'The short answer'], ['why', 'Why a chamber'], ['targets', 'What it has to hold'], ['enclosure', 'Which enclosure'], ['fit', 'Check your rack'],
   ['layout', 'How it fits together'], ['buy', 'What to buy'], ['build', 'Build it'], ['settings', 'Settings to start from'],
   ['routine', 'The routine'], ['read', 'Read the mushrooms'], ['safety', 'Safety'], ['evidence', 'Evidence and limits']
 ];
@@ -53,30 +54,32 @@ const field = (name, label, value, min, max, step = 0.25) =>
   `<label>${label} <input required type="number" name="${name}" value="${value}" min="${min}" max="${max}" step="${step}" inputmode="decimal"></label>`;
 const fitDefaults = { widthIn: 48, depthIn: 18, clearIn: 18, shelves: 2 };
 
-export function fitResult(fit, shelves) {
+export function fitResult(fit) {
   const notes = [];
   if (!fit.tallEnough) notes.push(`A pail needs ${inchText(fit.needHeight)} in of clear height: its own ${C.pailTallIn} in and ${C.headIn} in above the lid, its tray included, to lift it out and let the air move. Move the shelf above it up a notch.`);
   else if (!fit.perShelf) notes.push(`A shelf needs to be at least ${C.pailIn} in deep and ${inchText(fit.square)} in wide to hold one fruiting pail.`);
-  if (fit.tallEnough && fit.perShelf && !fit.deepEnough) notes.push(`Oyster clusters grow from every side of the pail, so a shelf this shallow puts the front and back ones against the plastic. Stand pearl oyster pails where the cover can bow out, and turn lion’s mane pails with their two holes along the shelf: then they need only ${inchText(fit.lionDepth)} in of depth${fit.lionDeepEnough ? ', which this shelf has' : ''}.`);
+  // A shelf a little short of the depth gets a gentler note: the cover hangs outside the posts and gives a little.
+  if (fit.tallEnough && fit.perShelf && !fit.deepEnough && inches(C.roomIn) - fit.frontRoomIn <= 0.5) notes.push(`That leaves ${inchText(fit.frontRoomIn)} in of room in front of each pail and behind it, a little under the ${C.roomIn} in planned for the clusters. The cover hangs outside the posts and gives a little, so it’s close enough.`);
+  else if (fit.tallEnough && fit.perShelf && !fit.deepEnough) notes.push(`Oyster clusters grow from every side of the pail, so a shelf this shallow puts the front and back ones against the plastic. Stand pearl oyster pails where the cover can bow out, and turn lion’s mane pails with their two holes along the shelf: then they need only ${inchText(fit.lionDepth)} in of depth${fit.lionDeepEnough ? ', which this shelf has' : ''}.`);
   if (fit.total >= pails) notes.push(`Room for all ${count(pails)} of your pails. With the pairs started ${plan.staggerWeeks} weeks apart, all ${count(pails)} fruit at once for part of each round.`);
-  else if (fit.total) notes.push(`Room for ${count(fit.total)} of your ${count(pails)} pails. Fruit the rest under their loose bags, or wrap another shelf.`);
+  else if (fit.total) notes.push(`Room for ${count(fit.total)} of your ${count(pails)} pails. Set another shelf for the rest, or fruit them under their loose bags.`);
   return `<dl class="metrics">
       <div><dt>Pails a shelf holds</dt><dd>${fit.perShelf}</dd></div>
       <div><dt>Pails in the chamber</dt><dd>${fit.total} of your ${pails}</dd></div>
       <div><dt>Each fruiting pail takes</dt><dd>${inchText(fit.square)} × ${inchText(fit.square)} in, ${inchText(fit.needHeight)} in high</dd></div>
-      <div><dt>Air inside the cover</dt><dd>${fit.volumeFt3.toFixed(1)} cu ft${shelves > 1 ? ` on ${count(shelves)} shelves` : ''}</dd></div>
+      <div><dt>Room for each pail’s clusters</dt><dd>${fit.perShelf ? `${inchText(fit.sideRoomIn)} in at each side, ${inchText(fit.frontRoomIn)} in front and back` : 'None'}</dd></div>
     </dl>${notes.map(note => `<p>${note}</p>`).join('')}`;
 }
 
 const fitForm = () => `<form data-tool="chamber" class="chamber-fit" aria-labelledby="chamber-fit-title">
-    <p id="chamber-fit-title" class="sab-form-title">Your shelf, in inches</p>
+    <p id="chamber-fit-title" class="sab-form-title">Your rack’s shelves, in inches</p>
     <div class="fields">
       ${field('width', 'Shelf width', fitDefaults.widthIn, 12, 96)}
       ${field('depth', 'Shelf depth', fitDefaults.depthIn, 6, 36)}
       ${field('clear', 'Clear height above each shelf', fitDefaults.clearIn, 6, 48)}
-      ${field('shelves', 'Shelves with pails inside the cover', fitDefaults.shelves, 1, 6, 1)}
+      ${field('shelves', 'Shelves with pails', fitDefaults.shelves, 1, 6, 1)}
     </div>
-    <div class="result" data-output role="status" aria-live="polite">${fitResult(shelfFit(fitDefaults), fitDefaults.shelves)}</div>
+    <div class="result" data-output role="status" aria-live="polite">${fitResult(shelfFit(fitDefaults))}</div>
   </form>`;
 
 // Called from tools.js refreshTool for the form above.
@@ -87,15 +90,15 @@ export function refreshChamberTool(form) {
     return;
   }
   const values = Object.fromEntries(new FormData(form));
-  const shelves = Number(values.shelves);
-  output.innerHTML = fitResult(shelfFit({ widthIn: Number(values.width), depthIn: Number(values.depth), clearIn: Number(values.clear), shelves }), shelves);
+  output.innerHTML = fitResult(shelfFit({ widthIn: Number(values.width), depthIn: Number(values.depth), clearIn: Number(values.clear), shelves: Number(values.shelves) }));
 }
 
 /* ---------- Parts ---------- */
 // [catalog id, how many, on the list by default, what it is for]. Unticked rows are only needed in some homes, or are
 // things you may already have. The totals reuse the still-air box's handler (app.js, data-sab-shopping).
 const parts = [
-  ['chamber-sheeting', 1, true, 'The cover. One roll wraps the shelf with plenty left for a spare.'],
+  ['chamber-rack', 1, true, 'The frame: a rack of its own, the size of your microgreen rack. Untick it if you have a spare one.'],
+  ['chamber-sheeting', 1, true, 'The cover, top to bottom, and the floor sheet under it. One roll does both with plenty left for a spare.'],
   ['humidifier', 1, true, 'Makes the fog. North Spore sells it with its own humidity controller; test that it starts again by itself when the power comes back (build step 7).'],
   ['humidistat', 1, true, `Switches the humidifier on at ${C.rhOn}% and off at ${C.rhOff}%. Accurate to ±3%, on a 6½ ft probe cord.`],
   ['chamber-fan', 1, true, 'Pulls the stale air out in short bursts, through a filter pad.'],
@@ -105,7 +108,8 @@ const parts = [
   ['distilled-water', 1, false, 'For the humidifier, never tap water. Buy it by the gallon as you go.'],
   ['gfci-adapter', 1, false, 'Only if your outlet has no TEST and RESET buttons and isn’t on a GFCI circuit.'],
   ['hygrometer', 1, false, 'A second reading to check the controller against, and one for the room. You may already have the three-pack.'],
-  ['carbon-dioxide', 1, false, `Shows whether the fan keeps CO₂ under ${C.co2Ppm} ppm. The mushrooms’ shape tells you too.`]
+  ['carbon-dioxide', 1, false, `Shows whether the fan keeps CO₂ under ${C.co2Ppm} ppm. The mushrooms’ shape tells you too.`],
+  ['rack-cover', 1, false, 'A neater cover with a zipped door, instead of taping sheeting: coated polyester with a clear front, so the light comes in from the front. Keep the sheeting for the floor. Shipping is extra.']
 ];
 export const chamberPartIds = parts.map(([id]) => id);
 const gather = 'Clear packing tape, a dozen zip ties or binder clips, scissors, a tape measure, a towel, a square of cardboard or foam board to mount the fan on, a pad of polyester fiberfill or a scrap of furnace filter for its filter, and a lamp with an LED bulb or an LED strip for the light.';
@@ -127,17 +131,35 @@ function partsForm() {
     <p class="sab-note"><strong>From around the house.</strong> ${gather}</p>`;
 }
 
-// Frames that come with their own cover, for a home with no shelf to wrap. [catalog id, why]
-const frames = [
-  ['mini-greenhouse', 'The classic Martha tent frame, with a clear cover and roll-up door. Its listing gives no shelf load, so check each shelf holds a pair of pails.'],
-  ['tent', 'North Spore’s rack and cover, sold for mushrooms.'],
-  ['tent-kit', 'All of it in one box: rack, cover, humidifier, controller and fan.']
-];
+// The ways to close in the pails, best first: [what, how your pails fit, cost, verdict]. Prices come from the catalog,
+// sizes from the listings; the comparison is in research/13_fruiting_chamber.
+const enclosureTable = () => {
+  const price = id => money(catalog.get(id)[3]);
+  const fit = shelfFit(fitDefaults);
+  return rowsTable('Ways to close in your pails, best first', ['', `Your ${count(pails)} pails`, 'Cost', 'Verdict'], [
+    ['A 48 × 18 in wire rack of its own, covered top to bottom',
+      `All ${count(pails)}, two to a shelf on two shelves, with ${inchText(fit.sideRoomIn)} in at each side for the clusters and the shelves set as far apart as they need. Each shelf takes 600 lb.`,
+      `<a href="${catalog.get('chamber-rack')[5]}">${price('chamber-rack')} for the rack</a>, with ${price('chamber-sheeting')} for the sheeting or <a href="${catalog.get('rack-cover')[5]}">${price('rack-cover')} for a zip cover</a>`,
+      '<strong>Best.</strong> The common way, as in a Martha tent: the whole rack stands inside one cover, with plastic for the roof, the walls and the floor, so the drips stay in. Room for more pails later.'],
+    ['North Spore’s BoomRoom II tent and rack',
+      `All ${count(pails)}, one to a shelf. Its shelves are 25½ × 17½ in, 12½ in apart and take 20 lb each; a pail on its tray needs ${inchText(fit.needHeight)} in.`,
+      `<a href="${catalog.get('tent')[5]}">${price('tent')}</a>, or ${price('tent-kit')} with North Spore’s humidifier, controller and fan`,
+      '<strong>Good, ready-made.</strong> A floor and holes for the fan and humidifier are built in. Tight, though: about ¼ in to spare above each pail, and each pail needs its own small tray, as the boot trays are longer than its shelves.'],
+    ['A 4-tier mini greenhouse',
+      'Two to a 38 in shelf, if its shelves hold them: the listing gives no shelf load and sells it for lightweight pots and trays.',
+      `<a href="${catalog.get('mini-greenhouse')[5]}">${price('mini-greenhouse')}</a>`,
+      `<strong>Only if its shelves hold.</strong> A packed pail weighs about ${pailLb} lb.`],
+    ['A shelf or two of your microgreen rack',
+      'Two to a shelf, but wrapped between the open wire shelves of a rack that holds your greens.',
+      `${price('chamber-sheeting')} for the sheeting`,
+      '<strong>No.</strong> Plastic wrapped between wire shelves is hard to seal and drips fall through to the shelf below. The chamber’s damp air and spores would reach the greens, and damping-off is favored by warm, humid conditions.']
+  ], 'Enclosures compared');
+};
 
 /* ---------- Figure ---------- */
 const layoutFigure = `<figure class="box-figure chamber-figure">
   <svg viewBox="0 0 520 420" role="img" aria-labelledby="chamber-svg-title">
-    <title id="chamber-svg-title">Front view of a wire shelf wrapped in clear plastic. Two pearl oyster pails stand on a tray on the middle shelf and two lion’s mane pails on a tray on the bottom shelf. A humidifier stands outside on the floor on a tray, and its hose enters the plastic high on the left, blowing fog across the top. A humidity probe hangs between the upper pails. A small fan in the plastic low on the right blows air out through a filter pad, while room air comes in at the top right. An LED light sits above the cover, and the humidity controller and a GFCI outlet are on the wall to the right, off the floor.</title>
+    <title id="chamber-svg-title">Front view of a wire rack covered top to bottom in clear plastic, drawn with three of its shelves. Two pearl oyster pails stand on a tray on the middle shelf and two lion’s mane pails on a tray on the bottom shelf. A humidifier stands outside on the floor on a tray, and its hose enters the plastic high on the left, blowing fog across the top. A humidity probe hangs between the upper pails. A small fan in the plastic low on the right blows air out through a filter pad, while room air comes in at the top right. An LED light sits above the cover, and the humidity controller and a GFCI outlet are on the wall to the right, off the floor.</title>
     <path d="M10 404H510" stroke="var(--forest)" stroke-width="2"/>
     <path d="M132 396V402H432V396" fill="none" stroke="#6f8fa6" stroke-width="2"/>
     <path d="M140 402V182Q140 170 152 170H412Q424 170 424 182V402" fill="rgb(214 230 241 / .32)" stroke="#6f8fa6" stroke-width="2"/>
@@ -206,8 +228,8 @@ const compareTable = () => rowsTable('The loose bag and the chamber, side by sid
   ['Humidity', `High under the bag, with a dip each time you lift it to mist, ${R.bucket.mist}. The mist lands on the caps.`, `Held at ${C.rhOn}–${C.rhOff}% by the controller, day and night, from fog that comes in at the top, away from the clusters.`],
   ['Fresh air', 'Through the bag’s gaps and slits, so stale air builds up between mistings.', `The fan pulls the air out ${fanLine}, and fresh room air comes in at the top.`],
   ['Your daily work', `Misting, ${R.bucket.mist}.`, 'A look at the readings, and fresh distilled water in the humidifier.'],
-  ['Pails', 'One bag each.', `All ${count(pails)} at once, if your shelf fits them.`],
-  ['Cost', `${money(catalog.get('clear-bag')[3])} for a box of bags.`, `${money(chamberKitCents())} in parts, listed below.`],
+  ['Pails', 'One bag each.', `All ${count(pails)} at once, two to a shelf.`],
+  ['Cost', `${money(catalog.get('clear-bag')[3])} for a box of bags.`, `${money(chamberKitCents())} in parts with the rack, listed below.`],
   ['What can go wrong', 'A missed misting dries the pins.', 'Water, plugs and spores share a corner of a room, so it has safety rules of its own.']
 ], 'The loose bag and the chamber compared');
 
@@ -243,8 +265,8 @@ const readTable = () => rowsTable('What the mushrooms tell you', ['You see', 'Li
 /* ---------- The page ---------- */
 export function chamberPage() {
   return `<section class="panel guide-intro" id="chamber-answer">
-    <h2>The short answer: wrap a shelf, and let a controller run the fog</h2>
-    <p>Wrap your wire shelf in clear plastic and stand the fruiting pails inside, uncovered, on trays. A small humidifier outside feeds fog in at the top, and a humidity controller switches it on at ${C.rhOn}% and off at ${C.rhOff}%. A small fan at the bottom pulls the stale air out for ${fanLine}, day and night, and a light runs ${C.lightHours} hours a day.</p>
+    <h2>The short answer: cover a whole rack, and let a controller run the fog</h2>
+    <p>Cover a 48 × 18 in wire rack of its own in clear plastic, top to bottom, the way a Martha tent does, and stand the fruiting pails inside, uncovered, on trays, two to a shelf. Keep it apart from your microgreen rack. A small humidifier outside feeds fog in at the top, and a humidity controller switches it on at ${C.rhOn}% and off at ${C.rhOff}%. A small fan at the bottom pulls the stale air out for ${fanLine}, day and night, and a light runs ${C.lightHours} hours a day.</p>
     <p>It replaces the loose bags and the misting: all ${count(pails)} pails fruit in steady, humid, moving air, and you refill the humidifier instead of misting. Until it runs, keep fruiting under the bags.</p>
     <dl class="metrics metrics-4">
       <div><dt>Humidity</dt><dd>${C.rhOn}–${C.rhOff}%</dd></div>
@@ -252,11 +274,11 @@ export function chamberPage() {
       <div><dt>Light</dt><dd>${C.lightHours} h a day</dd></div>
       <div><dt>Parts to buy</dt><dd>${money(chamberKitCents())}</dd></div>
     </dl>
-    <p class="chips"><a class="chip" href="#fruiting-chamber/fit">Check your shelf</a><a class="chip" href="#fruiting-chamber/buy">What to buy</a><a class="chip" href="#fruiting-chamber/build">Build it</a><a class="chip" href="#fruiting-chamber/settings">Settings</a><a class="chip" href="#fruiting-chamber/safety">Safety</a></p>
+    <p class="chips"><a class="chip" href="#fruiting-chamber/enclosure">Which enclosure</a><a class="chip" href="#fruiting-chamber/fit">Check your rack</a><a class="chip" href="#fruiting-chamber/buy">What to buy</a><a class="chip" href="#fruiting-chamber/build">Build it</a><a class="chip" href="#fruiting-chamber/settings">Settings</a><a class="chip" href="#fruiting-chamber/safety">Safety</a></p>
   </section>
   ${docLayout(toc('fruiting-chamber', 'Fruiting chamber sections', sections.slice(1)), `
   <section class="lab-section">
-    ${heading('why', 'What the bag does well, where it falls short, and what closing in a shelf changes.')}
+    ${heading('why', 'What the bag does well, where it falls short, and what closing in a rack changes.')}
     ${compareTable()}
     <p>Below about 85% humidity young mushrooms dry out, and pins that dry stop growing. Held near 100% with no change of air, CO₂ builds up, the caps misshape and water condenses on them, and caps that stay wet for hours spot with blotch. Hand misting swings between the two, which pins don’t like. A controller and a timed fan hold the middle without you.</p>
     ${sourcesLine('humidifiersGrocycle', 'humidityTent', 'pennBlotch', 'boomroomManual')}
@@ -270,8 +292,17 @@ export function chamberPage() {
   </section>
 
   <section class="lab-section">
-    ${heading('fit', 'Measure the shelf you’ll wrap. The check counts the pails it holds, with room for their clusters.')}
-    <p>Measure the wire deck’s width and depth, and the clear height from one deck to the one above it. Count only the decks with pails inside the cover; the top deck is the roof.</p>
+    ${heading('enclosure', 'A whole rack of its own, covered top to bottom: the common way, and the best fit for your pails.')}
+    ${enclosureTable()}
+    <p>Most growers close in a whole rack, as a Martha tent does: the rack stands inside one cover, with plastic for its roof, walls and floor. Wrapping a shelf or two of a taller rack leaves open wire shelves as the roof and floor, which plastic can’t seal, and drips fall straight through them.</p>
+    <p>Your microgreen rack, a TRINITY 48 × 18 × 72 in wire rack, is the right kind and size, but keep the chamber off it and away from it. The chamber lets out damp air and spores, and Penn State notes that damping-off in microgreen trays is favored by warm, humid conditions. A second rack of the same size takes your pails two to a shelf, and the rack check below starts at its size.</p>
+    <p>A zip cover made for 48 × 18 × 72 in racks is neater than taped sheeting, and its zipped front makes a better door. Formosa’s all-clear PVC one was out of stock on December 20. Its gray one with a clear front panel is coated polyester sold as resisting moisture, so light comes in from the front only. Either is open at the bottom, so the floor sheet still goes under it, and is sized for a rack standing 72 in on its feet: measure a rack on wheels before you order.</p>
+    ${sourcesLine('marthaNorthSpore', 'marthaGrocycle', 'boomroomSpecs', 'boomroomManual', 'formosaCover', 'formosaClear', 'pennMicrogreens')}
+  </section>
+
+  <section class="lab-section">
+    ${heading('fit', 'Measure the rack you’ll cover. The check counts the pails it holds, with room for their clusters.')}
+    <p>Measure a wire shelf’s width and depth, and the clear height from one shelf to the one above it. Count only the shelves with pails; the top shelf is the roof. The check starts at a 48 × 18 in rack, the size of your microgreen rack.</p>
     ${fitForm()}
     <p class="help">Each fruiting pail takes its own ${C.pailIn} in square plus ${C.roomIn} in on every side for the clusters, and its ${C.pailTallIn} in of height plus ${C.headIn} in above the lid, its tray included. No source gives the room a pail’s clusters need, so ${C.roomIn} in is a planning figure: give oysters more if the shelf allows. A packed pail holds about ${pailLb} lb of damp pellets and spawn, so a pair on one shelf is easy for a wire rack. A mini greenhouse is lighter: North Spore’s BoomRoom II takes four 5 lb blocks a shelf.</p>
     ${sourcesLine('boomroomManual')}
@@ -286,25 +317,20 @@ export function chamberPage() {
   </section>
 
   <section class="lab-section">
-    ${heading('buy', 'For a shelf you already own. Prices come from the shopping list, each with the date it was checked.')}
+    ${heading('buy', 'For a 48 × 18 in rack covered top to bottom. Prices come from the shopping list, each with the date it was checked.')}
     ${partsForm()}
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Frames with their own cover">
-      <table class="oyster-table stack-table"><caption>No shelf to wrap? Frames that come with a cover</caption>
-        <thead><tr><th scope="col">Frame</th><th scope="col">Size</th><th scope="col">Price</th><th scope="col">Why</th></tr></thead>
-        <tbody>${frames.map(([id, why]) => { const [, name, pack, cents, retailer, url] = catalog.get(id); return `<tr><th scope="row"><a href="${url}">${name}</a></th><td data-label="Size">${pack}</td><td data-label="Price">${money(cents)} at ${retailer}</td><td data-label="Why">${why}</td></tr>`; }).join('')}</tbody>
-      </table></div>
-    <p class="help">These parts are on the <a href="#purchase">shopping list</a> too, as optional fruiting gear. Prices are from the makers and Home Depot; Amazon’s listings haven’t been compared yet.</p>
+    <p class="help">These parts are on the <a href="#purchase">shopping list</a> too, as optional fruiting gear. Prices are from the makers, Home Depot and Formosa Covers; Amazon’s listings haven’t been compared yet. For North Spore’s ready-made tent instead, see <a href="#fruiting-chamber/enclosure">Which enclosure</a>.</p>
   </section>
 
   <section class="lab-section">
     ${heading('build', 'Wrap the shelf, fit the parts outside it, and run it empty for a day before the pails go in.')}
     ${steps([
-      ['Pick the spot', `Somewhere the room stays near ${shared} °F, out of direct sun, away from heat vents and drafts, on a floor that can take a spill, and near a GFCI outlet. Not a bedroom or a room you sit in for hours: the chamber puts spores and damp air into the room around it. Leave a hand’s width between the shelf and the wall, so you can see the back.`],
-      ['Clean the shelf and set the decks', `Wash the shelf with dish soap, rinse it, and wipe it with bleach at ${plan.sanitizerPpm} ppm, as you do the pails. Set the decks so each one with pails has the clear height the shelf check asks for. Leave the top deck empty: it is the roof.`],
-      ['Wrap it', 'Lay spare sheeting on the floor under the shelf, its edges rolled up over a towel so drips stay on it. Wrap one piece around the back and both sides, a little taller than the shelf, with 6 in to spare past each front post, and tie it to the posts every foot or so with zip ties through taped holes or binder clips on the wire. Lay a second piece over the top, lapping 6 in down every side, and tape the seams. Hang a third from the top front edge as the door, lapping 6 in past each front post and reaching the floor sheet, and clip its edges shut so it opens like a curtain.'],
+      ['Pick the spot', `Somewhere the room stays near ${shared} °F, out of direct sun, away from heat vents and drafts, on a floor that can take a spill, and near a GFCI outlet. Not a bedroom or a room you sit in for hours: the chamber puts spores and damp air into the room around it. Keep it away from your microgreen rack for the same reason, with the fan blowing away from the greens. Leave a hand’s width between the rack and the wall, so you can see the back.`],
+      ['Clean the rack and set the shelves', `Use a rack of its own, never the one your microgreens grow on. Wash it with dish soap, rinse it, and wipe it with bleach at ${plan.sanitizerPpm} ppm, as you do the pails. Set two shelves for the pails with the clear height the rack check asks for, the lower one a hand’s width or more off the floor. Leave the top shelf empty: it is the roof.`],
+      ['Cover the whole rack', 'Lay spare sheeting on the floor under the rack, its edges rolled up over a towel so drips stay on it. Wrap one piece around the back and both sides, from inside the floor sheet’s rolled edge to a little above the top shelf, with 6 in to spare past each front post, and tie it to the posts every foot or so with zip ties through taped holes or binder clips on the wire. Lay a second piece over the top shelf, lapping 6 in down every side, and tape the seams. Hang a third from the top front edge as the door, lapping 6 in past each front post and reaching inside the floor sheet’s edge, and clip its edges shut so it opens like a curtain. A zip cover goes on in one piece instead: slip it over the rack, with its hem inside the floor sheet’s rolled edge.'],
       ['Cut the two ports', 'Put clear tape on both faces of the plastic before you cut, so it can’t tear. Cut a small port high on one side, a hand’s width below the top deck, just big enough for the humidifier’s hose. On the opposite side, a hand’s width above the floor, cut a hole the size of the fan’s blades. Mount the fan on a square of cardboard or foam board with a matching hole, blowing out, tape the board over the hole, and cover the fan’s inner side with a pad of fiberfill or furnace filter.'],
       ['Fit the humidifier and the controller', `Stand the humidifier outside the plastic on a tray, beside the high port, and run its hose in, pointing across the top of the chamber, not down at the pails. Plug the controller straight into the wall, the humidifier into its humidifying socket, and nothing into the other. Feed the probe in through the high port and hang it in the middle at pail height, where the fog doesn’t reach it and nothing drips on it. Set it to <strong>HS ${hs}, HD ${hd}</strong>.`],
-      ['Fit the fan timer and the light', `Plug the fan into the repeat-cycle timer, set ${C.fanOnMin} minute on and ${C.fanOffMin} off, and start the fan at a middle speed. Put the light outside the plastic where it shines in, on the 24-hour timer for ${C.lightHours} hours a day. An LED runs cool; keep any lamp off the plastic. The fan’s and the light’s timers go in the outlet’s other socket or one nearby, with at most one power strip mounted off the floor.`],
+      ['Fit the fan timer and the light', `Plug the fan into the repeat-cycle timer, set ${C.fanOnMin} minute on and ${C.fanOffMin} off, and start the fan at a middle speed. Put the light outside the plastic, level with the pails at the front or side, since the trays on the shelves above shade them from the top, on the 24-hour timer for ${C.lightHours} hours a day. An LED runs cool; keep any lamp off the plastic. The fan’s and the light’s timers go in the outlet’s other socket or one nearby, with at most one power strip mounted off the floor.`],
       ['Run it empty for a day', `Put a second hygrometer on a deck with pails and fill the humidifier with distilled water. Over a day the controller should switch the humidifier on near ${C.rhOn}% and off near ${C.rhOff}%, and the fan should run its bursts. Nothing should drip on the probe or pool on the decks. Then test the restart: while the humidifier is running, unplug the controller for a minute and plug it back in. The humidifier must start again by itself, and the controller should still show HS ${hs} and HD ${hd}. A humidifier that waits for a button press can’t run on a controller.`],
       ['Move the pails in', `When your handbook moves a pail to fruiting, take its bag off and stand it on a tray in the chamber, pairs together, with its holes facing the open air, not the plastic. Pull out any plugs and leave the lid on.`]
     ])}
@@ -326,9 +352,9 @@ export function chamberPage() {
       ['Every third day', 'Clean the humidifier as its manual says: the EPA asks for every third day, with any scale or film scrubbed off and the tank rinsed well.'],
       ['When you pick', 'Put on an N95 before you open the door. Pick oysters before the caps flatten and lion’s mane before the spines yellow, then pull off any stumps. Clusters left to drop spores also clog the fan.'],
       ['Every week', 'Look at the fan’s filter pad and swap it when it turns gray with spores. Wipe condensation off the door and look for mold spots on the plastic.'],
-      ['Between rounds', `Unplug everything and empty the chamber. Wash the decks, trays and plastic with dish soap, rinse, wipe with bleach at ${plan.sanitizerPpm} ppm, rinse again and let it all dry before the next pails. Plastic that clouds or tears is cheap to replace from the roll.`]
+      ['Between rounds', `Unplug everything and empty the chamber. Wash the decks, trays and plastic with dish soap, rinse, wipe with bleach at ${plan.sanitizerPpm} ppm, rinse again and let it all dry before the next pails. Dry the wire well: chrome wire is made for dry rooms and rusts when kept damp. Plastic that clouds or tears is cheap to replace from the roll.`]
     ])}
-    ${sourcesLine('epaHumidifier', 'sporeAllergy', 'boomroomManual', 'cdcBleach')}
+    ${sourcesLine('epaHumidifier', 'sporeAllergy', 'boomroomManual', 'cdcBleach', 'metroChrome')}
   </section>
 
   <section class="lab-section">
@@ -357,6 +383,7 @@ export function chamberPage() {
       <li><strong>Stale air spoils the caps.</strong> Oysters grown at 1% CO₂ or more turned cauliflower-shaped in a 2023 study. A 2022 study at 1% found smaller caps and stems that grew less, while North Spore and most growers read long stems as stale air. Either way the fix is more air.</li>
       <li><strong>Light helps.</strong> In Penn State’s 2025 pearl oyster trial, 8 hours a day of white or red-blue LED light gave about 0.32 kg of mushrooms per kg of substrate, against 0.25 kg in the dark. ${C.lightHours} hours is the guides’ figure; nobody tested it against 8.</li>
       <li><strong>Lion’s mane humidity is unsettled.</strong> Field &amp; Forest says ${R.second.humidity}; Trimleaf says 90–95%. Neither cites a trial.</li>
+      <li><strong>Whole rack against part of one is reasoning, not a trial.</strong> The guides all close in a whole rack. None tests a partly wrapped shelf, or measures how far a chamber’s damp air carries to greens nearby.</li>
       <li><strong>Cluster room is a guess.</strong> No source gives the room a pail’s clusters need, so ${C.roomIn} in on each side is a planning figure.</li>
       <li><strong>Your pails are the test.</strong> Log each flush’s grams in <a href="#grows">My grows</a> as you do now, and compare the chamber’s first round with the bag rounds before you change a setting for good.</li>
     </ul>
