@@ -18,6 +18,7 @@ import { applyTrialAction } from './trials.js';
 import { backupJson, backupFileName, parseBackup } from './records.js';
 import { routeData, siteMap, primaryNav, navLabel, groupOf, groupHome, parseHash, anchorPrefix, documentRoutes } from './site.js';
 import { renderPage, cardIds, readCount } from './pages.js';
+import { parsePlace, lastKey } from './resume.js';
 
 const state = initialState();
 state.purchaseQuantities ??= {};
@@ -481,27 +482,51 @@ const linksTo = (page, href) => [...page.querySelectorAll('a[href^="#"]')].filte
 const returnBar = document.querySelector('.return-bar');
 let leaving = null;
 
-const positionNow = () => ({
-  x: window.scrollX, y: window.scrollY,
-  openDetails: [...currentPage().querySelectorAll('details')].flatMap((details, index) => details.open ? [details.id || index] : [])
-});
+// The section under the header: the lowest element carrying one of the page's link anchors (#page/anchor, see
+// anchorPrefix) that has scrolled up to the header, and how far below its top the screen begins. Found again by its
+// id, it puts a reader back at the same words after the page above it has grown or shrunk.
+function sectionNow() {
+  const prefix = home.hidden ? anchorPrefix[parseHash(location.hash.slice(1))[0]] : '';
+  if (!prefix) return {};
+  const offset = stickyOffset();
+  let section = null;
+  let sectionTop = -Infinity;
+  for (const element of view.querySelectorAll(`[id^="${prefix}"]`)) {
+    // Folded away, or stuck to the screen rather than to the page, it says nothing about where on the page you are.
+    if (!element.getClientRects().length || ['sticky', 'fixed'].includes(getComputedStyle(element).position)) continue;
+    const { top } = element.getBoundingClientRect();
+    if (top <= offset && top > sectionTop) [section, sectionTop] = [element, top];
+  }
+  return section ? { section: section.id, into: Math.round(-sectionTop) } : {};
+}
+
+const positionNow = () => {
+  const folds = [...currentPage().querySelectorAll('details')];
+  return {
+    x: window.scrollX, y: window.scrollY,
+    openDetails: folds.flatMap((details, index) => details.open ? [details.id || index] : []),
+    folds: folds.length, ...sectionNow()
+  };
+};
 function savePosition(extra = {}) {
   history.replaceState({ ...history.state, guidePosition: { ...positionNow(), ...extra } }, '');
 }
 
 // A browser drops history state written while a page unloads. So a reload, a tab the phone closed
 // in the background, and the way back from a source on another site find their place in session storage.
+// The same place goes to local storage, which outlives the tab, so a fresh open can start there (reopenPlace).
 const spotKey = 'mushroom-lab-spot';
+let saveTimer = 0;
 function saveSpot() {
-  try {
-    sessionStorage.setItem(spotKey, JSON.stringify({ hash: location.hash, ...positionNow() }));
-  } catch {
-    // Without storage the page opens at its top.
-  }
+  clearTimeout(saveTimer);
+  const spot = JSON.stringify({ hash: location.hash, ...positionNow() });
+  // Without storage the page opens at its top.
+  try { sessionStorage.setItem(spotKey, spot); } catch { /* unavailable */ }
+  try { localStorage.setItem(lastKey, spot); } catch { /* unavailable */ }
 }
 function savedSpot() {
   try {
-    const spot = JSON.parse(sessionStorage.getItem(spotKey));
+    const spot = parsePlace(sessionStorage.getItem(spotKey));
     return spot?.hash === location.hash ? spot : null;
   } catch {
     return null;
@@ -509,6 +534,28 @@ function savedSpot() {
 }
 window.addEventListener('pagehide', saveSpot);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveSpot(); });
+// A phone can close the page without a word, so the place is also saved a moment after a scroll, a move to another
+// page, or a card opening or closing.
+const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveSpot, 400); };
+window.addEventListener('scroll', saveSoon, { passive: true });
+window.addEventListener('hashchange', saveSoon);
+document.addEventListener('toggle', saveSoon, true);
+
+// A fresh open of the site goes where you last were: from the home screen, which always starts from the address it
+// was added at, or from the plain address. An address that names a page, opened in a browser, goes to that page. A tab
+// that reloads or comes back has a place of its own, which is found first.
+const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+function reopenPlace() {
+  if (location.hash && !installed) return null;
+  let place = null;
+  try {
+    place = parsePlace(localStorage.getItem(lastKey));
+  } catch {
+    // Without storage the site opens at its home page.
+  }
+  if (place && place.hash !== location.hash) history.replaceState(history.state, '', place.hash || location.pathname + location.search);
+  return place;
+}
 
 // The page a link opened gets a button back to the page it was followed from. Moving around inside
 // that page keeps the button, one step further from the page it returns to.
@@ -559,13 +606,26 @@ document.addEventListener('click', event => {
   };
 });
 
+// Where a saved position scrolls to. The section it was saved in, if the page still has it, is found again by its id,
+// so a page that has grown above it, or a screen of another width, still opens in the same section. The distance
+// scrolled is the fallback.
+function scrolledTo(position) {
+  const section = position.section ? currentPage().querySelector('#' + CSS.escape(position.section)) : null;
+  if (!section?.getClientRects().length) return position.y;
+  return section.getBoundingClientRect().top + window.scrollY + (position.into ?? 0);
+}
+
 function restoreGuidePosition(position) {
   const page = currentPage();
-  const opened = new Set(position.openDetails);
-  page.querySelectorAll('details').forEach((details, index) => { details.open = opened.has(details.id || index); });
+  const folds = page.querySelectorAll('details');
+  // A card with no id is told apart by where it sits in the page. A page that has gained or lost a card since the save,
+  // as a new version of the site can, opens only the cards that have an id.
+  const sameFolds = (position.folds ?? folds.length) === folds.length;
+  const opened = new Set(position.openDetails.filter(fold => sameFolds || typeof fold === 'string'));
+  folds.forEach((details, index) => { details.open = opened.has(details.id || index); });
   const link = position.href ? linksTo(page, position.href)[position.linkIndex] : null;
   (link ?? page.querySelector('h1'))?.focus({ preventScroll: true });
-  window.scrollTo(position.x, position.y);
+  window.scrollTo(position.x, scrolledTo(position));
   updateToc();
 }
 
@@ -605,7 +665,7 @@ window.addEventListener('hashchange', event => {
   }
   render({ navigate: true });
 });
-const initialPosition = savedSpot() ?? history.state?.guidePosition;
+const initialPosition = savedSpot() ?? history.state?.guidePosition ?? reopenPlace();
 render({ navigate: Boolean(location.hash) && !initialPosition });
 if (initialPosition) restoreGuidePosition(initialPosition);
 showReturn();

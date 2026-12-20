@@ -22,6 +22,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Area | Files |
 | --- | --- |
 | Routes, menus, redirects for old links | `site.js` |
+| Reopening where you left off (the last page and section, kept in local storage) | `resume.js` (what a saved place may hold) and the saving and restoring in `app.js`; tests in `tests/resume.test.mjs` |
 | Page bodies (DOM-free, rendered in Node by the check) | `pages.js` and one module per page |
 | The plan and its illustrations | `plan.js`, `plan-art.js` |
 | Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps, [route.js](route.js) (`R.bucketPlan`) for the recipe, dimensions and hole patterns, and [bucket-holes.js](bucket-holes.js) for other bucket sizes, every species’ hole verdict and the hole trial numbers |
