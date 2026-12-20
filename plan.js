@@ -109,7 +109,7 @@ const steps = [
     todo: () => [
       'Pick a young, firm mushroom from the kit, before its cap flattens and drops spores, and clone it the same day.',
       'In the still-air box, wipe your gloves and the plate edges with alcohol. Wipe the mushroom’s outside too, then tear it open by hand so no blade touches the outside.',
-      `With a fresh sterile scalpel, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap. Put ${R.clone.pieces} pieces on each of ${R.clone.plates} bought plates.`,
+      `With a fresh sterile scalpel or needle, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap. Put ${R.clone.pieces} pieces on each of ${R.clone.plates} bought plates.`,
       `Tape the plates, label them ${R.parent.code} · P1 and the date, and keep them upside down at ${R.grain.colonizeF} °F.`,
       'Some pieces will carry bacteria or mold from the kit. That is why there are several pieces on three plates: you need only one clean edge.',
       'In My grows, tap “Cloned today” on the clone plates’ row. Their card says when to expect the clean-up transfer.'],

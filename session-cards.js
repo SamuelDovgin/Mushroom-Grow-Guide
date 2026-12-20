@@ -79,24 +79,24 @@ const cards = {
       'The still-air box, gloves, 70% alcohol and paper towels',
       `${R.clone.plates} bought agar plates`,
       'One young, firm mushroom picked from the kit today, before its cap flattens',
-      'A fresh sterile scalpel, straight from its wrapper, and the sharps container',
-      'A pencil, labels and tape'
+      'A sterile scalpel or needle, still wrapped, plus a spare, and the sharps container',
+      'A pencil, labels and pre-cut tape strips'
     ],
     moves: [
-      'Wipe the box, gloves and plate edges with alcohol; let it dry. No flame anywhere near.',
+      'Wipe the box, gloves and plate edges with alcohol; let it dry. No flame anywhere near, and no spraying once a plate is open.',
       'Wipe the outside of the mushroom with a paper towel damp with alcohol, then let it dry.',
       'Tear the mushroom open by hand, lengthwise through the stem, so the inside is exposed without a blade touching the outside.',
-      `With the scalpel, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap.`,
-      `Lift each plate lid just enough to set the piece down. ${R.clone.pieces} pieces a plate, all ${numberWords[R.clone.plates]} plates, a fresh piece each time.`,
-      'Tape the plates shut. Blade into the sharps container.',
+      `Only now take a needle’s cap off. With the scalpel or needle, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap, never the gills or skin. If the tip touches anything but tissue or agar, use the spare.`,
+      `Set the mushroom down, torn side up. Lift each plate lid just enough to set the piece down and press it in lightly so it comes off the tip. ${R.clone.pieces} pieces a plate, spread apart, all ${numberWords[R.clone.plates]} plates, each from a fresh face: the other half or a new tear.`,
+      'Tape the plates shut. Blade or needle into the sharps container.',
       `Plates upside down at ${F}, out of direct sun.`
     ],
     numbers: [
       ['Plates', `${R.clone.plates}, ${R.clone.pieces} pieces each`],
-      ['Piece size', `About ${R.clone.pieceMm} mm`],
+      ['Piece size', `About ${R.clone.pieceMm} mm, a grain of rice`],
       ['Room', F]
     ],
-    label: `Plates <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session. In My grows, tap “Cloned today” on the clone plates’ row.`,
+    label: `On the bottom of each plate, not the lid: <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session. In My grows, tap “Cloned today” on the clone plates’ row.`,
     check: [
       'Daily, without opening: white, fuzzy growth leaving the tissue within a few days.',
       'Shiny, wet, colored or fuzzy green: that plate or piece is contaminated. Clean up from the best one.',
