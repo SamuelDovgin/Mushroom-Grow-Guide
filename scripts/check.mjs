@@ -24,8 +24,8 @@ const fail = (area, message) => problems.push(`${area}: ${message}`);
 
 // A state that exercises every page: a running clock, a bank cut from the clean-up plates and not yet proven, Jar A and
 // Jar B, buckets with harvests, grain jars made for a bucket from Jar B, a bucket in prep, a restart plate from a vault
-// vial, a second culture's kit started (so its plates, jars and vault have rows in My grows) and its grain in prep, and
-// a trial.
+// vial, a second culture's kit started (so its plates, jars and vault come next in the grow planner) and its grain in
+// prep, and a trial.
 const state = withDefaults();
 applyPlanAction(state, { arrival: '2026-11-01' });
 applyPlanAction(state, { date: ['clone', '2026-11-10'] });
@@ -53,6 +53,9 @@ for (const key of Object.keys(sources)) {
 
 const { renderPage } = await import('../pages.js');
 const { homePage } = await import('../home.js');
+const { growsAction } = await import('../planner.js');
+const { batchSheet, vaultSheet } = await import('../planner-drawer.js');
+const { addKinds, addSheet } = await import('../planner-add.js');
 
 const html = {};
 for (const route of Object.keys(routeData)) {
@@ -62,8 +65,19 @@ for (const route of Object.keys(routeData)) {
 tracking = true;
 try { html.home = homePage(state); } catch (error) { fail('render', `home threw ${error.message}`); html.home = ''; }
 
+// The planner's header button, and everything its sheet can show: each batch's and vault entry's drawer, and each Add
+// form. One at a time is on the page with the board, so each is read together with it.
+if (html.grows) html.grows = growsAction + html.grows;
+const sheets = {};
+const sheet = (name, draw) => { try { const { kicker, title, body, art = '' } = draw(); sheets[name] = kicker + title + art + body; } catch (error) { fail('render', `the ${name} sheet threw ${error.message}`); } };
+for (const grow of state.grows) sheet(grow.name, () => batchSheet(state, grow, localDate()));
+for (const entry of state.bank) sheet('vault', () => vaultSheet(state, entry, localDate()));
+sheet('Add', () => addSheet(state));
+for (const [what] of addKinds) sheet(`Add ${what}`, () => addSheet(state, what));
+
 // Rendered text and ids.
-for (const [route, page] of Object.entries(html)) {
+const drawn = [...Object.entries(html), ...Object.entries(sheets).map(([name, body]) => [`grows (${name})`, html.grows + body])];
+for (const [route, page] of drawn) {
   for (const bad of ['undefined', 'NaN', '[object Object]', 'Invalid Date']) if (page.includes(bad)) fail('text', `#${route} shows “${bad}”`);
   const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -81,7 +95,7 @@ function checkHash(hash, from) {
   idCache[route] ??= idsOf(route);
   if (!idCache[route].has((anchorPrefix[route] ?? '') + anchor)) fail('links', `${from} links to #${hash}; #${route} has no id “${(anchorPrefix[route] ?? '') + anchor}”`);
 }
-for (const [route, page] of Object.entries(html)) {
+for (const [route, page] of [...Object.entries(html), ...Object.entries(sheets).map(([name, body]) => [`grows (${name})`, body])]) {
   for (const [, hash] of page.matchAll(/href="#([^"]*)"/g)) checkHash(hash, `#${route}`);
   // Links into the research archive must point at a file that is in the repository.
   for (const [, file] of page.matchAll(/href="(research\/[^"#]+)/g)) if (!existsSync(new URL('../' + file, import.meta.url))) fail('links', `#${route} links to ${file}, which is not in the repository`);
@@ -117,8 +131,8 @@ const reached = new Set();
 for (const file of files.concat('route.js')) if (!reached.has(file)) fail('modules', `${file} is not imported by app.js or anything it loads`);
 
 const pages = Object.keys(html).length;
-const links = Object.values(html).reduce((sum, page) => sum + [...page.matchAll(/href="#/g)].length, 0);
-console.log(`Checked ${pages} pages, ${links} internal links, ${Object.keys(sources).length} sources (${cited.size} cited on pages), ${guarded.length} guarded phrases in ${files.length} files, and every price date.`);
+const links = [...Object.values(html), ...Object.values(sheets)].reduce((sum, page) => sum + [...page.matchAll(/href="#/g)].length, 0);
+console.log(`Checked ${pages} pages and ${Object.keys(sheets).length} planner sheets, ${links} internal links, ${Object.keys(sources).length} sources (${cited.size} cited on pages), ${guarded.length} guarded phrases in ${files.length} files, and every price date.`);
 if (problems.length) {
   console.log(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}:`);
   for (const problem of problems) console.log('  ✗ ' + problem);

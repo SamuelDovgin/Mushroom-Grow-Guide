@@ -82,15 +82,12 @@ export function dayNumber(id) {
 // ones past their date, never lead it.
 export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !['done', 'skipped', 'optional'].includes(row.status)).slice(0, count);
 
-// The current milestone on the home page.
+// The current milestone on the home page: past the furthest one done, since a clone on bought plates can come before the
+// pot's controls are checked.
 export function currentStage(plan = {}, today = '') {
   const done = plan.done ?? {};
   if (!plan.arrival || (today && plan.arrival > today)) return 'kit';
-  if (!done.controls) return 'bench';
-  if (!done.clone) return 'clone';
-  if (!done.bank) return 'bank';
-  if (!done.pack1) return 'grain';
-  return 'bucket';
+  return done.pack1 ? 'bucket' : done.bank ? 'grain' : done.clone ? 'bank' : done.controls ? 'clone' : 'bench';
 }
 
 /* ---------- Bucket ---------- */

@@ -57,7 +57,7 @@ const stages = [
   ['working', 'The working line', 'Jar A and Jar B, liquid culture, and why cultures wear out.',
     'labskills liquidKit lcReddit grocycleLc spawnmaster psu degeneration degenerationReview degenerationStraw degenerationWang lcAge2026'],
   ['grain', 'Grain spawn', 'Spawn, the stages of cultivation, and keeping grain clean.',
-    'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy outGrowGrainJars magicMycologyGrain'],
+    'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy outGrowGrainJars magicMycologyGrain fungiAcademyGrain'],
   ['bucket', 'The bucket', 'Substrate, heat treatment, containers, air, light and fruiting, and the spore warning.',
     'bucket bucketBags bagPosition bagPlacement co2Shape co2Morphology pleurotusFactors lightWavelength2025 blueLight2026 lightRegime2026 sgfc ffOysterDiy ffOysterBlocks pelletTrial substrate straw strawhtml hotWaterStraw limeStraw pasteurizationTrial lowSterile2026 coirStudy coirSupplemented coirBlend masters soyhulls premadest pelletreddit laMycospherePellets ffOysterStraw ncat sporeAllergy cdcBleach holeTrial bagOpening grocycleBuckets almanacBuckets epicBuckets johnnysOyster motherLoves zumwaltProtocol zumwaltLog permiesBuckets permiesHoles milkwoodBucket'],
   ['chamber', 'The fruiting chamber', 'Closing in a shelf: humidity, fresh air, light, the gear that runs it, and the safety rules for a humid box indoors.',

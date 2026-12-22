@@ -800,11 +800,11 @@ function bucketsSection(state) {
   return `<section class="lab-section">
     ${heading('buckets', 'Your handbook buckets in the model', `The handbook’s two recipes run through the model, beside its planning targets and anything you have weighed.`)}
     <p class="en-lead">The handbook plans ${range(plan.oyster.totalG)} from a ${species.oyster.name.toLowerCase()} bucket of ${grams(plan.pelletsG)} of dry pellets at ${plan.oyster.spawnPercent}% spawn, and ${range(plan.lion.totalG)} from a ${species.lion.name.toLowerCase()} bucket at ${plan.lion.spawnPercent}%. The model gives about ${num(oyster.model.mid)} g and ${num(lion.model.mid)} g per kilogram of dry pellets. ${against(oyster)} ${against(lion)}</p>
-    <p class="en-lead">A bucket joins the chart once you weigh a pick in <a href="#grows">My grows</a> under a name that starts with its ID (${plan.buckets.join(', ')}).</p>
+    <p class="en-lead">A bucket joins the chart once you log a pick in the <a href="#grows">grow planner</a> under a label that starts with its ID (${plan.buckets.join(', ')}).</p>
     ${bucketFigure({ rows })}
     <aside class="callout en-test" aria-labelledby="en-test-title">
       <h3 id="en-test-title">What would test this</h3>
-      <p>Two ${species.lion.name.toLowerCase()} buckets, the same pellets and the same boiling pour, one at ${pct(thin.recipe.spawn)} spawn and one at ${pct(thick.recipe.spawn)}. The model expects the ${pct(thick.recipe.spawn)} bucket to colonize about ${(thin.days - thick.days).toFixed(1)} days sooner (${thick.days.toFixed(1)} against ${thin.days.toFixed(1)}) and to yield about ${pct(thick.yield / thin.yield - 1)} more per kilogram of pellets (${num(thick.yield)} g against ${num(thin.yield)} g), with ${bands}. Weigh every pick from both in My grows.</p>
+      <p>Two ${species.lion.name.toLowerCase()} buckets, the same pellets and the same boiling pour, one at ${pct(thin.recipe.spawn)} spawn and one at ${pct(thick.recipe.spawn)}. The model expects the ${pct(thick.recipe.spawn)} bucket to colonize about ${(thin.days - thick.days).toFixed(1)} days sooner (${thick.days.toFixed(1)} against ${thin.days.toFixed(1)}) and to yield about ${pct(thick.yield / thin.yield - 1)} more per kilogram of pellets (${num(thick.yield)} g against ${num(thin.yield)} g), with ${bands}. Log every pick from both in the grow planner.</p>
     </aside>
   </section>`;
 }

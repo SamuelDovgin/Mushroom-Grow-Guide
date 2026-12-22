@@ -5,8 +5,9 @@ import { addDays, addMonths, bucketMix, dryGrainFor, quartJarsFor } from '../cal
 import { displayDate, expectText, grams, spanText, whenText, withDefaults } from '../journal.js';
 import { bucketPlanPage } from '../bucket-plan.js';
 import {
-  bucketBatch, codeOf, flushesOf, kindRoles, laneOf, milestones, needsChoice, newFlushGapDays, nextFlush, passageFrom, plannedBatches, proofDate, rangeOf,
-  recipeFor, routeStrain, sameStrain, sourceCandidates, sourceChain, stageLabel, stages, stagesFor, statusOf, strainKey, targetsFor, targetsSnapshot
+  bucketBatch, codeOf, flushesOf, kindRoles, labelText, laneKeys, laneOf, milestones, needsChoice, newFlushGapDays, nextFlush, passageFrom, plannedBatches, plannedWhen, proofDate,
+  rangeOf, recipeFor, routeStrain, sameStrain, sourceCandidates, sourceChain, stageLabel, stages, stagesFor, statusOf, strainKey, targetsFor, targetsSnapshot, timelineOf, tubeLabel,
+  tubesOf, unitsOf, vesselOf, vesselText
 } from '../planner-model.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
@@ -75,7 +76,7 @@ test('a packed bucket expects colonizing and its flushes in the handbook’s wee
   assert.equal(grain[0].key, 'grain');
   assert.deepEqual([grain[0].from, grain[0].to], weeks('2027-01-01', rangeOf(R.grain.weeks)));
   assert.ok(grain.slice(1).every(item => item.from === '' && item.to === '' && item.after === 'packing'));
-  assert.deepEqual(milestones(batch('Grain bag', { stage: 'Grain bag' }), '2027-01-05').map(item => item.key), ['grain']);
+  assert.deepEqual(milestones(batch('Grain bag', { stage: 'Grain bag' }), '2027-01-05').map(item => item.key), ['shake', 'grain']);
   assert.deepEqual(milestones(batch('Outdoor bed or log'), '2027-01-05'), []);
 });
 
@@ -188,15 +189,17 @@ test('a stage reads as the reader knows it, and the stored name stays', () => {
   assert.deepEqual(['Colonizing', 'Finished', 'Lost'].map(stage => stageLabel(batch('Grain bag', { stage }))), ['Colonizing', 'Used up', 'Lost']);
 });
 
-test('each batch sits in one lane: prep, growing, ready or fruiting, and off the board once finished or lost', () => {
+test('each batch sits in the lane for what it is, a bucket or bag moves to Fruiting with its first pins, and one finished or lost leaves the board', () => {
   const lanes = [
-    [oyster({ stage: 'Prep' }), 'prep'], [batch('Grain bag', { stage: 'Prep' }), 'prep'],
-    [oyster({ stage: 'Grain bag' }), 'growing'], [oyster({ stage: 'Colonizing' }), 'growing'], [batch('Grain bag', { stage: 'Grain bag' }), 'growing'],
-    [kit(), 'growing'], [batch('Grain bag', { stage: 'Ready' }), 'ready'],
-    [kit({ pins: '2027-01-08' }), 'fruiting'], [kit({ harvests: [pick('2027-01-12', 100)] }), 'fruiting'],
-    [oyster({ stage: 'Pinning' }), 'fruiting'], [oyster({ stage: 'Fruiting' }), 'fruiting'], [oyster({ stage: 'Resting' }), 'fruiting'],
-    [oyster({ stage: 'Finished' }), ''], [batch('Grain bag', { stage: 'Lost' }), '']
+    [batch('Agar plates', { stage: 'Prep' }), 'dishes'], [batch('Agar plates'), 'dishes'], [batch('Agar plates', { stage: 'Ready' }), 'dishes'],
+    [batch('Liquid culture jar', { stage: 'Prep' }), 'broth'], [batch('Liquid culture jar', { stage: 'Ready' }), 'broth'],
+    [batch('Grain bag', { stage: 'Prep' }), 'grain'], [batch('Grain bag', { stage: 'Grain bag' }), 'grain'], [batch('Grain bag', { stage: 'Ready', vessel: 'bag' }), 'grain'],
+    [oyster({ stage: 'Prep' }), 'blocks'], [oyster({ stage: 'Grain bag' }), 'blocks'], [lion({ stage: 'Colonizing', vessel: 'bag' }), 'blocks'], [batch('Small test bag'), 'blocks'],
+    [batch('Outdoor bed or log'), 'blocks'], [batch('Outdoor bed or log', { stage: 'Fruiting' }), 'fruiting'],
+    [kit(), 'fruiting'], [kit({ pins: '2027-01-08' }), 'fruiting'], [oyster({ stage: 'Pinning' }), 'fruiting'], [oyster({ stage: 'Fruiting' }), 'fruiting'], [lion({ stage: 'Resting' }), 'fruiting'],
+    [oyster({ stage: 'Finished' }), ''], [batch('Grain bag', { stage: 'Lost' }), ''], [kit({ stage: 'Finished' }), '']
   ];
+  assert.deepEqual(laneKeys, ['vault', 'dishes', 'broth', 'grain', 'blocks', 'fruiting'], 'in the order the culture moves through them');
   for (const [grow, lane] of lanes) assert.equal(laneOf(grow), lane, `${grow.method} at ${grow.stage}`);
 });
 
@@ -206,13 +209,14 @@ test('a bucket in prep counts from heating its pellets and expects its flushes f
   const status = statusOf(prep, '2027-01-11');
   assert.deepEqual([status.anchor, status.days, status.next.key, status.next.from], ['prepared', 1, 'flush1', '']);
   assert.deepEqual(status.milestones.map(item => item.key), ['colonized', 'flush1', 'flush2', 'flush3']);
-  // Grain in prep has nothing dated yet; once inoculated it is fully white in the guide's weeks, recorded by Ready.
+  // Grain in prep has nothing dated yet; once inoculated it is shaken and then fully white in the guide's days and weeks,
+  // recorded by Ready.
   const grain = batch('Grain bag', { stage: 'Prep', started: heated, prepared: heated });
-  assert.deepEqual(milestones(grain, heated).map(item => [item.key, item.after, item.from]), [['grain', 'inoculating', '']]);
+  assert.deepEqual(milestones(grain, heated).map(item => [item.key, item.after, item.from]), [['shake', 'inoculating', ''], ['grain', 'inoculating', '']]);
   const growing = { ...grain, stage: 'Colonizing', started: '2027-01-11' };
-  const [white] = milestones(growing, '2027-01-12');
+  const [, white] = milestones(growing, '2027-01-12');
   assert.deepEqual([white.from, white.to, white.recorded], [...weeks('2027-01-11', rangeOf(R.grain.weeks)), null]);
-  assert.equal(milestones({ ...growing, stage: 'Ready', ready: '2027-01-30' }, '2027-02-01')[0].recorded.date, '2027-01-30');
+  assert.equal(milestones({ ...growing, stage: 'Ready', ready: '2027-01-30' }, '2027-02-01')[1].recorded.date, '2027-01-30');
   assert.equal(statusOf({ ...growing, stage: 'Ready', ready: '2027-01-30' }, '2027-02-01').next, null);
 });
 
@@ -581,7 +585,9 @@ test('clone plates expect the clean-up transfer and clean-up plates banking, eac
   assert.equal(statusOf({ ...clone, stage: 'Ready', ready: '2027-01-16' }, '2027-01-20').next, null);
   const [bank] = milestones(batch('Agar plates', { role: 'cleanup', started: '2027-01-17' }), '2027-01-18');
   assert.deepEqual([bank.key, bank.label, bank.from], ['bank', 'Ready to bank', addDays('2027-01-17', gap('bank'))]);
-  assert.deepEqual(milestones(batch('Agar plates', { started: '2027-01-17' }), '2027-01-18'), [], 'restart plates have nothing dated');
+  // A dish with no role on the route is grown out in the days a clean-up plate takes.
+  const [grown] = milestones(batch('Agar plates', { started: '2027-01-17' }), '2027-01-18');
+  assert.deepEqual([grown.key, grown.label, grown.from, grown.byEye], ['grown', 'Grown out', addDays('2027-01-17', gap('bank')), true]);
 });
 
 test('sources: plates draw from the kit, then the clone plates; Jar A from plates other than the clone plates, Jar B from Jar A; the vault from the clean-up plates', () => {
@@ -617,4 +623,136 @@ test('sources: nothing still in prep is ever a source, and Jar B takes a ready J
   assert.deepEqual(ids([jar('b', 'jarB', 'Prep')], { kind: 'grain', species: R.parent.name }), []);
   assert.deepEqual(ids([batch('Agar plates', { id: 'p', role: 'cleanup', stage: 'Prep' })], { kind: 'lc', role: 'jarA' }), []);
   assert.deepEqual(ids([batch('Grain bag', { id: 'g', bucket: S.buckets[0], stage: 'Prep' })], { kind: 'oyster', bucket: S.buckets[0], species: R.parent.name }), []);
+});
+
+/* ---------- Containers, labels and dates the board shows ---------- */
+test('grain is shaken once, about a third white: due in the guide’s days from inoculating, never late, and passed over once shaken, fully white or past', () => {
+  const started = '2027-01-11', [first, last] = R.grain.shakeDays.map(days => addDays(started, days));
+  const grain = extra => batch('Grain bag', { started, ...extra });
+  const [shake] = milestones(grain(), started);
+  assert.deepEqual([shake.key, shake.from, shake.to, shake.optional, shake.recorded], ['shake', first, last, true, null]);
+  const next = (extra, day) => { const { next: item } = statusOf(grain(extra), day); return [item?.key, item?.timing]; };
+  assert.deepEqual(next({}, addDays(started, 3)), ['shake', ''], 'the shake comes first');
+  assert.deepEqual(next({}, first), ['shake', 'due']);
+  assert.deepEqual(next({}, last), ['shake', 'due']);
+  // Its window over with nothing recorded, the grain's own date is what counts: a missed shake isn't late.
+  assert.equal(next({}, addDays(last, 1))[0], 'grain');
+  assert.deepEqual(next({ shaken: addDays(started, 6) }, addDays(started, 8)), ['grain', '']);
+  assert.deepEqual(milestones(grain({ shaken: addDays(started, 6) }), started)[0].recorded, { date: addDays(started, 6) });
+  // It falls inside the weeks the grain takes, so the reminder never comes after the grain should be white.
+  assert.ok(first < addDays(started, 7 * rangeOf(R.grain.weeks)[0]) && last <= addDays(started, 7 * rangeOf(R.grain.weeks)[0]));
+  assert.deepEqual(targetsSnapshot('grain', started).shakeDays, R.grain.shakeDays);
+  assert.notEqual(targetsSnapshot('grain', started).shakeDays, R.grain.shakeDays, 'a copy');
+});
+
+test('a batch’s containers each have the tag on their label, the ones out keep their place, and an old batch shows one', () => {
+  const tags = grow => unitsOf(grow).map(unit => unit.tag + (unit.state ? ` ${unit.state}` : ''));
+  assert.deepEqual(tags(batch('Agar plates', { count: 3 })), ['PL1', 'PL2', 'PL3']);
+  assert.deepEqual(tags(batch('Agar plates', { count: 3, out: [{ n: 2, date: '2027-01-05', why: 'lost', cause: 'Green mold' }, { n: 1, date: '2027-01-06', why: 'used' }] })), ['PL1 used', 'PL2 lost', 'PL3']);
+  assert.deepEqual(tags(batch('Grain bag', { count: 2, control: true })), ['GR1', 'GR2', 'Control']);
+  assert.deepEqual(unitsOf(batch('Grain bag', { count: 1, control: true })).map(unit => unit.n), [1, 0], 'the control is number 0');
+  assert.deepEqual(tags(batch('Liquid culture jar', { role: 'jarA' })), ['Jar A']);
+  assert.deepEqual(tags(batch('Liquid culture jar')), ['Broth jar']);
+  assert.deepEqual(tags(oyster({ name: 'O1 round 2' })), ['O1'], 'a bucket goes by its ID');
+  assert.deepEqual(tags(oyster({ name: 'Bag 1', vessel: 'bag' })), ['Bag 1']);
+  assert.deepEqual(tags(kit()), ['Kit']);
+  // Saved before the planner kept a count, or with one that makes no sense, it shows one.
+  for (const count of [undefined, null, 0, -2, 'many']) assert.equal(unitsOf(batch('Agar plates', { count })).length, 1, String(count));
+  assert.equal(unitsOf(batch('Agar plates', { count: 5000 })).length, 99);
+});
+
+test('a container’s label has its culture, P number, tag and date as the bench cards write it, and a jar, bucket or bag leads with its own name', () => {
+  const state = { grows: [], bank: [] }, label = (grow, i = 0) => labelText(state, grow, unitsOf(grow)[i]);
+  const code = R.parent.code, on = '2026-12-20', of = { species: R.parent.name, started: on };
+  assert.equal(label(batch('Agar plates', { ...of, count: 2, passage: 1 }), 1), `${code} · P1 · PL2 · ${on}`);
+  assert.equal(label(batch('Grain bag', { ...of, count: 1, passage: 5, control: true })), `${code} · P5 · GR1 · ${on}`);
+  assert.equal(label(batch('Grain bag', { ...of, count: 1, passage: 5, control: true }), 1), `${code} · P5 · Control · ${on}`);
+  assert.equal(label(batch('Liquid culture jar', { ...of, role: 'jarB', passage: 4 })), `Jar B · ${code} · P4 · ${on}`);
+  assert.equal(label(oyster({ ...of, passage: 5, packed: '2027-01-02' })), `O1 · ${code} · P5 · 2027-01-02`, 'the day it was mixed');
+  assert.equal(label(batch('Agar plates', { ...of, species: 'Blue oyster', passage: null })), `PL1 · ${on}`, 'no code or number known, none written');
+  assert.equal(tubeLabel({ code, generation: 2, banked: on }, { tag: 'W07' }), `${code} · P2 · W07 · ${on}`);
+  // The route's own example label is written the same way.
+  const [strain, passage, tag, date] = R.bank.label.split(' · ');
+  assert.equal(tubeLabel({ code: strain, generation: Number(passage.slice(1)), banked: date }, { tag }), R.bank.label);
+});
+
+test('a vault’s tubes are numbered W01 on, the ones logged by number are out first, and what is left stays the Bank log’s count', () => {
+  const tubes = (entry, letter) => tubesOf(entry, letter), out = list => list.filter(tube => tube.state).map(tube => tube.tag + (tube.state === 'lost' ? '!' : ''));
+  const full = tubes({ count: R.bank.vials, left: R.bank.vials });
+  assert.deepEqual([full.length, full[0].tag, full.at(-1).tag, out(full)], [R.bank.vials, 'W01', `W${R.bank.vials}`, []]);
+  assert.deepEqual(tubes({ count: 3, left: 3 }, 'S').map(tube => tube.tag), ['S01', 'S02', 'S03']);
+  // Used before the planner kept numbers: the lowest ones, since the route opens them in order.
+  assert.deepEqual(out(tubes({ count: 20, left: 17 })), ['W01', 'W02', 'W03']);
+  assert.deepEqual(out(tubes({ count: 20, left: 17, used: [{ n: 7, date: '2027-01-02', why: 'lost' }] })), ['W01', 'W02', 'W07!']);
+  // The count was put back up in the Bank log: only as many are out as it says.
+  assert.deepEqual(out(tubes({ count: 20, left: 19, used: [{ n: 7, date: '', why: 'used' }, { n: 8, date: '', why: 'used' }] })), ['W07']);
+  for (const left of [0, -1, undefined, 'none']) assert.equal(out(tubes({ count: 4, left })).length, 4, String(left));
+  assert.equal(out(tubes({ count: 4, left: 9 })).length, 0);
+  assert.deepEqual(tubes({}), []);
+  assert.deepEqual(tubes(undefined), []);
+});
+
+test('grain and wood are in jars and buckets unless the batch says bags, and nothing else can be', () => {
+  assert.deepEqual([batch('Grain bag'), batch('Grain bag', { vessel: 'bag' }), oyster(), lion({ vessel: 'bag' }), batch('Agar plates', { vessel: 'bag' }), kit({ vessel: 'bag' }), batch('Small test bag'), batch('Outdoor bed or log')].map(vesselOf),
+    ['jar', 'bag', 'bucket', 'bag', 'plate', 'kit', 'bag', '']);
+  assert.deepEqual([batch('Grain bag'), batch('Grain bag', { vessel: 'bag' }), oyster(), oyster({ vessel: 'bag' }), lion({ vessel: 'bag' }), batch('Small test bag')].map(vesselText),
+    ['Grain jars', 'Grain bags', 'Oyster bucket', 'Oyster bag', 'Lion’s mane bag', 'Small test bag']);
+});
+
+test('pins that came late move the first pick’s best guess and the flushes after it, and keep it from being late until then', () => {
+  const packed = '2027-02-01', [, closes] = weeks(packed, S.flushWeeks[0]);
+  const at = (extra, day, key) => milestones(oyster({ packed, ...extra }), day).find(item => item.key === key);
+  assert.equal(at({}, packed, 'flush1').guess, '', 'no guess until something is recorded');
+  const pins = addDays(closes, 2), guess = addDays(pins, schedule.find(task => task.id === 'pick1').days);
+  const late = at({ stage: 'Pinning', pins }, addDays(closes, 3), 'flush1');
+  assert.deepEqual([late.guess, late.timing], [guess, 'due'], 'past the handbook’s window, but not past the guess');
+  assert.equal(at({ stage: 'Pinning', pins }, addDays(guess, 1), 'flush1').timing, 'late');
+  // The second flush follows the first's guess by the handbook's gap, and then its real first pick.
+  const gapDays = 7 * (S.flushWeeks[1][0] - S.flushWeeks[0][0]);
+  assert.equal(at({ stage: 'Pinning', pins }, pins, 'flush2').guess, addDays(guess, gapDays));
+  const picked = addDays(pins, 5);
+  assert.equal(at({ stage: 'Fruiting', pins, harvests: [pick(picked, 300, { flush: 1 })] }, picked, 'flush2').guess, addDays(picked, gapDays));
+});
+
+test('a row on the board says when its turn comes, from the batch it waits on, and nothing when the board can’t say', () => {
+  const today = '2027-01-20', of = { species: R.parent.name };
+  const clone = batch('Agar plates', { id: 'c', role: 'clone', started: '2027-01-18', ...of });
+  const when = (state, key, plan) => { const found = plannedWhen(state, plan ?? plannedBatches(state, today).find(item => item.key === key), today); return found && [found.date, found.by.id, found.ready]; };
+  const gap = id => schedule.find(task => task.id === id).days;
+  assert.deepEqual(when({ grows: [clone] }, 'cleanup'), [addDays('2027-01-18', gap('cleanup')), 'c', false]);
+  assert.deepEqual(when({ grows: [{ ...clone, stage: 'Ready', ready: '2027-01-19' }] }, 'cleanup'), ['2027-01-19', 'c', true], 'ready from the day it was marked');
+  assert.equal(when({ grows: [] }, 'cleanup'), null);
+  assert.equal(when({ grows: [{ ...clone, species: R.second.name }] }, 'cleanup'), null, 'another culture’s plates say nothing');
+  const cleanup = batch('Agar plates', { id: 'u', role: 'cleanup', started: today, ...of });
+  for (const key of ['vault', 'jarA']) assert.deepEqual(when({ grows: [cleanup] }, key), [addDays(today, gap('bank')), 'u', false], key);
+  const jarA = batch('Liquid culture jar', { id: 'a', role: 'jarA', started: today, ...of });
+  assert.deepEqual(when({ grows: [jarA] }, 'jarB'), [addDays(today, rangeOf(R.broth.growDays)[0]), 'a', false]);
+  // Grain waits on Jar B, and a bucket on the grain made for it.
+  const jarB = { ...jarA, id: 'b', role: 'jarB', stage: 'Ready', ready: today };
+  assert.deepEqual(when({ grows: [jarB] }, '', { kind: 'grain', species: R.parent.name }), [today, 'b', true]);
+  const grain = batch('Grain bag', { id: 'g', bucket: S.buckets[0], started: today, ...of });
+  assert.deepEqual(when({ grows: [grain] }, S.buckets[0]), [addDays(today, 7 * rangeOf(R.grain.weeks)[0]), 'g', false]);
+  assert.deepEqual(when({ grows: [kit({ id: 'k', started: today, ...of })] }, 'clone'), [addDays(today, R.kit.pinDays[0]), 'k', false], 'the first clone waits on the kit’s pins');
+});
+
+test('a batch’s timeline runs from the day it began to the end of its next window, or today once that is later, with every place on it', () => {
+  const started = '2027-01-01', grain = batch('Grain bag', { started });
+  const draw = (grow, day, whole) => timelineOf(grow, statusOf(grow, day), day, whole);
+  const line = draw(grain, '2027-01-04');
+  assert.deepEqual([line.start, line.end, line.items.map(item => item.key)], [started, addDays(started, R.grain.shakeDays[1]), ['shake']], 'a tile’s bar has only what comes next');
+  assert.ok(line.now > 0 && line.now < line.items[0].left && line.items[0].left < line.items[0].right && line.items[0].right <= 100);
+  const whole = draw(grain, '2027-01-04', true);
+  assert.deepEqual([whole.items.map(item => item.key), whole.end], [['shake', 'grain'], addDays(started, 7 * rangeOf(R.grain.weeks)[1])]);
+  // Run past its window, today is the end, and nothing leaves the bar.
+  const over = draw(grain, addDays(started, 60));
+  assert.equal(over.end, addDays(started, 60));
+  for (const item of over.items) for (const place of [item.left, item.right, over.now]) assert.ok(place >= 0 && place <= 100, item.key);
+  // A jar's fresh copy is months off, so it stays off the timeline until it is what comes next.
+  const jar = extra => batch('Liquid culture jar', { role: 'jarB', started, ...extra });
+  assert.ok(!draw(jar(), '2027-01-02', true).items.some(item => item.key === 'replace'));
+  assert.ok(draw(jar({ stage: 'Ready', ready: '2027-01-10' }), '2027-01-11', true).items.some(item => item.key === 'replace'));
+  // In prep it runs from the day the prep began, and with nothing dated there is none.
+  assert.equal(draw(jar({ stage: 'Prep', prepared: '2026-12-30', started: '2026-12-30' }), '2026-12-31').start, '2026-12-30');
+  assert.equal(draw(batch('Outdoor bed or log'), '2027-01-04'), null);
+  assert.equal(draw(batch('Grain bag', { stage: 'Prep' }), '2027-01-04'), null);
 });

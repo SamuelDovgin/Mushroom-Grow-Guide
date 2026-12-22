@@ -510,7 +510,7 @@ export function bucketFigure({ rows }, { width = 640 } = {}) {
     id: 'en-fig-buckets', key: 'buckets',
     title: 'Your handbook buckets in the model',
     subtitle: 'Grams of fresh mushrooms per kilogram of dry pellets, over every flush. The target is the handbook’s plan for a successful bucket.',
-    legendHtml: legend([['en-k-target', 'Handbook planning target', 'band'], ['en-k-modeled', 'Modeled, with its band', 'dot'], ['en-k-mine', 'Your buckets, from My grows', 'diamond']], 'Targets, model and your harvests'),
+    legendHtml: legend([['en-k-target', 'Handbook planning target', 'band'], ['en-k-modeled', 'Modeled, with its band', 'dot'], ['en-k-mine', 'Your buckets, from the grow planner', 'diamond']], 'Targets, model and your harvests'),
     plot: bucketPlot({ rows }, { width }),
     table: twinTable('Handbook buckets: target, model and your harvests, g per kg dry pellets', ['Bucket', 'Handbook target', 'Modeled', 'Yours'],
       rows.map(row => [escape(row.name), `${num(row.target[0])}–${num(row.target[1])}`, `${num(row.model.mid)} (${num(row.model.low)}–${num(row.model.high)})`, row.mine.length ? row.mine.map(item => `${num(item.value)} (${escape(item.label)})`).join('; ') : 'None weighed yet']))

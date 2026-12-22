@@ -2,20 +2,28 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { withDefaults } from '../journal.js';
 import { homePage } from '../home.js';
+import { growsPage } from '../planner.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
 const home = plan => homePage(withDefaults({ plan }));
 
-test('home page: the bucket handbook leads the quick links before the guide and topics', () => {
+test('home page: the grow planner, then the bucket handbook, lead the quick links before the guide and topics', () => {
   const page = home({});
   const shortcuts = page.match(/<nav class="home-block home-shortcuts sg-tokens"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(shortcuts);
   assert.deepEqual([...shortcuts[1].matchAll(/href="(#[^"]+)"/g)].map(([, href]) => href), [
-    '#bucket-plan', '#fruiting-chamber', '#setup/current', '#purchase/best', '#still-air-box/homz', '#starter-lab/lids', '#culture-bank/start', '#plan/grain', '#calculators/grain', '#substrate-energy', '#paper-archive'
+    '#grows', '#bucket-plan', '#fruiting-chamber', '#setup/current', '#purchase/best', '#still-air-box/homz', '#starter-lab/lids', '#culture-bank/start', '#plan/grain', '#calculators/grain', '#substrate-energy', '#paper-archive'
   ]);
   assert.ok(shortcuts.index < page.indexOf('id="guide-title"'));
   assert.ok(page.indexOf('id="guide-title"') < page.indexOf('id="explore-title"'));
+});
+
+test('home page: the planner is a tap away from the records and the growing topics too, and its links land', async () => {
+  const page = home({}), planner = growsPage(withDefaults({}));
+  const links = [...new Set([...page.matchAll(/href="#grows(?:\/([^"]+))?"/g)].map(match => match[1] ?? ''))];
+  assert.ok(links.includes('') && links.includes('history') && links.includes('lane-vault'), links.join(', '));
+  for (const anchor of links.filter(Boolean)) assert.ok(planner.includes(`id="batch-${anchor}"`), anchor);
 });
 
 test('home page: the growing guide highlights the current stop', () => {
@@ -50,7 +58,7 @@ test('home page: the bucket handbook card opens the topic grid and counts your f
   assert.ok(card, 'the handbook card comes first in the grid');
   assert.match(card, /<svg class="sg-icon"/);
   assert.match(card, /<h3><a href="#bucket-plan">Your bucket handbook<\/a><\/h3>/);
-  assert.match(card, /0 of 4 buckets in My grows/);
+  assert.match(card, /0 of 4 buckets in the planner/);
   const links = [...card.matchAll(/href="#bucket-plan\/([^"]+)"/g)].map(([, anchor]) => anchor);
   assert.ok(links.includes('setup') && links.includes('recipe') && links.includes('clean'));
   assert.ok(links.includes('holes'), 'the handbook card links straight to the hole patterns');
@@ -61,5 +69,5 @@ test('home page: the bucket handbook card opens the topic grid and counts your f
     { id: 'b', name: 'Bucket 9', species: 'Pearl oyster', method: 'Oyster bucket', stage: 'Colonizing', started: '2026-12-01', harvests: [] }
   ];
   const logged = homePage(withDefaults({ grows }));
-  assert.match(logged, /1 of 4 buckets in My grows · 410 g picked/);
+  assert.match(logged, /1 of 4 buckets in the planner · 410 g picked/);
 });

@@ -1,5 +1,5 @@
 // Home trials: small side-by-side tests that turn buckets into evidence.
-// Each trial changes one thing against a control and reads its numbers from My grows.
+// Each trial changes one thing against a control and reads its numbers from the grow planner.
 import { R } from './route.js';
 import { escape, displayDate, grams, localDate } from './journal.js';
 import { daysBetween, biologicalEfficiency } from './calc.js';
@@ -73,7 +73,7 @@ export function trialsPage(state) {
   const trials = state.trials ?? [];
   const open = trials.filter(trial => !trial.finished), done = trials.filter(trial => trial.finished);
   return `<section class="panel guide-intro"><h2>Change one thing. Weigh everything.</h2>
-      <p>No study has tested this route as a whole, so your buckets are the trial. Run the two arms at the same time, from the same culture and the same bag of pellets, at the same spawn rate and dry weight. Log both in <a href="#grows">My grows</a>, pick them here, and the numbers fill in.</p>
+      <p>No study has tested this route as a whole, so your buckets are the trial. Run the two arms at the same time, from the same culture and the same bag of pellets, at the same spawn rate and dry weight. Log both in the <a href="#grows">grow planner</a>, pick them here, and the numbers fill in.</p>
       <p class="help">Biological efficiency is fresh harvest divided by dry substrate: 1,000 g of oysters from 4,536 g (10 lb) of dry pellets is 22%. Across 19 strains of pink, pearl and phoenix oyster grown on the same straw it ran from about 17% to 76%, so the species and strain matter as much as the method. The trend across your own buckets matters most.</p>${sourcesLine('strainYield1997')}</section>
     <section class="lab-section" id="trial-open"><h2>Running now</h2>${open.length ? open.map(trial => trialCard(state, trial)).join('') : '<p class="help">Nothing running. Start with the baseline on your first bucket.</p>'}</section>
     <section class="lab-section" id="trial-ideas"><h2>Trials worth running, in order</h2>

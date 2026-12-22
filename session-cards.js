@@ -64,7 +64,7 @@ const cards = {
       ['Broth', `${R.broth.maltPercent}% light malt, under ${R.broth.maxMl} mL a jar`],
       ['Agar', `${R.agar.percent}% malt, ${R.agar.percent}% agar`]
     ],
-    label: 'Each broth jar: “Jar A” or “Jar B”, “blank” and the date. The plate sleeve and the vial jar: the date of the run. In My grows, tap “Broth made today” on the rows for Jar A and Jar B.',
+    label: 'Each broth jar: “Jar A” or “Jar B”, “blank” and the date. The plate sleeve and the vial jar: the date of the run. In the grow planner, add both jars under Liquid culture as “Broth made”.',
     check: [
       `Closed at room temperature: plates and broth ${R.pot.controlDays} days, vials ${R.pot.vialControlDays}.`,
       'Throw out, unopened, any plate that grows and any cloudy jar or vial.',
@@ -96,7 +96,7 @@ const cards = {
       ['Piece size', `About ${R.clone.pieceMm} mm, a grain of rice`],
       ['Room', F]
     ],
-    label: `On the bottom of each plate, not the lid: <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session. In My grows, tap “Cloned today” on the clone plates’ row.`,
+    label: `On the bottom of each plate, not the lid: <b>${R.parent.code} · P1 · PL1</b> to <b>PL${R.clone.plates}</b> and the date. A second culture gets its own code, such as <b>${R.second.code}</b>, and its own session. In the grow planner, add them under Petri dishes as “Clone”.`,
     check: [
       'Daily, without opening: white, fuzzy growth leaving the tissue within a few days.',
       'Shiny, wet, colored or fuzzy green: that plate or piece is contaminated. Clean up from the best one.',
@@ -127,7 +127,7 @@ const cards = {
       ['Wedge', `About ${R.bank.plugMm} mm`],
       ['Room', F]
     ],
-    label: `<b>${code} · P2 · PL</b> and the date. This plate is the copy you bank. In My grows, tap “Transferred today” on the clean-up plates’ row.`,
+    label: `<b>${code} · P2 · PL</b> and the date. This plate is the copy you bank. In the grow planner, add them under Petri dishes as “Clean-up”.`,
     check: [
       'In about a week: even white growth across the new plates.',
       `Bank when one is about two-thirds covered, about ${span(gap('bank'))} later.`,
@@ -154,7 +154,7 @@ const cards = {
       'Drop one more square into Jar A through its opened lid, then close it: the first working culture.',
       'Wipe each container with alcohol and label it.',
       'Most go in the fridge box; a few vials go to a second place, such as another fridge.',
-      'Log the vials and the slants as two entries in the Bank log: in My grows, “Banked today” on the vault’s row adds both, and “Inoculated today” goes on Jar A’s card.'
+      'Log the vials and the slants: in the grow planner, ＋ under Vault adds both to the Bank log, and “Inoculated” goes on Jar A.'
     ],
     numbers: [
       ['Vials', `${R.bank.vials}, each ${R.bank.vialFillMl} mL water`],
@@ -198,7 +198,7 @@ const cards = {
       ['A load', `Up to ${G.cannerQuarts} quarts`],
       ['Room', F]
     ],
-    label: `<b>${code} · P</b> (one more than Jar B) <b>· GR</b> and the date on each jar. After a vault restart that is P6. The control jar gets <b>Control</b> and the date. In My grows, tap “Grain prep started today” on the bucket’s row, then “Inoculated today” on the jars’ card.`,
+    label: `<b>${code} · P</b> (one more than Jar B) <b>· GR</b> and the date on each jar. After a vault restart that is P6. The control jar gets <b>Control</b> and the date. In the grow planner, add them under Grain spawn as “Cooking or cooling”, then tap “Inoculated” on them.`,
     check: [
       'Within a week: white spreading from the port.',
       'The control jar stays clean. If it grows anything, the whole load failed.',
@@ -230,7 +230,7 @@ const cards = {
       ['Holes', `${R.parent.name} ${S.oyster.holes} × ${S.oyster.holeIn} in, rows at ${S.oyster.rowsIn.join(' and ')} in; ${lionName} ${S.lion.holes} × ${S.lion.holeIn} in at ${S.lion.atIn} in`],
       ['Colonize', `${S.colonizeF} °F, ${S.colonizeWeeks} weeks`]
     ],
-    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. In My grows, tap “Pellets heated today” on its row the evening before and “Bucket packed today” on its card when you pack.`,
+    label: `The bucket’s ID (${S.buckets.join(', ')}), the date packed and the grain jars’ code. In the grow planner, add it as “Pellets heated” the evening before, and tap “Spawn mixed in” when you pack.`,
     check: [
       `White growth reaching the holes over ${S.colonizeWeeks} weeks. Look through them; don’t open the lid.`,
       `When it is colonized or pins show, open the bag for more air and fruit it at ${S.fruitF} °F.`,

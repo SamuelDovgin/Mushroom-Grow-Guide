@@ -28,7 +28,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps, [route.js](route.js) (`R.bucketPlan`) for the recipe, dimensions and hole patterns, and [bucket-holes.js](bucket-holes.js) for other bucket sizes, every species’ hole verdict and the hole trial numbers |
 | Substrate energy explorer (`#substrate-energy`) | `substrate-energy.js` (page), `energy-model.js` (model), `energy-data.js` (parameters and evidence rows), `energy-charts.js` (charts), `sources-energy.js` (its sources); tests in `tests/energy.test.mjs` |
 | Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
-| My grows, the stage board (`#grows`) | `planner.js` (the board: its lanes and outlook, each card with its prep list and one-tap moves, the Not started rows, and the Vault lane’s cards, which use `bank-log.js`), `planner-model.js` (each batch’s lane, recipe, windows, flushes and standing, and what it was made from with its P number; pure); tests in `tests/planner.test.mjs` (model) and `tests/journal.test.mjs` (board and moves) |
+| Grow planner (`#grows`) | `planner.js` (the page: Today, the board's lanes and tiles, the calendar and the history), `planner-drawer.js` (the drawer a tile opens), `planner-add.js` (the ＋ Add forms), `planner-recipes.js` (ratios, amounts and prep lists), `planner-words.js` (its wording, dates and bars), `planner-art.js` (its pictures), `planner-moves.js` (every change it saves), `planner-model.js` (each batch's lane, containers, windows and standing, what it was made from, and which run sheet tasks the record shows done; pure) and `planner-app.js` (its sheet, forms and addresses in the browser); tests in `tests/planner*.test.mjs` and `tests/journal.test.mjs` |
 | Pure calculations | `calc.js` (covered by `tests/`) |
 | Fix page and bench cards | `fix.js`, `session-cards.js` |
 | Prices and the first order | `purchase-catalog.js` (each price carries its checked date), `cart.js` |
@@ -40,4 +40,4 @@ Records (journal, bank log, run sheet, trials) are saved in the browser. The Rec
 
 ## Improving the site
 
-[IMPROVEMENTS.md](IMPROVEMENTS.md) is the audit of 2026-12-08: where the app needs the most work, the changes ranked by how much they help, and the design the grow planner in My grows was built from, with what is built so far.
+[IMPROVEMENTS.md](IMPROVEMENTS.md) is the audit of 2026-12-08: where the app needs the most work, the changes ranked by how much they help, and the design the first grow planner was built from, with what is built so far.

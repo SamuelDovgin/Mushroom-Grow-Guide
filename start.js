@@ -3,7 +3,8 @@
 // for the kit-and-clone start. Day numbers and dates come from route.js through calc.js.
 import { R } from './route.js';
 import { planDates, dayNumber } from './calc.js';
-import { displayDate, escape } from './journal.js';
+import { displayDate, escape, localDate } from './journal.js';
+import { planOf } from './planner-model.js';
 import { catalog, money } from './cart.js';
 import { sectionHeading, sourcesLine } from './ui.js';
 
@@ -22,7 +23,7 @@ const firstWeeks = [
   ['arrive', 'Set up the kit', '#plan/kit', 'Follow the kit booklet. If you’re cloning later, set up the bench while the kit grows.'],
   ['pins', 'Watch for pins', '#plan/kit', 'Pins are the first tiny mushrooms. Keep misting and watch how quickly they grow.'],
   ['clone', 'Clone a young mushroom', '#plan/clone', 'If you’re saving a culture, choose a young, firm mushroom before picking the rest.'],
-  ['kitpick', 'Pick the rest', '#after-harvest/pick', 'Weigh what you pick and log it in My grows.'],
+  ['kitpick', 'Pick the rest', '#after-harvest/pick', 'Weigh what you pick and log it in the grow planner.'],
   ['kitbonus', 'Grow a bonus crop', '#plan/kit', 'Use the booklet to start a second crop while the clone plates grow.']
 ];
 
@@ -44,7 +45,7 @@ function checklistGroup(title, items, offset, checkedItems) {
 
 export function startPage(state, kitCards) {
   const kit = catalog.get(R.parent.kitId), lionKit = catalog.get(R.second.kitId);
-  const dates = state.plan?.arrival ? planDates(state.plan) : null;
+  const dates = state.plan?.arrival ? planDates(planOf(state, localDate())) : null;
   const checkedItems = state.shopping ?? {};
   const kitChecks = 4;
   return `<section class="panel start-intro">

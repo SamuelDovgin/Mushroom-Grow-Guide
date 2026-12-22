@@ -1,5 +1,5 @@
 // Puts pages on screen and wires their events. Page HTML comes from pages.js; routes from site.js.
-import { initialState, saveState, localDate, submitJournal, displayDate, growForm } from './journal.js';
+import { initialState, saveState, localDate, displayDate } from './journal.js';
 import { refreshTool } from './tools.js';
 import { copyGrainTool } from './grain-hydration.js';
 import { filterPapers } from './paper-archive.js';
@@ -13,7 +13,9 @@ import { initEnergyPage } from './substrate-energy.js';
 import { addItems } from './cart.js';
 import { homePage } from './home.js';
 import { applyPlanAction } from './today.js';
-import { applyGrowAction, applyPrepTick } from './planner.js';
+import { startPlanner } from './planner-app.js';
+import { growsAction } from './planner.js';
+import { refreshRecipe } from './planner-recipes.js';
 import { applyTrialAction } from './trials.js';
 import { backupJson, backupFileName, parseBackup } from './records.js';
 import { routeData, siteMap, primaryNav, navLabel, groupOf, groupHome, parseHash, anchorPrefix, documentRoutes } from './site.js';
@@ -48,8 +50,7 @@ function getRoute() {
 
 const anchorTarget = (route, anchor) => anchor ? document.getElementById((anchorPrefix[route] ?? '') + anchor) : null;
 
-// Opens every fold around an element, so a link to a card inside a closed fold (a finished batch in My grows, a field
-// in a card's fold) has something to scroll to.
+// Opens every fold around an element, so a link to a card inside a closed fold has something to scroll to.
 function openAround(element) {
   for (let fold = element?.parentElement?.closest('details'); fold; fold = fold.parentElement?.closest('details')) fold.open = true;
 }
@@ -99,16 +100,14 @@ window.addEventListener('scroll', () => {
   tocFrame = requestAnimationFrame(() => { tocFrame = 0; updateToc(); });
 }, { passive: true });
 
-// The route on screen, so a redraw can tell that the page stays My grows.
-let shownRoute = '';
-function render({ navigate = false, message = '', batchId = '', focus = '' } = {}) {
+// What a page puts beside its title: the planner's ＋ Add.
+const headAction = { grows: growsAction };
+let drawnOn = '';   // the day the page on screen was drawn, which its day counts and lists go by
+function render({ navigate = false, message = '' } = {}) {
+  drawnOn = localDate();
   const [route, anchor] = getRoute();
   const isHome = route === 'home';
-  // A redraw of My grows, after a move or a save, keeps every card's fold that was open (a batch's Details and Edit
-  // batch, a vault card's Next check and history) open. Edit batch inside it closes, as do the other folds, unless
-  // what gets focus below is in one.
-  const keepOpen = route === 'grows' && shownRoute === 'grows' ? [...view.querySelectorAll('details.planner-more[open]')].map(fold => fold.id) : [];
-  shownRoute = route;
+  if (route !== 'grows') planner.leave();
   view.hidden = isHome;
   home.hidden = !isHome;
   const group = groupOf(route);
@@ -123,13 +122,9 @@ function render({ navigate = false, message = '', batchId = '', focus = '' } = {
   if (!isHome) {
     const [title, intro, , checked] = routeData[route];
     const landing = groupHome[group];
-    view.innerHTML = `<header class="page-head"><p class="crumbs"><a href="#home">Home</a>${group && landing !== route ? `<span aria-hidden="true">/</span><a href="#${landing}">${group}</a>` : ''}</p><h1 tabindex="-1">${title}</h1><p class="page-intro">${intro}</p>${checked ? `<p class="checked-line">Last checked against the plan ${displayDate(checked)} · <a href="#decision-log">Decision log</a></p>` : ''}</header>` +
+    view.innerHTML = `<header class="page-head"><p class="crumbs"><a href="#home">Home</a>${group && landing !== route ? `<span aria-hidden="true">/</span><a href="#${landing}">${group}</a>` : ''}</p><h1 tabindex="-1">${title}</h1>${headAction[route] ?? ''}<p class="page-intro">${intro}</p>${checked ? `<p class="checked-line">Last checked against the plan ${displayDate(checked)} · <a href="#decision-log">Decision log</a></p>` : ''}</header>` +
       '<p class="status" role="status" data-page-status></p>' + renderPage(route, state);
     if (message) view.querySelector('[data-page-status]').textContent = message;
-    for (const id of keepOpen) {
-      const fold = document.getElementById(id);
-      if (fold) fold.open = true;
-    }
     view.querySelectorAll('[data-tool]').forEach(refreshAnyTool);
     if (route === 'purchase') refreshPurchasePage(view, state.purchaseQuantities);
     if (route === 'culture-bank') initLifeChart(view);
@@ -139,15 +134,9 @@ function render({ navigate = false, message = '', batchId = '', focus = '' } = {
     renderHome();
   }
   document.title = isHome ? 'The Mushroom Lab | Home cultivation field guide' : routeData[route][0] + ' | The Mushroom Lab';
-  if (batchId) {
-    // On the batch's card, a planner move, an edit or a new batch focuses its heading, the weigh-out sheet its Save
-    // button, a harvest the harvest log, and a move whose message sends you to Edit batch that fold's button. The folds
-    // around what gets focus open too, Finished and lost included.
-    const target = document.getElementById('batch-' + batchId)?.querySelector(focus || '.planner-harvests > summary');
-    openAround(target);
-    target?.focus();
-  }
-  if (navigate) {
+  if (navigate && route === 'grows') {
+    if (!planner.arrive(anchor)) view.querySelector('h1').focus({ preventScroll: true });
+  } else if (navigate) {
     const target = anchorTarget(route, anchor);
     if (target) {
       if (target.matches('details')) target.open = true;
@@ -163,6 +152,7 @@ function render({ navigate = false, message = '', batchId = '', focus = '' } = {
 
 function refreshAnyTool(form) {
   if (form.dataset.tool === 'bank') refreshBankPlan(form);
+  else if (form.dataset.tool === 'recipe') refreshRecipe(form);
   else refreshTool(form, state);
 }
 
@@ -187,6 +177,20 @@ function rerender(message, focusSelector) {
   window.scrollTo(0, y);
   if (focusSelector) view.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
+
+// The grow planner's sheet, views and forms, on the page at #grows.
+const planner = startPlanner({ state, view, persist, redraw: () => rerender('') });
+
+// A phone brings the page back as it was left, perhaps days ago. On a new day the pages that count from today are drawn
+// again, where they were scrolled to.
+function newDay() {
+  if (document.visibilityState !== 'visible' || drawnOn === localDate()) return;
+  const [route] = parseHash(location.hash.slice(1));
+  if (route === 'grows') planner.newDay();
+  else if (['home', 'today', 'bank-log'].includes(route)) rerender('');
+}
+document.addEventListener('visibilitychange', newDay);
+for (const event of ['pageshow', 'focus']) window.addEventListener(event, newDay);
 
 function planAction(action) {
   const message = applyPlanAction(state, action);
@@ -318,23 +322,6 @@ view.addEventListener('change', event => {
     }
     persist();
   }
-  // A tick on a prep list in My grows saves with its batch.
-  if (dataset.prep) {
-    if (applyPrepTick(state, { id: dataset.id, step: dataset.prep, checked })) persist();
-    return;
-  }
-  // A batch form shows the fields of its method's kind, so a new Method redraws it with what was typed, and a field the
-  // new kind doesn't show goes, carrying nothing into the save.
-  const growFormElement = event.target.name === 'method' ? event.target.closest('form[data-form="grow"]') : null;
-  if (growFormElement) {
-    const grow = state.grows.find(batch => batch.id === growFormElement.dataset.id);
-    const holder = document.createElement('div');
-    holder.innerHTML = growForm(state, grow, Object.fromEntries(new FormData(growFormElement)));
-    const redrawn = holder.firstElementChild;
-    growFormElement.replaceWith(redrawn);
-    redrawn.querySelector('[name="method"]').focus();
-    return;
-  }
   if (dataset.task) {
     const today = localDate();
     state.tasks[today] ??= {};
@@ -348,10 +335,6 @@ view.addEventListener('change', event => {
   }
 });
 
-// Where focus lands on the batch's card after a My grows form saves: the weigh-out's Save button, the card's heading
-// after an edit or a new batch, and otherwise (a harvest) the harvest log.
-const focusAfterSave = { weigh: '[data-form="weigh"] button', grow: 'h3' };
-
 view.addEventListener('submit', event => {
   const form = event.target;
   event.preventDefault();
@@ -359,14 +342,7 @@ view.addEventListener('submit', event => {
   if ('planForm' in form.dataset) return planAction({ arrival: new FormData(form).get('arrival') });
   if (form.dataset.form === 'bank') {
     const [message, id] = submitBank(form, state);
-    return redrawBank(message + (id ? persist() : ''), id);
-  }
-  if (!form.dataset.form) return;
-  const message = submitJournal(form, state);
-  if (message.endsWith('added.') || message.endsWith('updated.') || message.endsWith('saved.')) {
-    render({ message: message + persist(), batchId: form.dataset.id ?? state.grows[0].id, focus: focusAfterSave[form.dataset.form] ?? '' });
-  } else {
-    view.querySelector('[data-page-status]').textContent = message;
+    redrawBank(message + (id ? persist() : ''), id);
   }
 });
 
@@ -419,37 +395,14 @@ view.addEventListener('click', event => {
     if (d.trialStart) return trialAction({ start: d.trialStart });
     if (d.trialFinish) return trialAction({ finish: d.trialFinish });
     if (d.trialReopen) return trialAction({ reopen: d.trialReopen });
-    if (d.trialDelete && window.confirm('Delete this trial? Its batches stay in My grows.')) return trialAction({ remove: d.trialDelete });
+    if (d.trialDelete && window.confirm('Delete this trial? Its batches stay in the planner.')) return trialAction({ remove: d.trialDelete });
     if ('backupSave' in d) return saveBackup();
     if (d.printCard) return printCard(d.printCard);
   }
   const bankButton = event.target.closest('[data-bank-action]');
   if (bankButton) {
     const result = bankAction(bankButton, state, window.confirm.bind(window));
-    if (!result) return;
-    // A vault card on My grows' board redraws the board and keeps focus on its card; the Bank log redraws its tracker.
-    if (bankButton.closest('.planner-lane')) render({ message: result[0] + persist(), batchId: result[1] ? 'vault-' + result[1] : '', focus: 'h3' });
-    else redrawBank(result[0] + persist(), result[1]);
-    return;
-  }
-  // The board's one-tap moves on My grows. A move that names a source sends the one chosen in the list beside it.
-  const growButton = event.target.closest('[data-grow-action]');
-  if (growButton) {
-    const from = growButton.closest('.planner-actions')?.querySelector('[data-grow-from]')?.value ?? '';
-    const [message, batchId, focus = 'h3'] = applyGrowAction(state, { id: growButton.dataset.id, action: growButton.dataset.growAction, from });
-    if (message) render({ message: message + persist(), batchId, focus });
-    return;
-  }
-  const button = event.target.closest('[data-remove-grow], [data-remove-flush]');
-  if (!button) return;
-  if (button.dataset.removeGrow && window.confirm('Delete this batch and all its harvest entries?')) {
-    state.grows = state.grows.filter(grow => grow.id !== button.dataset.removeGrow);
-    render({ message: 'Batch deleted.' + persist() });
-  }
-  if (button.dataset.removeFlush && window.confirm('Remove this harvest entry?')) {
-    const grow = state.grows.find(batch => batch.id === button.dataset.id);
-    grow.harvests = grow.harvests.filter(flush => flush.id !== button.dataset.removeFlush);
-    render({ message: 'Harvest removed.' + persist(), batchId: grow.id });
+    if (result) redrawBank(result[0] + persist(), result[1]);
   }
 });
 
@@ -553,6 +506,8 @@ function reopenPlace() {
   } catch {
     // Without storage the site opens at its home page.
   }
+  // A form left half filled in isn't a place to come back to.
+  if (place?.hash.startsWith('#grows/add')) place.hash = '#grows';
   if (place && place.hash !== location.hash) history.replaceState(history.state, '', place.hash || location.pathname + location.search);
   return place;
 }
@@ -562,8 +517,9 @@ function reopenPlace() {
 function markReturn(from, route) {
   const sameRoute = from.route === route;
   const carried = sameRoute && from.returnTo;
+  // Tapping around the planner opens its sheet and closes it again, so it leaves no button of its own.
   const returnTo = carried ? { label: carried.label, steps: carried.steps + 1 }
-    : from.inText ? { label: sameRoute ? 'where you were' : navLabel(from.route), steps: 1 } : null;
+    : from.inText && !(sameRoute && route === 'grows') ? { label: sameRoute ? 'where you were' : navLabel(from.route), steps: 1 } : null;
   if (returnTo) history.replaceState({ ...history.state, returnTo }, '');
 }
 
@@ -598,11 +554,12 @@ document.addEventListener('click', event => {
   if (!href || href === '#main' || href === location.hash || (link.target && link.target !== '_self')) return;
 
   const page = currentPage();
-  savePosition({ href, linkIndex: linksTo(page, href).indexOf(link) });
+  savePosition({ href, linkIndex: linksTo(page, href).indexOf(link), planner: planner.view() });
   // Menus, tables of contents, crumbs and the home page are navigation, so they leave no button.
+  const [route, anchor] = parseHash(location.hash.slice(1));
   leaving = {
-    route: parseHash(location.hash.slice(1))[0], inText: view.contains(link) && !link.closest('nav, .page-head'),
-    returnTo: history.state.returnTo, at: performance.now()
+    route, anchor, inText: (view.contains(link) || planner.contains(link)) && !link.closest('nav, .page-head'),
+    returnTo: history.state.returnTo, sheet: history.state.sheet ?? 0, at: performance.now()
   };
 });
 
@@ -615,7 +572,8 @@ function scrolledTo(position) {
   return section.getBoundingClientRect().top + window.scrollY + (position.into ?? 0);
 }
 
-function restoreGuidePosition(position) {
+// The planner's sheet, open again on the way back, keeps the focus, so only the page behind it is put back.
+function restoreGuidePosition(position, focus = true) {
   const page = currentPage();
   const folds = page.querySelectorAll('details');
   // A card with no id is told apart by where it sits in the page. A page that has gained or lost a card since the save,
@@ -624,9 +582,18 @@ function restoreGuidePosition(position) {
   const opened = new Set(position.openDetails.filter(fold => sameFolds || typeof fold === 'string'));
   folds.forEach((details, index) => { details.open = opened.has(details.id || index); });
   const link = position.href ? linksTo(page, position.href)[position.linkIndex] : null;
-  (link ?? page.querySelector('h1'))?.focus({ preventScroll: true });
+  if (focus) (link ?? page.querySelector('h1'))?.focus({ preventScroll: true });
   window.scrollTo(position.x, scrolledTo(position));
   updateToc();
+}
+
+// Puts a page already drawn back where it was. On the planner that includes its view and its sheet, unless a change made
+// in the sheet has just put the focus somewhere better.
+function putBack(position, route, anchor) {
+  if (route !== 'grows') return restoreGuidePosition(position);
+  if (position.planner) planner.showView(position.planner);
+  const placed = planner.sync(anchor);
+  if (placed !== 'placed') restoreGuidePosition(position, !placed);
 }
 
 window.addEventListener('hashchange', event => {
@@ -640,12 +607,16 @@ window.addEventListener('hashchange', event => {
   const position = history.state?.guidePosition;
   if (position) {
     if (route !== previousRoute) render();
-    restoreGuidePosition(position);
+    putBack(position, route, anchor);
     showReturn();
     return;
   }
   if (from) markReturn(from, route);
   showReturn();
+  if (route === 'grows' && previousRoute === 'grows') {
+    planner.sync(anchor, from ?? { route, anchor: '', sheet: 0 });
+    return;
+  }
   if (documentRoutes.has(route) && route === previousRoute) {
     const target = anchorTarget(route, anchor);
     if (route === 'paper-archive' && target?.hidden) {
@@ -667,5 +638,5 @@ window.addEventListener('hashchange', event => {
 });
 const initialPosition = savedSpot() ?? history.state?.guidePosition ?? reopenPlace();
 render({ navigate: Boolean(location.hash) && !initialPosition });
-if (initialPosition) restoreGuidePosition(initialPosition);
+if (initialPosition) putBack(initialPosition, ...getRoute());
 showReturn();

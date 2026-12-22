@@ -4,7 +4,7 @@ import { modules } from './content.js';
 import { link, calculatorsPage, finderPage } from './tools.js';
 import { routeData, navLabel } from './site.js';
 import { decisions } from './route.js';
-import { growsPage } from './planner.js';
+import { growsPage, plannerLine } from './planner.js';
 import { purchasePage } from './purchase.js';
 import { mushroomTierPage } from './mushroom-tiers.js';
 import { cultureBankPage } from './culture-bank.js';
@@ -90,7 +90,7 @@ export function renderPage(route, state) {
     case 'plan': return planPage(state);
     case 'cards': return cardsPage();
     case 'fix': return fixPage();
-    case 'today': return todayPage(state);
+    case 'today': return plannerLine(state) + todayPage(state);
     case 'bucket-plan': return bucketPlanPage(state);
     case 'fruiting-chamber': return chamberPage(state);
     case 'records': return recordsPage(state);

@@ -4,7 +4,8 @@
 import { R } from './route.js';
 import { loopDates } from './calc.js';
 import { loopText } from './today.js';
-import { displayDate, escape } from './journal.js';
+import { displayDate, escape, localDate } from './journal.js';
+import { planOf } from './planner-model.js';
 import { catalog, money } from './cart.js';
 import { sectionHeading } from './ui.js';
 import { gearChecked } from './my-gear.js';
@@ -15,7 +16,7 @@ const vialsLeft = (state, code) => state.bank.filter(entry => entry.type === 'wa
 function parentStatus(state) {
   const left = vialsLeft(state, R.parent.code);
   if (left) return `Banked: ${left} vault vials left`;
-  const done = state.plan?.done ?? {};
+  const done = planOf(state, localDate()).done ?? {};
   if (done.cleanup) return `Cleaned up ${displayDate(done.cleanup)}; bank it next`;
   if (done.clone) return `Cloned ${displayDate(done.clone)}`;
   if (state.plan?.arrival) return `Arrived ${displayDate(state.plan.arrival)}; fruiting`;
@@ -30,7 +31,7 @@ function secondStatus(state) {
 export function setupPage(state) {
   const kit = catalog.get(R.parent.kitId), lionKit = catalog.get(R.second.kitId);
   const blue = catalog.get(R.strain.catalogId), lion = catalog.get(R.second.catalogId);
-  const due = state.plan?.arrival ? loopDates(state.plan, state.backupAt) : null;
+  const due = state.plan?.arrival ? loopDates(planOf(state, localDate()), state.backupAt) : null;
   const active = state.grows.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost').length;
   const cultures = [
     [R.parent.code, R.parent.name, `${escape(kit[1])}, ${money(kit[3])} from ${escape(kit[4])}, bought ${displayDate(R.parent.bought)}`, parentStatus(state), '#plan/clone'],
@@ -59,6 +60,6 @@ export function setupPage(state) {
     ${sectionHeading('setup-routine', '02 / WHERE IT’S GOING', 'The routine you are building', `Once the first bucket fruits, the route settles into these loops: a new bucket about every ${R.timing.nextBucketWeeks} weeks, fed by a working culture that is renewed from the vault.`)}
     <ul class="hub-grid">${Object.entries(loopText).map(([id, [title, , href, often]]) => `<li><a class="hub-card" href="${href}"><strong>${title}</strong><span>${often}.${due?.[id]?.next ? ` Next: ${displayDate(due[id].next)}.` : ''}</span></a></li>`).join('')}</ul>
     <p class="help">Each one opens the page that explains it. ${due ? 'Your <a href="#today">run sheet</a> has the “Done today” buttons.' : 'Enter the day the kit arrives on the <a href="#today">Today</a> page to see when each one is next due.'}</p>
-    <p class="chips"><a class="chip" href="#today">Today</a><a class="chip" href="#bank-log">Bank log</a><a class="chip" href="#grows">My grows</a><a class="chip" href="#calculators/stagger">Space out buckets</a></p>
+    <p class="chips"><a class="chip" href="#today">Today</a><a class="chip" href="#bank-log">Bank log</a><a class="chip" href="#grows">Grow planner</a><a class="chip" href="#calculators/stagger">Space out buckets</a></p>
   </section>`;
 }

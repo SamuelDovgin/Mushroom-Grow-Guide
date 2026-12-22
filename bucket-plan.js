@@ -1,7 +1,7 @@
 // The bucket handbook (#bucket-plan): the living copy of the grower's Reusable Mushroom Bucket Handbook
 // (December 5, 2026), for pearl oyster and lion's mane in four 2-gallon buckets. Every number comes from
 // R.bucketPlan in route.js or is worked out from it, so a change there reaches every section. Your buckets'
-// progress is read from My grows, and the equipment table from your statuses in my-gear.js. The hole data the species
+// progress is read from the grow planner, and the equipment table from your statuses in my-gear.js. The hole data the species
 // page shares (other bucket sizes, every species' verdict, the trial numbers) lives in bucket-holes.js.
 import { R } from './route.js';
 import { bagOpening, holeGroups, holeSizes, holeTrial, holeVerdicts, inchText, inches, openArea } from './bucket-holes.js';
@@ -69,7 +69,7 @@ export const handbookRevisions = [
   ['2026-12-04', `First plan recorded. The ${plan.gallons}-gallon buckets and the washable, untaped cover became the setup for both species, with starting fill weights, holes, spawn rates and temperatures.`]
 ];
 
-// Your four buckets, matched to My grows entries whose name starts with the bucket's ID (the rule is in planner-model.js):
+// Your four buckets, matched to the grow planner's batches whose name starts with the bucket's ID (the rule is in planner-model.js):
 // the round running now, otherwise the newest.
 export function bucketEntries(state) {
   return plan.buckets.map(id => {
@@ -89,7 +89,7 @@ function stackTable(caption, columns, rows) {
 }
 
 function bucketsTable(state) {
-  return stackTable('Your four buckets, from My grows', ['Bucket', 'Species', 'Now', 'Packed', 'Harvested', 'Target if it succeeds'], bucketEntries(state).map(({ id, name, species, grow }) => {
+  return stackTable('Your four buckets, from the grow planner', ['Bucket', 'Species', 'Now', 'Packed', 'Harvested', 'Target if it succeeds'], bucketEntries(state).map(({ id, name, species, grow }) => {
     const flushes = grow ? flushesOf(grow).length : 0;
     return [
       `<code>${id}</code>`, name, grow ? escape(stageLabel(grow)) : 'Not started', grow?.packed ? displayDate(grow.packed) : '—',
@@ -131,7 +131,7 @@ function setupSection(state) {
       <div><dt>Planning target</dt><dd>${kg(cycleG[0])}–${kg(cycleG[1])} kg a cycle</dd></div>
     </dl>
     ${bucketsTable(state)}
-    <p class="help">Each bucket waits in <a href="#grows">My grows</a> under Not started: start its grain jars there the day their prep begins, and the bucket itself the day you heat its pellets. It comes back for each new round once the last is finished or lost. A batch you add there yourself counts too, if its name begins with the bucket’s ID (${plan.buckets.join(', ')}) and its method is ${oysterMethod} or ${lionMethod}. This table fills in from those batches.</p>
+    <p class="help">The <a href="#grows">grow planner</a> shows the next bucket as a dashed row: add its grain there the day the prep begins, and the bucket itself the day you heat its pellets. It comes back for each new round once the last is finished or lost. A batch counts here if its label begins with the bucket’s ID (${plan.buckets.join(', ')}) and its method is ${oysterMethod} or ${lionMethod}. This table fills in from those batches.</p>
   </section>`;
 }
 
@@ -362,7 +362,7 @@ function packSection() {
       <li><h3>Inoculate and let it colonize</h3><p>Inoculate the cooled grain in the still-air box and let it colonize all the way through. Lion’s mane growth can be fine and faint. Reject any jar with mold, wet or slimy patches, or growth that looks wrong; a suspect jar stays shut. <a href="#fix/grain">Grain problems</a></p></li>
       <li><h3>Clean up and weigh</h3><p>Clean your hands, the worktop, the tools and the bucket. Have the substrate cooled and drained. Weigh substrate and spawn separately: <strong>${grams(spawnFor(oyster))} of spawn for a ${oysterName} bucket, ${grams(spawnFor(lion))} for ${lionName}</strong>.</p></li>
       <li><h3>Mix, pack and close</h3><p>Mix the spawn evenly through the substrate, or layer it, with spawn near the holes. Pack gently to close big air pockets without crushing it. The mix must come above the top row of holes and sit firm behind every hole, with no gap, or mushrooms form inside. Snap on the lid, label the bucket, set it on its tray and drape its cover. <a href="#bucket-plan/holes">Where the holes go</a></p></li>
-      <li><h3>Record it</h3><p>Write down the date, strain and culture code, wet and dry substrate weights, spawn lot and rate, the heat step’s temperature and time, and the cover. <a href="#bucket-plan/records">Where each goes in My grows</a></p></li>
+      <li><h3>Record it</h3><p>Write down the date, strain and culture code, wet and dry substrate weights, spawn lot and rate, the heat step’s temperature and time, and the cover. <a href="#bucket-plan/records">Where each goes in the grow planner</a></p></li>
     </ol>
     <p class="callout"><strong>The culture bank behind it.</strong> Early, checked copies of each culture stay in the vault. Working cultures (Jar A and Jar B) make the grain, and nothing from a grain jar or bucket goes back into the vault. Restart the working line from the vault rather than passing liquid culture on forever. The buckets don’t have to wait for the bank: bought spawn works too. <a href="#culture-bank">How the bank works</a></p>
     <p class="callout warn">Clean handling and a heat step are not sterile culture work. Never add hot substrate to live spawn. Never pressure-sterilize a sealed, unvented jar or an ordinary plastic bucket.</p>
@@ -525,19 +525,19 @@ function trialSection() {
     </ul>
     <p>The <a href="#trials">Trials</a> page pairs two batches and compares them for you.</p>
     ${sub('records', 'What to record, and where it goes')}
-    ${table('One record per bucket, in My grows', ['Record', 'Where it goes in My grows'], [
-      ['Bucket ID, species, strain, culture lot', 'Batch name (start it with the ID), Strain, Method and Culture it came from'],
-      ['Substrate: dry, water and hydrated grams', 'The weigh-out sheet on the bucket’s card: dry pellets and boiling water, which it adds up'],
-      ['Spawn and packed grams', 'The weigh-out sheet: grain spawn and packed weight'],
+    ${table('One record per bucket, in the grow planner', ['Record', 'Where it goes in the grow planner'], [
+      ['Bucket ID, species, strain, culture lot', 'Label (the ID), Strain and Spawn from, when you add it. The culture and transfer count come down from its grain'],
+      ['Substrate: dry, water and hydrated grams', 'What you weighed, in the bucket’s recipe: dry pellets and boiling water, which it adds up'],
+      ['Spawn and packed grams', 'What you weighed: grain spawn and packed weight'],
       ['Heat step: core temperature and time', 'Notes'],
-      ['Inoculation date, cover, hole design', 'Bucket packed, and Notes'],
+      ['Inoculation date, cover, hole design', '“Spawn mixed in” with its date, and Notes'],
       ['Colonizing and fruiting temperatures, humidity', 'Notes'],
-      ['Colonized, pinning and harvest dates', 'Stage, First pins, and each harvest’s date'],
-      ['Fresh grams per flush and in total', 'Each harvest’s fresh weight and flush number; My grows adds them up by flush and in total'],
+      ['Colonized, pinning and harvest dates', '“I see pins” and each pick’s date; Notes for the day it turned white'],
+      ['Fresh grams per flush and in total', 'Each pick’s grams and flush number; the planner adds them up by flush and in total'],
       ['Weights before and after a soak, soak time', 'Notes'],
-      ['Contamination, retirement date', 'Stage (Lost or Finished), If lost, the cause, and Notes']
+      ['Contamination, retirement date', '“Went bad” and its cause beside the label, or “Finished”, and Notes']
     ])}
-    ${pelletBagKg ? `<p>Track the cost per batch: pellets, grain, power, water, cleaning and a share of the equipment. Your pellet pick is ${money(price('hardwood'))} for ${pelletBagLb} lb (${pelletBagKg.toFixed(2)} kg): about ${money(price('hardwood') / pelletBagKg)} a kilogram, or ${Math.floor(pelletBagKg * 1000 / pelletsG)} buckets at ${grams(pelletsG)} each before waste. Enter each bucket’s Total batch cost in My grows for a cost per pound.</p>` : ''}
+    ${pelletBagKg ? `<p>Track the cost per batch: pellets, grain, power, water, cleaning and a share of the equipment. Your pellet pick is ${money(price('hardwood'))} for ${pelletBagLb} lb (${pelletBagKg.toFixed(2)} kg): about ${money(price('hardwood') / pelletBagKg)} a kilogram, or ${Math.floor(pelletBagKg * 1000 / pelletsG)} buckets at ${grams(pelletsG)} each before waste. Enter each bucket’s Total batch cost in the grow planner, under Edit, for a cost per pound.</p>` : ''}
   </section>`;
 }
 
@@ -572,7 +572,7 @@ function evidenceSection() {
 function logSection() {
   return `<section class="lab-section">
     ${heading('log', 'How this page changes, and every revision so far.')}
-    <p>This is the living copy of your handbook. After each batch, compare the results in <a href="#grows">My grows</a> with the targets above, then change the amounts or steps here and log the reason in the <a href="#decision-log">Decision log</a>. Keep old batch entries, so the next round has something to beat.</p>
+    <p>This is the living copy of your handbook. After each batch, compare the results in the <a href="#grows">grow planner</a> with the targets above, then change the amounts or steps here and log the reason in the <a href="#decision-log">Decision log</a>. Keep old batch entries, so the next round has something to beat.</p>
     ${handbookRevisions.map(([iso, text]) => `<p><strong>${displayDate(iso)}.</strong> ${text}</p>`).join('')}
   </section>`;
 }

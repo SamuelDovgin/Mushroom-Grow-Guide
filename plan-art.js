@@ -7,7 +7,7 @@ const S = R.bucketPlan, G = R.grainJar;
 /* ---------- Small illustrations (64 × 64) ---------- */
 const icon = (label, body) => `<svg class="sg-icon" viewBox="0 0 64 64" role="img" aria-label="${label}"><g class="sg-i">${body}</g></svg>`;
 const tube = '<path d="M24 18h16v34a8 8 0 0 1-16 0z"/><rect class="sg-f-accent" x="21" y="8" width="22" height="10" rx="2"/>';
-// The shapes the icons below are drawn from, most of them shared with the pictures on My grows' board (planner-art.js),
+// The shapes the icons below are drawn from, most of them shared with the grow planner's pictures (planner-art.js),
 // so a jar, a plate, a vial or the fridge looks the same on both pages: path data, or whole drawings to go inside an
 // sg-i group.
 export const parts = {
@@ -39,6 +39,7 @@ export const icons = {
   mushrooms: icon('A cluster of oyster mushrooms', P.mushrooms),
   chamber: icon('Fruiting chamber: a clear cover over two shelves of buckets, with fog piped in at the top', '<rect class="sg-f-surface" x="8" y="9" width="48" height="49" rx="4"/><path d="M8 34h48"/><path class="sg-f-bg" d="M14 19h13l-2 15H16z"/><circle cx="18" cy="25" r="1.3"/><circle cx="23" cy="28" r="1.3"/><path class="sg-f-myc" d="M27 23c4-4 9-4 12-1-4 0-7 1-10 4z" stroke-width="1.8"/><path class="sg-f-bg" d="M36 43h13l-2 15H38z"/><path class="sg-f-myc" d="M36 47c-4-4-9-4-12-1 4 0 7 1 10 4z" stroke-width="1.8"/><path class="sg-f-water" d="M41 18a4 4 0 0 1 7-1 3 3 0 0 1 1 6h-8a2.6 2.6 0 0 1 0-5z" stroke-width="1.8"/><path d="M45 9V3"/>'),
   vault: icon('Fridge holding the vault of vials', P.fridge),
+  planner: icon('Planner board with a dish and a jar on it, each over its dates', '<rect class="sg-f-surface" x="6" y="9" width="52" height="46" rx="5"/><path d="M6 19h52M32 19v36"/><circle class="sg-f-agar" cx="19" cy="31" r="7.5"/><circle class="sg-f-myc" cx="19" cy="31" r="3.2" stroke-width="1.6"/><path class="sg-f-water" d="M39.5 28h11v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z"/><rect class="sg-f-accent" x="38" y="23.5" width="14" height="4.5" rx="1.2"/><path d="M12 45h14M12 50h8M38 45h14M38 50h10" stroke-width="1.8"/>'),
   energy: icon('A sawdust block beside three stacked bars of energy', '<rect class="sg-f-agar" x="7" y="16" width="27" height="40" rx="3"/><g class="sg-dots"><circle cx="13" cy="24" r="1.6"/><circle cx="22" cy="28" r="1.6"/><circle cx="28" cy="22" r="1.6"/><circle cx="15" cy="37" r="1.6"/><circle cx="27" cy="40" r="1.6"/><circle cx="13" cy="49" r="1.6"/><circle cx="23" cy="50" r="1.6"/></g><rect class="sg-f-accent" x="40" y="18" width="18" height="9" rx="2"/><rect class="sg-f-soft" x="40" y="32" width="14" height="9" rx="2"/><rect class="sg-f-surface" x="40" y="46" width="10" height="9" rx="2"/>')
 };
 

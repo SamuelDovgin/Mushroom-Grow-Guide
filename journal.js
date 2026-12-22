@@ -1,6 +1,6 @@
 import { R } from './route.js';
 import { passageSeries } from './calc.js';
-import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, findSource, routeStrain, sameStrain, secondCode, sourceChain, strainOrParent } from './planner-model.js';
+import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, findSource, routeStrain, sameStrain, secondCode, sourceChain, strainOrParent, vesselOf } from './planner-model.js';
 
 // The stored stage and method names live in planner-model.js, beside the kinds read from them.
 export { stages, methods };
@@ -86,15 +86,31 @@ const plateTasks = {
   clone: { Colonizing: ['Look at the plates daily, without opening them: white, fuzzy growth leaving the tissue', 'Shiny, wet, colored or green on a plate means that plate or piece is contaminated: clean up from the best one'] },
   other: { Colonizing: ['Look at the plates daily, without opening them, for even white growth', 'Anything else growing: repeat the transfer from the cleanest edge'] }
 };
+// A grow bag of either species: the bucket's jobs, for a container with no holes until you cut them. The cuts are the ones
+// the bucket handbook's sources make in a block's bag (nsLionSheet, ffLionBlocks, stages).
+const bagTasks = {
+  ...stageTasks,
+  Colonizing: [`Keep the bag at ${R.bucketPlan.colonizeF} °F, out of the sun`, 'Look through the plastic for white growth, and for any green', 'Once it’s white all over, cut three or four X’s about an inch wide in its sides, for the mushrooms to come out of'],
+  Pinning: [`Mist around the cuts ${R.bucket.mist} once pins show`, 'Give fresh air: long stems and small caps mean it needs more'],
+  Resting: ['Keep misting around the cuts between flushes', 'Watch the cuts for the next pins'],
+  Lost: ['Close the bag and bin it outdoors, unopened']
+};
 // The daily jobs for a batch at its stage: [the job's id for the day's ticks, its words]. A job's id is its batch, its
 // stage and its place in the stage's list, so a tick made earlier in the day stays on its job.
-function careTasks(state, grow) {
+export function careTasks(state, grow) {
   const kind = kindOf(grow);
   if (grow.stage === 'Prep') return [];
   if (kind === 'kit' && secondCode(grow)) return secondKitCare(state, grow);
+  const bag = vesselOf(grow) === 'bag', words = task => bag && kind === 'grain' ? task.replace('the jars', 'the bags').replace('each jar', 'each bag') : task;
+  if (bag && isBucket(grow)) {
+    const byStage = kind === 'lion' ? { ...bagTasks, Pinning: lionBucketTasks.Pinning, Fruiting: lionBucketTasks.Fruiting } : bagTasks;
+    return (byStage[grow.stage] ?? []).map((task, index) => [`${grow.id}-${grow.stage}-${index}`, task.replace('bucket wall', 'bag')]);
+  }
   const byStage = kind === 'lion' ? lionBucketTasks : kind === 'kit' ? kitTasks : kind === 'grain' ? grainTasks : kind === 'lc' ? brothTasks
     : kind === 'plates' ? plateTasks[grow.role === 'clone' ? 'clone' : 'other'] : stageTasks;
-  return (byStage[grow.stage] ?? []).map((task, index) => [grow.id + '-' + grow.stage + '-' + index, task]);
+  // Grain is shaken once, so that job goes with it: it is the last of the list, and the others keep their ids.
+  const list = byStage[grow.stage] ?? [], tasks = kind === 'grain' && grow.shaken ? list.slice(0, 1) : list;
+  return tasks.map((task, index) => [grow.id + '-' + grow.stage + '-' + index, words(task)]);
 }
 
 // The second culture's kit: its stage's jobs, without following its instructions once pins show, and from the day they
@@ -111,7 +127,7 @@ function secondKitCare(state, grow) {
 export const yieldOf = grow => grow.harvests.reduce((total, flush) => total + flush.weight, 0);
 
 // A date window as text: one date, "Mar 5 to Mar 19, 2027" within a year, or "Dec 29, 2026 to Jan 12, 2027" across one.
-const monthDay = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+export const monthDay = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 export const windowText = (from, to) => from === to ? displayDate(from)
   : `${from.slice(0, 4) === to.slice(0, 4) ? monthDay(from) : displayDate(from)} to ${displayDate(to)}`;
 // A milestone's window before the date it counts from exists: "1–3 weeks after packing", or "3 days after ..." for one
@@ -121,7 +137,7 @@ export const spanText = ({ span: [low, high], unit, after, by }) => `${by ? 'wit
 // window.
 export const whenText = ({ from, to, byEye, by }) => by ? `by ${displayDate(to)}` : byEye ? `about ${displayDate(from)}` : windowText(from, to);
 
-// The next thing a batch expects, in a few words, for its card in My grows and Today's care list: "first flush expected
+// The next thing a batch expects, in a few words, for Today's care list: "first flush expected
 // Mar 5, 2027 to Mar 19, 2027", "ready for the clean-up transfer about Mar 5, 2027" or "grown clean for Jar A by Mar 5,
 // 2027" for one judged by eye, or, once that window has passed with nothing recorded, when it was due. First pins are
 // what record a bucket as colonized, so a late one says so. Only the label's first letter is lowered, so "New Jar B"
@@ -164,9 +180,9 @@ function sourceSelect(state, grow, selected = '') {
 // Jar A and Jar B it came through), shown on a bucket only when it has them; a method the board has no cards for
 // keeps every field it always had. A field a form doesn't show keeps what was saved in it.
 const kindFields = {
-  bucket: ['prepared', 'packed', 'pins', 'older', 'dry', 'expected'],
+  bucket: ['vessel', 'prepared', 'packed', 'pins', 'older', 'dry', 'expected'],
   kit: ['pins', 'expected'],
-  grain: ['prepared', 'ready', 'bucket', 'count', 'dry'],
+  grain: ['vessel', 'prepared', 'shaken', 'ready', 'bucket', 'count', 'control', 'dry'],
   lc: ['role', 'prepared', 'ready'],
   plates: ['role', 'ready', 'count'],
   other: ['prepared', 'packed', 'pins', 'culture', 'older', 'dry', 'expected']
@@ -204,20 +220,23 @@ export function growForm(state, grow, draft = {}) {
     `<label>Batch name <input name="name" required maxlength="80" placeholder="Bucket 1" value="${value('name')}"></label>`,
     `<label>Strain <input name="species" required maxlength="80" value="${escape(shown.species ?? R.parent.name)}"></label>`,
     `<label>Method <select name="method">${options(methods, method, methodText)}</select></label>`,
+    has('vessel') ? `<label>In <select name="vessel">${options(['', 'bag'], shown.vessel ?? '', vessel => set === 'grain' ? (vessel ? 'Bags' : 'Quart jars') : vessel ? 'A bag' : 'A bucket')}</select></label>` : '',
     has('role') ? `<label>Role on the route <select name="role">${options(['', ...kindRoles[kind]], shown.role ?? '', role => roles[role] ?? 'None')}</select></label>` : '',
     `<label>Stage <select name="stage">${options(stageList, stage, item => stageName(item, kind))}</select></label>`,
     `<label>${started} <input name="started" type="date" required max="${today}" value="${escape(shown.started ?? today)}"></label>`,
     has('prepared') ? date('prepared', preparedWords[set] ?? 'Prep began') : '',
     has('packed') ? date('packed', 'Bucket packed') : '',
     has('pins') ? date('pins', 'First pins') : '',
+    has('shaken') ? date('shaken', 'Shaken') : '',
     has('ready') ? date('ready', set === 'grain' ? 'Fully white' : 'Marked ready') : '',
     `<label>Made from ${sourceSelect(state, grow, shown.source ?? '')}</label>`,
     ...older.map(([field, label, placeholder]) => field === 'culture'
       ? `<label>${label} <input name="culture" maxlength="60" list="culture-codes-${id}" placeholder="${placeholder}" value="${value('culture')}"><datalist id="culture-codes-${id}">${cultureCodes(state).map(code => `<option value="${escape(code)}">`).join('')}</datalist></label>`
       : `<label>${label} <input name="${field}" maxlength="40" placeholder="${placeholder}" value="${value(field)}"></label>`),
     `<label>P number (${set === 'bucket' ? 'its grain’s' : 'transfers from the mushroom you cloned'}) <input name="passage" type="number" min="0" max="99" step="1" value="${value('passage')}"></label>`,
-    has('bucket') ? `<label>Grain jars for bucket <select name="bucket">${options(['', ...R.bucketPlan.buckets], shown.bucket ?? '', bucket => bucket || 'None')}</select></label>` : '',
-    has('count') ? `<label>${set === 'grain' ? 'Quart jars' : 'Plates'} <input name="count" type="number" min="1" max="99" step="1" value="${value('count')}"></label>` : '',
+    has('bucket') ? `<label>Grain for bucket <select name="bucket">${options(['', ...R.bucketPlan.buckets], shown.bucket ?? '', bucket => bucket || 'None')}</select></label>` : '',
+    has('count') ? `<label>${set === 'grain' ? 'How many, without the control' : 'How many dishes'} <input name="count" type="number" min="1" max="99" step="1" value="${value('count')}"></label>` : '',
+    has('control') ? `<label>Control, never inoculated <select name="control">${options(['', 'yes'], shown.control ? 'yes' : '', control => control ? 'One' : 'None')}</select></label>` : '',
     has('dry') ? `<label>${dry} ${numberInput('dry', shown.dry ?? '')}</label>` : '',
     `<label>Total batch cost ($) ${numberInput('cost', shown.cost ?? '')}</label>`,
     has('expected') ? date('expected', 'Planned next harvest', false) : '',
@@ -260,11 +279,11 @@ export function passageChart(grows) {
 export function renderCare(state) {
   const today = localDate();
   const active = state.grows.filter(grow => !isClosed(grow));
-  if (!active.length) return '<div class="panel"><p>Start the kit or a bucket from its card in <a href="#grows">My grows</a> to see its daily care here.</p></div>';
+  if (!active.length) return '<div class="panel"><p>Add your kit, dishes, jars or bucket to the <a href="#grows">grow planner</a> to see their daily care here.</p></div>';
   const checked = state.tasks[today] ?? {};
   const listed = active.map(grow => ({ grow, tasks: careTasks(state, grow), next: statusOf(grow, today).next }))
     .filter(({ tasks, next }) => tasks.length || next?.timing === 'due' || next?.timing === 'late');
-  if (!listed.length) return '<div class="panel"><p>Nothing in <a href="#grows">My grows</a> has a daily job or anything expected today.</p></div>';
+  if (!listed.length) return '<div class="panel"><p>Nothing in the <a href="#grows">grow planner</a> has a daily job or anything expected today.</p></div>';
   const all = listed.flatMap(({ tasks }) => tasks);
   const completed = all.filter(([id]) => checked[id]).length;
   return `<section class="stack"><div class="panel"><h3>${displayDate(today)}</h3><p id="task-count">${completed} of ${all.length} tasks complete</p><progress id="task-progress" aria-label="Daily care progress" value="${completed}" max="${all.length}"></progress></div>
@@ -282,7 +301,7 @@ export function renderCare(state) {
 const weighFields = ['dry', 'waterG', 'spawnG', 'packedG'];
 // The Edit form's newer fields, each optional: a blank one is removed from the batch, and one the form doesn't send
 // (one its kind doesn't show, or an older copy of the page) is left as it was.
-const optionalFields = ['prepared', 'ready', 'source', 'role', 'bucket', 'count'];
+const optionalFields = ['prepared', 'shaken', 'ready', 'source', 'role', 'bucket', 'count', 'vessel', 'control'];
 // Each role on the route by name (the roles each kind can take are in planner-model.js).
 export const roles = { jarA: 'Jar A', jarB: 'Jar B', clone: 'Clone plates', cleanup: 'Clean-up plates', restart: 'Restart plate' };
 
@@ -309,7 +328,7 @@ export function saveJournal(state, { form, id, values }) {
     if (existing.expected && values.date >= existing.expected) existing.expected = '';
     if (existing.stage === 'Pinning' || existing.stage === 'Colonizing' || existing.stage === 'Resting') {
       existing.stage = 'Fruiting';
-      // My grows' undo would put back the stage before this pick, so it goes.
+      // The planner's undo would put back the stage before this pick, so it goes.
       delete existing.undo;
     }
     return 'Harvest saved.';
@@ -322,9 +341,10 @@ export function saveJournal(state, { form, id, values }) {
   if (values.prepared && values.prepared > values.started) return 'Prep can’t begin after the start date.';
   if (values.packed && values.packed < values.started) return 'The bucket can’t be packed before its start date.';
   if (values.ready && values.ready < values.started) return 'It can’t be ready before its start date.';
+  if (values.shaken && values.shaken < values.started) return 'Grain can’t be shaken before it was inoculated.';
   if (values.pins && values.packed && values.pins < values.packed) return 'Pins can’t appear before the bucket was packed.';
   if (existing?.harvests.some(flush => flush.date < values.started)) return 'The start date must be on or before the first logged harvest.';
-  if (values.count && !(Number.isInteger(Number(values.count)) && Number(values.count) >= 1)) return 'Enter the jars or plates as a whole number, 1 or more.';
+  if (values.count && !(Number.isInteger(Number(values.count)) && Number(values.count) >= 1)) return 'Enter how many as a whole number, 1 or more.';
   if (values.source && (!findSource(state, values.source) || values.source === id || (existing && sourceChain(state, findSource(state, values.source)).some(item => item.id === id)))) return 'Choose what it was made from again: that one can’t be its source.';
   const number = value => value === '' || value === undefined ? null : Number(value);
   // A field the form didn't send, because the batch's kind doesn't show it, keeps what was saved, or for a new batch
@@ -341,7 +361,7 @@ export function saveJournal(state, { form, id, values }) {
     vendor: existing?.vendor ?? ''
   };
   const target = existing ?? grow;
-  // My grows' undo puts back a stage, dates and whatever else its move changed, so an edit that changes any of them
+  // The planner's undo puts back a stage, dates and whatever else its move changed, so an edit that changes any of them
   // makes it stale.
   const watched = ['stage', 'packed', 'pins', ...Object.keys(existing?.undo?.before ?? {}), ...(existing?.undo?.added ?? [])];
   const after = { ...target, ...grow };
@@ -351,8 +371,8 @@ export function saveJournal(state, { form, id, values }) {
   for (const field of optionalFields) {
     const value = values[field];
     if (value === undefined) continue;
-    if (value === '' || (field === 'role' && !rolesHere.includes(value)) || (field === 'bucket' && !R.bucketPlan.buckets.includes(value))) delete after[field];
-    else after[field] = field === 'count' ? Number(value) : value;
+    if (value === '' || (field === 'role' && !rolesHere.includes(value)) || (field === 'bucket' && !R.bucketPlan.buckets.includes(value)) || (field === 'vessel' && value !== 'bag')) delete after[field];
+    else after[field] = field === 'count' ? Number(value) : field === 'control' ? true : value;
   }
   if ('role' in after && !rolesHere.includes(after.role)) delete after.role;
   const moved = existing && watched.some(field => (after[field] ?? '') !== (existing[field] ?? ''));

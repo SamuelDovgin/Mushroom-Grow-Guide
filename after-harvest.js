@@ -23,7 +23,7 @@ export function afterHarvestPage() {
     <ol class="steps">
       <li><span class="when">Once pins show</span><h3>Look every day</h3><p>Clusters grow fast once they start, so a daily look is the difference between a clean pick and caps that have turned up and dropped spores.</p></li>
       <li><span class="when">Edges starting to flatten</span><h3>Cut the whole cluster</h3><p>Cut it off at the bucket wall with a clean knife, all at once, rather than picking single caps.</p></li>
-      <li><span class="when">Right away</span><h3>Trim and weigh</h3><p>Trim off any wood, weigh the cluster, and log the grams against the bucket in <a href="#grows">My grows</a>. Grams per bucket, read against the culture’s passage, is how you see a line wearing out.</p></li>
+      <li><span class="when">Right away</span><h3>Trim and weigh</h3><p>Trim off any wood, weigh the cluster, and log the grams against the bucket in the <a href="#grows">grow planner</a>. Grams per bucket, read against the culture’s passage, is how you see a line wearing out.</p></li>
       <li><span class="when">For about ${R.bucket.pickWeeks} weeks</span><h3>Keep misting for the next flush</h3><p>The next pins come from the same holes. Keep misting under the bag ${R.bucket.mist} until the bucket stops, then see <a href="#after-harvest/spent">the spent bucket</a>.</p></li>
     </ol>
     <p class="callout warn"><strong>${spores[1]}.</strong> ${spores[2]}</p>

@@ -20,6 +20,7 @@ export const extraSources = {
   proManualIndex: ['Instant Pot · Multi-cooker manuals', 'https://instantpot.com/pages/multi-cooker-product-manuals'],
   ucSpawn: ['UC ANR · Substrates, sterilization and spawn: grain jars cooked twice, a day apart', 'https://ucanr.edu/sites/default/files/2011-06/111961.pdf'],
   grocycleGrain: ['GroCycle · How to make grain spawn, with a homemade filter-and-port jar lid', 'https://grocycle.com/how-to-make-grain-spawn/'],
+  fungiAcademyGrain: ['Fungi Academy · How to make grain spawn: shaken once, 20–30% white, a week or two after inoculating', 'https://www.fungiacademy.com/how-to-make-grain-spawn/'],
   outGrowGrainJars: ['Out-Grow · How to grow oyster mushrooms, step by step: 200–250 g of dry rye berries a quart jar', 'https://www.out-grow.com/blogs/growing-mushrooms/how-to-grow-oyster-mushrooms'],
   magicMycologyGrain: ['Magic Mycology · How to make grain spawn: 200 g of rye berries to a quart jar', 'https://magic-mycology.com/how-to-make-perfect-grain-spawn-every-time/'],
   grocycleLc: ['GroCycle · How to make liquid culture: a new jar left still until clumps form, then stirred or swirled once a day', 'https://grocycle.com/how-to-make-liquid-culture/'],

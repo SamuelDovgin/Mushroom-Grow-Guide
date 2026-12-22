@@ -1,11 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { R } from '../route.js';
-import { addDays } from '../calc.js';
-import { localDate, withDefaults } from '../journal.js';
-import { growsPage } from '../planner.js';
-import { isClosed, journeyOf, laneKeys, laneOf, methods, stages } from '../planner-model.js';
-import { bankArt, batchArt, laneArt, planArt, rackArt, rackLimit, stepArt, sunArt } from '../planner-art.js';
+import { localDate } from '../journal.js';
+import { addKinds } from '../planner-add.js';
+import { journeyOf, laneKeys, methods, stages } from '../planner-model.js';
+import { bankArt, batchArt, laneArt, otherArt, planArt, stepArt, sunArt, tubeArt } from '../planner-art.js';
 import { icons } from '../plan-art.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
@@ -31,7 +30,7 @@ test('every batch, of every method, role, culture and stage, has one decorative 
   for (const method of [...methods, 'Wine cap patch', undefined]) for (const stage of [...stages, 'Mystery', undefined])
     for (const role of ['', 'clone', 'cleanup', 'restart', 'jarA', 'jarB']) for (const species of [R.parent.name, R.second.name, undefined])
       for (const pins of ['', today]) assertPicture(batchArt({ method, stage, role, species, pins, harvests: [] }), `${method} at ${stage}, ${role} ${species} ${pins}`);
-  const options = [{}, { role: 'clone' }, { role: 'cleanup' }, { role: 'restart' }, { lion: true }, { method: 'Small test bag' }, { method: 'Outdoor bed or log' }];
+  const options = [{}, { role: 'clone' }, { role: 'cleanup' }, { role: 'restart' }, { lion: true }, { method: 'Small test bag' }, { method: 'Outdoor bed or log' }, { vessel: 'bag' }];
   for (const kind of ['grain', 'lc', 'plates', 'oyster', 'lion', 'kit', 'other', 'nonsense']) for (const step of [...steps, 'nonsense', undefined])
     for (const option of options) assertPicture(stepArt(kind, step, option), `${kind} ${step} ${JSON.stringify(option)}`);
   for (const plan of [{ kind: 'kit', species: R.parent.name }, { kind: 'kit', species: R.second.name }, { kind: 'oyster' }, { kind: 'lion' }, { kind: 'lc', role: 'jarA' },
@@ -40,6 +39,8 @@ test('every batch, of every method, role, culture and stage, has one decorative 
   for (const key of laneKeys) assertPicture(laneArt(key), key);
   assert.equal(laneArt('nonsense'), '');
   assertPicture(sunArt(), 'sun');
+  assertPicture(otherArt(), 'something else');
+  for (const [key, , , art] of addKinds) assertPicture(art(), `add ${key}`);
 });
 
 test('each step a batch goes through has its own picture, and the two cultures’ pails and kits differ', () => {
@@ -66,6 +67,12 @@ test('each step a batch goes through has its own picture, and the two cultures�
   assert.equal(stepArt('other', 'prep', { method: 'Small test bag' }), stepArt('other', 'fruiting', { method: 'Small test bag' }));
   distinct([...laneKeys.map(laneArt), sunArt()], 'the lanes and the sun');
   assert.notEqual(bankArt({ type: 'water' }), bankArt({ type: 'slant' }));
+  // Grain or wood in a grow bag has pictures of its own at every step, and a batch in one shows them.
+  distinct(['planned', 'prep', 'colonizing', 'ready'].map(step => stepArt('grain', step, { vessel: 'bag' })), 'grain bags');
+  for (const kind of ['oyster', 'lion']) distinct(['planned', 'prep', 'colonizing', 'pinning', 'fruiting', 'resting'].map(step => stepArt(kind, step, { vessel: 'bag' })), `${kind} bags`);
+  for (const [kind, step] of [['grain', 'colonizing'], ['grain', 'ready'], ['oyster', 'colonizing'], ['oyster', 'fruiting'], ['lion', 'fruiting']]) assert.notEqual(stepArt(kind, step, { vessel: 'bag' }), stepArt(kind, step), `${kind} ${step}`);
+  for (const step of ['pinning', 'fruiting']) assert.notEqual(stepArt('oyster', step, { vessel: 'bag' }), stepArt('lion', step, { vessel: 'bag' }), step);
+  assert.equal(stepArt('plates', 'ready', { vessel: 'bag' }), stepArt('plates', 'ready'), 'a dish is never in a bag');
   // A pail's holes are dark dots: five of pearl oyster's show from the front, and one of lion's mane's two, the other
   // behind. In prep it isn't drilled yet.
   const holes = svg => (svg.match(/<circle\b[^>]*\bfill="currentColor"/g) ?? []).length;
@@ -97,6 +104,8 @@ test('a batch’s picture is the step it is at, its last once finished and its e
     [grow('Liquid culture jar', 'Finished'), stepArt('lc', 'ready')],
     [grow('Oyster bucket', 'Lost'), stepArt('oyster', 'planned')],
     [grow('Ready-to-fruit kit', 'Lost', { species: R.second.name }), stepArt('kit', 'planned', { lion: true })],
+    [grow('Oyster bucket', 'Fruiting', { vessel: 'bag' }), stepArt('oyster', 'fruiting', { vessel: 'bag' })],
+    [grow('Grain bag', 'Colonizing', { vessel: 'bag' }), stepArt('grain', 'colonizing', { vessel: 'bag' })],
     [grow('Small test bag', 'Fruiting'), stepArt('other', '', { method: 'Small test bag' })],
     [grow('Wine cap patch', 'Colonizing'), stepArt('other', '')]
   ];
@@ -130,105 +139,15 @@ test('each kind’s journey names its steps as the reader sees them and says whi
   for (const method of ['Small test bag', 'Outdoor bed or log', 'Wine cap patch', undefined]) assert.equal(at(method, 'Colonizing'), null, String(method));
 });
 
-test('a vault entry’s rack has a tube for each container it was banked with, the used ones empty', () => {
-  const tubes = svg => (svg.match(/ 8h5v14\.5a2\.5 2\.5 0 0 1-5 0z/g) ?? []).length;
-  const filled = (svg, color) => (svg.match(new RegExp(`class="${color}"`, 'g')) ?? []).length;
-  const water = rackArt({ type: 'water', count: 20, left: 17 });
-  assertDrawing(water, 'rack');
-  assert.match(water, /^<svg class="sg-icon" viewBox="0 0 200 28" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">/);
-  assert.deepEqual([tubes(water), filled(water, 'sg-f-water'), (water.match(/stroke-dasharray/g) ?? []).length], [20, 17, 3]);
-  const slants = rackArt({ type: 'slant', count: 4, left: 3 });
-  assert.deepEqual([tubes(slants), filled(slants, 'sg-f-agar'), filled(slants, 'sg-f-water')], [4, 3, 0]);
-  assert.equal(filled(rackArt({ type: 'water', count: 3, left: 5 }), 'sg-f-water'), 3, 'more left than banked fills every tube');
-  assert.deepEqual([tubes(rackArt({ type: 'water', count: 3, left: 0 })), filled(rackArt({ type: 'water', count: 3, left: 0 }), 'sg-f-water')], [3, 0]);
-  assert.equal(tubes(rackArt({ type: 'water', count: rackLimit, left: 1 })), rackLimit);
-  for (const entry of [{ count: rackLimit + 1, left: 1 }, { count: 0, left: 0 }, { count: 2.5, left: 1 }, { count: 4, left: 1.5 }, { count: 4, left: -1 },
-    { count: '4', left: 2 }, { count: 4 }, {}, undefined]) assert.equal(rackArt(entry), '', JSON.stringify(entry));
-});
-
-// One lane of the board, with its cards, and each card on a page by its id.
-const lane = (page, key) => page.match(new RegExp(`<section class="planner-lane" id="batch-lane-${key}"[\\s\\S]*?</section>`))?.[0] ?? '';
-const cardsOf = html => [...html.matchAll(/<article class="record[^"]*" id="batch-([^"]+)">[\s\S]*?<\/article>/g)].map(([card, id]) => [id, card]);
-const tilesOf = html => [...html.matchAll(/<span class="planner-pic sg-tokens is-([a-z]+)" aria-hidden="true"><svg class="sg-icon"/g)].map(match => match[1]);
-const stripOf = card => card.match(/<div class="planner-stages">[\s\S]*?<\/div>/)?.[0] ?? '';
-
-test('every card on My grows has one picture tinted for its lane, a batch on its way its track, and its fold its stages', () => {
-  const batch = (id, method, stage, extra = {}) => ({ id, name: `Batch ${id}`, species: R.parent.name, method, stage, started: addDays(today, -10), packed: '', pins: '',
-    passage: 2, culture: '', harvests: [], ...extra });
-  const grows = [
-    batch('o-prep', 'Oyster bucket', 'Prep'),
-    batch('o-col', 'Oyster bucket', 'Colonizing', { packed: addDays(today, -5) }),
-    batch('o-pin', 'Oyster bucket', 'Pinning', { packed: addDays(today, -20), pins: today }),
-    batch('l-fruit', 'Lion’s mane bucket', 'Fruiting', { species: R.second.name, packed: addDays(today, -25), pins: addDays(today, -4) }),
-    batch('o-rest', 'Oyster bucket', 'Resting', { packed: addDays(today, -40), pins: addDays(today, -20), harvests: [{ id: 'h1', date: addDays(today, -14), weight: 400, flush: 1 }] }),
-    batch('o-legacy', 'Oyster bucket', 'Grain bag'),
-    batch('kit-wait', 'Ready-to-fruit kit', 'Pinning'),
-    batch('kit-pins', 'Ready-to-fruit kit', 'Pinning', { species: R.second.name, pins: today }),
-    batch('grain', 'Grain bag', 'Ready', { ready: today, count: 1 }),
-    batch('jar', 'Liquid culture jar', 'Colonizing', { role: 'jarA' }),
-    batch('plates', 'Agar plates', 'Prep', { role: 'clone', count: 3 }),
-    batch('cleanup', 'Agar plates', 'Ready', { role: 'cleanup', ready: today, count: 3 }),
-    batch('bed', 'Outdoor bed or log', 'Colonizing', { species: 'Wine cap' }),
-    batch('done', 'Oyster bucket', 'Finished', { packed: addDays(today, -80), pins: addDays(today, -60) }),
-    batch('lost', 'Grain bag', 'Lost', { loss: 'Green mold' })
-  ];
-  const entry = (id, type, count, left, banked = today) => ({ id, log: [], lastCheck: '', strain: R.parent.name, code: R.parent.code, type, count, left, generation: 2, banked,
-    location: '', notes: '', source: '' });
-  const bank = [entry('v1', 'water', 20, 17, addDays(today, -200)), entry('s1', 'slant', 4, 3), entry('v2', 'water', rackLimit + 1, rackLimit + 1)];
-  const page = growsPage(withDefaults({ grows, bank }));
-  const help = '<p class="help">The pictures show the stage you recorded, not how far your batch has really grown.</p>';
-
-  // Each lane's heading has its icon, tinted for it, beside the heading.
-  for (const key of laneKeys) assert.ok(lane(page, key).includes(`<div class="planner-lane-head"><span class="planner-pic sg-tokens is-${key}" aria-hidden="true"><svg class="sg-icon"`), key);
-  assert.match(page, /<h2 id="planner-outlook-title"><span class="planner-pic sg-tokens is-sun" aria-hidden="true"><svg class="sg-icon"[\s\S]*?<\/svg><\/span>Today’s outlook<\/h2>/);
-
-  const seen = new Set();
-  for (const [id, card] of cardsOf(page)) {
-    seen.add(id);
-    const key = laneKeys.find(name => lane(page, name).includes(`id="batch-${id}"`)) ?? 'closed';
-    // One picture on the face, before any fold, tinted for its lane.
-    assert.deepEqual(tilesOf(card.split('<details')[0]), [key], id);
-    const strip = stripOf(card), current = [...strip.matchAll(/<li( aria-current="step"| class="is-later")?>/g)].map(match => match[1] ?? '');
-    assert.equal(tilesOf(card).length, 1 + current.length, `${id}: only the head and the fold's steps have pictures`);
-    if (current.length) assert.ok(strip.includes(help) && strip.includes('<h4>Stage by stage<span class="visually-hidden"> for '), id);
-    const grow = grows.find(item => item.id === id);
-    if (!grow) {
-      // A Not started row or a vault entry: no track, and a Not started row's steps mark none.
-      assert.ok(!card.includes('planner-track') && !current.some(Boolean), id);
-      continue;
-    }
-    assert.equal(key, isClosed(grow) ? 'closed' : laneOf(grow), id);
-    const journey = journeyOf(grow);
-    const track = card.match(/<span class="planner-track">((?:<span(?: class="is-filled")?><\/span>)*)<\/span>/)?.[1];
-    if (!journey || isClosed(grow)) {
-      assert.equal(track, undefined, `${id}: no track`);
-      assert.ok(!current.some(Boolean), `${id}: no step marked`);
-      assert.equal(current.length, journey ? journey.steps.length : 0, id);
-      continue;
-    }
-    assert.deepEqual([track.match(/<span/g).length, (track.match(/is-filled/g) ?? []).length], [journey.steps.length, journey.at], `${id}: track`);
-    assert.deepEqual(current, journey.steps.map((_, i) => i + 1 === journey.at ? ' aria-current="step"' : i + 1 > journey.at ? ' class="is-later"' : ''), `${id}: its steps`);
+test('a vault’s tubes are drawn one by one: water or a slant, and an outline alone once it is out', () => {
+  const pictures = { vial: tubeArt('water'), slant: tubeArt('slant'), used: tubeArt('water', true) };
+  for (const [name, svg] of Object.entries(pictures)) {
+    assert.match(svg, /^<svg class="sg-icon" viewBox="0 0 28 40" aria-hidden="true" focusable="false"><g class="sg-i"[\s\S]*<\/g><\/svg>$/, name);
+    assertDrawing(svg, name);
   }
-  assert.ok(grows.every(grow => seen.has(grow.id)), 'every batch has a card');
-  assert.ok(seen.has('plan-kit') || [...seen].some(id => id.startsWith('plan-')), 'with Not started rows');
-  // The bucket at the legacy stage shows its grain growing, with an empty track and no step ringed, since its picture
-  // is none of its steps; the plate in prep has an empty track too.
-  const legacy = cardsOf(page).find(([id]) => id === 'o-legacy')[1];
-  assert.ok(legacy.includes(`${stepArt('grain', 'colonizing')}<span class="planner-track">${'<span></span>'.repeat(5)}</span>`));
-  assert.ok(!legacy.includes('aria-current'));
-  assert.equal((stripOf(legacy).match(/<li class="is-later">/g) ?? []).length, 5);
-  assert.ok(cardsOf(page).find(([id]) => id === 'plates')[1].includes(`${stepArt('plates', 'planned')}<span class="planner-track"><span></span><span></span></span>`));
-
-  // A vault card's rack sits under its status line: a tube for each container, the first left of them filled; none past
-  // the rack's limit.
-  const vault = Object.fromEntries(cardsOf(lane(page, 'vault')));
-  const rack = card => card.match(/<p class="planner-status">[^\n]*<\/p>\s*<div class="planner-rack sg-tokens" aria-hidden="true">(<svg[\s\S]*?<\/svg>)<\/div>/)?.[1];
-  assert.equal(rack(vault['vault-v1']), rackArt(bank[0]));
-  assert.deepEqual([rack(vault['vault-v1']).match(/ 8h5v14\.5/g).length, rack(vault['vault-v1']).match(/sg-f-water/g).length], [20, 17]);
-  assert.equal(rack(vault['vault-s1']), rackArt(bank[1]));
-  assert.ok(!vault['vault-v2'].includes('planner-rack'), 'no rack for more tubes than it holds');
-
-  // Nothing on the page shares an id, though the same picture appears many times.
-  const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(new Set(Object.values(pictures)).size, 3);
+  assert.ok(pictures.vial.includes('sg-f-water') && pictures.slant.includes('sg-f-agar'));
+  assert.ok(pictures.used.includes('stroke-dasharray') && !pictures.used.includes('sg-f-'), 'nothing left in it');
+  assert.equal(tubeArt('slant', true), pictures.used, 'an empty place looks the same');
+  assert.equal(tubeArt('other'), pictures.vial, 'any other type is a vial');
 });

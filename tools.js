@@ -68,13 +68,13 @@ const staggerCalculator = state => `<section class="panel grow-calculator" id="c
     ${number('every', 'Weeks between buckets', R.timing.nextBucketWeeks, 1, 12, 1)}
     ${number('buckets', 'How many buckets to plan', 4, 1, 12, 1)}
   </div><div class="result" data-output role="status"></div></form>
-  <p class="help">Assumes about 3 weeks for a load of grain jars, pins about ${R.bucket.pinsWeeks} weeks after packing and about ${R.bucket.pickWeeks} weeks of picking, with Jar B refreshed every 6 weeks. Your own dates in My grows beat these estimates.</p>
+  <p class="help">Assumes about 3 weeks for a load of grain jars, pins about ${R.bucket.pinsWeeks} weeks after packing and about ${R.bucket.pickWeeks} weeks of picking, with Jar B refreshed every 6 weeks. Your own dates in the grow planner beat these estimates.</p>
 </section>`;
 
 // The cost per pound from the batches that fruit; grain, broth and plates go into a bucket, not onto the scale.
 function costFromRecords(state) {
   const totals = harvestTotals((state?.grows ?? []).filter(fruits));
-  if (!totals.batches) return '<p class="help">Once your batches have a cost and a harvest in <a href="#grows">My grows</a>, your real cost per pound shows here.</p>';
+  if (!totals.batches) return '<p class="help">Once your batches have a cost and a harvest in the <a href="#grows">grow planner</a>, your real cost per pound shows here.</p>';
   return metrics([
     ['Harvested so far', grams(totals.grams)],
     ['Batches with a cost', `${totals.costed} of ${totals.batches}`],

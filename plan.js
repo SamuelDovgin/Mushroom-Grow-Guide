@@ -87,7 +87,7 @@ const steps = [
       `Day 1: take off the box’s perforated panel, cut an X in the bag, lift the flaps and scratch the white surface lightly with a fork. Soak the bag face down for ${R.kit.soakHours} hours.`,
       `Back in its box in indirect light, away from where you sleep. Mist under the flaps twice a day, ${R.kit.sprays} sprays each time.`,
       `Pins appear ${R.kit.pinWeek} after the soak. Leave the firmest young cluster for clone day, about day ${day.clone}, before its caps flatten.`,
-      `Harvest the rest by twisting clusters off at the base when the caps are ${R.kit.capIn} inches across. Weigh them and log the kit in My grows.`,
+      `Harvest the rest by twisting clusters off at the base when the caps are ${R.kit.capIn} inches across. Weigh them and log the pick in the grow planner.`,
       'Then repeat the set-up on the other side of the bag for a bonus crop.',
       'Cooler air gives darker, slower mushrooms and warmer air lighter, faster ones; a cabinet with no air gives long, thin stems.'],
     done: 'Pins in about a week and a first crop in about ten days.', ifNot: ['#fix/fruiting', 'No pins, dry caps, long stems'],
@@ -100,7 +100,7 @@ const steps = [
       `Day 2: one pot run. Put ${R.pot.waterMl} mL of water in the pot, then two pint jars of agar, the Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with filtered or loose lids. ${R.pot.setting} for ${R.pot.minutes} minutes, Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}.`,
       `Pour the agar into plates inside the box. Then leave everything closed: plates and broth ${R.pot.controlDays} days, vials ${R.pot.vialControlDays}. Anything that grows or clouds goes in the bin and the run is repeated.`,
       'The bought plates are for clone day. Your own plates are for later transfers once a batch stays clean.',
-      'In My grows, tap “Broth made today” on the rows for Jar A and Jar B: each jar’s card waits in Prep with the clear-broth check until you inoculate it.'],
+      'In the grow planner, tap ＋ under Liquid culture and add Jar A, then Jar B, as “Broth made”: each waits there with its clear-broth check until you inoculate it.'],
     done: 'Plates bare, broth clear and vials clear after the wait.', ifNot: ['#fix/plate', 'Growth on a blank plate'],
     ev: ['partly', `Two studies found ${R.pot.minutes} minutes killed heat-resistant spore indicators in an Instant Pot DUO80 (2018) and an Ultra 60 (2025). The covered ports follow Kosel and Ropret’s laboratory design.`, 'The pot run carries its own control because the Pro and this load are untested. The SAB study measured airborne contamination in a laboratory. This home build and its retail parts have no direct comparison with a commercial box.', ['ipstudy', 'ipagar', 'nchfpVent', 'sabStudy', 'sabBuild', 'sabUse', 'cdcAlcohol']],
     rules: ['pot', 'burns'], card: 'pot', trial: 'pot', more: ['#starter-lab', 'Bench and methods'] },
@@ -112,7 +112,7 @@ const steps = [
       `With a fresh sterile scalpel or needle, lift a piece of inner tissue about ${R.clone.pieceMm} mm across from where the stem meets the cap. Put ${R.clone.pieces} pieces on each of ${R.clone.plates} bought plates.`,
       `Tape the plates, label them ${R.parent.code} · P1 and the date, and keep them upside down at ${R.grain.colonizeF} °F.`,
       'Some pieces will carry bacteria or mold from the kit. That is why there are several pieces on three plates: you need only one clean edge.',
-      'In My grows, tap “Cloned today” on the clone plates’ row. Their card says when to expect the clean-up transfer.'],
+      'In the grow planner, tap ＋ under Petri dishes and add them as “Clone”. Their tile counts the days and says when to expect the clean-up transfer.'],
     done: 'White, fuzzy growth leaving the tissue within a few days, with nothing shiny or colored around it.', ifNot: ['#fix/plate', 'Growth that isn’t white'],
     ev: ['guidance', 'Cloning a fresh fruit body onto agar is a standard way to start or restart a culture, and it keeps the strain of the mushroom it came from. Plating before copying is standard in North Spore’s lab guide.', 'A kit clone carries the kit’s unknown passage history, and the strain is unnamed, so your vault is the only copy you will have.', ['stametsP', 'sporesVsSpawn', 'labskills']],
     rules: ['plate', 'suspect'], card: 'clone' },
@@ -123,7 +123,7 @@ const steps = [
       `With a sterile scalpel, cut a small wedge from its outer edge, where growth is newest, and move one to each of ${R.bank.cleanupPlates} fresh plates.`,
       'Label them P2. This clean copy is the one you bank.',
       'Keep the best clone plate wrapped in the fridge until the vault is proven.',
-      'In My grows, tap “Transferred today” on the clean-up plates’ row.'],
+      'In the grow planner, open the clone plates and tap “Transfer to clean-up dishes”.'],
     done: 'Even white growth on the new plates within a week.', ifNot: ['#fix/plate', 'Something else on the plate'],
     ev: ['guidance', 'Moving the growing edge away from a contaminant is standard plate technique in North Spore’s lab guide.', 'A clean-looking plate is a visual check; it cannot confirm identity.', ['labskills']],
     rules: ['plate'], card: 'cleanup' },
@@ -134,8 +134,8 @@ const steps = [
       `Make ${R.bank.vials} vials, each with ${R.bank.vialFillMl} mL of sterile distilled water and ${R.bank.plugs} squares of ${R.bank.plugMm} mm from the growing edge, and ${R.bank.slants} backup slants from the same plate.`,
       `Label every tube with strain, passage, container and date, for example ${R.bank.label}.`,
       `Refrigerate them, with a few vials kept somewhere else. Hold ${R.bank.reserve} back for re-banking; the other ${R.bank.vials - R.bank.reserve} supply restarts.`,
-      'Log the vials and the slants as two entries in the bank log: “Banked today” on the vault’s row in My grows adds both.',
-      'In the same session, drop one more square into Jar A: your first working culture. Tap “Inoculated today” on its card in My grows.'],
+      'Log the vials and the slants in the grow planner: ＋ under Vault adds both to the bank log at once, each tube under its own number.',
+      'In the same session, drop one more square into Jar A: your first working culture. Open Jar A in the grow planner and tap “Inoculated”.'],
     done: `${R.bank.vials} vials and ${R.bank.slants} slants labeled, cold and logged, and Jar A started.`, ifNot: ['#fix/vault', 'Vials and slants'],
     ev: ['supported', 'Cultures stored as agar plugs in sterile water at 5 °C: 57 of 69 revived after 20 years, and all three oyster isolates checked at 30 years were alive.', 'Those were lab collections at a steady 5 °C with three oyster isolates, and nobody tested fruiting afterward.', ['richter2008', 'richter2016', 'burdsall', 'kishWater']],
     rules: ['early', 'vault'], card: 'bank', trial: 'vault', more: ['#culture-bank', 'How a culture bank works'] },
@@ -157,14 +157,14 @@ const steps = [
       `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`,
       'Optional: before a new Jar B feeds grain jars, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain jars themselves are the test.',
       'Never refill Jar A from Jar B.',
-      'In My grows, tap “Inoculated today” on Jar B’s card, “Ready today” once it has grown, and “Used up” when a new Jar B replaces it. Its card says when that is due.'],
+      'Open Jar B in the grow planner and tap “Inoculated”, “Mark grown” once it has, and “Used up” when a new Jar B replaces it. Its tile says when that is due.'],
     done: 'Fluffy white clumps in clear broth.', ifNot: ['#fix/jars', 'Cloudy or sour broth'],
     ev: ['partly', `In 2018, 15 minutes sterilized 1.5 L of nutrient broth, so the ${R.pot.minutes}-minute cycle leaves a wide margin. The recipe and storage windows follow North Spore.`, 'Filtered-lid jars in the Pro are untested, and no study compares broth recipes.', ['ipstudy', 'labskills', 'liquidKit']],
     rules: ['vault', 'suspect'], trial: 'lcage', more: ['#starter-lab/broth', 'Broth recipe'] },
   { id: 'restart', icon: 'vault', when: `Every ${R.working.jarAMonths} months`, title: 'Restart Jar A from the vault', figure: ladder,
     what: 'Each copy of a copy is another chance for contamination, and oyster lines can lose vigor after many transfers. Restarting from the vault keeps every grow the same few steps from the mushroom you cloned.',
     todo: () => [
-      `Every ${R.working.jarAMonths} months, take one vault vial, lowest number first, and put a plug from it on a fresh plate (P3). In My grows, a restart plate’s row comes back beside the next Jar A’s: tap “Plated from a vial today” there, and it logs the vial as used in the bank log.`,
+      `Every ${R.working.jarAMonths} months, take one vault vial, lowest number first, and put a plug from it on a fresh plate (P3). In the grow planner, open the vault, tap that vial and then “Plate it on a dish”: the dish goes on the board, and the bank log marks the vial used.`,
       `When the plate grows clean, usually within ${R.bank.reviveWeeks} weeks, drop a wedge from its edge into a new Jar A (P4).`,
       'Tap “Used up” on the old Jar A once the new one has grown, and start the next Jar B from the new one.',
       'Never put anything back into the vault.'],
@@ -181,7 +181,7 @@ const steps = [
       'Let the jars cool to room temperature. Leave one uninoculated as the control: if it grows anything, the whole load failed.',
       `In the still-air box, wipe each port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`,
       `Keep the jars at ${R.grain.colonizeF} °F; heat stress makes green mold more likely. When they are ${R.grain.massage}, shake each jar to spread it. They are ready when fully white, about ${R.grain.weeks} weeks after inoculating.`,
-      'In My grows, tap “Grain prep started today” on the bucket’s row the day you start the soak: the jars get a card that holds this prep as a checklist. Tap “Inoculated today” once they have their Jar B, and “Fully white today” when they are ready. The card takes Jar B as their source and counts the transfer for you.'],
+      'In the grow planner, tap ＋ under Grain spawn the day you start the soak and add the jars as “Cooking or cooling”: opening their tile gives this prep as a checklist. Tap “Inoculated” once they have their Jar B, “Shook it” after the shake and “Fully white” when they are ready. The tile takes Jar B as their source and counts the transfer for you.'],
     done: 'Fully white grain with no green, and a control jar that stayed clean.', ifNot: ['#fix/grain', 'A jar that stalls or turns green'],
     ev: ['guidance', `The soak, simmer and headroom follow UF/IFAS and GroCycle, and GroCycle runs quart jars ${G.cannerMinutes} minutes at 15 psi. The rye a quart jar takes comes from two sellers’ guides, Out-Grow and Magic Mycology. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.`, 'Your canner and this rye haven’t been tested together, which is what the control jar checks. Colonization time varies with strain and temperature.', ['ufSpawn', 'grocycleGrain', 'outGrowGrainJars', 'magicMycologyGrain', 'nchfpVent', 'greenMoldHeat']],
     rules: ['burns', 'suspect'], card: 'grain', trial: 'lcage' },
@@ -195,7 +195,7 @@ const steps = [
       'Pouring in the bucket? Stand it where it will stay first, rest the lid on without snapping it down, and leave it until it’s cool. It can’t be rewarmed, so log a hold that drops early as short. <a href="#bucket-plan/prep">The bucket pour in your handbook</a>',
       'Let it cool with the lid on, usually overnight. It is ready when it is cool, evenly damp and holds together lightly when squeezed. Drain off any water that pools.',
       'No probe yet? Pour on water at a full boil, cover the pot and let it cool overnight, as the first plan did, and log the batch as unmeasured. <a href="#bucket-plan/prep">The heat step in your handbook</a>',
-      'In My grows, tap “Pellets heated today” on the bucket’s row: its card opens in Prep with the weigh-out sheet and this step as a checklist.'],
+      'In the grow planner, tap ＋ under Buckets &amp; bags and add the bucket as “Pellets heated”: opening its tile gives the weights to weigh out and this step as a checklist.'],
     done: 'Cool, damp sawdust with no standing water, and the hold’s temperatures written down.', ifNot: ['#fix/colonizing', 'Too wet or too dry'],
     ev: ['partly', 'Plain oak pellets fruited blue oyster in a 20-bag farm trial. Cornell holds straw hot for about two hours the same way, Field & Forest’s low-tech oyster blocks pour boiling water on fuel pellets, and Wageningen compared pasteurization and sterilization methods for oyster substrate.', 'The hold adapts a straw benchmark; no controlled study has tested it on pellets.', ['pelletTrial', 'cornellMethods', 'ffOysterDiy', 'pasteurizationTrial']],
     rules: ['burns'], trial: 'coir' },
@@ -207,7 +207,7 @@ const steps = [
       'Mix it evenly through the cooled, drained substrate, or layer it with spawn near the holes. Pack it gently to close big air pockets without crushing it, but firm behind every hole, and fill it above the top row. Never add hot substrate to live spawn.',
       'Snap the lid on, label the bucket with its ID, set it on its tray and drape a clean clear bag loosely over it. No tape.',
       `Keep it near ${S.colonizeF} °F, out of the sun, away from heaters and out of the bedroom. Don’t mist it while it colonizes, and look through the holes rather than opening the lid.`,
-      'On its card in My grows, tap “Bucket packed today”: the grain jars made for that bucket become its source and are marked used up. Enter the weights on its weigh-out sheet and note how you did the heat step in Notes, both under “Details and Edit batch”. <a href="#bucket-plan/records">What to record</a>'],
+      'Open the bucket in the grow planner and tap “Spawn mixed in”: the grain made for it becomes its source and is marked used up. Enter what you weighed under “Recipe and weights”, and how you did the heat step in Notes, under “Edit, notes or delete”. <a href="#bucket-plan/records">What to record</a>'],
     done: `White growth showing in the holes within about ${S.colonizeWeeks} weeks.`, ifNot: ['#fix/colonizing', 'Green at a hole, or no growth'],
     ev: ['partly', 'Perforated buckets matched plastic bags for yield with less contamination, 9% against 13%, and UW–Madison Extension documents the bucket method. The one bucket trial of hole size and number found a middle size and a middle count beat both ends. A SARE farm fruited both species in reusable buckets. More spawn shortens the time molds have.', `No study has tested these ${S.gallons}-gallon hole patterns, the heat hold and a tape-free cover together, especially for lion’s mane. Your log is the test.`, ['bucket', 'bucketBags', 'holeTrial', 'reusableBucketTrial', 'spawnRate']],
     rules: ['spores'], card: 'pack', trial: 'baseline', more: ['#bucket-plan/pack', 'Your bucket handbook'] },
@@ -247,7 +247,7 @@ const steps = [
   { id: 'lion', icon: 'mushrooms', when: 'When a lion’s mane kit goes on sale', title: 'Lion’s mane, the second culture',
     what: 'Fruit a kit, clone a young head and bank the clone. Start the first bulk grow with a reusable bucket trial.',
     todo: () => [
-      `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet. Its kit has a row in <a href="#grows/lane-planned">My grows</a>, and its plates, jars and vault get rows of their own once you start the kit.`,
+      `Buy a ${R.second.name.toLowerCase()} kit on sale (${money(price(R.second.kitId))} listed) and fruit it as its instructions say. It likes it cool and humid: ${R.second.fruitF} °F and ${R.second.humidity} humidity on its seller’s block sheet. <a href="#grows/add-kit">Add it to the grow planner</a> the day you open it, and its plates, jars and vault come up next there under their own code, ${R.second.code}.`,
       `Clone a young, firm head before its spines lengthen: tear it open in the still-air box and put small pieces of the inside on ${R.clone.plates} plates. Give it its own session, never the same one as oyster plates.`,
       `Clean it up, bank it under its own code (${R.second.code} · P2 · W01 and the date) and prove it, exactly as for the oyster.`,
       'Use its own Jar B to inoculate grain jars. Take the colonized spawn through the <a href="#bucket-plan">bucket handbook</a> and log the results.',
@@ -379,7 +379,7 @@ export function planPage(state = { trials: [] }) {
   <section class="sg-section" id="plan-records">
     <h2>Record and back up</h2>
     <p class="sg-intro">Your records are the only direct evidence this route will ever have.</p>
-    <ul class="sg-todo"><li>Log every load of grain jars and every bucket in <a href="#grows">My grows</a> with its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: a restart plate started in My grows logs its vial there, and “Use one” logs any other vial you open.</li><li>Save a <a href="#records/backup">backup file</a> at least once a month. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
+    <ul class="sg-todo"><li>Log every load of grain jars and every bucket in the <a href="#grows">grow planner</a>, which keeps its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: a vial you plate or use in the grow planner is marked used there too.</li><li>Save a <a href="#records/backup">backup file</a> at least once a month. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
   </section>
 
   <section class="sg-section sg-sources" id="plan-sources">

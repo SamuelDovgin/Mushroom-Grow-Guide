@@ -110,7 +110,7 @@ const stages = {
         verdict: 'watch', note: 'Try another plug', kinds: ['study'], keys: ['richter2008', 'richter2016'], step: 'prove' },
       { id: 'different', see: 'Revived growth looks different from before',
         cause: 'Contamination, a change in the culture, or decline after many transfers.',
-        todo: 'Revive a second container to compare and use the more typical one. The real test is the next bucket: log its harvest against its passage number in My grows.',
+        todo: 'Revive a second container to compare and use the more typical one. The real test is the next bucket: log its harvest in the grow planner, which keeps its passage number.',
         verdict: 'watch', kinds: ['study'], keys: ['degenerationReview', 'degenerationWang'], step: 'restart', rules: ['harvest'] },
       { id: 'slants', see: 'Slants dried, cracked or pulled away from the glass',
         cause: 'Age, or caps that let the agar dry out.',
@@ -180,7 +180,7 @@ const stages = {
         verdict: 'watch', kinds: ['guidance'], keys: ['bucket'], step: 'bucket' },
       { id: 'pooling', see: 'Water dripping into the tray or pooling at the bottom',
         cause: 'Extra water draining from the pellets, or blocked drain holes.',
-        todo: 'Empty the tray and clear the drain holes. Note it on the batch in My grows, so a change in water can be tested as a trial rather than guessed.',
+        todo: 'Empty the tray and clear the drain holes. Note it on the batch in the grow planner, so a change in water can be tested as a trial rather than guessed.',
         verdict: 'keep', kinds: ['practice'], keys: ['bucket'], step: 'food' },
       { id: 'other', see: 'Orange, pink or black mold, or a slimy film',
         cause: 'Other molds or bacteria the boiling water did not knock back.',
@@ -225,7 +225,7 @@ const stages = {
         verdict: 'replace', note: 'Start the next one', kinds: ['guidance'], keys: ['bucket'], step: 'next' },
       { id: 'falling', see: 'Each bucket from the same line yields less than the one before',
         cause: 'If the setup has not changed, the culture may be declining with each transfer.',
-        todo: 'Compare grams per bucket against passage number in My grows. Start the next Jar A from a vault vial instead of the current line.',
+        todo: 'Compare grams per bucket against passage number in the grow planner’s History. Start the next Jar A from a vault vial instead of the current line.',
         verdict: 'restart', kinds: ['study'], keys: ['degeneration', 'degenerationWang'], step: 'restart', rules: ['harvest', 'vault'] }
     ]
   }
@@ -277,7 +277,7 @@ export function fixPage() {
   <dl class="fix-legend">
     ${Object.values(kinds).map(([name, tone, meaning]) => `<div><dt><span class="ev ${tone}">${name}</span></dt><dd>${meaning}</dd></div>`).join('')}
   </dl>
-  <p class="help fix-legend-note">Each row links back to its step in <a href="#plan">the plan</a>. Log what happened on the batch in <a href="#grows">My grows</a> or the <a href="#bank-log">Bank log</a>, so the next fix starts from records rather than memory.</p>
+  <p class="help fix-legend-note">Each row links back to its step in <a href="#plan">the plan</a>. Log what happened on the batch in the <a href="#grows">grow planner</a> or the <a href="#bank-log">Bank log</a>, so the next fix starts from records rather than memory.</p>
   ${fixStages.map(stageSection).join('')}`);
 }
 

@@ -1,6 +1,6 @@
-// The grow planner's arithmetic: each batch's recipe in grams, what to expect and when, how the batch stands against
-// that, the lane it sits in on My grows' board, and what it was made from. Pure, with no DOM and nothing from
-// journal.js, which imports it; tests/planner.test.mjs covers it.
+// The grow planner's arithmetic: each batch's recipe in grams, its containers and their labels, what to expect and when,
+// how the batch stands against that, the lane it sits in on the planner's board, and what it was made from. Pure, with
+// no DOM and nothing from journal.js, which imports it; tests/planner.test.mjs covers it.
 // Every number comes from route.js, or from the snapshot of it a batch saved when the planner started it, so a later
 // handbook edit leaves an older batch's targets alone.
 import { R, agarUse, schedule } from './route.js';
@@ -60,17 +60,15 @@ export function stageLabel(grow) {
   return stageName(grow.stage, kindOf(grow));
 }
 
-// The lanes of My grows' board, in order: what the route starts next, then a batch's lane by its stage, then the vault.
-export const laneKeys = ['planned', 'prep', 'growing', 'ready', 'fruiting', 'vault'];
-// The lane a batch sits in, or '' once it is finished or lost. A kit still waiting for pins is growing, and so is
-// anything else not in prep, ready or fruiting: colonizing, or a bucket saved at 'Grain bag' before grain jars were
-// batches of their own.
+// The lanes of the planner's board, one for each kind of container, in the order the culture moves through them: the
+// vault's tubes, petri dishes, liquid culture, grain spawn, buckets and bags, and whatever is fruiting.
+export const laneKeys = ['vault', 'dishes', 'broth', 'grain', 'blocks', 'fruiting'];
+// The lane a batch sits in, or '' once it is finished or lost. A kit comes ready to fruit, so it is there from its
+// first day; a bucket or bag, and a batch of any other method, moves over from Buckets & bags with its first pins.
 export function laneOf(grow) {
   if (isClosed(grow)) return '';
-  if (grow.stage === 'Prep') return 'prep';
-  if (grow.stage === 'Ready') return 'ready';
-  if (['Pinning', 'Fruiting', 'Resting'].includes(grow.stage)) return stageLabel(grow) === 'Waiting for pins' ? 'growing' : 'fruiting';
-  return 'growing';
+  const lane = { plates: 'dishes', lc: 'broth', grain: 'grain', kit: 'fruiting' }[kindOf(grow)];
+  return lane ?? (['Pinning', 'Fruiting', 'Resting'].includes(grow.stage) ? 'fruiting' : 'blocks');
 }
 
 // The steps a batch of each kind goes through on the board, by the stage each one is: a bucket from prep to resting,
@@ -122,6 +120,65 @@ export function bucketBatch(grows, id) {
 }
 // The open load of grain jars made for a handbook bucket, if there is one.
 export const grainFor = (grows, id) => grows.find(grow => kindOf(grow) === 'grain' && !isClosed(grow) && grow.bucket === id);
+// The bucket a load of grain is still waiting to go into: the one it was made for, or '' when it was made for none or
+// that one is already running on other spawn.
+export const bucketWaiting = (state, grain) => grain.bucket && !(state.grows ?? []).some(grow => isBucketBatch(grow, grain.bucket) && !isClosed(grow) && grow.stage !== 'Prep') ? grain.bucket : '';
+
+/* ---------- Containers and their labels ---------- */
+// What a batch is held in: 'plate', 'jar', 'bag', 'bucket', 'kit', or '' for any other method. Grain is in jars and wood
+// in a bucket unless the batch says it is in bags, a field the planner added later.
+export function vesselOf(grow) {
+  const kind = kindOf(grow);
+  if (grow?.vessel === 'bag' && (kind === 'grain' || isBucket(grow))) return 'bag';
+  return { plates: 'plate', lc: 'jar', grain: 'jar', oyster: 'bucket', lion: 'bucket', kit: 'kit' }[kind] ?? (grow?.method === 'Small test bag' ? 'bag' : '');
+}
+// A batch in words: "Grain jars" or "Grain bags", "Pearl oyster bucket" or "Oyster bag".
+export const vesselText = grow => vesselOf(grow) !== 'bag' || !(isBucket(grow) || kindOf(grow) === 'grain') ? methodText(grow.method)
+  : kindOf(grow) === 'grain' ? 'Grain bags' : `${kindOf(grow) === 'lion' ? 'Lion’s mane' : 'Oyster'} bag`;
+
+// Every container in a batch by the tag on its label: plates PL1, PL2…; grain GR1, GR2… and its uninoculated control;
+// and one jar, bucket, bag or kit, by its role or its name. { n, tag, state, date }, where state is '' while it is in use,
+// 'used' or 'lost' once it is out (the batch's `out` list), and n is 0 for the control. A batch saved before the planner
+// kept a count shows one.
+export function unitsOf(grow) {
+  const kind = kindOf(grow);
+  const out = new Map((grow.out ?? []).map(item => [item.n, item]));
+  const unit = (n, tag) => ({ n, tag, state: out.has(n) ? (out.get(n).why === 'lost' ? 'lost' : 'used') : '', date: out.get(n)?.date ?? '' });
+  if (kind === 'plates' || kind === 'grain') {
+    const count = Math.min(99, Math.max(1, Math.floor(Number(grow.count)) || 1)), letters = kind === 'grain' ? 'GR' : 'PL';
+    const units = Array.from({ length: count }, (_, i) => unit(i + 1, letters + (i + 1)));
+    return kind === 'grain' && grow.control ? [...units, unit(0, 'Control')] : units;
+  }
+  return [unit(1, kind === 'lc' ? { jarA: 'Jar A', jarB: 'Jar B' }[grow.role] ?? 'Broth jar' : kind === 'kit' ? 'Kit' : bucketIdOf(grow) || String(grow.name ?? '').trim())];
+}
+
+// A bank entry's tubes by number, W01 to W20 for water vials and S01 to S03 for slants (letter comes from the Bank log's
+// storage types): { n, tag, state, date, why }. `left` is what the Bank log counts and stays the truth: the numbers logged
+// as used are out first, then, for tubes used before the planner kept numbers or edited in the Bank log, the lowest ones.
+export function tubesOf(entry, letter = 'W') {
+  const count = Math.max(0, Math.floor(Number(entry?.count)) || 0);
+  const gone = Math.max(0, count - Math.max(0, Math.floor(Number(entry?.left)) || 0));
+  const used = new Map();
+  for (const item of (entry?.used ?? []).filter(({ n }) => n >= 1 && n <= count).slice(0, gone)) used.set(item.n, item);
+  for (let n = 1; n <= count && used.size < gone; n += 1) if (!used.has(n)) used.set(n, { n, date: '', why: '' });
+  return Array.from({ length: count }, (_, i) => {
+    const item = used.get(i + 1);
+    return { n: i + 1, tag: letter + String(i + 1).padStart(2, '0'), state: item ? (item.why === 'lost' ? 'lost' : 'used') : '', date: item?.date ?? '', why: item?.why ?? '' };
+  });
+}
+
+// What to write on each container, as the bench cards have it: the culture code, its P number, the container and the
+// date it was made ("PO1 · P1 · PL1 · 2026-12-20"). A named jar, a bucket and a bag lead with their own name, since that
+// is what you look for on the shelf ("O1 · PO1 · P5 · 2026-12-20").
+export function labelText(state, grow, unit) {
+  const passage = grow.passage ?? '';
+  const culture = [codeOf(state, grow), passage === '' ? '' : 'P' + passage];
+  const date = grow.packed || grow.started || '';
+  if (unit.n === 0) return [...culture, 'Control', date].filter(Boolean).join(' · ');
+  const leads = !['plates', 'grain'].includes(kindOf(grow));
+  return (leads ? [unit.tag, ...culture, date] : [...culture, unit.tag, date]).filter(Boolean).join(' · ');
+}
+export const tubeLabel = (entry, tube) => [entry.code, 'P' + entry.generation, tube.tag, entry.banked].filter(Boolean).join(' · ');
 
 // The days the run sheet puts from one task to a later one that follows from it (route.js schedule): clone day to the
 // clean-up transfer, the transfer to banking, and banking to proving the vault. 0 if the later one doesn't follow it.
@@ -136,6 +193,44 @@ function runSheetDays(from, to) {
 // The day the run sheet proves a vault entry: one plug (or a slant's scraping) on a fresh plate, its days after banking.
 export const proofDate = entry => entry?.banked ? addDays(entry.banked, runSheetDays('bank', 'prove')) : '';
 
+// The run sheet (today.js) as the board knows it, so what you record in the planner never has to be ticked off twice. A
+// task you haven't marked yourself is done on the day the first culture's batches or vault show it was, and a repeating
+// job each time they show it again. A lost batch counts for nothing, since its task is still to do, and a failed check
+// proves no vault. None of this is saved, so undoing a step on the board undoes it here. Returns the plan with those
+// dates in done and loops, and in board the address of what each was read from: { taskId: '#grows/<batch>' }.
+export const checkPassed = 'Viability check passed';
+export function planOf(state, today) {
+  const plan = state.plan ?? {};
+  if (!plan.arrival) return plan;
+  const mine = item => sameStrain(strainOrParent(item), R.parent.name);
+  const batches = (state.grows ?? []).filter(grow => grow.stage !== 'Lost' && mine(grow)), bank = (state.bank ?? []).filter(mine);
+  const of = (kind, role) => batches.filter(grow => kindOf(grow) === kind && (!role || grow.role === role));
+  // What has such a date by today, in date order, and the first on each of those days.
+  const dated = (list, dateOf) => list.map(item => ({ href: `#grows/${isBankEntry(item) ? 'vault-' : ''}${item.id}`, date: dateOf(item) || '' }))
+    .filter(item => item.date && item.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  const days = (list, dateOf) => dated(list, dateOf).filter((item, i, all) => item.date !== all[i - 1]?.date);
+  const started = grow => grow.started, inoculated = grow => grow.stage === 'Prep' ? '' : grow.started, packed = grow => grow.packed, banked = entry => entry.banked;
+  const picked = grow => (grow.harvests ?? []).map(pick => pick.date).sort()[0], pinned = grow => grow.pins || picked(grow);
+  const kits = of('kit'), broth = of('lc').filter(jar => jar.role), buckets = batches.filter(isBucket);
+  const grain = days(of('grain'), inoculated), jarB = days(of('lc', 'jarB'), inoculated), pails = dated(buckets, packed);
+  const first = {
+    pot: dated(broth, jar => jar.prepared || jar.started)[0], controls: dated(broth, inoculated)[0], pins: dated(kits, pinned)[0], kitpick: dated(kits, picked)[0],
+    kitbonus: dated(kits, kit => kit.events?.find(event => event.what === 'soak')?.date)[0], clone: dated(of('plates', 'clone'), started)[0], cleanup: dated(of('plates', 'cleanup'), started)[0],
+    bank: dated(bank, banked)[0], jarb: jarB[0], prove: dated(of('plates', 'restart'), started)[0], proved: dated(bank, entry => entry.log?.find(line => line.text === checkPassed)?.date)[0],
+    grain1: grain[0], pack1: pails[0], pins1: dated(buckets, pinned)[0], pick1: dated(buckets, picked)[0], grain2: grain[1], pack2: pails[1]
+  };
+  // What came out of a step shows the step was done, even if its own batch was never added.
+  for (const [before, after] of [['cleanup', 'bank'], ['clone', 'cleanup'], ['prove', 'proved'], ['grain1', 'pack1'], ['grain2', 'pack2']]) first[before] ??= first[after];
+  const again = {
+    grain: grain.slice(2), jarb: jarB.slice(1), restart: days(of('lc', 'jarA'), inoculated).slice(1),
+    slants: days(bank.filter(entry => entry.type === 'slant'), banked).slice(1), rebank: days(bank.filter(entry => entry.type === 'water'), banked).slice(1)
+  };
+  const done = { ...plan.done }, board = {}, loops = { ...plan.loops };
+  for (const [id, item] of Object.entries(first)) if (item && !done[id]) [done[id], board[id]] = [item.date, item.href];
+  for (const [id, list] of Object.entries(again)) if (list.length) loops[id] = [...new Set([...(loops[id] ?? []), ...list.map(item => item.date)])].sort();
+  return { ...plan, done, loops, board };
+}
+
 // The numbers the planner reads from route.js for one kind of batch, as copies, so a snapshot never shares an array with R.
 // A kit: its pin and harvest days, which are the oyster kit's booklet, so a kit of the second culture's strain has none.
 // Broth: the days it sits to show it stays clear, the days it grows, and the months before a fresh Jar A or Jar B.
@@ -144,7 +239,7 @@ export const proofDate = entry => entry?.banked ? addDays(entry.banked, runSheet
 function liveTargets(kind, strain = '') {
   const grainWeeks = rangeOf(R.grain.weeks);
   if (kind === 'kit') return sameStrain(strain, R.second.name) ? { kind } : { kind, pinDays: [...R.kit.pinDays], harvestDays: [...R.kit.harvestDays] };
-  if (kind === 'grain') return { kind, grainWeeks };
+  if (kind === 'grain') return { kind, grainWeeks, shakeDays: [...R.grain.shakeDays] };
   if (kind === 'lc') return { kind, clearDays: R.broth.clearCheckDays, growDays: rangeOf(R.broth.growDays), jarAMonths: rangeOf(R.working.jarAMonths), jarBMonths: rangeOf(R.working.jarBMonths) };
   if (kind === 'plates') return { kind, cleanupDays: runSheetDays('clone', 'cleanup'), bankDays: runSheetDays('cleanup', 'bank'), reviveWeeks: R.bank.reviveWeeks };
   if (kind !== 'oyster' && kind !== 'lion') return { kind };
@@ -215,8 +310,8 @@ export const routeStrain = text => {
 // The second culture's code for a batch, bank entry or row of its strain, and '' for any other. The parent's rows have
 // always gone by their own keys and names, so only the second culture's carry a code ("LM1 Jar A").
 export const secondCode = item => sameStrain(strainOrParent(item), R.second.name) ? R.second.code : '';
-// A culture row's key, which its start button sends and its card's id carries: the step alone for the parent's rows, as
-// they have always been, and the step with the code for the second culture's (jarA-LM1). Keys are never saved.
+// The key of a culture's row in plannedBatches: the step alone for the parent's rows, as they have always been, and the
+// step with the code for the second culture's (jarA-LM1). Keys are never saved.
 export const rowKey = (step, code) => code ? `${step}-${code}` : step;
 const newestFirst = (a, b) => String(b.started ?? '').localeCompare(String(a.started ?? ''));
 const readyFirst = (a, b) => (b.stage === 'Ready') - (a.stage === 'Ready') || newestFirst(a, b);
@@ -360,13 +455,15 @@ export const standing = (grams, [low, high]) => grams < low ? 'below' : grams > 
 // late once it has passed, and nothing before it opens. An optional milestone is never late, and nothing pending is
 // once the batch is finished or lost. One judged by eye (byEye) is due from its date on and never late, and never
 // early either, unless it says what an early record means (early): the clear-broth check, recorded by inoculating,
-// was skipped when the jar was inoculated before its day.
+// was skipped when the jar was inoculated before its day. A best guess (guess) past the window keeps it from being late
+// until that day too: pins that came late put the first flush off, whatever the handbook's weeks say.
 function timingOf(milestone, today, closed) {
-  const { recorded, from, to, optional, byEye, early } = milestone;
+  const { recorded, from, to, optional, byEye, early, guess } = milestone;
   if (recorded && byEye) return early && recorded.date && from && recorded.date < from ? 'early' : '';
   if (recorded) return recorded.date && from ? (recorded.date < from ? 'early' : recorded.date > to ? 'late' : 'on time') : '';
-  if (closed || !from || today < from) return '';
-  if (today <= to || byEye) return 'due';
+  if (closed || !from) return '';
+  if (today <= to || byEye) return today >= from ? 'due' : '';
+  if (guess && today <= guess) return 'due';
   return optional ? '' : 'late';
 }
 
@@ -376,18 +473,23 @@ const flushLabels = ['First flush', 'Second flush', 'Third flush'];
 // (`after`: packing, inoculating, injecting or starting) by `span` days, weeks or months, as ISO dates `from` and `to`,
 // or '' until that date exists; a gram target or null; whether it is a pick, whether it is optional and whether it is
 // judged by eye; what was recorded ({ date, grams }, where date is '' when the batch has plainly moved past it without
-// one); and its timing word. One judged by eye is due "about" its date, or, marked `by`, by its date at the latest.
+// one); and its timing word. One judged by eye is due "about" its date, or, marked `by`, by its date at the latest. A pick
+// also has a best guess (guess), one date inside or after its window, once something recorded says more than the
+// handbook's weeks: the run sheet's days from first pins to the first pick, and for a later flush the handbook's gap
+// between flushes, counted from the first pick of the one before, or from its guess when late pins have pushed it back.
 //   A bucket: colonized (recorded by its first pins), and a first, second and, when the species' flush range reaches
 //   three, third flush; flushes past the range's low end are optional. A bucket saved before grain jars were batches
 //   of their own expects its grain fully white first, until it is packed.
 //   A kit: pins, and a first harvest, in the oyster kit booklet's days; a kit of the second culture, which has none of
-//   them, expects nothing. Grain jars: fully white, counted from inoculating.
+//   them, expects nothing. Grain: its one shake, once about a third white, recorded by `shaken` and passed over once its
+//   window has closed; and fully white, when it can be mixed in. Both are counted from inoculating.
 //   A broth jar: the clear-broth check, judged by eye a few days after the broth is made and recorded by inoculating,
 //   with the day it was inoculated; ready, counted from inoculating; and for Jar A or Jar B, the fresh jar that
 //   replaces it, in the route's months.
 //   Clone plates: ready for the clean-up transfer; clean-up plates: ready to bank. Each is judged by eye, about the
 //   run sheet's days after the plates were started, and recorded by marking them ready. A restart plate: grown clean
-//   for Jar A within the weeks a plug from the vault may take to revive. Anything else: nothing.
+//   for Jar A within the weeks a plug from the vault may take to revive. Plates with no role: grown out, in the days the
+//   run sheet gives a clean-up plate. Anything else: nothing.
 // The second culture's labels name its own jar and vault ("New LM1 Jar B"); the parent's read as they always have.
 export function milestones(grow, today) {
   const kind = kindOf(grow), t = targetsFor(grow);
@@ -399,8 +501,10 @@ export function milestones(grow, today) {
   const add = (key, label, after, anchor, span, unit, extra) => {
     const shift = (date, n) => unit === 'months' ? addMonths(date, n) : addDays(date, n * (unit === 'weeks' ? 7 : 1));
     const [from, to] = anchor ? [shift(anchor, span[0]), shift(anchor, span[1])] : ['', ''];
-    list.push({ key, label, after, span, unit, from, to, targetG: null, pick: false, optional: false, byEye: false, recorded: null, ...extra });
+    list.push({ key, label, after, span, unit, from, to, targetG: null, pick: false, optional: false, byEye: false, guess: '', recorded: null, ...extra });
   };
+  // The first pick's best guess, from the first pins.
+  const afterPins = days => grow.pins ? addDays(grow.pins, days) : '';
   // Grain, broth and plates grow from the day they are inoculated, so nothing is dated while they are in prep.
   const inoculated = grow.stage === 'Prep' ? '' : grow.started;
   // What marking it ready records: its date, or done without one once it has plainly moved past.
@@ -408,8 +512,9 @@ export function milestones(grow, today) {
   if (kind === 'kit' && t.pinDays && t.harvestDays) {
     const pinned = grow.pins ? { date: grow.pins } : flushes.length || ['Fruiting', 'Resting'].includes(grow.stage) ? { date: '' } : null;
     add('pins', 'Pins', 'starting', grow.started, t.pinDays, 'days', { recorded: pinned });
-    add('harvest', 'First harvest', 'starting', grow.started, t.harvestDays, 'days', { pick: true, recorded: picked(1) });
+    add('harvest', 'First harvest', 'starting', grow.started, t.harvestDays, 'days', { pick: true, recorded: picked(1), guess: afterPins(runSheetDays('pins', 'kitpick')) });
   }
+  if (kind === 'grain') add('shake', 'Shake, once about a third white', 'inoculating', inoculated, t.shakeDays, 'days', { optional: true, recorded: grow.shaken ? { date: grow.shaken } : readied ? { date: '' } : null });
   if (kind === 'grain') add('grain', 'Grain fully white', 'inoculating', inoculated, t.grainWeeks, 'weeks', { recorded: readied });
   if (kind === 'lc') {
     const brothMade = grow.prepared || (grow.stage === 'Prep' ? grow.started : '');
@@ -421,6 +526,7 @@ export function milestones(grow, today) {
   if (kind === 'plates' && grow.role === 'clone') add('cleanup', 'Ready for the clean-up transfer', 'cloning', grow.started, [t.cleanupDays, t.cleanupDays], 'days', { byEye: true, recorded: readied });
   if (kind === 'plates' && grow.role === 'cleanup') add('bank', 'Ready to bank', 'the transfer', grow.started, [t.bankDays, t.bankDays], 'days', { byEye: true, recorded: readied });
   if (kind === 'plates' && grow.role === 'restart') add('revive', `Grown clean for ${own('Jar A')}`, 'plating', grow.started, [t.reviveWeeks, t.reviveWeeks], 'weeks', { byEye: true, by: true, recorded: readied });
+  if (kind === 'plates' && !kindRoles.plates.includes(grow.role)) add('grown', 'Grown out', 'starting', inoculated, [t.bankDays, t.bankDays], 'days', { byEye: true, recorded: readied });
   if (isBucket(grow) && !grow.packed && !grow.prepared && grow.stage !== 'Prep') {
     const used = grow.stage && !['Grain bag', 'Lost'].includes(grow.stage) ? { date: '' } : null;
     add('grain', 'Grain fully white', 'injecting', grow.started, t.grainWeeks, 'weeks', { recorded: used });
@@ -430,8 +536,12 @@ export function milestones(grow, today) {
     add('colonized', 'Colonized', 'packing', grow.packed, t.colonizeWeeks, 'weeks', { recorded: colonized });
     const count = Math.min(t.flushes[1] >= 3 ? 3 : 2, t.flushWeeks.length);
     for (let n = 1; n <= count; n += 1) {
+      // The flush before it, from its first pick, or from its own guess when that has slipped past the handbook's weeks.
+      const earlier = list.at(-1), slipped = n > 1 && !flush(n - 1) && earlier.guess > earlier.to ? earlier.guess : '';
+      const before = n > 1 ? flush(n - 1)?.date ?? slipped : '', gap = n > 1 ? 7 * (t.flushWeeks[n - 1][0] - t.flushWeeks[n - 2][0]) : 0;
       add('flush' + n, flushLabels[n - 1], 'packing', grow.packed, t.flushWeeks[n - 1], 'weeks', {
-        targetG: [t.firstG, t.secondG][n - 1] ?? null, pick: true, optional: n > t.flushes[0], recorded: picked(n)
+        targetG: [t.firstG, t.secondG][n - 1] ?? null, pick: true, optional: n > t.flushes[0], recorded: picked(n),
+        guess: n === 1 ? afterPins(runSheetDays('pins1', 'pick1')) : before ? addDays(before, gap) : ''
       });
     }
   }
@@ -448,12 +558,13 @@ export function milestones(grow, today) {
 export function statusOf(grow, today) {
   const anchor = grow.packed ? 'packed' : grow.stage === 'Prep' && grow.prepared ? 'prepared' : 'started';
   const list = milestones(grow, today);
-  const watch = item => !item.recorded && !(item.optional && item.to && today > item.to) && (item.key !== 'colonized' || item.timing === 'late');
+  const over = item => item.optional && item.to && today > item.to && !(item.guess && today <= item.guess);
+  const watch = item => !item.recorded && !over(item) && (item.key !== 'colonized' || item.timing === 'late');
   const next = isClosed(grow) ? null : list.find(watch) ?? null;
   return { stage: grow.stage, anchor, days: grow[anchor] ? daysBetween(grow[anchor], today) : null, next, milestones: list };
 }
 
-/* ---------- Not started ---------- */
+/* ---------- Next on the route ---------- */
 // What the route starts next: each culture's rows and then its handbook buckets, the parent's first (with the pearl
 // oyster buckets), then the second culture's (with the lion's mane buckets). A culture's rows come in the order of each
 // one's first job: the kit while there is no kit batch; Jar A and Jar B, whose broth is made at the pot run before clone
@@ -462,8 +573,8 @@ export function statusOf(grow, today) {
 // restart plate while a later round of Jar A waits, the vault has a water vial of its strain left and no restart plate
 // is open. Each of its buckets with nothing running in it follows, with the open grain made for it, if any. The jars,
 // the restart plate and the buckets are reused, so one comes back for its next round: the first is named alone, a later
-// one "Jar B round 2" or "O1 round 2", counting every earlier round. key is what its start button sends. With no today
-// given, no jar is due for replacing.
+// one "Jar B round 2" or "O1 round 2", counting every earlier round. With no today given, no jar is due for
+// replacing.
 // A culture's rows go by its strain: only its own batches and bank entries hide them, bring them back or count toward
 // their rounds, and one saved with no strain counts as the parent's. The second culture's rows wait for its kit: until it
 // has begun, with a kit, plates or a broth jar of its strain or a bank entry of it (grain jars and buckets don't count),
@@ -517,4 +628,49 @@ export function plannedBatches(state, today = '') {
     }
   }
   return planned;
+}
+
+// When a row's turn comes, from what it waits on: the date its source is expected to be grown, or was marked ready
+// ({ date, by: the source }), or null when nothing on the board says. The clean-up plates wait on the clone plates; the
+// vault and Jar A on the clean-up plates (a later Jar A on its restart plate); Jar B on Jar A; the clone plates on the
+// kit's first pins; a bucket on the grain made for it; and grain (a plan of kind 'grain') on Jar B.
+export function plannedWhen(state, plan, today) {
+  const ofStrain = item => sameStrain(strainOrParent(item), plan.species);
+  const open = (state.grows ?? []).filter(grow => !isClosed(grow) && ofStrain(grow));
+  const find = (kind, role) => open.find(grow => kindOf(grow) === kind && (!role || grow.role === role));
+  const waits = plan.grain ? [plan.grain, 'grain'] : {
+    clone: [find('kit'), 'pins'], cleanup: [find('plates', 'clone'), 'cleanup'], vault: [find('plates', 'cleanup'), 'bank'],
+    jarA: find('plates', 'restart') ? [find('plates', 'restart'), 'revive'] : [find('plates', 'cleanup'), 'bank'], jarB: [find('lc', 'jarA'), 'ready'],
+    grain: [find('lc', 'jarB'), 'ready']
+  }[plan.role ?? plan.kind];
+  if (!waits?.[0]) return null;
+  const [by, key] = waits, milestone = milestones(by, today).find(item => item.key === key);
+  if (!milestone) return null;
+  const date = milestone.recorded ? milestone.recorded.date || today : milestone.from;
+  return date ? { date, by, ready: Boolean(milestone.recorded) } : null;
+}
+
+/* ---------- The timeline ---------- */
+// A batch's timeline for its tile and its drawer: from the day it began to the end of what it expects next (whole: every
+// window it has), or today if that is later, with each milestone's window and what was recorded. Places are percents
+// along it. Null when there is nothing dated to draw. A jar's replacement is months off, so it is left out until it is
+// what comes next.
+export function timelineOf(grow, status, today, whole = false) {
+  const start = [grow.prepared, grow.started].filter(Boolean).sort()[0];
+  if (!start) return null;
+  const dated = status.milestones.filter(item => item.from);
+  const near = whole ? dated.filter(item => item.key !== 'replace' || status.next?.key === 'replace') : dated.filter(item => item.key === status.next?.key);
+  if (!near.length) return null;
+  const last = [...near.map(item => item.guess > item.to ? item.guess : item.to), ...near.map(item => item.recorded?.date ?? ''), today < start ? start : today].sort().at(-1);
+  const days = Math.max(1, daysBetween(start, last));
+  // A little room past the last date, so that a window that ends there still shows its end.
+  const length = days * 1.04;
+  const place = date => Math.max(0, Math.min(100, 100 * daysBetween(start, date) / length));
+  return {
+    start, end: last, days, now: place(today), today,
+    items: near.map(item => ({
+      key: item.key, label: item.label, from: item.from, to: item.to, guess: item.guess, optional: item.optional, recorded: item.recorded, timing: item.timing,
+      left: place(item.from), right: place(item.to), at: item.recorded?.date ? place(item.recorded.date) : item.guess ? place(item.guess) : null, next: item.key === status.next?.key
+    }))
+  };
 }

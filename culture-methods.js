@@ -175,7 +175,7 @@ export const labels = () => `<p>Give every container the same four-part code, wr
   <li><code>${labelBox}</code> container type and number</li>
   <li><code>${labelDate}</code> date made</li>
 </ul>
-<p>Container letters: <strong>W</strong> water vial, <strong>S</strong> slant, <strong>F</strong> frozen vial, <strong>PL</strong> plate, <strong>LC</strong> liquid culture, <strong>GR</strong> grain. Paul Stamets’ P value counts transfers the same way, starting from the first tissue culture; you don’t know how many came before your syringe, so count from the syringe as P0. The same code goes on the grain bag and the batch in <a href="#grows">My grows</a>.</p>
+<p>Container letters: <strong>W</strong> water vial, <strong>S</strong> slant, <strong>F</strong> frozen vial, <strong>PL</strong> plate, <strong>LC</strong> liquid culture, <strong>GR</strong> grain. Paul Stamets’ P value counts transfers the same way, starting from the first tissue culture; you don’t know how many came before your syringe, so count from the syringe as P0. The same code goes on the grain bag and the batch in the <a href="#grows">grow planner</a>.</p>
 <div class="lab-card-grid">
   <div class="callout"><p><strong>Labels that survive alcohol.</strong> Permanent marker can wipe off with 70% alcohol. Write in pencil on a paper label under clear tape, or use a cryo-rated marker.</p></div>
   <div class="callout"><p><strong>Keep the lineage.</strong> Note the source in the <a href="#bank-log">bank log</a>, for example “${labelStrain} ${labelPassage} cut from plate PL2 on ${labelDate} ← ${R.parent.kitName}, bought ${R.parent.bought}.”</p></div>

@@ -1,6 +1,6 @@
-// Pictures for My grows (planner.js): on each card, what the batch is and the stage it is at; on each lane heading, its
-// icon; on each vault card, its tubes; and a sun for Today's outlook. They are 64 × 64 drawings in the plan's style
-// (plan-art.js), and decorative: the card's own words say what a batch is and where it stands. Colors come only from
+// Pictures for the grow planner (planner.js): each container of a batch at the stage it is at, under its label; the
+// tubes of a vault; each lane's icon; and a sun for Today. They are 64 × 64 drawings in the plan's style
+// (plan-art.js), and decorative: the words beside them say what a batch is and where it stands. Colors come only from
 // the sg-* classes over the --sg-* tokens in style.css, and no picture has an id, since one appears many times on a page.
 // Each kind is drawn from one container (the jar, the pail, the plate, the kit's box), so a batch looks the same from
 // stage to stage and only what is in it changes: tan for grain, pellets, cardboard and agar; white, with its kernels
@@ -8,7 +8,7 @@
 // pearl oyster's are caps on stems, out of a pail's sides or in a bunch from a kit, and lion's mane's a shaggy white
 // ball. Each one's pins are its fruit, small. The step a batch is at comes from journeyOf in planner-model.js.
 import { parts } from './plan-art.js';
-import { isBucket, journeyOf, kindOf, secondCode } from './planner-model.js';
+import { isBucket, journeyOf, kindOf, secondCode, vesselOf } from './planner-model.js';
 
 const picture = body => `<svg class="sg-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="sg-i">${body}</g></svg>`;
 const r1 = n => Math.round(n * 10) / 10;
@@ -159,6 +159,27 @@ const pailPictures = kind => ({
 });
 const pails = { oyster: pailPictures('oyster'), lion: pailPictures('lion') };
 
+/* ---------- Bags ---------- */
+// The grow bag that grain is sterilized in and a block is fruited from: gathered at the neck under a tie, its open end
+// flaring above it, a filter patch over the headspace, and what is in it as in the jar and the pail. A block's fruit
+// comes out of a slit in its front.
+const BAG = 'M24.5 17.5C24.5 23 13.5 23.5 13.5 32.5V51a5 5 0 0 0 5 5h27a5 5 0 0 0 5-5V32.5C50.5 23.5 39.5 23 39.5 17.5z';
+const bagTop = '<path class="sg-f-surface" d="M25.5 15L20.5 6.5q2.9 2 5.8 0t5.7 0 5.7 0 5.8 0L38.5 15z" stroke-width="2"/><rect class="sg-f-accent" x="22.5" y="14" width="19" height="4.5" rx="1.5"/><rect class="sg-f-bg" x="27" y="23.5" width="10" height="6.5" rx="1" stroke-width="1.5"/>';
+const bagFill = color => fill(color, 'M13.5 34.5h37V51a5 5 0 0 1-5 5h-27a5 5 0 0 1-5-5z');
+const bag = (contents = '', inside = '', outside = '') => `${fill('sg-f-surface', BAG)}${contents ? bagFill(contents) + inside + '<path d="M13.5 34.5h37" stroke-width="1.5"/>' : ''}<path d="${BAG}"/>${bagTop}${outside}`;
+const bagDots = dots([[19.5, 39.5], [26, 38.5], [33, 39], [40, 38.8], [45.8, 41.5], [22, 45.5], [29.5, 44.5], [37, 45.5], [43.5, 48], [19.5, 51], [26.5, 51], [34, 51.5], [40.5, 52.5]]);
+const bagWhite = white([[21, 41, 5], [27.5, 45, 4.2], [41, 47.5, 5.6], [36, 42.5, 3.4], [23.5, 51.5, 3.4]]);
+const slit = '<path d="M26 45h12" stroke-width="2"/>';
+const bags = {
+  grain: { planned: bag(), prep: bag('sg-f-agar', bagDots), colonizing: bag('sg-f-agar', bagWhite + bagDots), ready: bag('sg-f-myc', bagDots) },
+  ...Object.fromEntries(['oyster', 'lion'].map(kind => [kind, {
+    planned: bag(), prep: bag('sg-f-agar', bagDots), colonizing: bag('sg-f-agar', bagWhite + bagDots),
+    pinning: bag('sg-f-myc', bagDots, kind === 'lion' ? lionBall(32, 45, 6.8, pinBall) : slit + oysterBabies(32, 48.5, 1.1)),
+    fruiting: bag('sg-f-myc', bagDots, kind === 'lion' ? lionBall(32, 43, 11.5) : oysterBunch(32, 51, 1.2)),
+    resting: bag('sg-f-myc', bagDots, slit)
+  }]))
+};
+
 /* ---------- Kits ---------- */
 // The kit: a cardboard box with its front panel. Sealed, the panel is a dashed outline; opened, its window shows the
 // white block with an X cut in its bag, misted while it waits for pins. Pearl oyster's pins are three baby mushrooms
@@ -179,11 +200,7 @@ const kits = { oyster: kitPictures(false), lion: kitPictures(true) };
 
 /* ---------- Other methods: one picture whatever the stage ---------- */
 const others = {
-  // A small grow bag: filled at the bottom, its top heat-sealed, and a filter patch over the headspace.
-  'Small test bag': '<path class="sg-f-surface" d="M22 17h20l3 13v21a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V30z"/>'
-    + fill('sg-f-agar', 'M19 34h26v17a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z') + dots([[24, 39], [32, 38.5], [40, 39.5], [28, 45], [36, 45.5], [24, 50.5], [32, 51], [40, 50.5]])
-    + '<path d="M22 17h20l3 13v21a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V30z"/><path d="M19 34h26" stroke-width="1.5"/>'
-    + '<rect class="sg-f-soft" x="20" y="11" width="24" height="6" rx="1.5"/><path d="M23.5 14h17" stroke-width="1.2" stroke-dasharray="2 2"/><rect class="sg-f-bg" x="27.5" y="21.5" width="9" height="7" rx="1" stroke-width="1.5"/>',
+  'Small test bag': bags.oyster.colonizing,
   'Outdoor bed or log': '<path class="sg-f-agar" d="M13 39h35a6 8 0 0 1 0 16H13z"/><ellipse class="sg-f-surface" cx="13" cy="47" rx="5" ry="8"/><ellipse cx="13" cy="47" rx="2.2" ry="3.6" stroke-width="1.5"/><path d="M24 44h9M37 50h8" stroke-width="1.5"/>'
     + '<path class="sg-f-myc" d="M26.5 31.5h5l.5 7.5h-6z"/><path class="sg-f-warn" d="M20 31.5c0-6.5 4-9.5 9-9.5s9 3 9 9.5z"/><path class="sg-f-myc" d="M43.5 35h3l.3 4h-3.6z"/><path class="sg-f-warn" d="M40 35c0-4 2.2-6 5-6s5 2 5 6z"/>'
 };
@@ -192,9 +209,10 @@ const others = {
 // The picture of a batch of a kind ('grain', 'lc', 'plates', 'oyster', 'lion', 'kit' or 'other', as kindOf names
 // them) at a step of its journey ('prep', 'colonizing', 'ready', 'waiting', 'pinning', 'fruiting' or 'resting'), or
 // at 'planned', its empty container before anything is made. role picks the plates' picture (clone, cleanup, or a
-// restart plate for any other), lion the second culture's kit, and method the picture of any other method, mushrooms of
-// no kind in particular for one without its own.
-export function stepArt(kind, step, { role = '', lion = false, method = '' } = {}) {
+// restart plate for any other), lion the second culture's kit, vessel 'bag' the grow bag for grain or a block, and method
+// the picture of any other method, mushrooms of no kind in particular for one without its own.
+export function stepArt(kind, step, { role = '', lion = false, method = '', vessel = '' } = {}) {
+  if (vessel === 'bag' && bags[kind]) return picture(bags[kind][step] ?? bags[kind].planned);
   if (kind === 'grain' || kind === 'lc') return picture((kind === 'grain' ? grain : lc)[step] ?? jar());
   if (kind === 'plates') return picture(step === 'planned' || step === 'prep' ? plates.planned : (plates[role] ?? plates.restart)[step] ?? plates.planned);
   if (kind === 'oyster' || kind === 'lion') return picture(pails[kind][step] ?? pails[kind].planned);
@@ -206,7 +224,7 @@ export function stepArt(kind, step, { role = '', lion = false, method = '' } = {
 // container when it is lost or at none (a plate still in prep). A bucket saved at 'Grain bag' was its own grain then,
 // so it shows the grain jar growing.
 export function batchArt(grow) {
-  const kind = kindOf(grow), options = { role: grow.role, lion: Boolean(secondCode(grow)), method: grow.method };
+  const kind = kindOf(grow), options = { role: grow.role, lion: Boolean(secondCode(grow)), method: grow.method, vessel: vesselOf(grow) };
   if (isBucket(grow) && grow.stage === 'Grain bag') return stepArt('grain', 'colonizing');
   const journey = journeyOf(grow);
   if (!journey) return stepArt(kind, '', options);
@@ -214,41 +232,36 @@ export function batchArt(grow) {
   return stepArt(kind, step, options);
 }
 
-// A Not started row's picture: the empty container the start button begins (the sealed kit, the drilled pail, an empty
-// jar, a blank plate), or the fridge for a culture's vault.
+// The picture on a lane's dashed row, the next thing the route starts there: its container still empty (the sealed kit,
+// the drilled pail, an empty jar, a blank plate), or the fridge for a culture's vault.
 export const planArt = plan => plan.kind === 'vault' ? picture(parts.fridge) : stepArt(plan.kind, 'planned', { role: plan.role, lion: Boolean(secondCode(plan)) });
 
 // A bank entry's picture: the slant tube, or a water vial for water or any other type.
 export const bankArt = entry => picture(entry?.type === 'slant' ? parts.slant : parts.vial);
+// The choice in the Add sheet for anything the planner has no lane of its own for.
+export const otherArt = () => picture(others['Outdoor bed or log']);
 
-// The rack under a vault card's status line: one tube for each container the entry was banked with, in a row, the
-// first `left` of them filled (water for vials, agar for slants) and the used ones a dashed outline. Only for a count of
-// 1 to 24 and whole numbers; otherwise nothing. More left than banked fills every tube.
-export const rackLimit = 24;
-export function rackArt(entry) {
-  const { count, left } = entry ?? {};
-  if (!Number.isInteger(count) || count < 1 || count > rackLimit || !Number.isInteger(left) || left < 0) return '';
-  const slant = entry.type === 'slant';
-  const tube = i => {
-    const x = i * 10, body = `M${x + 2.5} 8h5v14.5a2.5 2.5 0 0 1-5 0z`, cap = `<rect x="${x + 1.5}" y="3" width="7" height="5" rx="1"`;
-    if (i >= left) return `<g stroke-width="1.2" stroke-dasharray="2 1.6" opacity=".5"><path d="${body}"/>${cap}/></g>`;
-    const inside = slant ? `M${x + 2.5} 19l5-4.5v8a2.5 2.5 0 0 1-5 0z` : `M${x + 2.5} 13h5v9.5a2.5 2.5 0 0 1-5 0z`;
-    return `${fill(slant ? 'sg-f-agar' : 'sg-f-water', inside)}<path d="${body}" stroke-width="1.5"/>${cap.replace('<rect', '<rect class="sg-f-accent"')} stroke-width="1.5"/>`;
-  };
-  return `<svg class="sg-icon" viewBox="0 0 ${count * 10} 28" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><g class="sg-i">${Array.from({ length: count }, (_, i) => tube(i)).join('')}</g></svg>`;
+// One tube of a vault: filled with water, or with agar on a slant, or a dashed outline once it has been used.
+export function tubeArt(type, used = false) {
+  const body = 'M9 9h10v23a5 5 0 0 1-10 0z', cap = '<rect x="7.5" y="3" width="13" height="6.5" rx="1.5"';
+  if (used) return `<svg class="sg-icon" viewBox="0 0 28 40" aria-hidden="true" focusable="false"><g class="sg-i" stroke-width="1.6" stroke-dasharray="3 2.4" opacity=".55"><path d="${body}"/>${cap}/></g></svg>`;
+  const slant = type === 'slant';
+  const inside = slant ? 'M9 27l10-10v15a5 5 0 0 1-10 0z' : 'M9 17h10v15a5 5 0 0 1-10 0z';
+  const culture = slant ? '<path class="sg-f-myc" d="M10.5 25.6l7-7 1.4 3.2-6.4 6z" stroke="none"/>' : '<circle class="sg-f-myc" cx="12.6" cy="31.5" r="1.9" stroke-width="1"/><circle class="sg-f-myc" cx="15.8" cy="28.6" r="1.7" stroke-width="1"/>';
+  return `<svg class="sg-icon" viewBox="0 0 28 40" aria-hidden="true" focusable="false"><g class="sg-i" stroke-width="2">${fill(slant ? 'sg-f-agar' : 'sg-f-water', inside)}${culture}<path d="${body}"/>${cap.replace('<rect', '<rect class="sg-f-accent"')}/></g></svg>`;
 }
 
-// Each lane's icon: a dashed jar to start, the pot for prep, a jar half grown through, a jar fully grown with a check,
-// mushrooms, and the fridge.
+// Each lane's icon: the fridge, a plate half grown over, a jar of broth, a jar of grain half grown through, the pail and
+// mushrooms.
 const lanePictures = {
-  planned: `<path class="sg-dash" d="${parts.jar}"/><rect class="sg-dash" x="16" y="12" width="32" height="8" rx="2"/><path d="M32 31v13M25.5 37.5h13"/>`,
-  prep: parts.pot,
-  growing: grain.colonizing,
-  ready: grain.ready + '<circle class="sg-f-accent" cx="46" cy="49" r="8"/><path class="sg-myc-line" d="M42.2 49.2l2.6 2.6 5-5.2"/>',
-  fruiting: trio,
-  vault: parts.fridge
+  vault: parts.fridge,
+  dishes: plates.cleanup.colonizing,
+  broth: lc.ready,
+  grain: grain.colonizing,
+  blocks: pails.oyster.colonizing,
+  fruiting: trio
 };
 export const laneArt = key => lanePictures[key] ? picture(lanePictures[key]) : '';
 
-// Today's outlook: the sun.
+// Today: the sun.
 export const sunArt = () => picture('<circle class="sg-f-warn" cx="32" cy="32" r="10.5"/><path d="M32 11v6M32 47v6M11 32h6M47 32h6M17.2 17.2l4.2 4.2M42.6 42.6l4.2 4.2M17.2 46.8l4.2-4.2M42.6 21.4l4.2-4.2"/>');

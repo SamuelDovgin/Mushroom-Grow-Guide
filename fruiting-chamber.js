@@ -385,7 +385,7 @@ export function chamberPage() {
       <li><strong>Lion’s mane humidity is unsettled.</strong> Field &amp; Forest says ${R.second.humidity}; Trimleaf says 90–95%. Neither cites a trial.</li>
       <li><strong>Whole rack against part of one is reasoning, not a trial.</strong> The guides all close in a whole rack. None tests a partly wrapped shelf, or measures how far a chamber’s damp air carries to greens nearby.</li>
       <li><strong>Cluster room is a guess.</strong> No source gives the room a pail’s clusters need, so ${C.roomIn} in on each side is a planning figure.</li>
-      <li><strong>Your pails are the test.</strong> Log each flush’s grams in <a href="#grows">My grows</a> as you do now, and compare the chamber’s first round with the bag rounds before you change a setting for good.</li>
+      <li><strong>Your pails are the test.</strong> Log each flush’s grams in the <a href="#grows">grow planner</a> as you do now, and compare the chamber’s first round with the bag rounds before you change a setting for good.</li>
     </ul>
     <p class="chips"><a class="chip" href="#bucket-plan">Your bucket handbook</a><a class="chip" href="#fix">Fix a problem</a><a class="chip" href="#purchase">Shopping list</a></p>
     ${sourcesLine('boomroomManual', 'marthaNorthSpore', 'marthaGrocycle', 'ihc200Manual', 'stages', 'co2Shape', 'co2Lin2022', 'lightWavelength2025', 'ffLionBlocks', 'humidityTent')}

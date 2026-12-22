@@ -4,6 +4,7 @@ import { R, fixStages } from './route.js';
 import { currentStage, harvestTotals } from './calc.js';
 import { displayDate, grams, isBucketGrow, localDate, yieldOf } from './journal.js';
 import { homeTasks } from './today.js';
+import { planOf } from './planner-model.js';
 import { backupNotice } from './records.js';
 import { checkDue, nextBankCheck } from './bank-log.js';
 import { orderTotal, money, catalog } from './cart.js';
@@ -14,6 +15,7 @@ import { cardIds } from './pages.js';
 import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 
 const shortcuts = [
+  ['planner', 'Grow planner', 'Every dish, vial, jar, bag and bucket you have, in pictures: how long it’s been going, when it’s ready, and what needs you today.', '#grows'],
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
   ['chamber', 'Build the fruiting chamber', 'Cover a wire rack of its own for your buckets and humidify it: which enclosure, the build, the settings, the daily checks and the safety rules.', '#fruiting-chamber'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
@@ -63,9 +65,9 @@ const topics = () => [
   ['vault', 'Culture bank', 'Why a vault of identical copies keeps a strain productive for years, and every way growers store one.', ['#culture-bank', 'How a culture bank works'],
     [['Start from what you have', '#culture-bank/start'], ['How a bank works', '#culture-bank/system'], ['Storage methods compared', '#culture-bank/methods'], ['Labels that last', '#culture-bank/labels'], ['Your bank log', '#bank-log']]],
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
-    [['Bucket handbook', '#bucket-plan'], ['Shelf fruiting chamber', '#fruiting-chamber'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
-  ['jar', 'Your records', 'Every batch on one board, from plates and broth to buckets, each traced to its culture; the bank log, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
-    [['My grows board', '#grows'], ['Your vault on the board', '#grows/lane-vault'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
+    [['Grow planner', '#grows'], ['Bucket handbook', '#bucket-plan'], ['Shelf fruiting chamber', '#fruiting-chamber'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
+  ['jar', 'Your records', 'What each batch gave, traced to its culture; the vault tube by tube, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
+    [['Finished batches', '#grows/history'], ['Your vault, tube by tube', '#grows/lane-vault'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
 ];
 
 // The big card at the top of home: the whole guide in the order a grower uses it, six stops, each
@@ -75,8 +77,8 @@ const guideStops = () => [
   ['plan', 'wedge', 'Know the plan', 'The whole route on one clock, from the kit to the next bucket, as cards.', [['The plan', '#plan'], ['Eight rules', '#plan/rules'], ['Clone day', '#plan/clone'], [R.second.name, '#plan/lion'], ['Decision log', '#decision-log']]],
   ['learn', 'slant', 'Learn the why', `${cardIds.length} short cards, and the pages that go deeper.`, [['Learning cards', '#learn'], ['Your first kit', '#learn/start'], ['Choose a species', '#mushroom-tiers'], ['Why this route', '#grow-methods'], ['Sources', '#resources']]],
   ['lab', 'box', 'At the bench', 'Every session in the still-air box, in order, each with a card to print.', [['Cultivation Lab', '#lab'], ['Bench cards', '#cards'], ['Bench and methods', '#starter-lab'], ['Recipes', '#recipes'], ['Culture bank', '#culture-bank']]],
-  ['grow', 'bucket', 'Grow and fix', 'What to do today, and what to do when something looks wrong.', [['Today', '#today'], ['Fix a problem', '#fix'], ['My setup', '#setup'], ['Calculators', '#calculators'], ['After the harvest', '#after-harvest']]],
-  ['records', 'jar', 'Keep records', 'Every batch on one board, from the plates to the buckets, traced to its culture; the vault’s log, and a backup file.', [['Records and backup', '#records'], ['My grows', '#grows'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
+  ['grow', 'bucket', 'Grow and fix', 'What to do today, and what to do when something looks wrong.', [['Grow planner', '#grows'], ['Today', '#today'], ['Fix a problem', '#fix'], ['My setup', '#setup'], ['Calculators', '#calculators'], ['After the harvest', '#after-harvest']]],
+  ['records', 'jar', 'Keep records', 'What each batch gave, traced to its culture; the vault’s log, and a backup file.', [['Records and backup', '#records'], ['Finished batches', '#grows/history'], ['Bank log', '#bank-log'], ['Trials', '#trials']]]
 ];
 // The stop each stage of the route belongs to: the kit is getting ready, the bench work runs through
 // the first grain jars, and the bucket is growing.
@@ -118,7 +120,7 @@ function numbers(state) {
 }
 
 // The bucket handbook, first in the topic grid and across its full width: what it covers, when it was last
-// revised, how many of the four buckets are in My grows, and a link to every part.
+// revised, how many of the four buckets are in the grow planner, and a link to every part.
 function handbookCard(state) {
   const plan = R.bucketPlan;
   const entries = bucketEntries(state);
@@ -134,7 +136,7 @@ function handbookCard(state) {
     <p class="eyebrow">YOUR LIVING DOCUMENT</p>
     <div class="topic-head">${icons.bucket}<h3><a href="#bucket-plan">Your bucket handbook</a></h3></div>
     <p>${R.parent.name} and ${R.second.name.toLowerCase()} in ${inWords(plan.buckets.length)} reusable ${plan.gallons}-gallon buckets (${plan.buckets.join(', ')}): your exact setup, where to drill each species, the recipe by weight, every step from pellets to the last flush, cleaning, and the records that revise it.</p>
-    <p class="topic-feature-meta">Revised ${displayDate(handbookRevisions[0][0])} · ${logged} of ${plan.buckets.length} buckets in My grows${picked ? ` · ${grams(picked)} picked` : ''}</p>
+    <p class="topic-feature-meta">Revised ${displayDate(handbookRevisions[0][0])} · ${logged} of ${plan.buckets.length} buckets in the planner${picked ? ` · ${grams(picked)} picked` : ''}</p>
     <ul class="topic-links">${links.map(([name, anchor]) => `<li><a href="#bucket-plan/${anchor}">${name}</a></li>`).join('')}</ul>
     <a class="topic-more" href="#bucket-plan">Open the handbook</a>
   </article>`;
@@ -150,7 +152,7 @@ function topicCard([icon, title, text, [href, label], links]) {
 }
 
 export function homePage(state) {
-  const stage = currentStage(state.plan, localDate());
+  const stage = currentStage(planOf(state, localDate()), localDate());
   const index = stages.findIndex(([id]) => id === stage);
   const [nextTitle, nextHref] = stageNext[stage];
   const tasks = homeTasks(state);

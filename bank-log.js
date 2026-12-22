@@ -2,7 +2,7 @@ import { escape, localDate, displayDate } from './journal.js';
 import { sectionHeading, toc, docLayout } from './ui.js';
 import { R } from './route.js';
 import { bankStatus } from './calc.js';
-import { routeStrain, strainKey } from './planner-model.js';
+import { checkPassed, routeStrain, strainKey, tubesOf } from './planner-model.js';
 
 // The bank log: what is in the vault, what is left, and when each check or re-bank is due.
 // Moved here from the culture bank page so it sits with the other records.
@@ -73,7 +73,7 @@ export function refreshBankPlan(form) {
 }
 
 /* ---------- Tracker ---------- */
-// [tone, status, next check, re-bank by] for an entry, by its storage type. My grows' Vault lane reads it too.
+// [tone, status, next check, re-bank by] for an entry, by its storage type. The grow planner's Vault lane reads it too.
 export function entryStatus(entry, today = localDate()) {
   const [, , checkMonths, renewMonths] = storageTypes[entry.type] ?? storageTypes.water;
   return bankStatus(entry, checkMonths, renewMonths, today);
@@ -177,13 +177,31 @@ export function saveBank(state, { id, values }) {
   return [existing ? 'Bank entry updated.' : 'Added to your culture bank.', entry.id];
 }
 
-// Logs one container of an entry as used, as "Use one" does here and a restart plate started in My grows does for its
-// vial. Returns whether there was one to use.
-export function useOne(entry, today = localDate()) {
-  if (!(entry.left > 0)) return false;
+// An entry's tubes by number, with the letter its storage type puts on the label (W07, S01).
+export const entryTubes = entry => tubesOf(entry, (storageTypes[entry.type] ?? storageTypes.water)[1]);
+const tubeLogs = { plate: 'Plated', used: 'Used', lost: 'Didn’t grow:' };
+
+// Logs one container of an entry as used, as "Use one" does here and plating or using a vial does in the planner: the
+// one with number n, or the lowest one left, with why it went ('plate', 'used' or 'lost'). Returns its tube, or null when
+// there was none to use.
+export function useOne(entry, date = localDate(), n = 0, why = 'used') {
+  const tubes = entryTubes(entry);
+  const tube = tubes.find(item => !item.state && (!n || item.n === n));
+  if (!(entry.left > 0) || !tube) return null;
+  // The tubes already gone keep their numbers, so the ones used before the planner kept any are written down now.
+  entry.used = [...tubes.filter(item => item.state).map(item => ({ n: item.n, date: item.date, why: item.why })), { n: tube.n, date, why }];
   entry.left -= 1;
-  entry.log.push({ date: today, text: `Used one container · ${entry.left} left` });
-  return true;
+  entry.log.push({ date, text: `${tubeLogs[why] ?? tubeLogs.used} ${tube.tag} · ${entry.left} left` });
+  return tube;
+}
+// Puts a tube back in the vault: the opposite of useOne, for a tap on the wrong one.
+export function putBack(entry, n, today = localDate()) {
+  const tubes = entryTubes(entry), tube = tubes.find(item => item.n === n && item.state);
+  if (!tube) return null;
+  entry.used = tubes.filter(item => item.state && item.n !== n).map(item => ({ n: item.n, date: item.date, why: item.why }));
+  entry.left += 1;
+  entry.log.push({ date: today, text: `Put ${tube.tag} back · ${entry.left} left` });
+  return tube;
 }
 
 export function bankAction(button, state, confirm) {
@@ -191,12 +209,13 @@ export function bankAction(button, state, confirm) {
   if (!entry) return null;
   const today = localDate();
   switch (button.dataset.bankAction) {
-    case 'use':
-      if (!useOne(entry, today)) return null;
-      return [`Logged one container used. ${entry.left} left.`, entry.id];
+    case 'use': {
+      const tube = useOne(entry, today);
+      return tube ? [`Logged ${tube.tag} as used. ${entry.left} left.`, entry.id] : null;
+    }
     case 'check-pass':
       entry.lastCheck = today;
-      entry.log.push({ date: today, text: 'Viability check passed' });
+      entry.log.push({ date: today, text: checkPassed });
       return ['Viability check logged.', entry.id];
     case 'check-fail':
       entry.lastCheck = today;
@@ -214,8 +233,8 @@ export function bankLogPage(state) {
   const sections = [['tracker', 'What is in the bank'], ['planner', 'How long it lasts'], ['codes', 'Culture codes']];
   return docLayout(toc('bank-log', 'Bank log sections', sections), `
   <section class="lab-section">
-    ${sectionHeading('banklog-tracker', '01 / LOG', 'What is in the bank', `Log the ${R.bank.vials} vault vials and the ${R.bank.slants} backup slants as two entries on banking day. A restart plate started in My grows logs its vial here; tap “Use one” for any other container you open.`)}
-    <p class="help">Each entry also shows in the <a href="#grows/lane-vault">Vault lane of My grows</a>, with the same three buttons, and its check or re-bank joins the outlook there when it comes due. Until a culture has entries here, “Banked today” on its vault’s row there adds its vials and backup slants in one tap.</p>
+    ${sectionHeading('banklog-tracker', '01 / LOG', 'What is in the bank', `Log the ${R.bank.vials} vault vials and the ${R.bank.slants} backup slants as two entries on banking day. A vial you plate or use in the grow planner is marked used here; tap “Use one” for any other container you open.`)}
+    <p class="help">Each entry is also in the <a href="#grows/lane-vault">Vault lane of the grow planner</a>, tube by tube under its number, and its check or re-bank shows under Today there when it comes due. <a href="#grows/add-vault">Bank a vault</a> there adds its vials and backup slants in one go.</p>
     ${bankTracker(state)}
   </section>
   <section class="lab-section">
@@ -223,9 +242,9 @@ export function bankLogPage(state) {
     ${bankPlanner()}
   </section>
   <section class="lab-section">
-    ${sectionHeading('banklog-codes', '03 / CODES', 'One code from vial to bucket', 'The same code goes on the vial, the jar, the grain bag and the batch in My grows, so every harvest traces back to its culture.')}
+    ${sectionHeading('banklog-codes', '03 / CODES', 'One code from vial to bucket', 'The same code goes on the vial, the jar, the grain bag and the batch in the grow planner, so every harvest traces back to its culture.')}
     <p>Write <strong>strain · passage · container · date</strong>, for example <code>${R.bank.label}</code>: strain ${R.parent.code} (${R.parent.name.toLowerCase()}, line 1), two transfers from the mushroom you cloned, water vial number 7, banked on that date. Each transfer adds one to the passage: a plate from a vial is P3, Jar A from that plate P4, Jar B P5, and the grain bag P6.</p>
-    <p class="chips"><a class="chip" href="#grows">My grows</a><a class="chip" href="#plan/restart">Restart from the vault</a><a class="chip" href="#culture-bank/labels">Labels that last</a></p>
+    <p class="chips"><a class="chip" href="#grows">Grow planner</a><a class="chip" href="#plan/restart">Restart from the vault</a><a class="chip" href="#culture-bank/labels">Labels that last</a></p>
   </section>`);
 }
 

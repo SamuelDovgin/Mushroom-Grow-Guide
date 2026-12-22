@@ -8,6 +8,16 @@ The audit describes the site at that commit. [Progress](#progress) lists what ha
 
 After the audit, on 2026-12-08 unless a date is given:
 
+- **The grow planner, rebuilt (2026-12-22)** (wins 1 and 3). My grows is called Grow planner now and leads the Grow menu, at the same address and with the same saved record. The next two items describe the board it replaced, which was cards of text about 13 phone screens long.
+  - **A shelf for each kind of container.** Six lanes follow the culture: Vault, Petri dishes, Liquid culture, Grain spawn, Buckets & bags, and Fruiting. Every container is drawn with the label you write on it: each dish, jar, bag and bucket, and each vault tube by its number. A dashed row in a lane is the next thing the route starts there.
+  - **A tile, then a drawer.** A tile says how many days since it was cloned, inoculated or mixed, and what comes next and when. A tap opens a drawer with the one step to record, its stages in pictures, a timeline, its labels, its harvest, and its recipe in grams. Any step can be put on the day it happened, and undone the same day.
+  - **＋ Add** takes anything by its picture, on the day it started, including grain in bags and a bucket already packed.
+  - **Today, a calendar, recipes and history.** The page opens on what needs you now and what comes next. The recipes give the ratio and the amounts for agar, broth, grain, both buckets and the vault, for as many as you say.
+  - **When to shake grain.** Each load gets a window to shake it, 7–14 days after inoculating. It is the one new number, from two growers' guides.
+  - **One record.** The run sheet on Today reads the planner: a task its batches or vault show done is done there, on that day, and what follows moves to match. Undo it on the board and it is open again. A task you mark by hand keeps your date.
+  - **Another day.** A page left open redraws when you come back to it on a new date.
+
+  In a browser at phone size (375 × 812), the board with a kit and two dishes on it is about 3 screens long, and one with nine open batches and two vault entries about 5.5. Nothing scrolls sideways from 320 to 1,440 px wide. Every control is at least 44 px on a touch screen, except the calendar's days, which are about 42 px wide on a phone. A record saved by the old board opens in the new one unchanged. It has not been tried on an iPhone.
 - **The grow planner, first version** (win 1). My grows is the planner now, at the same address. Each batch is a card that gives its stage, the day count and what to expect next, with dates. A bucket's card has a weigh-out sheet: the handbook's grams beside the grams you weigh, with the targets following the pellets you actually used. Every card lists its windows and gram targets beside what you recorded, marked early, on time or late. One tap records the next stage with today's date, and can be undone the same day. The kit and buckets O1, O2, L1 and L2 wait as cards you start with one tap; starting the kit starts the run sheet's clock, and a bucket's card comes back for its next round once the batch is finished or lost. Each harvest keeps a flush number and a note, and the add form sits below the cards. Grain jars became batches of their own in the second pass, below. Still to build: the run sheet reading its bucket rows from the batches, and the planner's outlook on the home page.
 - **The stage board** (win 1, second pass). My grows is now a board like your microgreen planner's. It has six lanes: Not started, Prep, Growing, Ready, Fruiting and Vault. Each batch is one card in the lane for where it stands, and one tap moves it to the next lane.
   - **More kinds of card.** Each bucket's grain jars, Jar A and Jar B, and the clone, clean-up and restart plates have cards like the kit's and the buckets'. Each vault entry has a card with the Bank log's three buttons.
@@ -43,9 +53,9 @@ So the site explains a grow much better than it helps you run one. A grow planne
 
 | # | Change | What you get | Size | Status |
 |---|---|---|---|---|
-| 1 | Build the grow planner | One screen with every batch: its recipe in grams, what you weighed, what to expect and when, and one button for the next move | Large | Built, as a stage board with grain jars, broth, plates and the vault, and a picture on every card; the run sheet's bucket rows and the home page outlook are next |
+| 1 | Build the grow planner | One screen with every batch: its recipe in grams, what you weighed, what to expect and when, and one button for the next move | Large | Built, and rebuilt on December 22 as a picture of every container, by kind; the home page outlook is still your call |
 | 2 | Finish the move to 2-gallon buckets | Every page, calculator and expected date agrees with the handbook | Medium | Started: the calculators and the grain |
-| 3 | Keep one record, not two | Logging "packed" or "pins" once updates both the batch and the run sheet, and optional tasks can be skipped | Medium, built with 1 | Started: optional tasks can be skipped, starting the kit starts the run sheet's clock, and banking or a restart in My grows writes the Bank log |
+| 3 | Keep one record, not two | Logging "packed" or "pins" once updates both the batch and the run sheet, and optional tasks can be skipped | Medium, built with 1 | Done: the run sheet reads what the planner records, the planner and the Bank log share the vault, and optional tasks can be skipped |
 | 4 | Put "Where you are" first on the home page (*your call*) | Today's task on the first phone screen instead of the eleventh | Small | Waiting on your call |
 | 5 | Fix the forms for a phone | No zoom on every field, your batches above the add form, wording that fits a kit | Small | Done in the preview; not yet tried on an iPhone |
 | 6 | Make backups safe to restore and harder to forget | A restore that merges, no silent overwrite between two tabs, and a reminder tied to new entries instead of a 30-day clock | Medium | Not started |
@@ -59,7 +69,7 @@ Small is about an hour of work, medium is one sitting, and large is two or three
 
 ## The grow planner
 
-The first version was built on December 8 as My grows upgraded, and a second pass the same day made it a stage board (see [Progress](#progress)). What follows is the design it was built from. Where the build differs or stops short, a line beginning **Built:** says how, as the board stands now.
+The first version was built on December 8 as My grows upgraded, and a second pass the same day made it a stage board (see [Progress](#progress)). What follows is the design it was built from. Where the build differs or stops short, a line beginning **Built:** says how, as that board stood. It was rebuilt on December 22, and [Progress](#progress) says what changed.
 
 ### What it is
 
@@ -209,11 +219,11 @@ Today's run sheet and My grows are separate records, and it shows:
 
 The fix for the first two is for the run sheet to read its bucket rows from the batches. Packing O1 in the planner ticks "Pack O1" on the run sheet.
 
-**Built:** starting the kit from its card starts the run sheet's clock, or takes the clock's date when it is already running. The bucket rows are not joined yet: the run sheet still has its own rows for bucket 1 and bucket 2. The board and the Bank log are one record: "Banked today" on the vault's row writes the two bank entries, a restart plate logs its vial as used, and a vault card's buttons are the Bank log's own.
+**Built:** starting the kit from its card starts the run sheet's clock, or takes the clock's date when it is already running. Since December 22 the run sheet also reads every other task the planner can show: pins, clone day, the picks, the clean-up, banking, Jar B, the grain, and buckets 1 and 2 as the first two you pack, whichever they are. The board and the Bank log are one record: "Banked today" on the vault's row writes the two bank entries, a restart plate logs its vial as used, and a vault card's buttons are the Bank log's own.
 
 ### Where it lives
 
-You chose on December 8 to make the planner the new face of My grows rather than a 30th page, and it was built that way. The address stays `#grows`, the data stays where it is, and old links keep working. Today stays the dated run sheet, and the handbook's "Your four buckets" table reads from the same model. The menu still calls the page "My grows", under Records. Whether it becomes "Grow planner" and moves under Grow is *your call*.
+You chose on December 8 to make the planner the new face of My grows rather than a 30th page, and it was built that way. The address stays `#grows`, the data stays where it is, and old links keep working. Today stays the dated run sheet, and the handbook's "Your four buckets" table reads from the same model. Since December 22 the menu calls it "Grow planner" and lists it first under Grow.
 
 ### First version, and later
 
@@ -247,7 +257,7 @@ Later:
 - Expected against actual, per flush and per bucket, feeding the handbook's targets.
 - Batch cost filled in from the shopping list's prices.
 - Photos, kept in IndexedDB rather than in the `localStorage` record.
-- A calendar file (`.ics`) of the expected windows, for reminders.
+- A calendar file (`.ics`) of the expected windows, for reminders. The planner has a calendar view since December 22, on the page only.
 - A printable pack-day card with the weigh-out sheet.
 
 ### Done when
@@ -255,7 +265,7 @@ Later:
 - Adding O1 takes one tap and no typing. *Met.*
 - Pack day takes five weights, entered on a phone without the page zooming. *Met in the preview: you type four and the sheet adds up the hydrated pellets. Not yet tried on an iPhone.*
 - Every card says what is expected next and whether the batch is early, on time or late. *Met.*
-- Logging a pick updates the flush total, the percentage of target and the run sheet. *Partly: the flush total and whether it is under, on or over target, and the biological efficiency. The run sheet is not updated.*
+- Logging a pick updates the flush total, the percentage of target and the run sheet. *Partly: the flush total and whether it is under, on or over target, and the biological efficiency. The run sheet reads the first pick, since December 22.*
 - No number in the handbook's "What to record" table is sent to Notes. *Partly: the substrate, spawn and packed grams have fields. The heat step, the room's temperature and humidity, and the soak still go to Notes.*
 - A backup saved before the change restores after it. *Met, with a test.*
 - Every step from the clone plates to the vault has a card that says when it is ready. *Met for both cultures.*
@@ -384,18 +394,18 @@ Two of its 85 checks are unticked:
 
 The dates come from the run sheet for a kit that arrives on December 9.
 
-1. **This week, while the kit fruits.** The phone fields and the four small bugs are done. The planner is built too, as a stage board, so the kit's picks have somewhere to go and the plates, the jars and the vault have rows waiting. Still to do: a first try of the board on your iPhone, win 9, and the home page change if you agree to it.
-2. **Before the first grain jars, about January 22.** Win 2, and the rest of win 3: the run sheet reading its bucket rows from the batches. Grain jars already have their cards, and lion's mane has its rows.
+1. **This week, while the kit fruits.** The phone fields and the four small bugs are done. The planner is built too, so the kit's picks have somewhere to go and the plates, the jars and the vault have places waiting. Still to do: a first try of it on your iPhone, win 9, and the home page change if you agree to it.
+2. **Before the first grain jars, about January 22.** Win 2. Win 3 is done, and grain and lion's mane have their places on the board.
 3. **Before the first bucket is packed, about February 12.** Try the weigh-out sheet on a phone at the bench, and do win 8 so the page opens there without a signal.
 4. **After the first bucket harvest, in March.** Expected against actual, the handbook's targets revised from your own numbers, then wins 6, 7, 10 and 11.
 
 ## Your calls
 
-1. Where the planner lives. Decided on December 8: My grows, upgraded.
+1. Where the planner lives. Decided on December 8: My grows, upgraded. It took the name Grow planner on December 22, when you asked for one.
 2. Whether "Where you are" moves to the top of the home page.
 3. Whether the publishing rule stops adding a home link for every new resource.
 4. Which lion's mane yield the planner shows: the handbook's 250–500 g or the model's higher figure. The first version shows the handbook's.
-5. Whether the menu lists the planner under Grow.
+5. Whether the menu lists the planner under Grow. It does since December 22; say so if you want it back under Records.
 
 ## How this was measured
 
