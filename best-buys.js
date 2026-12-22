@@ -31,6 +31,9 @@
 // 2-gallon pail, but a buyer's review photo shows its own Food Grade label.
 // A second pass on 2026-12-07 compared the 14 items still to buy against eBay and other sources. The eBay shoe-cover
 // seller and the tempting low-price Walmart alternative were opened to check shipping, seller feedback and item sales.
+// The step bit was added on 2026-12-22. Menards and Home Depot were read in the built-in browser the day before, and
+// Amazon's results and Harbor Freight's page came from the user's paste. Walmart had only outside sellers' bits with
+// four reviews or fewer, so none is listed. eBay wasn't checked.
 import { R } from './route.js';
 import { usd } from './journal.js';
 import { amazonBestBuys } from './amazon-best-buys.js';
@@ -39,6 +42,8 @@ const D = '2026-12-04';
 const D5 = '2026-12-05';
 const D6 = '2026-12-06';
 const D7 = '2026-12-07';
+const D21 = '2026-12-21';
+const D22 = '2026-12-22';
 // A listing kept from an earlier pass, at the price and date of its last check.
 const EARLIER = '2026-11-30';
 const money = cents => usd(cents / 100);
@@ -92,6 +97,8 @@ const menards = {
   lid: ['Encore Plastics snap-on lid', '1 white lid for 3½ and 5-gallon pails', 248, 'Menards', menardsAisle('encore-plastics-snap-on-bucket-lid/1130903/p-1444429978382-c-7113.htm'), D7]
 };
 export const menardsPair = money(menards.bucket[2] + menards.lid[2]);
+// Harbor Freight’s two-bit set, the step bit to buy in person. my-gear.js reads its price too.
+export const harborStepBits = ['Warrior titanium step drill set', '2 bits, 3/16–⅞ in and ¼–1⅜ in, SKU 96275', 1999, 'Harbor Freight', 'https://www.harborfreight.com/2-piece-titanium-nitride-coated-high-speed-steel-step-drills-96275.html', D22];
 // Amazon’s cheapest lid, each.
 const [, , , amazonLidCents, , , { units: amazonLidUnits }] = amazonBestBuys['bucket-lid'].cheap;
 
@@ -369,6 +376,13 @@ const bucketFruiting = ['Bucket and fruiting', [
     ['U.S. Plastic 2-gallon bucket and lid', 'white HDPE bucket #18103 and lid #18105', 802, 'U.S. Plastic', 'https://www.usplastic.com/catalog/item.aspx?itemid=149532', D, 'FDA-compliant resin, at $8.02 a set before shipping.'],
     ['Leaktite 2 gal white paint bucket', '1 bucket, no lid', 398, 'Home Depot', 'https://homedepot.com/p/Leaktite-2-Gallon-White-Paint-Bucket-2GL-WHITE-PAIL/202264039', D7, 'Rated 4.6★ from 614 and in stock nearby, but sold for paint, with no food-safe claim.'],
     ['ePackageSupply white 2 gallon bucket', '1 BPA-free HDPE bucket, no lid', 495, 'ePackageSupply', 'https://epackagesupply.com/products/white-2-gallon-bucket-1-count', D, 'Lids and shipping extra; from search results.']
+  ] },
+  { need: 'A bit for the pail holes', pick: 'step-bit', why: `One bit drills both kinds of pail: ${R.bucketPlan.oyster.holeIn} in holes for pearl oyster and ${R.bucketPlan.lion.holeIn} in holes for lion’s mane. It goes from ¼ to 1⅜ in by eighths, so it also has the ¼ in step for jar lids and ${R.bucketPlan.oyster.altIn} in, the handbook’s other oyster size. The listing names plastic, more people have rated it than any other step bit checked, and its ⅜ in shank fits an ordinary drill chuck. ZELCAN’s, first under “more checked”, has the same ten sizes for $2.70 less and would do this job too.`, alts: [
+    ['ZELCAN step drill bit', '1 bit, ¼ to 1⅜ in, ten sizes', 899, 'Amazon', 'https://www.amazon.com/dp/B0DV46VL1C', D22, 'The same ten sizes for $2.70 less, rated 4.4★ from about 4,900. A limited-time deal; it usually sells for $9.99. From search results, the listing covers acrylic and PVC as well as metal.'],
+    [...harborStepBits, `The one to buy in person: rated 4.5★ from 5,481, and in stock for pickup when checked. The smaller bit has the ${R.bucketPlan.oyster.holeIn} in step and the bigger one the ${R.bucketPlan.lion.holeIn} in step. $8.30 more than the pick.`],
+    ['NEIKO 10174A step drill bit', '1 bit, ¼ to 1⅜ in, ten sizes, ¼ in hex shank', 1240, 'Amazon', 'https://www.amazon.com/dp/B089T8HJHF', D22, 'The pick’s sizes on a quick-change shank, if all you have is an impact driver: 71¢ more, rated 4.3★ from about 5,700.'],
+    ['Performax titanium step drill bits', '2 bits, ¼–1⅜ in and 3/16–⅞ in, ¼ in hex shanks, SKU 2361532', 2999, 'Menards', 'https://www.menards.com/main/tools/power-tool-accessories/drill-bits-accessories/performax-reg-titanium-step-drill-bit-set-2-piece/xsdb02/p-1493878894948-c-10079.htm', D21, `The same two ranges as Harbor Freight’s set for $10 more; Tinley Park had four in stock. Menards’ cheaper step bit sets stop at ¾ in, too small for the ${R.bucketPlan.lion.holeIn} in holes.`],
+    ['Southwire step drill bit', '1 bit, ¼ to 1⅜ in, #58297240', 3851, 'Home Depot', 'https://www.homedepot.com/p/Southwire-1-4-in-1-3-8-in-Step-Drill-Bit-58297240/315606089', D21, 'More than three times the price, rated 3.8★ from only 4.']
   ] },
   { need: 'Hardwood pellets', pick: 'hardwood', per: [40, 'a pound'], why: `The cheapest 40 lb bag found, in stock at the Tinley Park store and tested to PFI premium standards: enough for ${40 / R.bucket.pelletsLb} five-gallon buckets. Amazon’s pellets cost about four times as much a pound or more. The brand varies, so check the bag says hardwood with no additives.`, alts: [
     ['Tractor Supply hardwood fuel pellets', '40 lb, unbranded', 679, 'Tractor Supply', 'https://www.tractorsupply.com/tsc/product/wood-fuel-pellets-40-lb-3195163', D, 'The earlier pick, at a store’s price. Tractor Supply’s staff say some bags are a hardwood blend that can include pine, depending on the region.'],
