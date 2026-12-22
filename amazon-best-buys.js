@@ -11,7 +11,8 @@
 // and from the pages they pasted next, a three-pack with free delivery became the bucket best value. Those pages
 // named it only in a carousel, without its ASIN or stars, so its link is the six-pack size of the same listing. On 2026-12-07
 // the 2-gallon pick moved to Lowe’s, so the six-pack that had been the pick became that row’s Amazon best value.
-// The step bit was added on 2026-12-22 from the results page the user pasted, which rounds big counts: 18400 is its 18.4K.
+// The step bit was added on 2026-12-22 from the results page the user pasted, which rounds big counts: 4900 is its 4.9K.
+// The cart they pasted later that day showed its delivery is free.
 export const amazonBestChecked = '2026-12-04';
 
 export const amazonBestBuys = {
@@ -144,7 +145,7 @@ export const amazonBestBuys = {
     cheap: ['B0FQFB9P65', 'MKS Plastics 2-gallon food-grade buckets', '4 pails with lids', 2199, 4.3, 564, { units: 4, ship: 999 }]
   },
   'step-bit': {
-    value: ['pick', 4.5, 18400, { note: 'Rated as of December 22; Amazon rounds the count. Free delivery, and it usually sells for $13.99.' }],
+    value: ['pick', 4.4, 4900, { note: 'Rated as of December 22; Amazon rounds the count. A limited-time deal with free delivery; it usually sells for $9.99.' }],
     cheap: ['B0FNQ2D5W7', 'Uenhoy step drill bit', '1 bit, ¼ to 1⅜ in, ten sizes', 749, 3.5, 23, { priceChecked: '2026-12-22', note: 'Names plastic sheet, but the ratings are few and middling. Rated as of December 22.' }]
   },
   hardwood: { value: ['B0FMSCTH96', 'Kingsford Craftsmoke wood pellets', '20 lb hickory and oak, no added oils', 1357, 4.7, 277, { units: 20 }], cheap: 'same' },
