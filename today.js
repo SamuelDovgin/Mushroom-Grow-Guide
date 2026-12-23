@@ -3,6 +3,7 @@
 // planner's record shows done is read from there (planOf in planner-model.js).
 import { R, schedule } from './route.js';
 import { runSheet, nextTasks, loopDates } from './calc.js';
+import { backupFrom } from './backup.js';
 import { localDate, displayDate, renderCare, escape } from './journal.js';
 import { planOf } from './planner-model.js';
 import { sectionHeading, toc, docLayout } from './ui.js';
@@ -36,7 +37,7 @@ export const loopText = {
   restart: ['Restart Jar A from the vault', `Every ${R.working.jarAMonths} months: one vault vial, then a plate, then a new Jar A. Plate the vial from the grow planner’s vault, which marks it used in the bank log.`, '#plan/restart', `Every ${R.working.jarAMonths} months`],
   slants: ['Yearly check and fresh slants', `Open one extra vial to check it, and make ${R.bank.slants} fresh backup slants.`, '#plan/year', 'Once a year'],
   rebank: ['Re-bank', `Every ${R.bank.renewYears} years: revive a vial, clean it up on a plate, and cut a new vault.`, '#plan/year', `Every ${R.bank.renewYears} years`],
-  backup: ['Save a backup file', 'Records, then “Save a backup file”. It keeps the bank log and harvests safe beyond this browser.', '#records/backup', 'About once a month']
+  backup: ['Export a backup file', 'A copy of everything you record here, which brings it all back if this browser loses it.', '#records/backup', `${R.backupDays} days after the last one, if anything has changed`]
 };
 
 // The planner's lane each task is recorded in, and each job that repeats.
@@ -56,8 +57,8 @@ function row(item, plan) {
     return `<li class="run-row is-${item.status}" id="today-${item.id}-loop">
       <div class="run-date"><b>${displayDate(item.date)}</b><span class="status-pill ${item.status === 'late' ? 'late' : item.status === 'today' || item.status === 'soon' ? 'due' : ''}">${statusLabel[item.status]}</span></div>
       <div class="run-body"><h3>${title} <small>repeats</small></h3><p>${what}</p>
-        <p class="run-links"><a href="${href}">In the plan</a>${laneLink(loopLane[item.id])}${item.count ? ` · done ${item.count} ${item.count === 1 ? 'time' : 'times'}` : ''}</p></div>
-      <div class="run-action">${item.id === 'backup' ? '<a class="small-button" href="#records/backup">Back up now</a>' : `<button class="small-button" type="button" data-loop-done="${item.id}">Done today</button>`}</div>
+        <p class="run-links"><a href="${href}">${item.id === 'backup' ? 'Where to keep it' : 'In the plan'}</a>${laneLink(loopLane[item.id])}${item.count ? ` · done ${item.count} ${item.count === 1 ? 'time' : 'times'}` : ''}</p></div>
+      <div class="run-action">${item.id === 'backup' ? '<button class="small-button" type="button" data-backup-save>Export now</button>' : `<button class="small-button" type="button" data-loop-done="${item.id}">Done today</button>`}</div>
     </li>`;
   }
   const [title, what, done, [fixHref, fixText]] = taskText[item.id];
@@ -76,7 +77,7 @@ function row(item, plan) {
 
 export function runSheetList(state) {
   const plan = planOf(state, localDate());
-  const items = runSheet(plan, localDate(), state.backupAt);
+  const items = runSheet(plan, localDate(), backupFrom(state));
   const open = items.filter(item => !item.done && !item.skipped);
   const done = items.filter(item => item.done || item.skipped);
   return `<ol class="run-list">${open.map(item => row(item, plan)).join('')}</ol>
@@ -97,7 +98,7 @@ export function todayPage(state) {
       <p class="help">Day 1 is the kit’s arrival. The kit fruits in ${R.timing.kitHarvest} while the bench gets ready, clone day is about day 10, and your own first bucket fruits about ${R.timing.bucketHarvest} in. <a href="#plan/order">Before then: the first order</a>.</p></section>
       <section class="lab-section">${sectionHeading('today-care', '', 'Daily care', 'Daily jobs for each batch in the <a href="#grows">grow planner</a> that has one, and anything expected now.')}${renderCare(state)}</section>`;
   }
-  const upcoming = nextTasks(plan, localDate(), 3, state.backupAt);
+  const upcoming = nextTasks(plan, localDate());
   return docLayout(toc('today', 'Today sections', sections), `
     <section class="lab-section">
       ${sectionHeading('today-sheet', '01 / RUN SHEET', 'Every dated task', `Counted from ${displayDate(plan.arrival)}. What you record in the grow planner is done here too, and everything after it moves to match.`)}
@@ -116,7 +117,7 @@ export function todayPage(state) {
 
 export function homeTasks(state) {
   if (!state.plan.arrival) return '';
-  return nextTasks(planOf(state, localDate()), localDate(), 3, state.backupAt).map(item => {
+  return nextTasks(planOf(state, localDate()), localDate()).map(item => {
     const title = item.kind === 'loop' ? loopText[item.id][0] : taskText[item.id][0];
     const href = item.kind === 'loop' ? loopText[item.id][2] : `#today/${item.id}`;
     return `<li class="is-${item.status}"><a href="${href}"><b>${displayDate(item.date)}</b><span>${title}</span></a></li>`;

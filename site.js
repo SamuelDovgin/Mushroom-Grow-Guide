@@ -13,7 +13,7 @@ export const routeData = {
   today: ['Today', 'Your dated run sheet: every task on the route from the day the kit arrives, and the daily care for each batch.', 'Today', '2026-12-05'],
   'bucket-plan': ['Bucket handbook', 'Your living document for pearl oyster and lion’s mane in reusable buckets: your setup, the recipe, every step from pellets to the last flush, cleaning, and the records that revise it.', 'Bucket handbook', '2026-12-08'],
   'fruiting-chamber': ['Shelf fruiting chamber', 'Cover a wire rack of its own and humidify it so your buckets fruit in steady, humid air: what it has to hold, which enclosure, the build, the settings, the daily routine, and the safety rules that come with a humid box indoors.', 'Fruiting chamber', '2026-12-20'],
-  records: ['Records', 'Everything you log, in one place, and the backup file that keeps it safe beyond this browser.', 'Records and backup', '2026-12-01'],
+  records: ['Records', 'Everything you log, in one place, and the backup file that brings it all back if this browser loses it.', 'Records and backup', '2026-12-23'],
   grows: ['Grow planner', 'Every dish, vial, jar, bag and bucket you have: where it is now, and when it’s ready.', 'Grow planner'],
   'bank-log': ['Bank log', 'The vault and slants you have made, what is left, and when each check or re-bank is due.', 'Bank log', '2026-12-02'],
   purchase: ['Shopping list', 'Four versions of your list, from making nearly everything yourself to buying the hard parts. What you still need is highlighted, what you have or aren’t buying is greyed out, and the total is what’s left to buy.', 'Shopping list', '2026-12-07'],

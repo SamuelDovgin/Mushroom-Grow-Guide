@@ -907,7 +907,13 @@ body.has-return .footer{padding-bottom:5rem}
 .pc-label{font-size:12px;fill:var(--green);font-weight:700}
 .pc-name{font-size:10.5px;fill:var(--muted)}
 .records-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
-.file-pick{display:grid;gap:.4rem;margin-top:.8rem;font-weight:650;color:var(--forest)}
+/* A button that picks a file: the file box itself, unseen, over the whole of it. */
+.file-button{position:relative;overflow:hidden}
+.file-button>input{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}
+.file-button:has(:focus-visible){outline:3px solid #63834f;outline-offset:3px}
+#records-backup>.two+h3{margin-top:1.6rem}
+.backup-risks{margin:.5rem 0 .8rem;padding-left:1.2rem}
+.backup-risks>li+li{margin-top:.35rem}
 /* The grow planner (planner.js, planner-drawer.js, planner-add.js, planner-recipes.js). Six tinted lanes of picture
    tiles, two to a row on any screen; a panel for today above them; and one sheet for everything a tile opens, from the
    right on a wide screen and from the bottom on a phone. Each lane has its own tint, which its icon, its tiles' picture
@@ -959,6 +965,17 @@ body.has-return .footer{padding-bottom:5rem}
 .gp-soon span{flex:1;min-width:11rem}
 .gp-soon small{color:var(--muted);font-size:.85rem}
 .gp-soon a:hover span{text-decoration:underline}
+
+/* Where the backup stands, in one row under Today. */
+.gp-backup{display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface)}
+.gp-backup>div{flex:1;min-width:0;display:grid;line-height:1.35}
+.gp-backup strong{font-size:.95rem;color:var(--forest)}
+.gp-backup span:not(.gp-pic){font-size:.85rem;color:var(--muted)}
+.gp-backup a{display:inline-flex;align-items:center;min-height:44px;margin:-.8rem 0;padding:0 .3rem;margin-left:-.3rem;color:var(--forest)}
+.gp-backup .button{flex:none;min-height:44px;padding:0 1rem}
+.gp-backup.is-due{border-color:var(--gp-window);background:var(--gp-due)}
+.gp-backup.is-due span:not(.gp-pic),.gp-backup.is-due a{color:var(--gp-due-ink)}
+.gp-backup.is-due .button{background:var(--forest);color:#fff}
 
 /* The four views, as one segmented control. */
 .gp-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--sage);scroll-margin-top:.8rem}
@@ -1124,9 +1141,9 @@ body.has-return .footer{padding-bottom:5rem}
 
 /* What just happened, at the foot of the screen for a few seconds. */
 #view:has(>.gp-page)>.status{min-height:0;margin:0}
-#view:has(>.gp-page)>.status:not(:empty){position:fixed;z-index:35;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.8rem;width:max-content;max-width:min(34rem,100vw - 1.5rem);padding:.7rem .9rem;border:0;border-radius:12px;background:var(--forest);color:#fff;font-size:.93rem;line-height:1.4;box-shadow:0 10px 30px rgb(23 56 44 / .35);transform:translateX(-50%)}
-#view:has(>.gp-page)>.status .small-button{flex:none}
-.has-return #view:has(>.gp-page)>.status:not(:empty){bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4rem)}
+.toast{position:fixed;z-index:35;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.8rem;width:max-content;max-width:min(34rem,100vw - 1.5rem);padding:.7rem .9rem;border:0;border-radius:12px;background:var(--forest);color:#fff;font-size:.93rem;line-height:1.4;box-shadow:0 10px 30px rgb(23 56 44 / .35);transform:translateX(-50%)}
+.toast .small-button{flex:none}
+.has-return .toast{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4rem)}
 
 /* The sheet. */
 html:has(.gp-sheet[open]){overflow:hidden}
@@ -1146,7 +1163,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-close:hover{background:var(--sage)}
 .gp-sheet-status:not(:empty){padding:.65rem 1.2rem;background:var(--gp-ok);color:var(--gp-ok-ink);font-size:.93rem;font-weight:600;line-height:1.4}
 .gp-sheet-status.is-problem{background:var(--gp-late);color:var(--gp-late-ink)}
-.gp-sheet-status,.gp-sheet-body,#view:has(>.gp-page)>.status{overflow-wrap:break-word}
+.gp-sheet-status,.gp-sheet-body,.toast{overflow-wrap:break-word}
 .gp-sheet-body{flex:1;min-height:0;padding:1rem 1.2rem calc(max(2rem,env(safe-area-inset-bottom)) + var(--gp-keys,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .gp-sheet-body>*+*{margin-top:1rem}
 .gp-sheet-body h3{font-size:1.05rem}
@@ -1339,7 +1356,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 }
 @media (pointer:coarse){
   .gp-lane-add{width:44px;height:44px}
-  .gp-add,.gp-sheet .button,.gp-tabs>a,.gp-soon a,.gp-undo,.gp-to-labels,.gp-sheet .small-button,.gp-prep>li>label,.gp-check{min-height:44px}
+  .gp-add,.gp-sheet .button,.gp-tabs>a,.gp-soon a,.gp-undo,.gp-to-labels,.gp-sheet .small-button,.gp-prep>li>label,.gp-check,.toast .small-button,#records-backup .button{min-height:44px}
   .gp-soon a,.gp-prep>li>label,.gp-check{align-items:center}
   .gp-prep input,.gp-check input{margin-top:0}
 }

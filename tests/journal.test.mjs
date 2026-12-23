@@ -6,7 +6,7 @@ import { withDefaults, displayDate, grams, growForm, renderCare, saveJournal, us
 import { growsPage } from '../planner.js';
 import { plannedBatches, rangeOf, recipeFor } from '../planner-model.js';
 import { applyGrowAction, applyPrepTick } from '../planner-moves.js';
-import { backupJson, parseBackup } from '../records.js';
+import { backupJson, backupStamp, parseBackup } from '../backup.js';
 import { bucketPlanPage } from '../bucket-plan.js';
 import { bankLogPage, saveBank } from '../bank-log.js';
 import { trialsPage } from '../trials.js';
@@ -285,6 +285,7 @@ test('the planner’s fields survive an edit and a backup file', () => {
   for (const field of ['waterG', 'spawnG', 'packedG', 'targets', 'undo', 'harvests']) assert.deepEqual(o2[field], before[field], field);
   assert.equal(o2.notes, 'Edited');
   const [restored] = parseBackup(backupJson(state));
+  Object.assign(state, backupStamp(state));
   assert.deepEqual(restored, state);
   assert.deepEqual(restored.grows[0].harvests.map(({ flush, note }) => [flush, note]), [[3, 'Side pin']]);
   assert.equal(restored.version, 1);
@@ -310,6 +311,7 @@ test('everything the board saves survives a backup file, and the restored board 
   assert.deepEqual([state.bank[0].source, jarA.role, jarA.source, jarA.prepared, grain.bucket, grain.vessel, grain.control, grain.shaken, grain.prep, grain.ready, o1.undo.also[0].id, plate.undo.tube, state.bank[0].used.length],
     [cleanup.id, 'jarA', cleanup.id, today, S.buckets[0], 'bag', true, today, ['soak'], today, grain.id, { id: state.bank[0].id, n: 1 }, 1]);
   const [restored] = parseBackup(backupJson(state));
+  Object.assign(state, backupStamp(state));
   assert.deepEqual(restored, state);
   assert.equal(growsPage(restored), growsPage(state));
   for (const grow of state.grows) assert.equal(drawer(restored, restored.grows.find(item => item.id === grow.id)).body, drawer(state, grow).body, grow.name);

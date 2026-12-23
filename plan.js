@@ -379,7 +379,7 @@ export function planPage(state = { trials: [] }) {
   <section class="sg-section" id="plan-records">
     <h2>Record and back up</h2>
     <p class="sg-intro">Your records are the only direct evidence this route will ever have.</p>
-    <ul class="sg-todo"><li>Log every load of grain jars and every bucket in the <a href="#grows">grow planner</a>, which keeps its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: a vial you plate or use in the grow planner is marked used there too.</li><li>Save a <a href="#records/backup">backup file</a> at least once a month. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
+    <ul class="sg-todo"><li>Log every load of grain jars and every bucket in the <a href="#grows">grow planner</a>, which keeps its culture code and transfer count, and weigh every pick.</li><li>Keep the <a href="#bank-log">bank log</a> current: a vial you plate or use in the grow planner is marked used there too.</li><li>Export a <a href="#records/backup">backup file</a> when the grow planner says it’s time: ${R.backupDays} days after your last one, once anything has changed. The browser alone is not a safe place for years of records.</li><li>Run the <a href="#trials">trials</a> when a question matters to you.</li></ul>
   </section>
 
   <section class="sg-section sg-sources" id="plan-sources">

@@ -70,7 +70,7 @@ const stages = [
     Object.keys(energySources).join(' ')],
   ['fix', 'Fixing problems', 'Sources the Fix page added for contamination and disease.', ''],
   ['background', 'Background', 'General guides, the photo credit, and sources not tied to one step. Nothing the guide has cited is dropped.',
-    'florida cornell utah reddit repeatGrowVideo photo']
+    'florida cornell utah reddit repeatGrowVideo webkitStorage photo']
 ];
 
 // Kinds, judged from where a source is published. First matching rule wins.

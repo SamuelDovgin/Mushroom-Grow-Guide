@@ -188,13 +188,17 @@ export function startPlanner({ state, view, persist, redraw }) {
     redraw();
     showView(current);
   }
-  // The planner's own message on the page, at the bottom of the screen for a few seconds, with Undo where there is one.
+  // A message at the foot of the screen for a few seconds, with Undo where there is one. It lies in the page's status
+  // line, which keeps its own place, so nothing on the page moves.
   let toastTimer = 0;
   function toast(message, undo = '') {
     const line = view.querySelector('[data-page-status]');
     if (!line) return;
-    line.textContent = message;
-    if (undo) line.insertAdjacentHTML('beforeend', ` ${undo}`);
+    const bar = document.createElement('span');
+    bar.className = 'toast';
+    bar.textContent = message;
+    if (undo) bar.insertAdjacentHTML('beforeend', ` ${undo}`);
+    line.replaceChildren(bar);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { if (line.isConnected && !line.contains(document.activeElement)) line.textContent = ''; }, toastSeconds * 1000);
   }
@@ -483,6 +487,8 @@ export function startPlanner({ state, view, persist, redraw }) {
 
   return {
     sync, arrive, showView, newDay,
+    // A message about all the records, such as a backup's, on any page: the page drawn again where it was, then the message.
+    tell(message, undo = '') { refresh(); toast(message, undo); },
     view: () => current,
     contains: element => sheet.contains(element),
     // Leaving for another page closes the sheet and leaves the address alone, since it has already moved on.

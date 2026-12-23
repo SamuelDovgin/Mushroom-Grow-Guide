@@ -5,7 +5,7 @@ import { currentStage, harvestTotals } from './calc.js';
 import { displayDate, grams, isBucketGrow, localDate, yieldOf } from './journal.js';
 import { homeTasks } from './today.js';
 import { planOf } from './planner-model.js';
-import { backupNotice } from './records.js';
+import { backupNotice } from './backup.js';
 import { checkDue, nextBankCheck } from './bank-log.js';
 import { orderTotal, money, catalog } from './cart.js';
 import { link } from './tools.js';
@@ -67,7 +67,7 @@ const topics = () => [
   ['bucket', 'Grow and fix', 'What to do today, how to pack and fruit the bucket, and what went wrong when something does.', ['#today', 'Today’s run sheet'],
     [['Grow planner', '#grows'], ['Bucket handbook', '#bucket-plan'], ['Shelf fruiting chamber', '#fruiting-chamber'], ['Fix a problem', '#fix'], ...fixStages.filter(([id]) => ['plate', 'fruiting'].includes(id)).map(([id, title]) => [`Fix: ${title.toLowerCase()}`, `#fix/${id}`]), ['My setup', '#setup'], ['Size a bucket', '#calculators/bucket'], ['Suggest a spawn rate', '#substrate-energy/suggestion']]],
   ['jar', 'Your records', 'What each batch gave, traced to its culture; the vault tube by tube, trials, the decisions behind the plan and a backup file.', ['#records', 'Records'],
-    [['Finished batches', '#grows/history'], ['Your vault, tube by tube', '#grows/lane-vault'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Save a backup file', '#records/backup']]]
+    [['Finished batches', '#grows/history'], ['Your vault, tube by tube', '#grows/lane-vault'], ['Bank log', '#bank-log'], ['Trials', '#trials'], ['Decision log', '#decision-log'], ['Export a backup file', '#records/backup']]]
 ];
 
 // The big card at the top of home: the whole guide in the order a grower uses it, six stops, each
@@ -189,7 +189,7 @@ export function homePage(state) {
         <p class="eyebrow">YOUR NUMBERS</p>
         <h3>From your records</h3>
         <dl class="metrics home-numbers">${numbers(state).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        ${backup ? `<p class="callout warn">${backup} <a href="#records/backup">Save a backup file</a></p>` : ''}
+        ${backup ? `<p class="callout warn">${backup} <a href="#records/backup">Export a backup file</a></p>` : ''}
       </article>
     </section>
     <section class="home-block home-decided" aria-labelledby="decided-title">

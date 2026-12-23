@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { R } from '../route.js';
 import { saveJournal, withDefaults } from '../journal.js';
 import { bankAction, entryTubes, saveBank } from '../bank-log.js';
-import { parseBackup } from '../records.js';
+import { backupJson, parseBackup } from '../backup.js';
 import { growsPage } from '../planner.js';
 import { addSheet, labelFields } from '../planner-add.js';
 import { countOn, nextLabel, shortTags } from '../planner-labels.js';
@@ -71,7 +71,7 @@ test('labels outlive every other change: a step and its undo, the Edit form, the
   const [entry] = state.bank;
   saveBank(state, { id: entry.id, values: { strain: entry.strain, code: entry.code, type: 'water', count: '20', left: '20', generation: '2', banked: entry.banked, location: 'door', notes: '' } });
   assert.deepEqual([entry.location, entry.labels], ['door', { 1: 'first vial' }]);
-  const [restored] = parseBackup(JSON.stringify(state));
+  const [restored] = parseBackup(backupJson(state));
   assert.deepEqual([restored.grows[0].labels, restored.bank[0].labels], [labels, { 1: 'first vial' }]);
 });
 

@@ -27,7 +27,8 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | The plan and its illustrations | `plan.js`, `plan-art.js` |
 | Current pearl oyster and lion’s mane bucket plan | [bucket-plan.js](bucket-plan.js) for the steps, [route.js](route.js) (`R.bucketPlan`) for the recipe, dimensions and hole patterns, and [bucket-holes.js](bucket-holes.js) for other bucket sizes, every species’ hole verdict and the hole trial numbers |
 | Substrate energy explorer (`#substrate-energy`) | `substrate-energy.js` (page), `energy-model.js` (model), `energy-data.js` (parameters and evidence rows), `energy-charts.js` (charts), `sources-energy.js` (its sources); tests in `tests/energy.test.mjs` |
-| Run sheet, journal, bank log, trials, backup | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
+| Run sheet, journal, bank log, trials, Records page | `today.js`, `journal.js`, `bank-log.js`, `trials.js`, `records.js` |
+| Backup | `backup.js` (what the file holds, when one is due, reading it back), and the Backup part of `app.js` (the share sheet or download, restore and its undo); buttons on the Grow planner, Records and Today; tests in `tests/backup.test.mjs` |
 | Grow planner (`#grows`) | `planner.js` (the page: Today, the board's lanes and tiles, the calendar and the history), `planner-drawer.js` (the drawer a tile opens), `planner-add.js` (the ＋ Add forms), `planner-labels.js` (the boxes for what you wrote on each container, and counting on from one label to the next), `planner-recipes.js` (ratios, amounts and prep lists), `planner-words.js` (its wording, dates and bars), `planner-art.js` (its pictures), `planner-moves.js` (every change it saves), `planner-model.js` (each batch's lane, containers, windows and standing, what it was made from, and which run sheet tasks the record shows done; pure) and `planner-app.js` (its sheet, forms and addresses in the browser); tests in `tests/planner*.test.mjs` and `tests/journal.test.mjs` |
 | Pure calculations | `calc.js` (covered by `tests/`) |
 | Fix page and bench cards | `fix.js`, `session-cards.js` |
@@ -36,7 +37,7 @@ Every number on the route lives in `route.js` (`R`, `schedule`, `rules`, `firstO
 | Paper Archive and local literature workflow | [Paper archive guide](research/paper-archive/README.md) and `$mycology-paper-summary` |
 | Research archive | `research/` — additive only; see `research/README.md`, [10 · Frontier scan](research/10_frontier_and_upkeep/README.md), and [11 · Mycology frontiers and field notes](research/11_myco_frontiers_and_field_notes/README.md) |
 
-Records (journal, bank log, run sheet, trials) are saved in the browser. The Records page saves and restores a backup file.
+Records (journal, bank log, run sheet, trials, shopping list) are saved in the browser, as one object. The Grow planner and the Records page export it as a backup file and restore it.
 
 ## Improving the site
 

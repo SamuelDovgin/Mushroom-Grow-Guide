@@ -17,7 +17,7 @@ import { startPlanner } from './planner-app.js';
 import { growsAction } from './planner.js';
 import { refreshRecipe } from './planner-recipes.js';
 import { applyTrialAction } from './trials.js';
-import { backupJson, backupFileName, parseBackup } from './records.js';
+import { backupFileName, backupJson, backupStamp, holdings, parseBackup } from './backup.js';
 import { routeData, siteMap, primaryNav, navLabel, groupOf, groupHome, parseHash, anchorPrefix, documentRoutes } from './site.js';
 import { renderPage, cardIds, readCount } from './pages.js';
 import { parsePlace, lastKey } from './resume.js';
@@ -129,6 +129,7 @@ function render({ navigate = false, message = '' } = {}) {
     if (route === 'purchase') refreshPurchasePage(view, state.purchaseQuantities);
     if (route === 'culture-bank') initLifeChart(view);
     if (route === 'substrate-energy') initEnergyPage(view, state);
+    if (route === 'records') view.querySelector('[data-backup-undo]').hidden = !replaced;
   } else {
     tocTargets = [];
     renderHome();
@@ -156,7 +157,9 @@ function refreshAnyTool(form) {
   else refreshTool(form, state);
 }
 
+let replaced = null;   // what the last restore replaced, for its Undo, until anything else is saved
 function persist() {
+  replaced = null;
   if (saveState(state)) return '';
   return ' Browser storage is unavailable. Changes will last until you close or reload this page.';
 }
@@ -170,7 +173,7 @@ function redrawBank(message = '', focusId = '') {
   (focus?.querySelector('h3') ?? status)?.focus({ preventScroll: Boolean(focus) });
 }
 
-/* ---------- Run sheet, trials, backup, printing ---------- */
+/* ---------- Run sheet, trials, printing ---------- */
 function rerender(message, focusSelector) {
   const y = window.scrollY;
   render({ message });
@@ -203,39 +206,72 @@ function trialAction(action) {
   rerender(message + (message ? persist() : ''), id ? `#trial-${id} h3` : '');
 }
 
-function saveBackup() {
-  state.backupAt = localDate();
-  const notice = persist();
-  const blob = new Blob([backupJson(state)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+/* ---------- Backup ---------- */
+// What it did, at the foot of the screen, clear of the "Back to" button, whichever page you are on.
+function tellBackup(message, undo = '') {
+  planner.tell(message, undo);
+  view.querySelector('[data-backup-save]')?.focus({ preventScroll: true });
+}
+
+function download(file) {
   const a = document.createElement('a');
-  a.href = url;
-  a.download = backupFileName();
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  rerender(`Backup file saved as ${backupFileName()}. Keep it somewhere that is backed up.` + notice);
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 
-function loadBackup(input) {
-  const file = input.files?.[0];
+// An iPhone or iPad only shows a download when the site was opened from a home-screen icon, and saves nothing. So there
+// the file goes to the share sheet, where Save to Files is, and which says whether it went anywhere: the records are
+// marked as backed up only when it did. Only those two have navigator.standalone.
+let exporting = false;
+async function exportBackup() {
+  if (exporting) return;
+  const now = new Date(), stamp = backupStamp(state, now);
+  const file = new File([backupJson(state, now)], backupFileName(now), { type: 'application/json' });
+  const shares = 'standalone' in navigator && navigator.maxTouchPoints > 1 && Boolean(navigator.canShare?.({ files: [file] }));
+  exporting = true;
+  try {
+    if (shares) await navigator.share({ files: [file] });
+    else download(file);
+  } catch (error) {
+    if (error.name === 'AbortError') return tellBackup('Not exported: the file wasn’t saved. Tap Export again and choose Save to Files.');
+    download(file);
+    return tellBackup('Not saved yet. If your phone shows you the file, tap Open in…, then Save to Files.');
+  } finally {
+    exporting = false;
+  }
+  Object.assign(state, stamp);
+  tellBackup(`${shares ? 'Exported' : 'Downloaded'} everything as ${file.name}.` + persist());
+}
+
+function useRecords(saved) {
+  for (const key of Object.keys(state)) delete state[key];
+  Object.assign(state, saved);
+  return persist();
+}
+async function restoreBackup(input) {
+  const [file] = input.files;
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const [restored, exportedAt] = parseBackup(String(reader.result));
-      const when = exportedAt ? ' saved ' + new Date(exportedAt).toLocaleString() : '';
-      if (!window.confirm(`Replace everything saved in this browser with the backup${when}? This can’t be undone.`)) { input.value = ''; return; }
-      for (const key of Object.keys(state)) delete state[key];
-      Object.assign(state, restored);
-      rerender('Backup restored.' + persist());
-    } catch (error) {
-      view.querySelector('[data-page-status]').textContent = error.message;
-      input.value = '';
-    }
-  };
-  reader.readAsText(file);
+  let restored, exportedAt;
+  try {
+    [restored, exportedAt] = parseBackup(await file.text());
+  } catch (error) {
+    return tellBackup(error instanceof DOMException ? 'That file couldn’t be read. If it is in iCloud Drive, open it once in Files so that it downloads, then try again.' : error.message);
+  } finally {
+    input.value = '';
+  }
+  const from = exportedAt ? ` from ${new Date(exportedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}` : '';
+  const here = holdings(state), holds = holdings(restored) || 'nothing';
+  if (here && !window.confirm(`Restore the backup${from}?\n\nIt holds ${holds}.\n\nIt replaces what is saved here now: ${here}. You can undo it right after.`)) return;
+  const before = here ? { ...state } : null, notice = useRecords(restored);
+  replaced = before;
+  tellBackup(`Restored the backup${from}: ${holds}.` + notice, before ? '<button class="small-button" type="button" data-backup-undo>Undo</button>' : '');
+}
+function undoRestore() {
+  if (replaced) tellBackup('Put back what was here before.' + useRecords(replaced));
 }
 
 function printCard(id) {
@@ -265,7 +301,7 @@ view.addEventListener('change', event => {
     return trialAction({ arm: [id, arm, event.target.value] });
   }
   if (dataset.trialResult) { applyTrialAction(state, { result: [dataset.trialResult, event.target.value] }); persist(); return; }
-  if ('backupLoad' in dataset) return loadBackup(event.target);
+  if ('backupLoad' in dataset) return restoreBackup(event.target);
   if ('storeStart' in dataset) {
     state.storeStart = event.target.value;
     persist();
@@ -385,7 +421,7 @@ view.addEventListener('click', event => {
     view.querySelectorAll('details.plan-card, details.learn-card').forEach(card => { card.open = open; });
     return;
   }
-  const action = event.target.closest('[data-plan-done], [data-plan-undo], [data-plan-skip], [data-loop-done], [data-trial-start], [data-trial-finish], [data-trial-reopen], [data-trial-delete], [data-backup-save], [data-print-card]');
+  const action = event.target.closest('[data-plan-done], [data-plan-undo], [data-plan-skip], [data-loop-done], [data-trial-start], [data-trial-finish], [data-trial-reopen], [data-trial-delete], [data-backup-save], [data-backup-undo], [data-print-card]');
   if (action) {
     const d = action.dataset;
     if (d.planDone) return planAction({ done: d.planDone });
@@ -396,7 +432,8 @@ view.addEventListener('click', event => {
     if (d.trialFinish) return trialAction({ finish: d.trialFinish });
     if (d.trialReopen) return trialAction({ reopen: d.trialReopen });
     if (d.trialDelete && window.confirm('Delete this trial? Its batches stay in the planner.')) return trialAction({ remove: d.trialDelete });
-    if ('backupSave' in d) return saveBackup();
+    if ('backupSave' in d) return exportBackup();
+    if ('backupUndo' in d) return undoRestore();
     if (d.printCard) return printCard(d.printCard);
   }
   const bankButton = event.target.closest('[data-bank-action]');
@@ -498,6 +535,8 @@ document.addEventListener('toggle', saveSoon, true);
 // was added at, or from the plain address. An address that names a page, opened in a browser, goes to that page. A tab
 // that reloads or comes back has a place of its own, which is found first.
 const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+// An app on the home screen may ask the phone to keep its records when it runs short of room. It agrees without asking you.
+if (installed) navigator.storage?.persist?.().catch(() => {});
 function reopenPlace() {
   if (location.hash && !installed) return null;
   let place = null;

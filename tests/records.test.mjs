@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { backupJson, parseBackup, backupFileName, backupNotice, recordsPage } from '../records.js';
+import { recordsPage } from '../records.js';
 import { withDefaults, displayDate, localDate } from '../journal.js';
 import { checkDue } from '../bank-log.js';
 import { applyPlanAction } from '../today.js';
@@ -8,53 +8,11 @@ import { applyTrialAction, testedCounts } from '../trials.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
-test('a backup file restores exactly', () => {
-  const state = withDefaults({ version: 1, grows: [{ id: 'g1', name: 'Bucket 1', harvests: [{ id: 'h', date: '2027-01-20', weight: 412 }] }], bank: [{ id: 'b1', code: 'BO1', left: 20 }] });
-  applyPlanAction(state, { arrival: '2026-12-03' });
-  const [restored, exportedAt] = parseBackup(backupJson(state, new Date('2027-01-21T10:00:00Z')));
-  assert.deepEqual(restored, state);
-  assert.equal(exportedAt, '2027-01-21T10:00:00.000Z');
-  assert.equal(backupFileName('2027-01-21'), 'mushroom-lab-backup-2027-01-21.json');
-});
-
-test('a backup file keeps skipped tasks', () => {
-  const state = withDefaults({ version: 1, grows: [] });
-  applyPlanAction(state, { arrival: '2026-12-03' });
-  applyPlanAction(state, { skip: 'kitbonus' });
-  const [restored] = parseBackup(backupJson(state));
-  assert.deepEqual(restored, state);
-  assert.deepEqual(restored.plan.skipped, { kitbonus: localDate() });
-});
-
-test('older saves gain the new fields', () => {
-  const [restored] = parseBackup(JSON.stringify({ version: 1, grows: [], read: {}, shopping: {}, tasks: {} }));
-  assert.deepEqual(restored.plan, { arrival: '', done: {}, loops: {}, skipped: {} });
-  assert.deepEqual(restored.trials, []);
-  assert.deepEqual(restored.bank, []);
-  const plan = { arrival: '2026-12-03', done: { arrive: '2026-12-03' }, loops: { jarb: ['2027-01-10'] } };
-  assert.deepEqual(withDefaults({ version: 1, grows: [], plan }).plan, { ...plan, skipped: {} }, 'a run sheet saved before tasks could be skipped');
-});
-
-test('bad files are refused with a reason', () => {
-  assert.throws(() => parseBackup('not json'), /valid JSON/);
-  assert.throws(() => parseBackup('{"app":"mushroom-lab","state":{"version":2}}'), /no journal/);
-  assert.throws(() => parseBackup('{"version":1,"grows":[],"bank":"x"}'), /bank log/);
-});
-
 test('a vault check that has come round reads as due, not as the next one', () => {
   assert.equal(checkDue('', '2026-12-02'), '—');
   assert.equal(checkDue('2026-12-10', '2026-12-02'), displayDate('2026-12-10'));
   assert.equal(checkDue('2026-12-02', '2026-12-02'), 'Due today');
   assert.equal(checkDue('2026-11-01', '2026-12-02'), 'Due since ' + displayDate('2026-11-01'));
-});
-
-test('backup reminders appear only when there is something to lose', () => {
-  const state = withDefaults();
-  assert.equal(backupNotice(state), '');
-  state.grows.push({ id: 'g', harvests: [] });
-  assert.match(backupNotice(state), /no backup/);
-  state.backupAt = '2000-01-01';
-  assert.match(backupNotice(state), /days old/);
 });
 
 test('run sheet actions record and undo dates', () => {

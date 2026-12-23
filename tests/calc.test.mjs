@@ -89,7 +89,8 @@ test('repeating loops count from the last time they were done', () => {
   assert.equal(first.grain.next, addDays(planDates(plan).grain2.date, 28));
   plan.loops.grain = ['2027-02-01'];
   assert.equal(loopDates(plan).grain.next, '2027-03-01');
-  assert.equal(loopDates(plan, '2027-01-10').backup.next, '2027-02-09');
+  assert.equal(loopDates(plan, '2027-01-10').backup.next, addDays('2027-01-10', R.backupDays));
+  assert.equal(loopDates(plan, null).backup.next, '', 'nothing has changed since the last backup');
 });
 
 test('run sheet status against today', () => {

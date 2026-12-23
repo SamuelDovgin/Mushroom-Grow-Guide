@@ -36,7 +36,7 @@ test('home page: the growing guide highlights the current stop', () => {
 test('home page: shows the next task and backup prompt for a grow in progress', () => {
   const page = home({ arrival: '2000-01-01' });
   assert.match(page, /class="home-tasks"><li class="is-/);
-  assert.match(page, /class="callout warn">[^<]+<a href="#records\/backup">Save a backup file/);
+  assert.match(page, /class="callout warn">[^<]+<a href="#records\/backup">Export a backup file/);
   assert.doesNotMatch(home({}), /class="home-tasks"|class="callout warn"/);
 });
 

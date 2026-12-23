@@ -112,6 +112,8 @@ export const R = {
   // Fruiting temperature: the seller's figure and the study figure differ; the plan follows the room.
   fruitF: { seller: '55–65', room: '55–75', review: '68–77', reviewC: '20–25' },
   timing: { kitHarvest: 'about 10 days', bucketHarvest: '11–13 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },
+  // A backup is due this many days after the last one, once anything has changed.
+  backupDays: 7,
   names: {
     vault: 'vault', vaultLong: 'the vault (sealed water vials)', slants: 'backup slants',
     jarA: 'Jar A, the parent jar', jarB: 'Jar B, the working jar', line: 'working line'
@@ -172,7 +174,7 @@ export const loops = [
   { id: 'restart', every: 91, from: 'bank', step: 'restart' },
   { id: 'slants', every: 365, from: 'bank', step: 'year' },
   { id: 'rebank', every: 365 * 3, from: 'bank', step: 'year' },
-  { id: 'backup', every: 30, from: 'arrive', step: 'records' }
+  { id: 'backup', every: R.backupDays, from: 'arrive', step: 'records' }
 ];
 
 // Agar the route uses, step by step. Counts are plates unless the row says slants.
@@ -252,6 +254,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2026-12-23', `Put the backup at the top of the Grow planner, as one Export button that saves everything you record. On an iPhone it opens the share sheet, where Save to Files is, and the records count as backed up only once the file is saved. The row beside it says when that was and whether anything has changed since, and it turns amber when there has never been a backup, or ${R.backupDays} days after the last one if something has changed. Restore says what the file and this device each hold before it replaces anything, and you can undo it until you change something.`, `You asked for an export of everything, in case the website loses it. Opened from its home-screen icon, the old button only showed the file and still said it was saved, so its dates no longer count. The reminder used to come every 30 days whether or not anything was new. ${R.backupDays} days is a choice, not a finding: it puts at most about a week of records at risk.`, ['grows', 'records', 'today']],
   ['2026-12-23', 'Let every container in the Grow planner carry the words you wrote on it. Each dish, jar, vial, slant, bag and bucket has a box for its label, in the form that adds it and in its drawer, and what you type shows on its picture word for word. The planner’s own tag (PL1, W07) goes beside it in lists and messages, and stands in for it while the box is blank. A new batch can also say which one dish or jar it came from.', 'You asked to put down exactly what you wrote on each plate, jar and vial, so you can tell them apart when tracking them. A label is only a name: no date or window is read from it.', ['grows', 'bank-log']],
   ['2026-12-22', `Drill the pails with one step bit, ¼ to 1⅜ in, instead of a ${R.bucketPlan.oyster.holeIn} in bit and a ${R.bucketPlan.lion.holeIn} in hole saw. Buy ZELCAN’s from Amazon.`, 'You asked about the cheaper bit, since you don’t need it right away. It has the same ten sizes as NEIKO’s 10194A and was $8.99 delivered against $11.69. Its delivery was three days later, and the pails aren’t drilled for weeks. NEIKO’s is the one to get if you need a bit sooner.', ['purchase', 'bucket-plan']],
   ['2026-12-22', `Rebuild My grows as the Grow planner, at the same address. Its six lanes follow the culture: the vault, petri dishes, liquid culture, grain spawn, buckets and bags, and fruiting. Every container is drawn under its own label, from PL1 on a dish to W01–W${R.bank.vials} in the vault, and a control jar stays plain. A tile gives the days since it was cloned, inoculated or mixed, and the date of its next step on a bar. Tapping it opens one drawer with the step to record, its stages, timeline, labels, harvest and recipe. ＋ adds anything by its picture, on the day it started, and a calendar, the ratios with the amounts worked out and a history sit beside the board. What you record there is done on Today’s run sheet too, on the same day. Grain gets a date to shake it, ${R.grain.shakeDays[0]}–${R.grain.shakeDays[1]} days after inoculating.`, 'You asked for a visual planner like your microgreens one: every labeled container and its state, when dishes are ready, when grain was inoculated and when to mix it, how long a bag or bucket has been going, the ratios and recipes, and the fruiting stage, simple enough to use. The first board held most of this, but as cards of text that ran to about 13 phone screens. Every window is still the route’s own. The shake date is the one new figure: Fungi Academy sees white spreading a week or two after inoculating and shakes once, and GroCycle shakes at about a third white, so what the grain looks like decides.', ['grows', 'today', 'plan', 'cards', 'bank-log', 'bucket-plan']],

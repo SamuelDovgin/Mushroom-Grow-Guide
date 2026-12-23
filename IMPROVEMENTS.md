@@ -62,7 +62,7 @@ So the site explains a grow much better than it helps you run one. A grow planne
 | 3 | Keep one record, not two | Logging "packed" or "pins" once updates both the batch and the run sheet, and optional tasks can be skipped | Medium, built with 1 | Done: the run sheet reads what the planner records, the planner and the Bank log share the vault, and optional tasks can be skipped |
 | 4 | Put "Where you are" first on the home page (*your call*) | Today's task on the first phone screen instead of the eleventh | Small | Waiting on your call |
 | 5 | Fix the forms for a phone | No zoom on every field, your batches above the add form, wording that fits a kit | Small | Done in the preview; not yet tried on an iPhone |
-| 6 | Make backups safe to restore and harder to forget | A restore that merges, no silent overwrite between two tabs, and a reminder tied to new entries instead of a 30-day clock | Medium | Not started |
+| 6 | Make backups safe to restore and harder to forget | A restore that merges, no silent overwrite between two tabs, and a reminder tied to new entries instead of a 30-day clock | Medium | Partly done on December 23: Export really saves a file from an iPhone’s home-screen icon, the reminder follows changes, and a restore can be undone. Merging and the two-tab overwrite are open |
 | 7 | Show one cost figure | The home page, the shopping list and the learning cards agree on what this costs | Small | Not started |
 | 8 | Load only the page you opened, and work offline | A faster first load, a site that opens at the bench with no signal, and no broken state after a push | Medium | Not started |
 | 9 | Turn on the guard rails | The research check runs on every commit, the tests run on every push, and one browser test covers the bench path | Small | Not started |
@@ -337,10 +337,10 @@ With the clock running and three batches logged, Today ran 7.3 phone screens. Th
 
 - Everything is one `localStorage` entry in one browser, and each save rewrites all of it.
 - Two open tabs overwrite each other, and the last one to save wins. No `storage` listener warns you.
-- The backup is a manual download. Restore replaces the whole record after a confirm and can't merge.
-- The reminder on the home page and Records appears when there is no backup yet or the last one is over 30 days old, so up to a month of picks can sit in one browser.
+- The backup is a file you export yourself. Since December 23 the button is at the top of the Grow planner, and it opens the share sheet on an iPhone, where the old one only showed the file. The reminder follows changes instead of a 30-day clock, so about a week of records at most can sit in one browser.
+- Restore says what each side holds, replaces the whole record and can be undone until something else is saved. It can't merge, so two devices can't be joined.
 
-To fix it: remind after any new batch or harvest since the last backup, merge on import by record ID, and reload a tab when another tab saves. The microgreen planner already does the last two.
+Still to fix: merge on import by record ID, and reload a tab when another tab saves. The microgreen planner already does both.
 
 ### 7. Three cost figures
 

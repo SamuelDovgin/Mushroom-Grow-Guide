@@ -3,6 +3,7 @@
 // oyster plan, and this one follows the kit-and-clone route.
 import { R } from './route.js';
 import { loopDates } from './calc.js';
+import { backupFrom } from './backup.js';
 import { loopText } from './today.js';
 import { displayDate, escape, localDate } from './journal.js';
 import { planOf } from './planner-model.js';
@@ -31,7 +32,7 @@ function secondStatus(state) {
 export function setupPage(state) {
   const kit = catalog.get(R.parent.kitId), lionKit = catalog.get(R.second.kitId);
   const blue = catalog.get(R.strain.catalogId), lion = catalog.get(R.second.catalogId);
-  const due = state.plan?.arrival ? loopDates(planOf(state, localDate()), state.backupAt) : null;
+  const due = state.plan?.arrival ? loopDates(planOf(state, localDate()), backupFrom(state)) : null;
   const active = state.grows.filter(grow => grow.stage !== 'Finished' && grow.stage !== 'Lost').length;
   const cultures = [
     [R.parent.code, R.parent.name, `${escape(kit[1])}, ${money(kit[3])} from ${escape(kit[4])}, bought ${displayDate(R.parent.bought)}`, parentStatus(state), '#plan/clone'],

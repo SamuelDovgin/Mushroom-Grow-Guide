@@ -11,7 +11,8 @@ import { entryTubes } from './bank-log.js';
 import {
   bankName, flushesOf, fruits, isClosed, laneKeys, laneOf, plannedBatches, plannedWhen, proofDate, secondCode, stageLabel, statusOf, strainKey, strainOrParent, timelineOf
 } from './planner-model.js';
-import { bankArt, batchArt, laneArt, planArt, stepArt, sunArt, tubeArt } from './planner-art.js';
+import { backupArt, bankArt, batchArt, laneArt, planArt, stepArt, sunArt, tubeArt } from './planner-art.js';
+import { backupStatus, hasRecords, restorePick } from './backup.js';
 import { shortTags } from './planner-labels.js';
 import { laneNames } from './planner-drawer.js';
 import { recipesView } from './planner-recipes.js';
@@ -175,6 +176,16 @@ function todayPanel(state, events, today) {
   </section>`;
 }
 
+// Under it, on every view: where the backup stands and the button that makes one. A board with nothing on it may be one
+// that has lost its records, so there it offers to restore them.
+function backupRow(state, today) {
+  const row = (tone, art, title, note, button) => `<section class="gp-backup${tone}" aria-label="Backup"><span class="gp-pic sg-tokens" aria-hidden="true">${art}</span>
+    <div><strong>${title}</strong><span>${note}</span></div>${button}</section>`;
+  if (!hasRecords(state)) return row('', backupArt(true), 'Records missing?', 'Each browser and home-screen icon keeps its own. Look in the other one, or restore a backup.', restorePick('Restore'));
+  const { title, note, due } = backupStatus(state, today);
+  return row(due ? ' is-due' : '', backupArt(), title, `${note} · <a href="#records/backup">Restore</a>`, '<button class="button secondary" type="button" data-backup-save>Export</button>');
+}
+
 /* ---------- The board ---------- */
 function board(state, statuses, today) {
   const ghosts = nextTiles(state, plannedBatches(state, today), today);
@@ -191,7 +202,7 @@ function board(state, statuses, today) {
   };
   return `<nav class="gp-strip" aria-label="Lanes">${strip}</nav>
     <div class="gp-lanes">${laneKeys.map(lane).join('')}</div>
-    <p class="help">A dashed row is the next thing your route starts. Dates are planning windows from your <a href="#bucket-plan/yield">bucket handbook</a>, the kit’s booklet and the grain guides on <a href="#resources/grain">Sources</a>, so go by what you see. Growing something else? <a id="batch-add-other" href="#grows/add-other">Add it by hand</a>. All of it is saved in this browser: <a href="#records/backup">save a backup file</a>.</p>`;
+    <p class="help">A dashed row is the next thing your route starts. Dates are planning windows from your <a href="#bucket-plan/yield">bucket handbook</a>, the kit’s booklet and the grain guides on <a href="#resources/grain">Sources</a>, so go by what you see. Growing something else? <a id="batch-add-other" href="#grows/add-other">Add it by hand</a>.</p>`;
 }
 
 /* ---------- The calendar ---------- */
@@ -257,6 +268,7 @@ export function growsPage(state) {
   const titles = { board: 'Your board', calendar: 'What’s coming, and when', recipes: 'Ratios and recipes', history: 'Finished and lost' };
   return `<div class="gp-page">
     ${todayPanel(state, events, today)}
+    ${backupRow(state, today)}
     <nav class="gp-tabs" aria-label="Planner views">${plannerViews.map(([key, name]) => `<a href="#grows/${key}" data-view-tab="${key}"${key === 'board' ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</nav>
     ${plannerViews.map(([key]) => `<section class="gp-view" id="batch-${key}" data-view="${key}" aria-labelledby="gp-view-${key}"${key === 'board' ? '' : ' hidden'}><h2 class="${key === 'board' ? 'visually-hidden' : ''}" id="gp-view-${key}" tabindex="-1">${titles[key]}</h2>${body[key]}</section>`).join('')}
   </div>`;

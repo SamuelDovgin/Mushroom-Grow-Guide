@@ -263,5 +263,8 @@ const lanePictures = {
 };
 export const laneArt = key => lanePictures[key] ? picture(lanePictures[key]) : '';
 
+// The backup: an open box, with an arrow out of it for an export and into it for a restore.
+export const backupArt = (into = false) => picture(`<path class="sg-f-surface" d="M23 27h-7a3 3 0 0 0-3 3v23a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3V30a3 3 0 0 0-3-3h-7"/><path d="M32 9v32${into ? 'M22 31l10 10 10-10' : 'M22 19l10-10 10 10'}"/>`);
+
 // Today: the sun.
 export const sunArt = () => picture('<circle class="sg-f-warn" cx="32" cy="32" r="10.5"/><path d="M32 11v6M32 47v6M11 32h6M47 32h6M17.2 17.2l4.2 4.2M42.6 42.6l4.2 4.2M17.2 46.8l4.2-4.2M42.6 21.4l4.2-4.2"/>');

@@ -40,14 +40,15 @@ export function planDates(plan = {}) {
 }
 
 // Next date each repeating loop is due: the last time it was done plus its interval, or its first
-// anchor task plus the interval. Backups count from the last backup file saved.
+// anchor task plus the interval. Backups count from the last backup file, and have no date while nothing has changed
+// since it (backupAt is null then: backupFrom in backup.js).
 export function loopDates(plan = {}, backupAt = '') {
   const tasks = planDates(plan);
   const out = {};
   for (const loop of loops) {
     const history = plan.loops?.[loop.id] ?? [];
-    const last = loop.id === 'backup' ? (backupAt || tasks[loop.from]?.date) : history.at(-1) || tasks[loop.from]?.date;
-    out[loop.id] = { last: history.at(-1) || (loop.id === 'backup' ? backupAt : ''), next: last ? addDays(last, loop.every) : '', count: history.length };
+    const last = loop.id === 'backup' ? (backupAt === null ? '' : backupAt || tasks[loop.from]?.date) : history.at(-1) || tasks[loop.from]?.date;
+    out[loop.id] = { last: history.at(-1) || (loop.id === 'backup' ? backupAt ?? '' : ''), next: last ? addDays(last, loop.every) : '', count: history.length };
   }
   return out;
 }
@@ -78,9 +79,9 @@ export function dayNumber(id) {
   return day;
 }
 
-// The next few open items, for the Next line on Today and the home page. Skipped tasks, and optional
-// ones past their date, never lead it.
-export const nextTasks = (plan, today, count = 3, backupAt = '') => runSheet(plan, today, backupAt).filter(row => !['done', 'skipped', 'optional'].includes(row.status)).slice(0, count);
+// The next few open items, for the Next line on Today and the home page. Skipped tasks, optional ones past
+// their date and the backup, which has its own reminder, are never among them.
+export const nextTasks = (plan, today, count = 3) => runSheet(plan, today).filter(row => row.id !== 'backup' && !['done', 'skipped', 'optional'].includes(row.status)).slice(0, count);
 
 // The current milestone on the home page: past the furthest one done, since a clone on bought plates can come before the
 // pot's controls are checked.
