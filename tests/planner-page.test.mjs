@@ -253,7 +253,7 @@ test('History has what is finished, used up and lost, newest first, with what ea
 });
 
 /* ---------- The drawer ---------- */
-test('a batch’s drawer leads with where it stands and one thing to do, then its stages, dates, labels, recipe and history', () => {
+test('a batch’s drawer leads with where it stands and one thing to do, then its stages, labels, dates, recipe and history', () => {
   const state = withDefaults(), grain = put(state, 'grain', { step: 'inoculated' }, { date: day(-7), count: '2' });
   const sheet = drawer(state, grain), body = sheet.body;
   assert.deepEqual([sheet.kicker, sheet.title], ['Grain spawn · Colonizing', grain.name]);
@@ -263,14 +263,14 @@ test('a batch’s drawer leads with where it stands and one thing to do, then it
   assert.match(body, /<form class="gp-move is-primary" data-form="move" data-id="[^"]+" data-action="shaken">/);
   // Each step has the day it happened, today unless you change it, and never before it was inoculated.
   assert.ok(body.includes(`<input type="date" name="date" value="${today}" min="${day(-7)}" max="${today}" required`));
-  const parts = ['class="gp-do"', 'class="gp-stages"', '<h3>Look for</h3>', '<h3>Timeline</h3>', '<h3>Labels</h3>', 'Recipe and weights', 'Where it came from', 'Edit, notes or delete'];
+  const parts = ['class="gp-do"', 'class="gp-stages"', '<h3>Look for</h3>', '<h3>Labels ', '<h3>Timeline</h3>', 'Recipe and weights', 'Where it came from', 'Edit, notes or delete'];
   const places = parts.map(part => body.indexOf(part));
   assert.ok(places.every(place => place >= 0), JSON.stringify(places));
   assert.deepEqual(places, [...places].sort((a, b) => a - b));
   assert.match(body, /<li aria-current="step"><span[\s\S]*?<\/span><span>Colonizing<\/span><\/li>/);
-  // A label to write on each, and how each one is doing.
-  assert.deepEqual([...body.matchAll(/<b class="gp-tag">([^<]+)<\/b><select data-unit="(\d)"/g)].map(match => match.slice(1)), [['GR1', '1'], ['GR2', '2'], ['Control', '0']]);
-  assert.ok(plain(body).includes(`${R.parent.code} · GR1 · ${day(-7)}`), 'the label’s words');
+  // How each one is doing, and a box for what you wrote on it, with a label you could write showing faintly.
+  assert.deepEqual([...body.matchAll(/<b class="gp-tag">([^<]+)<\/b><select data-unit="(\d)"[\s\S]*?<\/select><input data-own="(\d)"/g)].map(match => match.slice(1)), [['GR1', '1', '1'], ['GR2', '2', '2'], ['Control', '0', '0']]);
+  assert.ok(body.includes(`placeholder="${R.parent.code} · GR1 · ${day(-7)}" value=""`), 'the guide’s own label');
   // Shaken, the next thing leads; white, mixing it in does.
   act(state, grain, 'shaken');
   assert.match(drawer(state, grain).body, /<form class="gp-move is-primary"[^>]* data-action="ready">/);
@@ -351,7 +351,7 @@ test('a vault’s drawer lets you pick a tube to plate, use or put back, and log
   assert.match(sheet.body, /name="n" value="1" checked>/, 'the lowest number left');
   for (const action of ['plate', 'used', 'lost', 'back']) assert.ok(sheet.body.includes(`name="action" value="${action}"`), action);
   for (const action of ['check-pass', 'check-fail']) assert.ok(sheet.body.includes(`data-bank-action="${action}"`), action);
-  assert.ok(plain(sheet.body).includes(`${R.parent.code} · P2 · W01 · ${today}`), 'what to write on it');
+  assert.ok(sheet.body.includes(`placeholder="${R.parent.code} · P2 · W01 · ${today}" value="" aria-label="What you wrote on W01"`), 'what you could write on it');
   assert.ok(sheet.body.includes('data-vault-undo='));
   put(state, 'dishes', { role: 'restart', source: vials.id, tube: 1 });
   const after = drawer(state, vials).body;
@@ -391,9 +391,10 @@ test('the Add sheet shows a picture for each kind, and each form starts filled i
 test('names and notes you type are shown as text, on the board, in a drawer and in the Add sheet', () => {
   const nasty = '<img src=x onerror=alert(1)>"\'&';
   const state = withDefaults({ version: 1, grows: [
-    batch('a', 'Oyster bucket', 'Fruiting', { name: nasty, species: nasty, notes: nasty, culture: nasty, packed: day(-30), pins: day(-5), harvests: [{ id: 'h', date: today, weight: 5, note: nasty }] }),
-    batch('b', 'Grain bag', 'Ready', { name: nasty, species: nasty, source: 'a', bucket: nasty }), batch('c', 'Agar plates', 'Lost', { name: nasty, loss: nasty })
-  ], bank: [{ id: 'v', log: [{ date: today, text: nasty }], strain: nasty, code: nasty, type: 'water', count: 2, left: 1, generation: 2, banked: today, location: nasty, notes: nasty, lastCheck: '' }] });
+    batch('a', 'Oyster bucket', 'Fruiting', { name: nasty, species: nasty, notes: nasty, culture: nasty, packed: day(-30), pins: day(-5), labels: { 1: nasty }, harvests: [{ id: 'h', date: today, weight: 5, note: nasty }] }),
+    batch('b', 'Grain bag', 'Ready', { name: nasty, species: nasty, source: 'p', sourceUnit: 2, bucket: nasty, count: 2, labels: { 1: nasty, 2: '<img>' } }), batch('c', 'Agar plates', 'Lost', { name: nasty, loss: nasty, labels: { 1: nasty } }),
+    batch('p', 'Agar plates', 'Ready', { name: nasty, species: nasty, count: 3, labels: { 1: nasty, 2: nasty, 3: '<img>' } }), batch('w', 'Oyster bucket', 'Prep', { name: 'O2', species: nasty })
+  ], bank: [{ id: 'v', log: [{ date: today, text: nasty }], strain: nasty, code: nasty, type: 'water', count: 2, left: 1, generation: 2, banked: today, location: nasty, notes: nasty, lastCheck: '', source: 'p', sourceUnit: 1, labels: { 1: nasty, 2: '<img>' } }] });
   const html = [page(state), ...state.grows.map(grow => { const { kicker, title, body } = drawer(state, grow); return kicker + title + body; }), Object.values(drawer(state, state.bank[0])).join(''), ...addKinds.map(([key]) => addSheet(state, key).body)];
   for (const text of html) assert.ok(!text.includes('<img'), text.slice(Math.max(0, text.indexOf('<img') - 120), text.indexOf('<img') + 40));
 });
@@ -419,6 +420,13 @@ test('no two things on the page share an id, and every link inside the planner h
 test('fields and buttons are big enough for a thumb on a phone, and a field never makes iOS zoom in', () => {
   const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
   assert.match(css, /\.gp-sheet input:not\(\[type=radio\],\[type=checkbox\]\),\.gp-sheet select,\.gp-sheet textarea,\.gp-recipe input\{min-height:44px;font-size:1rem\}/);
+  // An iPhone gives a date box a width and height of its own, which ran it off the side of the sheet.
+  assert.match(css, /@supports \(-webkit-touch-callout:none\)\{\s*input\[type=date\]\{-webkit-appearance:none;appearance:none\}/);
+  // Without that look an empty one has nothing to hold it open, and a long choice in a list ran out of its box there.
+  assert.match(css, /\.run-edit input\{min-width:8\.6rem;/);
+  assert.match(css, /^select\{appearance:none;overflow:hidden;text-overflow:ellipsis;/m);
+  // The planner's arrow has its color only in a row: a link made to look like a button keeps the button's.
+  assert.doesNotMatch(css, /(?:^|[},])\.gp-go[^{]*\{/m);
   const coarse = css.slice(css.lastIndexOf('@media (pointer:coarse){\n  .gp-lane-add'));
   assert.match(coarse.slice(0, coarse.indexOf('\n}')), /\.gp-lane-add\{width:44px;height:44px\}[\s\S]*\.gp-tabs>a[\s\S]*min-height:44px/);
 });

@@ -3,12 +3,14 @@
 // so Back closes the sheet, and a link from any page can open one. What the sheet says comes from planner-drawer.js and
 // planner-add.js, what it saves goes through planner-moves.js and journal.js, and app.js owns the page behind it.
 import { growForm, localDate, submitJournal } from './journal.js';
-import { bankAction } from './bank-log.js';
-import { isClosed } from './planner-model.js';
+import { bankAction, entryTubes } from './bank-log.js';
+import { isBankEntry, isClosed } from './planner-model.js';
 import { plannerViews } from './planner.js';
-import { addSheet, isAddKind, mixLine } from './planner-add.js';
+import { addSheet, isAddKind, labelFields, mixLine } from './planner-add.js';
 import { batchSheet, vaultSheet } from './planner-drawer.js';
-import { addDefaults, addToBoard, applyGrowAction, applyPrepTick, applyTube, applyUnit, undoVault } from './planner-moves.js';
+import { countOn, shortTags } from './planner-labels.js';
+import { addDefaults, addToBoard, applyGrowAction, applyLabel, applyPrepTick, applyTube, applyUnit, undoVault } from './planner-moves.js';
+import { shelf } from './planner-words.js';
 
 const toastSeconds = 12;
 // Whether an address opens the sheet, rather than a view, a lane, a day or a recipe on the page.
@@ -35,6 +37,25 @@ export function startPlanner({ state, view, persist, redraw }) {
   let preset = {};         // what the link that opened the Add sheet already knows
   let typed = {};          // the Add sheet's fields you have changed yourself, which a redraw of the form keeps
   let afterClose = null;   // what to do once the address has left the sheet
+  let behind = false;      // whether a label typed in the sheet isn't on the page behind it yet
+
+  /* ---------- Typing on a phone ---------- */
+  // The keyboard lies over the bottom of the sheet without making the page any shorter. The sheet gets that much more to
+  // scroll by, and the box you're in moves to the middle of what still shows whenever it would be covered.
+  const port = window.visualViewport;
+  function bring(box, jump = false) {
+    const frame = body.getBoundingClientRect(), at = box.getBoundingClientRect(), gap = 8;
+    // The Add form's button stays at the foot of the sheet, over whatever is behind it.
+    const foot = body.querySelector('.gp-form-end')?.getBoundingClientRect().top ?? Infinity;
+    const top = Math.max(frame.top, port?.offsetTop ?? 0), bottom = Math.min(frame.bottom, foot, port ? port.offsetTop + port.height : Infinity);
+    if (jump || at.top < top + gap || at.bottom > bottom - gap) body.scrollTop += (at.top + at.bottom - top - bottom) / 2;
+  }
+  port?.addEventListener('resize', () => {
+    const covered = port.scale > 1.01 ? 0 : Math.round(innerHeight - port.height), keys = covered > 100 ? covered : 0, box = document.activeElement;
+    sheet.style.setProperty('--gp-keys', `${keys}px`);
+    sheet.classList.toggle('is-typing', keys > 0);
+    if (keys && body.contains(box) && box.matches('input,select,textarea')) bring(box);
+  });
 
   /* ---------- Views and the sheet ---------- */
   function showView(name) {
@@ -96,6 +117,7 @@ export function startPlanner({ state, view, persist, redraw }) {
   }
   function hideSheet() {
     if (sheet.open) sheet.close();
+    if (behind) refresh();
     shown = '';
     preset = {};
     typed = {};
@@ -162,6 +184,7 @@ export function startPlanner({ state, view, persist, redraw }) {
   /* ---------- After a change ---------- */
   // The page behind is drawn again with every change, on the view it was on; the sheet stays where it was.
   function refresh() {
+    behind = false;
     redraw();
     showView(current);
   }
@@ -184,7 +207,10 @@ export function startPlanner({ state, view, persist, redraw }) {
     say(message + notice);
     const target = focus ? body.querySelector(focus) : null;
     // The tube you just marked stays the one chosen, so the button to put it back is there.
-    if (target?.type === 'radio') target.checked = true;
+    if (target?.type === 'radio') {
+      target.checked = true;
+      showLabels(target.form);
+    }
     (target ?? title).focus({ preventScroll: true });
     // A step taken shows at the top of the sheet, where it now stands.
     if (!target) body.scrollTop = 0;
@@ -205,8 +231,10 @@ export function startPlanner({ state, view, persist, redraw }) {
   function problem(message, field = null) {
     say(message, true);
     const input = field instanceof RadioNodeList ? field[0] : field;
-    input?.setAttribute('aria-invalid', 'true');
-    input?.focus();
+    if (!input) return;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus({ preventScroll: true });
+    bring(input);
   }
   const undoButton = id => `<button class="small-button" type="button" ${id.startsWith('vault-') ? `data-vault-undo="${id.slice(6)}"` : `data-grow-undo="${id}"`}>Undo</button>`;
 
@@ -254,6 +282,76 @@ export function startPlanner({ state, view, persist, redraw }) {
       if (message) changed(message, `[name="n"][value="${n}"]`);
     }
   };
+  /* ---------- What you wrote on each one ---------- */
+  // A box in a drawer saves as you type, on the pictures at the top of the sheet too. The page behind is drawn again once
+  // you leave the box, or close the sheet.
+  function saveLabel(input) {
+    const item = applyLabel(state, { id: input.dataset.id, n: input.dataset.own, text: input.value });
+    if (!item) return;
+    const notice = persist(), note = body.querySelector('[data-own-note]');
+    behind = true;
+    if (note) note.textContent = notice || 'Saved';
+    if (isBankEntry(item)) {
+      const names = shortTags(entryTubes(item));
+      body.querySelectorAll('.gp-tubes b').forEach((tag, i) => { tag.textContent = names[i]; });
+      return;
+    }
+    // The pictures' labels can take more lines or fewer, so the box is held where it was.
+    const top = input.getBoundingClientRect().top;
+    body.querySelector('.gp-sum > .gp-shelf').outerHTML = shelf(item, 4);
+    body.scrollTop += input.getBoundingClientRect().top - top;
+  }
+  // Every box on show in the group a button or a box is in, top to bottom: a batch's, or a vault's vials or its slants.
+  const labelBoxes = near => [...near.closest('.gp-labels, .gp-fold, .gp-rack-form, .gp-part, [data-labels]').querySelectorAll('input[data-own]')].filter(box => !box.closest('[hidden]'));
+  // Fills in the ones still blank, counting on from the one before, each as if you had typed it.
+  function fillLabels(button) {
+    const boxes = labelBoxes(button);
+    const texts = countOn(boxes.map(box => box.value), (state.bank ?? []).map(entry => entry.code));
+    const blank = boxes.filter((box, i) => !box.value.trim() && texts[i]);
+    if (!blank.length) return goTo(boxes.find(box => !box.value.trim()) ?? boxes[0]);
+    for (const box of blank) {
+      box.value = texts[boxes.indexOf(box)];
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (behind) refresh();
+    say(`Filled in ${blank.length}. Check ${blank.length === 1 ? 'it' : 'them'} against what you wrote.`);
+    // Its button goes once none is blank.
+    title.focus({ preventScroll: true });
+  }
+  function goTo(box, jump = false) {
+    box.focus({ preventScroll: true });
+    bring(box, jump);
+  }
+  // From the top of a batch's drawer to the box for one of its containers: the picture you tapped, or the first one blank.
+  function goToLabel(at = -1) {
+    const boxes = [...body.querySelectorAll('.gp-units input[data-own]')];
+    goTo(boxes[at] ?? boxes.find(input => !input.value) ?? boxes[0], true);
+  }
+  // The vault's drawer has the label of the tube you tapped, or, once you ask, every one.
+  function showLabels(form) {
+    const all = form.querySelector('[data-own-all]')?.getAttribute('aria-expanded') === 'true', chosen = new FormData(form).get('n');
+    for (const row of form.querySelectorAll('[data-own-row]')) {
+      row.hidden = !all && row.dataset.ownRow !== chosen;
+      row.querySelector('input').enterKeyHint = all && row.nextElementSibling ? 'next' : 'done';
+    }
+  }
+  function showEvery(button) {
+    const all = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', all);
+    button.textContent = all ? 'Show one at a time' : `Show all ${button.form.querySelectorAll('[data-own-row]').length}`;
+    button.form.querySelector('[data-own-fill]').hidden = !all;
+    showLabels(button.form);
+  }
+  // The Add form has a box for each one you are adding, so a new number draws them again, with what you typed kept.
+  const counts = ['count', 'vials', 'slants', 'control'];
+  function redrawLabels(form) {
+    const block = form.querySelector('[data-labels]');
+    if (!block) return;
+    const open = [...block.querySelectorAll('details[open]')].map(fold => fold.dataset.fold);
+    block.innerHTML = labelFields({ ...typed, ...Object.fromEntries(new FormData(form)), control: form.elements.control?.checked });
+    for (const fold of block.querySelectorAll('details')) fold.open = open.includes(fold.dataset.fold);
+  }
+
   // Opens another of the sheet's addresses from a button, one step further from the board.
   function go(anchor) {
     const { returnTo, sheet: steps } = history.state ?? {};
@@ -276,6 +374,11 @@ export function startPlanner({ state, view, persist, redraw }) {
 
   sheet.addEventListener('change', event => {
     const input = event.target, { dataset } = input, form = input.form;
+    if ('own' in dataset) {
+      if (behind) refresh();
+      return;
+    }
+    if (form?.dataset.form === 'tube') return showLabels(form);
     if ('unit' in dataset) {
       const [message] = applyUnit(state, { id: dataset.id, n: dataset.unit, value: input.value });
       if (message) changed(message, `[data-unit="${dataset.unit}"]`);
@@ -309,10 +412,21 @@ export function startPlanner({ state, view, persist, redraw }) {
   });
   sheet.addEventListener('input', event => {
     const form = event.target.form;
+    if (event.target.dataset.id && 'own' in event.target.dataset) return saveLabel(event.target);
     if (form?.dataset.form !== 'add') return;
     if (!['radio', 'checkbox'].includes(event.target.type) && event.target.tagName !== 'SELECT') typed[event.target.name] = event.target.value;
+    if (counts.includes(event.target.name)) redrawLabels(form);
     const line = form.querySelector('[data-mix-line]');
     if (line) line.innerHTML = mixLine(Object.fromEntries(new FormData(form)));
+  });
+
+  // Return in a label's box goes on to the next one, and puts the keyboard away after the last, instead of sending the form.
+  sheet.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !event.target.matches('input[data-own]')) return;
+    event.preventDefault();
+    const boxes = labelBoxes(event.target), next = boxes[boxes.indexOf(event.target) + 1];
+    if (next) goTo(next);
+    else event.target.blur();
   });
 
   let pressed = null;
@@ -320,10 +434,15 @@ export function startPlanner({ state, view, persist, redraw }) {
   sheet.addEventListener('click', event => {
     // A tap outside the sheet closes it; a drag that began inside it doesn't.
     if (event.target === sheet && pressed === sheet) return closeSheet();
+    const picture = event.target.closest('.gp-sum .gp-unit');
+    if (picture) return goToLabel([...picture.parentElement.children].indexOf(picture));
     const button = event.target.closest('button');
     if (!button) return;
     const d = button.dataset;
     if ('sheetClose' in d) return closeSheet();
+    if ('ownGo' in d) return goToLabel();
+    if ('ownFill' in d) return fillLabels(button);
+    if ('ownAll' in d) return showEvery(button);
     if (d.growUndo) return undoBatch(d.growUndo);
     if (d.vaultUndo) return undoBanking(d.vaultUndo);
     if (d.bankAction) {
@@ -367,6 +486,6 @@ export function startPlanner({ state, view, persist, redraw }) {
     view: () => current,
     contains: element => sheet.contains(element),
     // Leaving for another page closes the sheet and leaves the address alone, since it has already moved on.
-    leave() { afterClose = null; hideSheet(); current = 'board'; }
+    leave() { afterClose = null; behind = false; hideSheet(); current = 'board'; }
   };
 }

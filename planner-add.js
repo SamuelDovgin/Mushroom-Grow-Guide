@@ -4,12 +4,13 @@
 // only the ones that count. planner-app.js puts this in the sheet; addToBoard saves it.
 import { R } from './route.js';
 import { bucketMix } from './calc.js';
-import { escape, grams, growForm, localDate, numberInput } from './journal.js';
+import { escape, grams, growForm, localDate, numberInput, unitOptions } from './journal.js';
 import { entryTubes } from './bank-log.js';
-import { bankName, findSource, isBankEntry, isClosed, isCulture, kindOf, sameStrain, sourceName, stageLabel, strainOrParent } from './planner-model.js';
+import { bankName, isBankEntry, isClosed, isCulture, kindOf, methodOf, pickedSource, sameStrain, severalOf, sourceName, stageLabel, strainOrParent, tubesOf, unitChoice, unitsOf } from './planner-model.js';
 import { bankArt, otherArt, stepArt } from './planner-art.js';
+import { fillButton, labelInput, labelRow } from './planner-labels.js';
 import { addDefaults, nextBagName } from './planner-moves.js';
-import { hasValue } from './planner-words.js';
+import { hasValue, unitWord } from './planner-words.js';
 
 // What you can add, in the order the culture moves through them: [key, name, a line under it, picture, the form's title].
 export const addKinds = [
@@ -40,36 +41,69 @@ function strainField(v) {
 }
 
 // What it was made from: everything on the board it could be, the best first, grouped as board and vault, or not on the
-// board at all. kinds are the kinds of batch it can come from; vault adds the bank's entries.
-function sourceField(state, v, label, kinds, { vault = false, extra = '' } = {}) {
-  const batches = (state.grows ?? []).filter(grow => kinds.includes(kindOf(grow)) && (grow.id === v.source || (!isClosed(grow) && grow.stage !== 'Prep')));
-  const entries = vault ? (state.bank ?? []).filter(entry => entry.left > 0 || entry.id === v.source) : [];
+// board at all. Under a batch of several, each dish or jar by its label. kinds are the kinds of batch it can come from;
+// vault adds the bank's entries; whole is for spawn, which goes in a load at a time.
+function sourceField(state, v, label, kinds, { vault = false, whole = false, extra = '' } = {}) {
+  const [source, n] = pickedSource(state, v.source);
+  const batches = (state.grows ?? []).filter(grow => kinds.includes(kindOf(grow)) && (grow === source || (!isClosed(grow) && grow.stage !== 'Prep')));
+  const entries = vault ? (state.bank ?? []).filter(entry => entry.left > 0 || entry === source) : [];
   const option = (value, text) => `<option value="${escape(value)}"${value === v.source ? ' selected' : ''}>${escape(text)}</option>`;
   const batchText = grow => [sourceName(grow), hasValue(grow.passage) ? 'P' + grow.passage : '', kindOf(grow) === 'kit' ? '' : stageLabel(grow).toLowerCase(), sameStrain(strainOrParent(grow), v.strain) ? '' : grow.species].filter(Boolean).join(' · ');
   return field(label, `<select name="source">${option('none', 'Not on the board')}
-      ${batches.length ? `<optgroup label="On the board">${batches.map(grow => option(grow.id, batchText(grow))).join('')}</optgroup>` : ''}
+      ${batches.length ? `<optgroup label="On the board">${batches.map(grow => option(grow.id, batchText(grow)) + unitOptions(grow, v.source)).join('')}</optgroup>` : ''}
       ${entries.length ? `<optgroup label="Vault">${entries.map(entry => option(entry.id, `${bankName(entry)} · P${entry.generation} · ${entry.left} left`)).join('')}</optgroup>` : ''}
-    </select>`, extra);
+    </select>`, extra, !whole && !n && stillIn(source) > 1 ? `Know which ${unitWord(source)}? Pick it from the list.` : '');
 }
+// How many of a source batch's several dishes or jars are still in use.
+const stillIn = source => source && !isBankEntry(source) ? severalOf(source).filter(unit => !unit.state).length : 0;
 // Whether what it was made from is finished with. The grain is, once it is mixed in; a dish or a jar usually has more in
 // it. Hidden when the source isn't one you use up.
 const usedField = (v, text, extra = '') => `<label class="gp-check gp-if-source${extra ? ' ' + extra : ''}"><input type="checkbox" name="used"${v.used ? ' checked' : ''}> <span>${text}</span></label>`;
+function goneText(source, n) {
+  const word = unitWord(source);
+  if (stillIn(source) < 2) return `That ${word} is used up: take it off the board`;
+  return n ? `That ${word} is used up: cross it off` : `Those are all used up: take them off the board`;
+}
+
+// The containers a form is adding, by their tags, with what you have typed for each so far: [what one is called, what its
+// boxes' names start with, the containers].
+function adding(v) {
+  const typed = (prefix, units) => units.map(unit => ({ ...unit, own: v[prefix + unit.n] ?? '' }));
+  if (v.what === 'vault') return [['vial', 'ownW-', v.vials, 'W'], ['slant', 'ownS-', v.slants, 'S']].map(([word, prefix, made, letter]) => [word, prefix, typed(prefix, tubesOf({ count: made, left: made }, letter))]);
+  const batch = { ...v, method: methodOf({ dishes: 'plates', broth: 'lc', grain: 'grain', block: 'oyster' }[v.what]) };
+  return [[unitWord(batch), 'own-', typed('own-', unitsOf(batch))]];
+}
+// The boxes for what you wrote on them: one for a jar or bucket on its own, a row for each of several, and for a vault a
+// fold of vials and one of slants. planner-app.js draws them again as the number you are adding changes.
+export function labelFields(v) {
+  const optional = '<small>optional</small>', help = 'Word for word, and that’s how it shows on the board.';
+  return adding(v).filter(([, , units]) => units.length).map(([word, prefix, units]) => {
+    const name = unit => `name="${prefix}${unit.n}" data-own`;
+    if (units.length === 1 && v.what !== 'vault') return field(`What you wrote on it ${optional}`, labelInput({ own: units[0].own }, name(units[0]), { last: true }), '', help);
+    const boxes = `<p class="help">${help} A blank one goes by its tag.</p><div class="gp-written">${units.map((unit, i) => labelRow(unit, name(unit), { last: i === units.length - 1 })).join('')}</div>${units.length > 1 ? fillButton() : ''}`;
+    return v.what === 'vault' ? `<details class="gp-fold" data-fold="${prefix}"><summary>What you wrote on each ${word} ${optional}</summary>${boxes}</details>`
+      : `<fieldset class="gp-labels"><legend>What you wrote on each ${word} ${optional}</legend>${boxes}</fieldset>`;
+  }).join('');
+}
+const labelBlock = v => `<div data-labels>${labelFields(v)}</div>`;
 
 const roleLabels = { clone: ['Clone', 'From a mushroom'], cleanup: ['Clean-up', 'From a clone dish'], restart: ['Restart', 'From a vault vial'], '': ['Other', 'Any other transfer'] };
 
 /* ---------- The forms ---------- */
 const forms = {
   dishes(state, v, today) {
-    const source = findSource(state, v.source), tubes = isBankEntry(source) ? entryTubes(source).filter(tube => !tube.state) : [];
+    const [source, n] = pickedSource(state, v.source), tubes = isBankEntry(source) ? entryTubes(source).filter(tube => !tube.state) : [];
     return `${choices('What are they?', 'role', Object.entries(roleLabels).map(([key, [label, line]]) => [key, label, line]), v.role)}
       <div class="gp-pair">${field('How many dishes', count('count', v.count))}${dateField('Date', v, today, 'The day you cloned or transferred')}</div>
+      ${labelBlock(v)}
       ${strainField(v)}
       ${sourceField(state, v, 'Made from', ['plates', 'kit', 'oyster', 'lion', 'lc'], { vault: true })}
-      ${tubes.length ? field('Which tube', `<select name="tube">${tubes.map(tube => `<option value="${tube.n}"${String(v.tube) === String(tube.n) ? ' selected' : ''}>${tube.tag}</option>`).join('')}</select>`, 'gp-if-tube') : ''}
-      ${source && isCulture(source) ? usedField(v, 'That dish is used up: take it off the board') : ''}`;
+      ${tubes.length ? field('Which tube', `<select name="tube">${tubes.map(tube => `<option value="${tube.n}"${String(v.tube) === String(tube.n) ? ' selected' : ''}>${escape(unitChoice(tube))}</option>`).join('')}</select>`) : ''}
+      ${source && isCulture(source) ? usedField(v, goneText(source, n)) : ''}`;
   },
   vault(state, v, today) {
-    return `<div class="gp-pair">${field('Water vials', count('vials', v.vials, 500), '', `Labeled W01 to W${String(R.bank.vials).padStart(2, '0')}`)}${field('Backup slants', count('slants', v.slants, 500), '', 'Labeled S01, S02…')}</div>
+    return `<div class="gp-pair">${field('Water vials', count('vials', v.vials, 500), '', `Numbered W01 to W${String(R.bank.vials).padStart(2, '0')}`)}${field('Backup slants', count('slants', v.slants, 500), '', 'Numbered S01, S02…')}</div>
+      ${labelBlock(v)}
       ${strainField(v)}
       <div class="gp-pair">${dateField('Date banked', v, today)}${field('Where they’re kept', `<input name="location" maxlength="80" placeholder="Fridge door box" value="${escape(v.location)}">`)}</div>
       ${sourceField(state, v, 'Cut from', ['plates'])}`;
@@ -77,6 +111,7 @@ const forms = {
   broth(state, v, today) {
     return `${choices('Which jar?', 'role', [['jarA', 'Jar A', 'The parent jar'], ['jarB', 'Jar B', 'Feeds the grain'], ['', 'Other', '']], v.role)}
       ${choices('Where is it?', 'step', [['prep', 'Broth made', 'Cooling, nothing in it yet'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
+      ${labelBlock(v)}
       ${strainField(v)}
       ${dateField('The day you did that', v, today)}
       ${sourceField(state, v, 'Inoculated from', ['plates', 'lc'], { vault: true, extra: 'gp-if-inoculated' })}`;
@@ -85,21 +120,23 @@ const forms = {
     return `${choices('What is it in?', 'vessel', [['jar', 'Jars', 'Quart jars'], ['bag', 'Bags', 'Filter-patch bags']], v.vessel)}
       ${choices('Where is it?', 'step', [['prep', 'Cooking or cooling', 'Nothing in it yet'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
       <div class="gp-pair">${field('How many', count('count', v.count), '', 'Not counting the control')}${field('For bucket', `<select name="bucket"><option value="">Not decided</option>${R.bucketPlan.buckets.map(id => `<option${id === v.bucket ? ' selected' : ''}>${id}</option>`).join('')}</select>`)}</div>
+      <label class="gp-check"><input type="checkbox" name="control"${v.control ? ' checked' : ''}> <span>One more as a control, never inoculated</span></label>
+      ${labelBlock(v)}
       ${strainField(v)}
       ${dateField('The day you did that', v, today)}
-      ${sourceField(state, v, 'Inoculated from', ['lc', 'plates'], { vault: true, extra: 'gp-if-inoculated' })}
-      <label class="gp-check"><input type="checkbox" name="control"${v.control ? ' checked' : ''}> <span>One more as a control, never inoculated</span></label>`;
+      ${sourceField(state, v, 'Inoculated from', ['lc', 'plates'], { vault: true, extra: 'gp-if-inoculated' })}`;
   },
   block(state, v, today) {
-    const S = R.bucketPlan, source = findSource(state, v.source);
+    const S = R.bucketPlan, [source, n] = pickedSource(state, v.source);
     return `${choices('What is it in?', 'vessel', [['bucket', 'Bucket', 'A drilled pail'], ['bag', 'Bag', 'A grow bag']], v.vessel)}
       ${choices('Where is it?', 'step', [['heated', 'Pellets heated', 'Cooling, no spawn yet'], ['packed', 'Spawn mixed in', 'Colonizing']], v.step)}
       ${strainField(v)}
-      <div class="gp-pair">${field('Label', `<input name="name" maxlength="80" autocomplete="off" list="gp-block-names" value="${escape(v.name)}"><datalist id="gp-block-names">${[...S.buckets, nextBagName(state)].map(id => `<option value="${escape(id)}">`).join('')}</datalist>`, '', 'O1, O2, L1, L2 or Bag 1')}${dateField('Date', v, today)}</div>
+      <div class="gp-pair">${field('Name', `<input name="name" maxlength="80" autocomplete="off" list="gp-block-names" value="${escape(v.name)}"><datalist id="gp-block-names">${[...S.buckets, nextBagName(state)].map(id => `<option value="${escape(id)}">`).join('')}</datalist>`, '', 'O1, O2, L1, L2 or Bag 1')}${dateField('Date', v, today)}</div>
+      ${labelBlock(v)}
       ${field('Dry pellets (g)', numberInput('dry', v.dry, `inputmode="decimal" placeholder="${S.pelletsG}"`), '', 'Leave it blank for the handbook’s recipe')}
       <p class="gp-mix-line" data-mix-line>${mixLine(v)}</p>
-      ${sourceField(state, v, 'Spawn from', ['grain', 'lc'], { extra: 'gp-if-packed' })}
-      ${kindOf(source) === 'grain' ? usedField(v, 'That used up the grain', 'gp-if-packed') : ''}`;
+      ${sourceField(state, v, 'Spawn from', ['grain', 'lc'], { whole: true, extra: 'gp-if-packed' })}
+      ${kindOf(source) === 'grain' ? usedField(v, `That used up the ${n ? unitWord(source) : 'grain'}`, 'gp-if-packed') : ''}`;
   },
   kit(state, v, today) {
     const starts = !state.plan?.arrival;

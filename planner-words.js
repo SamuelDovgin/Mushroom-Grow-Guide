@@ -5,10 +5,10 @@
 import { R, fixStages } from './route.js';
 import { addMonths, daysBetween } from './calc.js';
 import { displayDate, escape, grams, localDate, monthDay, yieldOf } from './journal.js';
-import { entryStatus, storageTypes } from './bank-log.js';
+import { entryStatus, entryTubes, storageTypes } from './bank-log.js';
 import {
-  bankName, bucketWaiting, codeOf, flushesOf, isBucket, isClosed, kindOf, proofDate, sameStrain, secondCode, sourceChain, sourceName, strainOrParent,
-  unitsOf, vesselOf, vesselText
+  bankName, bucketWaiting, codeOf, flushesOf, isBankEntry, isBucket, isClosed, kindOf, proofDate, sameStrain, secondCode, sourceName, strainOrParent,
+  unitName, unitsOf, vesselOf, vesselText
 } from './planner-model.js';
 import { batchArt, stepArt } from './planner-art.js';
 
@@ -59,11 +59,15 @@ export function kindText(grow) {
   if (kind === 'lc') return `Broth${jarJobs[grow.role] ? ' · ' + jarJobs[grow.role] : ''}`;
   return vesselText(grow);
 }
-// What it was made from: its nearest source by name, or the older free-text lineage it was saved with.
-export function madeFrom(state, grow) {
-  const [source] = sourceChain(state, grow);
-  if (source) return escape(sourceName(source));
-  return [grow.culture, grow.jarA, grow.jarB].filter(Boolean).map(escape).join(', ');
+// One of a batch's containers in a word: "dish", "jar", "bag".
+export const unitWord = grow => ({ plate: 'dish', '': 'container' })[vesselOf(grow)] ?? vesselOf(grow);
+// A batch's containers, or a vault entry's tubes.
+export const containersOf = item => isBankEntry(item) ? entryTubes(item) : unitsOf(item);
+// What something came from, by name, with the one container it came out of when that is known: "Clone plates, PL2
+// “PO1 P1 12/21 B”".
+export function fromText(item, source) {
+  const unit = item.sourceUnit ? containersOf(source).find(({ n }) => n === item.sourceUnit) : null;
+  return sourceName(source) + (unit ? `, ${unitName(unit)}` : '');
 }
 
 // The day count's words: [what it counts since, what was done today], by the date it counts from.
@@ -198,20 +202,27 @@ export function vaultUp(entry, today) {
 export const entryWords = entry => (storageTypes[entry.type] ?? storageTypes.water)[0];
 
 /* ---------- Containers under their labels ---------- */
-// A batch's containers as pictures at its stage, each with the tag on its label, like a shelf: up to `limit`, then how
-// many more. Used and contaminated ones stay in their places, faded or crossed. A control is never inoculated, so its
-// grain stays plain. Hidden from screen readers: the words beside them count and name the same.
+// Your own words need the whole width of a tile or a drawer to be read on three or more containers, or on two once they
+// are long, since what tells two labels apart is often at their ends.
+export function isWide(grow) {
+  const units = unitsOf(grow), longest = Math.max(...units.map(unit => unit.own.length));
+  return longest > (units.length > 2 ? 0 : units.length === 2 ? 18 : Infinity);
+}
+// A batch's containers as pictures at its stage, each under its label, like a shelf: what you wrote on it, or its tag
+// until you type that in. Up to `limit` of them, or eight on a wide one, then how many more. Used and contaminated ones
+// stay in their places, faded or crossed. A control is never inoculated, so its grain stays plain. Hidden from screen
+// readers: the words beside them count and name the same.
 export function shelf(grow, limit = 3) {
-  const units = unitsOf(grow), shown = units.length > limit ? units.slice(0, limit) : units, svg = batchArt(grow);
+  const units = unitsOf(grow), wide = isWide(grow), shown = units.slice(0, wide ? 8 : limit), svg = batchArt(grow);
   const plain = stepArt('grain', 'prep', { vessel: vesselOf(grow) });
   const more = units.length - shown.length;
-  return `<span class="gp-shelf sg-tokens" aria-hidden="true">${shown.map(unit => `<span class="gp-unit${unit.state ? ' is-' + unit.state : ''}">${unit.n === 0 ? plain : svg}<b class="gp-tag">${escape(unit.tag)}</b></span>`).join('')}${more ? `<span class="gp-more">+${more}</span>` : ''}</span>`;
+  return `<span class="gp-shelf${units.some(unit => unit.own) ? ' has-own' : ''}${wide ? ' is-wide' : ''} sg-tokens" aria-hidden="true">${shown.map(unit => `<span class="gp-unit${unit.state ? ' is-' + unit.state : ''}">${unit.n === 0 ? plain : svg}<b class="gp-tag${unit.own ? ' is-own' : ''}">${escape(unit.own || unit.tag)}</b></span>`).join('')}${more ? `<span class="gp-more">+${more}</span>` : ''}</span>`;
 }
-// The same containers in words, for a screen reader: "labels PL1 and PL2, PL2 used up".
+// The same containers in words, for a screen reader: "labeled PL1, PL2; PL2 used up".
 export function shelfWords(grow) {
-  const units = unitsOf(grow);
-  const gone = units.filter(unit => unit.state).map(unit => `${unit.tag} ${unit.state === 'lost' ? 'went bad' : 'used up'}`);
-  return `labeled ${units.map(unit => unit.tag).join(', ')}${gone.length ? '; ' + gone.join(', ') : ''}`;
+  const units = unitsOf(grow), name = unit => unit.own || unit.tag;
+  const gone = units.filter(unit => unit.state).map(unit => `${name(unit)} ${unit.state === 'lost' ? 'went bad' : 'used up'}`);
+  return `labeled ${units.map(name).join(', ')}${gone.length ? '; ' + gone.join(', ') : ''}`;
 }
 
 /* ---------- Bars ---------- */

@@ -12,10 +12,11 @@ import {
   bankName, flushesOf, fruits, isClosed, laneKeys, laneOf, plannedBatches, plannedWhen, proofDate, secondCode, stageLabel, statusOf, strainKey, strainOrParent, timelineOf
 } from './planner-model.js';
 import { bankArt, batchArt, laneArt, planArt, stepArt, sunArt, tubeArt } from './planner-art.js';
+import { shortTags } from './planner-labels.js';
 import { laneNames } from './planner-drawer.js';
 import { recipesView } from './planner-recipes.js';
 import {
-  awayText, bar, capital, cultureLine, dateOf, dayText, entryWords, jobOf, kindText, milestoneWhen, nextUp, plural, shelf, shelfWords, shortDate, shortWindow, sinceText, thenLine, together, vaultUp
+  awayText, bar, capital, cultureLine, dateOf, dayText, entryWords, isWide, jobOf, kindText, milestoneWhen, nextUp, plural, shelf, shelfWords, shortDate, shortWindow, sinceText, thenLine, together, vaultUp
 } from './planner-words.js';
 
 // Each lane: [a line under its title, its name on the phone's strip, what its ＋ adds].
@@ -39,7 +40,7 @@ function batchTile(state, grow, status, today) {
   const up = nextUp(state, grow, status, today), then = thenLine(grow, status, up, today);
   const line = timelineOf(grow, status, today), day = dayText(grow, status), since = sinceText(grow, status, today);
   const away = up.date > today && !up.tone ? `<small>${awayText(up.date, today)}</small>` : '';
-  return `<a class="gp-tile is-${laneOf(grow)}" id="batch-${escape(grow.id)}" href="#grows/${escape(grow.id)}">
+  return `<a class="gp-tile is-${laneOf(grow)}${isWide(grow) ? ' is-wide' : ''}" id="batch-${escape(grow.id)}" href="#grows/${escape(grow.id)}">
     ${flag(escape(stageLabel(grow)), up.tone)}
     ${shelf(grow)}
     <h3>${escape(grow.name)}</h3>
@@ -52,14 +53,15 @@ function batchTile(state, grow, status, today) {
   </a>`;
 }
 
-// A vault entry's tile, as wide as its lane: every tube under its number, the used ones faded, how many are left and
-// when it is next checked. A very large bank shows its first tubes and counts the rest.
+// A vault entry's tile, as wide as its lane: every tube under its number, or under the few letters of your own label that
+// tell it from the next, the used ones faded, how many are left and when it is next checked. A very large bank shows its
+// first tubes and counts the rest.
 const rackLimit = 40;
 function vaultTile(entry, today) {
-  const up = vaultUp(entry, today), tubes = entryTubes(entry), more = tubes.length - rackLimit;
+  const up = vaultUp(entry, today), tubes = entryTubes(entry), names = shortTags(tubes), more = tubes.length - rackLimit;
   return `<a class="gp-tile is-vault is-wide" id="batch-vault-${escape(entry.id)}" href="#grows/vault-${escape(entry.id)}">
     ${flag(escape(up.status), up.tone)}
-    <span class="gp-rack sg-tokens" aria-hidden="true">${tubes.slice(0, rackLimit).map(tube => `<span class="${tube.state ? 'is-' + tube.state : ''}">${tubeArt(entry.type, Boolean(tube.state))}<b>${tube.tag}</b></span>`).join('')}${more > 0 ? `<span class="gp-more">+${more}</span>` : ''}</span>
+    <span class="gp-rack sg-tokens" aria-hidden="true">${tubes.slice(0, rackLimit).map((tube, i) => `<span class="${tube.state ? 'is-' + tube.state : ''}">${tubeArt(entry.type, Boolean(tube.state))}<b>${escape(names[i])}</b></span>`).join('')}${more > 0 ? `<span class="gp-more">+${more}</span>` : ''}</span>
     <h3>${escape(capital(bankName(entry)))}</h3>
     <span class="gp-kind">P${escape(entry.generation)} · ${escape(entry.strain)} · ${escape(entryWords(entry).toLowerCase())}</span>
     <span class="gp-day"><strong>${entry.left} of ${entry.count} left</strong> banked ${shortDate(entry.banked, today)}</span>

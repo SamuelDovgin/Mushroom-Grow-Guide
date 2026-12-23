@@ -101,10 +101,10 @@ test('what can’t be right is refused with the field to fix, and nothing is sav
   refused('kit', { strain: 'other', strainOther: '  ' }, 'strainOther', /strain’s name/);
   refused('vault', { vials: '0', slants: '' }, 'vials', /how many vials or slants/);
   refused('vault', { vials: '-2' }, 'vials', /whole number/);
-  refused('block', { name: ' ' }, 'name', /Give the bucket a label/);
+  refused('block', { name: ' ' }, 'name', /Give the bucket a name/);
   refused('block', { dry: '-5' }, 'dry', /dry pellets in grams/);
   refused('nothing', {}, 'what', /Choose what to add/);
-  // A label is one container's: a bucket already running keeps it, however it is typed.
+  // A name is one bucket's: the one already running keeps it, however it is typed.
   put(state, 'block');
   for (const name of ['O1', ' o1 ', 'O1 again']) refused('block', { name }, 'name', /^O1 is already on the board/);
   put(state, 'block', { vessel: 'bag' }, { name: 'Shelf bag' });
@@ -349,7 +349,7 @@ test('one dish at a time goes bad or is used up, keeps its place, and the last o
   assert.equal(mark(1, 'used'), 'Clone plates, PL1: used up.');
   assert.deepEqual(unitsOf(plates).map(unit => unit.state), ['used', 'lost', '']);
   assert.equal(mark(1, ''), 'Clone plates, PL1: back in use.');
-  assert.equal(act(state, plates, 'undo'), 'Undid the last label change on Clone plates. It’s back to growing.');
+  assert.equal(act(state, plates, 'undo'), 'Undid the last one you marked on Clone plates. It’s back to growing.');
   assert.deepEqual(unitsOf(plates).map(unit => unit.state), ['used', 'lost', '']);
   assert.equal(mark(3, 'used'), 'Clone plates, PL3: used up. That was the last of Clone plates, so it’s in History now.');
   assert.deepEqual([plates.stage, plates.closed], ['Finished', today]);
@@ -361,7 +361,7 @@ test('one dish at a time goes bad or is used up, keeps its place, and the last o
   assert.deepEqual([plates.stage, plates.loss], ['Lost', plates.out.at(-1).cause ?? 'Other']);
   for (const [n, value] of [[9, 'used'], [1, 'eaten']]) assert.deepEqual(applyUnit(state, { id: plates.id, n, value }), ['', '']);
   assert.deepEqual(applyUnit(state, { id: 'gone', n: 1, value: 'used' }), ['', '']);
-  // One bucket has no label to name, and a control that grows is a warning, not the end of the load.
+  // One bucket has no tag to name, and a control that grows is a warning, not the end of the load.
   const o1 = put(state, 'block');
   assert.equal(applyUnit(state, { id: o1.id, n: 1, value: 'lost:Green mold' })[0], 'O1: went bad (green mold). It’s in History now.');
   const grain = put(state, 'grain', { step: 'inoculated' });

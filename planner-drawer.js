@@ -1,21 +1,22 @@
 // The drawer a tile on the grow planner opens. For a batch: where it stands, the one thing to do next, its stages in
-// pictures, what to look for, its timeline, its harvest while it fruits, each container's label and how it is doing,
-// its recipe, and at the bottom its history and Edit form. For a vault entry: its tubes by number, to plate or use one,
-// and its checks. planner-app.js shows these in the sheet; the forms in them are saved by planner-moves.js (data-form
-// "move" and "tube") and journal.js ("harvest", "weigh" and "grow").
+// pictures, what to look for, what you wrote on each container and how it is doing, its timeline, its harvest while it
+// fruits, its recipe, and at the bottom its history and Edit form. For a vault entry: its tubes by number, what you wrote
+// on each, to plate or use one, and its checks. planner-app.js shows these in the sheet and saves a label as you type it;
+// the forms are saved by planner-moves.js (data-form "move" and "tube") and journal.js ("harvest", "weigh" and "grow").
 import { R } from './route.js';
 import { addMonths } from './calc.js';
-import { careTasks, displayDate, escape, grams, gramsPerPound, growForm, lossCauses, usd, yieldOf } from './journal.js';
+import { careTasks, displayDate, escape, grams, gramsPerPound, growForm, lossCauses, unitOptions, usd, yieldOf } from './journal.js';
 import { entryStatus, entryTubes } from './bank-log.js';
 import {
   bankName, bucketWaiting, flushesOf, fruits, isBankEntry, isBucket, isBucketBatch, isClosed, isCulture, journeyOf, kindOf, labelText, laneOf, nextFlush, recipeFor, sameStrain, secondCode,
-  sourceChain, sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, timelineOf, tubeLabel, unitsOf, vesselOf
+  sourceChain, sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, timelineOf, tubeLabel, unitName, unitsOf, vesselOf
 } from './planner-model.js';
 import { stepArt, tubeArt } from './planner-art.js';
+import { fillButton, labelInput, labelRow, shortTags } from './planner-labels.js';
 import { batchRecipe, nextStepWords } from './planner-recipes.js';
 import { candidatesFor, earliest, undoWord } from './planner-moves.js';
 import {
-  awayText, bar, capital, cultureLine, dayText, entryWords, fixLink, hasValue, kindText, milestoneWhen, nextUp, ownName, pill, shelf, shortDate, sinceWords, together, vaultUp, wholeDate
+  awayText, bar, capital, cultureLine, dayText, entryWords, fixLink, fromText, hasValue, kindText, milestoneWhen, nextUp, ownName, pill, shelf, shortDate, sinceWords, together, vaultUp
 } from './planner-words.js';
 
 export const laneNames = { vault: 'Vault', dishes: 'Petri dishes', broth: 'Liquid culture', grain: 'Grain spawn', blocks: 'Buckets & bags', fruiting: 'Fruiting' };
@@ -37,14 +38,18 @@ function moveForm(state, grow, action, words, today, { primary = false, extra = 
 // The next batch made from this one, or another place to go: a link, which the Add sheet reads its first answers from.
 const goLink = (href, words, preset = null, primary = false) => `<a class="gp-go ${primary ? 'button' : 'button secondary'}" href="${href}"${preset ? ` data-add="${attr(preset)}"` : ''}>${words}</a>`;
 
-// What inoculating or mixing in takes: the source, the best one first, and whether that uses it up.
+// What inoculating or mixing in takes: the source, the best one first, with each of several dishes or jars under its
+// batch, and whether that uses it up.
 function sourcePick(state, grow, label, used) {
   const list = candidatesFor(state, grow);
   // Anything else on the board that could stand in, after the ones the route would use.
   const kinds = isBucket(grow) ? ['grain', 'lc'] : kindOf(grow) === 'grain' ? ['lc', 'plates'] : ['plates', 'lc'];
   const others = (state.grows ?? []).filter(other => other.id !== grow.id && kinds.includes(kindOf(other)) && !isClosed(other) && other.stage !== 'Prep' && !list.includes(other));
   const text = item => [sourceName(item), hasValue(item.passage ?? item.generation) ? `P${item.passage ?? item.generation}` : '', isBankEntry(item) ? '' : stageLabel(item).toLowerCase(), sameStrain(strainOrParent(item), strainOrParent(grow)) ? '' : strainOf(item)].filter(Boolean).join(' · ');
-  const option = (item, first) => `<option value="${escape(item.id)}"${kindOf(item) === 'grain' ? ' data-grain' : ''}${first ? ' selected' : ''}>${escape(text(item))}</option>`;
+  const option = (item, first) => {
+    const attrs = kindOf(item) === 'grain' ? ' data-grain' : '';
+    return `<option value="${escape(item.id)}"${attrs}${first ? ' selected' : ''}>${escape(text(item))}</option>${isBankEntry(item) ? '' : unitOptions(item, '', { attrs })}`;
+  };
   return `<label class="gp-field"><span>${label}</span><select name="from">${list.map((item, i) => option(item, i === 0)).join('')}${others.map(item => option(item, false)).join('')}<option value="none"${list.length ? '' : ' selected'}>Not on the board</option></select></label>
     ${used ? `<label class="gp-check gp-if-grain"><input type="checkbox" name="used" checked> <span>${used}</span></label>` : ''}`;
 }
@@ -186,31 +191,39 @@ function harvest(grow, today) {
 
 /* ---------- Containers and labels ---------- */
 const stateWords = { '': 'In use', used: 'Used up', lost: 'Went bad' };
-// Each container: the tag on the shelf, what to write on it, and how it is doing, which saves as you change it.
+// Says it is saved, beside the heading, where a word appearing moves nothing you are about to tap.
+const savedNote = '<small class="gp-saved" role="status" data-own-note></small>';
+// Each container: its tag, how it is doing, and what you wrote on it, with the guide's own label for it showing faintly
+// until you do. Both save as you change them.
 function containers(state, grow, today) {
   const units = unitsOf(grow), closed = isClosed(grow), id = escape(grow.id);
   const out = new Map((grow.out ?? []).map(item => [item.n, item]));
-  const row = unit => {
-    const cause = out.get(unit.n)?.cause ?? '', label = labelText(state, grow, unit);
+  const row = (unit, i) => {
+    const cause = out.get(unit.n)?.cause ?? '';
     const value = unit.state === 'lost' ? `lost:${cause || 'Other'}` : unit.state;
     const option = (key, text) => `<option value="${escape(key)}"${key === value ? ' selected' : ''}>${escape(text)}</option>`;
     const control = closed ? `<span class="gp-unit-state">${stateWords[unit.state]}${unit.date ? ' ' + shortDate(unit.date, today) : ''}</span>`
       : `<select data-unit="${unit.n}" data-id="${id}" aria-label="How ${escape(unit.tag)} is doing">${option('', 'In use')}${unit.n === 0 ? option('used', 'Done with') : option('used', isCulture(grow) ? 'Used up' : 'Finished')}<optgroup label="Went bad">${lossCauses.filter(Boolean).map(text => option(`lost:${text}`, text)).join('')}</optgroup></select>`;
-    return `<li${unit.state ? ` class="is-${unit.state}"` : ''}><b class="gp-tag">${escape(unit.tag)}</b>${control}<span class="gp-label">${wholeDate(escape(label))}</span></li>`;
+    return `<li${unit.state ? ` class="is-${unit.state}"` : ''}><b class="gp-tag">${escape(unit.tag)}</b>${control}${labelInput(unit, `data-own="${unit.n}" data-id="${id}"`, { hint: labelText(state, grow, unit), last: i === units.length - 1 })}</li>`;
   };
-  return `<p class="help">Write the label on each one. If one goes bad or gets used, change it here.</p><ul class="gp-units">${units.map(row).join('')}</ul>`;
+  const one = units.length === 1;
+  const mark = closed ? '' : one ? ' If it goes bad, mark that here too.' : ' Mark one that goes bad or gets used up here too.';
+  return `<p class="help">Type exactly what you wrote on ${one ? 'it' : 'each'}. The faint text is only a suggestion.${mark}</p>
+    <ul class="gp-units">${units.map(row).join('')}</ul>${one ? '' : fillButton()}`;
 }
 
 /* ---------- History ---------- */
-// The line it came down, oldest first: each batch or vault entry, with a link to the ones still on the board.
+// The line it came down, oldest first: each batch or vault entry, and which dish, jar or vial of it when that is known,
+// with a link to it.
 function lineage(state, grow) {
-  const chain = sourceChain(state, grow).reverse();
+  const chain = sourceChain(state, grow);
   if (!chain.length) {
     const older = [grow.culture, grow.jarA, grow.jarB].filter(Boolean).map(escape).join(', ');
     return older ? `<p>From ${older}.</p>` : '';
   }
   const passage = item => hasValue(item.passage ?? item.generation) ? ` <small>P${escape(item.passage ?? item.generation)}</small>` : '';
-  return `<ol class="gp-line">${chain.map(item => `<li><a href="#grows/${isBankEntry(item) ? 'vault-' : ''}${escape(item.id)}">${escape(sourceName(item))}</a>${passage(item)}</li>`).join('')}<li aria-current="true">${escape(grow.name)}${passage(grow)}</li></ol>`;
+  const step = (item, i) => `<li><a href="#grows/${isBankEntry(item) ? 'vault-' : ''}${escape(item.id)}">${escape(fromText(chain[i - 1] ?? grow, item))}</a>${passage(item)}</li>`;
+  return `<ol class="gp-line">${chain.map(step).reverse().join('')}<li aria-current="true">${escape(grow.name)}${passage(grow)}</li></ol>`;
 }
 const eventWords = { rest: 'Flush over', soak: 'Soaked', pins: 'New pins' };
 function dates(grow, today) {
@@ -232,11 +245,12 @@ export function batchSheet(state, grow, today) {
   const cues = closed ? [] : careTasks(state, grow).map(([, words]) => words);
   const replacing = up.key === 'replace';
   if (!closed && up.check && !cues.length && !replacing) cues.push(up.check);
-  const total = yieldOf(grow);
+  const total = yieldOf(grow), one = unitsOf(grow).length === 1;
   const summary = closed
     ? `<p class="gp-big">${escape(stageLabel(grow))}</p><p>${[total ? `${grams(total)} in ${flushesOf(grow).length} ${flushesOf(grow).length === 1 ? 'flush' : 'flushes'}` : '', grow.loss ? `Lost to: ${escape(grow.loss.toLowerCase())}. <a href="#fix">What to change next time</a>` : ''].filter(Boolean).join(' · ')}</p>`
     : `<p class="gp-big">${status.days === 0 ? `${capital(done)} today` : `${day}${since ? ` <small>since ${since}</small>` : ''}`}</p>
-      ${up.line ? `<p class="gp-sum-next">${tones[up.tone] ?? ''} <strong>${escape(up.line)}</strong>${up.date && up.tone !== 'late' && up.date > today ? ` <span>${awayText(up.date, today)}</span>` : ''}</p>` : ''}`;
+      ${up.line ? `<p class="gp-sum-next">${tones[up.tone] ?? ''} <strong>${escape(up.line)}</strong>${up.date && up.tone !== 'late' && up.date > today ? ` <span>${awayText(up.date, today)}</span>` : ''}</p>` : ''}
+      <p><button class="gp-to-labels" type="button" data-own-go>Edit ${one ? 'label' : 'labels'}</button></p>`;
   const late = !closed && up.tone && up.key ? replacing ? `<p class="gp-fix">${escape(up.check)}</p>` : `<p class="gp-fix">Not going to plan? Fix a problem: ${fixLink(up.key)}</p>` : '';
   const recipe = batchRecipe(state, grow), harvesting = harvest(grow, today);
   const targets = isBucket(grow) && !closed ? recipeFor(grow) && targetsFor(grow).totalG : null;
@@ -251,10 +265,10 @@ export function batchSheet(state, grow, today) {
     ${harvesting && !closed ? section('Harvest', harvesting) : ''}
     ${closed ? '' : stageStrip(grow)}
     ${cues.length ? section('Look for', `<ul class="gp-cues">${cues.map(cue => `<li>${together(cue)}</li>`).join('')}</ul>`) : ''}
+    ${section(`${one ? 'Label' : 'Labels'} ${savedNote}`, containers(state, grow, today))}
     ${section('Timeline', closed ? '' : timeline(grow, status, today))}
     ${targets && !harvesting ? `<p class="help">${together(`Expect about ${new Intl.NumberFormat('en-US').format(targets[0])}–${grams(targets[1])} in all, over ${R.bucketPlan[kindOf(grow)].flushes} flushes.`)}</p>` : ''}
     ${harvesting && closed ? section('Harvest', harvesting) : ''}
-    ${section(unitsOf(grow).length === 1 ? 'Label' : 'Labels', containers(state, grow, today))}
     ${recipe ? grow.stage === 'Prep' ? section('Recipe', recipe) : fold('recipe', 'Recipe and weights', recipe) : ''}
     ${history ? fold('history', 'Where it came from', history) : ''}
     ${fold('edit', 'Edit, notes or delete', `${growForm(state, grow)}<p><button class="small-button danger" type="button" data-remove-grow="${escape(grow.id)}" aria-label="Delete ${escape(grow.name)}">Delete this batch</button></p>`)}`
@@ -264,12 +278,17 @@ export function batchSheet(state, grow, today) {
 /* ---------- A vault entry's drawer ---------- */
 export function vaultSheet(state, entry, today) {
   const up = vaultUp(entry, today), [, , nextCheck, renewBy] = entryStatus(entry, today);
-  const tubes = entryTubes(entry), first = tubes.find(tube => !tube.state), id = escape(entry.id), slant = entry.type === 'slant';
+  const tubes = entryTubes(entry), first = tubes.find(tube => !tube.state) ?? tubes[0], names = shortTags(tubes), id = escape(entry.id), slant = entry.type === 'slant';
   const chain = sourceChain(state, entry), one = slant ? 'slant' : 'tube';
   const undo = entry.undo?.date === today ? `<p><button class="gp-undo" type="button" data-vault-undo="${id}">Undo: banking it</button></p>` : '';
   const others = (state.bank ?? []).filter(item => item.id !== entry.id && sameStrain(strainOrParent(item), strainOrParent(entry)));
+  const out = tube => tube.state ? `${tube.state === 'lost' ? 'didn’t grow' : 'used'}${tube.date ? ' ' + shortDate(tube.date, today) : ''}` : 'sealed';
+  // What is written on the tube you tapped, to read or to change; Show all has every one (planner-app.js).
   const rack = `<form class="gp-rack-form" data-form="tube" data-id="${id}">
-      <fieldset class="gp-tubes sg-tokens"><legend>Tap a ${one}</legend>${tubes.map(tube => `<label class="${tube.state ? `is-${tube.state}` : ''}"><input type="radio" name="n" value="${tube.n}"${tube.state ? ' data-out' : ''}${tube === first ? ' checked' : ''}><span>${tubeArt(entry.type, Boolean(tube.state))}<b>${tube.tag}</b></span><span class="visually-hidden">${tube.state ? `, ${tube.state === 'lost' ? 'didn’t grow' : 'used'}${tube.date ? ' ' + shortDate(tube.date, today) : ''}` : ', sealed'}</span></label>`).join('')}</fieldset>
+      <fieldset class="gp-tubes sg-tokens"><legend>Tap a ${one}</legend>${tubes.map((tube, i) => `<label class="${tube.state ? `is-${tube.state}` : ''}"><input type="radio" name="n" value="${tube.n}"${tube.state ? ' data-out' : ''}${tube === first ? ' checked' : ''}><span aria-hidden="true">${tubeArt(entry.type, Boolean(tube.state))}<b>${escape(names[i])}</b></span><span class="visually-hidden">${escape(unitName(tube))}, ${out(tube)}</span></label>`).join('')}</fieldset>
+      <h4>What you wrote on it ${savedNote}</h4>
+      <div class="gp-written">${tubes.map(tube => labelRow(tube, `data-own="${tube.n}" data-id="${id}"`, { hint: tubeLabel(entry, tube), last: true }, ` data-own-row="${tube.n}"${tube === first ? '' : ' hidden'}`)).join('')}</div>
+      ${tubes.length > 1 ? `<p class="gp-own-more"><button class="small-button" type="button" data-own-all aria-expanded="false">Show all ${tubes.length}</button>${fillButton(true)}</p>` : ''}
       <div class="gp-do is-pair gp-if-sealed"><button class="button is-wide" type="submit" name="action" value="plate">Plate it on a dish</button><button class="button secondary" type="submit" name="action" value="used">Mark it used</button><button class="button secondary" type="submit" name="action" value="lost">It didn’t grow</button></div>
       <div class="gp-do gp-if-out"><button class="button secondary" type="submit" name="action" value="back">Put it back in the vault</button></div>
     </form>`;
@@ -284,9 +303,8 @@ export function vaultSheet(state, entry, today) {
     ${section('Checks', `<p>${escape(up.check)} A pass starts the clock again. <a href="#plan/prove">Prove the vault</a></p>
       <dl class="gp-dates"><div><dt>${displayDate(nextCheck)}</dt><dd>Next check</dd></div><div><dt>${displayDate(renewBy)}</dt><dd>Re-bank by${today >= addMonths(renewBy, -2) ? ' ' + pill('Soon', 'due') : ''}</dd></div></dl>
       <div class="gp-do is-pair">${check('pass')}${check('fail')}</div>`)}
-    ${section('Label', `<ul class="gp-units"><li><b class="gp-tag">${(first ?? tubes[0])?.tag ?? ''}</b><span class="gp-label">${tubes.length ? wholeDate(escape(tubeLabel(entry, first ?? tubes[0]))) : ''}</span></li></ul>`)}
     ${others.length ? section('Also in this vault', `<ul class="gp-also">${others.map(item => `<li><a href="#grows/vault-${escape(item.id)}">${escape(capital(bankName(item)))}</a> · ${item.left} of ${item.count} left</li>`).join('')}</ul>`) : ''}
-    ${fold('history', 'History', `${chain.length ? `<p>Cut from ${chain.map(item => escape(sourceName(item))).join(', from ')}.</p>` : ''}<p>Banked ${displayDate(entry.banked)}${entry.location ? `, kept in ${escape(entry.location)}` : ''}.</p>${entry.notes ? `<p>${escape(entry.notes)}</p>` : ''}
+    ${fold('history', 'History', `${chain.length ? `<p>Cut from ${chain.map((item, i) => escape(fromText(chain[i - 1] ?? entry, item))).join(', from ')}.</p>` : ''}<p>Banked ${displayDate(entry.banked)}${entry.location ? `, kept in ${escape(entry.location)}` : ''}.</p>${entry.notes ? `<p>${escape(entry.notes)}</p>` : ''}
       <ul class="gp-log">${(entry.log ?? []).slice().reverse().map(item => `<li>${displayDate(item.date)} · ${escape(item.text)}</li>`).join('')}</ul><p class="gp-more-link"><a href="#bank-log/tracker">Edit it in the Bank log</a></p>`)}`
   };
 }

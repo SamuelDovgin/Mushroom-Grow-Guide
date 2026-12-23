@@ -2,7 +2,7 @@ import { escape, localDate, displayDate } from './journal.js';
 import { sectionHeading, toc, docLayout } from './ui.js';
 import { R } from './route.js';
 import { bankStatus } from './calc.js';
-import { checkPassed, routeStrain, strainKey, tubesOf } from './planner-model.js';
+import { checkPassed, routeStrain, strainKey, tubesOf, unitName } from './planner-model.js';
 
 // The bank log: what is in the vault, what is left, and when each check or re-bank is due.
 // Moved here from the culture bank page so it sits with the other records.
@@ -191,7 +191,7 @@ export function useOne(entry, date = localDate(), n = 0, why = 'used') {
   // The tubes already gone keep their numbers, so the ones used before the planner kept any are written down now.
   entry.used = [...tubes.filter(item => item.state).map(item => ({ n: item.n, date: item.date, why: item.why })), { n: tube.n, date, why }];
   entry.left -= 1;
-  entry.log.push({ date, text: `${tubeLogs[why] ?? tubeLogs.used} ${tube.tag} · ${entry.left} left` });
+  entry.log.push({ date, text: `${tubeLogs[why] ?? tubeLogs.used} ${unitName(tube)} · ${entry.left} left` });
   return tube;
 }
 // Puts a tube back in the vault: the opposite of useOne, for a tap on the wrong one.
@@ -200,7 +200,7 @@ export function putBack(entry, n, today = localDate()) {
   if (!tube) return null;
   entry.used = tubes.filter(item => item.state && item.n !== n).map(item => ({ n: item.n, date: item.date, why: item.why }));
   entry.left += 1;
-  entry.log.push({ date: today, text: `Put ${tube.tag} back · ${entry.left} left` });
+  entry.log.push({ date: today, text: `Put ${unitName(tube)} back · ${entry.left} left` });
   return tube;
 }
 
@@ -211,7 +211,7 @@ export function bankAction(button, state, confirm) {
   switch (button.dataset.bankAction) {
     case 'use': {
       const tube = useOne(entry, today);
-      return tube ? [`Logged ${tube.tag} as used. ${entry.left} left.`, entry.id] : null;
+      return tube ? [`Logged ${unitName(tube)} as used. ${entry.left} left.`, entry.id] : null;
     }
     case 'check-pass':
       entry.lastCheck = today;

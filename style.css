@@ -225,11 +225,18 @@ details.card summary h3{color:var(--forest)}
 .fields label,.field{display:grid;gap:.3rem;font-weight:650;font-size:.88rem;align-content:start;color:var(--ink)}
 input:not([type=checkbox]),select,textarea{width:100%;max-width:100%;min-width:0;padding:.55rem .7rem;color:var(--ink);background:var(--surface);border:1px solid #a3b0a2;border-radius:var(--radius-sm);font-weight:400}
 input:not([type=checkbox]):focus,select:focus,textarea:focus{border-color:var(--green);outline:3px solid rgb(99 131 79 / .3);outline-offset:0}
-select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--forest) 50%),linear-gradient(135deg,var(--forest) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+/* iPhone Safari lets a long choice run out of its box, which scrolled the whole page sideways, so it is cut short here. */
+select{appearance:none;overflow:hidden;text-overflow:ellipsis;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--forest) 50%),linear-gradient(135deg,var(--forest) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 /* iOS zooms the page into a field whose text is under 16px, so on phones and touch screens every field is 16px.
    The three :not()s also outweigh .run-edit input further down. */
 @media (max-width:760px),(pointer:coarse){
   input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
+}
+/* iPhone Safari gives a date box a width and height of its own, so it ran off the side of a form. Without that look it
+   keeps to its place like the fields beside it, and still opens the same calendar. Only iPhones and iPads read this. */
+@supports (-webkit-touch-callout:none){
+  input[type=date]{-webkit-appearance:none;appearance:none}
+  input[type=date]::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
 }
 .form-actions{margin-top:.85rem}
 .result{padding:.85rem 1rem;background:var(--sage);border-radius:var(--radius-sm);color:var(--forest);margin-top:1rem}
@@ -881,7 +888,8 @@ body.has-return .footer{padding-bottom:5rem}
 .run-links{font-size:.86rem}
 .run-action{display:grid;gap:.4rem;justify-items:end}
 .run-edit{display:grid;gap:.2rem;font-size:.78rem;color:var(--muted)}
-.run-edit input{font-size:.85rem}
+/* The width keeps a date box open on an iPhone while it is still empty. */
+.run-edit input{min-width:8.6rem;font-size:.85rem}
 .run-done-list{margin-top:1rem}
 .run-done-list summary{cursor:pointer;font-weight:700;color:var(--forest)}
 .status-pill.ok{background:var(--sage);color:var(--green)}
@@ -937,7 +945,7 @@ body.has-return .footer{padding-bottom:5rem}
 .gp-rows.is-one{grid-template-columns:minmax(0,1fr);margin:0 0 1.2rem}
 .gp-rows a{display:flex;align-items:flex-start;gap:.7rem;height:100%;padding:.65rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
 .gp-rows a:hover,.gp-agenda a:hover,.gp-tile:hover{border-color:var(--green)}
-.gp-go{align-self:center;color:var(--green)}
+.gp-rows .gp-go{align-self:center;color:var(--green)}
 .gp-row-text{flex:1;min-width:0;display:grid;gap:.1rem;line-height:1.35}
 .gp-row-text>strong{font-size:.98rem;color:var(--forest)}
 .gp-row-text>span{font-size:.85rem;color:var(--ink)}
@@ -997,7 +1005,8 @@ body.has-return .footer{padding-bottom:5rem}
 /* The only one in its lane lies across it: its containers on the left, the words beside them. */
 .gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide){grid-column:1/-1;grid-template-columns:minmax(0,43%) minmax(0,1fr);padding-bottom:0}
 .gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide)>.gp-flag{grid-column:1/-1}
-.gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide)>.gp-shelf{grid-area:2/1/span 7;align-items:center}
+.gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide)>.gp-shelf{grid-area:2/1/span 7}
+.gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide)>.gp-shelf:not(.has-own){align-items:center}
 .gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide)>:not(.gp-flag,.gp-shelf){grid-column:2}
 .gp-tiles:not(.is-history)>.gp-tile:only-child:not(.is-wide)>:nth-last-child(2){margin-bottom:.6rem}
 .gp-flag{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.3rem .6rem;background:var(--gp-ok);color:var(--gp-ok-ink);font-size:.77rem;font-weight:700;line-height:1.35}
@@ -1011,6 +1020,16 @@ body.has-return .footer{padding-bottom:5rem}
 .gp-shelf:has(.gp-unit:nth-child(3))>.gp-unit>.sg-icon{max-width:52px}
 .gp-tag{display:inline-block;max-width:100%;padding:0 .35rem;border:1px solid #cfc7ae;border-radius:4px;background:#fff;font-size:.68rem;font-weight:750;line-height:1.45;color:#2b2a22;letter-spacing:.01em;white-space:nowrap;box-shadow:0 1px 1px rgb(60 50 20 / .12)}
 .gp-unit>.gp-tag{margin-top:-.45rem;z-index:1;overflow:hidden;text-overflow:ellipsis}
+/* Your own words on a container wrap onto the sticker, up to five lines on a tile, and the pictures stay level above
+   them. Three or more, or two with long ones, lie across the tile, or the top of the drawer, about four to a row. */
+.gp-unit>.gp-tag.is-own{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;padding:.08rem .2rem;letter-spacing:0;line-height:1.25;text-align:center;text-wrap:balance;white-space:normal;overflow-wrap:anywhere}
+.gp-shelf.has-own{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,112px);place-content:center;align-items:start;gap:.55rem 5px}
+.gp-shelf.is-wide{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));place-content:normal}
+.gp-shelf.is-wide>.gp-more{justify-self:center}
+.gp-sum .gp-unit{cursor:pointer}
+.gp-sum>.has-own:not(.is-wide):has(>:nth-child(2)){grid-auto-columns:minmax(0,88px)}
+.gp-sum:has(>.is-wide){flex-direction:column;align-items:stretch}
+.gp-sum .gp-tag.is-own{-webkit-line-clamp:none}
 .gp-unit.is-used{opacity:.42}
 .gp-unit.is-lost>.sg-icon{opacity:.35}
 .gp-unit.is-lost::after{content:"";position:absolute;inset:12% 22% 38%;background:linear-gradient(45deg,transparent 46%,var(--gp-late-ink) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--gp-late-ink) 46% 54%,transparent 54%)}
@@ -1127,7 +1146,8 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-close:hover{background:var(--sage)}
 .gp-sheet-status:not(:empty){padding:.65rem 1.2rem;background:var(--gp-ok);color:var(--gp-ok-ink);font-size:.93rem;font-weight:600;line-height:1.4}
 .gp-sheet-status.is-problem{background:var(--gp-late);color:var(--gp-late-ink)}
-.gp-sheet-body{flex:1;min-height:0;padding:1rem 1.2rem max(2rem,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gp-sheet-status,.gp-sheet-body,#view:has(>.gp-page)>.status{overflow-wrap:break-word}
+.gp-sheet-body{flex:1;min-height:0;padding:1rem 1.2rem calc(max(2rem,env(safe-area-inset-bottom)) + var(--gp-keys,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .gp-sheet-body>*+*{margin-top:1rem}
 .gp-sheet-body h3{font-size:1.05rem}
 .gp-sheet-body h4{margin-top:.9rem;font-size:.95rem;color:var(--forest)}
@@ -1153,7 +1173,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-move.is-primary{padding:.75rem;border:1px solid var(--line-strong);border-radius:14px;background:var(--sage-2)}
 .gp-on{display:flex;align-items:center;gap:.4rem;font-size:.88rem;color:var(--muted)}
 .gp-on input{width:9.4rem}
-.gp-undo{justify-self:start;min-height:36px;padding:.2rem 0;border:0;background:none;font-size:.9rem;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:.2em}
+.gp-undo,.gp-to-labels{justify-self:start;min-height:36px;padding:.2rem 0;border:0;background:none;font-size:.9rem;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:.2em}
 .gp-fix{font-size:.9rem}
 .gp-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.6rem,1fr));gap:.4rem}
 .gp-stages>li{display:grid;justify-items:center;align-content:start;gap:.3rem;font-size:.75rem;line-height:1.25;text-align:center}
@@ -1188,14 +1208,29 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-pickform>.button{grid-column:1/-1}
 .gp-pickform+.gp-fold{margin-top:.8rem}
 .gp-picks>li{display:flex;align-items:center;gap:.6rem;padding:.4rem 0}
-.gp-units>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .8rem;align-items:center;padding:.5rem 0}
+.gp-units>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;align-items:center;padding:.6rem 0}
 .gp-units>li>.gp-tag{justify-self:start}
-.gp-units>li>:is(select,.gp-unit-state){grid-area:1/2/span 2}
+.gp-units>li>input{grid-column:1/-1}
 .gp-picks>li>span{flex:1}
 .gp-picks>li+li,.gp-units>li+li{border-top:1px solid var(--line)}
 .gp-units .gp-tag{font-size:.84rem}
-.gp-label{min-width:0;font-size:.84rem;color:var(--muted)}
 .gp-units select{width:8.4rem}
+/* What you wrote on each one: its tag, then the box for your own words, whose faint text only suggests. */
+.gp-written{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:.5rem .6rem;align-items:center}
+.gp-own{display:contents}
+.gp-own[hidden]{display:none}
+.gp-own>.gp-tag{justify-self:start;overflow:hidden;text-overflow:ellipsis;font-size:.84rem}
+.gp-sheet input[data-own]::placeholder{color:var(--muted);opacity:.85;font-style:italic}
+.gp-labels{margin:0;padding:.75rem;border:1px solid var(--line-strong);border-radius:14px;background:var(--sage-2);min-width:0}
+.gp-labels>legend,.gp-fold>summary>small,.gp-field>span>small{color:var(--muted);font-weight:500}
+.gp-labels>legend{float:left;width:100%;padding:0;font-size:.92rem;font-weight:700;color:var(--forest)}
+.gp-labels>legend>small{font-weight:500;color:var(--muted)}
+.gp-labels>*{clear:both}
+.gp-labels>.help,.gp-labels>.gp-written,.gp-fold>.gp-written{margin-bottom:.6rem}
+.gp-saved{margin-left:.35rem;font-family:var(--sans);font-size:.82rem;font-weight:700;color:var(--green)}
+.gp-own-more{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+/* Filling in the rest needs one to count on from, and one still blank. */
+:is(.gp-labels,.gp-fold,.gp-part):not(:has(input[data-own]:placeholder-shown):has(input[data-own]:not(:placeholder-shown))) [data-own-fill]{display:none}
 .gp-units>.is-used>.gp-tag,.gp-units>.is-lost>.gp-tag{opacity:.55;text-decoration:line-through}
 .gp-prep>li>label{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;line-height:1.45}
 .gp-prep input,.gp-check input{flex:none;width:1.25rem;height:1.25rem;margin-top:.1rem}
@@ -1205,6 +1240,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-weigh label{display:grid;gap:.15rem;font-size:.88rem;font-weight:650}
 .gp-weigh small{font-weight:500;color:var(--muted)}
 .gp-line{display:flex;flex-wrap:wrap;gap:.3rem .5rem}
+.gp-line>li{min-width:0;overflow-wrap:anywhere}
 .gp-line>li:not(:last-child)::after{content:"→";margin-left:.5rem;color:var(--muted)}
 .gp-line small{color:var(--muted)}
 .gp-dates{display:grid;gap:.2rem;margin:.6rem 0 0}
@@ -1227,6 +1263,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-tubes input:focus-visible+span{outline:3px solid #63834f;outline-offset:2px}
 .gp-tubes .is-used b,.gp-tubes .is-lost b{color:var(--muted);text-decoration:line-through}
 .gp-rack-form>.gp-do{margin-top:.8rem}
+.gp-rack-form>h4{margin-bottom:.45rem}
 .gp-rack-form:has([data-out]:checked)>.gp-if-sealed,.gp-rack-form:not(:has([data-out]:checked))>.gp-if-out{display:none}
 
 /* The Add form. */
@@ -1260,7 +1297,9 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-mix-line{padding:.55rem .7rem;border-radius:10px;background:var(--sage-2);font-size:.92rem}
 .gp-sheet input:not([type=radio],[type=checkbox]),.gp-sheet select,.gp-sheet textarea,.gp-recipe input{min-height:44px;font-size:1rem}
 .gp-sheet [aria-invalid=true]{border-color:var(--gp-late-ink);box-shadow:0 0 0 2px var(--gp-late)}
-.gp-form-end{position:sticky;bottom:-2rem;margin:0 -1.2rem -2rem;padding:.8rem 1.2rem max(1.1rem,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
+/* The button stays at the foot of the sheet: behind a phone's keyboard while you type, and never over the field you tab to. */
+.gp-sheet-body:has(.gp-form-end){scroll-padding-bottom:6rem}
+.gp-form-end{position:sticky;bottom:calc(-2rem - var(--gp-keys,0px));margin:0 -1.2rem -2rem;padding:.8rem 1.2rem max(1.1rem,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
 .gp-form-end .button{justify-content:center;width:100%}
 .gp-form:not(:has([name=strain][value=other]:checked)) .gp-if-other,.gp-form:has([name=step][value=prep]:checked) .gp-if-inoculated,.gp-form:has([name=step][value=heated]:checked) .gp-if-packed,.gp-form:has([name=source]>option[value=none]:checked) .gp-if-source,.gp-move:not(:has([data-grain]:checked))>.gp-if-grain{display:none}
 .gp-sheet .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1288,6 +1327,8 @@ html:has(.gp-sheet[open]){overflow:hidden}
 }
 @media (max-width:619px){
   .gp-sheet{inset:auto 0 0;width:100vw;height:94dvh;border:0;border-radius:18px 18px 0 0}
+  /* An iPhone slides the sheet up to make room for its keyboard, and the page would show through the gap that leaves. */
+  html:has(.gp-sheet[open].is-typing) :is(#main,.footer){visibility:hidden}
   .gp-agenda time{width:5.2rem}
   .gp-sheet .fields{grid-template-columns:minmax(0,1fr)}
 }
@@ -1298,7 +1339,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 }
 @media (pointer:coarse){
   .gp-lane-add{width:44px;height:44px}
-  .gp-add,.gp-sheet .button,.gp-tabs>a,.gp-soon a,.gp-undo,.gp-sheet .small-button,.gp-prep>li>label,.gp-check{min-height:44px}
+  .gp-add,.gp-sheet .button,.gp-tabs>a,.gp-soon a,.gp-undo,.gp-to-labels,.gp-sheet .small-button,.gp-prep>li>label,.gp-check{min-height:44px}
   .gp-soon a,.gp-prep>li>label,.gp-check{align-items:center}
   .gp-prep input,.gp-check input{margin-top:0}
 }

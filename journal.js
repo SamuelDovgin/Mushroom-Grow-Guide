@@ -1,6 +1,6 @@
 import { R } from './route.js';
 import { passageSeries } from './calc.js';
-import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, findSource, routeStrain, sameStrain, secondCode, sourceChain, strainOrParent, vesselOf } from './planner-model.js';
+import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, isBankEntry, pickedSource, routeStrain, sameStrain, secondCode, severalOf, sourceChain, sourceValue, strainOrParent, unitChoice, vesselOf } from './planner-model.js';
 
 // The stored stage and method names live in planner-model.js, beside the kinds read from them.
 export { stages, methods };
@@ -162,15 +162,24 @@ export function numberInput(name, value = '', extra = '') {
 // Codes from the bank log, offered as suggestions in the culture field.
 const cultureCodes = state => [...new Set([`${R.parent.code} · P0 · kit`, `${R.second.code} · P0 · kit`, ...state.bank.map(entry => [entry.code || entry.strain, 'P' + entry.generation, entry.type === 'water' ? 'W' : entry.type === 'slant' ? 'S' : entry.type.toUpperCase()].join(' · '))])];
 
+// Under a batch in a Made from list, each of its dishes, jars or bags by its label, so you can say exactly which one it
+// was: "Clone plates: PL2 · PO1 P1 12/21 B". Only for a batch of several. Ones already used up or gone bad are left out
+// unless one of them is the choice, or `all` asks for them.
+export const unitOptions = (grow, selected, { all = false, attrs = '' } = {}) => severalOf(grow)
+  .map(unit => ({ ...unit, value: `${grow.id}:${unit.n}` })).filter(unit => all || !unit.state || unit.value === selected)
+  .map(unit => `<option value="${escape(unit.value)}"${attrs}${unit.value === selected ? ' selected' : ''}>${escape(`${grow.name}: ${unitChoice(unit)}`)}</option>`).join('');
+
 // The Made from select: nothing, every other batch, then every bank entry. A batch made from this one, at any remove,
 // isn't offered, so a chain can't loop back on itself.
 function sourceSelect(state, grow, selected = '') {
-  const own = grow?.id;
+  const own = grow?.id, [source, n] = pickedSource(state, selected);
   const madeFromThis = other => own && sourceChain(state, other).some(item => item.id === own);
   const batches = state.grows.filter(other => other.id !== own && !madeFromThis(other));
-  const option = (value, label) => `<option value="${escape(value)}"${value === selected ? ' selected' : ''}>${escape(label)}</option>`;
+  // A number its batch no longer has falls back to the batch, and a vial's, which isn't listed, to its bank entry.
+  const shown = source && !isBankEntry(source) && severalOf(source).some(unit => unit.n === n) ? selected : source?.id ?? '';
+  const option = (value, label) => `<option value="${escape(value)}"${value === shown ? ' selected' : ''}>${escape(label)}</option>`;
   return `<select name="source">${option('', 'Nothing recorded')}
-    ${batches.length ? `<optgroup label="Batches">${batches.map(other => option(other.id, `${other.name} · ${stageLabel(other)}${other.passage !== null && other.passage !== undefined && other.passage !== '' ? ' · P' + other.passage : ''}`)).join('')}</optgroup>` : ''}
+    ${batches.length ? `<optgroup label="Batches">${batches.map(other => option(other.id, `${other.name} · ${stageLabel(other)}${other.passage !== null && other.passage !== undefined && other.passage !== '' ? ' · P' + other.passage : ''}`) + unitOptions(other, shown, { all: true })).join('')}</optgroup>` : ''}
     ${state.bank.length ? `<optgroup label="Bank log">${state.bank.map(entry => option(entry.id, `${bankName(entry)} · P${entry.generation} · banked ${displayDate(entry.banked)}`)).join('')}</optgroup>` : ''}
   </select>`;
 }
@@ -229,7 +238,7 @@ export function growForm(state, grow, draft = {}) {
     has('pins') ? date('pins', 'First pins') : '',
     has('shaken') ? date('shaken', 'Shaken') : '',
     has('ready') ? date('ready', set === 'grain' ? 'Fully white' : 'Marked ready') : '',
-    `<label>Made from ${sourceSelect(state, grow, shown.source ?? '')}</label>`,
+    `<label>Made from ${sourceSelect(state, grow, draft.source ?? sourceValue(grow))}</label>`,
     ...older.map(([field, label, placeholder]) => field === 'culture'
       ? `<label>${label} <input name="culture" maxlength="60" list="culture-codes-${id}" placeholder="${placeholder}" value="${value('culture')}"><datalist id="culture-codes-${id}">${cultureCodes(state).map(code => `<option value="${escape(code)}">`).join('')}</datalist></label>`
       : `<label>${label} <input name="${field}" maxlength="40" placeholder="${placeholder}" value="${value(field)}"></label>`),
@@ -301,7 +310,7 @@ export function renderCare(state) {
 const weighFields = ['dry', 'waterG', 'spawnG', 'packedG'];
 // The Edit form's newer fields, each optional: a blank one is removed from the batch, and one the form doesn't send
 // (one its kind doesn't show, or an older copy of the page) is left as it was.
-const optionalFields = ['prepared', 'shaken', 'ready', 'source', 'role', 'bucket', 'count', 'vessel', 'control'];
+const optionalFields = ['prepared', 'shaken', 'ready', 'source', 'sourceUnit', 'role', 'bucket', 'count', 'vessel', 'control'];
 // Each role on the route by name (the roles each kind can take are in planner-model.js).
 export const roles = { jarA: 'Jar A', jarB: 'Jar B', clone: 'Clone plates', cleanup: 'Clean-up plates', restart: 'Restart plate' };
 
@@ -345,7 +354,13 @@ export function saveJournal(state, { form, id, values }) {
   if (values.pins && values.packed && values.pins < values.packed) return 'Pins can’t appear before the bucket was packed.';
   if (existing?.harvests.some(flush => flush.date < values.started)) return 'The start date must be on or before the first logged harvest.';
   if (values.count && !(Number.isInteger(Number(values.count)) && Number(values.count) >= 1)) return 'Enter how many as a whole number, 1 or more.';
-  if (values.source && (!findSource(state, values.source) || values.source === id || (existing && sourceChain(state, findSource(state, values.source)).some(item => item.id === id)))) return 'Choose what it was made from again: that one can’t be its source.';
+  if ('source' in values) {
+    const [source, n] = pickedSource(state, values.source);
+    if (values.source && (!source || source.id === id || (existing && sourceChain(state, source).some(item => item.id === id)))) return 'Choose what it was made from again: that one can’t be its source.';
+    // The list has no vials, so which one it was stays as saved while its bank entry does.
+    const tube = isBankEntry(source) && source.id === existing?.source ? existing.sourceUnit : null;
+    values = { ...values, source: source?.id ?? '', sourceUnit: n ?? tube ?? '' };
+  }
   const number = value => value === '' || value === undefined ? null : Number(value);
   // A field the form didn't send, because the batch's kind doesn't show it, keeps what was saved, or for a new batch
   // starts empty, so a field hidden when the Method changed carries nothing into the save.
@@ -372,7 +387,7 @@ export function saveJournal(state, { form, id, values }) {
     const value = values[field];
     if (value === undefined) continue;
     if (value === '' || (field === 'role' && !rolesHere.includes(value)) || (field === 'bucket' && !R.bucketPlan.buckets.includes(value)) || (field === 'vessel' && value !== 'bag')) delete after[field];
-    else after[field] = field === 'count' ? Number(value) : field === 'control' ? true : value;
+    else after[field] = field === 'count' || field === 'sourceUnit' ? Number(value) : field === 'control' ? true : value;
   }
   if ('role' in after && !rolesHere.includes(after.role)) delete after.role;
   const moved = existing && watched.some(field => (after[field] ?? '') !== (existing[field] ?? ''));

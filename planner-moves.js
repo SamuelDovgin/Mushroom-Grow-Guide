@@ -6,13 +6,14 @@
 import { R } from './route.js';
 import { addDays } from './calc.js';
 import { localDate, lossCauses } from './journal.js';
-import { putBack, useOne } from './bank-log.js';
+import { entryTubes, putBack, useOne } from './bank-log.js';
 import {
   bankName, bucketIdOf, bucketWaiting, codeOf, findSource, flushesOf, fruits, isBankEntry, isBucket, isClosed, isCulture, isBucketBatch, kindOf, kindRoles, methodOf, needsChoice,
-  passageFrom, plannedBatches, recipeFor, routeStrain, sameStrain, secondCode, sourceCandidates, sourceName, stageLabel, strainOf, strainOrParent,
-  targetsSnapshot, tubeLabel, unitsOf
+  passageFrom, pickedSource, plannedBatches, recipeFor, routeStrain, sameStrain, secondCode, severalOf, sourceCandidates, stageLabel, strainOf, strainOrParent,
+  targetsSnapshot, tubeLabel, unitName, unitsOf
 } from './planner-model.js';
-import { capital, hasValue, plural, shortDate } from './planner-words.js';
+import { cleanLabel, labelsFrom } from './planner-labels.js';
+import { containersOf, fromText, hasValue, plural, shortDate } from './planner-words.js';
 import { applyPlanAction } from './today.js';
 
 const isDay = text => /^\d{4}-\d{2}-\d{2}$/.test(text ?? '') && !Number.isNaN(Date.parse(text));
@@ -25,42 +26,54 @@ export const candidatesFor = (state, grow) => sourceCandidates(state, {
   id: grow.id, kind: kindOf(grow), role: grow.role, species: grow.species, bucket: isBucket(grow) ? bucketIdOf(grow) : grow.bucket
 });
 // The source a move takes: the one chosen beside its button, 'none' for something not on the board, else the best
-// candidate. Candidates of more than one strain need a choice, so the move waits for one.
+// candidate. Candidates of more than one strain need a choice, so the move waits for one. unit is the one container of
+// it, when that is known.
 function pickFrom(state, choices, from) {
-  if (from === 'none') return { source: null };
-  const chosen = from ? findSource(state, from) : null;
-  if (chosen) return { source: chosen };
-  return needsChoice(choices) ? { ask: true } : { source: choices[0] ?? null };
+  if (from === 'none') return { source: null, unit: null };
+  const [chosen, n] = pickedSource(state, from);
+  if (chosen) return { source: chosen, unit: unitDrawn(chosen, n) };
+  return needsChoice(choices) ? { ask: true } : { source: choices[0] ?? null, unit: unitDrawn(choices[0], null) };
+}
+// The one of a batch's dishes, jars or bags that something came out of: the one you named, or the only one of several
+// still in use. Null when it could be any of them, or there is just the one.
+function unitDrawn(source, n) {
+  const units = source && !isBankEntry(source) ? severalOf(source) : [], open = units.filter(unit => !unit.state);
+  return units.find(unit => unit.n === n) ?? (open.length === 1 ? open[0] : null);
 }
 // A batch made from a source takes its strain and its P number: one transfer more, or the same for a bucket.
-function takeSource(grow, source) {
+function takeSource(grow, source, unit) {
   if (!source) return;
   grow.source = source.id;
+  if (unit) grow.sourceUnit = unit.n;
   if (strainOf(source)) grow.species = strainOf(source);
   const passage = passageFrom(source, kindOf(grow));
   if (passage !== null) grow.passage = passage;
 }
 // Marks the dish, jar or grain a batch was made from: grown, since you could draw from it, and with `used` off the
-// board. Returns what an undo puts back ({ id, stage, now, added, undo }), or null when nothing changed. The kit and the
-// vault are never marked here.
-function drawFrom(source, date, used) {
+// board, or just the one container it came out of while others are still in use. Returns what an undo puts back ({ id,
+// stage, now, added, unit, undo }), or null when nothing changed. The kit and the vault are never marked here.
+function drawFrom(source, date, used, unit = null) {
   if (!source || isBankEntry(source) || !isCulture(source) || isClosed(source)) return null;
   const was = { id: source.id, stage: source.stage, ...(source.undo ? { undo: source.undo } : {}) };
   if (source.stage !== 'Ready') {
     if (!source.ready) { source.ready = date; was.added = ['ready']; }
     source.stage = 'Ready';
   }
-  if (used) {
+  if (used && unit && !unit.state) {
+    was.unit = unit.n;
+    source.out = [...(source.out ?? []), { n: unit.n, date, why: 'used' }];
+  }
+  if (used && (!unit || unitsOf(source).every(item => item.n === 0 || item.state))) {
     source.stage = 'Finished';
     source.closed = date;
     was.added = [...(was.added ?? []), 'closed'];
   }
-  if (source.stage === was.stage) return null;
+  if (source.stage === was.stage && !was.unit) return null;
   was.now = source.stage;
   delete source.undo;
   return was;
 }
-const usedUp = was => was?.now === 'Finished' ? ', now used up' : '';
+const usedUp = was => was?.now === 'Finished' || was?.unit ? ', now used up' : '';
 // Whether mixing in spawn uses up what it came from: a load of grain goes in whole, while a jar of liquid culture has
 // more to give.
 const mixesWhole = source => Boolean(source) && kindOf(source) === 'grain';
@@ -95,12 +108,12 @@ export function nextBagName(state) {
 // from, the step, the bucket. Returns the form's values, as addToBoard reads them.
 export function addDefaults(state, what, preset = {}, today = localDate()) {
   const plans = plannedBatches(state, today);
-  const from = preset.source ? findSource(state, preset.source) : null;
+  const [from] = pickedSource(state, preset.source), named = from ? preset.source : '';
   const strain = (from && strainOf(from)) || preset.strain || '';
   const ofStrain = plan => !strain || sameStrain(plan.species, strain);
   const base = { what, date: today, strain: strain || R.parent.name, source: '', used: false };
   // The best source for what is being made, unless the link named one. 'none' when the board has nothing for it.
-  const sourceFor = target => from?.id ?? sourceCandidates(state, target)[0]?.id ?? 'none';
+  const sourceFor = target => named || (sourceCandidates(state, target)[0]?.id ?? 'none');
   if (what === 'dishes') {
     const plan = plans.find(item => item.kind === 'plates' && ofStrain(item) && (!('role' in preset) || item.role === preset.role));
     const role = preset.role ?? plan?.role ?? '';
@@ -134,7 +147,7 @@ export function addDefaults(state, what, preset = {}, today = localDate()) {
     const vessel = preset.vessel ?? 'bucket';
     return {
       ...base, strain: species, vessel, name: vessel === 'bag' ? nextBagName(state) : plan?.name ?? '', step: preset.step ?? 'heated', dry: '', used: true,
-      source: from?.id ?? sourceCandidates(state, { kind: sameStrain(species, R.second.name) ? 'lion' : 'oyster', bucket: plan?.key ?? '', species })[0]?.id ?? 'none'
+      source: sourceFor({ kind: sameStrain(species, R.second.name) ? 'lion' : 'oyster', bucket: plan?.key ?? '', species })
     };
   }
   if (what === 'kit') {
@@ -146,9 +159,9 @@ export function addDefaults(state, what, preset = {}, today = localDate()) {
   return base;
 }
 
-// Puts what the Add sheet holds on the board. Returns { message, id } with the id of what was added (vault-<id> for a
-// bank entry), or { error, field } naming the field to fix. The new batch can be taken off again the same day, which
-// puts back whatever it was made from.
+// Puts what the Add sheet holds on the board, with what you wrote on each container. Returns { message, id } with the id
+// of what was added (vault-<id> for a bank entry), or { error, field } naming the field to fix. The new batch can be
+// taken off again the same day, which puts back whatever it was made from.
 export function addToBoard(state, values) {
   const today = localDate();
   const date = values.date || today;
@@ -157,17 +170,19 @@ export function addToBoard(state, values) {
   const species = strainFrom(values);
   const count = values.count === undefined ? 1 : Number(values.count);
   if (!(Number.isInteger(count) && count >= 1 && count <= 99)) return { error: 'Enter how many as a whole number from 1 to 99.', field: 'count' };
-  const chosen = values.source && values.source !== 'none' ? findSource(state, values.source) : null;
+  const [chosen, n] = pickedSource(state, values.source);
   const make = { dishes: addDishes, vault: addVault, broth: addBroth, grain: addGrain, block: addBlock, kit: addKit }[values.what];
-  return make ? make(state, { ...values, date, species, count, chosen, used: Boolean(values.used), today }) : { error: 'Choose what to add.', field: 'what' };
+  return make ? make(state, { ...values, date, species, count, chosen, unit: unitDrawn(chosen, n), used: Boolean(values.used), today }) : { error: 'Choose what to add.', field: 'what' };
 }
 
-// Saves a new batch with its undo, and what the message says it was made from.
+// Saves a new batch with your labels and its undo, and what the message says it was made from.
 function place(state, batch, v, { was = null, tube = null, arrival = false } = {}) {
+  const labels = labelsFrom(v, unitsOf(batch));
+  if (Object.keys(labels).length) batch.labels = labels;
   batch.undo = { action: 'add', date: v.today, ...(was ? { also: [was] } : {}), ...(tube ? { tube: { id: v.chosen.id, n: tube.n } } : {}), ...(arrival ? { arrival: true } : {}) };
   state.grows.unshift(batch);
 }
-const fromWords = (batch, v, was, tube) => tube ? ` from ${tubeLabel(v.chosen, tube).split(' · ').slice(0, 3).join(' · ')}` : batch.source ? ` from ${sourceName(v.chosen)}${usedUp(was)}` : '';
+const fromWords = (batch, v, was, tube) => tube ? ` from ${tube.own ? unitName(tube) : tubeLabel(v.chosen, tube).split(' · ').slice(0, 3).join(' · ')}` : batch.source ? ` from ${fromText(batch, v.chosen)}${usedUp(was)}` : '';
 const passageWords = batch => hasValue(batch.passage) ? ` They’re P${batch.passage}.` : '';
 
 function addDishes(state, v) {
@@ -176,11 +191,12 @@ function addDishes(state, v) {
     name: freeName(state, coded(v.species, plateNames[role] ?? 'Petri dishes')), species: v.species, method: methodOf('plates'), ...(role ? { role } : {}), count: v.count,
     stage: 'Colonizing', started: v.date
   });
-  takeSource(batch, v.chosen);
+  takeSource(batch, v.chosen, v.unit);
   // A clone is one transfer from the mushroom and its clean-up two, whether or not what they came from is on the board.
   if (batch.passage === null && role !== 'restart') batch.passage = { clone: 1, cleanup: 2 }[role] ?? null;
   const tube = isBankEntry(v.chosen) ? useOne(v.chosen, v.date, Number(v.tube) || 0, 'plate') : null;
-  const was = drawFrom(v.chosen, v.date, v.used);
+  if (tube) batch.sourceUnit = tube.n;
+  const was = drawFrom(v.chosen, v.date, v.used, v.unit);
   place(state, batch, v, { was, tube });
   const done = { clone: 'cloned', cleanup: 'transferred', restart: 'plated' }[role] ?? 'started';
   return { id: batch.id, message: `${batch.name}: ${plural(v.count, 'dish').replace('dishs', 'dishes')} ${done} ${onDay(v.date, v.today)}${fromWords(batch, v, was, tube)}.${passageWords(batch).replace('They’re', v.count === 1 ? 'It’s' : 'They’re')}` };
@@ -196,16 +212,20 @@ function addVault(state, v) {
   const source = v.chosen, strain = strainOf(source) || v.species;
   const code = (source ? codeOf(state, source) : '') || (sameStrain(strain, R.parent.name) ? R.parent.code : secondCode({ strain }));
   const generation = passageFrom(source, 'vault') ?? 2;
-  const entry = (type, made) => ({
-    id: crypto.randomUUID(), log: [{ date: v.date, text: `Banked ${made} containers` }], lastCheck: '', strain, code, type, count: made, left: made,
-    generation, banked: v.date, location: String(v.location ?? '').trim().slice(0, 80), notes: '', ...(source ? { source: source.id } : {})
-  });
-  const entries = [vials ? entry('water', vials) : null, slants ? entry('slant', slants) : null].filter(Boolean);
-  const was = drawFrom(source, v.date, v.used);
+  const entry = (type, made, boxes) => {
+    const item = {
+      id: crypto.randomUUID(), log: [{ date: v.date, text: `Banked ${made} containers` }], lastCheck: '', strain, code, type, count: made, left: made,
+      generation, banked: v.date, location: String(v.location ?? '').trim().slice(0, 80), notes: '', ...(source ? { source: source.id, ...(v.unit ? { sourceUnit: v.unit.n } : {}) } : {})
+    };
+    const labels = labelsFrom(v, entryTubes(item), boxes);
+    return Object.keys(labels).length ? { ...item, labels } : item;
+  };
+  const entries = [vials ? entry('water', vials, 'ownW-') : null, slants ? entry('slant', slants, 'ownS-') : null].filter(Boolean);
+  const was = drawFrom(source, v.date, v.used, v.unit);
   entries[0].undo = { action: 'add', date: v.today, with: entries.slice(1).map(item => item.id), ...(was ? { also: [was] } : {}) };
   state.bank.unshift(...entries);
   const made = [vials ? plural(vials, 'vault vial') : '', slants ? plural(slants, 'backup slant') : ''].filter(Boolean).join(' and ');
-  return { id: `vault-${entries[0].id}`, message: `Banked ${onDay(v.date, v.today)}: ${made}${source ? ` from ${sourceName(source)}` : ''}, at P${generation}.` };
+  return { id: `vault-${entries[0].id}`, message: `Banked ${onDay(v.date, v.today)}: ${made}${source ? ` from ${fromText(entries[0], source)}` : ''}, at P${generation}.` };
 }
 
 // A broth jar the day its broth is made, or, when it is already inoculated, the day it was.
@@ -217,8 +237,8 @@ function addBroth(state, v) {
     name: freeName(state, name ? (code ? `${code} ${name}` : name) : coded(v.species, 'Broth jar')), species: v.species, method: methodOf('lc'), ...(role ? { role } : {}), count: 1,
     stage: inoculated ? 'Colonizing' : 'Prep', started: v.date, ...(inoculated ? {} : { prepared: v.date })
   });
-  if (inoculated) takeSource(batch, v.chosen);
-  const was = inoculated ? drawFrom(v.chosen, v.date, v.used) : null;
+  if (inoculated) takeSource(batch, v.chosen, v.unit);
+  const was = inoculated ? drawFrom(v.chosen, v.date, v.used, v.unit) : null;
   place(state, batch, v, { was });
   return { id: batch.id, message: inoculated ? `${batch.name}: inoculated ${onDay(v.date, v.today)}${fromWords(batch, v, was)}.` : `${batch.name}: broth made ${onDay(v.date, v.today)}. Give it ${R.broth.clearCheckDays} days to show it stays clear.` };
 }
@@ -235,8 +255,8 @@ function addGrain(state, v) {
     ...(bag ? { vessel: 'bag' } : {}), ...(v.control ? { control: true } : {}), ...(bucket ? { bucket } : {}),
     stage: inoculated ? 'Colonizing' : 'Prep', started: v.date, ...(inoculated ? {} : { prepared: v.date })
   });
-  if (inoculated) takeSource(batch, v.chosen);
-  const was = inoculated ? drawFrom(v.chosen, v.date, v.used) : null;
+  if (inoculated) takeSource(batch, v.chosen, v.unit);
+  const was = inoculated ? drawFrom(v.chosen, v.date, v.used, v.unit) : null;
   place(state, batch, v, { was });
   const [from, to] = R.grain.shakeDays.map(days => addDays(v.date, days));
   return { id: batch.id, message: inoculated ? `${batch.name}: inoculated ${onDay(v.date, v.today)}${fromWords(batch, v, was)}. Shake it once, about ${shortDate(from, v.today)} to ${shortDate(to, v.today)}.` : `${batch.name}: prep started ${onDay(v.date, v.today)}.` };
@@ -247,18 +267,18 @@ function addBlock(state, v) {
   const lion = sameStrain(v.species, R.second.name), kind = lion ? 'lion' : 'oyster';
   const bag = v.vessel === 'bag', packed = v.step === 'packed';
   const typed = String(v.name ?? '').trim().slice(0, 80);
-  if (!typed) return { error: `Give the ${bag ? 'bag' : 'bucket'} a label, like O1 or Bag 1.`, field: 'name' };
-  // The label of a bucket already running is taken; the next round of a finished one gets its number.
+  if (!typed) return { error: `Give the ${bag ? 'bag' : 'bucket'} a name, like O1 or Bag 1.`, field: 'name' };
+  // The name of a bucket already running is taken; the next round of a finished one gets its number.
   const id = R.bucketPlan.buckets.find(bucket => new RegExp(`^${bucket}\\b`, 'i').test(typed));
   const running = (state.grows ?? []).find(grow => !isClosed(grow) && (String(grow.name).trim().toLowerCase() === typed.toLowerCase() || (id && isBucketBatch(grow, id))));
-  if (running) return { error: `${running.name} is already on the board. Give this one another label.`, field: 'name' };
+  if (running) return { error: `${running.name} is already on the board. Give this one another name.`, field: 'name' };
   if (hasValue(v.dry) && !(Number(v.dry) > 0)) return { error: 'Enter the dry pellets in grams, or leave it blank.', field: 'dry' };
   const batch = newBatch(kind, v.today, {
     name: freeName(state, typed), species: v.species, method: methodOf(kind), ...(bag ? { vessel: 'bag' } : {}), dry: hasValue(v.dry) ? Number(v.dry) : null,
     stage: packed ? 'Colonizing' : 'Prep', started: v.date, ...(packed ? { packed: v.date } : { prepared: v.date })
   });
-  if (packed) takeSource(batch, v.chosen);
-  const was = packed ? drawFrom(v.chosen, v.date, v.used && mixesWhole(v.chosen)) : null;
+  if (packed) takeSource(batch, v.chosen, v.unit);
+  const was = packed ? drawFrom(v.chosen, v.date, v.used && mixesWhole(v.chosen), v.unit) : null;
   place(state, batch, v, { was });
   return { id: batch.id, message: packed ? `${batch.name}: spawn mixed in ${onDay(v.date, v.today)}${fromWords(batch, v, was)}. It’s colonizing now.` : `${batch.name}: pellets heated ${onDay(v.date, v.today)}. Mix in the spawn once they’re cool all through.` };
 }
@@ -279,7 +299,7 @@ function addKit(state, v) {
 
 /* ---------- Moving a batch on ---------- */
 // The fields a move can change, which its undo puts back.
-const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'source', 'species', 'passage', 'shaken', 'out', 'events', 'loss', 'closed'];
+const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'source', 'sourceUnit', 'species', 'passage', 'shaken', 'out', 'events', 'loss', 'closed'];
 const fieldsOf = grow => Object.fromEntries(moveFields.filter(field => field in grow).map(field => [field, grow[field]]));
 // What a move changed: the old value of each field it changed, and the fields it added.
 function changesSince(saved, grow) {
@@ -298,7 +318,7 @@ function keepUndo(grow, action, saved, today, also = []) {
 const withEvent = (grow, date, what) => [...(grow.events ?? []), { date, what }];
 
 // Each move as its undo button names it.
-const undoWords = { packed: 'spawn mixed in', pins: 'pins', rest: 'flush over', finish: 'finished', inoculated: 'inoculated', ready: 'ready', shaken: 'shaken', soak: 'soaked', unit: 'the last label change', lost: 'lost', add: 'adding it' };
+const undoWords = { packed: 'spawn mixed in', pins: 'pins', rest: 'flush over', finish: 'finished', inoculated: 'inoculated', ready: 'ready', shaken: 'shaken', soak: 'soaked', unit: 'the last one you marked', lost: 'lost', add: 'adding it' };
 export const undoWord = (grow, action) => isCulture(grow) && action === 'finish' ? 'used up' : kindOf(grow) === 'grain' && action === 'ready' ? 'fully white' : undoWords[action] ?? 'the last change';
 
 // The earliest day a move can have happened: the day the stage before it began.
@@ -332,23 +352,23 @@ export function applyGrowAction(state, { id, action, from = '', date = '', used,
     // A bucket saved before grain jars had batches of their own was its own grain, so it takes no source.
     const pick = grow.stage === 'Prep' ? pickFrom(state, candidatesFor(state, grow), from) : {};
     if (pick.ask) return ask;
-    takeSource(grow, pick.source);
+    takeSource(grow, pick.source, pick.unit);
     const made = Boolean(pick.source?.bucket) && pick.source.bucket === bucketIdOf(grow);
-    const was = drawFrom(pick.source, day, (used ?? made) && mixesWhole(pick.source));
+    const was = drawFrom(pick.source, day, (used ?? made) && mixesWhole(pick.source), pick.unit);
     if (was) also.push(was);
     grow.packed ||= day;
     grow.stage = 'Colonizing';
-    message = `${name}: spawn mixed in ${onDay(grow.packed, today)}${pick.source ? ` from ${sourceName(pick.source)}${usedUp(was)}` : ''}. It’s colonizing now.${'source' in pick && !pick.source ? noSource : ''}`;
+    message = `${name}: spawn mixed in ${onDay(grow.packed, today)}${pick.source ? ` from ${fromText(grow, pick.source)}${usedUp(was)}` : ''}. It’s colonizing now.${'source' in pick && !pick.source ? noSource : ''}`;
   } else if (action === 'inoculated' && grow.stage === 'Prep' && (kind === 'grain' || kind === 'lc')) {
     const pick = pickFrom(state, candidatesFor(state, grow), from);
     if (pick.ask) return ask;
     grow.prepared ||= grow.started;
     grow.started = day;
     grow.stage = 'Colonizing';
-    takeSource(grow, pick.source);
-    const was = drawFrom(pick.source, day, used ?? false);
+    takeSource(grow, pick.source, pick.unit);
+    const was = drawFrom(pick.source, day, used ?? false, pick.unit);
     if (was) also.push(was);
-    message = `${name}: inoculated ${when}${pick.source ? ` from ${sourceName(pick.source)}${usedUp(was)}${hasValue(grow.passage) ? `, so it’s P${grow.passage}` : ''}` : ''}.${pick.source ? '' : noSource}`;
+    message = `${name}: inoculated ${when}${pick.source ? ` from ${fromText(grow, pick.source)}${usedUp(was)}${hasValue(grow.passage) ? `, so it’s P${grow.passage}` : ''}` : ''}.${pick.source ? '' : noSource}`;
   } else if (action === 'shaken' && kind === 'grain' && !grow.shaken && (grow.stage === 'Colonizing' || grow.stage === 'Grain bag')) {
     grow.shaken = day;
     message = `${name}: shaken ${when}. The white recovers in a few days.`;
@@ -395,16 +415,21 @@ function retireWords(state, grow) {
   return ` Mark ${older.map(other => other.name).join(' and ')} used up when you retire ${older.length === 1 ? 'it' : 'them'}.`;
 }
 
-// Puts back what a move or an add marked on the batches it drew from, unless they have changed since. Returns what it
-// says about each. An undo saved before the planner kept `now` had always finished the grain.
+// Puts back what a move or an add marked on the batches it drew from, unless they have changed since. The one container
+// it crossed off is in use again, and any other you marked in between stays marked. Returns what it says about each. An
+// undo saved before the planner kept `now` had always finished the grain.
 function putBackSources(state, also = []) {
-  return also.flatMap(({ id, stage, now = 'Finished', added = [], undo }) => {
+  return also.flatMap(({ id, stage, now = 'Finished', added = [], unit, undo }) => {
     const other = state.grows.find(batch => batch.id === id);
     if (!other || other.stage !== now) return [];
+    const drawn = unit ? unitsOf(other).find(item => item.n === unit && item.state === 'used') : null;
     other.stage = stage;
     for (const field of added) delete other[field];
-    if (undo) other.undo = undo;
-    return [` ${other.name} is back to ${stageLabel(other).toLowerCase()}.`];
+    if (drawn) other.out = other.out.filter(item => item.n !== unit);
+    if (!other.out?.length) delete other.out;
+    if (undo && !other.undo) other.undo = undo;
+    if (stage !== now) return [` ${other.name} is back to ${stageLabel(other).toLowerCase()}.`];
+    return drawn ? [` ${other.name}, ${unitName(drawn)} is back in use.`] : [];
   }).join('');
 }
 
@@ -416,7 +441,7 @@ function undoMove(state, grow, today) {
     if (undo.arrival) applyPlanAction(state, { stop: true });
     const entry = undo.tube ? state.bank.find(item => item.id === undo.tube.id) : null;
     const tube = entry ? putBack(entry, undo.tube.n, today) : null;
-    return [`Took ${grow.name} off the board.${tube ? ` ${tube.tag} is back in the vault.` : ''}${putBackSources(state, undo.also)}`, ''];
+    return [`Took ${grow.name} off the board.${tube ? ` ${unitName(tube)} is back in the vault.` : ''}${putBackSources(state, undo.also)}`, ''];
   }
   if (undo.before) {
     Object.assign(grow, undo.before);
@@ -443,7 +468,7 @@ export function applyUnit(state, { id, n, value, date = '' }) {
   if (!grow.out.length) delete grow.out;
   const working = unitsOf(grow).filter(item => item.n > 0), gone = working.every(item => item.state);
   const words = why === 'lost' ? `went bad${cause ? ` (${cause.charAt(0).toLowerCase() + cause.slice(1)})` : ''}` : why ? 'used up' : 'back in use';
-  let message = `${working.length > 1 || unit.n === 0 ? `${grow.name}, ${unit.tag}` : grow.name}: ${words}.`;
+  let message = `${working.length > 1 || unit.n === 0 ? `${grow.name}, ${unitName(unit)}` : grow.name}: ${words}.`;
   if (unit.n === 0 && why === 'lost') message += ' A control that grows means the whole load may have failed.';
   if (gone) {
     const anyUsed = working.some(item => item.state === 'used');
@@ -464,11 +489,23 @@ export function applyTube(state, { id, n, action, date = '' }) {
   if (!entry || !isDay(day) || day > today) return ['', ''];
   if (action === 'back') {
     const tube = putBack(entry, Number(n), today);
-    return tube ? [`${capital(tube.tag)} is back in the vault: ${entry.left} left.`, entry.id] : ['', ''];
+    return tube ? [`${unitName(tube)} is back in the vault: ${entry.left} left.`, entry.id] : ['', ''];
   }
   const tube = useOne(entry, day, Number(n) || 0, action === 'lost' ? 'lost' : 'used');
   if (!tube) return ['', ''];
-  return [action === 'lost' ? `${tube.tag} didn’t grow: ${entry.left} left. Try another, then lean on the slants.` : `${tube.tag} used: ${entry.left} left.`, entry.id];
+  return [action === 'lost' ? `${unitName(tube)} didn’t grow: ${entry.left} left. Try another, then lean on the slants.` : `${unitName(tube)} used: ${entry.left} left.`, entry.id];
+}
+
+// Saves what you wrote on one container of a batch or vault entry, word for word; with nothing typed it goes by its tag
+// again. Returns the batch or entry, or null when it has nothing by that number.
+export function applyLabel(state, { id, n, text }) {
+  const item = findSource(state, id), number = Number(n);
+  if (!item || !containersOf(item).some(unit => unit.n === number)) return null;
+  const labels = { ...item.labels, [number]: cleanLabel(text) };
+  if (!labels[number]) delete labels[number];
+  if (Object.keys(labels).length) item.labels = labels;
+  else delete item.labels;
+  return item;
 }
 
 // Takes a vault just banked off again, the same day: both its entries, and its plates back as they were.

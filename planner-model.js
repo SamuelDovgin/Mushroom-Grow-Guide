@@ -136,14 +136,21 @@ export function vesselOf(grow) {
 export const vesselText = grow => vesselOf(grow) !== 'bag' || !(isBucket(grow) || kindOf(grow) === 'grain') ? methodText(grow.method)
   : kindOf(grow) === 'grain' ? 'Grain bags' : `${kindOf(grow) === 'lion' ? 'Lion’s mane' : 'Oyster'} bag`;
 
-// Every container in a batch by the tag on its label: plates PL1, PL2…; grain GR1, GR2… and its uninoculated control;
-// and one jar, bucket, bag or kit, by its role or its name. { n, tag, state, date }, where state is '' while it is in use,
-// 'used' or 'lost' once it is out (the batch's `out` list), and n is 0 for the control. A batch saved before the planner
-// kept a count shows one.
+// What you wrote on a container yourself, word for word: the batch or bank entry keeps it in `labels` by the container's
+// number ({ 1: 'PO1 P1 12/21 A' }). '' when you haven't typed it in, and it goes by the planner's tag.
+const ownLabel = (item, n) => String(item?.labels?.[n] ?? '');
+// One container by its tag and your own words for it: PL2 “PO1 P1 12/21 B” in a sentence, PL2 · PO1 P1 12/21 B in a list.
+export const unitName = ({ tag, own }) => own && own !== tag ? `${tag} “${own}”` : tag;
+export const unitChoice = ({ tag, own }) => own && own !== tag ? `${tag} · ${own}` : tag;
+
+// Every container in a batch by its tag: plates PL1, PL2…; grain GR1, GR2… and its uninoculated control; and one jar,
+// bucket, bag or kit, by its role or its name. { n, tag, own, state, date }, where own is what you wrote on it, state is
+// '' while it is in use, 'used' or 'lost' once it is out (the batch's `out` list), and n is 0 for the control. A batch
+// saved before the planner kept a count shows one.
 export function unitsOf(grow) {
   const kind = kindOf(grow);
   const out = new Map((grow.out ?? []).map(item => [item.n, item]));
-  const unit = (n, tag) => ({ n, tag, state: out.has(n) ? (out.get(n).why === 'lost' ? 'lost' : 'used') : '', date: out.get(n)?.date ?? '' });
+  const unit = (n, tag) => ({ n, tag, own: ownLabel(grow, n), state: out.has(n) ? (out.get(n).why === 'lost' ? 'lost' : 'used') : '', date: out.get(n)?.date ?? '' });
   if (kind === 'plates' || kind === 'grain') {
     const count = Math.min(99, Math.max(1, Math.floor(Number(grow.count)) || 1)), letters = kind === 'grain' ? 'GR' : 'PL';
     const units = Array.from({ length: count }, (_, i) => unit(i + 1, letters + (i + 1)));
@@ -152,9 +159,17 @@ export function unitsOf(grow) {
   return [unit(1, kind === 'lc' ? { jarA: 'Jar A', jarB: 'Jar B' }[grow.role] ?? 'Broth jar' : kind === 'kit' ? 'Kit' : bucketIdOf(grow) || String(grow.name ?? '').trim())];
 }
 
+// A batch's dishes, jars or bags while there are several, so that which one something came out of is worth saying. None
+// for one on its own, and never the control.
+export function severalOf(grow) {
+  const units = unitsOf(grow).filter(unit => unit.n > 0);
+  return units.length > 1 ? units : [];
+}
+
 // A bank entry's tubes by number, W01 to W20 for water vials and S01 to S03 for slants (letter comes from the Bank log's
-// storage types): { n, tag, state, date, why }. `left` is what the Bank log counts and stays the truth: the numbers logged
-// as used are out first, then, for tubes used before the planner kept numbers or edited in the Bank log, the lowest ones.
+// storage types): { n, tag, own, state, date, why }. `left` is what the Bank log counts and stays the truth: the numbers
+// logged as used are out first, then, for tubes used before the planner kept numbers or edited in the Bank log, the
+// lowest ones.
 export function tubesOf(entry, letter = 'W') {
   const count = Math.max(0, Math.floor(Number(entry?.count)) || 0);
   const gone = Math.max(0, count - Math.max(0, Math.floor(Number(entry?.left)) || 0));
@@ -163,13 +178,13 @@ export function tubesOf(entry, letter = 'W') {
   for (let n = 1; n <= count && used.size < gone; n += 1) if (!used.has(n)) used.set(n, { n, date: '', why: '' });
   return Array.from({ length: count }, (_, i) => {
     const item = used.get(i + 1);
-    return { n: i + 1, tag: letter + String(i + 1).padStart(2, '0'), state: item ? (item.why === 'lost' ? 'lost' : 'used') : '', date: item?.date ?? '', why: item?.why ?? '' };
+    return { n: i + 1, tag: letter + String(i + 1).padStart(2, '0'), own: ownLabel(entry, i + 1), state: item ? (item.why === 'lost' ? 'lost' : 'used') : '', date: item?.date ?? '', why: item?.why ?? '' };
   });
 }
 
-// What to write on each container, as the bench cards have it: the culture code, its P number, the container and the
-// date it was made ("PO1 · P1 · PL1 · 2026-12-20"). A named jar, a bucket and a bag lead with their own name, since that
-// is what you look for on the shelf ("O1 · PO1 · P5 · 2026-12-20").
+// What the guide would write on each container, as the bench cards have it: the culture code, its P number, the container
+// and the date it was made ("PO1 · P1 · PL1 · 2026-12-20"). A named jar, a bucket and a bag lead with their own name,
+// since that is what you look for on the shelf ("O1 · PO1 · P5 · 2026-12-20").
 export function labelText(state, grow, unit) {
   const passage = grow.passage ?? '';
   const culture = [codeOf(state, grow), passage === '' ? '' : 'P' + passage];
@@ -369,6 +384,13 @@ export const needsChoice = list => new Set(list.map(item => strainKey(strainOf(i
 
 // A batch or a bank entry by its id.
 export const findSource = (state, id) => id ? (state.grows ?? []).find(grow => grow.id === id) ?? (state.bank ?? []).find(entry => entry.id === id) : undefined;
+// What a form's Made from holds: a source's id and, when it says which one of several containers it was, a colon and that
+// one's number ("<id>:2"). Returns [the source, the number or null]; the batch keeps them as `source` and `sourceUnit`.
+export function pickedSource(state, value) {
+  const [id, n] = String(value ?? '').split(':');
+  return [findSource(state, id), Number(n) || null];
+}
+export const sourceValue = item => item?.source ? item.source + (item.sourceUnit ? `:${item.sourceUnit}` : '') : '';
 export const isBankEntry = item => Boolean(item) && 'generation' in item && !('method' in item);
 // A bank entry by name, for a lineage line or the Made from list: "PO1 vault vials", "PO1 backup slants".
 export const bankName = entry => `${entry.code || entry.strain} ${({ water: 'vault vials', slant: R.names.slants })[entry.type] ?? 'bank entry'}`;
