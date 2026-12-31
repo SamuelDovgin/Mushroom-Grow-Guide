@@ -5,6 +5,7 @@
 // Every field here past the oldest ones is optional, so a record or backup saved before it still reads.
 import { R } from './route.js';
 import { addDays } from './calc.js';
+import { advanceGrainPrep, grainPrepActive, grainPrepDefaults, localMoment, localMomentDay, momentText, newGrainPrep, readMoment } from './grain-prep.js';
 import { localDate, lossCauses } from './journal.js';
 import { entryTubes, putBack, useOne } from './bank-log.js';
 import {
@@ -12,7 +13,7 @@ import {
   passageFrom, pickedSource, plannedBatches, recipeFor, routeStrain, sameStrain, secondCode, severalOf, sourceCandidates, stageLabel, strainOf, strainOrParent,
   targetsSnapshot, tubeLabel, unitName, unitsOf
 } from './planner-model.js';
-import { cleanLabel, labelsFrom } from './planner-labels.js';
+import { cleanLabel, labelsFrom, vaultIdentity } from './planner-labels.js';
 import { containersOf, fromText, hasValue, plural, shortDate } from './planner-words.js';
 import { applyPlanAction } from './today.js';
 
@@ -135,9 +136,12 @@ export function addDefaults(state, what, preset = {}, today = localDate()) {
   if (what === 'grain') {
     const plan = plans.find(item => R.bucketPlan.buckets.includes(item.key) && (preset.bucket ? item.key === preset.bucket : !item.grain && ofStrain(item)));
     const bucket = preset.bucket ?? plan?.key ?? '';
-    const species = strain || plan?.species || R.parent.name;
+    const species = strain || plan?.species || (bucket.startsWith('L') ? R.second.name : R.parent.name);
     const vessel = preset.vessel ?? 'jar';
-    return { ...base, strain: species, bucket, vessel, count: plan && vessel === 'jar' ? recipeFor({ method: plan.method }).jars : 1, control: true, step: preset.step ?? 'prep', source: sourceFor({ kind: 'grain', species }) };
+    const recipe = recipeFor({ method: sameStrain(species, R.second.name) ? methodOf('lion') : methodOf('oyster') });
+    const linked = plan ? recipeFor({ method: plan.method }) : recipe;
+    const dryG = linked.recommendedRyeG;
+    return { ...base, ...grainPrepDefaults(), dryG, soakWaterMl: dryG * R.grainJar.soakTrialWaterRatio, strain: species, bucket, vessel, count: vessel === 'jar' ? linked.recommendedJars : 1, control: true, step: preset.step ?? 'soaking', source: sourceFor({ kind: 'grain', species }) };
   }
   if (what === 'block') {
     const grainMade = from && kindOf(from) === 'grain' ? bucketWaiting(state, from) : '';
@@ -164,8 +168,8 @@ export function addDefaults(state, what, preset = {}, today = localDate()) {
 // taken off again the same day, which puts back whatever it was made from.
 export function addToBoard(state, values) {
   const today = localDate();
-  const date = values.date || today;
-  if (!isDay(date) || date > today) return { error: 'Enter a date on or before today.', field: 'date' };
+  const date = values.what === 'grain' && values.step === 'soaking' ? String(values.soakAt ?? '').slice(0, 10) : values.date || today;
+  if (!isDay(date) || date > today) return { error: 'Enter a date on or before today.', field: values.what === 'grain' && values.step === 'soaking' ? 'soakAt' : 'date' };
   if (values.strain === 'other' && !String(values.strainOther ?? '').trim()) return { error: 'Type the strain’s name.', field: 'strainOther' };
   const species = strainFrom(values);
   const count = values.count === undefined ? 1 : Number(values.count);
@@ -189,7 +193,7 @@ function addDishes(state, v) {
   const role = kindRoles.plates.includes(v.role) ? v.role : '';
   const batch = newBatch('plates', v.today, {
     name: freeName(state, coded(v.species, plateNames[role] ?? 'Petri dishes')), species: v.species, method: methodOf('plates'), ...(role ? { role } : {}), count: v.count,
-    stage: 'Colonizing', started: v.date
+    stage: 'Colonizing', started: v.date, ...(/^([01]\d|2[0-3]):[0-5]\d$/.test(v.transferTime ?? '') ? { transferredTime: v.transferTime } : {})
   });
   takeSource(batch, v.chosen, v.unit);
   // A clone is one transfer from the mushroom and its clean-up two, whether or not what they came from is on the board.
@@ -209,13 +213,13 @@ function addVault(state, v) {
   const vials = whole(v.vials), slants = whole(v.slants);
   if (vials < 0 || slants < 0 || vials > 500 || slants > 500) return { error: 'Enter how many as a whole number.', field: 'vials' };
   if (!vials && !slants) return { error: 'Enter how many vials or slants you banked.', field: 'vials' };
-  const source = v.chosen, strain = strainOf(source) || v.species;
-  const code = (source ? codeOf(state, source) : '') || (sameStrain(strain, R.parent.name) ? R.parent.code : secondCode({ strain }));
-  const generation = passageFrom(source, 'vault') ?? 2;
+  const source = v.chosen, identity = vaultIdentity(state, v);
+  if (identity.knownPassage === null && v.generation !== undefined && (v.generation === '' || !Number.isInteger(Number(v.generation)) || Number(v.generation) < 0 || Number(v.generation) > 99)) return { error: 'Enter the source passage from 0 to 99.', field: 'generation' };
+  const { strain, code, generation, sourcePlate } = identity;
   const entry = (type, made, boxes) => {
     const item = {
       id: crypto.randomUUID(), log: [{ date: v.date, text: `Banked ${made} containers` }], lastCheck: '', strain, code, type, count: made, left: made,
-      generation, banked: v.date, location: String(v.location ?? '').trim().slice(0, 80), notes: '', ...(source ? { source: source.id, ...(v.unit ? { sourceUnit: v.unit.n } : {}) } : {})
+      generation, ...(sourcePlate ? { sourcePlate } : {}), banked: v.date, location: String(v.location ?? '').trim().slice(0, 80), notes: '', ...(source ? { source: source.id, ...(v.unit ? { sourceUnit: v.unit.n } : {}) } : {})
     };
     const labels = labelsFrom(v, entryTubes(item), boxes);
     return Object.keys(labels).length ? { ...item, labels } : item;
@@ -246,6 +250,9 @@ function addBroth(state, v) {
 // Grain, in jars or bags, the day its prep starts, or, when it is already inoculated, the day it was.
 function addGrain(state, v) {
   const bag = v.vessel === 'bag', inoculated = v.step === 'inoculated';
+  const soaking = v.step === 'soaking';
+  const tracked = soaking ? newGrainPrep(v) : null;
+  if (tracked?.error) return tracked;
   const bucket = R.bucketPlan.buckets.includes(v.bucket) ? v.bucket : '';
   const word = `Grain ${bag ? 'bag' : 'jar'}${v.count === 1 ? '' : 's'}`;
   // A load made for a bucket is named for the round it feeds ("Grain jar for O1 round 2").
@@ -253,11 +260,13 @@ function addGrain(state, v) {
   const batch = newBatch('grain', v.today, {
     name: freeName(state, round ? `${word} for ${round}` : coded(v.species, word)), species: v.species, method: methodOf('grain'), count: v.count,
     ...(bag ? { vessel: 'bag' } : {}), ...(v.control ? { control: true } : {}), ...(bucket ? { bucket } : {}),
-    stage: inoculated ? 'Colonizing' : 'Prep', started: v.date, ...(inoculated ? {} : { prepared: v.date })
+    stage: inoculated ? 'Colonizing' : 'Prep', started: v.date, ...(inoculated ? {} : { prepared: v.date }),
+    ...(tracked ? { grainPrep: tracked.prep, dry: tracked.prep.dryG } : {})
   });
   if (inoculated) takeSource(batch, v.chosen, v.unit);
   const was = inoculated ? drawFrom(v.chosen, v.date, v.used, v.unit) : null;
   place(state, batch, v, { was });
+  if (tracked) return { id: batch.id, message: `${batch.name}: soaking started ${momentText(tracked.prep.soakedAt)}. Follow the timer on its card.` };
   const [from, to] = R.grain.shakeDays.map(days => addDays(v.date, days));
   return { id: batch.id, message: inoculated ? `${batch.name}: inoculated ${onDay(v.date, v.today)}${fromWords(batch, v, was)}. Shake it once, about ${shortDate(from, v.today)} to ${shortDate(to, v.today)}.` : `${batch.name}: prep started ${onDay(v.date, v.today)}.` };
 }
@@ -299,7 +308,7 @@ function addKit(state, v) {
 
 /* ---------- Moving a batch on ---------- */
 // The fields a move can change, which its undo puts back.
-const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'source', 'sourceUnit', 'species', 'passage', 'shaken', 'out', 'events', 'loss', 'closed'];
+const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'grainPrep', 'source', 'sourceUnit', 'species', 'passage', 'shaken', 'out', 'events', 'loss', 'closed'];
 const fieldsOf = grow => Object.fromEntries(moveFields.filter(field => field in grow).map(field => [field, grow[field]]));
 // What a move changed: the old value of each field it changed, and the fields it added.
 function changesSince(saved, grow) {
@@ -318,7 +327,7 @@ function keepUndo(grow, action, saved, today, also = []) {
 const withEvent = (grow, date, what) => [...(grow.events ?? []), { date, what }];
 
 // Each move as its undo button names it.
-const undoWords = { packed: 'spawn mixed in', pins: 'pins', rest: 'flush over', finish: 'finished', inoculated: 'inoculated', ready: 'ready', shaken: 'shaken', soak: 'soaked', unit: 'the last one you marked', lost: 'lost', add: 'adding it' };
+const undoWords = { 'grain-drain': 'draining and weighing', 'grain-cook': 'starting pressure cooking', 'grain-cooling': 'ending the pressure hold', 'grain-cooled': 'confirming cooling', packed: 'spawn mixed in', pins: 'pins', rest: 'flush over', finish: 'finished', inoculated: 'inoculated', ready: 'ready', shaken: 'shaken', soak: 'soaked', unit: 'the last one you marked', lost: 'lost', add: 'adding it' };
 export const undoWord = (grow, action) => isCulture(grow) && action === 'finish' ? 'used up' : kindOf(grow) === 'grain' && action === 'ready' ? 'fully white' : undoWords[action] ?? 'the last change';
 
 // The earliest day a move can have happened: the day the stage before it began.
@@ -336,12 +345,26 @@ const noSource = ' It isn’t traced to anything yet: set Made from under Edit i
 // it was lost to. Returns [the status message, the batch's id, a third item: 'from' when it waits for you to choose a
 // source, 'date' when the date can't be right]; an empty message means nothing changed, as on a page left open since the
 // batch moved.
-export function applyGrowAction(state, { id, action, from = '', date = '', used, cause = '' }) {
+export function applyGrowAction(state, { id, action, from = '', date = '', used, cause = '', prepValues = {} }) {
   const today = localDate();
   const grow = state.grows.find(batch => batch.id === id);
   if (!grow) return ['', ''];
   if (action === 'undo') return undoMove(state, grow, today);
-  const name = grow.name, kind = kindOf(grow), day = date || today;
+  if (action.startsWith('grain-')) {
+    if (kindOf(grow) !== 'grain' || !grainPrepActive(grow)) return ['', ''];
+    const result = advanceGrainPrep(grow.grainPrep, action, prepValues);
+    if (result.error) return [result.error, id, result.field];
+    const saved = fieldsOf(grow);
+    grow.grainPrep = result.prep;
+    keepUndo(grow, action, saved, today);
+    return [`${grow.name}: ${stageLabel(grow)} recorded.`, id];
+  }
+  const name = grow.name, kind = kindOf(grow);
+  const trackedInoculation = kind === 'grain' && grainPrepActive(grow) && action === 'inoculated';
+  if (trackedInoculation && grow.grainPrep.phase !== 'cooled') return ['Finish the timed grain prep and confirm cooling first.', id, 'at'];
+  const at = trackedInoculation ? readMoment(prepValues.at || localMoment()) : null;
+  if (trackedInoculation && (!at || Date.parse(at) < Date.parse(grow.grainPrep.cooledAt))) return ['Enter the actual inoculation time after cooling, not in the future.', id, 'at'];
+  const day = at ? localMomentDay(at) : date || today;
   if (!isDay(day) || day > today) return ['Enter a date on or before today.', grow.id, 'date'];
   const first = earliest(grow, action);
   if (first && day < first) return [`That’s before ${name} got that far, on ${shortDate(first, today)}. Pick a later date.`, grow.id, 'date'];
@@ -363,6 +386,7 @@ export function applyGrowAction(state, { id, action, from = '', date = '', used,
     const pick = pickFrom(state, candidatesFor(state, grow), from);
     if (pick.ask) return ask;
     grow.prepared ||= grow.started;
+    if (trackedInoculation) grow.grainPrep = { ...grow.grainPrep, inoculatedAt: at };
     grow.started = day;
     grow.stage = 'Colonizing';
     takeSource(grow, pick.source, pick.unit);

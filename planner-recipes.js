@@ -38,7 +38,7 @@ const dishMl = R.agar.waterMl / Number(R.agar.plates.split('–')[0]);
 const woodMix = (species, pellets) => {
   const mix = bucketMix({ pelletsG: pellets, spawnPercent: species.spawnPercent });
   return mixBar([['dry', 'Dry pellets', mix.pelletsG], ['water', 'Boiling water', mix.waterG], ['spawn', 'Grain spawn', mix.spawnG]], 'The mix')
-    + amounts([['Packed weight', g(mix.totalG)], ['Dry rye to cook', `${g(mix.ryeG)}, ${plural(mix.jars, 'quart jar')}`], ['Expect', `${range(species.totalG)} over ${species.flushes} flushes, from ${g(S.pelletsG)} of pellets`]]);
+    + amounts([['Packed weight', g(mix.totalG)], ['Dry rye to cook', `${g(mix.recommendedRyeG)}, ${plural(mix.recommendedJars, 'quart jar')}`], ['Expect', `${range(species.totalG)} over ${species.flushes} flushes, from ${g(S.pelletsG)} of pellets`]]);
 };
 const woodSteps = species => [
   `Pour water just off the boil over the pellets, stir and cover. Hold ${S.holdF} °F for about ${S.holdHours} hours.`,
@@ -176,7 +176,7 @@ function weighForm(state, grow) {
   }
   if (kindOf(grow) !== 'grain') return '';
   const made = grainRecipe(state, grow);
-  return `<form class="gp-weigh" data-form="weigh" data-id="${id}"><p>What you weighed (g)</p><div>${box('dry', 'Dry rye', made ? `plan ${g(made.ryeG)}` : `${range([G.quartRyeMinG, G.quartRyeMaxG])} a jar`)}</div>
+  return `<form class="gp-weigh" data-form="weigh" data-id="${id}"><p>What you weighed (g)</p><div>${box('dry', 'Dry rye', made ? `plan ${g(made.recommendedRyeG)}` : `${range([G.quartRyeMinG, G.quartRyeMaxG])} a jar`)}</div>
     <button class="small-button" type="submit" aria-label="Save dry rye, ${escape(grow.name)}">Save</button></form>`;
 }
 
@@ -191,7 +191,7 @@ export function batchRecipe(state, grow) {
   if (recipe) mix = mixBar([['dry', 'Dry pellets', recipe.pelletsG], ['water', 'Boiling water', recipe.waterG], ['spawn', `Grain spawn (${recipe.spawnPercent}%)`, recipe.spawnG]], `The mix for ${grow.name}`);
   else if (kind === 'grain') {
     const made = grainRecipe(state, grow);
-    mix = amounts([['Dry rye', made ? `about ${g(made.ryeG)} for ${escape(grow.bucket)}` : `${range([G.quartRyeMinG, G.quartRyeMaxG])} a quart jar`], ['Culture', `${R.syringeDay.grainMl} mL of ${ownName(grow, 'Jar B')} each`]]);
+    mix = amounts([['Dry rye', made ? `about ${g(made.recommendedRyeG)} for ${escape(grow.bucket)}` : `${range([G.quartRyeMinG, G.quartRyeMaxG])} a quart jar`], ['Culture', `${R.syringeDay.grainMl} mL of ${ownName(grow, 'Jar B')} each`]]);
   } else {
     const broth = R.broth[grow.role];
     mix = amounts([['Distilled water', broth ? `${broth.waterMl} mL` : `under ${R.broth.maxMl} mL`], ['Light malt extract', broth ? `${broth.maltG} g` : `${R.broth.maltPercent} g per 100 mL`]]);

@@ -3,7 +3,7 @@
 // field that only matters for one answer above it hides with CSS (.gp-if-…, see style.css), and planner-moves.js reads
 // only the ones that count. planner-app.js puts this in the sheet; addToBoard saves it.
 import { R } from './route.js';
-import { bucketMix } from './calc.js';
+import { bucketMix, grainHydration, ryeGain } from './calc.js';
 import { escape, grams, growForm, localDate, numberInput, unitOptions } from './journal.js';
 import { entryTubes } from './bank-log.js';
 import { bankName, isBankEntry, isClosed, isCulture, kindOf, methodOf, pickedSource, sameStrain, severalOf, sourceName, stageLabel, strainOrParent, tubesOf, unitChoice, unitsOf } from './planner-model.js';
@@ -11,6 +11,8 @@ import { bankArt, otherArt, stepArt } from './planner-art.js';
 import { fillButton, labelInput, labelRow } from './planner-labels.js';
 import { addDefaults, nextBagName } from './planner-moves.js';
 import { hasValue, unitWord } from './planner-words.js';
+import { localMoment, momentText } from './grain-prep.js';
+import { suggestPlateLabels, suggestVaultLabels, vaultIdentity } from './planner-labels.js';
 
 // What you can add, in the order the culture moves through them: [key, name, a line under it, picture, the form's title].
 export const addKinds = [
@@ -75,17 +77,19 @@ function adding(v) {
 }
 // The boxes for what you wrote on them: one for a jar or bucket on its own, a row for each of several, and for a vault a
 // fold of vials and one of slants. planner-app.js draws them again as the number you are adding changes.
-export function labelFields(v) {
+export function labelFields(v, state = {}) {
+  const suggestions = v.what === 'dishes' ? suggestPlateLabels(state, v) : [];
+  const vault = v.what === 'vault' ? suggestVaultLabels(state, v) : {};
   const optional = '<small>optional</small>', help = 'Word for word, and that’s how it shows on the board.';
   return adding(v).filter(([, , units]) => units.length).map(([word, prefix, units]) => {
     const name = unit => `name="${prefix}${unit.n}" data-own`;
-    if (units.length === 1 && v.what !== 'vault') return field(`What you wrote on it ${optional}`, labelInput({ own: units[0].own }, name(units[0]), { last: true }), '', help);
-    const boxes = `<p class="help">${help} A blank one goes by its tag.</p><div class="gp-written">${units.map((unit, i) => labelRow(unit, name(unit), { last: i === units.length - 1 })).join('')}</div>${units.length > 1 ? fillButton() : ''}`;
+    if (units.length === 1 && v.what !== 'vault') return field(`What you wrote on it ${optional}`, labelInput({ own: units[0].own }, name(units[0]), { last: true, ...(suggestions[0] ? { hint: suggestions[0] } : {}) }), '', help);
+    const boxes = `<p class="help">${help} A blank one goes by its tag.</p><div class="gp-written">${units.map((unit, i) => labelRow(unit, name(unit), { last: i === units.length - 1, ...((vault[prefix + unit.n] || suggestions[i]) ? { hint: vault[prefix + unit.n] || suggestions[i] } : {}) })).join('')}</div>${units.length > 1 ? fillButton() : ''}`;
     return v.what === 'vault' ? `<details class="gp-fold" data-fold="${prefix}"><summary>What you wrote on each ${word} ${optional}</summary>${boxes}</details>`
       : `<fieldset class="gp-labels"><legend>What you wrote on each ${word} ${optional}</legend>${boxes}</fieldset>`;
   }).join('');
 }
-const labelBlock = v => `<div data-labels>${labelFields(v)}</div>`;
+const labelBlock = (v, state) => `<div data-labels>${labelFields(v, state)}</div>`;
 
 const roleLabels = { clone: ['Clone', 'From a mushroom'], cleanup: ['Clean-up', 'From a clone dish'], restart: ['Restart', 'From a vault vial'], '': ['Other', 'Any other transfer'] };
 
@@ -95,18 +99,25 @@ const forms = {
     const [source, n] = pickedSource(state, v.source), tubes = isBankEntry(source) ? entryTubes(source).filter(tube => !tube.state) : [];
     return `${choices('What are they?', 'role', Object.entries(roleLabels).map(([key, [label, line]]) => [key, label, line]), v.role)}
       <div class="gp-pair">${field('How many dishes', count('count', v.count))}${dateField('Date', v, today, 'The day you cloned or transferred')}</div>
-      ${labelBlock(v)}
+      ${field('Transfer time (optional)', `<input type="time" name="transferTime" value="${escape(v.transferTime ?? '')}">`, '', 'Use the actual time written on the plate.')}
+      ${labelBlock(v, state)}
+      <button type="button" class="small-button" data-plate-suggest>Use suggested label${Number(v.count) > 1 ? 's' : ''}</button>
       ${strainField(v)}
       ${sourceField(state, v, 'Made from', ['plates', 'kit', 'oyster', 'lion', 'lc'], { vault: true })}
       ${tubes.length ? field('Which tube', `<select name="tube">${tubes.map(tube => `<option value="${tube.n}"${String(v.tube) === String(tube.n) ? ' selected' : ''}>${escape(unitChoice(tube))}</option>`).join('')}</select>`) : ''}
       ${source && isCulture(source) ? usedField(v, goneText(source, n)) : ''}`;
   },
   vault(state, v, today) {
-    return `<div class="gp-pair">${field('Water vials', count('vials', v.vials, 500), '', `Numbered W01 to W${String(R.bank.vials).padStart(2, '0')}`)}${field('Backup slants', count('slants', v.slants, 500), '', 'Numbered S01, S02…')}</div>
-      ${labelBlock(v)}
+    const identity = vaultIdentity(state, v);
+    return `<div class="gp-pair">${field('Water vials', count('vials', v.vials, 500))}${field('Backup slants', count('slants', v.slants, 500))}</div>
       ${strainField(v)}
+      ${sourceField(state, v, 'Cut from', ['plates'])}
       <div class="gp-pair">${dateField('Date banked', v, today)}${field('Where they’re kept', `<input name="location" maxlength="80" placeholder="Fridge door box" value="${escape(v.location)}">`)}</div>
-      ${sourceField(state, v, 'Cut from', ['plates'])}`;
+      ${identity.knownPassage === null ? field('Source passage (P number)', `<input name="generation" type="number" min="0" max="99" step="1" required value="${escape(v.generation ?? 2)}">`, '', 'The plan defaults to P2; change to P1 if banking directly from a clone plate.') : `<p class="help">Banked at <strong>P${identity.generation}</strong>, the same passage as the source plate.</p>`}
+      ${identity.knownPlate ? `<p class="help">Source plate: <strong>${escape(identity.knownPlate)}</strong></p>` : field('Source plate ID (optional)', `<input name="sourcePlate" maxlength="20" placeholder="PL1" value="${escape(v.sourcePlate ?? '')}">`, '', 'Enter its actual label if you know it.')}
+      <p class="help">Suggested labels include strain, passage, source plate when known, vial or slant number, and banking date. Use them for new labels or enter exactly what you wrote.</p>
+      <button type="button" class="small-button" data-vault-suggest>Use suggested labels</button>
+      ${labelBlock(v, state)}`;
   },
   broth(state, v, today) {
     return `${choices('Which jar?', 'role', [['jarA', 'Jar A', 'The parent jar'], ['jarB', 'Jar B', 'Feeds the grain'], ['', 'Other', '']], v.role)}
@@ -117,14 +128,14 @@ const forms = {
       ${sourceField(state, v, 'Inoculated from', ['plates', 'lc'], { vault: true, extra: 'gp-if-inoculated' })}`;
   },
   grain(state, v, today) {
-    return `${choices('What is it in?', 'vessel', [['jar', 'Jars', 'Quart jars'], ['bag', 'Bags', 'Filter-patch bags']], v.vessel)}
-      ${choices('Where is it?', 'step', [['prep', 'Cooking or cooling', 'Nothing in it yet'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
+    return `${choices(v.step === 'soaking' ? 'What will it go in?' : 'What is it in?', 'vessel', [['jar', 'Jars', 'Quart jars'], ['bag', 'Bags', 'Filter-patch bags']], v.vessel)}
+      ${choices('Where is it?', 'step', [['soaking', 'Soaking', 'Start the timed grain prep'], ['prep', 'Cooking or cooling', 'Already preparing it'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
       <div class="gp-pair">${field('How many', count('count', v.count), '', 'Not counting the control')}${field('For bucket', `<select name="bucket"><option value="">Not decided</option>${R.bucketPlan.buckets.map(id => `<option${id === v.bucket ? ' selected' : ''}>${id}</option>`).join('')}</select>`)}</div>
       <label class="gp-check"><input type="checkbox" name="control"${v.control ? ' checked' : ''}> <span>One more as a control, never inoculated</span></label>
       ${labelBlock(v)}
       ${strainField(v)}
-      ${dateField('The day you did that', v, today)}
-      ${sourceField(state, v, 'Inoculated from', ['lc', 'plates'], { vault: true, extra: 'gp-if-inoculated' })}`;
+      ${v.step === 'soaking' ? grainSoakFields(v) : dateField('The day you did that', v, today)}
+      ${v.step === 'inoculated' ? sourceField(state, v, 'Inoculated from', ['lc', 'plates'], { vault: true, extra: 'gp-if-inoculated' }) : ''}`;
   },
   block(state, v, today) {
     const S = R.bucketPlan, [source, n] = pickedSource(state, v.source);
@@ -145,6 +156,24 @@ const forms = {
       ${starts ? `<p class="help">A ${R.parent.name.toLowerCase()} kit also starts the clock on <a href="#today">Today’s run sheet</a>.</p>` : ''}`;
   }
 };
+
+// Soaking is measured before filling the jars. The weight is for the working
+// spawn only; if a control is selected, keep its extra grain separate.
+export function soakPreview(v) {
+  const dry = Number(v.dryG), hours = Number(v.soakHours), started = new Date(v.soakAt);
+  if (!(dry > 0 && hours > 0 && Number.isFinite(+started))) return 'Enter the dry weight, start time and planned hours.';
+  const plan = grainHydration({ start: dry, gain: ryeGain, moisture: 12, jars: 1 });
+  const fmt = n => new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(n);
+  return `Target drained rye: <strong>${fmt(plan.target)} g</strong> · gain ${fmt(plan.added)} g. Soak target: <strong>${escape(momentText(+started + hours * 3600000))}</strong>.`;
+}
+function grainSoakFields(v) {
+  return `<div class="gp-soak-fields">
+    ${field('Soak started', `<input type="datetime-local" name="soakAt" required max="${localMoment()}" value="${escape(v.soakAt)}">`)}
+    <div class="gp-pair">${field('Dry rye before rinsing (g)', numberInput('dryG', v.dryG, 'required inputmode="decimal"'), '', 'Working spawn only; weigh any control grain separately.')}${field('Excess soaking water (mL)', numberInput('soakWaterMl', v.soakWaterMl, 'required inputmode="decimal"'), '', 'Keep grain submerged; drain this water away.')}</div>
+    ${field('Planned soaking hours', `<input type="number" name="soakHours" min="1" max="24" step="1" required value="${escape(v.soakHours)}">`, '', '24-hour rye soak is a pilot, not a validated cycle.')}
+    <p class="gp-mix-line" data-soak-preview>${soakPreview(v)}</p>
+  </div>`;
+}
 
 // The mix for the dry pellets typed so far, in one line under the box.
 export function mixLine({ dry, strain }) {

@@ -124,7 +124,7 @@ test('an edit that changes the stage, packed date or pins date drops the undo, a
 test('the Edit form offers what a batch was made from, saves the planner’s fields, and drops an undo whose fields it changes', () => {
   const state = withDefaults();
   state.bank.push({ id: 'v1', log: [], lastCheck: '', strain: R.parent.name, code: R.parent.code, type: 'water', count: 20, left: 20, generation: 2, banked: today, location: '', notes: '' });
-  const grain = put(state, 'grain'), o1 = put(state, 'block');
+  const grain = put(state, 'grain', { step: 'prep' }), o1 = put(state, 'block');
   const form = growForm(state, o1);
   assert.match(form, /<select name="source"><option value="" selected>Nothing recorded<\/option>/);
   assert.ok(form.includes(`<option value="${grain.id}">${grain.name} · Prep</option>`));
@@ -300,7 +300,7 @@ test('everything the board saves survives a backup file, and the restored board 
   add(state, 'vault');
   const jarA = put(state, 'broth');
   act(state, jarA, 'inoculated');
-  const grain = put(state, 'grain', { vessel: 'bag', bucket: S.buckets[0] });
+  const grain = put(state, 'grain', { vessel: 'bag', bucket: S.buckets[0], step: 'prep' });
   applyPrepTick(state, { id: grain.id, step: 'soak', checked: true });
   act(state, grain, 'inoculated');
   act(state, grain, 'shaken');
@@ -324,7 +324,7 @@ const jobs = (state, grow) => [...(renderCare(state).split(`<a href="#grows/${gr
 
 test('the care list points to the planner when it is empty, and leaves off what has no daily job and nothing expected', () => {
   assert.ok(renderCare(withDefaults()).includes('Add your kit, dishes, jars or bucket to the <a href="#grows">grow planner</a> to see their daily care here.'));
-  const state = withDefaults(), grain = put(state, 'grain');
+  const state = withDefaults(), grain = put(state, 'grain', { step: 'prep' });
   put(state, 'block', { bucket: S.buckets[1] });
   assert.ok(renderCare(state).includes('Nothing in the <a href="#grows">grow planner</a> has a daily job or anything expected today.'));
   act(state, grain, 'inoculated');

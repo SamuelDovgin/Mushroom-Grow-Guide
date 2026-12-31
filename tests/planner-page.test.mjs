@@ -154,7 +154,7 @@ test('what waits on you has no date to be late for: broth to check, a cooled buc
   assert.deepEqual(line(o1), ['Mix in spawn once cool', ''], 'not on the day it was heated');
   o1.prepared = o1.started = day(-1);
   assert.deepEqual(line(o1), ['Mix in spawn once cool', 'due']);
-  const grain = put(state, 'grain', { bucket: 'O2' }, { date: day(-1) });
+  const grain = put(state, 'grain', { bucket: 'O2', step: 'prep' }, { date: day(-1) });
   assert.deepEqual(line(grain), ['Inoculate once cool', 'due']);
   assert.match(plain(upNext(state, grain).check), new RegExp(`${R.syringeDay.grainMl} mL of Jar B a jar`));
   const clone = put(state, 'dishes', { role: 'clone' }, { date: day(-7), source: 'none' });
@@ -192,7 +192,7 @@ test('everything of the second culture’s names its own jars, dishes and vault'
   const jarB = put(state, 'broth', own);
   assert.equal(jarB.name, `${code} Jar B`);
   assert.ok(plain(drawer(state, jarB).body).includes(`A few mL of ${code} Jar A.`));
-  const grain = put(state, 'grain', own);
+  const grain = put(state, 'grain', { ...own, step: 'prep' });
   assert.ok(plain(drawer(state, grain).body).includes(`${R.syringeDay.grainMl} mL of ${code} Jar B into each jar.`));
   // Its kit comes with its own instructions, so the planner has no dates for it.
   const kit = put(state, 'kit', own);
@@ -351,7 +351,7 @@ test('a vault’s drawer lets you pick a tube to plate, use or put back, and log
   assert.match(sheet.body, /name="n" value="1" checked>/, 'the lowest number left');
   for (const action of ['plate', 'used', 'lost', 'back']) assert.ok(sheet.body.includes(`name="action" value="${action}"`), action);
   for (const action of ['check-pass', 'check-fail']) assert.ok(sheet.body.includes(`data-bank-action="${action}"`), action);
-  assert.ok(sheet.body.includes(`placeholder="${R.parent.code} · P2 · W01 · ${today}" value="" aria-label="What you wrote on W01"`), 'what you could write on it');
+  assert.ok(sheet.body.includes(`placeholder="${R.parent.code} P2 W01 ${today.slice(5, 7)}/${today.slice(8)}/${today.slice(2, 4)}" value="" aria-label="What you wrote on W01"`), 'what you could write on it');
   assert.ok(sheet.body.includes('data-vault-undo='));
   put(state, 'dishes', { role: 'restart', source: vials.id, tube: 1 });
   const after = drawer(state, vials).body;
@@ -372,7 +372,8 @@ test('the Add sheet shows a picture for each kind, and each form starts filled i
     assert.match(sheet.kicker, /href="#grows\/add"/, 'a way back to the pictures');
     if (key === 'other') { assert.match(sheet.body, /data-form="grow"/); continue; }
     assert.match(sheet.body, new RegExp(`<form class="gp-form" data-form="add" data-what="${key}"><input type="hidden" name="what" value="${key}">`));
-    assert.ok(sheet.body.includes(`type="date" name="date" required max="${today}" value="${today}"`), key);
+    if (key === 'grain') assert.match(sheet.body, /type="datetime-local" name="soakAt"/);
+    else assert.ok(sheet.body.includes(`type="date" name="date" required max="${today}" value="${today}"`), key);
     // Every set of choices has exactly one picked.
     for (const [set] of sheet.body.matchAll(/<fieldset class="gp-choices[\s\S]*?<\/fieldset>/g)) assert.equal((set.match(/ checked>/g) ?? []).length, 1, `${key}: ${plain(set)}`);
   }

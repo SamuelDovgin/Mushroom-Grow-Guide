@@ -4,15 +4,17 @@
 // on each, to plate or use one, and its checks. planner-app.js shows these in the sheet and saves a label as you type it;
 // the forms are saved by planner-moves.js (data-form "move" and "tube") and journal.js ("harvest", "weigh" and "grow").
 import { R } from './route.js';
+import { grainPrepActive, localMoment } from './grain-prep.js';
+import { grainPrepPanel } from './grain-prep-ui.js';
 import { addMonths } from './calc.js';
 import { careTasks, displayDate, escape, grams, gramsPerPound, growForm, lossCauses, unitOptions, usd, yieldOf } from './journal.js';
 import { entryStatus, entryTubes } from './bank-log.js';
 import {
   bankName, bucketWaiting, flushesOf, fruits, isBankEntry, isBucket, isBucketBatch, isClosed, isCulture, journeyOf, kindOf, labelText, laneOf, nextFlush, recipeFor, sameStrain, secondCode,
-  sourceChain, sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, timelineOf, tubeLabel, unitName, unitsOf, vesselOf
+  sourceChain, sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, timelineOf, unitName, unitsOf, vesselOf
 } from './planner-model.js';
 import { stepArt, tubeArt } from './planner-art.js';
-import { fillButton, labelInput, labelRow, shortTags } from './planner-labels.js';
+import { fillButton, labelInput, labelRow, shortTags, vaultLabelHint } from './planner-labels.js';
 import { batchRecipe, nextStepWords } from './planner-recipes.js';
 import { candidatesFor, earliest, undoWord } from './planner-moves.js';
 import {
@@ -32,7 +34,7 @@ function moveForm(state, grow, action, words, today, { primary = false, extra = 
   const first = earliest(grow, action);
   return `<form class="gp-move${primary ? ' is-primary' : ''}" data-form="move" data-id="${escape(grow.id)}" data-action="${action}">${extra}
     <button class="${primary ? 'button' : 'button secondary'}" type="submit" aria-label="${escape(`${words}, ${grow.name}`)}">${words}</button>
-    <label class="gp-on"><span>on</span> <input type="date" name="date" value="${today}"${first ? ` min="${first}"` : ''} max="${today}" required aria-label="The day: ${escape(words)}"></label>
+    ${action === 'inoculated' && grainPrepActive(grow) ? `<label class="gp-field"><span>Actual inoculation time</span><input type="datetime-local" name="at" value="${localMoment()}" min="${localMoment(grow.grainPrep.cooledAt)}" max="${localMoment()}" required></label>` : `<label class="gp-on"><span>on</span> <input type="date" name="date" value="${today}"${first ? ` min="${first}"` : ''} max="${today}" required aria-label="The day: ${escape(words)}"></label>`}
   </form>`;
 }
 // The next batch made from this one, or another place to go: a link, which the Add sheet reads its first answers from.
@@ -88,6 +90,7 @@ function steps(state, grow, up, today) {
     }
   }
   if (kind === 'grain') {
+    if (prep && grainPrepActive(grow) && grow.grainPrep.phase !== 'cooled') return list;
     if (prep) list.push(move('inoculated', 'Inoculated', { extra: sourcePick(state, grow, 'Inoculated from') }));
     else {
       // The wood waiting for it: the bucket it was made for, or any of its strain once that one is running on other spawn.
@@ -121,7 +124,7 @@ function actions(state, grow, up, today) {
   const lead = !(fruits(grow) && (grow.stage === 'Fruiting' || (grow.stage === 'Pinning' && grow.pins)));
   // It can be finished once it has fruited, or used up once grown. One given up on earlier is marked at its label.
   const closing = grow.stage === 'Ready' || (fruits(grow) && (['Fruiting', 'Resting'].includes(grow.stage) || Boolean(grow.pins))) ? moveForm(state, grow, 'finish', isCulture(grow) ? 'Used up' : 'Finished', today) : '';
-  const hint = grow.stage === 'Prep' ? nextStepWords(grow) : '';
+  const hint = grow.stage === 'Prep' && (!grainPrepActive(grow) || grow.grainPrep.phase === 'cooled') ? nextStepWords(grow) : '';
   return `<div class="gp-do">${hint ? `<p>${together(hint)}</p>` : ''}${list.map((step, i) => step(lead && i === 0)).join('')}${closing}${undo}</div>`;
 }
 
@@ -252,14 +255,16 @@ export function batchSheet(state, grow, today) {
       ${up.line ? `<p class="gp-sum-next">${tones[up.tone] ?? ''} <strong>${escape(up.line)}</strong>${up.date && up.tone !== 'late' && up.date > today ? ` <span>${awayText(up.date, today)}</span>` : ''}</p>` : ''}
       <p><button class="gp-to-labels" type="button" data-own-go>Edit ${one ? 'label' : 'labels'}</button></p>`;
   const late = !closed && up.tone && up.key ? replacing ? `<p class="gp-fix">${escape(up.check)}</p>` : `<p class="gp-fix">Not going to plan? Fix a problem: ${fixLink(up.key)}</p>` : '';
-  const recipe = batchRecipe(state, grow), harvesting = harvest(grow, today);
+  const tracked = kindOf(grow) === 'grain' && grow.grainPrep;
+  const recipe = tracked ? '' : batchRecipe(state, grow), harvesting = harvest(grow, today);
   const targets = isBucket(grow) && !closed ? recipeFor(grow) && targetsFor(grow).totalG : null;
-  const history = `${lineage(state, grow)}${dates(grow, today)}${grow.notes ? `<p>${escape(grow.notes)}</p>` : ''}`;
+  const history = `${lineage(state, grow)}${dates(grow, today)}${grow.transferredTime ? `<p>Transfer time: ${escape(grow.transferredTime)}</p>` : ''}${grow.notes ? `<p>${escape(grow.notes)}</p>` : ''}`;
   return {
     kicker: closed ? 'History' : [...new Set([laneNames[laneOf(grow)], escape(stageLabel(grow))])].join(' · '),
     title: escape(grow.name),
     body: `<p class="gp-sub">${[cultureLine(state, grow), escape(kindText(grow))].filter(Boolean).join(' · ')}</p>
     <div class="gp-sum is-${closed ? 'closed' : laneOf(grow)}">${shelf(grow, 4)}<div>${summary}</div></div>
+    ${tracked ? (grow.stage === 'Prep' ? section('Grain preparation', grainPrepPanel(grow)) : fold('grain-prep', 'Grain preparation log', grainPrepPanel(grow))) : ''}
     ${actions(state, grow, up, today)}
     ${late}
     ${harvesting && !closed ? section('Harvest', harvesting) : ''}
@@ -287,7 +292,7 @@ export function vaultSheet(state, entry, today) {
   const rack = `<form class="gp-rack-form" data-form="tube" data-id="${id}">
       <fieldset class="gp-tubes sg-tokens"><legend>Tap a ${one}</legend>${tubes.map((tube, i) => `<label class="${tube.state ? `is-${tube.state}` : ''}"><input type="radio" name="n" value="${tube.n}"${tube.state ? ' data-out' : ''}${tube === first ? ' checked' : ''}><span aria-hidden="true">${tubeArt(entry.type, Boolean(tube.state))}<b>${escape(names[i])}</b></span><span class="visually-hidden">${escape(unitName(tube))}, ${out(tube)}</span></label>`).join('')}</fieldset>
       <h4>What you wrote on it ${savedNote}</h4>
-      <div class="gp-written">${tubes.map(tube => labelRow(tube, `data-own="${tube.n}" data-id="${id}"`, { hint: tubeLabel(entry, tube), last: true }, ` data-own-row="${tube.n}"${tube === first ? '' : ' hidden'}`)).join('')}</div>
+      <div class="gp-written">${tubes.map(tube => labelRow(tube, `data-own="${tube.n}" data-id="${id}"`, { hint: vaultLabelHint(state, entry, tube), last: true }, ` data-own-row="${tube.n}"${tube === first ? '' : ' hidden'}`)).join('')}</div>
       ${tubes.length > 1 ? `<p class="gp-own-more"><button class="small-button" type="button" data-own-all aria-expanded="false">Show all ${tubes.length}</button>${fillButton(true)}</p>` : ''}
       <div class="gp-do is-pair gp-if-sealed"><button class="button is-wide" type="submit" name="action" value="plate">Plate it on a dish</button><button class="button secondary" type="submit" name="action" value="used">Mark it used</button><button class="button secondary" type="submit" name="action" value="lost">It didn’t grow</button></div>
       <div class="gp-do gp-if-out"><button class="button secondary" type="submit" name="action" value="back">Put it back in the vault</button></div>

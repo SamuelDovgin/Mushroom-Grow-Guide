@@ -1,4 +1,5 @@
 import { R } from './route.js';
+import { grainPrepActive } from './grain-prep.js';
 import { passageSeries } from './calc.js';
 import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, isBankEntry, pickedSource, routeStrain, sameStrain, secondCode, severalOf, sourceChain, sourceValue, strainOrParent, unitChoice, vesselOf } from './planner-model.js';
 
@@ -345,6 +346,9 @@ export function saveJournal(state, { form, id, values }) {
     }
     return 'Harvest saved.';
   }
+  if (existing?.grainPrep && values.method !== existing.method) return 'The timed grain log belongs to a grain batch. Add a different batch for another method.';
+  if (existing && grainPrepActive(existing) && !values.loss && values.stage !== 'Prep' && !['Lost', 'Finished'].includes(values.stage)) return 'Use the timed grain preparation steps to record inoculation after cooling.';
+  if (existing?.grainPrep && values.method === existing.method && (('dry' in values && Number(values.dry) !== existing.grainPrep.dryG) || (values.prepared && values.prepared !== existing.prepared) || (values.started && values.started !== existing.started))) return 'Dry weight and prep start are part of the timed grain log; use its undo if a step needs correcting.';
   const name = values.name.trim();
   // One of the two cultures, however it was typed, is saved in the route's spelling.
   const species = routeStrain(values.species);

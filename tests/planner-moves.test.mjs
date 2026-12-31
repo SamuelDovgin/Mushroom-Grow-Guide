@@ -34,7 +34,7 @@ test('each form in the Add sheet starts on the route’s next step, so with the 
   assert.deepEqual([start('broth').role, start('broth').source], ['jarB', 'none'], 'Jar A has nothing in it yet');
   act(state, jarA, 'inoculated');
   assert.equal(start('broth').source, jarA.id);
-  assert.deepEqual([start('grain').bucket, start('grain').count, start('grain').control, start('grain').vessel, start('grain').step], [S.buckets[0], jarsFor, true, 'jar', 'prep']);
+  assert.deepEqual([start('grain').bucket, start('grain').count, start('grain').control, start('grain').vessel, start('grain').step], [S.buckets[0], jarsFor, true, 'jar', 'soaking']);
   put(state, 'grain');
   assert.equal(start('grain').bucket, S.buckets[1], 'then grain for the next bucket');
   assert.deepEqual([start('block').name, start('block').vessel, start('block').step, start('block').used], [S.buckets[0], 'bucket', 'heated', true]);
@@ -63,7 +63,7 @@ test('each kind is saved as the record keeps it, and says what it is and what co
   const jarB = add(state, 'broth', { role: 'jarB', step: 'inoculated', source: grownJar(state) });
   assert.equal(jarB.message, 'Jar B: inoculated today from Old Jar A.');
   assert.deepEqual([jarB.grow.stage, 'prepared' in jarB.grow, jarB.grow.source], ['Colonizing', false, 'old-a']);
-  const grain = add(state, 'grain');
+  const grain = add(state, 'grain', { step: 'prep' });
   assert.equal(grain.message, `Grain jar${jarsFor === 1 ? '' : 's'} for ${S.buckets[0]}: prep started today.`);
   assert.deepEqual([grain.grow.method, grain.grow.stage, grain.grow.prepared, grain.grow.bucket, grain.grow.count, grain.grow.control, 'vessel' in grain.grow], ['Grain bag', 'Prep', today, S.buckets[0], jarsFor, true, false]);
   assert.deepEqual(unitsOf(grain.grow).map(unit => unit.tag), [...Array.from({ length: jarsFor }, (_, i) => `GR${i + 1}`), 'Control']);
@@ -243,7 +243,7 @@ test('a step can be entered for the day it happened, never before what came befo
 test('grain is inoculated, shaken, white and mixed in, and mixing it in uses it up until undo puts both back', () => {
   const state = withDefaults();
   state.grows.push(grown('jb', 'Jar B', 'Liquid culture jar', 'jarB', { passage: 4 }), grown('ja', 'Jar A', 'Liquid culture jar', 'jarA', { passage: 3 }), grown('growing', 'Jar B round 2', 'Liquid culture jar', 'jarB', { passage: 4, stage: 'Colonizing', ready: undefined }));
-  const grain = put(state, 'grain'), name = grain.name;
+  const grain = put(state, 'grain', { step: 'prep' }), name = grain.name;
   // From a ready Jar B before Jar A, with its strain and the next P number.
   assert.equal(act(state, grain, 'inoculated'), `${name}: inoculated today from Jar B, so it’s P5.`);
   assert.deepEqual([grain.stage, grain.started, grain.prepared, grain.source, grain.passage], ['Colonizing', today, today, 'jb', 5]);
@@ -504,7 +504,7 @@ test('the second culture runs the route under its own code, each step taking its
   act(state, jarA, 'ready');
   assert.equal(act(state, jarB, 'inoculated'), `${code} Jar B: inoculated today from ${code} Jar A, so it’s P4.`);
   act(state, jarB, 'ready');
-  const grain = put(state, 'grain', mine);
+  const grain = put(state, 'grain', { ...mine, step: 'prep' });
   assert.deepEqual([grain.bucket, grain.count, grain.species], [S.buckets.find(id => id.startsWith('L')), recipeFor({ method: 'Lion’s mane bucket' }).jars, lion]);
   assert.equal(act(state, grain, 'inoculated'), `${grain.name}: inoculated today from ${code} Jar B, so it’s P5.`);
   // A restart plate comes from its own vials, though the pearl oyster's have the lower P number.

@@ -10,7 +10,7 @@ import { link } from './tools.js';
 import { testedCounts, templateById } from './trials.js';
 import { fixRows } from './fix.js';
 import { grams } from './journal.js';
-import { dryGrainFor, quartJarsFor } from './calc.js';
+import { dryGrainFor, quartJarsFor, recommendedGrainFor } from './calc.js';
 import { jarsInWords } from './bucket-plan.js';
 import { variantById, defaultVariant } from './shopping-lists.js';
 
@@ -27,7 +27,7 @@ const S = R.bucketPlan, G = R.grainJar;
 const { oyster, lion } = S;
 const spawnG = species => (S.pelletsG + S.waterG) * species.spawnPercent / 100;
 // The quart jars a bucket's dry rye takes, not counting the control.
-const ryeJars = species => quartJarsFor(dryGrainFor(spawnG(species)));
+const ryeJars = species => quartJarsFor(recommendedGrainFor(spawnG(species)));
 const oysterIds = S.buckets.filter(id => id.startsWith('O')), lionIds = S.buckets.filter(id => id.startsWith('L'));
 const oysterName = R.parent.name.toLowerCase(), lionName = R.second.name.toLowerCase();
 // What a bucket costs after the first order, from the shopping list's version you use.
@@ -174,7 +174,7 @@ const steps = [
   { id: 'grain', icon: 'grain', when: `About day ${day.grain1}, then about every ${R.timing.nextBucketWeeks} weeks`, title: 'Grain jars',
     what: 'You make the grain spawn yourself: rye in quart jars, sterilized in your 15 psi canner, because the Instant Pot Pro doesn’t reach 15 psi.',
     todo: () => [
-      `Weigh out the dry rye: about ${grams(dryGrainFor(spawnG(oyster)))} for each ${oysterName} bucket and about ${grams(dryGrainFor(spawnG(lion)))} for each ${lionName} bucket. At the calculator’s rye target they hydrate to the ${grams(spawnG(oyster))} and ${grams(spawnG(lion))} of spawn those buckets take, with nothing to spare, so add a little. <a href="#calculators/grain">Grain jar hydration</a>`,
+      `Weigh out the recommended dry rye: ${grams(recommendedGrainFor(spawnG(oyster)))} for each ${oysterName} bucket and ${grams(recommendedGrainFor(spawnG(lion)))} for each ${lionName} bucket. The calculated minimums are ${grams(dryGrainFor(spawnG(oyster)))} and ${grams(dryGrainFor(spawnG(lion)))}; rounding up leaves a small allowance. Weigh out ${grams(spawnG(oyster))} and ${grams(spawnG(lion))} of clean colonized spawn for the respective buckets. <a href="#calculators/grain">Grain jar hydration</a>`,
       `A quart jar takes about ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye, so that is ${jarsInWords(ryeJars(oyster))} for a ${oysterName} bucket and ${jarsInWords(ryeJars(lion))} for a ${lionName} bucket. Add one more jar, with its own rye, for the control.`,
       `Soak whole rye about ${G.soakHours} hours, simmer it ${G.simmerMin} minutes, then drain it and let the surface dry. Fill quart jars to ${G.headroomIn} inches below the rim and fit filtered lids with an injection port.`,
       `Vent the canner as its manual says, then hold 15 psi for ${G.cannerMinutes} minutes, up to ${G.cannerQuarts} quarts a load. Let the pressure fall on its own before you open it.`,

@@ -5,6 +5,8 @@
 // its drawer (planner-drawer.js), ＋ the Add sheet (planner-add.js); planner-app.js runs both. No DOM here: this returns
 // HTML, so the check script and the tests can read the page in Node.
 import { R } from './route.js';
+import { grainPrepActive, grainPrepDue } from './grain-prep.js';
+import { clockSpan } from './grain-prep-ui.js';
 import { addDays, daysBetween, harvestTotals } from './calc.js';
 import { careTasks, escape, grams, localDate, monthDay, passageChart, usd, yieldOf } from './journal.js';
 import { entryTubes } from './bank-log.js';
@@ -25,7 +27,7 @@ const lanes = {
   vault: ['Long-term copies in the fridge', 'Vault', 'vault'],
   dishes: ['Clones, transfers, restarts', 'Dishes', 'dishes'],
   broth: ['Jar A, then Jar B, then grain', 'Broth', 'broth'],
-  grain: ['Inoculated to fully white', 'Grain', 'grain'],
+  grain: ['Soaking to fully white', 'Grain', 'grain'],
   blocks: ['Wood with spawn mixed in', 'Buckets', 'block'],
   fruiting: ['Pins, flushes and picks', 'Fruiting', 'kit']
 };
@@ -48,7 +50,7 @@ function batchTile(state, grow, status, today) {
     <span class="gp-kind">${cultureLine(state, grow)}</span>
     <span class="gp-day">${day ? `<strong>${day}</strong> ` : ''}${since}</span>
     ${line ? bar(line, line.items.at(-1)) : ''}
-    ${up.line ? `<span class="gp-next">${escape(up.line)} ${away}</span>` : ''}
+    ${up.line ? `<span class="gp-next">${escape(up.line)} ${grainPrepActive(grow) ? clockSpan(grainPrepDue(grow.grainPrep)) : away}</span>` : ''}
     ${then ? `<span class="gp-then">${escape(then)}</span>` : ''}
     <span class="visually-hidden">${escape(kindText(grow))}, ${escape(shelfWords(grow))}</span>
   </a>`;
@@ -112,6 +114,10 @@ export function eventsOf(state, today) {
   for (const grow of (state.grows ?? []).filter(item => !isClosed(item))) {
     const status = statusOf(grow, today), up = nextUp(state, grow, status, today);
     const base = { name: grow.name, href: `#grows/${grow.id}`, art: batchArt(grow), lane: laneOf(grow) };
+    if (grainPrepActive(grow)) {
+      add({ ...base, from: up.date, to: up.date, tone: up.tone, title: up.todo, check: up.check, when: up.when || 'now', word: up.line, timed: true });
+      continue;
+    }
     if (up.tone && !up.key) add({ ...base, from: today, to: today, tone: up.tone, title: up.todo, check: up.check, when: 'now', word: up.line });
     if (grow.stage === 'Prep' && up.key !== 'control') continue;
     for (const item of status.milestones) {
@@ -162,7 +168,7 @@ export function plannerLine(state) {
 const soonDays = 14, soonRows = 3;
 function todayPanel(state, events, today) {
   const { now, daily, named } = needsYou(state, events);
-  const ahead = events.filter(event => !event.tone && !named.has(event.href) && event.from > today);
+  const ahead = events.filter(event => !event.tone && !named.has(event.href) && (event.from > today || (event.timed && event.from === today)));
   const soon = ahead.filter(event => daysBetween(today, event.from) <= soonDays).slice(0, soonRows);
   const next = soon.length ? soon : ahead.slice(0, 1);
   const empty = !(state.grows ?? []).length && !(state.bank ?? []).length;
@@ -172,7 +178,7 @@ function todayPanel(state, events, today) {
     <header><span class="gp-pic is-sun sg-tokens" aria-hidden="true">${sunArt()}</span><div><p>${greeting(new Date().getHours())} · <time datetime="${today}">${dayName(today)}</time></p><h2 id="gp-today-title">${now.length + daily.length ? `${plural(now.length + daily.length, 'thing')} to do today` : 'Today'}</h2></div></header>
     ${words ? `<p>${words}</p>` : ''}
     ${now.length + daily.length ? `<ul class="gp-rows">${[...now, ...daily].map(item => row(item)).join('')}</ul>` : ''}
-    ${next.length ? `<h3>Coming up</h3><ul class="gp-soon">${next.map(event => `<li><a href="${escape(event.href)}"><b>${shortDate(event.from, today)}</b> <span>${escape(event.title)}</span> <small>${awayText(event.from, today)}</small></a></li>`).join('')}</ul>` : ''}
+    ${next.length ? `<h3>Coming up</h3><ul class="gp-soon">${next.map(event => `<li><a href="${escape(event.href)}"><b>${event.timed ? escape(event.when) : shortDate(event.from, today)}</b> <span>${escape(event.title)}</span> <small>${awayText(event.from, today)}</small></a></li>`).join('')}</ul>` : ''}
   </section>`;
 }
 
@@ -197,10 +203,12 @@ function board(state, statuses, today) {
     const [about, , what] = lanes[key];
     return `<section class="gp-lane is-${key}" id="batch-lane-${key}" aria-labelledby="gp-lane-${key}">
       <header><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt(key)}</span><div><h2 id="gp-lane-${key}">${laneNames[key]}</h2><p>${about}</p></div><b class="gp-count" aria-label="${tiles[key].length} here">${tiles[key].length}</b><a class="gp-lane-add" id="batch-add-${what}" href="#grows/add-${what}" aria-label="Add to ${laneNames[key].toLowerCase()}">＋</a></header>
+      ${key === 'grain' ? '<a class="button secondary gp-lane-start" href="#grows/add-grain">Start a grain soak</a>' : ''}
       ${tiles[key].length ? `<div class="gp-tiles">${tiles[key].join('')}</div>` : ''}${ghosts[key] ?? ''}${tiles[key].length || ghosts[key] ? '' : '<p class="gp-empty">Nothing here yet.</p>'}
     </section>`;
   };
-  return `<nav class="gp-strip" aria-label="Lanes">${strip}</nav>
+  return `<div class="gp-board-actions"><a class="button" href="#grows/add-grain"><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt('grain')}</span><span>Start a grain soak<small>24-hour timer · weigh · pressure cook</small></span></a><a class="button secondary" href="#grows/add-vault"><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt('vault')}</span><span>Bank cultures<small>Suggested vial and slant labels</small></span></a></div>
+    <nav class="gp-strip" aria-label="Lanes">${strip}</nav>
     <div class="gp-lanes">${laneKeys.map(lane).join('')}</div>
     <p class="help">A dashed row is the next thing your route starts. Dates are planning windows from your <a href="#bucket-plan/yield">bucket handbook</a>, the kit’s booklet and the grain guides on <a href="#resources/grain">Sources</a>, so go by what you see. Growing something else? <a id="batch-add-other" href="#grows/add-other">Add it by hand</a>.</p>`;
 }

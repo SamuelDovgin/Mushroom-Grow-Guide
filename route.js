@@ -108,7 +108,7 @@ export const R = {
   // ryeStartG and ryeDrainedG are Fungaia's weighed rye batch: 2,100 g as sold weighed 3,631 g after soaking, heating
   // and draining. It is the rye target the calculators use (calc.js ryeGain), and it sizes the dry rye for a bucket's spawn.
   // quartRyeMinG and quartRyeMaxG: the dry rye a quart jar takes, from Out-Grow's and Magic Mycology's grain spawn guides.
-  grainJar: { soakHours: 12, simmerMin: '10–20', headroomIn: '1–2', cannerMinutes: 90, cannerQuarts: 7, potPints: 4, potRuns: 2, gapHours: 24, ryeStartG: 2100, ryeDrainedG: 3631, quartRyeMinG: 200, quartRyeMaxG: 250 },
+  grainJar: { soakHours: 12, simmerMin: '10–20', headroomIn: '1–2', cannerMinutes: 90, cannerQuarts: 7, potPints: 4, potRuns: 2, gapHours: 24, ryeStartG: 2100, ryeDrainedG: 3631, quartRyeMinG: 200, quartRyeMaxG: 250, ryeRoundG: 25, soakTrialHours: 24, soakTrialWaterRatio: 4 },
   // Fruiting temperature: the seller's figure and the study figure differ; the plan follows the room.
   fruitF: { seller: '55–65', room: '55–75', review: '68–77', reviewC: '20–25' },
   timing: { kitHarvest: 'about 10 days', bucketHarvest: '11–13 weeks', harvestFromSyringe: '5–8 weeks', nextBucketWeeks: 4 },

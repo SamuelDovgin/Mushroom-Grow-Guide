@@ -101,8 +101,9 @@ export function bucketMix({ pelletsG = R.bucketPlan.pelletsG, waterRatio = R.buc
   const hydratedG = pelletsG + waterG;
   const spawnG = substrateMix({ weight: hydratedG, basis: 'hydrated', spawnPercent }).spawn;
   const ryeG = dryGrainFor(spawnG);
+  const recommendedRyeG = recommendedGrainFor(spawnG);
   return {
-    pelletsG, waterG, hydratedG, spawnPercent, spawnG, ryeG, jars: quartJarsFor(ryeG), totalG: hydratedG + spawnG,
+    pelletsG, waterG, hydratedG, spawnPercent, spawnG, ryeG, recommendedRyeG, recommendedJars: quartJarsFor(recommendedRyeG), jars: quartJarsFor(ryeG), totalG: hydratedG + spawnG,
     addedWaterPercent: 100 * waterG / hydratedG
   };
 }
@@ -195,6 +196,9 @@ export const ryeGain = Number(grainWeightGain(R.grainJar.ryeStartG, R.grainJar.r
 // The dry grain, in whole grams, that hydrates to `hydratedG` at `gain`. Rounded up, so the hydrated target is never
 // under what was asked; the small allowance keeps float noise from adding a gram to an exact answer.
 export const dryGrainFor = (hydratedG, gain = ryeGain) => Math.max(0, Math.ceil(hydratedG / (1 + gain / 100) - 1e-9));
+
+// Practical rye batch: round the minimum upward to the next convenient increment.
+export const recommendedGrainFor = (hydratedG, gain = ryeGain) => Math.ceil(dryGrainFor(hydratedG, gain) / R.grainJar.ryeRoundG) * R.grainJar.ryeRoundG;
 
 // The fewest quart jars that keep each at or under the upper figure for dry rye a quart jar takes (R.grainJar).
 export const quartJarsFor = (dryG, perJarG = R.grainJar.quartRyeMaxG) => dryG > 0 ? Math.ceil(dryG / perJarG - 1e-9) : 0;

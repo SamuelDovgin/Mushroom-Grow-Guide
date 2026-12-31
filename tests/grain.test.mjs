@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { R, fixStages } from '../route.js';
-import { bucketMix, dryGrainFor, grainHydration, quartJarsFor, ryeGain } from '../calc.js';
-import { batchGrain, measuredResult, quartJarNote } from '../grain-hydration.js';
+import { bucketMix, dryGrainFor, grainHydration, quartJarsFor, recommendedGrainFor, ryeGain } from '../calc.js';
+import { batchGrain, recommendedBatchGrain, recommendedBatchJars, measuredResult, quartJarNote } from '../grain-hydration.js';
 import { grams, withDefaults } from '../journal.js';
 import { bucketResults, calculatorsPage } from '../tools.js';
 import { planPage } from '../plan.js';
@@ -17,7 +17,7 @@ globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 const S = R.bucketPlan, G = R.grainJar;
 const oysterName = R.parent.name.toLowerCase(), lionName = R.second.name.toLowerCase();
 const spawnOf = species => bucketMix({ spawnPercent: species.spawnPercent }).spawnG;
-const rye = species => grams(dryGrainFor(spawnOf(species)));
+const rye = species => grams(recommendedGrainFor(spawnOf(species)));
 const jars = species => jarsInWords(quartJarsFor(dryGrainFor(spawnOf(species))));
 const quartRye = `${G.quartRyeMinG}–${G.quartRyeMaxG} g`;
 const allSpawn = S.buckets.reduce((sum, id) => sum + spawnOf(id.startsWith('L') ? S.lion : S.oyster), 0);
@@ -56,7 +56,7 @@ test('calculators: the bucket form opens on the handbook’s recipe in grams', (
   assert.deepEqual(bucketResults(mix), [
     [`Water (≈${water} L)`, grams(mix.waterG)], ['Hydrated pellets', grams(mix.hydratedG)],
     ['Added water share', `${mix.addedWaterPercent}%`], ['Grain spawn', grams(mix.spawnG)],
-    ['Dry rye, at least', grams(mix.ryeG)], ['Quart jars, at least', String(mix.jars)], ['Packed bucket', grams(mix.totalG)]
+    ['Dry rye, recommended', grams(mix.recommendedRyeG)], ['Quart jars, recommended', String(mix.recommendedJars)], ['Dry rye, at least', grams(mix.ryeG)], ['Quart jars, at least', String(mix.jars)], ['Packed bucket', grams(mix.totalG)]
   ]);
   assert.deepEqual(bucketResults(lionMix).find(([label]) => label === 'Quart jars, at least'), ['Quart jars, at least', String(lionMix.jars)]);
   assert.deepEqual([mix.jars, lionMix.jars], [quartJarsFor(mix.ryeG), quartJarsFor(lionMix.ryeG)]);
@@ -75,7 +75,7 @@ test('calculators: the grain calculator opens on the plan’s method and sizes a
   assert.deepEqual(methods.map(([value]) => value).sort(), ['boil', 'direct', 'simmer', 'soak', 'topup']);
   assert.doesNotMatch(between(form, '<select name="method"', '</select>'), /selected/);
 
-  assert.match(form, /data-batch="own"/);
+  assert.match(form, /data-batch="oyster"/);
   assert.deepEqual(optionsOf(form, 'batch'), [
     ['own', 'My own amount'],
     ['oyster', `One ${oysterName} bucket (${grams(spawnOf(S.oyster))} of spawn)`],
@@ -90,9 +90,15 @@ test('calculators: the grain calculator opens on the plan’s method and sizes a
   for (const [key, grain] of Object.entries(fills)) assert.equal(batchGrain(key, ryeGain), grain, key);
   assert.equal(quartJarNote('rye', fills.pair, 1), `A quart jar takes about ${quartRye} of dry rye, so split this batch over at least ${quartJarsFor(fills.pair)} jars.`);
   assert.match(quartJarNote('rye', fills.pair, 1), /at least 3 jars\.$/);
-  assert.equal(Number(fieldValue(form, 'start')), 250, 'my own amount keeps the old starting grain');
+  assert.equal(Number(fieldValue(form, 'start')), 225, 'the default is one oyster bucket');
+  assert.equal(Number(fieldValue(form, 'jars')), 1);
+  assert.match(form, /<option value="oyster" selected>/);
+  for (const [key, amount, count] of [['oyster', 225, 1], ['lion', 300, 2], ['pair', 525, 3], ['all', 1050, 6]]) {
+    assert.equal(recommendedBatchGrain(key, ryeGain), amount);
+    assert.equal(recommendedBatchJars(key, ryeGain), count);
+  }
   assert.match(form, /<select name="batch" aria-describedby="grain-batch-note">/);
-  assert.match(form, /id="grain-batch-note">[^<]*It leaves nothing to spare and nothing for the control jar, so cook more\.</);
+  assert.match(form, /id="grain-batch-note">[^<]*small handling allowance, not a control jar\./);
   // The evidence note names both guides behind the quart-jar figure, with their links.
   const evidence = between(page, '<details class="grain-evidence">', '</details>');
   const quartNote = evidence.match(/<p>The quart-jar figure for rye[^]*?<\/p>/)?.[0] ?? '';
@@ -145,8 +151,8 @@ test('the plan, the grain bench card and the handbook give the dry rye and the q
 
   const step = between(planPage(state), 'id="plan-grain"', 'id="plan-food"');
   const todo = [...between(step, '<ul class="sg-todo">', '</ul>').matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text);
-  for (const amount of amounts) assert.ok(todo[0].includes(`about ${amount} for each`), `the plan’s first grain to-do gives ${amount}`);
-  assert.match(todo[0], /nothing to spare/);
+  for (const amount of amounts) assert.ok(todo[0].includes(`${amount} for each`), `the plan’s first grain to-do gives ${amount}`);
+  assert.match(todo[0], /rounding up leaves a small allowance/);
   assert.match(todo[0], /href="#calculators\/grain"/);
   assert.equal(step.split('href="#calculators/grain"').length, 2, 'the step links to the calculator once');
   assert.equal(todo[1], `A quart jar takes about ${quartRye} of dry rye, so that is ${jars(S.oyster)} for a ${oysterName} bucket and ${jars(S.lion)} for a ${lionName} bucket. Add one more jar, with its own rye, for the control.`);
@@ -156,15 +162,15 @@ test('the plan, the grain bench card and the handbook give the dry rye and the q
   // The card lays out the rye alone, short enough for the card; the plan step carries the explanation.
   const card = between(cardsPage(), 'id="card-grain"', '</article>');
   const items = [...between(card, '<ul class="sc-checks">', '</ul>').matchAll(/<li>([^<]*)<\/li>/g)].map(([, text]) => text);
-  assert.equal(items[0], `Whole rye: a little over ${amounts[0]} dry for each ${oysterName} bucket and ${amounts[1]} for each ${lionName} bucket, soaked about ${G.soakHours} hours`);
+  assert.equal(items[0], `Whole rye: recommended ${amounts[0]} dry for each ${oysterName} bucket and ${amounts[1]} for each ${lionName} bucket, soaked about ${G.soakHours} hours`);
   assert.equal(items[1], 'A stockpot and a colander');
   assert.equal(items[2], `Quart jars with filtered, ported lids: ${jars(S.oyster)} for a ${oysterName} bucket or ${jars(S.lion)} for a ${lionName} bucket, and one more for the control`);
-  assert.ok(card.includes(`<dt>Dry rye</dt><dd>A little over ${amounts[0]} a ${oysterName} bucket, ${amounts[1]} a ${lionName} bucket</dd></div><div><dt>A quart jar</dt><dd>About ${quartRye} of dry rye</dd>`));
+  assert.ok(card.includes(`<dt>Dry rye</dt><dd>Recommended: ${amounts[0]} a ${oysterName} bucket, ${amounts[1]} a ${lionName} bucket</dd></div><div><dt>A quart jar</dt><dd>About ${quartRye} of dry rye</dd>`));
   for (const key of ['outGrowGrainJars', 'magicMycologyGrain']) assert.ok(cites(card, key), `the card cites ${key}`);
 
   const handbook = between(bucketPlanPage(state), '<h3 id="bucket-plan-spawn">', '</li>');
-  for (const amount of amounts) assert.ok(handbook.includes(`about ${amount}`), `the handbook gives ${amount}`);
-  assert.ok(handbook.endsWith(`so cook a little more. A quart jar takes about ${quartRye} of dry rye, so plan ${jars(S.oyster)} for a ${oysterName} bucket and ${jars(S.lion)} for a ${lionName} bucket, plus the control jar. <a href="#calculators/grain">Grain jar hydration</a></p></li>`));
+  for (const amount of amounts) assert.ok(handbook.includes(`${amount}`), `the handbook gives ${amount}`);
+  assert.ok(handbook.endsWith(`at the calculator’s rye target. A quart jar takes about ${quartRye} of dry rye, so plan ${jars(S.oyster)} for a ${oysterName} bucket and ${jars(S.lion)} for a ${lionName} bucket, plus the control jar. <a href="#calculators/grain">Grain jar hydration</a></p></li>`));
   assert.ok(cites(between(bucketPlanPage(state), '<h3 id="bucket-plan-spawn">', '</section>'), 'outGrowGrainJars'));
 });
 

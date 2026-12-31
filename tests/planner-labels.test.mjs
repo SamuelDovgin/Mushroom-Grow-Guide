@@ -6,7 +6,7 @@ import { bankAction, entryTubes, saveBank } from '../bank-log.js';
 import { backupJson, parseBackup } from '../backup.js';
 import { growsPage } from '../planner.js';
 import { addSheet, labelFields } from '../planner-add.js';
-import { countOn, nextLabel, shortTags } from '../planner-labels.js';
+import { countOn, nextLabel, shortTags, suggestVaultLabels, vaultIdentity, vaultLabelHint } from '../planner-labels.js';
 import { unitsOf } from '../planner-model.js';
 import { addDefaults, applyGrowAction, applyLabel, applyTube, applyUnit, undoVault } from '../planner-moves.js';
 import { act, add, drawer, plain, put, tile, today } from './board.mjs';
@@ -240,4 +240,52 @@ test('filling in the rest counts on from the label before, and leaves dates, P n
   assert.deepEqual(countOn(['#1', '', '', '']), ['#1', '#2', '#3', '#4']);
   assert.deepEqual(countOn(['', 'b', '', 'x', '']), ['', 'b', 'c', 'x', 'y'], 'from the one before, over nothing you typed');
   assert.deepEqual(countOn(['', '']), ['', '']);
+});
+
+test('vault suggestions retain the exact source plate passage and written plate ID, and count water and slants separately', () => {
+  const { state, plates } = labeled('2', { 'own-2': 'PO1 P1 PL7 12/21/26' });
+  const values = { ...addDefaults(state, 'vault', { source: plates.id + ':2' }), date: today, vials: '2', slants: '1' };
+  const date = today.slice(5, 7) + '/' + today.slice(8) + '/' + today.slice(2, 4);
+  const first = `PO1 P1 PL7 W01 ${date}`, second = `PO1 P1 PL7 W02 ${date}`, slant = `PO1 P1 PL7 S01 ${date}`;
+  assert.deepEqual(suggestVaultLabels(state, values), { 'ownW-1': first, 'ownW-2': second, 'ownS-1': slant });
+  const html = addSheet(state, 'vault', {}, values).body;
+  assert.ok(html.includes('data-vault-suggest'));
+  assert.ok(html.includes('Banked at <strong>P1</strong>'));
+  assert.ok(html.includes('Source plate: <strong>PL7</strong>'));
+  assert.ok(html.includes(`placeholder="${first}"`));
+  assert.equal(nextLabel(first), second);
+  const result = add(state, 'vault', {}, { ...values, 'ownW-1': first, 'ownS-1': slant });
+  assert.ok(result.id);
+  const [vials] = state.bank;
+  assert.equal(vials.generation, 1);
+  assert.equal(vials.sourceUnit, 2);
+  assert.equal(vials.sourcePlate, 'PL7');
+  assert.equal(vials.labels[1], first);
+  assert.equal(vaultLabelHint(state, vials, entryTubes(vials)[1]), second);
+  assert.deepEqual(suggestVaultLabels(state, { ...values, 'ownW-1': `PO1 P1 PL7 W03 ${date}` }), { 'ownW-1': `PO1 P1 PL7 W03 ${date}`, 'ownW-2': `PO1 P1 PL7 W04 ${date}`, 'ownS-1': `PO1 P1 PL7 S02 ${date}` });
+  assert.equal(parseBackup(backupJson(state))[0].bank[0].sourcePlate, 'PL7');
+});
+
+test('vault suggestions do not invent a plate number for an ambiguous source; an untracked P1 plate is editable', () => {
+  const { state, plates } = labeled();
+  const defaults = addDefaults(state, 'vault', { source: plates.id });
+  assert.equal(vaultIdentity(state, defaults).sourcePlate, '');
+  assert.equal(vaultIdentity(state, defaults).generation, 1);
+  const values = { ...defaults, source: 'none', generation: '1', sourcePlate: 'PL1', vials: '1', slants: '0' };
+  const label = suggestVaultLabels(state, values)['ownW-1'];
+  assert.match(label, /^PO1 P1 PL1 W01 /);
+  const result = add(state, 'vault', {}, { ...values, 'ownW-1': 'Actual handwritten label' });
+  assert.ok(result.id);
+  assert.equal(state.bank[0].generation, 1);
+  assert.equal(state.bank[0].sourcePlate, 'PL1');
+  assert.equal(state.bank[0].labels[1], 'Actual handwritten label');
+  assert.equal(add(state, 'vault', {}, { ...values, generation: '1.5' }).field, 'generation');
+});
+
+test('grain and vault actions are available directly on the planner board, with another grain action in its lane', () => {
+  const html = growsPage(withDefaults());
+  const actions = html.match(/<div class="gp-board-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.match(actions, /href="#grows\/add-grain"[\s\S]*?Start a grain soak/);
+  assert.match(actions, /href="#grows\/add-vault"[\s\S]*?Bank cultures/);
+  assert.match(html, /class="button secondary gp-lane-start" href="#grows\/add-grain">Start a grain soak/);
 });

@@ -1,6 +1,6 @@
 // The hydration plan and the measured soak worksheet share the mass balance in calc.js.
 import { R } from './route.js';
-import { bucketMix, dryGrainFor, grainHydration, grainWeightGain, quartJarsFor, ryeGain } from './calc.js';
+import { bucketMix, dryGrainFor, grainHydration, grainWeightGain, quartJarsFor, recommendedGrainFor, ryeGain } from './calc.js';
 import { link } from './tools.js';
 
 const G = R.grainJar, S = R.bucketPlan;
@@ -44,12 +44,15 @@ const batches = {
 };
 const sum = values => values.reduce((total, value) => total + value, 0);
 const spawnNote = ([phrase, spawns]) => phrase + (spawns.length ? ` (${mass(sum(spawns))} of spawn)` : '');
+const defaultRye = recommendedGrainFor(spawnOf(S.oyster));
 const batchOptions = Object.entries(batches).map(([value, batch]) => {
   const label = spawnNote(batch);
-  return `<option value="${value}">${label[0].toUpperCase() + label.slice(1)}</option>`;
+  return `<option value="${value}"${value === 'oyster' ? ' selected' : ''}>${label[0].toUpperCase() + label.slice(1)}</option>`;
 }).join('');
 // The starting grain a batch option fills in at `gain`: each bucket's least dry grain, rounded up, added together.
 export const batchGrain = (key, gain) => sum(batches[key][1].map(spawn => dryGrainFor(spawn, gain)));
+export const recommendedBatchGrain = (key, gain) => sum(batches[key][1].map(spawn => recommendedGrainFor(spawn, gain)));
+export const recommendedBatchJars = (key, gain) => sum(batches[key][1].map(spawn => quartJarsFor(recommendedGrainFor(spawn, gain))));
 // Whether the batch's target hydrated grain covers its spawn, worked out from the fields as they stand.
 function coverage(target, [phrase, spawns]) {
   const need = sum(spawns), spare = target - need;
@@ -86,15 +89,16 @@ export function grainTools() {
       <a class="chip" href="#calculators/grain-curve">Soak curve worksheet</a>
       <a class="chip" href="#calculators/grain-pressure">Instant Pot Pro guide</a>
     </nav>
-    <form data-tool="grain-hydration" data-grain="rye" data-batch="own">
+    <p class="callout"><strong>Recommended rye:</strong> ${mass(defaultRye)} in one quart jar for oyster; ${mass(recommendedGrainFor(spawnOf(S.lion)))} across two quart jars for lion’s mane. For the soak-only pilot, use excess water (about ${G.soakTrialWaterRatio} mL per gram of rye), soak up to ${G.soakTrialHours} hours, drain consistently and weigh. This is a hydration experiment, not a validated replacement for the plan’s simmer or pressure process.</p>
+    <form data-tool="grain-hydration" data-grain="rye" data-batch="oyster">
       <div class="fields">
         <label>Grain <select name="grain" aria-describedby="grain-preset">${options(grains)}</select></label>
         <label>Preparation <select name="method" aria-describedby="grain-preparation">${options(methods)}</select></label>
         <div class="grain-batch">
           <label>Size the batch for <select name="batch" aria-describedby="grain-batch-note">${batchOptions}</select></label>
-          <p class="help" id="grain-batch-note">A bucket option fills in the least dry grain that hydrates to that spawn at the target gain. It leaves nothing to spare and nothing for the control jar, so cook more.</p>
+          <p class="help" id="grain-batch-note">Rye bucket options round each minimum up to the next ${G.ryeRoundG} g and set the jar count. The extra is a small handling allowance, not a control jar. Other grains use the calculated minimum.</p>
         </div>
-        <label>Starting grain before rinsing (g) <input required type="number" name="start" min="0.1" max="1000000" step="any" value="250"></label>
+        <label>Starting grain before rinsing (g) <input required type="number" name="start" min="0.1" max="1000000" step="any" value="${defaultRye}"></label>
         <label>Number of equal jars <input required type="number" name="jars" min="1" max="10000" step="1" value="1"></label>
         <label>Target gain (g water per 100 g starting grain) <input required type="number" name="gain" min="0" max="1000" step="any" value="${ryeGain}"></label>
         <label>Estimated starting moisture (%) <input required type="number" name="moisture" min="0" max="99.9" step="any" value="12" aria-describedby="grain-moisture-note"></label>
@@ -207,7 +211,10 @@ function refreshHydration(form) {
   const sized = batches[batch.value];
   const batchChanged = form.dataset.batch !== batch.value;
   form.dataset.batch = batch.value;
-  if (sized[1].length && (batchChanged || grainChanged) && gain.validity.valid) start.value = batchGrain(batch.value, gain.valueAsNumber);
+  if (sized[1].length && (batchChanged || grainChanged) && gain.validity.valid) {
+    start.value = grain.value === 'rye' ? recommendedBatchGrain(batch.value, gain.valueAsNumber) : batchGrain(batch.value, gain.valueAsNumber);
+    if (grain.value === 'rye') jars.value = recommendedBatchJars(batch.value, gain.valueAsNumber);
+  }
   const [, , presetNote, presetSource] = grains[grain.value];
   form.querySelector('#grain-preset').innerHTML = presetNote + (presetSource ? ' ' + link(presetSource) : '');
   const [methodName, prepNote] = methods[method.value];
@@ -240,9 +247,12 @@ function refreshHydration(form) {
   const portions = [`Starting grain per jar ${mass(plan.dryPerJar)}.`];
   const jarNote = quartJarNote(grain.value, start.valueAsNumber, jars.valueAsNumber);
   if (jarNote) portions.push(jarNote);
+  if (method.value === 'soak' && grain.value === 'rye') portions.push(`Soak-only trial: about ${fmt(start.valueAsNumber * G.soakTrialWaterRatio)} mL of excess soaking water for up to ${G.soakTrialHours} hours; drain before weighing. Do not add this water to the jar.`);
   if (direct) portions.push(`Planned water per jar ${mass(plan.added / jars.valueAsNumber)}.`);
   if (gypsum.checked) portions.push(`Gypsum ${mass(plan.gypsum)} total, ${mass(plan.gypsum / jars.valueAsNumber)} per jar.`);
   const covers = sized[1].length ? coverage(plan.target, sized) : '';
+  if (['pair', 'all'].includes(batch.value)) portions.push('For mixed species, calculate and label each bucket’s grain separately; equal jar amounts here are only a batch average.');
+  if (sized[1].length && grain.value === 'rye') portions.push(`Calculated minimum dry rye: ${mass(batchGrain(batch.value, gain.valueAsNumber))}; recommended: ${mass(recommendedBatchGrain(batch.value, gain.valueAsNumber))}.`);
   output.innerHTML = `<dl class="metrics">${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
     <p>${portions.join(' ')}</p>${covers ? `<p>${covers}</p>` : ''}`;
 

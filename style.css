@@ -988,6 +988,12 @@ body.has-return .footer{padding-bottom:5rem}
 .gp-more-link{margin-top:.8rem;font-size:.9rem}
 
 /* On a phone, a way to each lane without the scroll. */
+.gp-board-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:1rem}
+.gp-board-actions>a.button{display:flex;align-items:center;justify-content:flex-start;gap:.6rem;flex:1 1 14rem;text-align:left;min-width:0}
+.gp-board-actions small{display:block;font-weight:500;font-size:.78rem;line-height:1.25;opacity:.9}
+.gp-board-actions .gp-pic{width:36px;height:36px;background:var(--surface);flex:none}
+.gp-board-actions .gp-pic>.sg-icon{width:30px;height:30px}
+.gp-lane-start{display:block;text-align:center;margin-bottom:.65rem}
 .gp-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem;margin-bottom:.9rem}
 .gp-strip>a{position:relative;display:grid;justify-items:center;gap:.2rem;padding:.35rem 0;border-radius:10px;font-size:.72rem;font-weight:650;color:var(--ink);text-decoration:none}
 .gp-strip .gp-pic{width:40px;height:40px}
@@ -2293,3 +2299,18 @@ rect.en-zone{fill:var(--k)}
 @media (forced-colors:active){
   .en-seg,.en-block,.en-thin>span::before,.en-cell,.en-key,.hb-bar,.hb-sd{forced-color-adjust:none}
 }
+
+/* The timed grain preparation log. */
+.gp-soak-fields,.gp-grain-form{display:grid;gap:.8rem}
+.gp-grain-form{padding:.85rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.gp-grain-form .button{width:100%;justify-content:center;text-align:center}
+.gp-grain-timer{display:grid;gap:.2rem;padding:.8rem;border-radius:12px;background:var(--sage-2);color:var(--forest)}
+.gp-grain-timer strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.gp-grain-timer>span{font-size:.85rem;color:var(--muted)}
+.gp-next .gp-grain-clock{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.gp-grain-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0}
+.gp-grain-metrics>div{background:var(--sage-2);padding:.65rem;border-radius:10px;min-width:0}
+.gp-grain-metrics dt{font-size:.8rem;color:var(--muted)}
+.gp-grain-metrics dd{font-weight:700;margin:0;color:var(--forest);font-variant-numeric:tabular-nums}
+.gp-move:has(input[type="datetime-local"]){grid-template-columns:minmax(0,1fr)}
+.gp-sheet input[type="datetime-local"],.gp-sheet input[type="time"]{min-width:0;max-width:100%}

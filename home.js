@@ -15,7 +15,7 @@ import { cardIds } from './pages.js';
 import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 
 const shortcuts = [
-  ['planner', 'Grow planner', 'Every dish, vial, jar, bag and bucket you have, in pictures: how long it’s been going, when it’s ready, and what needs you today.', '#grows'],
+  ['planner', 'Grow planner', 'Track every culture and bucket, including timed grain soaking, measured hydration, pressure cooking and cooling.', '#grows'],
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
   ['chamber', 'Build the fruiting chamber', 'Cover a wire rack of its own for your buckets and humidify it: which enclosure, the build, the settings, the daily checks and the safety rules.', '#fruiting-chamber'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
@@ -23,8 +23,10 @@ const shortcuts = [
   ['box', 'Build the still-air box', 'Where to cut the two arm holes in your 112 qt Homz tote, and how to hang the cuffs and chopstick-weighted flaps.', '#still-air-box/homz'],
   ['jar', 'Make your jar lids', 'Lay out and drill the plastic lids for broth and grain jars.', '#starter-lab/lids'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
+  ['vault', 'Bank long-term cultures', 'Record source plates and suggested vial and slant labels.', '#grows/add-vault'],
+  ['grain', 'Start a grain soak', 'Record dry rye, start time and the next 24 hours in the planner.', '#grows/add-grain'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
-  ['jar', 'Grain hydration calculator', 'Calculate how much water to add to each jar, and size the rye for a bucket’s spawn.', '#calculators/grain'],
+  ['jar', 'Grain hydration calculator', 'Recommended rye per bucket, jar counts and measured hydration targets.', '#calculators/grain'],
   ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate, with a suggested spawn rate for any mix and the best recipe for each mushroom.', '#substrate-energy'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];

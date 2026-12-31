@@ -3,6 +3,7 @@
 // calendar, planner-drawer.js the drawer a tile opens, planner-add.js the Add sheet. The dates themselves are worked out
 // in planner-model.js. No DOM here: every function returns text or HTML.
 import { R, fixStages } from './route.js';
+import { grainPrepNext } from './grain-prep.js';
 import { addMonths, daysBetween } from './calc.js';
 import { displayDate, escape, grams, localDate, monthDay, yieldOf } from './journal.js';
 import { entryStatus, entryTubes, storageTypes } from './bank-log.js';
@@ -147,6 +148,8 @@ function waiting(state, grow) {
 // check: what to look for, tone: 'late', 'due' (now) or '', key: the milestone, if that is what it is }. A batch in
 // prep or grown and waiting on you is due.
 export function nextUp(state, grow, status, today) {
+  const prep = grainPrepNext(grow);
+  if (prep) return prep;
   const next = isClosed(grow) ? null : status.next;
   const [line, todo, check, onYou] = isClosed(grow) ? ['', '', '', false] : waiting(state, grow);
   // Broth in prep has its own check; grain or a bucket in prep, and anything grown, wait on you rather than on a date.

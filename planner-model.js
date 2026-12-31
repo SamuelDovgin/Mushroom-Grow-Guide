@@ -5,6 +5,7 @@
 // handbook edit leaves an older batch's targets alone.
 import { R, agarUse, schedule } from './route.js';
 import { addDays, addMonths, bucketMix, daysBetween } from './calc.js';
+import { grainPrepActive, grainPrepLabels } from './grain-prep.js';
 
 // Stage and method names are saved in every record and backup file, so they never change; new ones are only added.
 // journal.js re-exports them. 'Prep' is cooked or mixed and cooling, with nothing growing in it yet; 'Ready' is grown
@@ -56,6 +57,7 @@ export const kindRoles = { lc: ['jarA', 'jarB'], plates: ['clone', 'cleanup', 'r
 
 // A kit still pinning with no pins or picks reads "Waiting for pins".
 export function stageLabel(grow) {
+  if (kindOf(grow) === 'grain' && grainPrepActive(grow)) return grainPrepLabels[grow.grainPrep.phase];
   if (grow.stage === 'Pinning' && kindOf(grow) === 'kit' && !grow.pins && !(grow.harvests ?? []).length) return 'Waiting for pins';
   return stageName(grow.stage, kindOf(grow));
 }
@@ -88,6 +90,12 @@ const journeys = {
 // bucket's steps. Grain, broth or plates saved at that stage are growing. Null for a method with no journey.
 export function journeyOf(grow) {
   const kind = kindOf(grow);
+  if (kind === 'grain' && grow.grainPrep) {
+    const phases = Object.entries(grainPrepLabels);
+    const steps = [...phases.map(([, label]) => ({ key: 'prep', label })), { key: 'colonizing', label: 'Colonizing' }, { key: 'ready', label: 'Ready' }];
+    const at = isClosed(grow) ? 0 : grow.stage === 'Prep' ? phases.findIndex(([phase]) => phase === grow.grainPrep.phase) + 1 : grow.stage === 'Ready' ? steps.length : phases.length + 1;
+    return { steps, at };
+  }
   const list = journeys[isBucket(grow) ? 'bucket' : kind];
   if (!list) return null;
   const steps = list.map(stage => ({ key: stage === 'Waiting for pins' ? 'waiting' : stage.toLowerCase(), label: stage === 'Waiting for pins' ? stageLabel({ method: grow.method, stage: 'Pinning' }) : stageName(stage, kind) }));
@@ -188,7 +196,7 @@ export function tubesOf(entry, letter = 'W') {
 export function labelText(state, grow, unit) {
   const passage = grow.passage ?? '';
   const culture = [codeOf(state, grow), passage === '' ? '' : 'P' + passage];
-  const date = grow.packed || grow.started || '';
+  const date = [grow.packed || grow.started || '', kindOf(grow) === 'plates' ? grow.transferredTime : ''].filter(Boolean).join(' ');
   if (unit.n === 0) return [...culture, 'Control', date].filter(Boolean).join(' · ');
   const leads = !['plates', 'grain'].includes(kindOf(grow));
   return (leads ? [unit.tag, ...culture, date] : [...culture, unit.tag, date]).filter(Boolean).join(' · ');
@@ -289,7 +297,7 @@ export function recipeFor(grow) {
   const mix = bucketMix({ pelletsG, waterRatio: t.waterG / t.pelletsG, spawnPercent: t.spawnPercent });
   return {
     pelletsG, waterG: mix.waterG, hydratedG: mix.hydratedG, spawnPercent: mix.spawnPercent, spawnG: mix.spawnG,
-    ryeG: mix.ryeG, jars: mix.jars, packedG: mix.totalG, plannedG: t.pelletsG, scaled: pelletsG !== t.pelletsG
+    ryeG: mix.ryeG, jars: mix.jars, recommendedRyeG: mix.recommendedRyeG, recommendedJars: mix.recommendedJars, packedG: mix.totalG, plannedG: t.pelletsG, scaled: pelletsG !== t.pelletsG
   };
 }
 

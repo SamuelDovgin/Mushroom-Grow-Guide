@@ -6,18 +6,19 @@ import { growForm, localDate, submitJournal } from './journal.js';
 import { bankAction, entryTubes } from './bank-log.js';
 import { isBankEntry, isClosed } from './planner-model.js';
 import { plannerViews } from './planner.js';
-import { addSheet, isAddKind, labelFields, mixLine } from './planner-add.js';
+import { addSheet, isAddKind, labelFields, mixLine, soakPreview } from './planner-add.js';
 import { batchSheet, vaultSheet } from './planner-drawer.js';
 import { countOn, shortTags } from './planner-labels.js';
 import { addDefaults, addToBoard, applyGrowAction, applyLabel, applyPrepTick, applyTube, applyUnit, undoVault } from './planner-moves.js';
 import { shelf } from './planner-words.js';
+import { countdown, grainPrepActive, grainPrepDue, localMoment } from './grain-prep.js';
 
 const toastSeconds = 12;
 // Whether an address opens the sheet, rather than a view, a lane, a day or a recipe on the page.
 const inSheet = anchor => Boolean(anchor) && !plannerViews.some(([key]) => key === anchor) && !/^(lane|day|recipe|plan)-/.test(anchor);
 // What a choice in the Add form makes you choose again: another strain has another source, label and bucket.
 const resets = {
-  strain: ['source', 'tube', 'name', 'count', 'bucket'], role: ['source', 'tube', 'count'], vessel: ['name', 'count'], bucket: ['count', 'strain', 'source'], source: ['tube']
+  strain: ['source', 'tube', 'name', 'count', 'bucket'], role: ['source', 'tube', 'count'], vessel: ['name', 'count'], bucket: ['count', 'strain', 'source'], source: ['tube', 'generation', 'sourcePlate'], step: []
 };
 
 // page: { state, view, persist, redraw } from app.js. persist saves and returns a warning to add to a message, or '';
@@ -272,7 +273,12 @@ export function startPlanner({ state, view, persist, redraw }) {
     },
     move(form) {
       const data = new FormData(form), used = form.elements.used?.checked;
-      const [message, , wants] = applyGrowAction(state, { id: form.dataset.id, action: form.dataset.action, date: data.get('date'), from: data.get('from') ?? '', used });
+      const [message, , wants] = applyGrowAction(state, { id: form.dataset.id, action: form.dataset.action, date: data.get('date'), from: data.get('from') ?? '', used, prepValues: Object.fromEntries(data) });
+      if (wants) return problem(message, form.elements[wants]);
+      if (message) changed(message);
+    },
+    'grain-prep'(form) {
+      const [message, , wants] = applyGrowAction(state, { id: form.dataset.id, action: form.dataset.action, prepValues: Object.fromEntries(new FormData(form)) });
       if (wants) return problem(message, form.elements[wants]);
       if (message) changed(message);
     },
@@ -352,7 +358,7 @@ export function startPlanner({ state, view, persist, redraw }) {
     const block = form.querySelector('[data-labels]');
     if (!block) return;
     const open = [...block.querySelectorAll('details[open]')].map(fold => fold.dataset.fold);
-    block.innerHTML = labelFields({ ...typed, ...Object.fromEntries(new FormData(form)), control: form.elements.control?.checked });
+    block.innerHTML = labelFields({ ...typed, ...Object.fromEntries(new FormData(form)), control: form.elements.control?.checked }, state);
     for (const fold of block.querySelectorAll('details')) fold.open = open.includes(fold.dataset.fold);
   }
 
@@ -407,6 +413,7 @@ export function startPlanner({ state, view, persist, redraw }) {
     if (form?.dataset.form === 'add') {
       const { name, value } = input;
       typed[name] = input.type === 'checkbox' ? input.checked : value;
+      if ((['date', 'transferTime', 'strainOther'].includes(name) && form.dataset.what === 'dishes') || (['date', 'generation', 'sourcePlate', 'strainOther'].includes(name) && form.dataset.what === 'vault')) redrawLabels(form);
       if (!resets[name]) return;
       for (const other of resets[name]) delete typed[other];
       drawSheet(shown);
@@ -420,6 +427,8 @@ export function startPlanner({ state, view, persist, redraw }) {
     if (form?.dataset.form !== 'add') return;
     if (!['radio', 'checkbox'].includes(event.target.type) && event.target.tagName !== 'SELECT') typed[event.target.name] = event.target.value;
     if (counts.includes(event.target.name)) redrawLabels(form);
+    const preview = form.querySelector('[data-soak-preview]');
+    if (preview) preview.innerHTML = soakPreview(Object.fromEntries(new FormData(form)));
     const line = form.querySelector('[data-mix-line]');
     if (line) line.innerHTML = mixLine(Object.fromEntries(new FormData(form)));
   });
@@ -446,6 +455,16 @@ export function startPlanner({ state, view, persist, redraw }) {
     if ('sheetClose' in d) return closeSheet();
     if ('ownGo' in d) return goToLabel();
     if ('ownFill' in d) return fillLabels(button);
+    if ('plateSuggest' in d || 'vaultSuggest' in d) {
+      if ('vaultSuggest' in d) redrawLabels(button.form);
+      const boxes = [...button.form.querySelectorAll('[data-labels] input[data-own]')];
+      for (const box of boxes.filter(box => !box.value.trim())) {
+        box.value = box.placeholder;
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if ('vaultSuggest' in d) for (const fold of button.form.querySelectorAll('[data-labels] details')) fold.open = true;
+      return say('Suggested labels filled in where blank. Check them against your ' + ('vaultSuggest' in d ? 'vials and slants.' : 'dishes.'));
+    }
     if ('ownAll' in d) return showEvery(button);
     if (d.growUndo) return undoBatch(d.growUndo);
     if (d.vaultUndo) return undoBanking(d.vaultUndo);
@@ -485,6 +504,24 @@ export function startPlanner({ state, view, persist, redraw }) {
     if (!edited || (shown.startsWith('add-') && shown !== 'add-other')) drawSheet(shown);
   }
 
+  let clockState = null;
+  function tickGrainClocks() {
+    if (document.visibilityState !== 'visible' || !location.hash.startsWith('#grows')) return;
+    const now = Date.now();
+    const timed = (state.grows ?? []).filter(grainPrepActive).map(grow => [grow.id, grainPrepDue(grow.grainPrep)]).filter(([, due]) => Number.isFinite(due));
+    const signature = timed.map(([id, due]) => id + ':' + (due <= now)).join('|');
+    if (clockState !== null && clockState !== signature) refresh();
+    clockState = signature;
+    for (const node of [...view.querySelectorAll('[data-grain-due]'), ...body.querySelectorAll('[data-grain-due]')]) node.textContent = countdown(Number(node.dataset.grainDue), now);
+    for (const input of body.querySelectorAll('input[type="datetime-local"][max]')) {
+      const value = localMoment(now);
+      // Follow the current time only while an event time is still at its original default.
+      if (input.name === 'at' && document.activeElement !== input && input.value === input.defaultValue) { input.value = value; input.defaultValue = value; }
+      input.max = value;
+    }
+  }
+  setInterval(tickGrainClocks, 15000);
+  document.addEventListener('visibilitychange', tickGrainClocks);
   return {
     sync, arrive, showView, newDay,
     // A message about all the records, such as a backup's, on any page: the page drawn again where it was, then the message.
