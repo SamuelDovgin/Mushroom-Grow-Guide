@@ -24,7 +24,7 @@ const shortcuts = [
   ['jar', 'Make your jar lids', 'Lay out and drill the plastic lids for broth and grain jars.', '#starter-lab/lids'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['vault', 'Bank long-term cultures', 'Record source plates and suggested vial and slant labels.', '#grows/add-vault'],
-  ['grain', 'Start a grain soak', 'Record dry rye, start time and the next 24 hours in the planner.', '#grows/add-grain'],
+  ['grain', 'Start a grain soak', `Start with ${R.grainJar.oysterDefaultRyeG} g of rye for one oyster bucket and track the next 24 hours.`, '#grows/add-grain'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
   ['jar', 'Grain hydration calculator', 'Recommended rye per bucket, jar counts and measured hydration targets.', '#calculators/grain'],
   ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate, with a suggested spawn rate for any mix and the best recipe for each mushroom.', '#substrate-energy'],

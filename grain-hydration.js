@@ -96,7 +96,7 @@ export function grainTools() {
         <label>Preparation <select name="method" aria-describedby="grain-preparation">${options(methods)}</select></label>
         <div class="grain-batch">
           <label>Size the batch for <select name="batch" aria-describedby="grain-batch-note">${batchOptions}</select></label>
-          <p class="help" id="grain-batch-note">Rye bucket options round each minimum up to the next ${G.ryeRoundG} g and set the jar count. The extra is a small handling allowance, not a control jar. Other grains use the calculated minimum.</p>
+          <p class="help" id="grain-batch-note">The standard oyster bucket starts with ${G.oysterDefaultRyeG} g of rye; other amounts round the minimum up to the next ${G.ryeRoundG} g. The extra is a small handling allowance, not a control jar. Other grains use the calculated minimum.</p>
         </div>
         <label>Starting grain before rinsing (g) <input required type="number" name="start" min="0.1" max="1000000" step="any" value="${defaultRye}"></label>
         <label>Number of equal jars <input required type="number" name="jars" min="1" max="10000" step="1" value="1"></label>

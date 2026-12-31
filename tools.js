@@ -59,7 +59,7 @@ const bucketCalculator = () => `<section class="panel grow-calculator" id="calc-
     ${number('spawn', 'Grain spawn (% of the hydrated pellets)', S.oyster.spawnPercent, 0, 100)}
   </div><div class="result" data-output role="status"></div></form>
   <p class="help">If the mix won’t fit the bucket, weigh what fits and lower the dry pellets to match; <a href="#bucket-plan/recipe">your handbook’s recipe</a> has a table for scaling down.</p>
-  <p class="help">The dry rye is the spawn’s weight divided by ${ryeFactor}, from the <a href="#calculators/grain">grain calculator’s</a> rye target, rounded up to a whole gram. The recommended amount rounds that minimum up to the next ${R.grainJar.ryeRoundG} g for a small allowance. A quart jar takes about ${R.grainJar.quartRyeMinG}–${R.grainJar.quartRyeMaxG} g of dry rye, and the control jar needs its own.</p>
+  <p class="help">The dry rye is the spawn’s weight divided by ${ryeFactor}, from the <a href="#calculators/grain">grain calculator’s</a> rye target, rounded up to a whole gram. The standard oyster bucket uses ${R.grainJar.oysterDefaultRyeG} g as its recommended starting batch; other amounts round the minimum up to the next ${R.grainJar.ryeRoundG} g for a small allowance. A quart jar takes about ${R.grainJar.quartRyeMinG}–${R.grainJar.quartRyeMaxG} g of dry rye, and the control jar needs its own.</p>
 </section>`;
 
 const staggerCalculator = state => `<section class="panel grow-calculator" id="calc-stagger">

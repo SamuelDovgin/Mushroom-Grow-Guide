@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   addDays, addMonths, daysBetween, planDates, loopDates, runSheet, nextTasks, currentStage,
   bucketMix, staggerPlan, harvestTotals, costPerPound, biologicalEfficiency, passageSeries, bankStatus,
-  substrateMix, spawnExpansion, scaleRecipe, grainHydration, grainWeightGain, ryeGain, dryGrainFor, quartJarsFor
+  substrateMix, spawnExpansion, scaleRecipe, grainHydration, grainWeightGain, ryeGain, dryGrainFor, recommendedGrainFor, quartJarsFor
 } from '../calc.js';
 import { R, schedule, loops } from '../route.js';
 
@@ -181,10 +181,15 @@ test('bucket calculator uses the handbook defaults, in grams', () => {
   assert.equal(mix.addedWaterPercent, 60);
   assert.equal(mix.ryeG, dryGrainFor(mix.spawnG));
   assert.equal(mix.jars, 1, 'a pearl oyster bucket’s rye fits one quart jar');
+  assert.equal(mix.recommendedRyeG, 250);
+  assert.equal(mix.recommendedJars, 1);
+  assert.equal(recommendedGrainFor(mix.spawnG, 25), 300, 'if actual target gain is lower, recommend enough rye');
+  assert.equal(recommendedGrainFor(100), 75, 'smaller custom recipes are not forced to 250 g');
   const lionMix = bucketMix({ spawnPercent: lion.spawnPercent });
   assert.equal(lionMix.spawnG, 500);
   assert.equal(lionMix.ryeG, dryGrainFor(500));
   assert.equal(lionMix.jars, 2, 'a lion’s mane bucket’s rye takes two');
+  assert.equal(lionMix.recommendedRyeG, 300);
   assert.equal(bucketMix({ spawnPercent: 0 }).jars, 0);
   // The spawn is the handbook's share of the hydrated pellets before spawn, as bucket-plan.js works it out.
   for (const [pellets, ratio, percent] of [[pelletsG, waterG / pelletsG, oyster.spawnPercent], [800, 1.5, lion.spawnPercent], [600, 1.4, 18]]) {

@@ -90,10 +90,10 @@ test('calculators: the grain calculator opens on the plan’s method and sizes a
   for (const [key, grain] of Object.entries(fills)) assert.equal(batchGrain(key, ryeGain), grain, key);
   assert.equal(quartJarNote('rye', fills.pair, 1), `A quart jar takes about ${quartRye} of dry rye, so split this batch over at least ${quartJarsFor(fills.pair)} jars.`);
   assert.match(quartJarNote('rye', fills.pair, 1), /at least 3 jars\.$/);
-  assert.equal(Number(fieldValue(form, 'start')), 225, 'the default is one oyster bucket');
+  assert.equal(Number(fieldValue(form, 'start')), 250, 'the default is one oyster bucket');
   assert.equal(Number(fieldValue(form, 'jars')), 1);
   assert.match(form, /<option value="oyster" selected>/);
-  for (const [key, amount, count] of [['oyster', 225, 1], ['lion', 300, 2], ['pair', 525, 3], ['all', 1050, 6]]) {
+  for (const [key, amount, count] of [['oyster', 250, 1], ['lion', 300, 2], ['pair', 550, 3], ['all', 1100, 6]]) {
     assert.equal(recommendedBatchGrain(key, ryeGain), amount);
     assert.equal(recommendedBatchJars(key, ryeGain), count);
   }

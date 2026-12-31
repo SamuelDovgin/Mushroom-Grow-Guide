@@ -197,8 +197,14 @@ export const ryeGain = Number(grainWeightGain(R.grainJar.ryeStartG, R.grainJar.r
 // under what was asked; the small allowance keeps float noise from adding a gram to an exact answer.
 export const dryGrainFor = (hydratedG, gain = ryeGain) => Math.max(0, Math.ceil(hydratedG / (1 + gain / 100) - 1e-9));
 
-// Practical rye batch: round the minimum upward to the next convenient increment.
-export const recommendedGrainFor = (hydratedG, gain = ryeGain) => Math.ceil(dryGrainFor(hydratedG, gain) / R.grainJar.ryeRoundG) * R.grainJar.ryeRoundG;
+// Practical rye batch: round the minimum upward to the next convenient increment. For the standard
+// oyster bucket, use the grower's preferred 250 g starting batch (one quart jar) for extra handling allowance.
+// Keep the actual minimum separate and don't reduce the recommendation if a lower gain needs more grain.
+export function recommendedGrainFor(hydratedG, gain = ryeGain) {
+  const G = R.grainJar;
+  const rounded = Math.ceil(dryGrainFor(hydratedG, gain) / G.ryeRoundG) * G.ryeRoundG;
+  return Math.abs(hydratedG - G.oysterDefaultSpawnG) < 1e-9 ? Math.max(G.oysterDefaultRyeG, rounded) : rounded;
+}
 
 // The fewest quart jars that keep each at or under the upper figure for dry rye a quart jar takes (R.grainJar).
 export const quartJarsFor = (dryG, perJarG = R.grainJar.quartRyeMaxG) => dryG > 0 ? Math.ceil(dryG / perJarG - 1e-9) : 0;

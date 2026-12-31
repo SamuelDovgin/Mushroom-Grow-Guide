@@ -19,7 +19,7 @@ const today = localDate();
 
 test('the Add grain sheet starts on a measured soak with the exact bucket presets', () => {
   const state = withDefaults();
-  for (const [bucket, dry, water, count] of [['O1', 225, 900, 1], ['L1', 300, 1200, 2]]) {
+  for (const [bucket, dry, water, count] of [['O1', 250, 1000, 1], ['L1', 300, 1200, 2]]) {
     const v = addDefaults(state, 'grain', { bucket });
     assert.deepEqual([v.step, v.dryG, v.soakWaterMl, v.count, v.soakHours], ['soaking', dry, water, count, 24]);
     const html = addSheet(state, 'grain', { bucket }).body;
@@ -43,7 +43,7 @@ test('a new soak is timed using elapsed hours, not calendar days, and is not an 
   assert.equal(countdown(due, now), '22h left');
   assert.equal(grainPrepNext(grow, due - 1).tone, '');
   assert.equal(grainPrepNext(grow, due).tone, 'due');
-  assert.equal(grainPrepHydration(prep).target.toFixed(1), '389.0');
+  assert.equal(grainPrepHydration(prep).target.toFixed(1), '432.3');
   assert.ok(milestones(grow, today).every(item => !item.from));
   assert.match(growsPage(state), /data-grain-due=/);
   assert.equal(eventsOf(state, today).find(item => item.href === '#grows/' + grow.id).title, 'Drain and weigh the rye');
@@ -62,7 +62,7 @@ test('grain prep records weight, pressure hold, actual cooling and inoculation i
   assert.ok(result.id, result.error);
   const grow = state.grows[0], step = (action, prepValues) => applyGrowAction(state, { id: grow.id, action, prepValues, from: 'none' });
   assert.equal(step('grain-cook', { at: ago(4) })[2], 'at');
-  assert.equal(step('grain-drain', { at: ago(5), drainedG: '389', preparation: 'soak' })[2], undefined);
+  assert.equal(step('grain-drain', { at: ago(5), drainedG: '432.3', preparation: 'soak' })[2], undefined);
   assert.equal(stageLabel(grow), 'Drained & weighed');
   assert.equal(grainPrepHydration(grow.grainPrep).measured.moisture.toFixed(1), '49.1');
   assert.equal(step('grain-cook', { at: ago(4), device: 'electric', cookMinutes: '180', potWaterMl: '600' })[2], undefined);
