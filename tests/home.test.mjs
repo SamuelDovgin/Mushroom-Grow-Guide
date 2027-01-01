@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { withDefaults } from '../journal.js';
 import { homePage } from '../home.js';
 import { growsPage } from '../planner.js';
+import { primaryNav } from '../site.js';
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
@@ -13,10 +15,17 @@ test('home page: the grow planner, then the bucket handbook, lead the quick link
   const shortcuts = page.match(/<nav class="home-block home-shortcuts sg-tokens"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(shortcuts);
   assert.deepEqual([...shortcuts[1].matchAll(/href="(#[^"]+)"/g)].map(([, href]) => href), [
-    '#grows', '#bucket-plan', '#fruiting-chamber', '#setup/current', '#purchase/best', '#still-air-box/homz', '#starter-lab/lids', '#culture-bank/start', '#grows/add-vault', '#grows/add-broth', '#grows/add-grain', '#plan/grain', '#calculators/grain', '#substrate-energy', '#paper-archive'
+    '#grows', '#bucket-plan', '#fruiting-chamber', '#setup/current', '#purchase/best', '#still-air-box/homz', '#starter-lab/lids', '#culture-bank/start', '#grows/add-vault', '#grows/recipe-broth', '#grows/add-broth', '#grows/add-grain', '#plan/grain', '#calculators/grain', '#substrate-energy', '#paper-archive'
   ]);
   assert.ok(shortcuts.index < page.indexOf('id="guide-title"'));
   assert.ok(page.indexOf('id="guide-title"') < page.indexOf('id="explore-title"'));
+});
+
+test('every page: the button beside Menu opens the planner, and the bar links where the script will link it', () => {
+  const header = readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/<header class="header">[\s\S]*?<\/header>/)[0];
+  assert.match(header, /<a class="journal-link" href="#grows">Planner<\/a>\s*<button class="menu-toggle"/);
+  const links = header.match(/<nav class="primary-nav"[\s\S]*?<\/nav>/)[0].matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g);
+  assert.deepEqual([...links].map(([, route, label]) => [route, label]), primaryNav);
 });
 
 test('home page: the planner is a tap away from the records and the growing topics too, and its links land', async () => {

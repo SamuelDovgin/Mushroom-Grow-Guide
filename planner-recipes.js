@@ -48,6 +48,18 @@ const woodSteps = species => [
   `Fruit it at ${species === S.lion ? R.second.fruitF : S.fruitF} °F and ${species === S.lion ? R.second.humidity : S.humidity} humidity.`
 ];
 
+// How a jar of broth is made, up to the day it can be used. The Add form gives the same steps (planner-add.js).
+export const brothSteps = [
+  'Stir the malt into warm distilled water until no clumps remain. Filtered lid finger-tight, foil over it.',
+  `Instant Pot: the jar on the rack over ${R.pot.waterMl} mL of water, ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
+  `Leave it ${R.broth.clearCheckDays} days at room temperature. Use it only if it stays clear.`
+];
+// What goes in each broth jar, for the board's Liquid culture lane, so the recipe is in view before there is a jar.
+export const brothTable = () => `<div class="gp-jars"><table><caption>Broth for one jar</caption>
+    <thead><tr><td></td><th scope="col">Distilled water</th><th scope="col">Light dry malt extract</th></tr></thead>
+    <tbody>${[['Jar A', R.broth.jarA], ['Jar B', R.broth.jarB]].map(([name, jar]) => `<tr><th scope="row">${name}</th><td>${jar.waterMl} mL</td><td>${jar.maltG} g</td></tr>`).join('')}</tbody></table>
+    <a href="#grows/recipe-broth">How to make it</a></div>`;
+
 // Each card: [id, title, its picture, the ratio in words, [the size box's label, its start, lowest, highest, step], what
 // the size makes, the steps, [link, its words]].
 const cards = [
@@ -68,7 +80,7 @@ const cards = [
     ], ['#cards/grain', 'The grain bench card']],
   ['agar', 'Agar for petri dishes', () => stepArt('plates', 'ready', { role: 'cleanup' }), `${R.agar.percent} g light malt and ${R.agar.percent} g agar to every 100 mL of water`,
     ['Dishes to pour', Number(R.agar.plates.split('–')[0]), 1, 200, 1], value => amounts([
-      ['Distilled water', mL(value * dishMl)], ['Light malt extract', `${oneDigit.format(value * dishMl * R.agar.percent / 100)} g`], ['Agar powder', `${oneDigit.format(value * dishMl * R.agar.percent / 100)} g`], ['In each dish', 'about 20 mL']
+      ['Distilled water', mL(value * dishMl)], ['Light dry malt extract', `${oneDigit.format(value * dishMl * R.agar.percent / 100)} g`], ['Agar powder', `${oneDigit.format(value * dishMl * R.agar.percent / 100)} g`], ['In each dish', 'about 20 mL']
     ]), [
       `Stir it together in ${inWords(R.agar.jars)} pint jars, foil on top.`,
       `Instant Pot, ${R.pot.setting}, ${R.pot.minutes} minutes, natural release.`,
@@ -77,11 +89,9 @@ const cards = [
     ], ['#starter-lab/agar', 'Pour your own dishes']],
   ['broth', 'Broth for Jar A and Jar B', () => stepArt('lc', 'ready'), `${R.broth.maltPercent} g light malt to every 100 mL of water`,
     ['Water in the jar (mL)', R.broth.jarA.waterMl, 50, R.broth.maxMl, 5], value => amounts([
-      ['Distilled water', mL(value)], ['Light malt extract', `${oneDigit.format(value * R.broth.maltPercent / 100)} g`], ['Jar A', `${R.broth.jarA.waterMl} mL, ${R.broth.jarA.maltG} g`], ['Jar B', `${R.broth.jarB.waterMl} mL, ${R.broth.jarB.maltG} g`]
+      ['Distilled water', mL(value)], ['Light dry malt extract', `${oneDigit.format(value * R.broth.maltPercent / 100)} g`], ['Jar A', `${R.broth.jarA.waterMl} mL, ${R.broth.jarA.maltG} g`], ['Jar B', `${R.broth.jarB.waterMl} mL, ${R.broth.jarB.maltG} g`]
     ]), [
-      'Stir the malt in, filtered lid finger-tight, foil over it.',
-      `Instant Pot, ${R.pot.setting}, ${R.pot.minutes} minutes, natural release.`,
-      `Wait ${R.broth.clearCheckDays} days. Use it only if it stays clear.`,
+      ...brothSteps,
       `Inoculate it and keep it at ${R.grain.colonizeF} °F: ready in ${R.broth.growDays} days.`
     ], ['#starter-lab/broth', 'Broth, step by step']],
   ['vault', 'Vault vials', () => bankArt({ type: 'water' }), `${R.bank.plugs} plugs of ${R.bank.plugMm} mm to ${R.bank.vialFillMl} mL of water in each vial`,
@@ -147,7 +157,7 @@ export function prepSteps(grow) {
     return [
       ['mix', broth ? `Stir ${broth.maltG} g of light malt into ${broth.waterMl} mL of distilled water` : `Mix ${R.broth.maltPercent}% light malt broth, under ${R.broth.maxMl} mL a jar`],
       ['lid', 'Fit the filtered lid for steam as its maker directs and keep the jar from sealing airtight'],
-      ['cook', `Pot, ${R.pot.minutes} minutes, then a ${R.pot.release}`],
+      ['cook', `Pot, on the rack over ${R.pot.waterMl} mL of water: ${R.pot.minutes} minutes on High, then a ${R.pot.release}`],
       ['clear', `Leave it ${R.broth.clearCheckDays} days and check the broth stays clear`]
     ];
   }
@@ -194,7 +204,7 @@ export function batchRecipe(state, grow) {
     mix = amounts([['Dry rye', made ? `about ${g(made.recommendedRyeG)} for ${escape(grow.bucket)}` : `${range([G.quartRyeMinG, G.quartRyeMaxG])} a quart jar`], ['Culture', `${R.syringeDay.grainMl} mL of ${ownName(grow, 'Jar B')} each`]]);
   } else {
     const broth = R.broth[grow.role];
-    mix = amounts([['Distilled water', broth ? `${broth.waterMl} mL` : `under ${R.broth.maxMl} mL`], ['Light malt extract', broth ? `${broth.maltG} g` : `${R.broth.maltPercent} g per 100 mL`]]);
+    mix = amounts([['Distilled water', broth ? `${broth.waterMl} mL` : `under ${R.broth.maxMl} mL`], ['Light dry malt extract', broth ? `${broth.maltG} g` : `${R.broth.maltPercent} g per 100 mL`]]);
   }
   return `${mix}
     <h4>Prep steps <small>${done} of ${list.length} ticked</small></h4>

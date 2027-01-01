@@ -10,7 +10,8 @@ import { bankName, brothSourceBatches, isBankEntry, isClosed, isCulture, kindOf,
 import { bankArt, otherArt, stepArt } from './planner-art.js';
 import { fillButton, labelInput, labelRow } from './planner-labels.js';
 import { addDefaults, nextBagName } from './planner-moves.js';
-import { hasValue, unitWord } from './planner-words.js';
+import { brothSteps } from './planner-recipes.js';
+import { hasValue, together, unitWord } from './planner-words.js';
 import { localMoment, momentText } from './grain-prep.js';
 import { suggestPlateLabels, suggestVaultLabels, vaultIdentity } from './planner-labels.js';
 
@@ -148,9 +149,10 @@ const forms = {
     return `${choices('Which jar?', 'role', [['jarB', 'Jar B', 'Feeds the grain'], ['jarA', 'Jar A', 'The parent jar'], ['', 'Other', '']], v.role)}
       <div class="gp-mix-line"><p><strong>${v.role === 'jarA' ? 'Jar A' : v.role === 'jarB' ? 'Jar B' : 'Working jar'} recipe</strong></p>
         <p><strong>${recipe.waterMl} mL distilled water + ${recipe.maltG} g light dry malt extract</strong> for one jar with a filtered injection-port lid.</p>
-        <p>The guide uses ${R.pot.minutes} minutes on High in the Instant Pot Pro with ${R.pot.release}. Let the broth cool and check it stays clear for ${R.broth.clearCheckDays} days before inoculating. <a href="#starter-lab/broth">Full broth prep</a></p>
+        ${v.step === 'inoculated' ? '' : `<ol class="gp-steps">${brothSteps.map(step => `<li>${together(step)}</li>`).join('')}</ol>`}
+        <p><a href="#starter-lab/broth">Full broth prep</a></p>
       </div>
-      ${choices('Where is it?', 'step', [['prep', 'Broth made', 'Cooling, nothing in it yet'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
+      ${choices('Where is it?', 'step', [['prep', 'Broth made', 'Or making it today'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
       ${brothSourceFields(state, { selected: v.source, sourceNote: v.sourceNote, extra: 'gp-if-inoculated' })}
       <p class="help gp-if-inoculated">For liquid culture, transfer with a sterile syringe. If your vault vial holds agar plugs under water, revive a plug on agar first and select that plate when it grows clean. <a href="#plan/restart">Vault revival</a></p>
       ${labelBlock(v)}

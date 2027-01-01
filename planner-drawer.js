@@ -260,6 +260,8 @@ export function batchSheet(state, grow, today) {
   const late = !closed && up.tone && up.key ? replacing ? `<p class="gp-fix">${escape(up.check)}</p>` : `<p class="gp-fix">Not going to plan? Fix a problem: ${fixLink(up.key)}</p>` : '';
   const tracked = kindOf(grow) === 'grain' && grow.grainPrep;
   const recipe = tracked ? '' : batchRecipe(state, grow), harvesting = harvest(grow, today);
+  // Broth can't be inoculated until it has had its days to stay clear, so until then its drawer leads with the recipe.
+  const making = kindOf(grow) === 'lc' && grow.stage === 'Prep' && up.key === 'control' && !up.tone;
   const targets = isBucket(grow) && !closed ? recipeFor(grow) && targetsFor(grow).totalG : null;
   const history = `${lineage(state, grow)}${dates(grow, today)}${grow.transferredTime ? `<p>Transfer time: ${escape(grow.transferredTime)}</p>` : ''}${grow.notes ? `<p>${escape(grow.notes)}</p>` : ''}`;
   return {
@@ -268,6 +270,7 @@ export function batchSheet(state, grow, today) {
     body: `<p class="gp-sub">${[cultureLine(state, grow), escape(kindText(grow))].filter(Boolean).join(' · ')}</p>
     <div class="gp-sum is-${closed ? 'closed' : laneOf(grow)}">${shelf(grow, 4)}<div>${summary}</div></div>
     ${tracked ? (grow.stage === 'Prep' ? section('Grain preparation', grainPrepPanel(grow)) : fold('grain-prep', 'Grain preparation log', grainPrepPanel(grow))) : ''}
+    ${making ? section('Recipe', recipe) : ''}
     ${actions(state, grow, up, today)}
     ${late}
     ${harvesting && !closed ? section('Harvest', harvesting) : ''}
@@ -277,7 +280,7 @@ export function batchSheet(state, grow, today) {
     ${section('Timeline', closed ? '' : timeline(grow, status, today))}
     ${targets && !harvesting ? `<p class="help">${together(`Expect about ${new Intl.NumberFormat('en-US').format(targets[0])}–${grams(targets[1])} in all, over ${R.bucketPlan[kindOf(grow)].flushes} flushes.`)}</p>` : ''}
     ${harvesting && closed ? section('Harvest', harvesting) : ''}
-    ${recipe ? grow.stage === 'Prep' ? section('Recipe', recipe) : fold('recipe', 'Recipe and weights', recipe) : ''}
+    ${recipe && !making ? grow.stage === 'Prep' ? section('Recipe', recipe) : fold('recipe', 'Recipe and weights', recipe) : ''}
     ${history ? fold('history', 'Where it came from', history) : ''}
     ${fold('edit', 'Edit, notes or delete', `${growForm(state, grow)}<p><button class="small-button danger" type="button" data-remove-grow="${escape(grow.id)}" aria-label="Delete ${escape(grow.name)}">Delete this batch</button></p>`)}`
   };

@@ -17,7 +17,7 @@ import { backupArt, bankArt, batchArt, laneArt, planArt, stepArt, sunArt, tubeAr
 import { backupStatus, hasRecords, restorePick } from './backup.js';
 import { shortTags } from './planner-labels.js';
 import { laneNames } from './planner-drawer.js';
-import { recipesView } from './planner-recipes.js';
+import { brothTable, recipesView } from './planner-recipes.js';
 import {
   awayText, bar, capital, cultureLine, dateOf, dayText, entryWords, isWide, jobOf, kindText, milestoneWhen, nextUp, plural, shelf, shelfWords, shortDate, shortWindow, sinceText, thenLine, together, vaultUp
 } from './planner-words.js';
@@ -93,8 +93,10 @@ function nextTiles(state, plans, today) {
     const lane = laneOfPlan[plan.kind];
     if (tiles[lane]) continue;
     const when = plannedWhen(state, plan, today), what = lanes[lane][2];
-    const words = !when ? 'Next on the route' : when.ready || when.date <= today ? 'Ready to start' : `About ${shortDate(when.date, today)}`;
-    const name = (plan.kind === 'lc' ? 'Broth for ' : R.bucketPlan.buckets.includes(plan.key) ? 'Bucket ' : '') + plan.name;
+    // Broth has to stay clear for some days before a culture goes in, so its turn comes that much sooner.
+    const broth = plan.kind === 'lc', date = when && broth ? addDays(when.date, -R.broth.clearCheckDays) : when?.date;
+    const words = !when ? 'Next on the route' : when.ready || date <= today ? 'Ready to start' : `${broth ? 'Make it by' : 'About'} ${shortDate(date, today)}`;
+    const name = (broth ? 'Broth for ' : R.bucketPlan.buckets.includes(plan.key) ? 'Bucket ' : '') + plan.name;
     tiles[lane] = `<a class="gp-ghost" href="#grows/add-${what}" data-add="${attr(presetOf(plan))}">
       <span class="gp-pic sg-tokens" aria-hidden="true">${plan.kind === 'grain' ? stepArt('grain', 'colonizing') : planArt(plan)}</span>
       <span class="gp-row-text"><strong>${escape(capital(name))}</strong><span>${words}</span></span><b>＋ Add</b>
@@ -203,7 +205,7 @@ function board(state, statuses, today) {
     const [about, , what] = lanes[key];
     return `<section class="gp-lane is-${key}" id="batch-lane-${key}" aria-labelledby="gp-lane-${key}">
       <header><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt(key)}</span><div><h2 id="gp-lane-${key}">${laneNames[key]}</h2><p>${about}</p></div><b class="gp-count" aria-label="${tiles[key].length} here">${tiles[key].length}</b><a class="gp-lane-add" id="batch-add-${what}" href="#grows/add-${what}" aria-label="Add to ${laneNames[key].toLowerCase()}">＋</a></header>
-      ${key === 'grain' ? '<a class="button secondary gp-lane-start" href="#grows/add-grain">Start a grain soak</a>' : ''}
+      ${key === 'grain' ? '<a class="button secondary gp-lane-start" href="#grows/add-grain">Start a grain soak</a>' : key === 'broth' ? brothTable() : ''}
       ${tiles[key].length ? `<div class="gp-tiles">${tiles[key].join('')}</div>` : ''}${ghosts[key] ?? ''}${tiles[key].length || ghosts[key] ? '' : '<p class="gp-empty">Nothing here yet.</p>'}
     </section>`;
   };

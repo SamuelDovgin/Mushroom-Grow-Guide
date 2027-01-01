@@ -113,7 +113,7 @@ function render({ navigate = false, message = '' } = {}) {
   const group = groupOf(route);
   document.querySelectorAll('.header a, .footer a').forEach(item => {
     const target = item.hash.slice(1);
-    // A group's name in the top bar marks every page in that group. "Today" names one page, so it marks only that page.
+    // A group's name in the top bar marks every page in that group. "Planner" names one page, so it marks only that page.
     const current = target === route || (item.closest('.primary-nav') && target === groupHome[group] && item.textContent === group);
     if (current) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
@@ -590,7 +590,15 @@ document.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="#"]');
   const href = link?.getAttribute('href');
-  if (!href || href === '#main' || href === location.hash || (link.target && link.target !== '_self')) return;
+  if (!href || href === '#main' || (link.target && link.target !== '_self')) return;
+  if (href === location.hash) {
+    // The address stays the same, so nothing else would happen: Planner, or a page in the menu, goes back to its top.
+    if (!link.closest('.header')) return;
+    event.preventDefault();
+    setMenu(false);
+    if (href === '#grows') planner.showView('board');
+    return toTop();
+  }
 
   const page = currentPage();
   savePosition({ href, linkIndex: linksTo(page, href).indexOf(link), planner: planner.view() });
@@ -601,6 +609,12 @@ document.addEventListener('click', event => {
     returnTo: history.state.returnTo, sheet: history.state.sheet ?? 0, at: performance.now()
   };
 });
+
+// The top of the page you are on.
+function toTop() {
+  currentPage().querySelector('h1')?.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
 
 // Where a saved position scrolls to. The section it was saved in, if the page still has it, is found again by its id,
 // so a page that has grown above it, or a screen of another width, still opens in the same section. The distance
@@ -653,7 +667,7 @@ window.addEventListener('hashchange', event => {
   if (from) markReturn(from, route);
   showReturn();
   if (route === 'grows' && previousRoute === 'grows') {
-    planner.sync(anchor, from ?? { route, anchor: '', sheet: 0 });
+    if (!planner.sync(anchor, from ?? { route, anchor: '', sheet: 0 }) && !anchor) toTop();
     return;
   }
   if (documentRoutes.has(route) && route === previousRoute) {
@@ -667,10 +681,7 @@ window.addEventListener('hashchange', event => {
       if (target.matches('details')) target.open = true;
       openAround(target);
       focusTarget(target);
-    } else {
-      view.querySelector('h1').focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-    }
+    } else toTop();
     return;
   }
   render({ navigate: true });

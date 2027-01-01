@@ -154,6 +154,8 @@ export function startPlanner({ state, view, persist, redraw }) {
     else if (anchor.startsWith('day-')) showView('calendar');
     else if (anchor.startsWith('recipe-')) showView('recipes');
     else if (anchor.startsWith('lane-')) showView('board');
+    // A link to the planner itself, like the button beside Menu, opens the board, whichever view you were on.
+    else if (!anchor && followed) showView('board');
     if (inSheet(anchor)) {
       if (openSheet(anchor)) return 'sheet';
       // A batch that has been deleted, or an address from another browser: the board.

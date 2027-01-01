@@ -771,8 +771,9 @@ tr.is-pick>th,tr.is-pick>td{background:#eef4e6}
   .stack-table td[colspan]::before{content:none}
   .stack-table td>.fit,.stack-table td>span{justify-self:start}
 }
+/* "Planner" and "Menu" both fit beside the name on a phone once it drops its "The". */
+@media (max-width:480px){.header .brand-the{display:none}}
 @media (max-width:420px){
-  .header .brand-the{display:none}
   .header-inner{gap:.6rem}
   .menu-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .menu-toggle{padding:.45rem .7rem}
@@ -1013,6 +1014,15 @@ body.has-return .footer{padding-bottom:5rem}
 .gp-count{display:grid;place-items:center;min-width:1.7rem;height:1.7rem;padding:0 .4rem;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);font-size:.82rem;color:var(--forest)}
 .gp-lane-add{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:1.1rem;font-weight:700;color:var(--forest);text-decoration:none}
 .gp-lane-add:hover{background:var(--forest);color:#fff}
+/* What goes in each broth jar, on its lane. */
+.gp-jars{margin-bottom:.65rem;padding:.55rem .75rem .6rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface)}
+.gp-jars table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.gp-jars caption{padding-bottom:.15rem;font-size:.92rem;font-weight:750;text-align:left;color:var(--forest)}
+.gp-jars :is(th,td){padding:.12rem 0 .12rem .8rem;text-align:right}
+.gp-jars :is(th,td):first-child{padding-left:0;text-align:left}
+.gp-jars thead th{font-size:.78rem;font-weight:500;line-height:1.3;color:var(--muted)}
+.gp-jars tbody :is(th,td){font-size:.95rem;font-weight:700}
+.gp-jars>a{display:inline-block;margin-top:.35rem;font-size:.88rem;font-weight:650}
 .gp-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
 .gp-tiles+.gp-ghost{margin-top:.55rem}
 .gp-ghost{display:flex;align-items:center;gap:.65rem;padding:.45rem .7rem .45rem .45rem;border:1.5px dashed var(--line-strong);border-radius:12px;background:rgb(255 253 247 / .55);color:var(--ink);text-decoration:none}
@@ -1318,7 +1328,8 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .gp-check{display:flex;align-items:flex-start;gap:.6rem;line-height:1.4}
 .gp-mix-line{padding:.55rem .7rem;border-radius:10px;background:var(--sage-2);font-size:.92rem}
-.gp-mix-line p+p{margin-top:.35rem}
+.gp-mix-line :is(p,ol)+p{margin-top:.35rem}
+.gp-mix-line>.gp-steps{margin-top:.5rem}
 .gp-broth-source{display:grid;gap:.55rem}
 .gp-broth-source:not(:has(option[value=none]:checked)) .gp-source-note{display:none}
 .gp-sheet input:not([type=radio],[type=checkbox]),.gp-sheet select,.gp-sheet textarea,.gp-recipe input{min-height:44px;font-size:1rem}
@@ -1367,6 +1378,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
   .gp-lane-add{width:44px;height:44px}
   .gp-add,.gp-sheet .button,.gp-tabs>a,.gp-soon a,.gp-undo,.gp-to-labels,.gp-sheet .small-button,.gp-prep>li>label,.gp-check,.toast .small-button,#records-backup .button{min-height:44px}
   .gp-soon a,.gp-prep>li>label,.gp-check{align-items:center}
+  .gp-jars>a{display:inline-flex;align-items:center;min-height:44px;margin:0 0 -.4rem}
   .gp-prep input,.gp-check input{margin-top:0}
 }
 .trial-card{margin-bottom:.8rem}

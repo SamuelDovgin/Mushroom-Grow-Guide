@@ -7,7 +7,7 @@ import { grams, withDefaults } from '../journal.js';
 import { eventsOf, growsAction, growsPage, plannerViews } from '../planner.js';
 import { addKinds, addSheet, isAddKind, mixLine } from '../planner-add.js';
 import { bankName, laneKeys, rangeOf, statusOf } from '../planner-model.js';
-import { mixBar, recipeIds, recipeOut } from '../planner-recipes.js';
+import { brothSteps, mixBar, recipeIds, recipeOut } from '../planner-recipes.js';
 import { awayText, nextUp, shortDate, shortWindow } from '../planner-words.js';
 import { act, add, drawer, lane, plain, put, S, tile, today, view } from './board.mjs';
 
@@ -388,6 +388,39 @@ test('the Add sheet shows a picture for each kind, and each form starts filled i
   assert.ok(mixLine({ dry: '', strain: oyster }).includes(`(${S.oyster.spawnPercent}%)`));
 });
 
+test('the broth row says when to make it by: its clear days before the vault is banked and the culture goes in', () => {
+  const state = withDefaults(), row = key => plain(lane(page(state), key).match(/<a class="gp-ghost"[\s\S]*?<\/a>/)?.[0] ?? '');
+  const plates = put(state, 'dishes', { role: 'cleanup' }, { date: day(-1) });
+  const bank = gap('bank') - 1;
+  assert.equal(row('vault'), `The vault About ${say(day(bank))} ＋ Add`);
+  assert.equal(row('broth'), `Broth for Jar A Make it by ${say(day(bank - R.broth.clearCheckDays))} ＋ Add`);
+  assert.match(lane(page(state), 'broth'), /data-add="{&quot;role&quot;:&quot;jarA&quot;}"/, 'its form opens on Jar A');
+  plates.started = day(R.broth.clearCheckDays - gap('bank'));
+  assert.equal(row('broth'), 'Broth for Jar A Ready to start ＋ Add');
+});
+
+test('the Liquid culture lane has what goes in each broth jar, with or without one on it, and a link to the steps', () => {
+  const state = withDefaults();
+  for (const start of [() => {}, () => put(state, 'broth', { role: 'jarA' })]) {
+    start();
+    const html = page(state), words = plain(lane(html, 'broth'));
+    for (const [name, jar] of [['Jar A', R.broth.jarA], ['Jar B', R.broth.jarB]]) assert.ok(words.includes(`${name} ${jar.waterMl} mL ${jar.maltG} g`), words);
+    assert.match(words, /Distilled water Light dry malt extract/);
+    assert.match(lane(html, 'broth'), /<a href="#grows\/recipe-broth">How to make it<\/a>/);
+    assert.equal(html.match(/class="gp-jars"/g).length, 1);
+  }
+});
+
+test('a broth jar leads with its recipe until its clear days are up, and then with the step to record', () => {
+  const order = jar => { const { body } = drawer(state, jar); return [body.indexOf('<h3>Recipe</h3>'), body.indexOf('class="gp-do"')]; };
+  const state = withDefaults(), fresh = put(state, 'broth', { role: 'jarA' }), waited = put(state, 'broth', {}, { date: day(-R.broth.clearCheckDays) });
+  const [recipe, step] = order(fresh), [later, first] = order(waited);
+  assert.ok(recipe > 0 && recipe < step, 'made today');
+  assert.ok(first > 0 && first < later, 'clear long enough to use');
+  for (const jar of [fresh, waited]) assert.equal(drawer(state, jar).body.split('data-prep="mix"').length, 2, 'the recipe is there once');
+  assert.ok(plain(drawer(state, fresh).body).includes(`Stir ${R.broth.jarA.maltG} g of light malt into ${R.broth.jarA.waterMl} mL of distilled water`));
+});
+
 test('the broth form shows the selected role’s recipe and the same picker is available in a prepped jar', () => {
   const state = withDefaults({ bank: [{
     id: 'bank', type: 'water', code: R.parent.code, strain: oyster, generation: 2, banked: day(-20),
@@ -401,7 +434,9 @@ test('the broth form shows the selected role’s recipe and the same picker is a
   assert.match(opening, /name="role" value="jarB" checked/);
   assert.ok(plain(opening).includes(`${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g light dry malt extract`));
   assert.ok(plain(addSheet(state, 'broth', { role: 'jarA' }).body).includes(`${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract`));
+  for (const step of brothSteps) assert.ok(plain(opening).includes(plain(step)) && plain(view(page(state), 'recipes')).includes(plain(step)), step);
   const inoculated = addSheet(state, 'broth', { step: 'inoculated', source: 'bank:2' }).body;
+  assert.doesNotMatch(inoculated, /class="gp-steps"/, 'a jar with culture in it is past making');
   assert.match(inoculated, /value="bank:2" selected>[^<]*Fridge vial 2/);
   const prep = put(state, 'broth');
   const move = drawer(state, prep).body.match(/<select name="from">[\s\S]*?<\/select>/)?.[0];
