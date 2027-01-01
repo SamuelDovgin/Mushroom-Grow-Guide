@@ -27,7 +27,7 @@ const shortcuts = [
   ['jar', 'Make a working broth jar', 'See the Jar B recipe and log the vial, plate, or jar it came from.', '#grows/add-broth'],
   ['grain', 'Start a grain soak', `Start with ${R.grainJar.oysterDefaultRyeG} g of rye for one oyster bucket and track the next 24 hours.`, '#grows/add-grain'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],
-  ['jar', 'Grain hydration calculator', 'Recommended rye per bucket, jar counts and measured hydration targets.', '#calculators/grain'],
+  ['jar', 'Grain hydration calculator', 'Recommended rye per bucket, jar counts, and whether your drained rye is wet enough to cook.', '#calculators/grain'],
   ['energy', 'Substrate energy explorer', 'Why each mushroom gets its substrate, with a suggested spawn rate for any mix and the best recipe for each mushroom.', '#substrate-energy'],
   ['plate', 'Research &amp; evidence', 'Search papers and see what each study found.', '#paper-archive']
 ];

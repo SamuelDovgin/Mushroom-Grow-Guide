@@ -1,6 +1,6 @@
 // The hydration plan and the measured soak worksheet share the mass balance in calc.js.
 import { R } from './route.js';
-import { bucketMix, dryGrainFor, grainHydration, grainWeightGain, quartJarsFor, recommendedGrainFor, ryeGain } from './calc.js';
+import { bucketMix, dryGrainFor, grainHydration, grainWeightGain, moistureCheck, quartJarsFor, recommendedGrainFor, ryeGain } from './calc.js';
 import { link } from './tools.js';
 
 const G = R.grainJar, S = R.bucketPlan;
@@ -73,6 +73,11 @@ export function quartJarNote(grain, start, jars) {
 const examples = [65, ryeGain, 80].map(gain => grainHydration({ start: 250, gain, moisture: 12, jars: 1 }));
 const listed = items => `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 
+// The moisture drained grain can be cooked at, and your first soak-only batch against it (both from R.grainJar).
+const spawnRange = `${G.moistureMin}–${G.moistureMax}%`;
+const soaked = { ...G.soakResult, ...grainHydration({ start: G.soakResult.dryG, gain: ryeGain, moisture: 12, jars: 1, drained: G.soakResult.drainedG }).measured };
+const soakedOn = new Date(G.soakResult.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
 const copyControls = (id, label) => `<div class="form-actions grain-copy">
   <button class="small-button" type="button" data-grain-copy disabled>${label}</button>
   <span class="help" role="status" data-copy-status></span>
@@ -90,6 +95,7 @@ export function grainTools() {
       <a class="chip" href="#calculators/grain-pressure">Instant Pot Pro guide</a>
     </nav>
     <p class="callout"><strong>Recommended rye:</strong> ${mass(defaultRye)} in one quart jar for oyster; ${mass(recommendedGrainFor(spawnOf(S.lion)))} across two quart jars for lion’s mane. For the soak-only pilot, use excess water (about ${G.soakTrialWaterRatio} mL per gram of rye), soak up to ${G.soakTrialHours} hours, drain consistently and weigh. This is a hydration experiment, not a validated replacement for the plan’s simmer or pressure process.</p>
+    <p class="callout"><strong>Your first soak-only batch, ${soakedOn}:</strong> ${mass(soaked.dryG)} of rye in ${fmt(soaked.waterMl)} mL of water, drained with no simmer after ${fmt(soaked.hours)} hours, weighed ${mass(soaked.drainedG)}. It gained ${fmt(soaked.gain)}%, which is about ${fmt(soaked.moisture)}% moisture: enough to cook. How well the jar colonizes is still to be seen. <a href="#calculators/grain-range">Where the range comes from</a></p>
     <form data-tool="grain-hydration" data-grain="rye" data-batch="oyster">
       <div class="fields">
         <label>Grain <select name="grain" aria-describedby="grain-preset">${options(grains)}</select></label>
@@ -127,6 +133,7 @@ export function grainTools() {
         <li>Top-up = target mass − drained mass, when the difference is positive. Measure water in grams, or use approximately 1 mL per gram.</li>
       </ul>
       <p>The estimate assumes negligible loss of grain solids and includes any surface water still on the kernels. It tells you nothing about how evenly water is distributed. Per-jar values assume an even split and leave vessel capacity for you to check by volume.</p>
+      <p id="calc-grain-range">Drained grain is ready to cook at an estimated ${spawnRange} moisture. That range comes from a seller, FunGuy Grow Supply, which puts the best near 50%. A 2014 study made button mushroom spawn from nine grains at 50 ± 3%; its rye measured 47.9%, and the mycelium grew through it nearly as fast as through wheat, the fastest of the nine, though more thinly. <i>The Mushroom Cultivator</i> puts the best a little higher, at 49–54% (p. 45), and warns that wetter grain feeds bacteria and bursts as it cooks. No trial turned up that compares drier and wetter jars of the same rye, for oyster or any other mushroom, so treat the edges as a guide. ${['funguyMoisture', 'spawnGrainStudy', 'mushroomCultivator'].map(link).join(' · ')}</p>
       <p>The quart-jar figure for rye comes from two sellers’ guides, not tests: Out-Grow puts ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye in each quart jar, filled half to three-quarters full, and Magic Mycology makes one quart jar from 200 g. ${['outGrowGrainJars', 'magicMycologyGrain'].map(link).join(' · ')}</p>
       <p>For 250 g of rye at an assumed 12% starting moisture, trial gains of ${listed([65, ryeGain, 80])} g per 100 g give target masses of ${listed(examples.map(({ target }) => fmt(target)))} g and estimated moisture of ${listed(examples.map(({ moisture }) => fmt(moisture) + '%'))}. These are comparison points for a pilot. The soak-only post measured one sample per grain, and UF/IFAS gives a millet soak time without a target weight gain. Penn State measures rye by volume in its autoclave recipe. ${['grainSoakTest', 'ufSpawn', 'psuGrainPrep'].map(link).join(' · ')}</p>
       <p>In a replicated lab study, <i>P. ostreatus</i> grew on oats, rye, wheat and barley prepared by soaking, boiling and autoclaving. It measured early growth in dishes. The study leaves soak-only targets, jar performance and lion’s mane hydration open. ${link('grainOysterStudy')}</p>
@@ -191,7 +198,9 @@ export function measuredResult(plan, drained, method) {
   if (drained === null) return ['Enter the drained mass to compare it with your target.'];
   if (!plan.measured) return ['The drained mass is below the starting mass. Recheck the tare and look for missing grain.'];
   const { gain, moisture, drainedPerJar, balance, topUpPerJar } = plan.measured;
-  const observation = `Drained grain per jar ${mass(drainedPerJar)}. Measured gain ${fmt(gain)}%. Estimated moisture now ${fmt(moisture)}%.`;
+  const check = moistureCheck(moisture);
+  const place = check === 'enough' ? `inside the ${spawnRange} used for spawn grain, so it can be cooked as it is` : `${check === 'dry' ? 'under' : 'over'} the ${spawnRange} used for spawn grain`;
+  const observation = `Drained grain per jar ${mass(drainedPerJar)}. Measured gain ${fmt(gain)}%. Estimated moisture now ${fmt(moisture)}%, ${place}.`;
   if (!balance) return ['At the target within 0.05 g for the batch.', observation];
   if (balance < 0) return [`${mass(-balance)} above target for the batch. Add 0 g water.`, observation];
   if (method !== 'topup') return [`${mass(balance)} below target for the batch.`,

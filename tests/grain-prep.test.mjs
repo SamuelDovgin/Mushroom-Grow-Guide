@@ -4,7 +4,7 @@ import { R } from '../route.js';
 import { withDefaults, localDate } from '../journal.js';
 import { backupJson, parseBackup } from '../backup.js';
 import { addDefaults, addToBoard, applyGrowAction } from '../planner-moves.js';
-import { countdown, grainPrepActive, grainPrepDue, grainPrepHydration, grainPrepNext, localMoment, newGrainPrep, advanceGrainPrep } from '../grain-prep.js';
+import { countdown, grainPrepActive, grainPrepCheck, grainPrepDue, grainPrepHydration, grainPrepNext, localMoment, newGrainPrep, advanceGrainPrep } from '../grain-prep.js';
 import { stageLabel, journeyOf, milestones } from '../planner-model.js';
 import { addSheet } from '../planner-add.js';
 import { batchSheet } from '../planner-drawer.js';
@@ -87,6 +87,53 @@ test('grain prep records weight, pressure hold, actual cooling and inoculation i
   applyGrowAction(state, { id: grow.id, action: 'undo' });
   assert.equal(stageLabel(grow), 'Ready to inoculate');
   assert.equal(grow.grainPrep.inoculatedAt, undefined);
+});
+
+test('a drained batch says whether it is hydrated enough to cook, and what to do when it is not', () => {
+  const G = R.grainJar, own = G.soakResult, range = `${G.moistureMin}–${G.moistureMax}%`;
+  // A jar or jars soaked for 25.7 hours and weighed an hour ago, as saved by the Add form and the drain form.
+  const drained = (drainedG, count = 1) => {
+    const state = withDefaults();
+    const added = addToBoard(state, { ...addDefaults(state, 'grain', { bucket: 'O1' }), dryG: own.dryG, soakWaterMl: own.waterMl, count, soakAt: ago(26.7), control: false });
+    assert.ok(added.id, added.error);
+    const grow = state.grows[0];
+    assert.equal(applyGrowAction(state, { id: grow.id, action: 'grain-drain', prepValues: { at: ago(1), drainedG: String(drainedG), preparation: 'soak' } })[2], undefined);
+    return { state, grow, html: batchSheet(state, grow, today).body };
+  };
+
+  // The batch that raised the question: below the target, and ready all the same.
+  const jar = drained(own.drainedG);
+  assert.equal(grainPrepCheck(jar.grow.grainPrep), 'enough');
+  assert.ok(jar.html.includes('<strong>Hydrated enough to cook</strong>'));
+  assert.ok(jar.html.includes(`47.4% moisture is inside the ${range} used for spawn grain. It needs no more water.`));
+  assert.ok(jar.html.includes('Optional: 14.3 mL of water would bring it up to the target.'));
+  assert.ok(jar.html.includes('href="#calculators/grain-range"'));
+  assert.ok(jar.html.indexOf('Hydrated enough to cook') < jar.html.indexOf('data-action="grain-cook"'), 'it comes before the form it clears');
+  assert.equal(grainPrepNext(jar.grow).todo, 'Record the pressure-cooking run');
+  // Once the cook is recorded it is part of the record, and no longer tells you to go on to it.
+  assert.equal(applyGrowAction(jar.state, { id: jar.grow.id, action: 'grain-cook', prepValues: { at: ago(0.5), device: 'canner', cookMinutes: String(G.cannerMinutes), potWaterMl: '3000' } })[2], undefined);
+  const cooking = batchSheet(jar.state, jar.grow, today).body;
+  assert.ok(cooking.includes(`47.4% moisture is inside the ${range} used for spawn grain.`));
+  assert.doesNotMatch(cooking, /gp-grain-check/);
+
+  // Too dry and too wet say what to do, and the next line doesn't send them to the cooker.
+  const dry = drained(380, 2);
+  assert.equal(grainPrepCheck(dry.grow.grainPrep), 'dry');
+  assert.match(dry.html, /callout gp-grain-check warn.*Too dry to cook yet/);
+  assert.ok(dry.html.includes('Before the lids go on, add 52.3 mL of water in all, 26.1 mL to each.'));
+  assert.match(grainPrepNext(dry.grow).todo, /^Add water, then/);
+  const wet = drained(500);
+  assert.equal(grainPrepCheck(wet.grow.grainPrep), 'wet');
+  assert.match(wet.html, /callout gp-grain-check warn.*Too wet to cook yet/);
+  assert.doesNotMatch(wet.html, /Optional:/);
+  assert.equal(grainPrepNext(wet.grow).todo, 'Drain the rye longer and weigh it again');
+
+  // Right on the lower edge counts; grain weighing less than it started at, or not weighed yet, gets no verdict.
+  assert.equal(grainPrepCheck(drained(400).grow.grainPrep), 'enough');
+  const light = drained(240);
+  assert.equal(grainPrepCheck(light.grow.grainPrep), '');
+  assert.doesNotMatch(light.html, /gp-grain-check/);
+  assert.equal(grainPrepCheck({ ...jar.grow.grainPrep, drainedG: undefined }), '');
 });
 
 test('invalid or future measurements are not saved; earlier draining is recordable', () => {

@@ -1,7 +1,7 @@
 // Timed grain prep is an optional substage of Prep. The saved ISO instants
 // survive reloads/backups; the timers are calculated, never advanced automatically.
 import { R } from './route.js';
-import { grainHydration, ryeGain } from './calc.js';
+import { grainHydration, moistureCheck, ryeGain } from './calc.js';
 
 const HOUR = 3600000, MINUTE = 60000;
 const two = n => String(n).padStart(2, '0');
@@ -43,6 +43,11 @@ export function newGrainPrep(values, now = Date.now()) {
   return { prep: { phase: 'soaking', soakedAt, dryG, soakWaterMl, soakHours, targetGain: ryeGain, startingMoisture: 12 } };
 }
 export const grainPrepHydration = prep => grainHydration({ start: prep.dryG, gain: prep.targetGain, moisture: prep.startingMoisture, jars: 1, drained: prep.drainedG ?? null });
+// 'enough', 'dry' or 'wet' once the grain has been weighed; '' before that, or when it weighs less than it started at.
+export function grainPrepCheck(prep) {
+  const { measured } = grainPrepHydration(prep);
+  return measured ? moistureCheck(measured.moisture) : '';
+}
 
 export function advanceGrainPrep(prep, action, values, now = Date.now()) {
   const phase = { 'grain-drain': 'soaking', 'grain-cook': 'drained', 'grain-cooling': 'cooking', 'grain-cooled': 'cooling' }[action];
@@ -74,9 +79,11 @@ export function advanceGrainPrep(prep, action, values, now = Date.now()) {
 export function grainPrepNext(grow, now = Date.now()) {
   if (!grainPrepActive(grow)) return null;
   const prep = grow.grainPrep, due = grainPrepDue(prep);
+  // Grain outside the moisture range gets that put right before the cooker.
+  const fix = { dry: 'Add water, then record the pressure-cooking run', wet: 'Drain the rye longer and weigh it again' }[grainPrepCheck(prep)];
   const [task, check] = {
     soaking: ['Drain and weigh the rye', 'Check hydration and surface moisture at the end of the soak.'],
-    drained: ['Record the pressure-cooking run', 'Check jar headspace, the equipment manual and the chosen cycle.'],
+    drained: [fix ?? 'Record the pressure-cooking run', 'Check jar headspace, the equipment manual and the chosen cycle.'],
     cooking: ['Record the end of the pressure hold', 'The timer is a record only. Verify the actual run on the appliance.'],
     cooling: ['Confirm full natural release and cooling', 'Do not open under pressure or inoculate warm grain.'],
     cooled: ['Inoculate the grain', 'Use clean culture; the control stays uninoculated.']

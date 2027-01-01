@@ -57,7 +57,7 @@ const stages = [
   ['working', 'The working line', 'Jar A and Jar B, liquid culture, and why cultures wear out.',
     'labskills liquidKit lcReddit grocycleLc spawnmaster psu degeneration degenerationReview degenerationStraw degenerationWang lcAge2026'],
   ['grain', 'Grain spawn', 'Spawn, the stages of cultivation, and keeping grain clean.',
-    'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy outGrowGrainJars magicMycologyGrain fungiAcademyGrain'],
+    'mother stages cornellMethods spawnRate greenMoldHeat fungaiaGrain grainSoakTest psuGrainPrep grainOysterStudy outGrowGrainJars magicMycologyGrain funguyMoisture spawnGrainStudy mushroomCultivator fungiAcademyGrain'],
   ['bucket', 'The bucket', 'Substrate, heat treatment, containers, air, light and fruiting, and the spore warning.',
     'bucket bucketBags bagPosition bagPlacement co2Shape co2Morphology pleurotusFactors lightWavelength2025 blueLight2026 lightRegime2026 sgfc ffOysterDiy ffOysterBlocks pelletTrial substrate straw strawhtml hotWaterStraw limeStraw pasteurizationTrial lowSterile2026 coirStudy coirSupplemented coirBlend masters soyhulls premadest pelletreddit laMycospherePellets ffOysterStraw ncat sporeAllergy cdcBleach holeTrial bagOpening grocycleBuckets almanacBuckets epicBuckets johnnysOyster motherLoves zumwaltProtocol zumwaltLog permiesBuckets permiesHoles milkwoodBucket'],
   ['chamber', 'The fruiting chamber', 'Closing in a shelf: humidity, fresh air, light, the gear that runs it, and the safety rules for a humid box indoors.',
@@ -83,6 +83,7 @@ const kinds = [
   ['extension', 'Extension', 'University extension guides and funded farm-trial reports.', /ifas\.ufl\.edu|smallfarms\.cornell\.edu|extension\.|plantpath\.psu\.edu|ces\.ncsu\.edu|nchfp\.uga\.edu|projects\.sare\.org|ncat\.org/],
   ['database', 'Database', 'Feed and biomass composition tables.', /feedipedia\.org|phyllis\.nl|compost\.css\.cornell\.edu/],
   ['trade', 'Trade press', 'Industry magazines on electrical codes and standards.', /iaeimagazine\.org/],
+  ['book', 'Book', 'Printed growing guides, linked to their library record.', /openlibrary\.org/],
   ['seller', 'Seller or maker', 'Product listings, manuals and the sellers’ own guides.', /./]
 ];
 const kindOf = url => kinds.find(([, , , pattern]) => pattern.test(url)) ?? kinds.at(-1);

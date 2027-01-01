@@ -227,6 +227,15 @@ export function grainHydration({ start, gain, moisture, jars, drained = null, gy
   } };
 }
 
+// Whether drained grain holds enough water to cook as it is: 'enough' inside R.grainJar's moisture range, 'dry' under it
+// and 'wet' over it, or '' without a figure to judge. The small allowance keeps float noise from failing a batch that
+// sits exactly on an edge.
+export function moistureCheck(moisture) {
+  const { moistureMin, moistureMax } = R.grainJar;
+  if (!Number.isFinite(moisture)) return '';
+  return moisture < moistureMin - 1e-9 ? 'dry' : moisture > moistureMax + 1e-9 ? 'wet' : 'enough';
+}
+
 // A substrate blend by dry or hydrated weight. hardwoodFraction is the hardwood share of the dry mix.
 export function substrateMix({ weight, basis = 'dry', moisturePercent = 60, hardwoodFraction = 1, spawnPercent = R.bucket.spawnPercent }) {
   const moisture = moisturePercent / 100;

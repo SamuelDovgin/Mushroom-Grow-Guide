@@ -1,7 +1,7 @@
 // The grain drawer's chronological record and its one next action.
 import { R } from './route.js';
 import { escape } from './journal.js';
-import { countdown, grainPrepActive, grainPrepDue, grainPrepHydration, grainPrepLabels, localMoment, momentText } from './grain-prep.js';
+import { countdown, grainPrepActive, grainPrepCheck, grainPrepDue, grainPrepHydration, grainPrepLabels, localMoment, momentText } from './grain-prep.js';
 
 const fmt = n => new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(n);
 const mass = n => fmt(n) + ' g';
@@ -11,6 +11,22 @@ const num = (name, label, placeholder, min, max, step = 'any') => field(label, `
 const when = (label, earlier) => field(label, `<input type="datetime-local" name="at" required value="${localMoment()}" min="${localMoment(earlier)}" max="${localMoment()}">`);
 export const clockSpan = due => Number.isFinite(due) ? `<span class="gp-grain-clock" data-grain-due="${due}">${countdown(due)}</span>` : '';
 const stat = ([label, value]) => `<div><dt>${label}</dt><dd>${escape(String(value))}</dd></div>`;
+
+// "47.4% moisture is inside the 45–55% used for spawn grain", from R.grainJar's range.
+const placed = (check, moisture) => `${fmt(moisture)}% moisture is ${{ enough: 'inside', dry: 'under', wet: 'over' }[check]} the ${R.grainJar.moistureMin}–${R.grainJar.moistureMax}% used for spawn grain`;
+
+// Above the form that records the pressure cook: whether the drained grain is ready for it, and what to do when it isn't.
+function readyToCook(check, { moisture, balance }, count) {
+  // What brings the batch up to the calculator's target: 1 g of water is about 1 mL.
+  const water = `${fmt(balance)} mL of water${count > 1 ? ` in all, ${fmt(balance / count)} mL to each` : ''}`;
+  const [title, todo] = {
+    enough: ['Hydrated enough to cook', 'It needs no more water. Check that the surface is dry and nothing has pooled, then go on to the pressure cook.'],
+    dry: ['Too dry to cook yet', `Before the lids go on, add ${water}. That brings it up to the target.`],
+    wet: ['Too wet to cook yet', 'Drain it longer, or spread it out until the surface is dry. Then undo the weigh-in and record the new weight.']
+  }[check];
+  return `<div class="callout gp-grain-check${check === 'enough' ? '' : ' warn'}"><p><strong>${title}</strong></p><p>${placed(check, moisture)}. ${todo}</p>
+    <p class="help">${check === 'enough' && balance > 0 ? `Optional: ${water} would bring it up to the target. ` : ''}<a href="#calculators/grain-range">Where the range comes from</a></p></div>`;
+}
 
 export function grainPrepPanel(grow) {
   const prep = grow.grainPrep;
@@ -37,8 +53,9 @@ export function grainPrepPanel(grow) {
     ['Fully cool', prep.cooledAt],
     ['Inoculated', prep.inoculatedAt]
   ].filter(([, at]) => at);
+  const check = grainPrepCheck(prep), waiting = active && prep.phase === 'drained';
   const record = `<dl class="gp-grain-metrics">${rows.map(stat).join('')}</dl>
-    ${prep.drainedG != null ? `<p class="help">Start to drained weigh-in: ${fmt((Date.parse(prep.drainedAt) - Date.parse(prep.soakedAt)) / 3600000)} hr (including any simmer and draining). ${prep.preparation === 'simmer' ? 'Soaked, simmered and drained.' : 'Soaked and drained, no simmer.'} ${measured ? 'Weight estimates assume the same grain solids and no leftover surface water.' : 'Drained weight is below starting weight; check the tare or record grain loss. Moisture cannot be estimated.'}</p>` : ''}
+    ${prep.drainedG != null ? `<p class="help">Start to drained weigh-in: ${fmt((Date.parse(prep.drainedAt) - Date.parse(prep.soakedAt)) / 3600000)} hr (including any simmer and draining). ${prep.preparation === 'simmer' ? 'Soaked, simmered and drained.' : 'Soaked and drained, no simmer.'} ${check && !waiting ? placed(check, measured.moisture) + '. ' : ''}${measured ? 'Weight estimates assume the same grain solids and no leftover surface water.' : 'Drained weight is below starting weight; check the tare or record grain loss. Moisture cannot be estimated.'}</p>` : ''}
     ${prep.cookStartedAt ? `<p class="help">${escape(deviceNames[prep.device] ?? 'Pressure cooker')} · ${fmt(prep.cookMinutes)} min planned hold${prep.cookEndedAt ? ' · ' + fmt((Date.parse(prep.cookEndedAt) - Date.parse(prep.cookStartedAt)) / 60000) + ' min recorded' : ''} · ${fmt(prep.potWaterMl)} mL inner-pot water recorded. This does not validate the process.</p>` : ''}
     ${prep.observation ? `<p class="help">After cooling: ${escape(prep.observation)}</p>` : ''}
     <dl class="gp-dates">${events.map(([label, at]) => `<div><dt>${escape(momentText(at))}</dt><dd>${label}</dd></div>`).join('')}</dl>`;
@@ -67,7 +84,7 @@ export function grainPrepPanel(grow) {
       <label class="gp-check"><input type="checkbox" name="coolConfirmed" required> <span>Full natural release and room-temperature grain confirmed</span></label>
       ${field('Appearance / notes (optional)', '<textarea name="observation" rows="2" maxlength="300" placeholder="Even hydration, no pooled water…"></textarea>')}`;
   }
-  return `${Number.isFinite(due) ? `<div class="gp-grain-timer"><strong>${clockSpan(due)}</strong><span>${prep.phase === 'soaking' ? 'Soak target' : 'Planned hold ends'}: ${escape(momentText(due))}</span></div>` : ''}
+  return `${check && waiting ? readyToCook(check, measured, count) : ''}${Number.isFinite(due) ? `<div class="gp-grain-timer"><strong>${clockSpan(due)}</strong><span>${prep.phase === 'soaking' ? 'Soak target' : 'Planned hold ends'}: ${escape(momentText(due))}</span></div>` : ''}
     <form class="gp-grain-form" data-form="grain-prep" data-id="${escape(grow.id)}" data-action="${action}">${fields}<button class="button" type="submit">${title}</button></form>
     ${record}`;
 }

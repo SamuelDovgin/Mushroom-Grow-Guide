@@ -2310,6 +2310,8 @@ rect.en-zone{fill:var(--k)}
 .gp-grain-timer{display:grid;gap:.2rem;padding:.8rem;border-radius:12px;background:var(--sage-2);color:var(--forest)}
 .gp-grain-timer strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
 .gp-grain-timer>span{font-size:.85rem;color:var(--muted)}
+.gp-grain-check{margin-bottom:.7rem}
+.gp-grain-check p+p{margin-top:.4rem}
 .gp-next .gp-grain-clock{display:block;font-weight:700;font-variant-numeric:tabular-nums}
 .gp-grain-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0}
 .gp-grain-metrics>div{background:var(--sage-2);padding:.65rem;border-radius:10px;min-width:0}

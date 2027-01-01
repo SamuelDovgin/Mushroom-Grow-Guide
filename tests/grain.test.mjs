@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { R, fixStages } from '../route.js';
-import { bucketMix, dryGrainFor, grainHydration, quartJarsFor, recommendedGrainFor, ryeGain } from '../calc.js';
+import { bucketMix, dryGrainFor, grainHydration, moistureCheck, quartJarsFor, recommendedGrainFor, ryeGain } from '../calc.js';
 import { batchGrain, recommendedBatchGrain, recommendedBatchJars, measuredResult, quartJarNote } from '../grain-hydration.js';
 import { grams, withDefaults } from '../journal.js';
 import { bucketResults, calculatorsPage } from '../tools.js';
@@ -126,6 +126,28 @@ test('grain calculator: a drained batch below target points the other methods to
   for (const [drained, method] of [[400, 'topup'], [target, 'simmer'], [target + 20, 'simmer']]) {
     assert.ok(!reading(drained, method).join(' ').includes('switch the preparation'), `${drained} g, ${method}`);
   }
+});
+
+test('grain calculator: a drained reading says whether it can be cooked as it is, with your first batch and the sources', () => {
+  const range = `${G.moistureMin}–${G.moistureMax}% used for spawn grain`, own = G.soakResult;
+  const plan = drained => grainHydration({ start: own.dryG, gain: ryeGain, moisture: 12, jars: 1, drained });
+  const detail = drained => measuredResult(plan(drained), drained, 'soak')[1];
+  assert.match(measuredResult(plan(own.drainedG), own.drainedG, 'soak')[0], /^14\.3 g below target/);
+  assert.ok(detail(own.drainedG).includes(`Estimated moisture now 47.4%, inside the ${range}, so it can be cooked as it is.`));
+  assert.ok(detail(380).includes(`, under the ${range}.`));
+  assert.ok(detail(500).includes(`, over the ${range}.`));
+  // The target and your batch both sit inside the range; a missing figure is never called enough.
+  assert.equal(moistureCheck(plan(null).moisture), 'enough');
+  assert.equal(moistureCheck(plan(own.drainedG).measured.moisture), 'enough');
+  assert.deepEqual([G.moistureMin, G.moistureMax, G.moistureMin - 0.1, G.moistureMax + 0.1, NaN].map(moistureCheck), ['enough', 'enough', 'dry', 'wet', '']);
+
+  const page = calculatorsPage(withDefaults());
+  const batch = between(page, '<strong>Your first soak-only batch, January 1, 2027:</strong>', '</p>');
+  for (const words of [`${own.dryG} g of rye in ${own.waterMl} mL of water`, `after ${own.hours} hours, weighed ${own.drainedG} g`, 'gained 67.2%', 'about 47.4% moisture: enough to cook']) assert.ok(batch.includes(words), words);
+  const evidence = between(page, '<details class="grain-evidence">', '</details>');
+  const source = between(evidence, '<p id="calc-grain-range">', '</p>');
+  assert.ok(source.includes(`${G.moistureMin}–${G.moistureMax}% moisture`));
+  for (const key of ['funguyMoisture', 'spawnGrainStudy', 'mushroomCultivator']) assert.ok(cites(source, key), key);
 });
 
 test('grain calculator: for rye, what a quart jar takes, and the fewest jars when the batch overfills them', () => {
