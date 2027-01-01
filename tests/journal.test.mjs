@@ -171,7 +171,7 @@ test('the Edit form changes jars to bags, a control and the day it was shaken, a
 });
 
 test('Edit sets a jar’s or plates’ role on the route, and a blank or unknown role removes it', () => {
-  const state = withDefaults(), jar = put(state, 'broth');
+  const state = withDefaults(), jar = put(state, 'broth', { role: 'jarA' });
   assert.match(growForm(state, jar), /<label>Role on the route <select name="role"><option value="">None<\/option><option value="jarA" selected>Jar A<\/option><option value="jarB">Jar B<\/option><\/select><\/label>/);
   assert.match(growForm(state, undefined, { method: 'Agar plates' }), /<select name="role"><option value="" selected>None<\/option><option value="clone">Clone plates<\/option><option value="cleanup">Clean-up plates<\/option><option value="restart">Restart plate<\/option><\/select>/);
   assert.doesNotMatch(growForm(state), /name="role"/, 'a bucket has no role');
@@ -298,7 +298,7 @@ test('everything the board saves survives a backup file, and the restored board 
   applyGrowAction(state, { id: clone.id, action: 'ready' });
   const cleanup = put(state, 'dishes');
   add(state, 'vault');
-  const jarA = put(state, 'broth');
+  const jarA = put(state, 'broth', { role: 'jarA' });
   act(state, jarA, 'inoculated');
   const grain = put(state, 'grain', { vessel: 'bag', bucket: S.buckets[0], step: 'prep' });
   applyPrepTick(state, { id: grain.id, step: 'soak', checked: true });

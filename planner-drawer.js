@@ -14,6 +14,7 @@ import {
   sourceChain, sourceName, stageLabel, standing, statusOf, strainOf, strainOrParent, targetsFor, timelineOf, unitName, unitsOf, vesselOf
 } from './planner-model.js';
 import { stepArt, tubeArt } from './planner-art.js';
+import { brothSourceFields } from './planner-add.js';
 import { fillButton, labelInput, labelRow, shortTags, vaultLabelHint } from './planner-labels.js';
 import { batchRecipe, nextStepWords } from './planner-recipes.js';
 import { candidatesFor, earliest, undoWord } from './planner-moves.js';
@@ -78,7 +79,9 @@ function steps(state, grow, up, today) {
     list.push(...(due ? [...made, ...grown] : [...grown, ...made]));
   }
   if (kind === 'lc') {
-    if (prep) list.push(move('inoculated', 'Inoculated', { extra: sourcePick(state, grow, 'Inoculated from') }));
+    if (prep) list.push(move('inoculated', 'Inoculated', { extra: brothSourceFields(state, {
+      selected: candidatesFor(state, grow)[0]?.id ?? 'none', targetId: id, name: 'from'
+    }) }));
     else {
       const jarA = grow.role === 'jarA', target = jarA ? open('lc', other => other.role === 'jarB' && other.stage === 'Prep') : open('grain', other => other.stage === 'Prep');
       const made = target ? go(`#grows/${target.id}`, `Inoculate ${escape(target.name)}`)
@@ -294,7 +297,7 @@ export function vaultSheet(state, entry, today) {
       <h4>What you wrote on it ${savedNote}</h4>
       <div class="gp-written">${tubes.map(tube => labelRow(tube, `data-own="${tube.n}" data-id="${id}"`, { hint: vaultLabelHint(state, entry, tube), last: true }, ` data-own-row="${tube.n}"${tube === first ? '' : ' hidden'}`)).join('')}</div>
       ${tubes.length > 1 ? `<p class="gp-own-more"><button class="small-button" type="button" data-own-all aria-expanded="false">Show all ${tubes.length}</button>${fillButton(true)}</p>` : ''}
-      <div class="gp-do is-pair gp-if-sealed"><button class="button is-wide" type="submit" name="action" value="plate">Plate it on a dish</button><button class="button secondary" type="submit" name="action" value="used">Mark it used</button><button class="button secondary" type="submit" name="action" value="lost">It didn’t grow</button></div>
+      <div class="gp-do is-pair gp-if-sealed"><button class="button is-wide" type="submit" name="action" value="plate">Plate it on a dish</button><button class="button secondary is-wide" type="submit" name="action" value="broth">Log a broth transfer</button><button class="button secondary" type="submit" name="action" value="used">Mark it used</button><button class="button secondary" type="submit" name="action" value="lost">It didn’t grow</button></div>
       <div class="gp-do gp-if-out"><button class="button secondary" type="submit" name="action" value="back">Put it back in the vault</button></div>
     </form>`;
   const check = action => `<button class="button secondary" type="button" data-bank-action="check-${action}" data-id="${id}">Check ${action === 'pass' ? 'passed' : 'failed'}</button>`;

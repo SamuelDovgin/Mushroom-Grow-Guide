@@ -148,7 +148,7 @@ test('Today lists what is late, then what is due, then the daily misting, and wh
 
 test('what waits on you has no date to be late for: broth to check, a cooled bucket or jar, grown dishes and white grain', () => {
   const state = withDefaults(), line = grow => { const up = upNext(state, grow); return [up.line, up.tone]; };
-  const jarA = put(state, 'broth', {}, { date: day(-R.broth.clearCheckDays) });
+  const jarA = put(state, 'broth', { role: 'jarA' }, { date: day(-R.broth.clearCheckDays) });
   assert.deepEqual(line(jarA), [`Inoculate about ${say(today)}`, 'due']);
   const o1 = put(state, 'block');
   assert.deepEqual(line(o1), ['Mix in spawn once cool', ''], 'not on the day it was heated');
@@ -183,7 +183,7 @@ test('everything of the second culture’s names its own jars, dishes and vault'
   assert.equal(upNext(state, cleanup).todo, `Bank the ${code} vault and start ${code} Jar A`);
   add(state, 'vault', own);
   assert.equal(upNext(state, cleanup).line, `Start ${code} Jar A`);
-  const jarA = put(state, 'broth', own);
+  const jarA = put(state, 'broth', { ...own, role: 'jarA' });
   assert.ok(plain(drawer(state, jarA).body).includes(`A square from the ${code} clean-up plate, or from the ${code} restart plate.`));
   act(state, jarA, 'inoculated');
   act(state, jarA, 'ready');
@@ -386,6 +386,29 @@ test('the Add sheet shows a picture for each kind, and each form starts filled i
   // A bucket's mix follows the pellets you type and the species.
   assert.ok(plain(mixLine({ dry: '2000', strain: lion })).includes(`${grams(2000)} pellets, ${grams(3000)} water`));
   assert.ok(mixLine({ dry: '', strain: oyster }).includes(`(${S.oyster.spawnPercent}%)`));
+});
+
+test('the broth form shows the selected role’s recipe and the same picker is available in a prepped jar', () => {
+  const state = withDefaults({ bank: [{
+    id: 'bank', type: 'water', code: R.parent.code, strain: oyster, generation: 2, banked: day(-20),
+    count: 2, left: 1, log: [], labels: { 2: 'Fridge vial 2' }
+  }], grows: [
+    batch('working', 'Liquid culture jar', 'Ready', { role: 'jarB' }),
+    batch('dishes', 'Agar plates', 'Ready', { count: 2 }),
+    batch('spawn', 'Grain bag', 'Ready')
+  ] });
+  const opening = addSheet(state, 'broth').body;
+  assert.match(opening, /name="role" value="jarB" checked/);
+  assert.ok(plain(opening).includes(`${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g light dry malt extract`));
+  assert.ok(plain(addSheet(state, 'broth', { role: 'jarA' }).body).includes(`${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract`));
+  const inoculated = addSheet(state, 'broth', { step: 'inoculated', source: 'bank:2' }).body;
+  assert.match(inoculated, /value="bank:2" selected>[^<]*Fridge vial 2/);
+  const prep = put(state, 'broth');
+  const move = drawer(state, prep).body.match(/<select name="from">[\s\S]*?<\/select>/)?.[0];
+  for (const form of [inoculated, move]) {
+    for (const source of ['working', 'dishes:2', 'spawn', 'bank:1', 'bank:2']) assert.match(form, new RegExp(`value="${source}"`));
+  }
+  assert.doesNotMatch(move, new RegExp(`value="${prep.id}"`));
 });
 
 /* ---------- The page as a whole ---------- */

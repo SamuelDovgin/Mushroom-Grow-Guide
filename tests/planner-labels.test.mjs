@@ -164,7 +164,7 @@ test('a new batch can say exactly which dish or jar it came from, and only that 
 test('with one left of several it was that one, and using it up closes the batch', () => {
   const { state, plates } = labeled();
   applyUnit(state, { id: plates.id, n: 1, value: 'used' });
-  const jar = put(state, 'broth', { step: 'inoculated', source: plates.id }, { used: true });
+  const jar = put(state, 'broth', { role: 'jarA', step: 'inoculated', source: plates.id }, { used: true });
   assert.equal(jar.sourceUnit, 2);
   assert.deepEqual([plates.stage, unitsOf(plates).map(unit => unit.state)], ['Finished', ['used', 'used']]);
   assert.match(act(state, jar, 'undo'), /Clone plates is back to ready\.$/);
@@ -173,7 +173,7 @@ test('with one left of several it was that one, and using it up closes the batch
   const single = labeled('1'), next = put(single.state, 'broth', { source: single.plates.id });
   act(single.state, next, 'inoculated', { from: single.plates.id });
   assert.deepEqual([next.source, 'sourceUnit' in next], [single.plates.id, false]);
-  const pair = labeled(), later = put(pair.state, 'broth');
+  const pair = labeled(), later = put(pair.state, 'broth', { role: 'jarA' });
   assert.equal(applyGrowAction(pair.state, { id: later.id, action: 'inoculated', from: `${pair.plates.id}:1` })[0], 'Jar A: inoculated today from Clone plates, PL1 “PO1 P1 12/21 A”, so it’s P2.');
   assert.equal(later.sourceUnit, 1);
   act(pair.state, later, 'undo');

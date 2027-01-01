@@ -20,6 +20,7 @@ const inSheet = anchor => Boolean(anchor) && !plannerViews.some(([key]) => key =
 const resets = {
   strain: ['source', 'tube', 'name', 'count', 'bucket'], role: ['source', 'tube', 'count'], vessel: ['name', 'count'], bucket: ['count', 'strain', 'source'], source: ['tube', 'generation', 'sourcePlate'], step: []
 };
+const resetFields = (what, field) => what === 'broth' && field === 'role' ? [] : resets[field];
 
 // page: { state, view, persist, redraw } from app.js. persist saves and returns a warning to add to a message, or '';
 // redraw draws the planner again behind the sheet, where it was scrolled to.
@@ -86,7 +87,7 @@ export function startPlanner({ state, view, persist, redraw }) {
   function formValues(what) {
     if (!Object.keys(typed).length || what === 'other') return null;
     const known = { ...preset };
-    for (const [name, others] of Object.entries(resets)) if (name in typed) for (const other of others) delete known[other];
+    for (const name of Object.keys(resets)) if (name in typed) for (const other of resetFields(what, name)) delete known[other];
     for (const name of ['role', 'strain', 'vessel', 'bucket', 'step', 'source']) if (name in typed && typed[name] !== 'none') known[name] = typed[name];
     return { ...addDefaults(state, what, known), ...typed };
   }
@@ -288,6 +289,10 @@ export function startPlanner({ state, view, persist, redraw }) {
         preset = { role: 'restart', source: id, tube: n };
         return go('add-dishes');
       }
+      if (action === 'broth') {
+        preset = { role: 'jarB', step: 'inoculated', source: `${id}:${n}` };
+        return go('add-broth');
+      }
       const [message] = applyTube(state, { id, n, action });
       if (message) changed(message, `[name="n"][value="${n}"]`);
     }
@@ -414,8 +419,9 @@ export function startPlanner({ state, view, persist, redraw }) {
       const { name, value } = input;
       typed[name] = input.type === 'checkbox' ? input.checked : value;
       if ((['date', 'transferTime', 'strainOther'].includes(name) && form.dataset.what === 'dishes') || (['date', 'generation', 'sourcePlate', 'strainOther'].includes(name) && form.dataset.what === 'vault')) redrawLabels(form);
-      if (!resets[name]) return;
-      for (const other of resets[name]) delete typed[other];
+      const cleared = resetFields(form.dataset.what, name);
+      if (!cleared) return;
+      for (const other of cleared) delete typed[other];
       drawSheet(shown);
       const again = body.querySelector(`[data-form="add"] [name="${name}"]${input.type === 'radio' ? `[value="${CSS.escape(value)}"]` : ''}`);
       again?.focus({ preventScroll: true });

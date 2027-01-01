@@ -174,6 +174,20 @@ export function severalOf(grow) {
   return units.length > 1 ? units : [];
 }
 
+// Storage types for the planner and tracker, matching the planning windows in culture-methods.js:
+// [label, label code, check every (months), plan to re-bank within (months)]
+export const storageTypes = {
+  water: ['Sterile water vials', 'W', 12, 36],
+  slant: ['Agar slants, refrigerated', 'S', 6, 12],
+  frozen: ['Frozen vials at −80 °C or colder', 'F', 24, 120],
+  homefrozen: ['Frozen vials in a home freezer', 'F', 3, 12],
+  oil: ['Slants under mineral oil', 'O', 3, 6],
+  lc: ['Liquid culture', 'LC', 1, 4],
+  grain: ['Refrigerated spawn', 'GR', 1, 4],
+  plate: ['Agar plates', 'PL', 1, 3],
+  spores: ['Spore prints', 'SP', 12, 24]
+};
+
 // A bank entry's tubes by number, W01 to W20 for water vials and S01 to S03 for slants (letter comes from the Bank log's
 // storage types): { n, tag, own, state, date, why }. `left` is what the Bank log counts and stays the truth: the numbers
 // logged as used are out first, then, for tubes used before the planner kept numbers or edited in the Bank log, the
@@ -189,6 +203,9 @@ export function tubesOf(entry, letter = 'W') {
     return { n: i + 1, tag: letter + String(i + 1).padStart(2, '0'), own: ownLabel(entry, i + 1), state: item ? (item.why === 'lost' ? 'lost' : 'used') : '', date: item?.date ?? '', why: item?.why ?? '' };
   });
 }
+
+// An entry's tubes by number, with the letter its storage type puts on the label (W07, S01).
+export const entryTubes = entry => tubesOf(entry, (storageTypes[entry.type] ?? storageTypes.water)[1]);
 
 // What the guide would write on each container, as the bench cards have it: the culture code, its P number, the container
 // and the date it was made ("PO1 · P1 · PL1 · 2026-12-20"). A named jar, a bucket and a bag lead with their own name,
@@ -414,6 +431,11 @@ export function sourceChain(state, grow) {
   }
   return chain;
 }
+
+// Explicit sources for a broth transfer. The usual suggestions stay in sourceCandidates.
+export const brothSourceBatches = (state, targetId) => (state.grows ?? []).filter(grow =>
+  isCulture(grow) && grow.stage !== 'Prep' && grow.stage !== 'Lost' && grow.id !== targetId
+    && (!targetId || !sourceChain(state, grow).some(item => item.id === targetId)));
 
 // The passage a batch takes from its source: one transfer more, counting a fruited kit as P0 whatever was typed, except
 // that the vault keeps its plate's number and a bucket its grain's (the Edit form's help explains the counting). Null

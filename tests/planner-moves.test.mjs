@@ -29,8 +29,9 @@ test('each form in the Add sheet starts on the route’s next step, so with the 
   assert.deepEqual([start('dishes').role, start('dishes').count, start('dishes').source], ['cleanup', R.bank.cleanupPlates, clone.id]);
   const cleanup = put(state, 'dishes');
   assert.deepEqual([start('vault').vials, start('vault').slants, start('vault').source], [R.bank.vials, R.bank.slants, cleanup.id]);
-  assert.deepEqual([start('broth').role, start('broth').step, start('broth').source], ['jarA', 'prep', cleanup.id]);
-  const jarA = put(state, 'broth');
+  assert.deepEqual([start('broth').role, start('broth').step, start('broth').source], ['jarB', 'prep', 'none']);
+  assert.equal(addDefaults(state, 'broth', { role: 'jarA' }).source, cleanup.id);
+  const jarA = put(state, 'broth', { role: 'jarA' });
   assert.deepEqual([start('broth').role, start('broth').source], ['jarB', 'none'], 'Jar A has nothing in it yet');
   act(state, jarA, 'inoculated');
   assert.equal(start('broth').source, jarA.id);
@@ -57,7 +58,7 @@ test('each kind is saved as the record keeps it, and says what it is and what co
   assert.deepEqual([clone.grow.method, clone.grow.role, clone.grow.stage, clone.grow.count, clone.grow.source, clone.grow.passage, clone.grow.species], ['Agar plates', 'clone', 'Colonizing', R.clone.plates, kit.grow.id, 1, oyster]);
   const cleanup = add(state, 'dishes', {}, { count: '1' });
   assert.equal(cleanup.message, 'Clean-up plates: 1 dish transferred today from Clone plates. It’s P2.');
-  const jarA = add(state, 'broth');
+  const jarA = add(state, 'broth', { role: 'jarA' });
   assert.equal(jarA.message, `Jar A: broth made today. Give it ${R.broth.clearCheckDays} days to show it stays clear.`);
   assert.deepEqual([jarA.grow.method, jarA.grow.role, jarA.grow.stage, jarA.grow.started, jarA.grow.prepared, jarA.grow.count, 'source' in jarA.grow], ['Liquid culture jar', 'jarA', 'Prep', today, today, 1, false]);
   const jarB = add(state, 'broth', { role: 'jarB', step: 'inoculated', source: grownJar(state) });
@@ -311,7 +312,7 @@ test('a step asks what it was made from only when the choices are of more than o
 test('Jar A and Jar B: broth, inoculated, ready, and the message says when an older jar can go', () => {
   const state = withDefaults();
   state.grows.push(grown('cu', 'Clean-up plates', 'Agar plates', 'cleanup', { passage: 2 }));
-  const jarA = put(state, 'broth', {}, { date: day(-4) }), jarB = put(state, 'broth');
+  const jarA = put(state, 'broth', { role: 'jarA' }, { date: day(-4) }), jarB = put(state, 'broth');
   assert.deepEqual([jarA.name, jarA.prepared, jarB.name], ['Jar A', day(-4), 'Jar B']);
   // Broth with nothing in it isn't a source.
   assert.match(act(state, jarB, 'inoculated'), /^Jar B: inoculated today\. It isn’t traced to anything yet/);
@@ -328,6 +329,45 @@ test('Jar A and Jar B: broth, inoculated, ready, and the message says when an ol
   assert.equal(act(state, jarB, 'finish'), 'Jar B: used up today. It’s in History.');
   act(state, fresh, 'undo');
   assert.equal(act(state, fresh, 'ready'), 'Jar B round 2: ready today.');
+});
+
+test('broth follows the numbered vault source in both workflows and undo restores only newly used tubes', () => {
+  const entry = vials('vault-lion', { strain: lion, code, count: 4, left: 4, labels: { 3: 'My lion vial' } });
+  const state = withDefaults({ bank: [entry] });
+  const jar = put(state, 'broth', { step: 'inoculated', source: `${entry.id}:3` });
+  assert.deepEqual([jar.name, jar.species, jar.passage, jar.source, jar.sourceUnit, entry.left],
+    [`${code} Jar B`, lion, 3, entry.id, 3, 3]);
+  assert.match(entry.log.at(-1).text, /My lion vial/);
+
+  const previous = put(state, 'broth', { step: 'inoculated', source: `${entry.id}:3` });
+  assert.deepEqual([previous.sourceUnit, entry.left], [3, 3]);
+  act(state, previous, 'undo');
+  assert.equal(entry.left, 3);
+  act(state, jar, 'undo');
+  assert.equal(entry.left, 4);
+
+  const prep = put(state, 'broth');
+  act(state, prep, 'inoculated', { from: `${entry.id}:4` });
+  assert.deepEqual([prep.source, prep.sourceUnit, prep.passage, entry.left], [entry.id, 4, 3, 3]);
+  act(state, prep, 'undo');
+  assert.deepEqual([prep.stage, prep.source, prep.sourceUnit, entry.left], ['Prep', undefined, undefined, 4]);
+});
+
+test('a working broth jar can record another working jar, a dish, grain, or a named outside source', () => {
+  const state = withDefaults({ grows: [
+    grown('working', 'Another working jar', 'Liquid culture jar', 'jarB', { passage: 4 }),
+    grown('dishes', 'Clean dishes', 'Agar plates', '', { count: 2, passage: 2 }),
+    grown('spawn', 'Grain jars', 'Grain bag', '', { passage: 5 })
+  ] });
+  for (const [source, id, unit, passage] of [['working', 'working', undefined, 5], ['dishes:2', 'dishes', 2, 3], ['spawn', 'spawn', undefined, 6]]) {
+    const jar = put(state, 'broth', { step: 'inoculated', source });
+    assert.deepEqual([jar.source, jar.sourceUnit, jar.passage], [id, unit, passage]);
+  }
+  const jar = put(state, 'broth');
+  assert.match(act(state, jar, 'inoculated', { from: 'none', prepValues: { sourceNote: 'A purchased LC syringe' } }), /from A purchased LC syringe/);
+  assert.equal(jar.culture, 'A purchased LC syringe');
+  act(state, jar, 'undo');
+  assert.equal(jar.culture, '');
 });
 
 test('a batch marked lost says what to, and Other for anything it doesn’t know', () => {
@@ -498,7 +538,7 @@ test('the second culture runs the route under its own code, each step taking its
   const banked = add(state, 'vault', mine);
   assert.equal(banked.message, `Banked today: ${R.bank.vials} vault vials and ${R.bank.slants} backup slants from ${code} clean-up plates, at P2.`);
   assert.deepEqual(state.bank.slice(0, 2).map(entry => [entry.type, entry.strain, entry.code, entry.source]), [['water', lion, code, cleanup.id], ['slant', lion, code, cleanup.id]]);
-  const jarA = put(state, 'broth', mine), jarB = put(state, 'broth', { ...mine, role: 'jarB' });
+  const jarA = put(state, 'broth', { ...mine, role: 'jarA' }), jarB = put(state, 'broth', mine);
   assert.deepEqual([jarA.name, jarB.name], [`${code} Jar A`, `${code} Jar B`]);
   assert.equal(act(state, jarA, 'inoculated'), `${code} Jar A: inoculated today from ${code} clean-up plates, so it’s P3.`);
   act(state, jarA, 'ready');

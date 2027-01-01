@@ -9,7 +9,7 @@ import { advanceGrainPrep, grainPrepActive, grainPrepDefaults, localMoment, loca
 import { localDate, lossCauses } from './journal.js';
 import { entryTubes, putBack, useOne } from './bank-log.js';
 import {
-  bankName, bucketIdOf, bucketWaiting, codeOf, findSource, flushesOf, fruits, isBankEntry, isBucket, isClosed, isCulture, isBucketBatch, kindOf, kindRoles, methodOf, needsChoice,
+  bankName, brothSourceBatches, bucketIdOf, bucketWaiting, codeOf, findSource, flushesOf, fruits, isBankEntry, isBucket, isClosed, isCulture, isBucketBatch, kindOf, kindRoles, methodOf, needsChoice,
   passageFrom, pickedSource, plannedBatches, recipeFor, routeStrain, sameStrain, secondCode, severalOf, sourceCandidates, stageLabel, strainOf, strainOrParent,
   targetsSnapshot, tubeLabel, unitName, unitsOf
 } from './planner-model.js';
@@ -49,6 +49,19 @@ function takeSource(grow, source, unit) {
   if (strainOf(source)) grow.species = strainOf(source);
   const passage = passageFrom(source, kindOf(grow));
   if (passage !== null) grow.passage = passage;
+}
+
+function validBrothSource(state, source, n, targetId) {
+  if (isBankEntry(source)) return !n || entryTubes(source).some(tube => tube.n === n && tube.state !== 'lost');
+  return brothSourceBatches(state, targetId).includes(source) && (!n || unitsOf(source).some(unit => unit.n === n && unit.n > 0 && unit.state !== 'lost'));
+}
+function drawBrothSource(grow, source, unit, n, date, values) {
+  takeSource(grow, source, unit);
+  const note = String(values.sourceNote ?? '').trim().slice(0, 120);
+  if (!source && note) grow.culture = note;
+  if (!n || !isBankEntry(source)) return null;
+  grow.sourceUnit = n;
+  return useOne(source, date, n);
 }
 // Marks the dish, jar or grain a batch was made from: grown, since you could draw from it, and with `used` off the
 // board, or just the one container it came out of while others are still in use. Returns what an undo puts back ({ id,
@@ -128,8 +141,8 @@ export function addDefaults(state, what, preset = {}, today = localDate()) {
     return { ...base, strain: species, vials: R.bank.vials, slants: R.bank.slants, location: '', source: sourceFor({ kind: 'vault', species }) };
   }
   if (what === 'broth') {
-    const plan = plans.find(item => item.kind === 'lc' && ofStrain(item) && (!preset.role || item.role === preset.role));
-    const role = preset.role ?? plan?.role ?? '';
+    const role = preset.role ?? 'jarB';
+    const plan = plans.find(item => item.kind === 'lc' && item.role === role && ofStrain(item));
     const species = strain || plan?.species || R.parent.name;
     return { ...base, strain: species, role, step: preset.step ?? 'prep', source: sourceFor({ kind: 'lc', role, species }) };
   }
@@ -176,7 +189,7 @@ export function addToBoard(state, values) {
   if (!(Number.isInteger(count) && count >= 1 && count <= 99)) return { error: 'Enter how many as a whole number from 1 to 99.', field: 'count' };
   const [chosen, n] = pickedSource(state, values.source);
   const make = { dishes: addDishes, vault: addVault, broth: addBroth, grain: addGrain, block: addBlock, kit: addKit }[values.what];
-  return make ? make(state, { ...values, date, species, count, chosen, unit: unitDrawn(chosen, n), used: Boolean(values.used), today }) : { error: 'Choose what to add.', field: 'what' };
+  return make ? make(state, { ...values, date, species, count, chosen, n, unit: unitDrawn(chosen, n), used: Boolean(values.used), today }) : { error: 'Choose what to add.', field: 'what' };
 }
 
 // Saves a new batch with your labels and its undo, and what the message says it was made from.
@@ -235,16 +248,21 @@ function addVault(state, v) {
 // A broth jar the day its broth is made, or, when it is already inoculated, the day it was.
 function addBroth(state, v) {
   const role = kindRoles.lc.includes(v.role) ? v.role : '', inoculated = v.step === 'inoculated';
+  if (inoculated && v.source && v.source !== 'none' && !validBrothSource(state, v.chosen, v.n)) {
+    return { error: 'Choose the source again. That container is unavailable.', field: 'source' };
+  }
+  const species = (inoculated && strainOf(v.chosen)) || v.species;
   const name = { jarA: 'Jar A', jarB: 'Jar B' }[role];
-  const code = secondCode({ species: v.species });
+  const code = secondCode({ species });
   const batch = newBatch('lc', v.today, {
-    name: freeName(state, name ? (code ? `${code} ${name}` : name) : coded(v.species, 'Broth jar')), species: v.species, method: methodOf('lc'), ...(role ? { role } : {}), count: 1,
+    name: freeName(state, name ? (code ? `${code} ${name}` : name) : coded(species, 'Broth jar')), species, method: methodOf('lc'), ...(role ? { role } : {}), count: 1,
     stage: inoculated ? 'Colonizing' : 'Prep', started: v.date, ...(inoculated ? {} : { prepared: v.date })
   });
-  if (inoculated) takeSource(batch, v.chosen, v.unit);
+  const tube = inoculated ? drawBrothSource(batch, v.chosen, v.unit, v.n, v.date, v) : null;
   const was = inoculated ? drawFrom(v.chosen, v.date, v.used, v.unit) : null;
-  place(state, batch, v, { was });
-  return { id: batch.id, message: inoculated ? `${batch.name}: inoculated ${onDay(v.date, v.today)}${fromWords(batch, v, was)}.` : `${batch.name}: broth made ${onDay(v.date, v.today)}. Give it ${R.broth.clearCheckDays} days to show it stays clear.` };
+  place(state, batch, v, { was, tube });
+  const source = fromWords(batch, v, was) || (batch.culture ? ` from ${batch.culture}` : '');
+  return { id: batch.id, message: inoculated ? `${batch.name}: inoculated ${onDay(v.date, v.today)}${source}.` : `${batch.name}: broth made ${onDay(v.date, v.today)}. Give it ${R.broth.clearCheckDays} days to show it stays clear.` };
 }
 
 // Grain, in jars or bags, the day its prep starts, or, when it is already inoculated, the day it was.
@@ -308,7 +326,7 @@ function addKit(state, v) {
 
 /* ---------- Moving a batch on ---------- */
 // The fields a move can change, which its undo puts back.
-const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'grainPrep', 'source', 'sourceUnit', 'species', 'passage', 'shaken', 'out', 'events', 'loss', 'closed'];
+const moveFields = ['stage', 'packed', 'pins', 'started', 'prepared', 'ready', 'grainPrep', 'source', 'sourceUnit', 'culture', 'species', 'passage', 'shaken', 'out', 'events', 'loss', 'closed'];
 const fieldsOf = grow => Object.fromEntries(moveFields.filter(field => field in grow).map(field => [field, grow[field]]));
 // What a move changed: the old value of each field it changed, and the fields it added.
 function changesSince(saved, grow) {
@@ -370,7 +388,7 @@ export function applyGrowAction(state, { id, action, from = '', date = '', used,
   if (first && day < first) return [`That’s before ${name} got that far, on ${shortDate(first, today)}. Pick a later date.`, grow.id, 'date'];
   const saved = fieldsOf(grow), also = [], when = onDay(day, today);
   const ask = [`Choose what ${name} was made from.`, grow.id, 'from'];
-  let message = '';
+  let message = '', tubeUse = null;
   if (action === 'packed' && isBucket(grow) && (grow.stage === 'Prep' || grow.stage === 'Grain bag')) {
     // A bucket saved before grain jars had batches of their own was its own grain, so it takes no source.
     const pick = grow.stage === 'Prep' ? pickFrom(state, candidatesFor(state, grow), from) : {};
@@ -383,16 +401,23 @@ export function applyGrowAction(state, { id, action, from = '', date = '', used,
     grow.stage = 'Colonizing';
     message = `${name}: spawn mixed in ${onDay(grow.packed, today)}${pick.source ? ` from ${fromText(grow, pick.source)}${usedUp(was)}` : ''}. It’s colonizing now.${'source' in pick && !pick.source ? noSource : ''}`;
   } else if (action === 'inoculated' && grow.stage === 'Prep' && (kind === 'grain' || kind === 'lc')) {
+    const [chosen, n] = pickedSource(state, from);
+    if (kind === 'lc' && from && from !== 'none' && !validBrothSource(state, chosen, n, grow.id)) return ask;
     const pick = pickFrom(state, candidatesFor(state, grow), from);
     if (pick.ask) return ask;
     grow.prepared ||= grow.started;
     if (trackedInoculation) grow.grainPrep = { ...grow.grainPrep, inoculatedAt: at };
     grow.started = day;
     grow.stage = 'Colonizing';
-    takeSource(grow, pick.source, pick.unit);
+    if (kind === 'lc') {
+      const tube = drawBrothSource(grow, pick.source, pick.unit, n, day, prepValues);
+      if (tube) tubeUse = { id: pick.source.id, n: tube.n };
+    } else takeSource(grow, pick.source, pick.unit);
     const was = drawFrom(pick.source, day, used ?? false, pick.unit);
     if (was) also.push(was);
-    message = `${name}: inoculated ${when}${pick.source ? ` from ${fromText(grow, pick.source)}${usedUp(was)}${hasValue(grow.passage) ? `, so it’s P${grow.passage}` : ''}` : ''}.${pick.source ? '' : noSource}`;
+    const named = kind === 'lc' ? grow.culture : '';
+    const fromLabel = pick.source ? ` from ${fromText(grow, pick.source)}${usedUp(was)}${hasValue(grow.passage) ? `, so it’s P${grow.passage}` : ''}` : named ? ` from ${named}` : '';
+    message = `${name}: inoculated ${when}${fromLabel}.${fromLabel ? '' : noSource}`;
   } else if (action === 'shaken' && kind === 'grain' && !grow.shaken && (grow.stage === 'Colonizing' || grow.stage === 'Grain bag')) {
     grow.shaken = day;
     message = `${name}: shaken ${when}. The white recovers in a few days.`;
@@ -426,6 +451,7 @@ export function applyGrowAction(state, { id, action, from = '', date = '', used,
   }
   if (!message) return ['', ''];
   keepUndo(grow, action, saved, today, also);
+  if (tubeUse) grow.undo.tube = tubeUse;
   return [message, grow.id];
 }
 
@@ -460,19 +486,20 @@ function putBackSources(state, also = []) {
 function undoMove(state, grow, today) {
   const undo = grow.undo;
   if (undo?.date !== today) return ['', ''];
+  const entry = undo.tube ? state.bank.find(item => item.id === undo.tube.id) : null;
+  const tube = entry ? putBack(entry, undo.tube.n, today) : null;
+  const vaultMessage = tube ? ` ${unitName(tube)} is back in the vault.` : '';
   if (undo.action === 'add') {
     state.grows = state.grows.filter(batch => batch !== grow);
     if (undo.arrival) applyPlanAction(state, { stop: true });
-    const entry = undo.tube ? state.bank.find(item => item.id === undo.tube.id) : null;
-    const tube = entry ? putBack(entry, undo.tube.n, today) : null;
-    return [`Took ${grow.name} off the board.${tube ? ` ${unitName(tube)} is back in the vault.` : ''}${putBackSources(state, undo.also)}`, ''];
+    return [`Took ${grow.name} off the board.${vaultMessage}${putBackSources(state, undo.also)}`, ''];
   }
   if (undo.before) {
     Object.assign(grow, undo.before);
     for (const field of undo.added ?? []) delete grow[field];
   } else Object.assign(grow, { stage: undo.stage, packed: undo.packed, pins: undo.pins });
   delete grow.undo;
-  return [`Undid ${undoWord(grow, undo.action)} on ${grow.name}. It’s back to ${stageLabel(grow).toLowerCase()}.${putBackSources(state, undo.also)}`, grow.id];
+  return [`Undid ${undoWord(grow, undo.action)} on ${grow.name}. It’s back to ${stageLabel(grow).toLowerCase()}.${vaultMessage}${putBackSources(state, undo.also)}`, grow.id];
 }
 
 /* ---------- One container at a time ---------- */

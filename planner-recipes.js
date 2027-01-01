@@ -146,7 +146,7 @@ export function prepSteps(grow) {
     const broth = grow.role === 'jarA' || grow.role === 'jarB' ? R.broth[grow.role] : null;
     return [
       ['mix', broth ? `Stir ${broth.maltG} g of light malt into ${broth.waterMl} mL of distilled water` : `Mix ${R.broth.maltPercent}% light malt broth, under ${R.broth.maxMl} mL a jar`],
-      ['lid', 'Filtered lid finger-tight, with foil over it'],
+      ['lid', 'Fit the filtered lid for steam as its maker directs and keep the jar from sealing airtight'],
       ['cook', `Pot, ${R.pot.minutes} minutes, then a ${R.pot.release}`],
       ['clear', `Leave it ${R.broth.clearCheckDays} days and check the broth stays clear`]
     ];
@@ -159,7 +159,7 @@ export function nextStepWords(grow) {
   const kind = kindOf(grow);
   if (kind === 'grain') return `${R.syringeDay.grainMl} mL of ${ownName(grow, 'Jar B')} into each ${vesselOf(grow) === 'bag' ? 'bag' : 'jar'}. Leave the control alone.`;
   if (kind === 'lc' && grow.role === 'jarA') return `A square from ${ownName(grow, 'the clean-up plate')}, or from ${ownName(grow, 'the restart plate')}.`;
-  if (kind === 'lc' && grow.role === 'jarB') return `A few mL of ${ownName(grow, 'Jar A')}.`;
+  if (kind === 'lc' && grow.role === 'jarB') return `A few mL of ${ownName(grow, 'Jar A')}. You can also log another clean culture source in the inoculation form.`;
   if (isBucket(grow)) return `${g(recipeFor(grow).spawnG)} of fully white grain, broken up and mixed through.`;
   return '';
 }

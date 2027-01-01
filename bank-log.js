@@ -2,24 +2,12 @@ import { escape, localDate, displayDate } from './journal.js';
 import { sectionHeading, toc, docLayout } from './ui.js';
 import { R } from './route.js';
 import { bankStatus } from './calc.js';
-import { checkPassed, routeStrain, strainKey, tubesOf, unitName } from './planner-model.js';
+import { checkPassed, entryTubes, routeStrain, storageTypes, strainKey, unitName } from './planner-model.js';
+export { entryTubes, storageTypes };
 
 // The bank log: what is in the vault, what is left, and when each check or re-bank is due.
 // Moved here from the culture bank page so it sits with the other records.
 
-// Storage types for the planner and tracker, matching the planning windows in culture-methods.js:
-// [label, label code, check every (months), plan to re-bank within (months)]
-export const storageTypes = {
-  water: ['Sterile water vials', 'W', 12, 36],
-  slant: ['Agar slants, refrigerated', 'S', 6, 12],
-  frozen: ['Frozen vials at −80 °C or colder', 'F', 24, 120],
-  homefrozen: ['Frozen vials in a home freezer', 'F', 3, 12],
-  oil: ['Slants under mineral oil', 'O', 3, 6],
-  lc: ['Liquid culture', 'LC', 1, 4],
-  grain: ['Refrigerated spawn', 'GR', 1, 4],
-  plate: ['Agar plates', 'PL', 1, 3],
-  spores: ['Spore prints', 'SP', 12, 24]
-};
 const bankable = ['water', 'slant', 'frozen', 'homefrozen', 'oil'];
 
 
@@ -177,8 +165,6 @@ export function saveBank(state, { id, values }) {
   return [existing ? 'Bank entry updated.' : 'Added to your culture bank.', entry.id];
 }
 
-// An entry's tubes by number, with the letter its storage type puts on the label (W07, S01).
-export const entryTubes = entry => tubesOf(entry, (storageTypes[entry.type] ?? storageTypes.water)[1]);
 const tubeLogs = { plate: 'Plated', used: 'Used', lost: 'Didn’t grow:' };
 
 // Logs one container of an entry as used, as "Use one" does here and plating or using a vial does in the planner: the

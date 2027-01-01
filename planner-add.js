@@ -6,7 +6,7 @@ import { R } from './route.js';
 import { bucketMix, grainHydration, ryeGain } from './calc.js';
 import { escape, grams, growForm, localDate, numberInput, unitOptions } from './journal.js';
 import { entryTubes } from './bank-log.js';
-import { bankName, isBankEntry, isClosed, isCulture, kindOf, methodOf, pickedSource, sameStrain, severalOf, sourceName, stageLabel, strainOrParent, tubesOf, unitChoice, unitsOf } from './planner-model.js';
+import { bankName, brothSourceBatches, isBankEntry, isClosed, isCulture, kindOf, methodOf, pickedSource, sameStrain, severalOf, sourceName, stageLabel, storageTypes, strainOrParent, tubesOf, unitChoice, unitsOf } from './planner-model.js';
 import { bankArt, otherArt, stepArt } from './planner-art.js';
 import { fillButton, labelInput, labelRow } from './planner-labels.js';
 import { addDefaults, nextBagName } from './planner-moves.js';
@@ -58,6 +58,30 @@ function sourceField(state, v, label, kinds, { vault = false, whole = false, ext
 }
 // How many of a source batch's several dishes or jars are still in use.
 const stillIn = source => source && !isBankEntry(source) ? severalOf(source).filter(unit => !unit.state).length : 0;
+
+// The same picker for a new broth jar and for recording inoculation after its broth was made.
+export function brothSourceFields(state, { selected = 'none', targetId, sourceNote = '', name = 'source', extra = '' } = {}) {
+  const batches = brothSourceBatches(state, targetId);
+  const option = (value, text) => `<option value="${escape(value)}"${value === selected ? ' selected' : ''}>${escape(text)}</option>`;
+  const group = (label, options) => options ? `<optgroup label="${label}">${options}</optgroup>` : '';
+  const board = [['Broth jars', 'lc'], ['Agar plates', 'plates'], ['Grain jars and bags', 'grain']]
+    .map(([label, kind]) => group(label, batches.filter(grow => kindOf(grow) === kind).map(grow => {
+      const own = !severalOf(grow).length && unitsOf(grow).find(unit => unit.n === 1)?.own;
+      const text = [grow.name, own, strainOrParent(grow), hasValue(grow.passage) ? `P${grow.passage}` : '', stageLabel(grow)].filter(Boolean).join(' · ');
+      return option(grow.id, text) + unitOptions(grow, selected);
+    }).join(''))).join('');
+  const tubes = (state.bank ?? []).flatMap(entry => entryTubes(entry).filter(tube => tube.state !== 'lost').map(tube => ({
+    value: `${entry.id}:${tube.n}`, used: Boolean(tube.state),
+    text: [entry.code || entry.strain, unitChoice(tube), storageTypes[entry.type]?.[0] ?? 'Bank entry', `P${entry.generation}`, entry.banked].filter(Boolean).join(' · ')
+  })));
+  const vault = group('Vault containers', tubes.filter(tube => !tube.used).map(tube => option(tube.value, tube.text)).join(''))
+    + group('Previously used vault containers', tubes.filter(tube => tube.used).map(tube => option(tube.value, tube.text)).join(''));
+  return `<div class="gp-broth-source ${extra}">
+    ${field('Inoculated from', `<select name="${name}">${option('none', 'Other source or unknown')}${board}${vault}</select>`)}
+    ${field('Source name (optional)', `<input name="sourceNote" maxlength="120" value="${escape(sourceNote)}" placeholder="Purchased syringe or label on a jar">`, 'gp-source-note')}
+  </div>`;
+}
+
 // Whether what it was made from is finished with. The grain is, once it is mixed in; a dish or a jar usually has more in
 // it. Hidden when the source isn't one you use up.
 const usedField = (v, text, extra = '') => `<label class="gp-check gp-if-source${extra ? ' ' + extra : ''}"><input type="checkbox" name="used"${v.used ? ' checked' : ''}> <span>${text}</span></label>`;
@@ -120,12 +144,18 @@ const forms = {
       ${labelBlock(v, state)}`;
   },
   broth(state, v, today) {
-    return `${choices('Which jar?', 'role', [['jarA', 'Jar A', 'The parent jar'], ['jarB', 'Jar B', 'Feeds the grain'], ['', 'Other', '']], v.role)}
+    const recipe = v.role === 'jarA' ? R.broth.jarA : R.broth.jarB;
+    return `${choices('Which jar?', 'role', [['jarB', 'Jar B', 'Feeds the grain'], ['jarA', 'Jar A', 'The parent jar'], ['', 'Other', '']], v.role)}
+      <div class="gp-mix-line"><p><strong>${v.role === 'jarA' ? 'Jar A' : v.role === 'jarB' ? 'Jar B' : 'Working jar'} recipe</strong></p>
+        <p><strong>${recipe.waterMl} mL distilled water + ${recipe.maltG} g light dry malt extract</strong> for one jar with a filtered injection-port lid.</p>
+        <p>The guide uses ${R.pot.minutes} minutes on High in the Instant Pot Pro with ${R.pot.release}. Let the broth cool and check it stays clear for ${R.broth.clearCheckDays} days before inoculating. <a href="#starter-lab/broth">Full broth prep</a></p>
+      </div>
       ${choices('Where is it?', 'step', [['prep', 'Broth made', 'Cooling, nothing in it yet'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
+      ${brothSourceFields(state, { selected: v.source, sourceNote: v.sourceNote, extra: 'gp-if-inoculated' })}
+      <p class="help gp-if-inoculated">For liquid culture, transfer with a sterile syringe. If your vault vial holds agar plugs under water, revive a plug on agar first and select that plate when it grows clean. <a href="#plan/restart">Vault revival</a></p>
       ${labelBlock(v)}
       ${strainField(v)}
-      ${dateField('The day you did that', v, today)}
-      ${sourceField(state, v, 'Inoculated from', ['plates', 'lc'], { vault: true, extra: 'gp-if-inoculated' })}`;
+      ${dateField('The day you did that', v, today)}`;
   },
   grain(state, v, today) {
     return `${choices(v.step === 'soaking' ? 'What will it go in?' : 'What is it in?', 'vessel', [['jar', 'Jars', 'Quart jars'], ['bag', 'Bags', 'Filter-patch bags']], v.vessel)}

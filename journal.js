@@ -1,7 +1,7 @@
 import { R } from './route.js';
 import { grainPrepActive } from './grain-prep.js';
 import { passageSeries } from './calc.js';
-import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, bankName, isBankEntry, pickedSource, routeStrain, sameStrain, secondCode, severalOf, sourceChain, sourceValue, strainOrParent, unitChoice, vesselOf } from './planner-model.js';
+import { stages, methods, kindOf, isBucket, isClosed, kindRoles, methodText, stageLabel, stageName, stagesFor, statusOf, entryTubes, bankName, isBankEntry, pickedSource, routeStrain, sameStrain, secondCode, severalOf, sourceChain, sourceValue, strainOrParent, unitChoice, vesselOf } from './planner-model.js';
 
 // The stored stage and method names live in planner-model.js, beside the kinds read from them.
 export { stages, methods };
@@ -179,12 +179,17 @@ function sourceSelect(state, grow, selected = '') {
   const own = grow?.id, [source, n] = pickedSource(state, selected);
   const madeFromThis = other => own && sourceChain(state, other).some(item => item.id === own);
   const batches = state.grows.filter(other => other.id !== own && !madeFromThis(other));
-  // A number its batch no longer has falls back to the batch, and a vial's, which isn't listed, to its bank entry.
-  const shown = source && !isBankEntry(source) && severalOf(source).some(unit => unit.n === n) ? selected : source?.id ?? '';
+  const broth = kindOf(grow) === 'lc';
+  const units = source && (isBankEntry(source) ? (broth ? entryTubes(source) : []) : severalOf(source));
+  const shown = units?.some(unit => unit.n === n) ? selected : source?.id ?? '';
   const option = (value, label) => `<option value="${escape(value)}"${value === shown ? ' selected' : ''}>${escape(label)}</option>`;
+  const bankOptions = entry => {
+    const label = `${bankName(entry)} · P${entry.generation} · banked ${displayDate(entry.banked)}`;
+    return option(entry.id, label) + (broth ? entryTubes(entry).map(tube => option(`${entry.id}:${tube.n}`, `${label} · ${unitChoice(tube)}`)).join('') : '');
+  };
   return `<select name="source">${option('', 'Nothing recorded')}
     ${batches.length ? `<optgroup label="Batches">${batches.map(other => option(other.id, `${other.name} · ${stageLabel(other)}${other.passage !== null && other.passage !== undefined && other.passage !== '' ? ' · P' + other.passage : ''}`) + unitOptions(other, shown, { all: true })).join('')}</optgroup>` : ''}
-    ${state.bank.length ? `<optgroup label="Bank log">${state.bank.map(entry => option(entry.id, `${bankName(entry)} · P${entry.generation} · banked ${displayDate(entry.banked)}`)).join('')}</optgroup>` : ''}
+    ${state.bank.length ? `<optgroup label="Bank log">${state.bank.map(bankOptions).join('')}</optgroup>` : ''}
   </select>`;
 }
 
@@ -243,6 +248,7 @@ export function growForm(state, grow, draft = {}) {
     has('shaken') ? date('shaken', 'Shaken') : '',
     has('ready') ? date('ready', set === 'grain' ? 'Fully white' : 'Marked ready') : '',
     `<label>Made from ${sourceSelect(state, grow, draft.source ?? sourceValue(grow))}</label>`,
+    set === 'lc' ? `<label>Outside source name <input name="culture" maxlength="120" value="${value('culture')}" placeholder="Purchased syringe or label on a jar"></label>` : '',
     ...older.map(([field, label, placeholder]) => field === 'culture'
       ? `<label>${label} <input name="culture" maxlength="60" list="culture-codes-${id}" placeholder="${placeholder}" value="${value('culture')}"><datalist id="culture-codes-${id}">${cultureCodes(state).map(code => `<option value="${escape(code)}">`).join('')}</datalist></label>`
       : `<label>${label} <input name="${field}" maxlength="40" placeholder="${placeholder}" value="${value(field)}"></label>`),
@@ -364,7 +370,7 @@ export function saveJournal(state, { form, id, values }) {
   if ('source' in values) {
     const [source, n] = pickedSource(state, values.source);
     if (values.source && (!source || source.id === id || (existing && sourceChain(state, source).some(item => item.id === id)))) return 'Choose what it was made from again: that one can’t be its source.';
-    // The list has no vials, so which one it was stays as saved while its bank entry does.
+    // Older forms send the entry alone. Keep its tube number while that entry is still selected.
     const tube = isBankEntry(source) && source.id === existing?.source ? existing.sourceUnit : null;
     values = { ...values, source: source?.id ?? '', sourceUnit: n ?? tube ?? '' };
   }

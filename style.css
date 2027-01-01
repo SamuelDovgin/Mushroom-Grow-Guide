@@ -1192,7 +1192,7 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-do.is-pair>.is-wide{grid-column:1/-1}
 .gp-part>*+.gp-do{margin-top:.9rem}
 .gp-move{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .6rem;align-items:center}
-.gp-move>.gp-field,.gp-move>.gp-check{grid-column:1/-1}
+.gp-move>.gp-field,.gp-move>.gp-check,.gp-move>.gp-broth-source{grid-column:1/-1}
 .gp-move.is-primary{padding:.75rem;border:1px solid var(--line-strong);border-radius:14px;background:var(--sage-2)}
 .gp-on{display:flex;align-items:center;gap:.4rem;font-size:.88rem;color:var(--muted)}
 .gp-on input{width:9.4rem}
@@ -1318,6 +1318,9 @@ html:has(.gp-sheet[open]){overflow:hidden}
 .gp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .gp-check{display:flex;align-items:flex-start;gap:.6rem;line-height:1.4}
 .gp-mix-line{padding:.55rem .7rem;border-radius:10px;background:var(--sage-2);font-size:.92rem}
+.gp-mix-line p+p{margin-top:.35rem}
+.gp-broth-source{display:grid;gap:.55rem}
+.gp-broth-source:not(:has(option[value=none]:checked)) .gp-source-note{display:none}
 .gp-sheet input:not([type=radio],[type=checkbox]),.gp-sheet select,.gp-sheet textarea,.gp-recipe input{min-height:44px;font-size:1rem}
 .gp-sheet [aria-invalid=true]{border-color:var(--gp-late-ink);box-shadow:0 0 0 2px var(--gp-late)}
 /* The button stays at the foot of the sheet: behind a phone's keyboard while you type, and never over the field you tab to. */
