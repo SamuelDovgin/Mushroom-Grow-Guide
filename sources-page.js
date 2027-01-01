@@ -41,6 +41,7 @@ const archive = {
   zumwaltLog: ['S123', 's123'], permiesBuckets: ['S124', 's124'], permiesHoles: ['S125', 's125'], milkwoodBucket: ['S126', 's126'],
   nsLionSheet: ['S127', 's127'], nsBlockBooklet: ['S128', 's128'], toyamaLion: ['S129', 's129'], folkFungiBucket: ['S130', 's130'],
   reusableBucketTrial: ['S131', 's131'],
+  spawnGrainStudy: ['S132', 's132'], funguyMoisture: ['S133', 's133'], mushroomCultivator: ['S134', 's134'],
   enMiskiewicz2025: ['PMC12663327', ''], enGirmay2016: ['PMC5050175', ''], enTesfay2020: ['PMC6969873', ''], enLu2024: ['S46', 's46'],
   enLu2025: ['S47', 's47'], enZhang2026: ['PMC12985026', ''], enYang2026: ['PMC13117637', ''], enJatuwong2026: ['PMC13705923', ''],
   enColavolpe2014: ['PMC4323299', '']

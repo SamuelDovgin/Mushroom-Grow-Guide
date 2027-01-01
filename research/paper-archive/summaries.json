@@ -231,5 +231,27 @@
     ],
     "limits": "Replacing fresh supplements changes both spent-substrate fraction and available nutrition. The test used one strain and autoclaved eucalyptus blocks. The reported productivity uses wet substrate mass, whereas standard biological efficiency uses dry mass.",
     "implication": "If trying leftover block material, keep a fresh-substrate control and distinguish a test of replacing the base material from a test of replacing supplements."
+  },
+  {
+    "id": "S132",
+    "basis": "full text",
+    "design": "A Korean research station compared nine grains as spawn for button mushroom (Agaricus bisporus, strain Dahyang), with wheat as the control. Each grain was boiled or held in boiled water, drained, air-dried in shade for 4 hours and autoclaved for 40 minutes at 121 °C, then packed into glass tubes 3 cm wide and 20 cm long. Growth was measured after 20 days in the dark at 24 °C. No gypsum or chalk was added.",
+    "finding": "With all nine grains near 50% moisture, mycelium grew fastest through wheat and rye and densest on barley, sorghum and foxtail millet.",
+    "results": [
+      {
+        "value": "Moisture after hydration and autoclaving was 47.9% for rye and 46.8% for wheat, both boiled for 30 minutes. The nine grains ran from 46.6% (sorghum) to 51.7% (brown rice).",
+        "locator": "Materials and Methods, Table 4"
+      },
+      {
+        "value": "Mycelium grew 8.4 cm through wheat, 8.2 cm through rye, 7.5 cm through oats, 7.3 cm through barley and 2.7 cm through buckwheat in 20 days.",
+        "locator": "Table 5"
+      },
+      {
+        "value": "Density was rated weak on rye, high on wheat and very high on barley, sorghum and foxtail millet. Fully colonized kernels numbered 901 for rye, 914 for wheat and 5,123 for foxtail millet.",
+        "locator": "Table 5"
+      }
+    ],
+    "limits": "Each grain had one hydration treatment, so the study cannot say which moisture is best. It gives no number of tubes per grain, no statistics and no contamination count. It used button mushroom on grain wetted with hot water, in tubes rather than jars.",
+    "implication": "Rye at about 48% moisture once cooked made working spawn. Rye that drains to about 1.7 times its starting weight is close to that before the cook. How drier or wetter jars do, and how oyster or lion’s mane does, stays open, so weigh each batch and note how fast its jars colonize."
   }
 ]

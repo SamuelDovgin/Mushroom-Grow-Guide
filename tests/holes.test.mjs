@@ -98,11 +98,11 @@ test('holes: each source links its appraised archive record, and guides and thre
     assert.equal(record.review, 'Appraised source', `${key}: ${id} is appraised`);
     assert.equal(record.url, sources[key][1], `${key}: ${id} has the page’s url`);
   }
-  // Guidance, specifications and protocols are not papers.
+  // Guidance, specifications, protocols and books are not papers.
   const papers = paperArchivePage();
   assert.match(papers, /id="paper-s115"/);
   assert.ok(catalog.some(record => record.kind === 'Grower or community guidance'));
-  for (const { id, kind } of catalog.filter(record => /(guidance|specification|protocol)$/.test(record.kind))) {
+  for (const { id, kind } of catalog.filter(record => /(guidance|specification|protocol|book)$/i.test(record.kind))) {
     assert.ok(!papers.includes(`id="paper-${id.toLowerCase()}"`), `${id} (${kind}) is listed as a paper`);
   }
 });

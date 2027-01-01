@@ -10,6 +10,9 @@ import { cardsPage } from '../session-cards.js';
 import { bucketPlanPage, inWords, jarsInWords } from '../bucket-plan.js';
 import { fixPage, fixRows } from '../fix.js';
 import { extraSources } from '../sources-extra.js';
+import { sourcesPage } from '../sources-page.js';
+import { paperArchivePage } from '../paper-archive.js';
+import catalog from '../research/catalog.json' with { type: 'json' };
 
 globalThis.crypto ??= (await import('node:crypto')).webcrypto;
 
@@ -148,6 +151,22 @@ test('grain calculator: a drained reading says whether it can be cooked as it is
   const source = between(evidence, '<p id="calc-grain-range">', '</p>');
   assert.ok(source.includes(`${G.moistureMin}–${G.moistureMax}% moisture`));
   for (const key of ['funguyMoisture', 'spawnGrainStudy', 'mushroomCultivator']) assert.ok(cites(source, key), key);
+});
+
+test('grain calculator: each moisture source links its appraised archive record, and only the study is in the Paper Archive', () => {
+  const page = sourcesPage(), papers = paperArchivePage();
+  for (const key of ['spawnGrainStudy', 'funguyMoisture', 'mushroomCultivator']) {
+    const [, anchor, id] = page.match(new RegExp(`<li id="src-key-${key}">.*?class="src-archive" href="[^"]*#([^"]*)"[^>]*>Archive ([^<]*)</a></li>`)) ?? [];
+    const record = catalog.find(row => row.id === id);
+    assert.ok(record, `${key} links no archive record`);
+    assert.equal(anchor, id.toLowerCase(), `${key} links its record’s anchor`);
+    assert.equal(record.review, 'Appraised source', `${key}: ${id} is appraised`);
+    assert.equal(record.url, extraSources[key][1], `${key}: ${id} has the page’s url`);
+    assert.equal(papers.includes(`id="paper-${anchor}"`), key === 'spawnGrainStudy', `${id} (${record.kind}) in the Paper Archive`);
+  }
+  // The study was read in full, and its card says what it can’t show.
+  const card = between(papers, 'id="paper-s132"', '</details>');
+  for (const words of ['Full-text appraisal', 'Moisture after hydration and autoclaving was 47.9% for rye', 'cannot say which moisture is best']) assert.ok(card.includes(words), words);
 });
 
 test('grain calculator: for rye, what a quart jar takes, and the fewest jars when the batch overfills them', () => {

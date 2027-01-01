@@ -1,6 +1,6 @@
 # Source catalog
 
-**418 records · 44 PDFs · 178 compressed full-text articles · 200 URL-only records.**
+**421 records · 44 PDFs · 178 compressed full-text articles · 203 URL-only records.**
 
 The appraised sources have findings and study limits. The reading queue was screened by title and publication metadata. Its papers are candidates for citation after individual appraisal.
 
@@ -1472,6 +1472,39 @@ A Wisconsin grower replaced single-use grow bags with reusable 1-gallon plastic 
 One farm’s final report with no data table: the 50% is the grower’s stated average, with no bucket counts or weights by flush. The text never names the species harvested: the objectives name oyster and lion’s mane and the photos, which carry no species labels, show both, so the one average cannot be split and there is no separate lion’s mane result. The objectives promise a time, cost and yield comparison with single-use bags, but the report gives no figures for bags. One hole design, never varied, on a 1-gallon bucket of vinegar-treated pellets, so it does not test ½-inch or 1-inch holes or a 2-gallon pail, and it does not give the vinegar’s strength. The report prints no date of its own: the grant was awarded in 2022, and it says the trial ended in early summer 2022. Read on 8 December 2026. Linked, not captured: no open license.
 
 [Original source](https://projects.sare.org/project-reports/fnc22-1335/)
+
+<a id="s132"></a>
+### S132 · Characteristics and suitability of various cereal grains in spawn production of button mushroom
+
+Byung-Joo Lee, Mi-Ae Lee, Yong-Gyun Kim, Kwang-Won Lee, Byung-Eui Lee, Geon-Sik Seo. 2014 · 10.14480/JM.2014.12.4.237 · Research article
+
+Made button mushroom spawn on nine grains. Each was boiled or held in boiled water, drained, air-dried in shade for 4 hours and autoclaved for 40 minutes at 121 °C, to reach 50 ± 3% moisture. Rye boiled for 30 minutes measured 47.9%, and the nine ran from 46.6% (sorghum) to 51.7% (brown rice). After 20 days in the dark at 24 °C the mycelium had grown 8.4 cm through wheat, the fastest, then 8.2 cm through rye, 7.5 cm through oats and 7.3 cm through barley; buckwheat was slowest at 2.7 cm. Its density was rated weak on rye, high on wheat and very high on barley, sorghum and foxtail millet, the three the authors suggest in place of wheat.
+
+It compares grains, not moisture levels: each grain had one treatment, so it shows that spawn runs on rye at about 48%, not that 48% is best. Moisture was measured after the autoclave, not on the drained grain before it, so it is a loose match for a weigh-in before the cook. Button mushroom only, in glass tubes 3 cm wide rather than jars, on grain wetted with hot water, so it does not test oyster, lion’s mane or a cold soak. It gives no number of tubes, no statistics and no contamination count. Read from the PDF on 1 January 2027. Open access (CC BY-NC 3.0), linked with no copy kept here.
+
+[Original source](https://doi.org/10.14480/JM.2014.12.4.237) · [Rights statement](https://creativecommons.org/licenses/by-nc/3.0/)
+
+<a id="s133"></a>
+### S133 · FunGuy Grow Supply: Mushroom grain spawn moisture content calculator
+
+Undated · Manufacturer or vendor guidance
+
+Puts the ideal moisture for grain spawn at 45–55%, preferably about 50%, and grain as sold at 8–15%, 13% on average. Its calculator gives the dry grain and the water to put together before sterilizing, for a method with no soak and no simmer. It counts the water already in the grain, so its percentage is all the water over the total weight, the way this guide works it out. Sterilizes 90 minutes at 15 psi.
+
+A seller’s page, with no test results and no source given for the range. A formula written further down the page divides only the added water by the total weight, which reads lower than the calculator itself does. The page prints no date. Read on 1 January 2027, with the math taken from the calculator’s script. Linked, not captured: no open license.
+
+[Original source](https://www.funguygrowsupply.com/mushroom-calculators/mushroom-grain-spawn-moisture-content-calculator/)
+
+<a id="s134"></a>
+### S134 · The Mushroom Cultivator: A Practical Guide to Growing Mushrooms at Home
+
+Paul Stamets, J. S. Chilton. 1983 · ISBN 0961079800 · Book
+
+Puts the best moisture for spawn grain at 49–54% (p. 45), and aims its jar recipes at 48–52% (p. 46): a quart jar takes 240 mL (1 cup) of rye and 170–200 mL of water. Rye as sold is 11% water, give or take 2 points, measured as the weight 100 g loses in 3 hours at 250 °F (pp. 44–45). Too much water favors bacteria, slows the mycelium and bursts kernels in the cooker, which leaves them easier to contaminate (p. 44). A full hour at 15 psi is the least it recommends for jars of rye (p. 44).
+
+Two growers’ practice, with no trial shown behind either range, and the book does not say why its recipes aim a little lower than its best. The recipes put dry rye and water straight into the jar, so they do not test a soak and drain. These pages warn about grain that is too wet and say nothing of grain that is too dry. Read pp. 44–47 only, on 1 January 2027, from the machine-read text of a scan, so check a printed copy before relying on an exact figure. Linked to its library record, not captured: in copyright.
+
+[Original source](https://openlibrary.org/works/OL3264348W)
 
 <a id="pmc13302646"></a>
 ### PMC13302646 · Oyster Mushroom Cultivation on Coffee Parchment and Cenchrus fungigraminus: A Comparison of Disinfection Methods
