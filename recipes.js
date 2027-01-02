@@ -1,7 +1,7 @@
 // Cultivation recipes: the route's own recipes in one place, every number printed from route.js, then
 // the published protocols the guide draws on and the DIY learning cards. Restored on 2 December 2026
 // from the guide's first version.
-import { R } from './route.js';
+import { R, potWater } from './route.js';
 import { link } from './tools.js';
 import { sectionHeading } from './ui.js';
 
@@ -10,7 +10,7 @@ const routeRecipes = () => [
   ['Malt extract agar', `${R.agar.plates} plates`, [`${R.agar.waterMl} mL water`, `${R.agar.maltG} g light malt extract`, `${R.agar.agarG} g agar powder`], 'starter-lab/agar', 'Pour your own plates'],
   ['Jar A broth', 'The parent jar', [`${R.broth.jarA.waterMl} mL distilled water`, `${R.broth.jarA.maltG} g light dry malt extract`, `${R.broth.maltPercent}% malt, under half the jar`], 'starter-lab/broth', 'Make the broth'],
   ['Jar B broth', 'The working jar', [`${R.broth.jarB.waterMl} mL distilled water`, `${R.broth.jarB.maltG} g light dry malt extract`, `${R.broth.maltPercent}% malt, under half the jar`], 'starter-lab/broth', 'Make the broth'],
-  ['The pot run', 'Sterile broth, vials and agar', [`${R.pot.waterMl} mL water in the inner pot`, `${R.pot.setting}, ${R.pot.minutes} min`, `Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}`], 'starter-lab/pot', 'The Instant Pot cycle'],
+  ['The pot run', 'Sterile broth, vials and agar', [`Water under the rack: ${potWater}`, `${R.pot.setting}, ${R.pot.minutes} min`, `Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}`], 'starter-lab/pot', 'The Instant Pot cycle'],
   ['Oyster reference recipe', `One ${R.bucket.gallons}-gallon bucket`, [`${R.bucket.pelletsLb} lb plain hardwood fuel pellets`, `${R.bucket.waterLb} lb (${R.bucket.waterGal} gal) boiling water, covered overnight`, `One ${R.grain.bagLb} lb grain bag of spawn`], 'calculators/bucket', 'Size a bucket']
 ];
 

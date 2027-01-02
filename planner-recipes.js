@@ -3,7 +3,7 @@
 // recipe, with its prep steps to tick and the grams it was planned at beside the grams you weighed. Every number is
 // printed from route.js, or worked out from it by calc.js, so the planner, the handbook and the calculators agree. The
 // mix bars' three colors are fixed by what they stand for: wood or grain, water, spawn.
-import { R, sessions } from './route.js';
+import { R, potWater, sessions } from './route.js';
 import { bucketMix, dryGrainFor, quartJarsFor } from './calc.js';
 import { escape, grams, numberInput } from './journal.js';
 import { inWords } from './bucket-plan.js';
@@ -51,7 +51,7 @@ const woodSteps = species => [
 // How a jar of broth is made, up to the day it can be used. The Add form gives the same steps (planner-add.js).
 export const brothSteps = [
   'Stir the malt into warm distilled water until no clumps remain. Filtered lid finger-tight, foil over it.',
-  `Instant Pot: the jar on the rack over ${R.pot.waterMl} mL of water, ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
+  `Instant Pot: the jar on the rack, water under it (${potWater}). ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
   `Leave it ${R.broth.clearCheckDays} days at room temperature. Use it only if it stays clear.`
 ];
 // What goes in each broth jar, for the board's Liquid culture lane, so the recipe is in view before there is a jar.
@@ -157,7 +157,7 @@ export function prepSteps(grow) {
     return [
       ['mix', broth ? `Stir ${broth.maltG} g of light malt into ${broth.waterMl} mL of distilled water` : `Mix ${R.broth.maltPercent}% light malt broth, under ${R.broth.maxMl} mL a jar`],
       ['lid', 'Fit the filtered lid for steam as its maker directs and keep the jar from sealing airtight'],
-      ['cook', `Pot, on the rack over ${R.pot.waterMl} mL of water: ${R.pot.minutes} minutes on High, then a ${R.pot.release}`],
+      ['cook', `Pot, on the rack, water under it (${potWater}): ${R.pot.minutes} minutes on High, then a ${R.pot.release}`],
       ['clear', `Leave it ${R.broth.clearCheckDays} days and check the broth stays clear`]
     ];
   }

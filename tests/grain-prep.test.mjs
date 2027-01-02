@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { R } from '../route.js';
+import { R, potWater } from '../route.js';
 import { withDefaults, localDate } from '../journal.js';
 import { backupJson, parseBackup } from '../backup.js';
 import { addDefaults, addToBoard, applyGrowAction } from '../planner-moves.js';
@@ -109,6 +109,7 @@ test('a drained batch says whether it is hydrated enough to cook, and what to do
   assert.ok(jar.html.includes('Optional: 14.3 mL of water would bring it up to the target.'));
   assert.ok(jar.html.includes('href="#calculators/grain-range"'));
   assert.ok(jar.html.indexOf('Hydrated enough to cook') < jar.html.indexOf('data-action="grain-cook"'), 'it comes before the form it clears');
+  assert.ok(jar.html.includes(`In the Instant Pot Pro, use ${potWater}.`), 'the form that asks for the water says how much');
   assert.equal(grainPrepNext(jar.grow).todo, 'Record the pressure-cooking run');
   // Once the cook is recorded it is part of the record, and no longer tells you to go on to it.
   assert.equal(applyGrowAction(jar.state, { id: jar.grow.id, action: 'grain-cook', prepValues: { at: ago(0.5), device: 'canner', cookMinutes: String(G.cannerMinutes), potWaterMl: '3000' } })[2], undefined);

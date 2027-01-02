@@ -1,8 +1,9 @@
 import { card, sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
-import { R, agarUse, rules } from './route.js';
+import { R, agarUse, potWater, rules } from './route.js';
 import { catalog, price, money, orderList, orderTotal, orderSpec, addItems } from './cart.js';
 import { sabKitCents } from './still-air-box.js';
 import { jarLidBuild } from './jar-lid-build.js';
+import { link } from './tools.js';
 
 // Bench and methods: the detail behind the bench steps in the plan. Still-air box, 70% alcohol,
 // disposable tools, the Instant Pot Pro as the sterilizer, jars and lids, agar, broth and vials.
@@ -66,12 +67,12 @@ const potTable = () => `<div class="table-wrap" tabindex="0" role="region" aria-
     </tbody>
   </table></div>`;
 
-const proLimits = () => card('THE PRO’S LIMITS', 'What the 6-quart Pro can and can’t do', 'Broth, water, agar and steel tools, yes. Dense grain or supplemented sawdust, no: those need a 15 psi canner or a bought sterile bag.',
+const proLimits = () => card('THE PRO’S LIMITS', 'What the Pro can and can’t do', 'Broth, water, agar and steel tools, yes. Dense grain or supplemented sawdust, no: those need a 15 psi canner or a bought sterile bag.',
   `<table class="lab-table">
     <tr><td>Program</td><td>${R.pot.setting}, custom time, Keep Warm ${R.pot.keepWarm}</td></tr>
     <tr><td>High pressure</td><td>${R.pot.psi}, about 115–117 °C near sea level. A 15 psi canner reaches about 121 °C.</td></tr>
     <tr><td>Sterilize preset</td><td>Stops at 30 minutes, too short for this</td></tr>
-    <tr><td>Water in the pot</td><td>${R.pot.minWaterMl} mL is the Pro’s minimum; the route uses ${R.pot.waterMl} mL</td></tr>
+    <tr><td>Water in the pot</td><td>${potWater}. The minimums are ${R.pot.big.minWaterMl} mL and ${R.pot.minWaterMl} mL.</td></tr>
     <tr><td>Release</td><td>${R.pot.release}, usually ${R.pot.releaseMinutes} minutes or more</td></tr>
   </table>
   <ul>
@@ -82,7 +83,7 @@ const proLimits = () => card('THE PRO’S LIMITS', 'What the 6-quart Pro can and
     <li><strong>An aborted cycle does not count.</strong> If the pot stops early, from a burn warning or a power cut, treat the load as untreated: run it again from cold for the full time, or throw the media out.</li>
     <li><strong>What growers report.</strong> One grower reported a blue oyster block after about three hours in an Instant Pot; another prefers it for agar and liquid culture over dense supplemented bags; a bulk-substrate report describes a burn error. These are single reports, not a tested recipe.</li>
   </ul>`,
-  ['ipmanual', 'proofficial', 'ipstudy', 'ipagar', 'ipreddit1', 'ipreddit2', 'ipreddit3', 'nchfpVent', 'nchfpMulticooker']);
+  ['proManual', 'ipmanual', 'proofficial', 'ipstudy', 'ipagar', 'ipreddit1', 'ipreddit2', 'ipreddit3', 'nchfpVent', 'nchfpMulticooker']);
 
 const jarFit = () => card('JAR FIT', 'Jar fit in the 6-quart Pro', `The route’s ${R.broth.jarOz} oz jars sit on the supplied rack. Quart jars, liners and other racks only matter if you want bigger jars.`,
   `<p>Before a run, check that the jars sit on a stable support and the lid closes with room to spare. Nothing may touch the lid or the valves.</p>
@@ -206,7 +207,7 @@ const lcAgarTable = `<div class="table-wrap" tabindex="0" role="region" aria-lab
 export function starterLabPage() {
   return `<section class="panel guide-intro">
     <h2>A small lab on your kitchen table</h2>
-    <p>Agar work and the vault need four things: a still box of air to work in, 70% alcohol to wipe things down, sterile disposable tools, and a way to sterilize broth, water and agar. Your 6-quart Instant Pot Pro does the last one with a long cycle, and every run carries its own control. No flow hood, no autoclave.</p>
+    <p>Agar work and the vault need four things: a still box of air to work in, 70% alcohol to wipe things down, sterile disposable tools, and a way to sterilize broth, water and agar. Your Instant Pot Pro does the last one with a long cycle, and every run carries its own control. No flow hood, no autoclave.</p>
     <p>This page is the detail behind the bench steps. <a href="#plan">The plan</a> says when to do each one, and the <a href="#cards">bench cards</a> put each session on one printable page.</p>
     <p class="chips"><a class="chip" href="#starter-lab/buy">What to buy</a><a class="chip" href="#starter-lab/pot">The Instant Pot cycle</a><a class="chip" href="#starter-lab/agar-plan">Where agar is needed</a><a class="chip" href="#cards/pot">Pot run card</a><a class="chip" href="#culture-bank">How a culture bank works</a></p>
   </section>
@@ -262,8 +263,8 @@ export function starterLabPage() {
     <p>For hydrated grain jars, see the <a href="#calculators/grain-pressure">grain spawn guide for the Instant Pot Pro</a>.</p>
     ${potTable()}
     <ol class="steps">
-      <li><span class="when">Before you start</span><h3>Rack in, ${R.pot.waterMl} mL of water</h3><p>The 2025 Instant Pot study ran with 500 mL of water, and the route matches it. That is more than the Pro’s ${R.pot.minWaterMl} mL minimum, a sensible margin for a long cycle.</p></li>
-      <li><span class="when">Loading</span><h3>Jars on the rack, lids loose</h3><p>Jars no more than half full, foil over each mouth or lids just loose enough to vent. Nothing should touch the lid or block the valves, and the lid must close normally. Anything that doesn’t sit flat on the rack with room around it goes in a second run.</p></li>
+      <li><span class="when">Before you start</span><h3>Rack in, then the water</h3><p><strong>${potWater}.</strong> The Pro’s manual sets the minimums at ${R.pot.big.minWaterMl} mL and ${R.pot.minWaterMl} mL, so both amounts leave some to spare. Both Instant Pot studies ran on 500 mL: the 2018 one in an 8-quart, for up to 300 minutes, and the 2025 one in an Ultra 60, a 6-quart. Neither says how much was left, so look after a run. If most of it is gone, the pot is losing steam: check the float valve’s silicone cap and the sealing ring before the next one. ${link('proManual')}</p></li>
+      <li><span class="when">Loading</span><h3>Jars on the rack, lids loose</h3><p>Jars no more than half full, foil over each mouth or lids just loose enough to vent. Nothing should touch the lid or block the valves, and the lid must close normally. Anything that doesn’t sit flat on the rack with room around it goes in a second run. Glass on the pot’s bare bottom can crack. <a href="#fix/jars-cracked">If a jar does crack</a></p></li>
       <li><span class="when">As it heats</span><h3>Let it push the air out on its own</h3><p>Air left in the pot makes it cooler at the same pressure reading. That is why stovetop canners vent a steady stream of steam for 10 minutes before the weight goes on. The Instant Pot has no venting stage: as it heats, steam pushes some air out past the float valve until the valve rises and seals. Don’t hold the float valve down or switch the release to Venting to stretch this out; no tested procedure exists for the Pro. Both studies’ results came from normal cycles like this.</p></li>
       <li><span class="when">Settings</span><h3>${R.pot.setting}, ${R.pot.minutes} minutes</h3><p>Use the custom Pressure Cook program with Keep Warm ${R.pot.keepWarm}. The Pro’s Sterilize preset stops at 30 minutes, too short for this. On High the Pro runs at ${R.pot.psi}.</p></li>
       <li><span class="when">After the cycle</span><h3>${R.pot.release[0].toUpperCase() + R.pot.release.slice(1)} only</h3><p>Let the pressure fall on its own until the float valve drops, usually ${R.pot.releaseMinutes} minutes or more. Venting quickly can make hot liquid boil over. Open the lid away from your face.</p></li>
@@ -272,13 +273,13 @@ export function starterLabPage() {
     ${ruleNote('pot')}
     ${card('THE EVIDENCE', 'Why 150 minutes?', 'The Pro runs cooler than a lab autoclave, and 150 minutes is the time that killed the toughest test spores in other Instant Pot models.',
       `<p>A lab autoclave reaches about 121 °C at 15 psi. On High, Instant Pots run at ${R.pot.psi}, about 115–117 °C, so they need longer.</p>
-      <ul><li><strong>2018, Instant Pot DUO80:</strong> 15 minutes sterilized 1.5 L of broth or agar of ordinary microbes. Foil-wrapped steel tools coated in soil microbes were clean after 15 minutes; hinged scissors needed 30. Heat-resistant spore indicators sitting at the bottom of a liter of water needed at least 150 minutes; half survived 120.</li>
+      <ul><li><strong>2018, Instant Pot DUO80, an 8-quart:</strong> with 500 mL of water, 15 minutes sterilized 1.5 L of broth or agar of ordinary microbes. Foil-wrapped steel tools coated in soil microbes were clean after 15 minutes; hinged scissors needed 30. Heat-resistant spore indicators sitting at the bottom of a liter of water needed at least 150 minutes; half survived 120.</li>
       <li><strong>2025, Instant Pot Ultra 60:</strong> with 500 mL of water, 45, 90 and 120 minutes did not reliably kill the spore indicator; 150 minutes killed it in both runs. Agar made with that cycle grew test bacteria much like autoclaved agar. The authors kept each flask no more than half full to prevent boil-over.</li></ul>
       <p><strong>Trapped air.</strong> A pressure reading counts air and steam together, but only the steam sets the temperature. At the Pro’s 11.6 psi, pure steam is about 117 °C; the same reading with 2 psi of trapped air is closer to 115 °C. USDA has stovetop canners vent for 10 minutes for this reason, and the CDC notes that air left in a steam sterilizer slows heating, especially in dense or wrapped loads. Neither Instant Pot study describes a venting step before pressurizing, so their results already include whatever air the cooker clears on its own. That is one more reason not to shorten the cycle.</p>
       <p>The 2018 study vented each cooker within five minutes of the end of a run. This guide uses a natural release instead, because jars of hot liquid can boil over when pressure drops fast.</p>
       <p>Neither study tested the Pro, mushroom agar or your jars, which is why every run keeps a control. Some growers use 30–45 minutes for agar and report few problems; that is experience, not a tested cycle.</p>
       <p><strong>Canning food is different.</strong> The National Center for Home Food Preservation does not support USDA canning processes in electric multicookers: temperatures inside jars haven’t been studied in them, and small cookers heat up and cool down faster than the canners those times were built on.</p>`,
-      ['ipstudy', 'ipagar', 'ipmanual', 'cdcSteam', 'nchfpVent', 'nchfpMulticooker', 'agarreddit'])}
+      ['ipstudy', 'ipagar', 'proManual', 'ipmanual', 'cdcSteam', 'nchfpVent', 'nchfpMulticooker', 'agarreddit'])}
     ${proLimits()}
     ${jarFit()}
   </section>

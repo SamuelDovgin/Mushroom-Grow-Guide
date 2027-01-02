@@ -1,5 +1,5 @@
 // The hydration plan and the measured soak worksheet share the mass balance in calc.js.
-import { R } from './route.js';
+import { R, potWater } from './route.js';
 import { bucketMix, dryGrainFor, grainHydration, grainWeightGain, moistureCheck, quartJarsFor, recommendedGrainFor, ryeGain } from './calc.js';
 import { link } from './tools.js';
 
@@ -156,12 +156,12 @@ export function grainTools() {
     </form>
   </section>
   <section class="panel grain-calculator" id="calc-grain-pressure">
-    <h2>Instant Pot Pro 6-quart guide</h2>
+    <h2>Instant Pot Pro guide</h2>
     <p>The plan sterilizes grain jars in your 15 psi canner, ${G.cannerMinutes} minutes a load, as its <a href="#plan/grain">grain jars step</a> says; this section is for the Instant Pot Pro only.</p>
-    <p><strong>A three-hour High cycle is an unverified trial for grain jars.</strong> Fungaia used a 15 psi stovetop canner. The 6-quart Pro manual lists High at 10.2–11.6 psi. Swenson et al. reported indicator inactivation at 150 minutes in the 8-quart IP‑DUO80 water challenge, and Rubin et al. reported it on two runs at 150 minutes in the Ultra 60 and separately prepared diagnostic agar. Neither study measured heat penetration in grain jars. ${['ipmanual', 'ipstudy', 'ipagar'].map(link).join(' · ')}</p>
+    <p><strong>A three-hour High cycle is an unverified trial for grain jars.</strong> Fungaia used a 15 psi stovetop canner. The Pro’s manual lists High at 10.2–11.6 psi. Swenson et al. reported indicator inactivation at 150 minutes in the 8-quart IP‑DUO80 water challenge, and Rubin et al. reported it on two runs at 150 minutes in the Ultra 60 and separately prepared diagnostic agar. Neither study measured heat penetration in grain jars. ${['ipmanual', 'ipstudy', 'ipagar'].map(link).join(' · ')}</p>
     <ul>
       <li>Check the exact model’s manual for loading, clearance and fill limits. Use a compatible rack and pressure-compatible jars with appropriately vented lids. Confirm the fit and leave room inside each jar for the grain to move when shaken.</li>
-      <li>The manual lists 375 mL as the minimum thin liquid in the inner pot for ordinary pressure cooking. The water inside the jars is a separate measurement. The minimum alone gives no estimate of the reserve needed for a prolonged run.</li>
+      <li><strong>Water under the rack:</strong> ${potWater}. The manual’s minimums, for ordinary cooking, are ${R.pot.big.minWaterMl} mL and ${R.pot.minWaterMl} mL of thin liquid. The 2018 study ran an 8-quart on 500 mL for up to 300 minutes, but doesn’t say how much was left, so check what remains after a long run. The water inside the jars is a separate measurement. ${link('proManual')}</li>
       <li>For a compatible grain trial, use full natural release. Leave the switch on Seal until the float valve drops. Once the jars have cooled fully, look through the glass for pooled water, clumps and burst kernels.</li>
       <li>Keep an unopened uninoculated control and record the jar size, load, hold time, appearance and later growth. Visible growth in the control flags a problem. A clear control has limited ability to detect contamination.</li>
     </ul>
@@ -275,7 +275,7 @@ function refreshHydration(form) {
     `Target gain ${gain.value} g per 100 g · estimated starting moisture ${moisture.value}%`,
     ...stats.map(([label, value]) => `${label} — ${value}`), ...portions, covers,
     ...(direct ? [] : [drainedWeight === null ? '' : `Measured drained batch ${mass(drainedWeight)}.`, ...reading]),
-    prepNote, `The plan sterilizes quart jars at 15 psi for ${G.cannerMinutes} minutes in a pressure canner. The Instant Pot Pro 6-quart has not been validated for grain jars.`
+    prepNote, `The plan sterilizes quart jars at 15 psi for ${G.cannerMinutes} minutes in a pressure canner. The Instant Pot Pro has not been validated for grain jars.`
   ].filter(Boolean).join('\n') : '');
 }
 

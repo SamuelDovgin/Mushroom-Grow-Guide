@@ -1,7 +1,7 @@
 // The dated run sheet: every task on the route, counted from the day the kit arrives.
 // Recording a date moves everything that depends on it. Dates and ticks are saved with the journal, and a task the grow
 // planner's record shows done is read from there (planOf in planner-model.js).
-import { R, schedule } from './route.js';
+import { R, potWater, schedule } from './route.js';
 import { runSheet, nextTasks, loopDates } from './calc.js';
 import { backupFrom } from './backup.js';
 import { localDate, displayDate, renderCare, escape } from './journal.js';
@@ -12,7 +12,7 @@ import { sectionHeading, toc, docLayout } from './ui.js';
 export const taskText = {
   arrive: ['The kit arrives', `Day 1. Cut an X in the bag, lift the flaps, scratch the white surface lightly with a fork, and soak the bag face down for ${R.kit.soakHours} hours. Then back in the box, in indirect light.`, 'The bag soaked and back in its box, out of direct sun.', ['#plan/kit', 'Fruit the kit']],
   box: ['Build the still-air box', 'Drill and snip two 6 in arm holes in your Homz tote, 12 in apart and 5 in up, tape an elastic cuff and a chopstick-weighted flap over each, then wash it and spray the inside with 70% alcohol.', 'A clean, dry box whose flaps drop back over the cuffs.', ['#still-air-box/build', 'Step by step']],
-  pot: ['Run the Instant Pot', `${R.pot.waterMl} mL of water, ${R.pot.setting} for ${R.pot.minutes} minutes, ${R.pot.release}: agar, Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with a control of each.`, 'Plates poured in the box, everything else closed and cooling.', ['#starter-lab/pot', 'Cycle aborted? It does not count; run it again.']],
+  pot: ['Run the Instant Pot', `Water under the rack: ${potWater}. ${R.pot.setting} for ${R.pot.minutes} minutes, ${R.pot.release}: agar, Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with a control of each.`, 'Plates poured in the box, everything else closed and cooling.', ['#starter-lab/pot', 'Cycle aborted? It does not count; run it again.']],
   controls: ['Check the controls', `Plates and broth have sat ${R.pot.controlDays} days, vials need ${R.pot.vialControlDays}.`, 'Plates bare, broth clear, nothing growing: the bench is ready for clone day.', ['#fix/plate', 'Something grew? Bin that batch and run the pot again.']],
   pins: ['Pins on the kit', `Mist under the flaps twice a day, ${R.kit.sprays} sprays each time. Tiny bumps appear where you scratched, ${R.kit.pinWeek} after soaking.`, 'Pins forming; pick the firmest young cluster to clone in a day or two.', ['#fix/fruiting', 'No pins after two weeks']],
   clone: ['Clone day', `In the still-air box, tear a young, firm mushroom open and put ${R.clone.pieces} pieces of inner tissue on each of ${R.clone.plates} bought plates. Label them ${R.parent.code} · P1 and the date.`, 'White growth starting from the tissue within a few days, with nothing else on the plate.', ['#fix/plate', 'Growth that isn’t white']],

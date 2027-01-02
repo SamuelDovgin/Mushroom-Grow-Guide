@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { R, schedule, sessions, fixStages, rules, firstOrder, agarUse, decisions } from '../route.js';
+import { R, potWater, schedule, sessions, fixStages, rules, firstOrder, agarUse, decisions } from '../route.js';
 import { catalog, orderTotal, routeIds } from '../cart.js';
 import { cultureSellers } from '../purchase-catalog.js';
 import { routeData, legacy, resolveHash, siteMap, groupHome } from '../site.js';
@@ -32,6 +32,24 @@ test('the vault outlasts the re-bank window', () => {
   const usable = R.bank.vials - R.bank.reserve;
   assert.ok(usable >= R.bank.vialsPerYear * R.bank.renewYears, `${usable} vials cover ${R.bank.renewYears} years at ${R.bank.vialsPerYear} a year`);
   assert.ok(R.bank.vialsPerYear >= R.working.restartsPerYear, 'every restart opens a vial');
+});
+
+test('the Instant Pot’s water clears the maker’s minimum in both sizes, and every page that gives it gives both', async () => {
+  const { big, waterMl, minWaterMl } = R.pot;
+  assert.ok(waterMl > minWaterMl, 'the 6-quart');
+  assert.ok(big.waterMl > big.minWaterMl, 'the 8-quart');
+  assert.ok(potWater.includes(`${big.waterMl} mL in the 8-quart`) && potWater.includes(`${waterMl} mL in the 6-quart`), potWater);
+  const { renderPage } = await import('../pages.js');
+  const { withDefaults } = await import('../journal.js');
+  const { taskText } = await import('../today.js');
+  const { brothSteps, prepSteps } = await import('../planner-recipes.js');
+  for (const page of ['plan', 'cards', 'recipes', 'starter-lab', 'calculators']) assert.ok(renderPage(page, withDefaults()).includes(potWater), page);
+  assert.ok(taskText.pot[1].includes(potWater), 'the run sheet');
+  assert.ok(brothSteps.some(step => step.includes(potWater)), 'the planner’s broth steps');
+  assert.ok(prepSteps({ method: 'Liquid culture jar', role: 'jarA' }).some(([, step]) => step.includes(potWater)), 'a broth jar’s prep steps');
+  // A cracked jar has a row that reads the crack, and the pot steps point to it.
+  assert.ok(renderPage('fix', withDefaults()).includes('id="fix-jars-cracked"'));
+  assert.ok(renderPage('starter-lab', withDefaults()).includes('href="#fix/jars-cracked"'));
 });
 
 test('broth stays under half the jar', () => {

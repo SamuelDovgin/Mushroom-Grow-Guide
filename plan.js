@@ -1,7 +1,7 @@
 // The plan: the whole route on one clock, counted from the day the kit arrives.
 // Each step carries its numbers (from route.js), what done looks like, what to do if it isn't,
 // the rules that apply, and an evidence label with its limits.
-import { R, rules, schedule } from './route.js';
+import { R, potWater, rules, schedule } from './route.js';
 import { icons, plateToVault, ladder, year, heat, bucket, gantt } from './plan-art.js';
 import { orderList, orderTotal, money, price, catalog } from './cart.js';
 import { cultureSellers } from './purchase-catalog.js';
@@ -97,7 +97,7 @@ const steps = [
     what: 'A still-air box is a clear tote with two covered arm holes: still air means fewer floating spores land on your plates. The Instant Pot is the sterilizer.',
     todo: () => [
       'Day 1: build the covered still-air box from your Homz tote (<a href="#still-air-box/build">step by step</a> or <a href="#cards/sab">the printable card</a>), then clean it and spray the inside with 70% alcohol.',
-      `Day 2: one pot run. Put ${R.pot.waterMl} mL of water in the pot, then two pint jars of agar, the Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with filtered or loose lids. ${R.pot.setting} for ${R.pot.minutes} minutes, Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}.`,
+      `Day 2: one pot run. Rack in, then the water: ${potWater}. Load two pint jars of agar, the Jar A and Jar B broth, ${R.bank.vials} vials and foil-wrapped tools, with filtered or loose lids. ${R.pot.setting} for ${R.pot.minutes} minutes, Keep Warm ${R.pot.keepWarm}, then a ${R.pot.release}.`,
       `Pour the agar into plates inside the box. Then leave everything closed: plates and broth ${R.pot.controlDays} days, vials ${R.pot.vialControlDays}. Anything that grows or clouds goes in the bin and the run is repeated.`,
       'The bought plates are for clone day. Your own plates are for later transfers once a batch stays clean.',
       'In the grow planner, tap ＋ under Liquid culture and add Jar A, then Jar B, as “Broth made”: each waits there with its clear-broth check until you inoculate it.'],

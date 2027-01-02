@@ -1,5 +1,5 @@
 // The grain drawer's chronological record and its one next action.
-import { R } from './route.js';
+import { R, potWater } from './route.js';
 import { escape } from './journal.js';
 import { countdown, grainPrepActive, grainPrepCheck, grainPrepDue, grainPrepHydration, grainPrepLabels, localMoment, momentText } from './grain-prep.js';
 
@@ -69,7 +69,7 @@ export function grainPrepPanel(grow) {
       ${when('Drained and weighed at', prep.soakedAt)}`;
   } else if (prep.phase === 'drained') {
     action = 'grain-cook'; title = 'Record pressure hold started';
-    fields = `<p>Load compatible jars or bags according to their instructions. Check headspace, venting and the appliance manual. Record the water in the cooker separately from the excess soak water.</p>
+    fields = `<p>Load compatible jars or bags according to their instructions. Check headspace, venting and the appliance manual. Record the water in the cooker separately from the excess soak water. In the Instant Pot Pro, use ${potWater}.</p>
       ${field('Equipment used', '<select name="device" required><option value="">Choose equipment</option>' + Object.entries(deviceNames).map(([key, name]) => `<option value="${key}">${name}</option>`).join('') + '</select>')}
       <div class="gp-pair">${num('cookMinutes', 'Planned hold (minutes)', 'Actual setting', 1, 600, 1)}${num('potWaterMl', 'Inner-pot water (mL)', 'Actual amount', 0.1, 100000)}</div>
       ${when('When the pressure hold began', prep.drainedAt)}

@@ -1,4 +1,4 @@
-import { R, rules, sessions, schedule } from './route.js';
+import { R, potWater, rules, sessions, schedule } from './route.js';
 import { sourcesLine, toc, docLayout } from './ui.js';
 import { sabCard, sabTitle } from './still-air-box.js';
 import { grams } from './journal.js';
@@ -49,7 +49,7 @@ const cards = {
       'Foil-wrapped steel tools; the still-air box wiped for pouring'
     ],
     moves: [
-      `Rack in, then ${R.pot.waterMl} mL of water in the pot.`,
+      `Rack in, then the water: ${potWater}.`,
       'Jars on the rack, lids loose or foil on top. Nothing touches the lid or valves, and the lid closes normally.',
       `${R.pot.setting}, ${R.pot.minutes} minutes, Keep Warm ${R.pot.keepWarm}.`,
       `Let it release on its own, ${R.pot.releaseMinutes} minutes or more; never switch to Venting. Open the lid away from your face.`,
@@ -57,7 +57,7 @@ const cards = {
       'Tighten the cooled vial caps inside the box. Keep one plate and one vial as this run’s controls.'
     ],
     numbers: [
-      ['Water in the pot', `${R.pot.waterMl} mL`],
+      ['Water in the pot', potWater],
       ['Program', `${R.pot.setting}, ${R.pot.minutes} min`],
       ['Pressure on High', R.pot.psi],
       ['Release', `Natural, ${R.pot.releaseMinutes} min`],

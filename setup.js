@@ -47,7 +47,7 @@ export function setupPage(state) {
       </table></div>
     <p class="help">Fallbacks if a clone fails: ${escape(blue[1])} (${money(blue[3])}, ${escape(blue[4])}) and ${escape(lion[1].toLowerCase())} (${money(lion[3])}, ${escape(lion[4])}). <a href="#purchase/cultures">Where to buy them</a></p>
     <dl class="metrics setup-metrics">
-      <div><dt>Sterilizers</dt><dd>Instant Pot Pro, 6 qt, and a pressure canner</dd></div>
+      <div><dt>Sterilizers</dt><dd>Instant Pot Pro, 8 qt and 6 qt, and a pressure canner</dd></div>
       <div><dt>Pot pressure</dt><dd>${R.pot.psi}</dd></div>
       <div><dt>Room</dt><dd>${R.fruitF.room} °F</dd></div>
       <div><dt>Kit arrived</dt><dd>${state.plan?.arrival ? displayDate(state.plan.arrival) : 'Not entered yet'}</dd></div>

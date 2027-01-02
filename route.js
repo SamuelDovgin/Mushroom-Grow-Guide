@@ -23,10 +23,15 @@ export const R = {
   // learning card in content.js.
   kit: { soakHours: '6–10', sprays: '7–8', pinWeek: 'about a week', capIn: '1–2', pinDays: [7, 14], harvestDays: [10, 21] },
   clone: { plates: 3, pieces: '2–3', pieceMm: '3–5' },
-  // Instant Pot Pro, 6 quart. The Pro's High setting is 10.2–11.6 psi, not 15 psi.
+  // Instant Pot Pro, 6 and 8 quart. The Pro's High setting is 10.2–11.6 psi, not 15 psi.
+  // waterMl and minWaterMl are the 6-quart's, big holds the 8-quart's, and potWater below prints both sizes. The minimums
+  // are the Pro manual's. Both Instant Pot studies ran on 500 mL: an 8-quart in runs of up to 300 minutes (2018) and an
+  // Ultra 60 in runs of up to 150 (2025). The 200 mL the 8-quart gets over its minimum is a reserve against lost steam, a
+  // choice rather than a finding (decided 2027-01-01).
   pot: {
-    waterMl: 500, minutes: 150, setting: 'Pressure Cook on High', keepWarm: 'off',
-    release: 'natural release', releaseMinutes: '20–45', minWaterMl: 375, psi: '10.2–11.6 psi',
+    waterMl: 500, minWaterMl: 375, big: { waterMl: 700, minWaterMl: 500 },
+    minutes: 150, setting: 'Pressure Cook on High', keepWarm: 'off',
+    release: 'natural release', releaseMinutes: '20–45', psi: '10.2–11.6 psi',
     controlDays: 3, vialControlDays: 7, runHours: 4
   },
   agar: { waterMl: 500, maltG: 10, agarG: 10, percent: 2, jars: 2, plates: '20–24', packPlates: 5 },
@@ -123,6 +128,9 @@ export const R = {
     jarA: 'Jar A, the parent jar', jarB: 'Jar B, the working jar', line: 'working line'
   }
 };
+
+// The water under the rack, for either size of Instant Pot Pro. Pages print this rather than one size's number.
+export const potWater = `${R.pot.big.waterMl} mL in the 8-quart, ${R.pot.waterMl} mL in the 6-quart`;
 
 // The eight rules the plan opens with and repeats where they apply. [id, rule, why, source keys]
 export const rules = [
@@ -246,7 +254,7 @@ export const firstOrder = [
 // Phrases that must only ever be printed from R. The check script searches every other file.
 export const guarded = [
   `${R.bank.vials} vials`, `${R.bank.vials} water vials`, `${R.pot.minutes} minutes on High`,
-  `${R.pot.waterMl} mL of water in the pot`, `${R.bucket.pelletsLb} lb of plain hardwood pellets`,
+  potWater, `${R.pot.waterMl} mL of water in the pot`, `${R.bucket.pelletsLb} lb of plain hardwood pellets`,
   `${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water`, `inject ${R.syringeDay.grainMl} mL`,
   `${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g`, `${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g`,
   `${R.bucketPlan.oyster.holes} holes of ${R.bucketPlan.oyster.holeIn} inch`, `${R.bucketPlan.lion.holes} holes of ${R.bucketPlan.lion.holeIn} inch`,
@@ -258,6 +266,7 @@ export const guarded = [
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2027-01-01', `Put this much water under the rack for an Instant Pot Pro run: ${potWater}. The plan, the pot card, the planner’s broth steps and the form that records a grain cook all give both sizes now. Fix a problem has a new row for a cracked jar, which reads the cause from the shape of the crack.`, `You wanted less than 1,000 mL in the 8-quart after a jar cracked, and the amount for the 6-quart too. The Pro’s manual sets the minimums at ${R.pot.big.minWaterMl} mL and ${R.pot.minWaterMl} mL. Both Instant Pot studies ran on 500 mL, the 2018 one in an 8-quart for up to 300 minutes, but neither says how much was left. The extra ${R.pot.big.waterMl - R.pot.big.minWaterMl} mL in the 8-quart is a reserve, a choice rather than a finding. No source turned up that blames the amount of water for a cracked jar: stovetop canners run with 2–3 inches of it.`, ['starter-lab', 'plan', 'cards', 'grows', 'calculators', 'fix']],
   ['2027-01-01', `Put the broth recipe on the Grow planner’s board. The Liquid culture lane lists the distilled water and light dry malt extract for Jar A and Jar B over a link to the steps, and the form that adds a broth jar gives those steps too. A new jar’s drawer opens on its recipe until the broth has had its ${R.broth.clearCheckDays} clear days, and the lane’s dashed row says when to make the broth by. The button beside Menu now opens the planner from every page, in place of Today.`, `You asked for Jar A’s recipe in the planner, and for the planner one tap away. The recipe was already there, but only in a form, on the Recipes tab and low in a jar’s drawer. The amounts are the same: ${R.broth.maltPercent}% malt. The row used to give the day the culture goes in, which left no time to see that the broth stays clear. Today is in the menu, under Grow.`, ['grows', 'today']],
   ['2027-01-01', `Send drained rye on to the pressure cook when its estimated moisture is ${R.grainJar.moistureMin}–${R.grainJar.moistureMax}%. When you record a batch’s drained weight, the Grow planner now says whether it is there, and what to do if it is too dry or too wet. The grain calculator says so too, and keeps your first soak-only batch.`, `You asked whether ${R.grainJar.soakResult.drainedG} g from ${R.grainJar.soakResult.dryG} g of dry rye was enough to move on. It is, at about 47.4% moisture, but the planner only said it was 14.3 g below target. That target is one weighed batch, not a limit. A seller’s guide gives 45–55%, and a 2014 study made spawn at 50 ± 3%, with its rye at 47.9% once cooked. The Mushroom Cultivator puts the best at 49–54%, so your jar is on the dry side of ideal. No trial turned up that compares drier and wetter jars.`, ['grows', 'calculators']],
   ['2026-12-23', `Put the backup at the top of the Grow planner, as one Export button that saves everything you record. On an iPhone it opens the share sheet, where Save to Files is, and the records count as backed up only once the file is saved. The row beside it says when that was and whether anything has changed since, and it turns amber when there has never been a backup, or ${R.backupDays} days after the last one if something has changed. Restore says what the file and this device each hold before it replaces anything, and you can undo it until you change something.`, `You asked for an export of everything, in case the website loses it. Opened from its home-screen icon, the old button only showed the file and still said it was saved, so its dates no longer count. The reminder used to come every 30 days whether or not anything was new. ${R.backupDays} days is a choice, not a finding: it puts at most about a week of records at risk.`, ['grows', 'records', 'today']],
