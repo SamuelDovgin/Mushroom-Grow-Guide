@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { R, schedule } from '../route.js';
 import { addDays, bucketMix } from '../calc.js';
 import { grams, withDefaults } from '../journal.js';
@@ -399,14 +399,15 @@ test('the broth row says when to make it by: its clear days before the vault is 
   assert.equal(row('broth'), 'Broth for Jar A Ready to start ＋ Add');
 });
 
-test('the Liquid culture lane has what goes in each broth jar, with or without one on it, and a link to the steps', () => {
+test('the Liquid culture lane has what goes in each broth jar and in the pot under it, with or without one on it, and a link to the steps', () => {
   const state = withDefaults();
   for (const start of [() => {}, () => put(state, 'broth', { role: 'jarA' })]) {
     start();
     const html = page(state), words = plain(lane(html, 'broth'));
     for (const [name, job, jar] of [['Jar A', 'The parent jar: only starts Jar B', R.broth.jarA], ['Jar B', 'The working jar: feeds your grain', R.broth.jarB]]) assert.ok(words.includes(`${name} ${job} ${jar.waterMl} mL ${jar.maltG} g`), words);
     assert.match(words, /Distilled water Light dry malt extract/);
-    assert.match(lane(html, 'broth'), /<a href="#grows\/recipe-broth">How to make it<\/a>/);
+    assert.ok(words.includes(`Water in the Instant Pot, under the rack 8-quart ${R.pot.big.waterMl} mL 6-quart ${R.pot.waterMl} mL`), words);
+    assert.match(lane(html, 'broth'), /<a href="#grows\/recipe-broth">How to make it<\/a> <a href="#fix\/jars-cracked">If a jar cracks<\/a>/);
     assert.equal(html.match(/class="gp-jars"/g).length, 1);
   }
 });
@@ -496,8 +497,12 @@ test('no two things on the page share an id, and every link inside the planner h
 test('fields and buttons are big enough for a thumb on a phone, and a field never makes iOS zoom in', () => {
   const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
   assert.match(css, /\.gp-sheet input:not\(\[type=radio\],\[type=checkbox\]\),\.gp-sheet select,\.gp-sheet textarea,\.gp-recipe input\{min-height:44px;font-size:1rem\}/);
-  // An iPhone gives a date box a width and height of its own, which ran it off the side of the sheet.
-  assert.match(css, /@supports \(-webkit-touch-callout:none\)\{\s*input\[type=date\]\{-webkit-appearance:none;appearance:none\}/);
+  // An iPhone gives every date and time box a width and height of its own, which ran them off the side of the sheet.
+  const [, plainBoxes] = css.match(/@supports \(-webkit-touch-callout:none\)\{\s*input:is\(([^)]+)\)\{-webkit-appearance:none;appearance:none\}/);
+  const root = new URL('../', import.meta.url), code = readdirSync(root).filter(name => name.endsWith('.js')).map(name => readFileSync(new URL(name, root), 'utf8')).join('\n');
+  const used = new Set([...code.matchAll(/type="(date|datetime-local|time|month|week)"/g)].map(match => match[1]));
+  assert.ok(used.has('datetime-local'));
+  for (const type of used) assert.ok(plainBoxes.includes(`[type=${type}]`), `${type} boxes need the iPhone rule too`);
   // Without that look an empty one has nothing to hold it open, and a long choice in a list ran out of its box there.
   assert.match(css, /\.run-edit input\{min-width:8\.6rem;/);
   assert.match(css, /^select\{appearance:none;overflow:hidden;text-overflow:ellipsis;/m);

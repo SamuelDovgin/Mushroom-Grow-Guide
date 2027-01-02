@@ -109,7 +109,10 @@ test('a drained batch says whether it is hydrated enough to cook, and what to do
   assert.ok(jar.html.includes('Optional: 14.3 mL of water would bring it up to the target.'));
   assert.ok(jar.html.includes('href="#calculators/grain-range"'));
   assert.ok(jar.html.indexOf('Hydrated enough to cook') < jar.html.indexOf('data-action="grain-cook"'), 'it comes before the form it clears');
-  assert.ok(jar.html.includes(`In the Instant Pot Pro, use ${potWater}.`), 'the form that asks for the water says how much');
+  const box = jar.html.match(/<label class="gp-field"><span>Inner-pot water[\s\S]*?<\/label>/)[0];
+  assert.ok(box.includes(`<small>Instant Pot 8-quart: ${R.pot.big.waterMl}<br>Instant Pot 6-quart: ${R.pot.waterMl}</small>`), 'the box that asks for the water says how much');
+  const top = ({ state }) => growsPage(state).match(/<section class="gp-today"[\s\S]*?<\/section>/)[0];
+  assert.ok(top(jar).includes(`The plan uses the canner. If it goes in the Instant Pot, put water under the rack: ${potWater}.`), 'and so does the row at the top of the planner');
   assert.equal(grainPrepNext(jar.grow).todo, 'Record the pressure-cooking run');
   // Once the cook is recorded it is part of the record, and no longer tells you to go on to it.
   assert.equal(applyGrowAction(jar.state, { id: jar.grow.id, action: 'grain-cook', prepValues: { at: ago(0.5), device: 'canner', cookMinutes: String(G.cannerMinutes), potWaterMl: '3000' } })[2], undefined);
@@ -123,11 +126,14 @@ test('a drained batch says whether it is hydrated enough to cook, and what to do
   assert.match(dry.html, /callout gp-grain-check warn.*Too dry to cook yet/);
   assert.ok(dry.html.includes('Before the lids go on, add 52.3 mL of water in all, 26.1 mL to each.'));
   assert.match(grainPrepNext(dry.grow).todo, /^Add water, then/);
+  // The pot's water beside "Add water" could be read as water for the rye, so neither of these rows gives it.
+  assert.ok(!top(dry).includes(potWater));
   const wet = drained(500);
   assert.equal(grainPrepCheck(wet.grow.grainPrep), 'wet');
   assert.match(wet.html, /callout gp-grain-check warn.*Too wet to cook yet/);
   assert.doesNotMatch(wet.html, /Optional:/);
   assert.equal(grainPrepNext(wet.grow).todo, 'Drain the rye longer and weigh it again');
+  assert.ok(!top(wet).includes(potWater));
 
   // Right on the lower edge counts; grain weighing less than it started at, or not weighed yet, gets no verdict.
   assert.equal(grainPrepCheck(drained(400).grow.grainPrep), 'enough');

@@ -232,11 +232,12 @@ select{appearance:none;overflow:hidden;text-overflow:ellipsis;padding-right:2rem
 @media (max-width:760px),(pointer:coarse){
   input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
 }
-/* iPhone Safari gives a date box a width and height of its own, so it ran off the side of a form. Without that look it
-   keeps to its place like the fields beside it, and still opens the same calendar. Only iPhones and iPads read this. */
+/* iPhone Safari gives a date or time box a width and height of its own, so it ran off the side of a form. Without that
+   look it keeps to its place like the fields beside it, and still opens the same picker. Only iPhones and iPads read
+   this. */
 @supports (-webkit-touch-callout:none){
-  input[type=date]{-webkit-appearance:none;appearance:none}
-  input[type=date]::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
+  input:is([type=date],[type=datetime-local],[type=time]){-webkit-appearance:none;appearance:none}
+  input:is([type=date],[type=datetime-local],[type=time])::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
 }
 .form-actions{margin-top:.85rem}
 .result{padding:.85rem 1rem;background:var(--sage);border-radius:var(--radius-sm);color:var(--forest);margin-top:1rem}
@@ -1014,19 +1015,22 @@ body.has-return .footer{padding-bottom:5rem}
 .gp-count{display:grid;place-items:center;min-width:1.7rem;height:1.7rem;padding:0 .4rem;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);font-size:.82rem;color:var(--forest)}
 .gp-lane-add{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:1.1rem;font-weight:700;color:var(--forest);text-decoration:none}
 .gp-lane-add:hover{background:var(--forest);color:#fff}
-/* What goes in each broth jar, on its lane. */
+/* What goes in each broth jar and in the pot under it, on its lane. */
 .gp-jars{margin-bottom:.65rem;padding:.55rem .75rem .6rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface)}
 .gp-jars table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.gp-jars table~table{margin-top:.6rem}
 .gp-jars caption{padding-bottom:.15rem;font-size:.92rem;font-weight:750;text-align:left;color:var(--forest)}
+.gp-jars table~table caption{padding-top:.45rem;border-top:1px solid var(--line)}
 .gp-jars :is(th,td){padding:.12rem 0 .12rem .8rem;text-align:right}
 .gp-jars :is(th,td):first-child{padding-left:0;text-align:left}
 .gp-jars thead th{font-size:.78rem;font-weight:500;line-height:1.3;color:var(--muted)}
-.gp-jars tbody :is(th,td){font-size:.95rem;font-weight:700}
-.gp-jars tbody th>small{display:block;font-size:.78rem;font-weight:500;line-height:1.3;color:var(--muted)}
+.gp-jars tbody :is(th,td){font-size:.95rem;font-weight:700;white-space:nowrap}
+.gp-jars tbody th>small{display:block;white-space:normal;font-size:.78rem;font-weight:500;line-height:1.3;color:var(--muted)}
 .gp-jars tbody :is(th,td){vertical-align:top}
 .gp-why{margin-top:.45rem;font-size:.84rem;line-height:1.45;color:var(--ink)}
 .gp-recipe>.gp-why:first-of-type{margin-top:.7rem}
 .gp-jars>a{display:inline-block;margin-top:.35rem;font-size:.88rem;font-weight:650}
+.gp-jars>a+a{margin-left:1.1rem}
 .gp-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
 .gp-tiles+.gp-ghost{margin-top:.55rem}
 .gp-ghost{display:flex;align-items:center;gap:.65rem;padding:.45rem .7rem .45rem .45rem;border:1.5px dashed var(--line-strong);border-radius:12px;background:rgb(255 253 247 / .55);color:var(--ink);text-decoration:none}
@@ -1653,6 +1657,10 @@ Merged into style.css at the end of the rebuild. */
 .fx-kinds{display:flex;flex-wrap:wrap;gap:.3rem}
 .fx-refs{display:block;margin-top:.4rem;font-size:.8rem;line-height:1.45}
 @media (max-width:620px){
+  /* The rows have no padding of their own here, so the outline on the one a link opens stands off its words, in room
+     the table's scroll box would otherwise cut off. */
+  .fix-stage .table-wrap{max-width:none;margin-inline:-9px;padding-inline:9px}
+  .fix-table tbody tr[id]:focus{outline-offset:5px;box-shadow:0 0 0 6px var(--sage-2)}
   .fix-table{table-layout:auto}
   .fix-table thead th{width:auto}
   .fix-table td>div{min-width:0}

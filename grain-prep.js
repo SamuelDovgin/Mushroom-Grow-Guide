@@ -1,6 +1,6 @@
 // Timed grain prep is an optional substage of Prep. The saved ISO instants
 // survive reloads/backups; the timers are calculated, never advanced automatically.
-import { R } from './route.js';
+import { R, potWater } from './route.js';
 import { grainHydration, moistureCheck, ryeGain } from './calc.js';
 
 const HOUR = 3600000, MINUTE = 60000;
@@ -88,6 +88,9 @@ export function grainPrepNext(grow, now = Date.now()) {
     cooling: ['Confirm full natural release and cooling', 'Do not open under pressure or inoculate warm grain.'],
     cooled: ['Inoculate the grain', 'Use clean culture; the control stays uninoculated.']
   }[prep.phase];
-  return { phase: prep.phase, line: Number.isFinite(due) ? task + ' · ' + momentText(due) : task, todo: task, check, tone: due === null || due <= +new Date(now) ? 'due' : '', key: '', date: Number.isFinite(due) ? localMomentDay(due) : localMomentDay(now), when: Number.isFinite(due) ? momentText(due) : '', due };
+  // The row at the top of the planner gives the pot's water when the grain is ready for it. Grain that is still too dry
+  // doesn't get it, since its own line is about adding water to the rye.
+  const note = prep.phase === 'drained' && !fix ? `The plan uses the canner. If it goes in the Instant Pot, put water under the rack: ${potWater}.` : check;
+  return { phase: prep.phase, note, line: Number.isFinite(due) ? task + ' · ' + momentText(due) : task, todo: task, check, tone: due === null || due <= +new Date(now) ? 'due' : '', key: '', date: Number.isFinite(due) ? localMomentDay(due) : localMomentDay(now), when: Number.isFinite(due) ? momentText(due) : '', due };
 }
 export const grainPrepDefaults = () => ({ soakAt: localMoment(), soakHours: R.grainJar.soakTrialHours, soakWaterRatio: R.grainJar.soakTrialWaterRatio });

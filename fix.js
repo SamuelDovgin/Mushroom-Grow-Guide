@@ -250,7 +250,7 @@ function row(stage, entry) {
   return `<tr id="fix-${stage}-${entry.id}">
     <th scope="row">${entry.see}</th>
     <td data-label="Likely cause"><div>${entry.cause}</div></td>
-    <td data-label="What to do"><div>${entry.todo}${entry.rules ? ruleTags(entry.rules) : ''}<a class="fix-step" href="#plan/${entry.step}">Plan step: ${steps[entry.step]}</a></div></td>
+    <td data-label="What to do"><div>${entry.todo}${entry.rules ? ruleTags(entry.rules) : ''} <a class="fix-step" href="#plan/${entry.step}">Plan step: ${steps[entry.step]}</a></div></td>
     <td data-label="Keep it?"><div><span class="fx-verdict ${tone}">${verdict}</span>${entry.note ? `<small class="fx-note">${entry.note}</small>` : ''}</div></td>
     <td data-label="Evidence"><div><span class="fx-kinds">${entry.kinds.map(pill).join('')}</span>${entry.keys.length ? `<span class="fx-refs">${entry.keys.map(short).join(' · ')}</span>` : ''}</div></td>
   </tr>`;

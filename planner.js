@@ -117,7 +117,7 @@ export function eventsOf(state, today) {
     const status = statusOf(grow, today), up = nextUp(state, grow, status, today);
     const base = { name: grow.name, href: `#grows/${grow.id}`, art: batchArt(grow), lane: laneOf(grow) };
     if (grainPrepActive(grow)) {
-      add({ ...base, from: up.date, to: up.date, tone: up.tone, title: up.todo, check: up.check, when: up.when || 'now', word: up.line, timed: true });
+      add({ ...base, from: up.date, to: up.date, tone: up.tone, title: up.todo, check: up.note, when: up.when || 'now', word: up.line, timed: true });
       continue;
     }
     if (up.tone && !up.key) add({ ...base, from: today, to: today, tone: up.tone, title: up.todo, check: up.check, when: 'now', word: up.line });

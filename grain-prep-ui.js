@@ -1,13 +1,15 @@
 // The grain drawer's chronological record and its one next action.
-import { R, potWater } from './route.js';
+import { R } from './route.js';
 import { escape } from './journal.js';
 import { countdown, grainPrepActive, grainPrepCheck, grainPrepDue, grainPrepHydration, grainPrepLabels, localMoment, momentText } from './grain-prep.js';
 
 const fmt = n => new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(n);
 const mass = n => fmt(n) + ' g';
+// Under the box for the cooker's water, a size to a line, as the numbers you would type.
+const potHint = [['8-quart', R.pot.big], ['6-quart', R.pot]].map(([size, pot]) => `Instant Pot ${size}: ${pot.waterMl}`).join('<br>');
 const deviceNames = { canner: '15 psi pressure canner', electric: 'Electric pressure cooker (trial)', other: 'Other pressure cooker' };
 const field = (label, html, help = '') => `<label class="gp-field"><span>${label}</span>${html}${help ? '<small>' + help + '</small>' : ''}</label>`;
-const num = (name, label, placeholder, min, max, step = 'any') => field(label, `<input type="number" name="${name}" required min="${min}" max="${max}" step="${step}" inputmode="decimal" placeholder="${placeholder}">`);
+const num = (name, label, placeholder, min, max, step = 'any', help = '') => field(label, `<input type="number" name="${name}" required min="${min}" max="${max}" step="${step}" inputmode="decimal" placeholder="${placeholder}">`, help);
 const when = (label, earlier) => field(label, `<input type="datetime-local" name="at" required value="${localMoment()}" min="${localMoment(earlier)}" max="${localMoment()}">`);
 export const clockSpan = due => Number.isFinite(due) ? `<span class="gp-grain-clock" data-grain-due="${due}">${countdown(due)}</span>` : '';
 const stat = ([label, value]) => `<div><dt>${label}</dt><dd>${escape(String(value))}</dd></div>`;
@@ -69,9 +71,9 @@ export function grainPrepPanel(grow) {
       ${when('Drained and weighed at', prep.soakedAt)}`;
   } else if (prep.phase === 'drained') {
     action = 'grain-cook'; title = 'Record pressure hold started';
-    fields = `<p>Load compatible jars or bags according to their instructions. Check headspace, venting and the appliance manual. Record the water in the cooker separately from the excess soak water. In the Instant Pot Pro, use ${potWater}.</p>
+    fields = `<p>Load compatible jars or bags according to their instructions. Check headspace, venting and the appliance manual. Record the water in the cooker separately from the excess soak water.</p>
       ${field('Equipment used', '<select name="device" required><option value="">Choose equipment</option>' + Object.entries(deviceNames).map(([key, name]) => `<option value="${key}">${name}</option>`).join('') + '</select>')}
-      <div class="gp-pair">${num('cookMinutes', 'Planned hold (minutes)', 'Actual setting', 1, 600, 1)}${num('potWaterMl', 'Inner-pot water (mL)', 'Actual amount', 0.1, 100000)}</div>
+      <div class="gp-pair">${num('cookMinutes', 'Planned hold (minutes)', 'Actual setting', 1, 600, 1)}${num('potWaterMl', 'Inner-pot water (mL)', 'Actual amount', 0.1, 100000, 'any', potHint)}</div>
       ${when('When the pressure hold began', prep.drainedAt)}
       <p class="help">The plan’s dedicated canner protocol is ${R.grainJar.cannerMinutes} min at 15 psi for quart jars. An electric pressure cooker’s grain cycle is experimental. Use the model’s manual; this timer does not establish sterilization or a safe water reserve. <a href="#calculators/grain-pressure">Pressure guide</a></p>`;
   } else if (prep.phase === 'cooking') {

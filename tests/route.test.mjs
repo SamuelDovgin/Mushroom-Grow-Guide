@@ -42,10 +42,11 @@ test('the Instant Pot’s water clears the maker’s minimum in both sizes, and 
   const { renderPage } = await import('../pages.js');
   const { withDefaults } = await import('../journal.js');
   const { taskText } = await import('../today.js');
-  const { brothSteps, prepSteps } = await import('../planner-recipes.js');
+  const { brothSteps, prepSteps, recipesView } = await import('../planner-recipes.js');
   for (const page of ['plan', 'cards', 'recipes', 'starter-lab', 'calculators']) assert.ok(renderPage(page, withDefaults()).includes(potWater), page);
   assert.ok(taskText.pot[1].includes(potWater), 'the run sheet');
   assert.ok(brothSteps.some(step => step.includes(potWater)), 'the planner’s broth steps');
+  for (const id of ['agar', 'broth']) assert.ok(recipesView().split('id="batch-recipe-').find(card => card.startsWith(`${id}"`)).includes(potWater), `the planner’s ${id} recipe`);
   assert.ok(prepSteps({ method: 'Liquid culture jar', role: 'jarA' }).some(([, step]) => step.includes(potWater)), 'a broth jar’s prep steps');
   // A cracked jar has a row that reads the crack, and the pot steps point to it.
   assert.ok(renderPage('fix', withDefaults()).includes('id="fix-jars-cracked"'));

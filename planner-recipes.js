@@ -52,7 +52,7 @@ const woodSteps = species => [
 export const brothSteps = [
   'Stir the malt into warm distilled water until no clumps remain. Filtered lid finger-tight, foil over it.',
   `Instant Pot: the jar on the rack, water under it (${potWater}). ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
-  `Leave it ${R.broth.clearCheckDays} days at room temperature. Use it only if it stays clear.`
+  `Cool the jar on a towel, then leave it ${R.broth.clearCheckDays} days at room temperature. Use it only if it stays clear.`
 ];
 // The two broth jars: [name, what it is for, its amounts].
 const brothJars = [
@@ -66,12 +66,15 @@ const brothWhy = [
   `Jar A is your backup: it starts a new Jar B if that one goes bad. Both are ${R.broth.maltPercent}% malt, so the extra ${R.broth.jarB.waterMl - R.broth.jarA.waterMl} mL in Jar B doesn’t matter. Either amount works in either jar.`,
   `It should look low: just under half of a ${R.broth.jarOz} oz jar, or under a quarter of a quart jar. That’s plenty, since a grain jar takes only ${R.syringeDay.grainMl} mL.`
 ].map(words => `<p class="gp-why">${together(words)}</p>`).join('');
-// What goes in each broth jar, for the board's Liquid culture lane, so the recipe is in view before there is a jar.
+// What goes in each broth jar and in the pot under it, for the board's Liquid culture lane, so both are in view before
+// there is a jar.
 export const brothTable = () => `<div class="gp-jars"><table><caption>Broth for one jar</caption>
     <thead><tr><td></td><th scope="col">Distilled water</th><th scope="col">Light dry malt extract</th></tr></thead>
     <tbody>${brothJars.map(([name, job, jar]) => `<tr><th scope="row">${name}<small>${job}</small></th><td>${jar.waterMl} mL</td><td>${jar.maltG} g</td></tr>`).join('')}</tbody></table>
     ${brothWhy}
-    <a href="#grows/recipe-broth">How to make it</a></div>`;
+    <table><caption>Water in the Instant Pot, under the rack</caption>
+    <tbody>${[['8-quart', R.pot.big], ['6-quart', R.pot]].map(([name, pot]) => `<tr><th scope="row">${name}</th><td>${pot.waterMl} mL</td></tr>`).join('')}</tbody></table>
+    <a href="#grows/recipe-broth">How to make it</a> <a href="#fix/jars-cracked">If a jar cracks</a></div>`;
 
 // Each card: [id, title, its picture, the ratio in words, [the size box's label, its start, lowest, highest, step], what
 // the size makes, the steps, [link, its words], anything to say under the amounts].
@@ -96,7 +99,7 @@ const cards = [
       ['Distilled water', mL(value * dishMl)], ['Light dry malt extract', `${oneDigit.format(value * dishMl * R.agar.percent / 100)} g`], ['Agar powder', `${oneDigit.format(value * dishMl * R.agar.percent / 100)} g`], ['In each dish', 'about 20 mL']
     ]), [
       `Stir it together in ${inWords(R.agar.jars)} pint jars, foil on top.`,
-      `Instant Pot, ${R.pot.setting}, ${R.pot.minutes} minutes, natural release.`,
+      `Instant Pot: the jars on the rack, water under it (${potWater}). ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
       'Pour in the still-air box once a jar is comfortable to hold.',
       `Leave the dishes closed ${R.pot.controlDays} days and throw out any that grow.`
     ], ['#starter-lab/agar', 'Pour your own dishes']],
