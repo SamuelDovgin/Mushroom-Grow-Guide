@@ -78,7 +78,7 @@ for (const [what] of addKinds) sheet(`Add ${what}`, () => addSheet(state, what))
 // Rendered text and ids.
 const drawn = [...Object.entries(html), ...Object.entries(sheets).map(([name, body]) => [`grows (${name})`, html.grows + body])];
 for (const [route, page] of drawn) {
-  for (const bad of ['undefined', 'NaN', '[object Object]', 'Invalid Date']) if (page.includes(bad)) fail('text', `#${route} shows “${bad}”`);
+  for (const bad of ['undefined', 'NaN', '[object Object]', 'Invalid Date', '${']) if (page.includes(bad)) fail('text', `#${route} shows “${bad}”`);
   const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dupes.length) fail('ids', `#${route} repeats id ${[...new Set(dupes)].join(', ')}`);

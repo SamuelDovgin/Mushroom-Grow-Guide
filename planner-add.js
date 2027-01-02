@@ -11,6 +11,7 @@ import { bankArt, otherArt, stepArt } from './planner-art.js';
 import { fillButton, labelInput, labelRow } from './planner-labels.js';
 import { addDefaults, nextBagName } from './planner-moves.js';
 import { brothSteps } from './planner-recipes.js';
+import { addGuide, guideBlock } from './planner-guides.js';
 import { hasValue, together, unitWord } from './planner-words.js';
 import { localMoment, momentText } from './grain-prep.js';
 import { suggestPlateLabels, suggestVaultLabels, vaultIdentity } from './planner-labels.js';
@@ -150,7 +151,6 @@ const forms = {
       <div class="gp-mix-line"><p><strong>${v.role === 'jarA' ? 'Jar A' : v.role === 'jarB' ? 'Jar B' : 'Working jar'} recipe</strong></p>
         <p><strong>${recipe.waterMl} mL distilled water + ${recipe.maltG} g light dry malt extract</strong> for one jar with a filtered injection-port lid.</p>
         ${v.step === 'inoculated' ? '' : `<ol class="gp-steps">${brothSteps.map(step => `<li>${together(step)}</li>`).join('')}</ol>`}
-        <p><a href="#starter-lab/broth">Full broth prep</a></p>
       </div>
       ${choices('Where is it?', 'step', [['prep', 'Broth made', 'Or making it today'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}
       ${brothSourceFields(state, { selected: v.source, sourceNote: v.sourceNote, extra: 'gp-if-inoculated' })}
@@ -226,7 +226,8 @@ export function addSheet(state, what = '', preset = {}, values = null) {
   const v = values ?? addDefaults(state, what, preset, today);
   return {
     kicker, title, art: art(),
-    body: `<form class="gp-form" data-form="add" data-what="${what}"><input type="hidden" name="what" value="${what}">
+    body: `${guideBlock(addGuide(what, v))}
+    <form class="gp-form" data-form="add" data-what="${what}"><input type="hidden" name="what" value="${what}">
       ${forms[what](state, v, today)}
       <div class="gp-form-end"><button class="button" type="submit">Add to the board</button></div>
     </form>`

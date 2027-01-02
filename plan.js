@@ -68,7 +68,8 @@ const pasteurizeOptions = [
   ['Wood chips, hot soak', 'UW–Madison', 'Hot tap water plus 2 gallons of boiling water over 5–6 lb of chips, 12–24 hours, then drained.', 'The extension’s own bucket recipe.', 'More to soak and drain than pellets.', ['bucket']]
 ];
 
-// The steps. when: the day label on the one clock.
+// The steps. when: the day label on the one clock. A line of todo written [id, words] can be linked to by itself, as
+// #plan/<step>-<id>; the grow planner does (planner-guides.js).
 const steps = [
   { id: 'order', icon: 'box', when: 'Before day 1', title: 'Place the first order',
     what: `Your ${R.parent.name.toLowerCase()} kit is already bought. One more order covers the bench, the vault, the broth jars and the first bucket.`,
@@ -84,11 +85,11 @@ const steps = [
   { id: 'kit', icon: 'mushrooms', when: `Days 1–${day.kitpick}`, title: 'Fruit the kit',
     what: `The ${R.parent.kitName} teaches the fruiting half while the bench gets ready, and its first young mushroom becomes your culture.`,
     todo: () => [
-      `Day 1: take off the box’s perforated panel, cut an X in the bag, lift the flaps and scratch the white surface lightly with a fork. Soak the bag face down for ${R.kit.soakHours} hours.`,
-      `Back in its box in indirect light, away from where you sleep. Mist under the flaps twice a day, ${R.kit.sprays} sprays each time.`,
-      `Pins appear ${R.kit.pinWeek} after the soak. Leave the firmest young cluster for clone day, about day ${day.clone}, before its caps flatten.`,
-      `Harvest the rest by twisting clusters off at the base when the caps are ${R.kit.capIn} inches across. Weigh them and log the pick in the grow planner.`,
-      'Then repeat the set-up on the other side of the bag for a bonus crop.',
+      ['open', `Day 1: take off the box’s perforated panel, cut an X in the bag, lift the flaps and scratch the white surface lightly with a fork. Soak the bag face down for ${R.kit.soakHours} hours.`],
+      ['mist', `Back in its box in indirect light, away from where you sleep. Mist under the flaps twice a day, ${R.kit.sprays} sprays each time.`],
+      ['pins', `Pins appear ${R.kit.pinWeek} after the soak. Leave the firmest young cluster for clone day, about day ${day.clone}, before its caps flatten.`],
+      ['pick', `Harvest the rest by twisting clusters off at the base when the caps are ${R.kit.capIn} inches across. Weigh them and log the pick in the grow planner.`],
+      ['again', 'Then repeat the set-up on the other side of the bag for a bonus crop.'],
       'Cooler air gives darker, slower mushrooms and warmer air lighter, faster ones; a cabinet with no air gives long, thin stems.'],
     done: 'Pins in about a week and a first crop in about ten days.', ifNot: ['#fix/fruiting', 'No pins, dry caps, long stems'],
     ev: ['guidance', 'The kit’s booklet: soak, mist twice a day, pins in about a week, harvest at 1–2 inch caps. The effects of light, air and temperature match the oyster literature.', 'Kit timings vary with the room. Buyers report some kits arriving dry or already pinning inside the bag.', ['roots', 'pleurotusFactors', 'co2Shape', 'sporeAllergy']],
@@ -154,7 +155,7 @@ const steps = [
     todo: () => [
       `Jar A (${R.broth.jarA.waterMl} mL of broth) starts at the banking session from a square of the clean plate. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
       `About day ${day.jarb}, move a few mL of Jar A into Jar B (${R.broth.jarB.waterMl} mL) with a sterile syringe. Jar B is what you inject into grain.`,
-      `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`,
+      ['renew', `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`],
       'Optional: before a new Jar B feeds grain jars, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain jars themselves are the test.',
       'Never refill Jar A from Jar B.',
       'Open Jar B in the grow planner and tap “Inoculated”, “Mark grown” once it has, and “Used up” when a new Jar B replaces it. Its tile says when that is due.'],
@@ -176,11 +177,11 @@ const steps = [
     todo: () => [
       `Weigh out the recommended dry rye: ${grams(recommendedGrainFor(spawnG(oyster)))} for each ${oysterName} bucket and ${grams(recommendedGrainFor(spawnG(lion)))} for each ${lionName} bucket. The calculated minimums are ${grams(dryGrainFor(spawnG(oyster)))} and ${grams(dryGrainFor(spawnG(lion)))}; rounding up leaves a small allowance. Weigh out ${grams(spawnG(oyster))} and ${grams(spawnG(lion))} of clean colonized spawn for the respective buckets. <a href="#calculators/grain">Grain jar hydration</a>`,
       `A quart jar takes about ${G.quartRyeMinG}–${G.quartRyeMaxG} g of dry rye, so that is ${jarsInWords(ryeJars(oyster))} for a ${oysterName} bucket and ${jarsInWords(ryeJars(lion))} for a ${lionName} bucket. Add one more jar, with its own rye, for the control.`,
-      `Soak whole rye about ${G.soakHours} hours, simmer it ${G.simmerMin} minutes, then drain it and let the surface dry. Fill quart jars to ${G.headroomIn} inches below the rim and fit filtered lids with an injection port.`,
-      `Vent the canner as its manual says, then hold 15 psi for ${G.cannerMinutes} minutes, up to ${G.cannerQuarts} quarts a load. Let the pressure fall on its own before you open it.`,
-      'Let the jars cool to room temperature. Leave one uninoculated as the control: if it grows anything, the whole load failed.',
-      `In the still-air box, wipe each port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`,
-      `Keep the jars at ${R.grain.colonizeF} °F; heat stress makes green mold more likely. When they are ${R.grain.massage}, shake each jar to spread it. They are ready when fully white, about ${R.grain.weeks} weeks after inoculating.`,
+      ['soak', `Soak whole rye about ${G.soakHours} hours, simmer it ${G.simmerMin} minutes, then drain it and let the surface dry. Fill quart jars to ${G.headroomIn} inches below the rim and fit filtered lids with an injection port.`],
+      ['cook', `Vent the canner as its manual says, then hold 15 psi for ${G.cannerMinutes} minutes, up to ${G.cannerQuarts} quarts a load. Let the pressure fall on its own before you open it.`],
+      ['cool', 'Let the jars cool to room temperature. Leave one uninoculated as the control: if it grows anything, the whole load failed.'],
+      ['inoculate', `In the still-air box, wipe each port with alcohol and inject ${R.syringeDay.grainMl} mL of Jar B.`],
+      ['shake', `Keep the jars at ${R.grain.colonizeF} °F; heat stress makes green mold more likely. When they are ${R.grain.massage}, shake each jar to spread it. They are ready when fully white, about ${R.grain.weeks} weeks after inoculating.`],
       'In the grow planner, tap ＋ under Grain spawn the day you start the soak and add the jars as “Cooking or cooling”: opening their tile gives this prep as a checklist. Tap “Inoculated” once they have their Jar B, “Shook it” after the shake and “Fully white” when they are ready. The tile takes Jar B as their source and counts the transfer for you.'],
     done: 'Fully white grain with no green, and a control jar that stayed clean.', ifNot: ['#fix/grain', 'A jar that stalls or turns green'],
     ev: ['guidance', `The soak, simmer and headroom follow UF/IFAS and GroCycle, and GroCycle runs quart jars ${G.cannerMinutes} minutes at 15 psi. The rye a quart jar takes comes from two sellers’ guides, Out-Grow and Magic Mycology. A 2017 study found green mold infects heat-stressed oyster mycelium more easily, hence the cool range.`, 'Your canner and this rye haven’t been tested together, which is what the control jar checks. Colonization time varies with strain and temperature.', ['ufSpawn', 'grocycleGrain', 'outGrowGrainJars', 'magicMycologyGrain', 'nchfpVent', 'greenMoldHeat']],
@@ -270,7 +271,7 @@ const steps = [
 function evidence(step, tested) {
   const [label, text, limits, keys] = step.ev;
   const trial = step.trial ? templateById[step.trial] : null;
-  return `<details class="plan-ev"><summary>${pill(label)}${tested ? `<span class="ev ev-tested">Tested here: ${tested}</span>` : ''}<span>Evidence and limits</span></summary>
+  return `<details class="plan-ev" id="plan-${step.id}-why"><summary>${pill(label)}${tested ? `<span class="ev ev-tested">Tested here: ${tested}</span>` : ''}<span>Evidence and limits</span></summary>
     <dl class="stage-evidence"><div><dt>Evidence</dt><dd>${text}</dd></div><div><dt>Limits</dt><dd>${limits}${trial ? ` <a href="#trials/${step.trial}">The trial that would answer it: ${trial[1]}</a>` : ''}</dd></div></dl>
     ${sourcesLine(...keys)}</details>`;
 }
@@ -283,6 +284,7 @@ function fixList(stepId) {
 }
 
 function stepHtml(step, n, tested) {
+  const line = item => Array.isArray(item) ? `<li id="plan-${step.id}-${item[0]}">${item[1]}</li>` : `<li>${item}</li>`;
   const ruleChips = (step.rules ?? []).map(id => `<a class="rule-chip" href="#plan/rules">${ruleById[id][1]}</a>`).join('');
   return `<details class="lab-card plan-card" id="plan-${step.id}">
     <summary>
@@ -291,7 +293,7 @@ function stepHtml(step, n, tested) {
       <span class="lab-open" aria-hidden="true">Show the steps</span>
     </summary>
     <div class="lab-detail plan-card-body">
-      <ul class="sg-todo">${step.todo().map(item => `<li>${item}</li>`).join('')}</ul>
+      <ul class="sg-todo">${step.todo().map(line).join('')}</ul>
       ${ruleChips ? `<p class="plan-rules-inline" aria-label="Rules for this step">${ruleChips}</p>` : ''}
       <dl class="plan-check"><div><dt>Done looks like</dt><dd>${step.done}</dd></div><div><dt>If not</dt><dd><a href="${step.ifNot[0]}">${step.ifNot[1]}</a></dd></div></dl>
       ${fixList(step.id)}

@@ -253,7 +253,7 @@ test('History has what is finished, used up and lost, newest first, with what ea
 });
 
 /* ---------- The drawer ---------- */
-test('a batch’s drawer leads with where it stands and one thing to do, then its stages, labels, dates, recipe and history', () => {
+test('a batch’s drawer leads with where it stands, how to do its stage and one thing to do, then its stages, labels, dates, recipe and history', () => {
   const state = withDefaults(), grain = put(state, 'grain', { step: 'inoculated' }, { date: day(-7), count: '2' });
   const sheet = drawer(state, grain), body = sheet.body;
   assert.deepEqual([sheet.kicker, sheet.title], ['Grain spawn · Colonizing', grain.name]);
@@ -263,11 +263,11 @@ test('a batch’s drawer leads with where it stands and one thing to do, then it
   assert.match(body, /<form class="gp-move is-primary" data-form="move" data-id="[^"]+" data-action="shaken">/);
   // Each step has the day it happened, today unless you change it, and never before it was inoculated.
   assert.ok(body.includes(`<input type="date" name="date" value="${today}" min="${day(-7)}" max="${today}" required`));
-  const parts = ['class="gp-do"', 'class="gp-stages"', '<h3>Look for</h3>', '<h3>Labels ', '<h3>Timeline</h3>', 'Recipe and weights', 'Where it came from', 'Edit, notes or delete'];
+  const parts = ['class="gp-sum', 'class="gp-guide"', 'class="gp-do"', 'class="gp-stages"', '<h3>Look for</h3>', '<h3>Labels ', '<h3>Timeline</h3>', 'Recipe and weights', 'Where it came from', 'Edit, notes or delete'];
   const places = parts.map(part => body.indexOf(part));
   assert.ok(places.every(place => place >= 0), JSON.stringify(places));
   assert.deepEqual(places, [...places].sort((a, b) => a - b));
-  assert.match(body, /<li aria-current="step"><span[\s\S]*?<\/span><span>Colonizing<\/span><\/li>/);
+  assert.match(body, /<li aria-current="step"><a href="#plan\/grain-shake"><span[\s\S]*?<\/span><span>Colonizing<\/span><\/a><\/li>/);
   // How each one is doing, and a box for what you wrote on it, with a label you could write showing faintly.
   assert.deepEqual([...body.matchAll(/<b class="gp-tag">([^<]+)<\/b><select data-unit="(\d)"[\s\S]*?<\/select><input data-own="(\d)"/g)].map(match => match.slice(1)), [['GR1', '1', '1'], ['GR2', '2', '2'], ['Control', '0', '0']]);
   assert.ok(body.includes(`placeholder="${R.parent.code} · GR1 · ${day(-7)}" value=""`), 'the guide’s own label');
@@ -337,7 +337,7 @@ test('something late says so, and where to look for why', () => {
   const kit = batch('k', 'Ready-to-fruit kit', 'Pinning', { name: 'Kit', started: day(-(R.kit.pinDays[1] + 1)) });
   const state = withDefaults({ version: 1, grows: [kit] }), body = drawer(state, kit).body;
   assert.match(plain(body), new RegExp(`Late Pins due by ${say(day(-1))}`));
-  assert.match(body, /Not going to plan\? Fix a problem: <a href="#fix\/fruiting">/);
+  assert.match(body, /<li class="is-fix is-late"><a href="#fix\/fruiting"><small>Not going to plan\?<\/small>/);
   const plate = batch('p', 'Agar plates', 'Colonizing', { role: 'restart', started: day(-7 * R.bank.reviveWeeks) });
   assert.match(drawer(state, plate).body, /<a href="#fix\/vault-norevive">/);
 });

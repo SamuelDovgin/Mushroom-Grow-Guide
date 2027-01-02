@@ -1,8 +1,9 @@
-// The drawer a tile on the grow planner opens. For a batch: where it stands, the one thing to do next, its stages in
-// pictures, what to look for, what you wrote on each container and how it is doing, its timeline, its harvest while it
-// fruits, its recipe, and at the bottom its history and Edit form. For a vault entry: its tubes by number, what you wrote
-// on each, to plate or use one, and its checks. planner-app.js shows these in the sheet and saves a label as you type it;
-// the forms are saved by planner-moves.js (data-form "move" and "tube") and journal.js ("harvest", "weigh" and "grow").
+// The drawer a tile on the grow planner opens. For a batch: where it stands, the pages that explain its stage
+// (planner-guides.js), the one thing to do next, its stages in pictures, what to look for, what you wrote on each
+// container and how it is doing, its timeline, its harvest while it fruits, its recipe, and at the bottom its history
+// and Edit form. For a vault entry: its tubes by number, what you wrote on each, to plate or use one, and its checks.
+// planner-app.js shows these in the sheet and saves a label as you type it; the forms are saved by planner-moves.js
+// (data-form "move" and "tube") and journal.js ("harvest", "weigh" and "grow").
 import { R } from './route.js';
 import { grainPrepActive, localMoment } from './grain-prep.js';
 import { grainPrepPanel } from './grain-prep-ui.js';
@@ -15,11 +16,12 @@ import {
 } from './planner-model.js';
 import { stepArt, tubeArt } from './planner-art.js';
 import { brothSourceFields } from './planner-add.js';
+import { batchGuide, guideBlock, stagePage, vaultGuide } from './planner-guides.js';
 import { fillButton, labelInput, labelRow, shortTags, vaultLabelHint } from './planner-labels.js';
 import { batchRecipe, nextStepWords } from './planner-recipes.js';
 import { candidatesFor, earliest, undoWord } from './planner-moves.js';
 import {
-  awayText, bar, capital, cultureLine, dayText, entryWords, fixLink, fromText, hasValue, kindText, milestoneWhen, nextUp, ownName, pill, shelf, shortDate, sinceWords, together, vaultUp
+  awayText, bar, capital, cultureLine, dayText, entryWords, fromText, hasValue, kindText, milestoneWhen, nextUp, ownName, pill, shelf, shortDate, sinceWords, together, vaultUp
 } from './planner-words.js';
 
 export const laneNames = { vault: 'Vault', dishes: 'Petri dishes', broth: 'Liquid culture', grain: 'Grain spawn', blocks: 'Buckets & bags', fruiting: 'Fruiting' };
@@ -132,12 +134,14 @@ function actions(state, grow, up, today) {
 }
 
 /* ---------- Its stages, what to look for, its timeline ---------- */
-// The steps of its kind in pictures: the ones behind it, the one it is at ringed, and the ones ahead paler.
+// The steps of its kind in pictures, each a link to the page on it: the ones behind it, the one it is at ringed, and the
+// ones ahead paler.
 function stageStrip(grow) {
   const journey = journeyOf(grow);
   if (!journey) return '';
   const options = { role: grow.role, lion: Boolean(secondCode(grow)), method: grow.method, vessel: vesselOf(grow) };
-  return `<ol class="gp-stages" aria-label="Its stages">${journey.steps.map(({ key, label }, i) => `<li${i + 1 === journey.at ? ' aria-current="step"' : journey.at && i + 1 > journey.at ? ' class="is-later"' : ''}><span class="gp-pic sg-tokens" aria-hidden="true">${stepArt(kindOf(grow), key, options)}</span><span>${escape(label)}</span></li>`).join('')}</ol>`;
+  return `<div><ol class="gp-stages" aria-label="Its stages, each with its steps">${journey.steps.map((step, i) => `<li${i + 1 === journey.at ? ' aria-current="step"' : journey.at && i + 1 > journey.at ? ' class="is-later"' : ''}><a href="#${stagePage(grow, step)}"><span class="gp-pic sg-tokens" aria-hidden="true">${stepArt(kindOf(grow), step.key, options)}</span><span>${escape(step.label)}</span></a></li>`).join('')}</ol>
+    <p class="help">Tap a stage for how to do it.</p></div>`;
 }
 
 // What was recorded for a milestone against its window and target.
@@ -257,7 +261,7 @@ export function batchSheet(state, grow, today) {
     : `<p class="gp-big">${status.days === 0 ? `${capital(done)} today` : `${day}${since ? ` <small>since ${since}</small>` : ''}`}</p>
       ${up.line ? `<p class="gp-sum-next">${tones[up.tone] ?? ''} <strong>${escape(up.line)}</strong>${up.date && up.tone !== 'late' && up.date > today ? ` <span>${awayText(up.date, today)}</span>` : ''}</p>` : ''}
       <p><button class="gp-to-labels" type="button" data-own-go>Edit ${one ? 'label' : 'labels'}</button></p>`;
-  const late = !closed && up.tone && up.key ? replacing ? `<p class="gp-fix">${escape(up.check)}</p>` : `<p class="gp-fix">Not going to plan? Fix a problem: ${fixLink(up.key)}</p>` : '';
+  const old = replacing && !closed && up.tone ? `<p class="gp-fix">${escape(up.check)}</p>` : '';
   const tracked = kindOf(grow) === 'grain' && grow.grainPrep;
   const recipe = tracked ? '' : batchRecipe(state, grow), harvesting = harvest(grow, today);
   // Broth can't be inoculated until it has had its days to stay clear, so until then its drawer leads with the recipe.
@@ -269,10 +273,11 @@ export function batchSheet(state, grow, today) {
     title: escape(grow.name),
     body: `<p class="gp-sub">${[cultureLine(state, grow), escape(kindText(grow))].filter(Boolean).join(' · ')}</p>
     <div class="gp-sum is-${closed ? 'closed' : laneOf(grow)}">${shelf(grow, 4)}<div>${summary}</div></div>
+    ${guideBlock(batchGuide(grow, up))}
     ${tracked ? (grow.stage === 'Prep' ? section('Grain preparation', grainPrepPanel(grow)) : fold('grain-prep', 'Grain preparation log', grainPrepPanel(grow))) : ''}
     ${making ? section('Recipe', recipe) : ''}
     ${actions(state, grow, up, today)}
-    ${late}
+    ${old}
     ${harvesting && !closed ? section('Harvest', harvesting) : ''}
     ${closed ? '' : stageStrip(grow)}
     ${cues.length ? section('Look for', `<ul class="gp-cues">${cues.map(cue => `<li>${together(cue)}</li>`).join('')}</ul>`) : ''}
@@ -310,8 +315,9 @@ export function vaultSheet(state, entry, today) {
     body: `<p class="gp-sub">${[entry.code, 'P' + entry.generation, entry.strain, entryWords(entry)].filter(Boolean).map(escape).join(' · ')}</p>
     <div class="gp-sum is-vault"><div><p class="gp-big">${entry.left} of ${entry.count} left</p><p class="gp-sum-next">${tones[up.tone] ?? ''} <strong>${escape(up.line)}</strong>${up.date && up.date > today ? ` <span>${awayText(up.date, today)}</span>` : ''}</p></div></div>
     ${undo}
+    ${guideBlock(vaultGuide(entry, up))}
     ${tubes.length ? section(`Which ${one}?`, rack) : ''}
-    ${section('Checks', `<p>${escape(up.check)} A pass starts the clock again. <a href="#plan/prove">Prove the vault</a></p>
+    ${section('Checks', `<p>${escape(up.check)} A pass starts the clock again.</p>
       <dl class="gp-dates"><div><dt>${displayDate(nextCheck)}</dt><dd>Next check</dd></div><div><dt>${displayDate(renewBy)}</dt><dd>Re-bank by${today >= addMonths(renewBy, -2) ? ' ' + pill('Soon', 'due') : ''}</dd></div></dl>
       <div class="gp-do is-pair">${check('pass')}${check('fail')}</div>`)}
     ${others.length ? section('Also in this vault', `<ul class="gp-also">${others.map(item => `<li><a href="#grows/vault-${escape(item.id)}">${escape(capital(bankName(item)))}</a> · ${item.left} of ${item.count} left</li>`).join('')}</ul>`) : ''}

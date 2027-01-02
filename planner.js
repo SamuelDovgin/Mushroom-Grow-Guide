@@ -18,6 +18,7 @@ import { backupStatus, hasRecords, restorePick } from './backup.js';
 import { shortTags } from './planner-labels.js';
 import { laneNames } from './planner-drawer.js';
 import { brothTable, recipesView } from './planner-recipes.js';
+import { batchGuide, laneGuide, vaultGuide } from './planner-guides.js';
 import {
   awayText, bar, capital, cultureLine, dateOf, dayText, entryWords, isWide, jobOf, kindText, milestoneWhen, nextUp, plural, shelf, shelfWords, shortDate, shortWindow, sinceText, thenLine, together, vaultUp
 } from './planner-words.js';
@@ -195,22 +196,40 @@ function backupRow(state, today) {
 }
 
 /* ---------- The board ---------- */
+// The steps to do next for what is on each lane, to mark in its row of links: { lane: the steps' ids }.
+function stepsNext(state, statuses, today) {
+  const next = Object.fromEntries(laneKeys.map(key => [key, new Set()]));
+  for (const entry of state.bank ?? []) {
+    const up = vaultUp(entry, today);
+    if (up.key) next.vault.add(vaultGuide(entry, up).step);
+  }
+  for (const grow of state.grows ?? []) {
+    if (isClosed(grow)) continue;
+    const up = nextUp(state, grow, statuses.get(grow.id), today);
+    if (up.todo) next[laneOf(grow)].add(batchGuide(grow, up)?.step);
+  }
+  return next;
+}
+
 function board(state, statuses, today) {
   const ghosts = nextTiles(state, plannedBatches(state, today), today);
   const tiles = Object.fromEntries(laneKeys.map(key => [key, []]));
   tiles.vault = (state.bank ?? []).map(entry => vaultTile(entry, today));
   for (const grow of state.grows ?? []) if (!isClosed(grow)) tiles[laneOf(grow)].push(batchTile(state, grow, statuses.get(grow.id), today));
   const strip = laneKeys.map(key => `<a href="#grows/lane-${key}"><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt(key)}</span><span>${lanes[key][1]}</span>${tiles[key].length ? `<b>${tiles[key].length}</b>` : ''}</a>`).join('');
+  const next = stepsNext(state, statuses, today);
   const lane = key => {
     const [about, , what] = lanes[key];
     return `<section class="gp-lane is-${key}" id="batch-lane-${key}" aria-labelledby="gp-lane-${key}">
       <header><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt(key)}</span><div><h2 id="gp-lane-${key}">${laneNames[key]}</h2><p>${about}</p></div><b class="gp-count" aria-label="${tiles[key].length} here">${tiles[key].length}</b><a class="gp-lane-add" id="batch-add-${what}" href="#grows/add-${what}" aria-label="Add to ${laneNames[key].toLowerCase()}">＋</a></header>
+      ${laneGuide(key, laneNames[key], next[key])}
       ${key === 'grain' ? '<a class="button secondary gp-lane-start" href="#grows/add-grain">Start a grain soak</a>' : key === 'broth' ? brothTable() : ''}
       ${tiles[key].length ? `<div class="gp-tiles">${tiles[key].join('')}</div>` : ''}${ghosts[key] ?? ''}${tiles[key].length || ghosts[key] ? '' : '<p class="gp-empty">Nothing here yet.</p>'}
     </section>`;
   };
   return `<div class="gp-board-actions"><a class="button" href="#grows/add-grain"><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt('grain')}</span><span>Start a grain soak<small>24-hour timer · weigh · pressure cook</small></span></a><a class="button secondary" href="#grows/add-vault"><span class="gp-pic sg-tokens" aria-hidden="true">${laneArt('vault')}</span><span>Bank cultures<small>Suggested vial and slant labels</small></span></a></div>
     <nav class="gp-strip" aria-label="Lanes">${strip}</nav>
+    <p class="help gp-key">Tap a numbered step for how to do it. A dark one is next for something you have.</p>
     <div class="gp-lanes">${laneKeys.map(lane).join('')}</div>
     <p class="help">A dashed row is the next thing your route starts. Dates are planning windows from your <a href="#bucket-plan/yield">bucket handbook</a>, the kit’s booklet and the grain guides on <a href="#resources/grain">Sources</a>, so go by what you see. Growing something else? <a id="batch-add-other" href="#grows/add-other">Add it by hand</a>.</p>`;
 }

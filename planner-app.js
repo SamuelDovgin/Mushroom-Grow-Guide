@@ -15,7 +15,7 @@ import { countdown, grainPrepActive, grainPrepDue, localMoment } from './grain-p
 
 const toastSeconds = 12;
 // Whether an address opens the sheet, rather than a view, a lane, a day or a recipe on the page.
-const inSheet = anchor => Boolean(anchor) && !plannerViews.some(([key]) => key === anchor) && !/^(lane|day|recipe|plan)-/.test(anchor);
+export const inSheet = anchor => Boolean(anchor) && !plannerViews.some(([key]) => key === anchor) && !/^(lane|day|recipe|plan)-/.test(anchor);
 // What a choice in the Add form makes you choose again: another strain has another source, label and bucket.
 const resets = {
   strain: ['source', 'tube', 'name', 'count', 'bucket'], role: ['source', 'tube', 'count'], vessel: ['name', 'count'], bucket: ['count', 'strain', 'source'], source: ['tube', 'generation', 'sourcePlate'], step: []

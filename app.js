@@ -13,7 +13,7 @@ import { initEnergyPage } from './substrate-energy.js';
 import { addItems } from './cart.js';
 import { homePage } from './home.js';
 import { applyPlanAction } from './today.js';
-import { startPlanner } from './planner-app.js';
+import { inSheet, startPlanner } from './planner-app.js';
 import { growsAction } from './planner.js';
 import { refreshRecipe } from './planner-recipes.js';
 import { applyTrialAction } from './trials.js';
@@ -553,12 +553,15 @@ function reopenPlace() {
 
 // The page a link opened gets a button back to the page it was followed from. Moving around inside
 // that page keeps the button, one step further from the page it returns to.
-function markReturn(from, route) {
-  const sameRoute = from.route === route;
-  const carried = sameRoute && from.returnTo;
-  // Tapping around the planner opens its sheet and closes it again, so it leaves no button of its own.
-  const returnTo = carried ? { label: carried.label, steps: carried.steps + 1 }
-    : from.inText && !(sameRoute && route === 'grows') ? { label: sameRoute ? 'where you were' : navLabel(from.route), steps: 1 } : null;
+function markReturn(from, route, anchor) {
+  const sameRoute = from.route === route, onPlanner = sameRoute && route === 'grows';
+  // Tapping around the planner opens its sheet and closes it again, so it leaves no button of its own. A recipe opened
+  // from the sheet does: it closes the sheet, and the button, on the recipe alone, opens it again.
+  const fromSheet = onPlanner && inSheet(from.anchor) && Boolean(anchor?.startsWith('recipe-'));
+  const carried = sameRoute && !from.returnTo?.sheet && from.returnTo;
+  const returnTo = fromSheet ? { label: 'where you were', steps: 1, sheet: true }
+    : carried ? { label: carried.label, steps: carried.steps + 1 }
+    : from.inText && !onPlanner ? { label: sameRoute ? 'where you were' : navLabel(from.route), steps: 1 } : null;
   if (returnTo) history.replaceState({ ...history.state, returnTo }, '');
 }
 
@@ -664,7 +667,7 @@ window.addEventListener('hashchange', event => {
     showReturn();
     return;
   }
-  if (from) markReturn(from, route);
+  if (from) markReturn(from, route, anchor);
   showReturn();
   if (route === 'grows' && previousRoute === 'grows') {
     if (!planner.sync(anchor, from ?? { route, anchor: '', sheet: 0 }) && !anchor) toTop();

@@ -84,15 +84,16 @@ const journeys = {
   kit: ['Waiting for pins', 'Pinning', 'Fruiting', 'Resting']
 };
 // A batch's journey, for its card's pictures: its kind's steps, each { key, label } with the label as the reader sees
-// that stage ("Growing" for broth and plates), and the step it is at, counted from 1. 0 when it is at none of them: a
-// plate still in prep, a batch finished or lost, a stage its kind never uses, or a bucket saved at the legacy stage
-// 'Grain bag', from before grain jars were batches of their own: its card shows its grain growing, which is none of a
-// bucket's steps. Grain, broth or plates saved at that stage are growing. Null for a method with no journey.
+// that stage ("Growing" for broth and plates), and the phase for each part of a timed grain prep, and the step it is
+// at, counted from 1. 0 when it is at none of them: a plate still in prep, a batch finished or lost, a stage its kind
+// never uses, or a bucket saved at the legacy stage 'Grain bag', from before grain jars were batches of their own: its
+// card shows its grain growing, which is none of a bucket's steps. Grain, broth or plates saved at that stage are
+// growing. Null for a method with no journey.
 export function journeyOf(grow) {
   const kind = kindOf(grow);
   if (kind === 'grain' && grow.grainPrep) {
     const phases = Object.entries(grainPrepLabels);
-    const steps = [...phases.map(([, label]) => ({ key: 'prep', label })), { key: 'colonizing', label: 'Colonizing' }, { key: 'ready', label: 'Ready' }];
+    const steps = [...phases.map(([phase, label]) => ({ key: 'prep', phase, label })), { key: 'colonizing', label: 'Colonizing' }, { key: 'ready', label: 'Ready' }];
     const at = isClosed(grow) ? 0 : grow.stage === 'Prep' ? phases.findIndex(([phase]) => phase === grow.grainPrep.phase) + 1 : grow.stage === 'Ready' ? steps.length : phases.length + 1;
     return { steps, at };
   }

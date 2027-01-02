@@ -183,24 +183,22 @@ export function sinceText(grow, status, today) {
 // that hasn't grown goes straight to the vault's row for a vial that won't revive.
 const fixStage = { shake: 'grain', grain: 'grain', colonized: 'colonizing', control: 'jars', ready: 'jars', replace: 'jars', cleanup: 'plate', bank: 'plate', grown: 'plate' };
 const fixRows = { revive: ['vault-norevive', 'A vial that won’t revive'] };
-export function fixLink(key) {
-  const [id, title] = fixRows[key] ?? fixStages.find(([stage]) => stage === (fixStage[key] ?? 'fruiting'));
-  return `<a href="#fix/${id}">${title}</a>`;
-}
+export const fixFor = key => fixRows[key] ?? fixStages.find(([stage]) => stage === (fixStage[key] ?? 'fruiting'));
 
 /* ---------- The vault ---------- */
-// How a vault entry stands: { tone, status, line: the tile's words, todo, check, date }, by its next check, its re-bank,
-// or, while it has never been checked, the run sheet's day for proving it.
+// How a vault entry stands: { tone, status, line: the tile's words, todo, check, date, key }, by its next check, its
+// re-bank, or, while it has never been checked, the run sheet's day for proving it. key is the one it is at: 'check',
+// 'rebank', 'prove', or '' while it asks for nothing.
 export function vaultUp(entry, today) {
   const [tone, status, nextCheck, renewBy] = entryStatus(entry, today);
   const renewing = today >= addMonths(renewBy, -2);
   const unproven = !entry.lastCheck && entry.left > 0, proof = unproven ? proofDate(entry) : '';
   const piece = entry.type === 'slant' ? 'a scraping of one' : 'a plug from one';
   if (tone === 'due' || tone === 'late') {
-    return { tone, status, line: status, date: renewing ? renewBy : nextCheck, todo: renewing ? `Re-bank ${bankName(entry)}` : `Check ${bankName(entry)}`, check: `Plate ${piece} and see that it grows clean.` };
+    return { key: renewing ? 'rebank' : 'check', tone, status, line: status, date: renewing ? renewBy : nextCheck, todo: renewing ? `Re-bank ${bankName(entry)}` : `Check ${bankName(entry)}`, check: `Plate ${piece} and see that it grows clean.` };
   }
-  if (proof) return { tone: proof <= today ? 'due' : '', status: 'Not proven yet', line: proof <= today ? 'Plate one to prove it' : `Prove it about\u00a0${shortDate(proof, today)}`, date: proof, todo: `Prove ${bankName(entry)}`, check: `Plate ${piece} and see that it grows clean.` };
-  return { tone: '', status, line: entry.left > 0 ? `Next check ${shortDate(nextCheck, today)}` : 'None left', date: entry.left > 0 ? nextCheck : '', todo: `Check ${bankName(entry)}`, check: `Plate ${piece} and see that it grows clean.` };
+  if (proof) return { key: 'prove', tone: proof <= today ? 'due' : '', status: 'Not proven yet', line: proof <= today ? 'Plate one to prove it' : `Prove it about\u00a0${shortDate(proof, today)}`, date: proof, todo: `Prove ${bankName(entry)}`, check: `Plate ${piece} and see that it grows clean.` };
+  return { key: '', tone: '', status, line: entry.left > 0 ? `Next check ${shortDate(nextCheck, today)}` : 'None left', date: entry.left > 0 ? nextCheck : '', todo: `Check ${bankName(entry)}`, check: `Plate ${piece} and see that it grows clean.` };
 }
 export const entryWords = entry => (storageTypes[entry.type] ?? storageTypes.water)[0];
 

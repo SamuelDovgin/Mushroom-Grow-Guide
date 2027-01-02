@@ -15,7 +15,7 @@ import { cardIds } from './pages.js';
 import { bucketEntries, handbookRevisions, inWords } from './bucket-plan.js';
 
 const shortcuts = [
-  ['planner', 'Grow planner', 'Track every culture and bucket, including timed grain soaking, measured hydration, pressure cooking and cooling.', '#grows'],
+  ['planner', 'Grow planner', 'Track every culture and bucket, with each stage linked to its steps, its recipe and the research. Includes a timed grain soak, measured hydration, pressure cooking and cooling.', '#grows'],
   ['bucket', 'Bucket handbook', `Your living document for ${inWords(R.bucketPlan.buckets.length)} reusable ${R.bucketPlan.gallons}-gallon buckets: the recipe and every step to the last flush.`, '#bucket-plan'],
   ['chamber', 'Build the fruiting chamber', 'Cover a wire rack of its own for your buckets and humidify it: which enclosure, the build, the settings, the daily checks and the safety rules.', '#fruiting-chamber'],
   ['pot', 'Setup &amp; inventory', 'Check what you have and what to buy.', '#setup/current'],
