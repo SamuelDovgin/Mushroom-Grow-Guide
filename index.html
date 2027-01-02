@@ -10,6 +10,19 @@
   <link rel="icon" href="./assets/cap.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="./style.css">
+  <script>
+    // A phone keeps each of the site's files for up to ten minutes, so just after an update it can hold some old and some
+    // new. When those don't fit together nothing is drawn: fetch them all again, once, and open the page again.
+    addEventListener('load', () => {
+      if (document.querySelector('main h1')) return sessionStorage.removeItem('refetched');
+      if (sessionStorage.getItem('refetched')) return;
+      const files = performance.getEntriesByType('resource').map(file => file.name).filter(name => name.startsWith(location.origin) && /\.(js|css)$/.test(name));
+      Promise.all(files.map(file => fetch(file, { cache: 'reload' }))).then(() => {
+        sessionStorage.setItem('refetched', '1');
+        location.reload();
+      }, () => {});
+    });
+  </script>
   <script type="module" src="./app.js"></script>
 </head>
 <body>

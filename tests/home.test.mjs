@@ -80,3 +80,37 @@ test('home page: the bucket handbook card opens the topic grid and counts your f
   const logged = homePage(withDefaults({ grows }));
   assert.match(logged, /1 of 4 buckets in the planner · 410 g picked/);
 });
+
+test('a page that didn’t start, from files of two versions, fetches them again once and opens again', async () => {
+  const code = readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const site = 'https://lab.test', kept = new Map(), asked = [];
+  let drawn = false, online = true, reloads = 0;
+  const open = async () => {
+    let loaded;
+    new Function('addEventListener', 'document', 'sessionStorage', 'performance', 'location', 'fetch', code)(
+      (name, run) => { assert.equal(name, 'load'); loaded = run; },
+      { querySelector: () => drawn ? {} : null },
+      { getItem: key => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value), removeItem: key => kept.delete(key) },
+      { getEntriesByType: () => ['/app.js', '/style.css', '/assets/cap.png'].map(path => ({ name: site + path })).concat({ name: 'https://elsewhere.test/x.js' }) },
+      { origin: site, reload: () => { reloads += 1; } },
+      async (file, { cache }) => { asked.push([file, cache]); if (!online) throw new Error('offline'); }
+    );
+    loaded();
+    await new Promise(done => setTimeout(done));
+  };
+  // Offline, there is nothing newer to fetch, and the next time it opens it tries again.
+  online = false;
+  await open();
+  assert.deepEqual([asked.length, reloads, kept.size], [2, 0, 0]);
+  online = true;
+  asked.length = 0;
+  await open();
+  assert.deepEqual([asked, reloads], [[[site + '/app.js', 'reload'], [site + '/style.css', 'reload']], 1]);
+  // Still nothing: it stops there, so it can't go round and round.
+  await open();
+  assert.equal(reloads, 1);
+  // Once it starts, the next update gets its own try.
+  drawn = true;
+  await open();
+  assert.deepEqual([reloads, kept.size], [1, 0]);
+});
