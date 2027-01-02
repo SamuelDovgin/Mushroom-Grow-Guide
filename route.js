@@ -36,8 +36,8 @@ export const R = {
   },
   agar: { waterMl: 500, maltG: 10, agarG: 10, percent: 2, jars: 2, plates: '20–24', packPlates: 5 },
   broth: {
-    jarOz: 16, maxMl: 235, maltPercent: 3,
-    jarA: { waterMl: 200, maltG: 6 }, jarB: { waterMl: 225, maltG: 7 },
+    // One recipe for every jar, Jar A and Jar B alike (decided 2027-01-01).
+    jarOz: 16, maxMl: 235, maltPercent: 3, waterMl: 200, maltG: 6,
     growDays: '7–14', fridgeMonths: 4, clearCheckDays: 3
   },
   // Starting from a syringe instead of a clone: what the 10 mL syringe is split into, in one still-air-box session.
@@ -132,6 +132,9 @@ export const R = {
 // The water under the rack, for either size of Instant Pot Pro. Pages print this rather than one size's number.
 export const potWater = `${R.pot.big.waterMl} mL in the 8-quart, ${R.pot.waterMl} mL in the 6-quart`;
 
+// What goes in a broth jar, the same for Jar A and Jar B, as pages print it.
+export const brothWater = `${R.broth.waterMl} mL`, brothMalt = `${R.broth.maltG} g`;
+
 // The eight rules the plan opens with and repeats where they apply. [id, rule, why, source keys]
 export const rules = [
   ['plate', 'Grow it on a plate before you copy it', 'A plate shows contamination that broth hides. Every copy you bank inherits whatever the first plate carried, so only a clean edge gets copied.', ['labskills']],
@@ -223,7 +226,7 @@ export const firstOrder = [
   ]],
   ['Broth for Jar A and Jar B', 'now', [
     ['lc-lid', 1, 'Six filtered injection-port lids: one for each 16 oz jar and spares, so you can inject and draw without opening a jar.'],
-    ['malt', 1, 'Light dry malt extract: 6 g for Jar A, 7 g for Jar B, and the agar if you pour your own.'],
+    ['malt', 1, `Light dry malt extract: ${R.broth.maltG} g for each jar, and the agar if you pour your own.`],
     ['stir-plate', 1, 'Optional: stirs the broth, which spreads the mycelium and adds air. A daily swirl works too.']
   ]],
   ['The first bucket', 'now', [
@@ -256,18 +259,19 @@ export const guarded = [
   `${R.bank.vials} vials`, `${R.bank.vials} water vials`, `${R.pot.minutes} minutes on High`,
   potWater, `${R.pot.waterMl} mL of water in the pot`, `${R.bucket.pelletsLb} lb of plain hardwood pellets`,
   `${R.bucket.waterLb} lb (${R.bucket.waterGal} gallons) of boiling water`, `inject ${R.syringeDay.grainMl} mL`,
-  `${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g`, `${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g`,
+  `${R.broth.waterMl} mL distilled water + ${R.broth.maltG} g`,
   `${R.bucketPlan.oyster.holes} holes of ${R.bucketPlan.oyster.holeIn} inch`, `${R.bucketPlan.lion.holes} holes of ${R.bucketPlan.lion.holeIn} inch`,
   // Old values that disagreed with the route; they must not come back.
   '10–15 vials', '10–15 sterile water vials', '10–20 sealed vials', 'and two slants', 'Jar A (master)', 'Master liquid culture',
-  '30 minutes at 15 psi', 'four to seven weeks from injecting', 'mom jar', '6–8 side holes', '1–1½-inch hole saw'
+  '30 minutes at 15 psi', 'four to seven weeks from injecting', 'mom jar', '225 mL distilled water', '6–8 side holes', '1–1½-inch hole saw'
 ];
 
 // The decisions behind the values, newest first:
 // [date, decision, why, pages it shows on, date it was replaced if a later decision overrides it]
 export const decisions = [
+  ['2027-01-01', `Use one broth recipe for every jar: ${R.broth.waterMl} mL distilled water + ${R.broth.maltG} g light dry malt extract, for Jar A and Jar B alike. Every page that gives the recipe now gives just this one.`, `You asked what the point of two recipes was, and there wasn’t one. Jar B’s 225 mL and 7 g made the same ${R.broth.maltPercent}% malt broth, cut down from a larger first recipe. ${R.broth.waterMl} mL is still plenty, since a grain jar takes only ${R.syringeDay.grainMl} mL of Jar B. There are still two jars: Jar A is the backup that starts each new Jar B.`, ['grows', 'plan', 'starter-lab', 'cards', 'recipes']],
   ['2027-01-01', 'Link every stage of the Grow planner to the page that explains it. Each lane on the board has a row of its steps, with the one that is next filled in. A drawer opens with the step by step for its stage, then its recipe, bench card, research and Fix a problem, and each picture of its journey links to its own step. The Add forms lead with the same.', 'You asked for every stage to lead to the right step by step, with its recipe or more detail, so that the research gets used. The links carry no instructions of their own: the steps stay on the plan, the bench page and the bucket handbook, and a link lands on the line for that stage. A test follows every one of them.', ['grows', 'plan', 'starter-lab', 'bucket-plan']],
-  ['2027-01-01', `Keep ${R.broth.jarA.waterMl} mL of water in Jar A and ${R.broth.jarB.waterMl} mL in Jar B, and say beside the amounts what each jar is for, that the difference doesn’t matter, and how full a jar should look.`, `You asked what Jar A and Jar B mean, why they need different amounts, and whether that is enough liquid. They don’t need different amounts. Jar B started at 300 mL, as the jar you draw from, and was cut to ${R.broth.jarB.waterMl} mL so that a ${R.broth.jarOz} oz jar stays under half full; Jar A was ${R.broth.jarA.waterMl} mL from the first. Both are ${R.broth.maltPercent}% malt. Your jars are quarts, where either amount comes to under a quarter of the jar, and that is enough: a grain jar takes only ${R.syringeDay.grainMl} mL of Jar B.`, ['grows', 'starter-lab']],
+  ['2027-01-01', `Keep 200 mL of water in Jar A and 225 mL in Jar B, and say beside the amounts what each jar is for, that the difference doesn’t matter, and how full a jar should look.`, `You asked what Jar A and Jar B mean, why they need different amounts, and whether that is enough liquid. They don’t need different amounts. Jar B started at 300 mL, as the jar you draw from, and was cut to 225 mL so that a ${R.broth.jarOz} oz jar stays under half full; Jar A was 200 mL from the first. Both are ${R.broth.maltPercent}% malt. Your jars are quarts, where either amount comes to under a quarter of the jar, and that is enough: a grain jar takes only ${R.syringeDay.grainMl} mL of Jar B.`, ['grows', 'starter-lab'], '2027-01-01'],
   ['2027-01-01', `Put this much water under the rack for an Instant Pot Pro run: ${potWater}. The Grow planner’s board gives both sizes, under the broth recipe on its Liquid culture lane and in the row that says drained grain is ready to cook, and the form that records a grain cook has them at the water box. The plan, the pot card and the steps for broth and agar give them too. Fix a problem has a new row for a cracked jar, which reads the cause from the shape of the crack.`, `You wanted less than 1,000 mL in the 8-quart after a jar cracked, and the amount for the 6-quart too, in the app. The Pro’s manual sets the minimums at ${R.pot.big.minWaterMl} mL and ${R.pot.minWaterMl} mL. Both Instant Pot studies ran on 500 mL, the 2018 one in an 8-quart for up to 300 minutes, but neither says how much was left. The extra ${R.pot.big.waterMl - R.pot.big.minWaterMl} mL in the 8-quart is a reserve, a choice rather than a finding. No source turned up that blames the amount of water for a cracked jar: stovetop canners run with 2–3 inches of it.`, ['starter-lab', 'plan', 'cards', 'grows', 'calculators', 'fix']],
   ['2027-01-01', `Put the broth recipe on the Grow planner’s board. The Liquid culture lane lists the distilled water and light dry malt extract for Jar A and Jar B over a link to the steps, and the form that adds a broth jar gives those steps too. A new jar’s drawer opens on its recipe until the broth has had its ${R.broth.clearCheckDays} clear days, and the lane’s dashed row says when to make the broth by. The button beside Menu now opens the planner from every page, in place of Today.`, `You asked for Jar A’s recipe in the planner, and for the planner one tap away. The recipe was already there, but only in a form, on the Recipes tab and low in a jar’s drawer. The amounts are the same: ${R.broth.maltPercent}% malt. The row used to give the day the culture goes in, which left no time to see that the broth stays clear. Today is in the menu, under Grow.`, ['grows', 'today']],
   ['2027-01-01', `Send drained rye on to the pressure cook when its estimated moisture is ${R.grainJar.moistureMin}–${R.grainJar.moistureMax}%. When you record a batch’s drained weight, the Grow planner now says whether it is there, and what to do if it is too dry or too wet. The grain calculator says so too, and keeps your first soak-only batch.`, `You asked whether ${R.grainJar.soakResult.drainedG} g from ${R.grainJar.soakResult.dryG} g of dry rye was enough to move on. It is, at about 47.4% moisture, but the planner only said it was 14.3 g below target. That target is one weighed batch, not a limit. A seller’s guide gives 45–55%, and a 2014 study made spawn at 50 ± 3%, with its rye at 47.9% once cooked. The Mushroom Cultivator puts the best at 49–54%, so your jar is on the dry side of ideal. No trial turned up that compares drier and wetter jars.`, ['grows', 'calculators']],
@@ -308,7 +312,7 @@ export const decisions = [
   ['2026-12-01', 'Every new Jar A starts from a vault vial: vial, then a plate, then Jar A.', 'Keeps every working culture the same distance from the original culture. Slants are a second kind of backup, refreshed yearly, not the restart route.', ['plan', 'bank-log', 'culture-bank']],
   ['2026-12-01', `Bank ${R.bank.vials} water vials and ${R.bank.slants} slants, ${R.bank.reserve} vials held back for re-banking.`, `About ${R.bank.vialsPerYear} vials a year (four restarts and a spot check) lasts past the ${R.bank.renewYears}-year re-bank, and the cryovial pack holds 100.`, ['plan', 'bank-log', 'starter-lab']],
   ['2026-12-01', 'The 150-minute Instant Pot cycle is the routine, with a control plate, jar and vial in every run.', 'It killed spore indicators in two other Instant Pot models. No study has tested the Pro, so each run checks itself.', ['plan', 'starter-lab', 'cards']],
-  ['2026-12-01', `Broth is 3% light malt: ${R.broth.jarA.maltG} g in ${R.broth.jarA.waterMl} mL for Jar A, ${R.broth.jarB.maltG} g in ${R.broth.jarB.waterMl} mL for Jar B, each jar under half full.`, 'One recipe everywhere. North Spore’s 2% malt with yeast also works; no study ranks the two.', ['plan', 'starter-lab', 'learn']],
+  ['2026-12-01', 'Broth is 3% light malt: 6 g in 200 mL for Jar A, 7 g in 225 mL for Jar B, each jar under half full.', 'One recipe everywhere. North Spore’s 2% malt with yeast also works; no study ranks the two.', ['plan', 'starter-lab', 'learn'], '2027-01-01'],
   ['2026-12-01', `Syringe day splits the syringe: a drop on ${R.syringeDay.plates} bought plates, ${R.syringeDay.jarAMl} mL into Jar A, ${R.syringeDay.grainMl} mL into the grain bag, the rest kept cold.`, 'Plates check purity, the grain bag starts the first harvest, and the reserve covers a failed vault proof.', ['plan', 'cards'], '2026-12-02'],
   ['2026-12-01', 'Names: the vault is the water vials, backup slants are the slants, Jar A is the parent jar and Jar B the working jar.', '“Master” had meant three different things on different pages.', ['plan', 'culture-bank', 'starter-lab', 'learn']],
   ['2026-12-01', `Fruit at room temperature (${R.fruitF.room} °F); cooler is better for this strain.`, `The seller says Harbor Blue fruits best cool. Field & Forest lists its blue oyster at ${R.fruitF.seller} °F; a 2019 review puts the species optimum at ${R.fruitF.review} °F.`, ['plan', 'grow-methods']],

@@ -399,13 +399,12 @@ test('the broth row says when to make it by: its clear days before the vault is 
   assert.equal(row('broth'), 'Broth for Jar A Ready to start ＋ Add');
 });
 
-test('the Liquid culture lane has what goes in each broth jar and in the pot under it, with or without one on it, and a link to the steps', () => {
+test('the Liquid culture lane has the one broth recipe and the water for the pot under it, with or without a jar on it, and a link to the steps', () => {
   const state = withDefaults();
   for (const start of [() => {}, () => put(state, 'broth', { role: 'jarA' })]) {
     start();
     const html = page(state), words = plain(lane(html, 'broth'));
-    for (const [name, job, jar] of [['Jar A', 'The parent jar: only starts Jar B', R.broth.jarA], ['Jar B', 'The working jar: feeds your grain', R.broth.jarB]]) assert.ok(words.includes(`${name} ${job} ${jar.waterMl} mL ${jar.maltG} g`), words);
-    assert.match(words, /Distilled water Light dry malt extract/);
+    assert.ok(words.includes(`Broth for one jar Distilled water ${R.broth.waterMl} mL Light dry malt extract ${R.broth.maltG} g The same for both jars.`), words);
     assert.ok(words.includes(`Water in the Instant Pot, under the rack 8-quart ${R.pot.big.waterMl} mL 6-quart ${R.pot.waterMl} mL`), words);
     assert.match(lane(html, 'broth'), /<a href="#grows\/recipe-broth">How to make it<\/a> <a href="#fix\/jars-cracked">If a jar cracks<\/a>/);
     assert.equal(html.match(/class="gp-jars"/g).length, 1);
@@ -413,20 +412,16 @@ test('the Liquid culture lane has what goes in each broth jar and in the pot und
 });
 
 // A US quart is 946 mL, and the plan's jar is given in ounces of 29.57 mL.
-test('the board and the recipe say why there are two broth jars, and that so little broth is enough', () => {
-  const { jarA, jarB, jarOz, maltPercent } = R.broth, html = page(withDefaults());
+test('the board and the recipe say what each broth jar is for, and that so little broth is enough', () => {
+  const { waterMl, jarOz } = R.broth, html = page(withDefaults());
   for (const part of [lane(html, 'broth'), html.split('id="batch-recipe-broth"')[1].split('</section>')[0]]) {
     const words = plain(part);
-    assert.match(words, /Jar A is your backup: it starts a new Jar B if that one goes bad\./);
-    assert.ok(words.includes(`Both are ${maltPercent}% malt, so the extra ${jarB.waterMl - jarA.waterMl} mL in Jar B doesn’t matter.`), words);
+    assert.match(words, /The same for both jars\. Jar A is your backup: it only starts a new Jar B\. Jar B feeds your grain\./);
     assert.ok(words.includes(`just under half of a ${jarOz} oz jar, or under a quarter of a quart jar`), words);
   }
-  for (const { waterMl, maltG } of [jarA, jarB]) {
-    const ofPlanJar = waterMl / (jarOz * 29.57), ofQuart = waterMl / 946;
-    assert.ok(ofPlanJar > 0.4 && ofPlanJar < 0.5, `${waterMl} mL is ${ofPlanJar} of the plan’s jar`);
-    assert.ok(ofQuart > 0.2 && ofQuart < 0.25, `${waterMl} mL is ${ofQuart} of a quart jar`);
-    assert.equal(Math.round(100 * maltG / waterMl), maltPercent, 'the same strength');
-  }
+  const ofPlanJar = waterMl / (jarOz * 29.57), ofQuart = waterMl / 946;
+  assert.ok(ofPlanJar > 0.4 && ofPlanJar < 0.5, `${waterMl} mL is ${ofPlanJar} of the plan’s jar`);
+  assert.ok(ofQuart > 0.2 && ofQuart < 0.25, `${waterMl} mL is ${ofQuart} of a quart jar`);
 });
 
 test('a broth jar leads with its recipe until its clear days are up, and then with the step to record', () => {
@@ -436,10 +431,14 @@ test('a broth jar leads with its recipe until its clear days are up, and then wi
   assert.ok(recipe > 0 && recipe < step, 'made today');
   assert.ok(first > 0 && first < later, 'clear long enough to use');
   for (const jar of [fresh, waited]) assert.equal(drawer(state, jar).body.split('data-prep="mix"').length, 2, 'the recipe is there once');
-  assert.ok(plain(drawer(state, fresh).body).includes(`Stir ${R.broth.jarA.maltG} g of light malt into ${R.broth.jarA.waterMl} mL of distilled water`));
+  for (const role of ['jarA', 'jarB', '']) {
+    const words = plain(drawer(state, put(state, 'broth', { role })).body);
+    assert.ok(words.includes(`Stir ${R.broth.maltG} g of light malt into ${R.broth.waterMl} mL of distilled water`), role);
+    assert.ok(words.includes(`Distilled water ${R.broth.waterMl} mL Light dry malt extract ${R.broth.maltG} g`), role);
+  }
 });
 
-test('the broth form shows the selected role’s recipe and the same picker is available in a prepped jar', () => {
+test('the broth form shows the same recipe whichever jar is picked, and the same picker is available in a prepped jar', () => {
   const state = withDefaults({ bank: [{
     id: 'bank', type: 'water', code: R.parent.code, strain: oyster, generation: 2, banked: day(-20),
     count: 2, left: 1, log: [], labels: { 2: 'Fridge vial 2' }
@@ -450,8 +449,7 @@ test('the broth form shows the selected role’s recipe and the same picker is a
   ] });
   const opening = addSheet(state, 'broth').body;
   assert.match(opening, /name="role" value="jarB" checked/);
-  assert.ok(plain(opening).includes(`${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g light dry malt extract`));
-  assert.ok(plain(addSheet(state, 'broth', { role: 'jarA' }).body).includes(`${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract`));
+  for (const role of ['jarB', 'jarA', '']) assert.ok(plain(addSheet(state, 'broth', { role }).body).includes(`Broth recipe, the same for every jar ${R.broth.waterMl} mL distilled water + ${R.broth.maltG} g light dry malt extract for one jar`), role);
   for (const step of brothSteps) assert.ok(plain(opening).includes(plain(step)) && plain(view(page(state), 'recipes')).includes(plain(step)), step);
   const inoculated = addSheet(state, 'broth', { step: 'inoculated', source: 'bank:2' }).body;
   assert.doesNotMatch(inoculated, /class="gp-steps"/, 'a jar with culture in it is past making');

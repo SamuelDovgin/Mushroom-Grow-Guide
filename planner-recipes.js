@@ -3,7 +3,7 @@
 // recipe, with its prep steps to tick and the grams it was planned at beside the grams you weighed. Every number is
 // printed from route.js, or worked out from it by calc.js, so the planner, the handbook and the calculators agree. The
 // mix bars' three colors are fixed by what they stand for: wood or grain, water, spawn.
-import { R, potWater, sessions } from './route.js';
+import { R, brothMalt, brothWater, potWater, sessions } from './route.js';
 import { bucketMix, dryGrainFor, quartJarsFor } from './calc.js';
 import { escape, grams, numberInput } from './journal.js';
 import { inWords } from './bucket-plan.js';
@@ -54,23 +54,18 @@ export const brothSteps = [
   `Instant Pot: the jar on the rack, water under it (${potWater}). ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
   `Cool the jar on a towel, then leave it ${R.broth.clearCheckDays} days at room temperature. Use it only if it stays clear.`
 ];
-// The two broth jars: [name, what it is for, its amounts].
-const brothJars = [
-  ['Jar A', 'The parent jar: only starts Jar B', R.broth.jarA],
-  ['Jar B', 'The working jar: feeds your grain', R.broth.jarB]
-];
-// Why there are two, and whether that little broth is enough, wherever both amounts are given. Jar B's extra water is
-// left over from its first recipe, not something it needs (route.js, decided 2027-01-01). The fill is worded for the
+// What goes in a broth jar: one recipe for Jar A and Jar B (route.js, decided 2027-01-01).
+const brothAmounts = [['Distilled water', brothWater], ['Light dry malt extract', brothMalt]];
+// What each jar is for, and whether that little broth is enough, wherever the recipe is given. The fill is worded for the
 // plan's jar and for the quart jars that can stand in for it; tests/planner-page.test.mjs works both out.
 const brothWhy = [
-  `Jar A is your backup: it starts a new Jar B if that one goes bad. Both are ${R.broth.maltPercent}% malt, so the extra ${R.broth.jarB.waterMl - R.broth.jarA.waterMl} mL in Jar B doesn’t matter. Either amount works in either jar.`,
+  'The same for both jars. Jar A is your backup: it only starts a new Jar B. Jar B feeds your grain.',
   `It should look low: just under half of a ${R.broth.jarOz} oz jar, or under a quarter of a quart jar. That’s plenty, since a grain jar takes only ${R.syringeDay.grainMl} mL.`
 ].map(words => `<p class="gp-why">${together(words)}</p>`).join('');
-// What goes in each broth jar and in the pot under it, for the board's Liquid culture lane, so both are in view before
+// What goes in a broth jar and in the pot under it, for the board's Liquid culture lane, so both are in view before
 // there is a jar.
 export const brothTable = () => `<div class="gp-jars"><table><caption>Broth for one jar</caption>
-    <thead><tr><td></td><th scope="col">Distilled water</th><th scope="col">Light dry malt extract</th></tr></thead>
-    <tbody>${brothJars.map(([name, job, jar]) => `<tr><th scope="row">${name}<small>${job}</small></th><td>${jar.waterMl} mL</td><td>${jar.maltG} g</td></tr>`).join('')}</tbody></table>
+    <tbody>${brothAmounts.map(([name, amount]) => `<tr><th scope="row">${name}</th><td>${amount}</td></tr>`).join('')}</tbody></table>
     ${brothWhy}
     <table><caption>Water in the Instant Pot, under the rack</caption>
     <tbody>${[['8-quart', R.pot.big], ['6-quart', R.pot]].map(([name, pot]) => `<tr><th scope="row">${name}</th><td>${pot.waterMl} mL</td></tr>`).join('')}</tbody></table>
@@ -104,8 +99,8 @@ const cards = [
       `Leave the dishes closed ${R.pot.controlDays} days and throw out any that grow.`
     ], ['#starter-lab/agar', 'Pour your own dishes']],
   ['broth', 'Broth for Jar A and Jar B', () => stepArt('lc', 'ready'), `${R.broth.maltPercent} g light malt to every 100 mL of water`,
-    ['Water in the jar (mL)', R.broth.jarA.waterMl, 50, R.broth.maxMl, 5], value => amounts([
-      ['Distilled water', mL(value)], ['Light dry malt extract', `${oneDigit.format(value * R.broth.maltPercent / 100)} g`], ['Jar A', `${R.broth.jarA.waterMl} mL, ${R.broth.jarA.maltG} g`], ['Jar B', `${R.broth.jarB.waterMl} mL, ${R.broth.jarB.maltG} g`]
+    ['Water in the jar (mL)', R.broth.waterMl, 50, R.broth.maxMl, 5], value => amounts([
+      ['Distilled water', mL(value)], ['Light dry malt extract', `${oneDigit.format(value * R.broth.maltPercent / 100)} g`]
     ]), [
       ...brothSteps,
       `Inoculate it and keep it at ${R.grain.colonizeF} °F: ready in ${R.broth.growDays} days.`
@@ -170,9 +165,8 @@ export function prepSteps(grow) {
     ];
   }
   if (kind === 'lc') {
-    const broth = grow.role === 'jarA' || grow.role === 'jarB' ? R.broth[grow.role] : null;
     return [
-      ['mix', broth ? `Stir ${broth.maltG} g of light malt into ${broth.waterMl} mL of distilled water` : `Mix ${R.broth.maltPercent}% light malt broth, under ${R.broth.maxMl} mL a jar`],
+      ['mix', `Stir ${brothMalt} of light malt into ${brothWater} of distilled water`],
       ['lid', 'Fit the filtered lid for steam as its maker directs and keep the jar from sealing airtight'],
       ['cook', `Pot, on the rack, water under it (${potWater}): ${R.pot.minutes} minutes on High, then a ${R.pot.release}`],
       ['clear', `Leave it ${R.broth.clearCheckDays} days and check the broth stays clear`]
@@ -219,10 +213,7 @@ export function batchRecipe(state, grow) {
   else if (kind === 'grain') {
     const made = grainRecipe(state, grow);
     mix = amounts([['Dry rye', made ? `about ${g(made.recommendedRyeG)} for ${escape(grow.bucket)}` : `${range([G.quartRyeMinG, G.quartRyeMaxG])} a quart jar`], ['Culture', `${R.syringeDay.grainMl} mL of ${ownName(grow, 'Jar B')} each`]]);
-  } else {
-    const broth = R.broth[grow.role];
-    mix = amounts([['Distilled water', broth ? `${broth.waterMl} mL` : `under ${R.broth.maxMl} mL`], ['Light dry malt extract', broth ? `${broth.maltG} g` : `${R.broth.maltPercent} g per 100 mL`]]);
-  }
+  } else mix = amounts(brothAmounts);
   return `${mix}
     <h4>Prep steps <small>${done} of ${list.length} ticked</small></h4>
     <ul class="gp-prep">${list.map(([key, words]) => `<li><label><input type="checkbox" data-prep="${key}" data-id="${escape(grow.id)}"${ticked.has(key) ? ' checked' : ''}> <span>${together(words)}</span></label></li>`).join('')}</ul>

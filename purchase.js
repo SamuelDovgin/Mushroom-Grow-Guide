@@ -306,7 +306,7 @@ export function azureVersus() {
   const [malt, agar, gypsum] = ['malt', 'agar-powder', 'gypsum'].map(id => catalog.get(id));
   // Malt a year: a Jar A at each restart and a Jar B every one to two months.
   const jarBs = R.working.jarBMonths.split('–').map(months => 12 / Number(months)).sort((a, b) => a - b);
-  const brothG = jarBs.map(count => R.working.restartsPerYear * R.broth.jarA.maltG + count * R.broth.jarB.maltG);
+  const brothG = jarBs.map(count => (R.working.restartsPerYear + count) * R.broth.maltG);
   const [azureMalt, pails, pail, lid, pail5, lid5, azureAgar, azureGypsum] = ['malt', 'pails', 'pail', 'pail-lids', 'pail-5', 'pail-5-lid', 'agar', 'gypsum'].map(find);
   const big = withShipping(['pail-5', 'pail-5-lid']);
   // What the best buy saves against Azure with shipping.

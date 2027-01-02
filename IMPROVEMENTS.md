@@ -138,8 +138,7 @@ Every number below is already in [route.js](route.js) or the grain tool. The pla
 | Batch | Goes in | Comes out |
 |---|---|---|
 | Agar, one pour | 500 mL water, 10 g malt, 10 g agar | 20–24 plates |
-| Broth, Jar A | 200 mL distilled water, 6 g light malt | Grown out in 7–14 days |
-| Broth, Jar B | 225 mL distilled water, 7 g light malt | Grown out in 7–14 days; 3–5 mL doses each grain jar |
+| Broth, Jar A or Jar B | 200 mL distilled water, 6 g light malt | Grown out in 7–14 days; 3–5 mL of Jar B doses each grain jar |
 | Vault | 20 vials, each 1.2 mL water and 3 plugs | 20 stored copies |
 | Grain jars for one bucket | About 217 g dry rye in one quart jar for pearl oyster, about 290 g in two jars for lion's mane, and one more jar as the control; soaked 12 hours, simmered 10–20 minutes, 90 minutes at 15 psi | 375 g or 500 g of spawn |
 | Pearl oyster bucket | 1,000 g pellets, 1,500 g boiling water, 375 g spawn (15%) | 2,875 g packed; first flush 350–600 g, second 150–300 g, total 500–900 g |

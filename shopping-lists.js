@@ -5,7 +5,7 @@
 // A version: { id, name, short, summary, caveat, perBucket: [cents, words], groups }
 // A group: [title, tier ('now' | 'later' | 'have'), items]
 // An item: [catalog id or '', quantity, note, label for an item that isn't in the catalog, owned by default]
-import { R, firstOrder } from './route.js';
+import { R, brothMalt, firstOrder } from './route.js';
 import { catalog, price, money } from './cart.js';
 import { grams, gramsPerPound } from './journal.js';
 import { gear, isSkipped } from './my-gear.js';
@@ -35,7 +35,7 @@ const bench = ['Still-air box and tools', 'now', [
 ]];
 const agar = ['Agar plates and the vault, made at home', 'now', [
   ['agar-powder', 1, `${R.agar.agarG} g in ${R.agar.waterMl} mL makes ${R.agar.plates} plates, so 8 oz is years of plates.`],
-  ['malt', 1, `${R.agar.maltG} g per agar batch, ${R.broth.jarA.maltG} g for Jar A and ${R.broth.jarB.maltG} g for Jar B. A pound lasts several years.`],
+  ['malt', 1, `${R.agar.maltG} g per agar batch, ${brothMalt} for each broth jar. A pound lasts several years.`],
   ['reusable-dishes', 1, 'Pour your own plates into these, then wash and re-sterilize them. Nothing pre-poured.'],
   ['cryovials', 1, `The Castellani vault: ${R.bank.plugs} agar plugs in each vial of sterile water. A hundred covers the vault, a second set kept somewhere else, and re-banking.`],
   ['distilled-water', 1, 'For vials, broth and agar. Never bacteriostatic water.'],

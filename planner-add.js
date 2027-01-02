@@ -2,7 +2,7 @@
 // in for the route's next step (addDefaults in planner-moves.js), so that usually you check the date and tap Add. A
 // field that only matters for one answer above it hides with CSS (.gp-if-…, see style.css), and planner-moves.js reads
 // only the ones that count. planner-app.js puts this in the sheet; addToBoard saves it.
-import { R } from './route.js';
+import { R, brothMalt, brothWater } from './route.js';
 import { bucketMix, grainHydration, ryeGain } from './calc.js';
 import { escape, grams, growForm, localDate, numberInput, unitOptions } from './journal.js';
 import { entryTubes } from './bank-log.js';
@@ -146,10 +146,9 @@ const forms = {
       ${labelBlock(v, state)}`;
   },
   broth(state, v, today) {
-    const recipe = v.role === 'jarA' ? R.broth.jarA : R.broth.jarB;
     return `${choices('Which jar?', 'role', [['jarB', 'Jar B', 'Feeds the grain'], ['jarA', 'Jar A', 'The parent jar'], ['', 'Other', '']], v.role)}
-      <div class="gp-mix-line"><p><strong>${v.role === 'jarA' ? 'Jar A' : v.role === 'jarB' ? 'Jar B' : 'Working jar'} recipe</strong></p>
-        <p><strong>${recipe.waterMl} mL distilled water + ${recipe.maltG} g light dry malt extract</strong> for one jar with a filtered injection-port lid.</p>
+      <div class="gp-mix-line"><p><strong>Broth recipe, the same for every jar</strong></p>
+        <p><strong>${brothWater} distilled water + ${brothMalt} light dry malt extract</strong> for one jar with a filtered injection-port lid.</p>
         ${v.step === 'inoculated' ? '' : `<ol class="gp-steps">${brothSteps.map(step => `<li>${together(step)}</li>`).join('')}</ol>`}
       </div>
       ${choices('Where is it?', 'step', [['prep', 'Broth made', 'Or making it today'], ['inoculated', 'Inoculated', 'Culture is in it']], v.step)}

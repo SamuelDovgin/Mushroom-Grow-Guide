@@ -1,7 +1,7 @@
 // The plan: the whole route on one clock, counted from the day the kit arrives.
 // Each step carries its numbers (from route.js), what done looks like, what to do if it isn't,
 // the rules that apply, and an evidence label with its limits.
-import { R, potWater, rules, schedule } from './route.js';
+import { R, brothWater, potWater, rules, schedule } from './route.js';
 import { icons, plateToVault, ladder, year, heat, bucket, gantt } from './plan-art.js';
 import { orderList, orderTotal, money, price, catalog } from './cart.js';
 import { cultureSellers } from './purchase-catalog.js';
@@ -153,8 +153,8 @@ const steps = [
   { id: 'working', icon: 'jar', when: `About day ${day.bank}, then every ${R.working.jarBMonths} months`, title: 'Jar A and Jar B',
     what: 'Liquid culture moves the strain into grain with a needle. Jar A only ever starts Jar B; Jar B feeds the grain jars.',
     todo: () => [
-      `Jar A (${R.broth.jarA.waterMl} mL of broth) starts at the banking session from a square of the clean plate. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
-      `About day ${day.jarb}, move a few mL of Jar A into Jar B (${R.broth.jarB.waterMl} mL) with a sterile syringe. Jar B is what you inject into grain.`,
+      `Both jars hold the same broth, ${brothWater} each. Jar A starts at the banking session from a square of the clean plate. It grows in ${R.broth.growDays} days, then lives in the fridge.`,
+      `About day ${day.jarb}, move a few mL of Jar A into Jar B with a sterile syringe. Jar B is what you inject into grain.`,
       ['renew', `Make a new Jar B from Jar A every ${R.working.jarBMonths} months. Grown broth keeps about ${R.broth.fridgeMonths} months cold.`],
       'Optional: before a new Jar B feeds grain jars, put one drop on a plate and wait a few days for clean, white growth. On the minimum-agar path the grain jars themselves are the test.',
       'Never refill Jar A from Jar B.',

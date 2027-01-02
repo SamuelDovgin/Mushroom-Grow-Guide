@@ -1,6 +1,6 @@
 // The home page: the whole guide in order on one big card, topic cards to explore in any order, and
 // where you are on the route and what your records say.
-import { R, fixStages } from './route.js';
+import { R, brothMalt, brothWater, fixStages } from './route.js';
 import { currentStage, harvestTotals } from './calc.js';
 import { displayDate, grams, isBucketGrow, localDate, yieldOf } from './journal.js';
 import { homeTasks } from './today.js';
@@ -24,7 +24,7 @@ const shortcuts = [
   ['jar', 'Make your jar lids', 'Lay out and drill the plastic lids for broth and grain jars.', '#starter-lab/lids'],
   ['vault', 'Choose a storage method', 'Compare paths from what you have to long-term storage.', '#culture-bank/start'],
   ['vault', 'Bank long-term cultures', 'Record source plates and suggested vial and slant labels.', '#grows/add-vault'],
-  ['jar', 'Broth recipe', `Jar A: ${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract. Jar B: ${R.broth.jarB.waterMl} mL + ${R.broth.jarB.maltG} g. Then the Instant Pot’s water and the steps.`, '#grows/recipe-broth'],
+  ['jar', 'Broth recipe', `One recipe for Jar A and Jar B: ${brothWater} distilled water + ${brothMalt} light dry malt extract. Then the Instant Pot’s water and the steps.`, '#grows/recipe-broth'],
   ['jar', 'Make a working broth jar', 'See the Jar B recipe and log the vial, plate, or jar it came from.', '#grows/add-broth'],
   ['grain', 'Start a grain soak', `Start with ${R.grainJar.oysterDefaultRyeG} g of rye for one oyster bucket and track the next 24 hours.`, '#grows/add-grain'],
   ['grain', 'Make grain spawn', 'Go from clean culture to colonized grain.', '#plan/grain'],

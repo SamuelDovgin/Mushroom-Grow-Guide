@@ -1,5 +1,5 @@
 import { card, sectionHeading, toc, docLayout, sourcesLine } from './ui.js';
-import { R, agarUse, potWater, rules } from './route.js';
+import { R, agarUse, brothMalt, brothWater, potWater, rules } from './route.js';
 import { catalog, price, money, orderList, orderTotal, orderSpec, addItems } from './cart.js';
 import { sabKitCents } from './still-air-box.js';
 import { jarLidBuild } from './jar-lid-build.js';
@@ -326,16 +326,16 @@ export function starterLabPage() {
   <section class="lab-section">
     ${sectionHeading('starter-broth', '09 / LIQUID CULTURE', 'Make liquid culture broth', 'The broth for Jar A, the parent jar, and Jar B, the working jar, cooked with the vials and checked before anything living goes in.')}
     <div class="lab-recipe-grid">
-      <div class="lab-recipe-overview"><p class="lab-eyebrow">PER ${R.broth.jarOz} OZ JAR · ${R.broth.maltPercent}% MALT</p><h3>Broth for the two jars</h3>
-        <table class="lab-table"><tr><td>Jar A, the parent jar</td><td>${R.broth.jarA.waterMl} mL distilled water + ${R.broth.jarA.maltG} g light dry malt extract</td></tr><tr><td>Jar B, the working jar</td><td>${R.broth.jarB.waterMl} mL distilled water + ${R.broth.jarB.maltG} g light dry malt extract</td></tr><tr><td>Agar</td><td><strong>None</strong>: it must stay liquid</td></tr></table>
+      <div class="lab-recipe-overview"><p class="lab-eyebrow">PER ${R.broth.jarOz} OZ JAR · ${R.broth.maltPercent}% MALT</p><h3>One recipe for both jars</h3>
+        <table class="lab-table"><tr><td>Distilled water</td><td>${brothWater}</td></tr><tr><td>Light dry malt extract</td><td>${brothMalt}</td></tr><tr><td>Agar</td><td><strong>None</strong>: it must stay liquid</td></tr></table>
         <p>North Spore’s broth uses 2% malt plus 0.2% yeast instead (4 g malt and 0.4 g yeast per 200 mL). Both are working recipes; no study ranks them. The route uses the ${R.broth.maltPercent}% recipe everywhere, so keep it the same between batches.</p></div>
       <div class="lab-recipe-overview"><p class="lab-eyebrow">WHAT YOU NEED</p><h3>Jars and lids</h3>
         <p>Two ${R.broth.jarOz} oz wide-mouth jars for the base plan, or matching quart jars if they fit the cooker. Each needs a filtered injection-port lid. <a href="#starter-lab/lids">Make the lids from your plastic caps</a> or use a compatible ready-made pair.</p>
         <p>Rather skip cooking broth? A sterile broth kit (${money(price('broth-kit'))}) replaces steps 1–5.</p></div>
     </div>
     <ol class="steps">
-      <li><span class="when">Mix</span><h3>Dissolve the malt</h3><p>Stir the malt extract into warm distilled water until no clumps remain, then pour each jar’s amount. Malt dissolves easily; nothing needs to cook first.</p></li>
-      <li><span class="when">Fill</span><h3>Stay under half full</h3><p>A ${R.broth.jarOz} oz jar holds about 470 mL, so keep each jar under ${R.broth.maxMl} mL. In a quart jar the same amounts come to under a quarter of it, which is enough: a grain jar takes only ${R.syringeDay.grainMl} mL of Jar B. The space leaves room to swirl and keeps hot broth from boiling over; the 2025 Instant Pot study kept its flasks no more than half full for exactly that reason.</p></li>
+      <li><span class="when">Mix</span><h3>Dissolve the malt</h3><p>Stir the malt extract into warm distilled water until no clumps remain, then pour it into the jar. To make both jars at once, double it and split it evenly. Malt dissolves easily; nothing needs to cook first.</p></li>
+      <li><span class="when">Fill</span><h3>Stay under half full</h3><p>A ${R.broth.jarOz} oz jar holds about 470 mL, so keep each jar under ${R.broth.maxMl} mL. In a quart jar the recipe comes to under a quarter of it, which is enough: a grain jar takes only ${R.syringeDay.grainMl} mL of Jar B. The space leaves room to swirl and keeps hot broth from boiling over; the 2025 Instant Pot study kept its flasks no more than half full for exactly that reason.</p></li>
       <li><span class="when">Cap</span><h3>Fit the filtered lid for steam</h3><p>Follow the lid maker’s instructions for pressure cooking and keep the jar from sealing airtight. If the maker permits it, cover the lid loosely with foil to shield the filter and port from drips.</p></li>
       <li><span class="when">Cook</span><h3>The full ${R.pot.minutes}-minute cycle</h3><p>Stand the jars on the rack with the vials and follow <a href="#starter-lab/pot">the Instant Pot steps above</a>. If everything doesn’t sit flat on the rack, run the rest in a second cycle.</p></li>
       <li><span class="when">${R.broth.clearCheckDays} days</span><h3>Cool, then watch for clouding</h3><p>Leave the jars at room temperature for ${R.broth.clearCheckDays} days before using them. Broth that stays clear passed; cloudy or filmy broth failed and goes in the trash unopened. In the 2018 study, media that wasn’t sterile turned cloudy within one to three days at 30 °C.</p></li>

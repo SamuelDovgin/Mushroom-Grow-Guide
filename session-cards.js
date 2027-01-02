@@ -1,4 +1,4 @@
-import { R, potWater, rules, sessions, schedule } from './route.js';
+import { R, brothMalt, brothWater, potWater, rules, schedule, sessions } from './route.js';
 import { sourcesLine, toc, docLayout } from './ui.js';
 import { sabCard, sabTitle } from './still-air-box.js';
 import { grams } from './journal.js';
@@ -43,7 +43,7 @@ const cards = {
     when: `Day ${dayOf('pot')} after the kit arrives · about ${R.pot.runHours} hours, mostly waiting`,
     layout: [
       'The Instant Pot Pro and rack, foil, an oven mitt',
-      `Jar A: ${R.broth.jarA.waterMl} mL distilled water, ${R.broth.jarA.maltG} g light malt. Jar B: ${R.broth.jarB.waterMl} mL, ${R.broth.jarB.maltG} g. Filtered lids finger-tight`,
+      `Jar A and Jar B: ${brothWater} distilled water and ${brothMalt} light malt in each. Filtered lids finger-tight`,
       `${R.bank.vials} vials of ${R.bank.vialFillMl} mL distilled water, caps a quarter turn loose, in a pint jar under foil`,
       `Agar, if you pour your own: ${R.agar.waterMl} mL distilled water, ${R.agar.maltG} g malt, ${R.agar.agarG} g agar in ${numberWords[R.agar.jars]} pint jars`,
       'Foil-wrapped steel tools; the still-air box wiped for pouring'

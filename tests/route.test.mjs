@@ -53,11 +53,16 @@ test('the Instant Pot’s water clears the maker’s minimum in both sizes, and 
   assert.ok(renderPage('starter-lab', withDefaults()).includes('href="#fix/jars-cracked"'));
 });
 
-test('broth stays under half the jar', () => {
-  assert.ok(R.broth.jarA.waterMl <= R.broth.maxMl);
-  assert.ok(R.broth.jarB.waterMl <= R.broth.maxMl);
-  assert.equal(Math.round(100 * R.broth.jarA.maltG / R.broth.jarA.waterMl), R.broth.maltPercent);
-  assert.equal(Math.round(100 * R.broth.jarB.maltG / R.broth.jarB.waterMl), R.broth.maltPercent);
+test('one broth recipe serves every jar, stays under half of it, and is the only one any page gives', async () => {
+  const [{ renderPage }, { homePage }, { withDefaults }] = await Promise.all([import('../pages.js'), import('../home.js'), import('../journal.js')]);
+  const { waterMl, maltG, maxMl, maltPercent } = R.broth;
+  assert.ok(waterMl <= maxMl);
+  assert.equal(Math.round(100 * maltG / waterMl), maltPercent);
+  for (const page of ['home', 'plan', 'starter-lab', 'cards', 'recipes', 'learn', 'grows']) {
+    const html = page === 'home' ? homePage(withDefaults()) : renderPage(page, withDefaults());
+    assert.ok(html.includes(`${waterMl} mL`), page);
+    assert.doesNotMatch(html, /225\s?mL/, `${page} gives Jar B’s old amount`);
+  }
 });
 
 test('the spawn share matches one grain bag in one bucket', () => {
