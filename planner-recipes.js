@@ -54,14 +54,27 @@ export const brothSteps = [
   `Instant Pot: the jar on the rack, water under it (${potWater}). ${R.pot.setting}, ${R.pot.minutes} minutes, ${R.pot.release}.`,
   `Leave it ${R.broth.clearCheckDays} days at room temperature. Use it only if it stays clear.`
 ];
+// The two broth jars: [name, what it is for, its amounts].
+const brothJars = [
+  ['Jar A', 'The parent jar: only starts Jar B', R.broth.jarA],
+  ['Jar B', 'The working jar: feeds your grain', R.broth.jarB]
+];
+// Why there are two, and whether that little broth is enough, wherever both amounts are given. Jar B's extra water is
+// left over from its first recipe, not something it needs (route.js, decided 2027-01-01). The fill is worded for the
+// plan's jar and for the quart jars that can stand in for it; tests/planner-page.test.mjs works both out.
+const brothWhy = [
+  `Jar A is your backup: it starts a new Jar B if that one goes bad. Both are ${R.broth.maltPercent}% malt, so the extra ${R.broth.jarB.waterMl - R.broth.jarA.waterMl} mL in Jar B doesn’t matter. Either amount works in either jar.`,
+  `It should look low: just under half of a ${R.broth.jarOz} oz jar, or under a quarter of a quart jar. That’s plenty, since a grain jar takes only ${R.syringeDay.grainMl} mL.`
+].map(words => `<p class="gp-why">${together(words)}</p>`).join('');
 // What goes in each broth jar, for the board's Liquid culture lane, so the recipe is in view before there is a jar.
 export const brothTable = () => `<div class="gp-jars"><table><caption>Broth for one jar</caption>
     <thead><tr><td></td><th scope="col">Distilled water</th><th scope="col">Light dry malt extract</th></tr></thead>
-    <tbody>${[['Jar A', R.broth.jarA], ['Jar B', R.broth.jarB]].map(([name, jar]) => `<tr><th scope="row">${name}</th><td>${jar.waterMl} mL</td><td>${jar.maltG} g</td></tr>`).join('')}</tbody></table>
+    <tbody>${brothJars.map(([name, job, jar]) => `<tr><th scope="row">${name}<small>${job}</small></th><td>${jar.waterMl} mL</td><td>${jar.maltG} g</td></tr>`).join('')}</tbody></table>
+    ${brothWhy}
     <a href="#grows/recipe-broth">How to make it</a></div>`;
 
 // Each card: [id, title, its picture, the ratio in words, [the size box's label, its start, lowest, highest, step], what
-// the size makes, the steps, [link, its words]].
+// the size makes, the steps, [link, its words], anything to say under the amounts].
 const cards = [
   ['oyster', 'Pearl oyster bucket or bag', () => stepArt('oyster', 'fruiting'), `1 part pellets to ${S.waterG / S.pelletsG} parts water, plus ${S.oyster.spawnPercent}% spawn`,
     ['Dry pellets (g)', S.pelletsG, 100, 20000, 50], value => woodMix(S.oyster, value), woodSteps(S.oyster), ['#bucket-plan/pack', 'The whole method in the bucket handbook']],
@@ -93,7 +106,7 @@ const cards = [
     ]), [
       ...brothSteps,
       `Inoculate it and keep it at ${R.grain.colonizeF} °F: ready in ${R.broth.growDays} days.`
-    ], ['#starter-lab/broth', 'Broth, step by step']],
+    ], ['#starter-lab/broth', 'Broth, step by step'], brothWhy],
   ['vault', 'Vault vials', () => bankArt({ type: 'water' }), `${R.bank.plugs} plugs of ${R.bank.plugMm} mm to ${R.bank.vialFillMl} mL of water in each vial`,
     ['Vials to make', R.bank.vials, 1, 200, 1], value => amounts([
       ['Distilled water', `${oneDigit.format(value * R.bank.vialFillMl)} mL`], ['Plugs of culture', whole.format(value * Number(R.bank.plugs))], ['Backup slants', `${R.bank.slants} beside them`], ['Never use the last', whole.format(R.bank.reserve)]
@@ -117,9 +130,10 @@ export function refreshRecipe(form) {
 }
 
 const steps = list => `<ol class="gp-steps">${list.map(step => `<li>${together(step)}</li>`).join('')}</ol>`;
-export const recipesView = () => `<div class="gp-recipes">${cards.map(([id, title, art, ratio, [label, start, low, high, step], , list, [href, words]]) => `<section class="gp-recipe" id="batch-recipe-${id}" aria-labelledby="recipe-${id}-title">
+export const recipesView = () => `<div class="gp-recipes">${cards.map(([id, title, art, ratio, [label, start, low, high, step], , list, [href, words], note = '']) => `<section class="gp-recipe" id="batch-recipe-${id}" aria-labelledby="recipe-${id}-title">
     <header><span class="gp-pic sg-tokens is-${id}" aria-hidden="true">${art()}</span><div><h3 id="recipe-${id}-title">${title}</h3><p>${together(ratio)}.</p></div></header>
     <form data-tool="recipe" data-recipe="${id}"><label>${label} <input type="number" name="size" inputmode="numeric" min="${low}" max="${high}" step="${step}" value="${start}"></label><div data-output aria-live="polite">${recipeOut(id, start)}</div></form>
+    ${note}
     ${steps(list)}
     <p class="gp-more-link"><a href="${href}">${words}</a></p>
   </section>`).join('')}</div>

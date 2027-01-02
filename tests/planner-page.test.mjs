@@ -404,10 +404,27 @@ test('the Liquid culture lane has what goes in each broth jar, with or without o
   for (const start of [() => {}, () => put(state, 'broth', { role: 'jarA' })]) {
     start();
     const html = page(state), words = plain(lane(html, 'broth'));
-    for (const [name, jar] of [['Jar A', R.broth.jarA], ['Jar B', R.broth.jarB]]) assert.ok(words.includes(`${name} ${jar.waterMl} mL ${jar.maltG} g`), words);
+    for (const [name, job, jar] of [['Jar A', 'The parent jar: only starts Jar B', R.broth.jarA], ['Jar B', 'The working jar: feeds your grain', R.broth.jarB]]) assert.ok(words.includes(`${name} ${job} ${jar.waterMl} mL ${jar.maltG} g`), words);
     assert.match(words, /Distilled water Light dry malt extract/);
     assert.match(lane(html, 'broth'), /<a href="#grows\/recipe-broth">How to make it<\/a>/);
     assert.equal(html.match(/class="gp-jars"/g).length, 1);
+  }
+});
+
+// A US quart is 946 mL, and the plan's jar is given in ounces of 29.57 mL.
+test('the board and the recipe say why there are two broth jars, and that so little broth is enough', () => {
+  const { jarA, jarB, jarOz, maltPercent } = R.broth, html = page(withDefaults());
+  for (const part of [lane(html, 'broth'), html.split('id="batch-recipe-broth"')[1].split('</section>')[0]]) {
+    const words = plain(part);
+    assert.match(words, /Jar A is your backup: it starts a new Jar B if that one goes bad\./);
+    assert.ok(words.includes(`Both are ${maltPercent}% malt, so the extra ${jarB.waterMl - jarA.waterMl} mL in Jar B doesn’t matter.`), words);
+    assert.ok(words.includes(`just under half of a ${jarOz} oz jar, or under a quarter of a quart jar`), words);
+  }
+  for (const { waterMl, maltG } of [jarA, jarB]) {
+    const ofPlanJar = waterMl / (jarOz * 29.57), ofQuart = waterMl / 946;
+    assert.ok(ofPlanJar > 0.4 && ofPlanJar < 0.5, `${waterMl} mL is ${ofPlanJar} of the plan’s jar`);
+    assert.ok(ofQuart > 0.2 && ofQuart < 0.25, `${waterMl} mL is ${ofQuart} of a quart jar`);
+    assert.equal(Math.round(100 * maltG / waterMl), maltPercent, 'the same strength');
   }
 });
 
